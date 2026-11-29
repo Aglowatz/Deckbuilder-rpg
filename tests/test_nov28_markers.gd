@@ -199,3 +199,10 @@ func test_shops_and_services_get_no_bubble() -> void:
 	for shop: String in ["vendor", "item_vendor", "equipment_vendor", "pack_vendor", "tailor", "hidden_vendor"]:
 		assert_false(shop in TownScene.TALK_SPOT_IDS, "%s keeps its own icon" % shop)
 	assert_true(FileAccess.get_file_as_string("res://ui/minimap/full_map_screen.gd").contains("TalkLegendRow"), "the legend has the bubble")
+
+
+## The Glossary's Terms tab explains the marks (the map's legend shows the bubble too).
+func test_the_glossary_explains_the_marks() -> void:
+	assert_true(GlossaryPanel.MARKS_TEXT.contains("speech bubble"))
+	assert_true(GlossaryPanel.MARKS_TEXT.contains("hand in") and GlossaryPanel.MARKS_TEXT.contains("on offer"))
+	assert_true(FileAccess.get_file_as_string("res://ui/screens/glossary_panel.gd").contains("\"Marks over people\""))

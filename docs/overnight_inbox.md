@@ -4,6 +4,17 @@ Leave instructions here for the overnight run (one per line). The run reads this
 
 Older open questions (Oct 17 overnight, the rebalance, the v0.4.0 playtest build) are in `docs/overnight/inbox_archive.md`.
 
+## Nov 28 - questions logged during the run (the safest choice was taken)
+
+Brief: `docs/prompts/opus_nov28.md` (tag `pre-nov28`). Report: top of `docs/overnight_report.md`. Shots: `docs/overnight_shots/nov28/`. Sims: `docs/design/sim/nov28/`.
+
+1. **Where the marks sit now.** An icon (the "!" / "?" or the new talk bubble) sits directly on the head, and the person's name rises above the icon while one shows (before, the "!" floated over the name). Safest reading of "just above its head"; say if you want the name under the icon instead.
+2. **"Something new to say" for the Crosspath people.** In the zones the game can preview what an NPC would say, so the bubble is bright exactly while a line is unheard. Crosspath's people (Maren, Brannoch, the four Path leaders, Hob, Isla, the Rescuer, Brindle) talk through scripted scenes that cannot be previewed, so their bubble is bright until you talk to them, and again each time a zone is freed or Primm falls. Shops, the quiz, the minigame host, the card sharp and the draft host never get a bubble.
+3. **Old saves start with every bubble bright.** A save from before today has no record of what was heard, so everyone's bubble is bright until you talk to them once.
+4. **The bakery moved across the Buffet.** Nowhere near the Cake Cathedral keeps all the Buffet's placement rules (off the routes, clear of chests, anchors and the landmarks) and also reads apart from the plaza's camera (a spot north-east of the tower passed the rules but still looked joined from the plaza). It now stands on the Gravy Bank's west end, by the river.
+5. **The Buffet keeps a light touch of its "oppressed" look.** The brown was mostly the oppressed-zone grade (an olive-brown tint at full strength until the zone is freed). The Buffet's is now 30 % strength and a pale lavender; every other zone keeps its own at full strength. The freed look is unchanged.
+6. **Royal Audit at 3 is cheaper for the enemies too.** It is in Captain Spotless's and the castle guards' decks; they were not changed.
+
 ## Nov 27 day - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/opus_nov27_day.md` (tag `pre-nov27`). Report: top of `docs/overnight_report.md`. Shots: `docs/overnight_shots/nov27/`. Sims: `docs/design/sim/nov27/`.

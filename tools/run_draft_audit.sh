@@ -6,7 +6,7 @@
 cd "$(dirname "$0")/.."
 GODOT="${GODOT:-/c/Tools/Godot/Godot_v4.7.2-stable_win64_console.exe}"
 DRAFTS="${1:-4}"; GAMES="${2:-2}"; ONLY="${3:-}"
-RAW=docs/design/sim/nov26n/raw
+RAW="${RAW:-docs/design/sim/nov26n/raw}"
 mkdir -p _logs/nov26n "$RAW"
 LOG=_logs/nov26n/draft_audit.log
 SINGLES="beefcake gourmand necrocrat refusemancer"

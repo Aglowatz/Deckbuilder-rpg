@@ -151,7 +151,14 @@ static func entries(index: int) -> Array[Array]:
 			# Fable Nov 21 review (Part 4.3): the two rules added since Nov 17 that the glossary did not name
 			result.append(["Essence", essence_text(), ""])
 			result.append(["Resting places", resting_text(), ""])
+			# Nov 28 (Part A.2): what the marks over people in the towns and zones mean
+			result.append(["Marks over people", MARKS_TEXT, ""])
 	return result
+
+
+## Nov 28 (Part A.2): the marks over people's heads, in their order of priority (only one shows at a time).
+const MARKS_TEXT: String = "A golden ? : a quest ready to hand in. A golden ! : a quest on offer. A small speech bubble (only when you are close): someone to chat with - bright and bobbing while they have something you have not heard yet, dimmed once you have heard it all. Shops and services keep their own signs."
+
 
 
 ## What becomes of a copy beyond the three you may own, and what Auntie Alembic does with it (the numbers are the rules' own).
