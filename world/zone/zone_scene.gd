@@ -2554,7 +2554,10 @@ func _close_overlay() -> void:
 		_overlay = null
 	_locked = false
 	hud.set_gold(Session.gold)
-	EventBus.zone_hp_changed.emit(Session.zone_run.hp, Session.zone_run.max_hp())
+	# Nov 28 (soak, seed 5): a reward pop-up can open while no zone run is set (back from a Shuffle House or a fight that ended the run);
+	# the HP bar is only refreshed when there is a run
+	if Session.zone_run != null:
+		EventBus.zone_hp_changed.emit(Session.zone_run.hp, Session.zone_run.max_hp())
 	Session.save_game()
 	if was_open:
 		Audio.sfx(&"ui_close", -4.0)

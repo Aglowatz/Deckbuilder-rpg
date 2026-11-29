@@ -122,7 +122,9 @@ static func _on_node_added(node: Node) -> void:
 		return
 
 
-static func _apply_later(node: Node) -> void:
+## `node` is untyped on purpose (Nov 28 soak, seed 5): a label freed before the deferred call arrives as a freed Object, and a typed
+## parameter made the engine fail the call ("Cannot convert argument 1 from Object to Object") before the validity check could run.
+static func _apply_later(node: Variant) -> void:
 	if is_instance_valid(node) and node is Control:
 		_apply(node as Control)
 

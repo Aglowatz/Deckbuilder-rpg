@@ -69,7 +69,16 @@ func _legend() -> Control:
 	var panel: PanelContainer = UIKit.panel(&"GlassPopup" if is_glass() else &"DarkPanel")
 	panel.custom_minimum_size = Vector2(380, 0)
 	var column: VBoxContainer = UIKit.vbox(10)
-	panel.add_child(column)
+	# Nov 28 (soak, seed 5): a long legend (many kinds, goals and the talk row) pushed "Fast travel..." off the bottom of a 1061 px window;
+	# the column scrolls inside the panel now, so the panel never outgrows the screen (pad focus scrolls to the focused button).
+	var scroll: ScrollContainer = ScrollContainer.new()
+	scroll.name = "LegendScroll"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(column)
+	panel.add_child(scroll)
 	column.add_child(UIKit.label("Legend", &"HeadingLabel", 30))
 	var visible_points: Array[MapPoi] = MapView.visible_pois(_pois, _fog)
 	var kinds: Array[MapPoi.Kind] = MapView.legend_kinds(visible_points)
@@ -116,7 +125,7 @@ func _legend() -> Control:
 	talk_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	talk_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	talk_row.add_child(talk_icon)
-	var talk_text: Label = UIKit.label("Someone to talk to (bright: something new to say)", &"", 22)
+	var talk_text: Label = UIKit.label("Someone to talk to (bright: news)", &"", 22)
 	talk_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	talk_text.custom_minimum_size = Vector2(300, 0)
 	talk_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
