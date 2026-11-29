@@ -581,6 +581,67 @@ func head_height() -> float:
 	return world_height + _hover + _hover_amplitude
 
 
+## Nov 28 (Part A.1): metres from the card's middle to the middle of the head's visible pixels, along the card (positive = toward the camera's
+## right): the opaque pixels of the top HEAD_BAND of this facing's idle frame, mirrored with the body. A painted figure is not always centred on
+## its canvas (a staff or a tray to one side), so a marker centred on the card sat beside the head. Measured once per character and facing.
+const HEAD_BAND: float = 0.18
+static var _head_x_cache: Dictionary = {}
+
+
+func head_offset_x() -> float:
+	var dir_name: String = current_key.get_slice("_", 0)
+	var cache_key: String = "%s|%s" % [character, dir_name]
+	if not _head_x_cache.has(cache_key):
+		_head_x_cache[cache_key] = _measure_head_x(dir_name)
+	var px: float = float(_head_x_cache[cache_key])
+	return (-px if current_flip else px) * _px_to_world
+
+
+## Pixels from the canvas middle to the head's middle in this facing's idle frame (0 when it cannot be read).
+func _measure_head_x(dir_name: String) -> float:
+	var texture: Texture2D = SpriteLibrary.frame_or_default(character, dir_name + "_IDLE")
+	if texture == null:
+		texture = SpriteLibrary.frame_or_default(character, current_key)
+	if texture == null:
+		return 0.0
+	var image: Image = texture.get_image()
+	if image == null or image.is_empty():
+		return 0.0
+	if image.is_compressed():
+		image = image.duplicate() as Image
+		if image.decompress() != OK:
+			return 0.0
+	var w: int = image.get_width()
+	var h: int = image.get_height()
+	# the figure's top row, then the band below it
+	var top: int = -1
+	for y: int in range(0, h, 2):
+		for x: int in range(0, w, 3):
+			if image.get_pixel(x, y).a > 0.5:
+				top = y
+				break
+		if top >= 0:
+			break
+	if top < 0:
+		return 0.0
+	var band: int = maxi(4, int(float_fig_px() * HEAD_BAND))
+	var lo: int = w
+	var hi: int = -1
+	for y: int in range(top, mini(h, top + band), 2):
+		for x: int in range(0, w, 2):
+			if image.get_pixel(x, y).a > 0.5:
+				lo = mini(lo, x)
+				hi = maxi(hi, x)
+	if hi < 0:
+		return 0.0
+	return (float(lo + hi) * 0.5) - float(w) * 0.5
+
+
+## The figure's height in pixels of its frames.
+func float_fig_px() -> float:
+	return float(_info.get("fig_h", 440.0)) if not _info.is_empty() else 440.0
+
+
 ## True when the walk phase passed `mark` going from `before` to `after` (it may wrap past 1.0).
 static func _crossed(before: float, after: float, mark: float) -> bool:
 	if after >= before:

@@ -17,6 +17,8 @@ class Spot:
 	var plate: Label3D
 	## False: no name plate and no map icon (hidden chests and levers, and vendors whose stock is not open yet).
 	var named: bool = true
+	## Nov 28 (Part A.1): the figure this spot belongs to (the NPC beside their talk spot); markers and labels hang over it (`MarkerAnchor`).
+	var figure: Node3D
 
 
 ## The low cinematic framing of the world look (WorldLookRig: pitch 20, distance 6.2 before the zoom). Screenshots can override it (`--cam=x,y,z`).
@@ -475,6 +477,7 @@ func _ready() -> void:
 		painted_world = PaintedWorld.apply(self, town, StylePresets.TOWN, painted_context)
 		await _stage("town: PaintedWorld")
 	_build_ui()
+	_build_talk_bubbles()
 	_announce_new_unlocks.call_deferred()
 	_show_pending_arena_result.call_deferred()
 	await _stage("town: UI")
@@ -1192,6 +1195,12 @@ func _add_spot(id: String, title: String, position: Vector3, radius: float) -> v
 	spot.label_height = sprite_label
 	var marker: Node3D = Node3D.new()
 	marker.position = position + Vector3(0, sprite_label if sprite_label > 0.0 else (1.9 if id in NPC_SPOT_IDS else 2.5), 0)
+	# Nov 28 (Part A.1): a spot that belongs to a figure (the NPC standing beside their talk spot, the strolling baker) hangs its marker and
+	# name label over the figure's head (`MarkerAnchor`), not over the spot where the player stands.
+	spot.figure = _spot_figure(id)
+	if spot.figure != null and spot.figure.is_inside_tree():
+		marker.position = MarkerAnchor.head(spot.figure) + Vector3(0.0, NpcSprites.LABEL_GAP, 0.0)
+		spot.label_height = marker.position.y - position.y
 	add_child(marker)
 	spot.marker = marker
 	var plate: Label3D = Label3D.new()
@@ -1212,6 +1221,34 @@ func _add_spot(id: String, title: String, position: Vector3, radius: float) -> v
 	add_child(plate)
 	spot.plate = plate
 	spots.append(spot)
+
+
+# ---- The talk bubble (Nov 28, Part A.2) -------------------------------------------------------------------------------------------
+
+
+## The town's people to chat with (the shops - Sable, Tilly, Beetsworth, Fenwick, Pip, the dealer - and services keep their own icons).
+const TALK_SPOT_IDS: Array[String] = ["elder", "guard", "npc_beefcake", "npc_gourmand", "npc_refusemancer", "npc_necrocrat", "hob", "isla", "rescuer", "baker"]
+var talk_bubbles: TalkBubbles
+
+
+func _build_talk_bubbles() -> void:
+	talk_bubbles = TalkBubbles.install(self, player, quest_markers, func() -> bool: return _locked or (dialogue != null and dialogue.active))
+	for spot: Spot in spots:
+		_register_talk_bubble(spot)
+
+
+func _register_talk_bubble(spot: Spot) -> void:
+	if talk_bubbles == null or not (spot.id in TALK_SPOT_IDS) or spot.figure == null:
+		return
+	talk_bubbles.register("town:" + spot.id, spot.figure, spot.id)
+
+
+## Nov 28 (Part A.1): the figure a town spot belongs to: the NPC of that id, the strolling baker; null for objects and doors.
+func _spot_figure(id: String) -> Node3D:
+	if id == "baker" and _baker != null:
+		return _baker
+	var npc: Node3D = _npcs.get(id) as Node3D
+	return npc if npc != null and is_instance_valid(npc) else null
 
 
 ## The world look of this scene (the World Look Test builds its own copy of the pieces and returns null here).
@@ -1325,6 +1362,15 @@ func _process(delta: float) -> void:
 	_camera.basis = Basis.looking_at(-camera_offset, Vector3.UP)
 	for spot: Spot in spots:
 		var base_y: float = spot.label_height if spot.label_height > 0.0 else (1.9 if spot.id in NPC_SPOT_IDS else 2.5)
+		if spot.figure != null and is_instance_valid(spot.figure) and spot.id != "baker":
+			# Nov 28 (Part A.1): over the head's visible middle as the camera turns (a figure off the middle of its card)
+			var head: Vector3 = MarkerAnchor.head(spot.figure)
+			if head != Vector3.INF:
+				spot.marker.position.x = head.x
+				spot.marker.position.z = head.z
+				base_y = head.y + NpcSprites.LABEL_GAP
+				if (quest_markers != null and quest_markers.marks().has(spot.id)) or (talk_bubbles != null and talk_bubbles.is_showing("town:" + spot.id)):
+					base_y += MarkerAnchor.ICON_CLEARANCE  # Nov 28 (Part A): the name rises over the icon on the head
 		spot.marker.position.y = base_y + sin(_time * 2.4 + spot.position.x) * 0.08
 		spot.marker.rotation_degrees.y += 60.0 * delta
 		var distance: float = Vector2(player.position.x - spot.position.x, player.position.z - spot.position.z).length()
@@ -1668,6 +1714,8 @@ func _walk_to_spot(spot: Spot) -> void:
 
 func _interact(spot: Spot) -> void:
 	Audio.sfx(&"ui_select")
+	if talk_bubbles != null and talk_bubbles.keys().has("town:" + spot.id):
+		Session.record_talk("town:" + spot.id, [] as Array[String])  # Nov 28 (Part A.2): talked to since the story last moved on
 	if spot.id.begins_with("signpost_"):
 		_read_signpost(int(spot.id.trim_prefix("signpost_")))
 		return
@@ -1772,6 +1820,7 @@ func _isla_arrives() -> void:
 		return
 	_add_npc("isla", "Rogue", _isla_spot(), 200.0)
 	_add_spot("isla", "Isla Brannoch", _isla_spot(), 1.4)
+	_register_talk_bubble(spots[spots.size() - 1])
 
 
 ## Oct 21: where the Rescuer waits, a little to the side of the cave mouth so the cave's own prompt stays reachable.

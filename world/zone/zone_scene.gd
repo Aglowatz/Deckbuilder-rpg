@@ -364,6 +364,8 @@ func _ready() -> void:
 	_build_completion_state()
 	_build_camera()
 	_build_ui()
+	_build_talk_bubbles()
+	_find_object_tops.call_deferred()
 	LoadTiming.mark("zone: camera, UI")
 	hud.set_objective(story.text("hud.objective"))
 	hud.show_zone_effects(ZoneEffects.for_zone(def.id), def.display_name)
@@ -557,6 +559,87 @@ func _build_npcs() -> void:
 			builder.add_blocker(pos, float(entry.get("blocker", 0.3)))
 
 
+# ---- The talk bubble (Nov 28, Part A.2) -------------------------------------------------------------------------------------------
+
+
+## The spot kinds that are people to chat with (shops and services - vendors, the quiz, the minigame host, the card sharp, the draft host -
+## keep their own icons and get no bubble).
+const TALK_KINDS: Array[String] = ["quest_npc", "freed_npc", "hob", "zone"]
+var talk_bubbles: TalkBubbles
+## The talk key of the conversation just started ("" none): the next `_say` records its lines as heard.
+var _talk_key: String = ""
+
+
+## Nov 28 (Part A.1): the zone's object spots (a table, an oven, a fountain, a chest) mark the object, not the ground in front of it where the
+## player stands: one pass over the scene's small meshes, then each spot's anchor column. Doors and roads out keep their marker at the door.
+func _find_object_tops() -> void:
+	if not is_inside_tree() or builder == null:
+		return
+	var started: int = Time.get_ticks_usec()
+	var boxes: Array[AABB] = MarkerAnchor.object_boxes(self)
+	for spot: ZoneSpot in spots:
+		if spot.is_npc or spot.kind in MarkerAnchor.DOOR_KINDS or bool(spot.data.get("hidden", false)) or not spot.data.has("anchor") or spot.marker == null:
+			continue
+		var at: Vector3 = builder.anchor(str(spot.data["anchor"]))
+		at.y = builder.height_at(at)
+		var top: Vector3 = MarkerAnchor.object_top(boxes, at)
+		if top == Vector3.INF:
+			continue
+		spot.object_top = top
+		spot.marker.position.x = top.x
+		spot.marker.position.z = top.z
+		spot.label_height = top.y + OBJECT_MARKER_GAP - _spot_ground(spot)
+		spot.marker.position.y = _spot_ground(spot) + spot.label_height
+	LoadTiming.mark("zone: object tops (%d boxes, %d ms)" % [boxes.size(), (Time.get_ticks_usec() - started) / 1000])
+
+
+## Metres from an object's top to its marker's middle.
+const OBJECT_MARKER_GAP: float = 0.3
+
+
+## Nov 28 (Part A): true while an icon stands on this spot's head (a quest mark or the talk bubble), so its name label rises above it.
+func _spot_shows_icon(spot: ZoneSpot) -> bool:
+	if quest_markers != null and quest_markers.marks().has(spot.id):
+		return true
+	return talk_bubbles != null and talk_bubbles.is_showing(talk_key(spot))
+
+
+## An NPC's saved talk key: "<zone>:<spot id>".
+func talk_key(spot: ZoneSpot) -> String:
+	return "%s:%s" % [def.id, spot.id]
+
+
+func _build_talk_bubbles() -> void:
+	talk_bubbles = TalkBubbles.install(self, player, quest_markers, func() -> bool: return _locked or (dialogue != null and dialogue.active))
+	for spot: ZoneSpot in spots:
+		if spot.is_npc and spot.figure != null and spot.kind in TALK_KINDS and not bool(spot.data.get("hidden", false)):
+			var held: ZoneSpot = spot
+			talk_bubbles.register(talk_key(spot), spot.figure, spot.id, func() -> Array[String]: return talk_preview(held))
+
+
+## What this NPC would say if spoken to now, without saying it ([] when it cannot be told: a scripted scene, a quest to give or hand in).
+func talk_preview(spot: ZoneSpot) -> Array[String]:
+	var none: Array[String] = []
+	match spot.kind:
+		"quest_npc":
+			var npc_name: String = str(spot.data.get("npc_name", ""))
+			if not Session.quests_ready_for(npc_name).is_empty() or not Session.quests_offered_by(npc_name).is_empty():
+				return none
+			for active_quest: QuestData in Session.quests_active_for(npc_name):
+				var active_lines: Array[String] = story.get_lines("quest.%s.active" % active_quest.id)
+				if not active_lines.is_empty():
+					return active_lines
+			var npc_id: String = str(spot.data.get("npc", ""))
+			if not Session.flag(def.flag_met(npc_id)):
+				return story.get_lines("npc.%s.intro" % npc_id)
+			var lines: Array[String] = story.get_lines("npc.%s.return" % npc_id)
+			lines.append_array(_hook_lines(npc_id))
+			return lines
+		"freed_npc":
+			return story.get_lines("freed_npc.%s" % str(spot.data.get("npc", "")))
+	return none
+
+
 ## One NPC of a zone entry: a painted sprite when its list NPC has a sprite set (`NpcSprites`; `wander` entries with a walking set stroll about their anchor), else the tinted
 ## 3D model. Sprites take their size from the art's relative height, so the entry's model `scale` does not apply to them.
 func _make_npc(entry: Dictionary, pos: Vector3, anim_name: String) -> Node3D:
@@ -634,8 +717,9 @@ func _update_sprite_npcs(delta: float) -> void:
 		var moving: SpriteStroller = _npcs.get(str(spot.data.get("npc", ""))) as SpriteStroller
 		if moving != null:
 			spot.position = moving.world_position()
-			spot.marker.position.x = spot.position.x
-			spot.marker.position.z = spot.position.z
+			var head: Vector3 = MarkerAnchor.head(moving)  # Nov 28 (Part A.1): over the head's visible middle
+			spot.marker.position.x = head.x if head != Vector3.INF else spot.position.x
+			spot.marker.position.z = head.z if head != Vector3.INF else spot.position.z
 			spot.plate.position = spot.marker.position + Vector3(0.0, 0.34, 0.0)
 
 
@@ -677,6 +761,12 @@ func _add_spot(id: String, title: String, pos: Vector3, radius: float, prompt: S
 	# ground (the Gainlands' plateau, 4 m up) the ground was counted twice until the hero came near, and every quest mark made before
 	# that floated 4 m and more over the head it belonged to.
 	marker.position = Vector3(pos.x, ground + (spot.label_height if spot.label_height > 0.0 else (1.45 if npc else 1.7)), pos.z)
+	# Nov 28 (Part A.1): an NPC's talk spot stands where the player stands (Sous-Chef Tarragon's 0.9 m to his side); the marker, the quest mark
+	# and the name label hang over the NPC's own head (`MarkerAnchor`), centred on the figure.
+	spot.figure = _npcs.get(str(data.get("npc", ""))) as Node3D if npc else null
+	if spot.figure != null and is_instance_valid(spot.figure) and spot.figure.is_inside_tree():
+		marker.position = MarkerAnchor.head(spot.figure) + Vector3(0.0, NpcSprites.LABEL_GAP, 0.0)
+		spot.label_height = marker.position.y - ground
 	add_child(marker)
 	spot.marker = marker
 	var plate: Label3D = Label3D.new()
@@ -1208,6 +1298,15 @@ func _process(delta: float) -> void:
 			continue
 		var distance: float = Vector2(player.position.x - spot.position.x, player.position.z - spot.position.z).length()
 		var base_y: float = _spot_ground(spot) + (spot.label_height if spot.label_height > 0.0 else (1.45 if spot.is_npc else 1.7))
+		if spot.figure != null and distance < MARKER_MOTION_RANGE and is_instance_valid(spot.figure):
+			# Nov 28 (Part A.1): over the head's visible middle as the camera turns (a figure off the middle of its card)
+			var head: Vector3 = MarkerAnchor.head(spot.figure)
+			if head != Vector3.INF:
+				spot.marker.position.x = head.x
+				spot.marker.position.z = head.z
+				base_y = head.y + NpcSprites.LABEL_GAP  # the figure's own floor (the D.N.A. office stands above the street)
+				if _spot_shows_icon(spot):
+					base_y += MarkerAnchor.ICON_CLEARANCE  # the name rises over the quest mark / talk bubble on the head
 		if distance < MARKER_MOTION_RANGE and _camera.is_position_in_frustum(Vector3(spot.position.x, base_y, spot.position.z)):
 			spot.marker.position.y = base_y + sin(_time * 2.4 + spot.position.x) * 0.07
 			spot.marker.rotation_degrees.y += 60.0 * delta
@@ -1643,6 +1742,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _interact(spot: ZoneSpot) -> void:
 	Audio.sfx(&"ui_select")
+	_talk_key = ""
+	if talk_bubbles != null and talk_bubbles.keys().has(talk_key(spot)):
+		_talk_key = talk_key(spot)
+		Session.record_talk(_talk_key, [] as Array[String])
 	match spot.kind:
 		"quest_npc":
 			_talk_quest_npc(str(spot.data["npc"]), str(spot.data["npc_name"]), str(spot.data["speaker"]), Callable(), str(spot.data.get("npc_id", "")))
@@ -1799,6 +1902,9 @@ func _face_npc(id: String) -> void:
 
 ## `speaker_npc_id`: the list NPC (`NpcRegistry`) whose portrait shows; empty looks the speaker label up by name.
 func _say(speaker: String, lines: Array[String], then: Callable = Callable(), speaker_npc_id: String = "") -> void:
+	if _talk_key != "":
+		Session.record_talk(_talk_key, lines)  # Nov 28 (Part A.2): what the NPC said is heard (their bubble dims once all of it is)
+		_talk_key = ""
 	dialogue.start(speaker, lines, speaker_npc_id)
 	if then.is_valid():
 		dialogue.finished.connect(then, CONNECT_ONE_SHOT)

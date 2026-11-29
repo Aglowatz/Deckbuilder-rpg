@@ -15,3 +15,9 @@ var marker: Node3D
 var plate: Label3D
 ## Metres above the ground the marker and plate hover at (a painted NPC's height); 0 = the default for the kind of spot.
 var label_height: float = 0.0
+## Nov 28 (Part A.1): the figure or object this spot belongs to (an NPC beside their talk spot, a chest); markers and labels hang over it
+## (`MarkerAnchor`), not over the spot where the player stands. Null: the marker stays over the spot (a door, an exit).
+var figure: Node3D
+## Nov 28 (Part A.1): the top centre of the object this spot stands for (the Hearty Meal's table, the Soup Fountain), found after the scene
+## is built (`MarkerAnchor.object_top`); Vector3.INF for a person, a door, or nothing found.
+var object_top: Vector3 = Vector3.INF

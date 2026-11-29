@@ -63,6 +63,8 @@ var grandfathered_cards: Dictionary = {}
 var new_cards: Dictionary = {}
 ## Secret ids found (chests, hidden vendors...) - used by Condition.SECRET_FOUND.
 var found_secrets: Array[String] = []
+## Nov 28 (Part A.2): what each NPC has said to the player (`TalkMemory`): npc key -> {"lines": [line hashes], "stamp": progress stamp}.
+var talk_heard: Dictionary = {}
 ## Part B: quest state (active/completed + counter baselines) and named progress counters
 ## (zone enemies beaten, minigames won...) that Condition.COUNTER reads.
 var quest_log: QuestLog = QuestLog.new()
@@ -180,6 +182,7 @@ func new_game() -> void:
 	grandfathered_cards = {}
 	new_cards = {}
 	found_secrets = []
+	talk_heard = {}
 	quest_log.reset()
 	counters = {}
 	draft = null
@@ -586,6 +589,20 @@ func _grandfather_owned_cards() -> void:
 	for card: CardData in profile.owned_cards:
 		if CardAvailability.is_enemy_only(card) and not grandfathered_cards.has(card.id):
 			grandfathered_cards[card.id] = true
+
+
+## Nov 28 (Part A.2): the story progress talks are remembered against (`TalkMemory.stamp`).
+func talk_stamp() -> int:
+	return TalkMemory.stamp(profile.zones_freed if profile != null else 0, flag(&"primm_defeated"))
+
+
+## Nov 28 (Part A.2): `key` (an NPC's talk key) just said `lines` ([] when the scene cannot list them) - saved with the game.
+func record_talk(key: String, lines: Array[String]) -> void:
+	TalkMemory.record(talk_heard, key, lines, talk_stamp())
+
+
+func talk_state(key: String, preview: Array[String]) -> TalkMemory.State:
+	return TalkMemory.state(talk_heard, key, preview, talk_stamp())
 
 
 func found_secret(id: String) -> bool:
@@ -1331,6 +1348,7 @@ func to_dict() -> Dictionary:
 		"grandfathered_cards": grandfathered_cards.keys(),
 		"new_cards": new_cards.keys(),
 		"found_secrets": found_secrets,
+		"talk_heard": talk_heard,
 		"seen_triggers": seen_triggers.keys(),
 		"dungeon_fog": dungeon_fog,
 		"completed_quests": completed_quests,
@@ -1462,6 +1480,7 @@ func from_dict(data: Dictionary) -> bool:
 	for id: Variant in data.get("new_cards", []) as Array:
 		new_cards[str(id)] = true
 	found_secrets.assign(data.get("found_secrets", []) as Array)
+	talk_heard = TalkMemory.from_save(data.get("talk_heard", {}))
 	seen_triggers = {}
 	for ref: Variant in data.get("seen_triggers", []) as Array:
 		seen_triggers[str(ref)] = true

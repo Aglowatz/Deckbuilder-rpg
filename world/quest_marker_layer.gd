@@ -119,6 +119,7 @@ func _process(delta: float) -> void:
 	var lens: Camera3D = get_viewport().get_camera_3d() if get_viewport() != null else null
 	for node: Variant in _mark_nodes.values():
 		var sprite: Sprite3D = node as Sprite3D
+		_follow_figure(sprite)
 		sprite.position.y = float(sprite.get_meta(&"base_y")) + bob
 		if lens != null:
 			sprite.scale = Vector3.ONE * near_scale(lens.global_position.distance_to(sprite.global_position))
@@ -464,11 +465,38 @@ func _make_mark(mark: String, where: Dictionary) -> Sprite3D:
 	sprite.render_priority = 4
 	sprite.set_meta(&"mark", mark)
 	sprite.set_meta(StyleToon.META_NO_TOON, true)
-	var base: Vector3 = where["pos"] as Vector3 + Vector3(0, float(where.get("top", 2.0)) + LIFT, 0)
+	var base: Vector3 = where["pos"] as Vector3 + Vector3(0, float(where.get("top", 2.0)) + mark_lift(sprite), 0)
 	sprite.position = base
 	sprite.set_meta(&"base_y", base.y)
+	var figure: Node3D = where.get("figure") as Node3D
+	if figure != null:
+		sprite.set_meta(&"figure", figure)
 	add_child(sprite)
 	return sprite
+
+
+## Nov 28 (Part A.1): metres from the marker point (just above the head) to the mark's centre: half the icon's height, so its lower edge sits
+## on the head instead of its middle (LIFT stays the floor for the old fixed-height spots).
+static func mark_lift(sprite: Sprite3D) -> float:
+	if sprite == null or sprite.texture == null:
+		return LIFT
+	return maxf(0.3, float(sprite.texture.get_height()) * sprite.pixel_size * 0.5 + 0.05)
+
+
+## A mark over a figure keeps over it (a strolling NPC walks; a figure's head height changes with a hat).
+func _follow_figure(sprite: Sprite3D) -> void:
+	if not sprite.has_meta(&"figure"):
+		return
+	var held: Variant = sprite.get_meta(&"figure")
+	if not is_instance_valid(held):
+		return
+	var figure: Node3D = held as Node3D
+	if figure == null or not figure.is_inside_tree():
+		return
+	var head: Vector3 = MarkerAnchor.head(figure)
+	sprite.position.x = head.x
+	sprite.position.z = head.z
+	sprite.set_meta(&"base_y", head.y + MarkerAnchor.GAP + mark_lift(sprite))
 
 
 func _place_goal(chevron: Node3D, ring: MeshInstance3D, where: Dictionary) -> void:
@@ -551,6 +579,17 @@ static func resolve_in(spot_list: Array, spot_id: String) -> Dictionary:
 		if item == null or str(item.get("id")) != spot_id:
 			continue
 		var pos: Vector3 = item.get("position") as Vector3
+		# Nov 28 (Part A.1): a spot that belongs to a figure (the NPC beside their talk spot) marks the figure: centred over it, just above the
+		# top of its visible art. "figure" lets the layer follow a figure that moves (a strolling NPC).
+		var figure: Node3D = item.get("figure") as Node3D if "figure" in item else null
+		if figure != null and is_instance_valid(figure) and figure.is_inside_tree():
+			var feet: Vector3 = MarkerAnchor.feet(figure)
+			var head: Vector3 = MarkerAnchor.head(figure)
+			return {"pos": feet, "top": maxf(0.4, head.y - feet.y + MarkerAnchor.GAP), "title": str(item.get("title")) if "title" in item else "", "figure": figure}
+		var object_top: Vector3 = item.get("object_top") as Vector3 if "object_top" in item else Vector3.INF
+		if object_top != Vector3.INF:
+			# Nov 28 (Part A.1): an object spot marks the object itself (its top centre), not the ground in front of it
+			return {"pos": Vector3(object_top.x, pos.y, object_top.z), "top": maxf(0.4, object_top.y - pos.y + MarkerAnchor.GAP), "title": str(item.get("title")) if "title" in item else ""}
 		var marker: Node3D = item.get("marker") as Node3D
 		var top: float = (marker.position.y - pos.y) if marker != null else 2.0
 		# Fix pass Nov 7 (item 2, C1b F4): a door's goal marker hangs at the door (it floated up on the roof and hid behind it); a person's

@@ -107,6 +107,21 @@ func _legend() -> Control:
 		turn_row.add_child(turn_badge)
 		turn_row.add_child(UIKit.label("Quest ready to hand in", &"", 22))
 		column.add_child(turn_row)
+	# Nov 28 (Part A.2): the talk bubble over people with no quest (seen in the world only, when near them)
+	var talk_row: HBoxContainer = UIKit.hbox(12)
+	talk_row.name = "TalkLegendRow"
+	var talk_icon: TextureRect = TextureRect.new()
+	talk_icon.texture = TalkBubbles.bubble_texture()
+	talk_icon.custom_minimum_size = Vector2(34, 34)
+	talk_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	talk_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	talk_row.add_child(talk_icon)
+	var talk_text: Label = UIKit.label("Someone to talk to (bright: something new to say)", &"", 22)
+	talk_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	talk_text.custom_minimum_size = Vector2(300, 0)
+	talk_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	talk_row.add_child(talk_text)
+	column.add_child(talk_row)
 	# Mid-game critic #11 (Oct 31 - Nov 1): the list names every place, walked to or not (the fog hides the ground, not the directory).
 	# Fable pass Nov 10 (Part 1.1): every active quest's goal comes first ("Goal - Mend the Meatloaf: Sea Salt Crystals"), then the places.
 	var places: Array[MapPoi] = where_to_entries(_pois)
