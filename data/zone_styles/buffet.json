@@ -1,8 +1,8 @@
 {
-	"_about": "The Endless Buffet (Gourmand). Warm dinner-time evening, frosting, biscuit, copper and oven brick. Material swaps point the shared kit at the zone kit (data/art/zone_kits/buffet.json, imported by tools/import_zone_kit.sh buffet); the zone art is painted in the palette and is not tinted.",
+	"_about": "The Endless Buffet (Gourmand). Bright and cheerful (Nov 28; it was a warm dinner-time evening that read brown), frosting, biscuit, copper and oven brick. Material swaps point the shared kit at the zone kit (data/art/zone_kits/buffet.json, imported by tools/import_zone_kit.sh buffet); the zone art is painted in the palette and is not tinted.",
 	"area": "buffet",
 	"name": "The Endless Buffet (Gourmand)",
-	"time_of_day": "Warm dinner-time evening; candle and oven glow, steam",
+	"time_of_day": "Bright party afternoon: clear warm light, candy colours, steam and sparkle (Nov 28: the brown dinner-time cast lifted at the owner's request)",
 	"palette": [
 		"#F4D8B0",
 		"#E07A5F",
@@ -12,34 +12,34 @@
 		"#7A4A2A"
 	],
 	"light": {
-		"key_color": "#ffd9ad",
-		"key_energy": 0.7,
-		"key_pitch": -34,
+		"key_color": "#fff5e6",
+		"key_energy": 1.0,
+		"key_pitch": -46,
 		"key_yaw": 125,
-		"ambient_color": "#c9b4d2",
-		"ambient_energy": 0.56,
-		"shadow_opacity": 0.62
+		"ambient_color": "#e9e2f6",
+		"ambient_energy": 0.8,
+		"shadow_opacity": 0.5
 	},
 	"fog": {
-		"color": "#f4d2b0",
-		"density": 0.0024
+		"color": "#fdf1f5",
+		"density": 0.0014
 	},
 	"grade": {
-		"warmth": 0,
-		"saturation": 1.1,
-		"contrast": 1.14,
-		"post_saturation": 1.04,
+		"warmth": -0.02,
+		"saturation": 1.22,
+		"contrast": 1.06,
+		"post_saturation": 1.16,
 		"tonemap": "agx",
-		"exposure": 0.93,
-		"post_contrast": 1.08,
-		"shadow_tint": "#e4d8ee",
-		"highlight_tint": "#fff0dc"
+		"exposure": 1.08,
+		"post_contrast": 1.03,
+		"shadow_tint": "#e6e8ff",
+		"highlight_tint": "#ffffff"
 	},
 	"bloom": {
-		"intensity": 0.5,
-		"threshold": 1.05
+		"intensity": 0.42,
+		"threshold": 1.1
 	},
-	"vignette": 0.3,
+	"vignette": 0.2,
 	"material_swaps": {
 		"ENV-WALL-TIMBER": "BUFF-WALL-BISCUIT",
 		"ENV-WALL-TIMBER-WARM": "BUFF-WALL-BISCUIT",
@@ -73,10 +73,10 @@
 	"tint_strength": 0.7,
 	"tints": {
 		"wall": "#F6B8C4",
-		"trim": "#C98B3A",
-		"roof": "#C98B3A",
-		"ground": "#F4D8B0",
-		"prop": "#E07A5F",
-		"tree": "#6B8E3D"
+		"trim": "#EDB25E",
+		"roof": "#E9A24C",
+		"ground": "#FBEBD6",
+		"prop": "#F48A6E",
+		"tree": "#7DBA48"
 	}
 }

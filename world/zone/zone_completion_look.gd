@@ -13,7 +13,7 @@ const FREED_TINT: Color = Color(1.0, 0.94, 0.78)
 
 ## Applies the state ("freed" or "oppressed") of `zone_def` to every environment and light under `scene`.
 static func apply(scene: Node, zone_def: ZoneDef, freed: bool) -> void:
-	var settings: Dictionary = FREED if freed else OPPRESSED
+	var settings: Dictionary = FREED if freed else oppressed_settings(zone_def.gloom_strength)
 	var tint: Color = FREED_TINT if freed else zone_def.gloom_tint
 	for node: Node in _all_nodes(scene):
 		if node is WorldEnvironment:
@@ -22,6 +22,16 @@ static func apply(scene: Node, zone_def: ZoneDef, freed: bool) -> void:
 			_grade_light(node as Light3D, settings, tint, 1.0)
 		elif node is OmniLight3D or node is SpotLight3D:
 			_grade_light(node as Light3D, settings, tint, 0.5)
+
+
+## Nov 28 (Part B.1): the oppressed settings at `strength` (1 = OPPRESSED, 0 = no change at all): each factor eased toward 1, the tint toward 0.
+static func oppressed_settings(strength: float) -> Dictionary:
+	var amount: float = clampf(strength, 0.0, 1.0)
+	var result: Dictionary = {}
+	for key: String in OPPRESSED.keys():
+		var neutral: float = 0.0 if key == "tint" else 1.0
+		result[key] = lerpf(neutral, float(OPPRESSED[key]), amount)
+	return result
 
 
 ## A short summary of the grading (used by tests and logs).

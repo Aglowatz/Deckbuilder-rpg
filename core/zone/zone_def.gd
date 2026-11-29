@@ -87,6 +87,9 @@ var quest_npc_names: Array[String] = []
 var ruler_name: String = ""
 var ruler_tint: Color = Color(0.55, 0.1, 0.1)
 var gloom_tint: Color = Color(0.5, 0.5, 0.55)
+## Nov 28 (Part B.1): how strongly the oppressed look (dimmer, greyer, the gloom tint) holds this zone before it is freed: 1 = full, 0 = none.
+## The Endless Buffet's owner-requested bright look keeps a light touch of it.
+var gloom_strength: float = 1.0
 ## The hub anchor the ruler's props and the freed NPCs are placed around, and their offsets from it.
 var hub_anchor: String = "hub"
 var statue_offset: Vector3 = Vector3(-9.0, 0.0, 3.0)

@@ -167,11 +167,12 @@ static func _build_preset(id: StringName) -> ZonePreset:
 			p.wind = 1.5
 			p.particles = [{"kind": "petals", "color": Color("ff9ac8"), "amount": 32}, {"kind": "sparkles", "color": Color(1.0, 1.0, 0.8, 1.0), "amount": 26}]
 		BUFFET:
-			p.with_id(id, "Endless Buffet: warm, saturated, appetizing")
-			p.sky_top = Color("d86a4a")
-			p.sky_horizon = Color("ffc070")
-			p.ground_horizon = Color("f0a860")
-			p.ground_bottom = Color("8a4a3a")
+			# Nov 28 (Part B.1, the owner): bright, fun, alive - the brown dinner-time cast lifted: a candy-blue sky, clear whites, saturated food colours
+			p.with_id(id, "Endless Buffet: bright, candy-coloured, appetizing")
+			p.sky_top = Color("5cb2ec")
+			p.sky_horizon = Color("ffe8f2")
+			p.ground_horizon = Color("ffe2d4")
+			p.ground_bottom = Color("b07a5a")
 			p.sun_color = Color("ffc878")
 			p.sun_energy = 0.72
 			p.sun_pitch = -40.0
@@ -184,12 +185,12 @@ static func _build_preset(id: StringName) -> ZonePreset:
 			p.volumetric_color = Color("ffd29a")
 			p.saturation = 1.08
 			p.contrast = 1.14
-			p.ground_sat = 0.82
+			p.ground_sat = 0.95
 			p.exposure = 0.5
 			p.glow_intensity = 0.2
 			p.outline_color = Color("5a1a2a")
-			p.rim_color = Color("ffe8b0")
-			p.highlight = Vector3(1.08, 1.02, 0.9)
+			p.rim_color = Color("fff4dc")
+			p.highlight = Vector3(1.04, 1.03, 1.0)
 			p.particles = [{"kind": "steam", "color": Color(1.0, 0.95, 0.85, 0.5), "amount": 20}, {"kind": "sparkles", "color": Color(1.0, 0.9, 0.5, 1.0), "amount": 18}]
 		HEAP:
 			p.with_id(id, "Verdant Dump: earthy, rust, golden hour")

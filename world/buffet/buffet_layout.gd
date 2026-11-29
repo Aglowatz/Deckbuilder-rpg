@@ -666,7 +666,8 @@ func _features() -> void:
 	_prop("dispenser", 65.0, 67.5, 200.0, 1.0, 0.8)
 	_prop("broken_golem", 36.0, 68.0, 20.0, 1.0, 1.3)
 	# (the west wing stands west of the salt flat: the sea-salt pickup and the bank leave no room for a wall and a table beside the road, BF-17)
-	_prop("hall_wing", 30.0, 51.0, 0.0, 1.0, 0.0, 0)
+	# Nov 28 (Part B.4, the overlap probe): the west wing is 1.5 m shorter at its west end (its wall stood over the west raft's landing stage)
+	_prop("hall_wing", 31.0, 51.0, 0.0, 1.0, 0.0, 0)
 	_prop("hall_wing", 60.0, 51.0, 0.0, 1.0, 0.0, 1)
 	# Broccoli Forest: the hollowed bread loaf with the quiz master, a second loaf hiding a chest.
 	_prop("gazebo", 19.0, 59.2, 0.0, 1.0, 2.2)
@@ -682,7 +683,10 @@ func _features() -> void:
 	# The three gated districts (Part C): a cottage in the cake square facing the bank road, the bakery at the cheese end, an oven-brick kitchen house at the
 	# pancake end (the show kitchen's terrace is too full for a house: the cookie dispenser, the candy chest, the lever and the saffron leave no 8 m, BF-17).
 	_prop("building", 58.1, 26.0, 0.0, 1.0, 2.5, 2)
-	_prop("building", 30.6, 25.5, 0.0, 1.0, 3.0, 0)
+	# Nov 28 (Part B.4, the owner's screenshot): the bakery stood at (30.6, 25.5), 3.4 m inside the Cake Cathedral's tower. Nowhere near the
+	# cathedral keeps every rule (off the routes, clear of the chests, the anchors, the landmarks and the other houses) and also reads apart
+	# from the plaza's camera, so it moves to the Gravy Bank's west end, facing the river: a riverside bakery 24 m from the cathedral
+	_prop("building", 13.5, 42.0, 0.0, 1.0, 3.0, 0)
 	_prop("building", 90.5, 23.0, -90.0, 1.0, 3.0, 1)
 	# (the Walk-In Freezer stand-in and the taped kitchen door are gone: the Omakase Pavilion and the Test Kitchen hero models stand there, Part A)
 	# Cheddar Cliffs: wheels of cheese.

@@ -120,7 +120,10 @@ static func build_def() -> ZoneDef:
 	# the unpaved pocket west of the Hearty Meal.
 	def.banner_offsets = [Vector3(-4.5, 0.0, -7.7), Vector3(4.3, 0.0, -7.7)] as Array[Vector3]
 	def.statue_offset = Vector3(-14.0, 0.0, -1.5)
-	def.gloom_tint = Color(0.62, 0.68, 0.38)
+	# Nov 28 (Part B.1, the owner): the olive-brown gloom (0.62, 0.68, 0.38) at full strength was the zone's brown cast; the Chef's hold now
+	# reads as a faint stale lavender over a bright, cheerful zone
+	def.gloom_tint = Color(0.9, 0.86, 0.98)
+	def.gloom_strength = 0.3
 	def.freed_npcs = [
 		{"id": "grandchef", "npc_id": "NPC-ESCOFFINA", "model": "Knight", "offset": Vector3(0.0, 0.0, 7.0), "yaw": 180.0, "tint": Color(1.0, 0.95, 0.9), "scale": 1.2, "name": "The Grand Chef", "speaker": "The Grand Chef"},
 		{"id": "escoffina", "npc_id": "NPC-DOPPEL", "model": "Rogue_Hooded", "offset": Vector3(2.4, 0.0, 6.2), "yaw": 200.0, "tint": Color(1.1, 1.05, 0.95), "scale": 1.15, "name": "Escoffina", "speaker": "Escoffina"},

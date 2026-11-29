@@ -426,6 +426,7 @@ static func exit_arch(_story: ZoneStoryText) -> Node3D:
 	var root: Node3D = Node3D.new()
 	for side: float in [-1.0, 1.0]:
 		var post: Node3D = BuffetModels.food("utensil-fork")
+		BuffetSilver.polish(post)  # Nov 28 (Part B.2)
 		root.add_child(post)
 		post.rotation_degrees = Vector3(0, 90, 90)
 		post.scale = Vector3.ONE * 8.0

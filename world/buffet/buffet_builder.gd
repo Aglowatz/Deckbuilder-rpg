@@ -59,6 +59,7 @@ func build(parent: Node3D) -> void:
 	_build_pads()
 	LoadTiming.detail("buffet: _build_pads")
 	_build_props()
+	silver_twinkles = BuffetSilver.build_twinkles(root, silver_points)
 	LoadTiming.detail("buffet: _build_props")
 	_build_gates()
 	LoadTiming.detail("buffet: _build_gates")
@@ -166,10 +167,38 @@ func platform_under(pos: Vector3, margin: float = 0.0) -> Dictionary:
 	return {}
 
 
+## Nov 28 (Part B.3): the lazy susan's walking height (the top of its platter) and the lip that ramps the banks up to it. The disc (4.3 m)
+## overlaps the river banks (the river is 3.4 m wide each side of its line): on the overlap the hero stood on the sloping bank, a hand and more
+## under the platter, and over the gravy at 0 - so they dipped stepping on and off, and bobbed as the bank passed under the turning disc.
+## Now the whole disc is one flat height, and the last SUSAN_LIP metres of bank round it rise gently to meet it.
+const SUSAN_TOP: float = 0.1
+const SUSAN_LIP: float = 1.6
+
+
 func height_at(pos: Vector3) -> float:
+	var susan_height: float = susan_height_at(pos)
+	if susan_height > -INF:
+		return susan_height
 	if layout.surface_at(pos.x, pos.z) == BuffetLayout.Surface.SOUP and not platform_under(pos).is_empty():
 		return 0.0
 	return layout.ground_height(pos.x, pos.z)
+
+
+## The height of the lazy susan or its lip at `pos` (-INF when neither is there): its top on the disc, a smooth ramp from the bank up to it.
+func susan_height_at(pos: Vector3) -> float:
+	for susan: BuffetLayout.Susan in layout.susans:
+		var distance: float = susan.center.distance_to(Vector2(pos.x, pos.z))
+		if distance > susan.radius + SUSAN_LIP or distance <= BuffetLayout.SUSAN_PILLAR - 0.2:
+			continue
+		if distance <= susan.radius:
+			return SUSAN_TOP
+		var surface: BuffetLayout.Surface = layout.surface_at(pos.x, pos.z)
+		if surface == BuffetLayout.Surface.SOUP:
+			continue  # off the disc over the gravy: the hero falls in
+		var ground: float = layout.ground_height(pos.x, pos.z)
+		var t: float = smoothstep(0.0, 1.0, (distance - susan.radius) / SUSAN_LIP)
+		return lerpf(maxf(ground, SUSAN_TOP), ground, t) if ground < SUSAN_TOP else ground
+	return -INF
 
 
 ## True when (x, z) is in the soup with nothing to stand on: the player falls in.
@@ -675,6 +704,49 @@ func _build_platforms() -> void:
 		root.add_child(node)
 		node.position = Vector3(susan.center.x, 0.0, susan.center.y)
 		susan_nodes.append(node)
+		root.add_child(_susan_lip(susan))
+
+
+## Nov 28 (Part B.3): the biscuit lip round the lazy susan where it meets the banks - its surface IS the walking height (`susan_height_at`),
+## so the hero walks up a gentle ramp onto the platter and down off it, never into the bank. Over the gravy there is no lip.
+func _susan_lip(susan: BuffetLayout.Susan) -> MeshInstance3D:
+	var segments: int = 72
+	var rings: int = 6
+	var tool: SurfaceTool = SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var grid: Array = []
+	for ring: int in range(rings + 1):
+		var radius: float = susan.radius - 0.08 + (SUSAN_LIP + 0.1) * float(ring) / float(rings)
+		var row: Array[Vector3] = []
+		for seg: int in range(segments):
+			var angle: float = TAU * float(seg) / float(segments)
+			var at: Vector3 = Vector3(susan.center.x + cos(angle) * radius, 0.0, susan.center.y + sin(angle) * radius)
+			var land: bool = layout.surface_at(at.x, at.z) != BuffetLayout.Surface.SOUP
+			at.y = (susan_height_at(at) if ring > 0 else SUSAN_TOP) if land else BuffetLayout.SOUP_LEVEL - 0.3
+			if ring > 0 and land and susan_height_at(at) == -INF:
+				at.y = layout.ground_height(at.x, at.z)
+			at.y += 0.015
+			row.append(at)
+		grid.append(row)
+	for ring: int in range(rings):
+		for seg: int in range(segments):
+			var a: Vector3 = (grid[ring] as Array[Vector3])[seg]
+			var b: Vector3 = (grid[ring] as Array[Vector3])[(seg + 1) % segments]
+			var c: Vector3 = (grid[ring + 1] as Array[Vector3])[seg]
+			var d: Vector3 = (grid[ring + 1] as Array[Vector3])[(seg + 1) % segments]
+			if a.y < BuffetLayout.SOUP_LEVEL and b.y < BuffetLayout.SOUP_LEVEL:
+				continue  # over the gravy
+			for v: Vector3 in [a, c, b, b, c, d]:
+				tool.set_normal(Vector3.UP)
+				tool.add_vertex(v)
+	var lip: MeshInstance3D = MeshInstance3D.new()
+	lip.name = "SusanLip_%s" % susan.id
+	lip.mesh = tool.commit()
+	var lip_material: StandardMaterial3D = (M.flat(M.TOAST.lightened(0.12)) as StandardMaterial3D).duplicate() as StandardMaterial3D
+	lip_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	lip.material_override = lip_material
+	lip.set_meta(&"no_range_cull", true)
+	return lip
 
 
 func _build_pads() -> void:
@@ -770,7 +842,7 @@ func _place_feature(prop: BuffetLayout.Prop, pos: Vector3) -> void:
 			_add_circles(node, pos, prop.yaw)
 			_add_rosettes(node, pos, prop.yaw, prop.variant)
 		"hall_wing":
-			node = BuffetLandmarks.hall_wing(11.0, prop.variant)
+			node = BuffetLandmarks.hall_wing(HALL_WING_WIDTHS[prop.variant % HALL_WING_WIDTHS.size()], prop.variant)
 			_add_circles(node, pos, prop.yaw)
 			_add_steam(node, pos, prop.yaw)
 		"fountain":
@@ -840,10 +912,24 @@ func _place_feature(prop: BuffetLayout.Prop, pos: Vector3) -> void:
 	root.add_child(node)
 	node.position = pos
 	node.rotation_degrees.y = prop.yaw
+	if prop.kind in SILVERWARE:
+		# Nov 28 (Part B.2): polished silver with a twinkle now and then (one shared MultiMesh, built at the end of `_build_props`)
+		BuffetSilver.polish(node)
+		silver_points.append(BuffetSilver.twinkle_point(node))
 	if node.scale == Vector3.ONE and prop.model_scale != 1.0 and prop.kind in ["layer_cake", "cheese_wheel", "sundae"]:
 		node.scale = Vector3.ONE * prop.model_scale
 	elif prop.kind == "cheese_wheel" or prop.kind == "layer_cake":
 		node.scale = Vector3.ONE * prop.model_scale
+
+
+## Nov 28 (Part B.4): the Dining Hall's two wings, west and east (the west one 9.5 m, clear of the west raft's landing stage).
+const HALL_WING_WIDTHS: Array[float] = [9.5, 11.0]
+
+
+## Nov 28 (Part B.2): the props that are giant silverware, and where their twinkles sit (the shared twinkle MultiMesh, `silver_twinkles`).
+const SILVERWARE: Array[String] = ["fork", "spoon", "knife", "fence_fork"]
+var silver_points: Array[Vector3] = []
+var silver_twinkles: MultiMeshInstance3D
 
 
 func _standing_cutlery(model: String, model_scale: float) -> Node3D:

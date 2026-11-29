@@ -381,30 +381,30 @@
 		}
 	},
 	"buffet": {
-		"title": "Endless Buffet: warm, saturated, appetising",
+		"title": "Endless Buffet: bright, candy-coloured, appetising (Nov 28)",
 		"look": {
 			"green_calm": 0,
 			"red_calm": 0,
-			"fog_color": "f4d2b0",
-			"fog_density": 0.004,
-			"warmth": 0.06,
-			"saturation": 0.9,
-			"vignette": 0.3,
-			"bloom": 0.45,
-			"bloom_threshold": 1.05
+			"fog_color": "fdf1f5",
+			"fog_density": 0.0022,
+			"warmth": -0.02,
+			"saturation": 1.0,
+			"vignette": 0.2,
+			"bloom": 0.4,
+			"bloom_threshold": 1.1
 		},
 		"sky": {
-			"horizon": "ffd8a0",
-			"gold": "ffb870",
-			"mid": "f4a07a",
-			"zenith": "d86a4a",
-			"sun": "ffc878",
-			"sun_glow": 0.9,
+			"horizon": "ffe8f2",
+			"gold": "ffd9b0",
+			"mid": "a9d9f5",
+			"zenith": "5cb2ec",
+			"sun": "fff3dc",
+			"sun_glow": 0.7,
 			"cloud_opacity": 0.9,
 			"cloud_shadow": 0,
-			"cloud_tint": "ffd0b0",
+			"cloud_tint": "fff6fb",
 			"panorama": "BUFF-SKY-DINNER",
-			"panorama_mix": 0.82,
+			"panorama_mix": 0.3,
 			"panorama_stretch": 1.25
 		},
 		"scenery": {
@@ -412,14 +412,14 @@
 			"shore": false,
 			"rings": true,
 			"landmarks": false,
-			"tint": "ffd8c0",
-			"cool": "d89aa8",
+			"tint": "fff1e8",
+			"cool": "c9b8ea",
 			"haze_scale": 1,
 			"cool_scale": 0.8,
 			"brightness": 1,
 			"water_tint": "e8a888",
 			"apron": {
-				"color": "8a4a24",
+				"color": "b27c4c",
 				"y": -3
 			},
 			"kit_cards": [
@@ -456,13 +456,13 @@
 				1,
 				4
 			],
-			"tint": "ffe8c0"
+			"tint": "f3ffe2"
 		},
 		"ambient": {
 			"enabled": true,
 			"shafts": false,
 			"motes": 80,
-			"mote_color": "ffe0a0",
+			"mote_color": "fff6e6",
 			"leaves": false,
 			"birds": false
 		}

@@ -52,6 +52,7 @@ static func build(parent: Node3D, builder: BuffetBuilder, quality: int) -> Buffe
 	for pos: Variant in builder.layout.chests.values():
 		dressing._chests.append(pos as Vector3)
 	dressing._kit_clusters()
+	BuffetSilver.build_twinkles(dressing.root, dressing._cutlery_glints, 29)
 	dressing._tasting_stands()
 	if quality > 0:
 		dressing._decals()
@@ -91,6 +92,10 @@ func _at(anchor: String, offset: Vector2) -> Vector3:
 	return _builder.anchor(anchor) + Vector3(offset.x, 0.0, offset.y)
 
 
+## Nov 28 (Part B.2): where the painted cutlery cards twinkle (one small MultiMesh, built after the clusters).
+var _cutlery_glints: Array[Vector3] = []
+
+
 func _kit_clusters() -> void:
 	var index: int = 0
 	for entry: Array in KIT_CLUSTERS:
@@ -110,6 +115,10 @@ func _kit_clusters() -> void:
 		cluster.name = "Cluster_%s_%d" % [str(entry[0]), index]
 		root.add_child(cluster)
 		cluster.position = pos
+		if str(entry[0]) == "cutlery_marker":
+			# Nov 28 (Part B.2): the painted giant fork and spoon get the silverware's twinkle (two glints, near the tops of the fork and the spoon)
+			_cutlery_glints.append(pos + Vector3(-0.35, 3.0, 0.05))
+			_cutlery_glints.append(pos + Vector3(0.35, 2.7, 0.05))
 		cluster.rotation_degrees.y = float(entry[3])
 		_placed.append(Vector2(pos.x, pos.z))
 		var basis: Basis = Basis(Vector3.UP, deg_to_rad(float(entry[3])))
