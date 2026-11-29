@@ -85,3 +85,31 @@ func test_a_stored_subtree_comes_back_with_its_children_and_metadata() -> void:
 	assert_not_null(child.mesh)
 	first.free()
 	second.free()
+
+
+## Nov 29 (Part C.2): plain results are stored Zstandard-compressed (the baked geometry was 37.6 MB of the exported pack), and a plain
+## file written by an older run still reads.
+func test_plain_data_is_stored_compressed_and_an_old_plain_file_still_reads() -> void:
+	var key: String = _key("packed")
+	var big: PackedFloat32Array = PackedFloat32Array()
+	big.resize(60000)
+	for index: int in range(big.size()):
+		big[index] = float(index % 50) * 0.25
+	BuildCache.fetch(key, func() -> Variant: return {"t": big})
+	var path: String = "%s/%s.bin" % [BuildCache.dev_dir(), key]
+	assert_true(FileAccess.file_exists(path))
+	var stored: FileAccess = FileAccess.open(path, FileAccess.READ)
+	var on_disk: int = stored.get_length()
+	stored.close()
+	assert_lt(on_disk, big.size() * 4 / 4, "a quarter of its raw size or less on disk (%d bytes for %d of data)" % [on_disk, big.size() * 4])
+	BuildCache._written.erase(key)
+	var back: Variant = BuildCache.fetch(key, func() -> Variant: return {"t": PackedFloat32Array()})
+	assert_eq(((back as Dictionary)["t"] as PackedFloat32Array).size(), big.size(), "read back whole")
+	assert_eq(((back as Dictionary)["t"] as PackedFloat32Array)[49], 12.25)
+	# an uncompressed file, as every build before today wrote it
+	var old_key: String = _key("plain")
+	var old: FileAccess = FileAccess.open("%s/%s.bin" % [BuildCache.dev_dir(), old_key], FileAccess.WRITE)
+	old.store_var({"n": 41}, false)
+	old.close()
+	var read: Variant = BuildCache.fetch(old_key, func() -> Variant: return {"n": -1})
+	assert_eq(int((read as Dictionary)["n"]), 41, "the old plain file is read, not rebuilt")

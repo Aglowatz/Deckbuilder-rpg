@@ -135,7 +135,18 @@ static func _read(safe_key: String) -> Variant:
 				if res != null:
 					return res
 			else:
-				var file: FileAccess = FileAccess.open(path, FileAccess.READ)
+				# Nov 29 (Part C.2): results are written Zstandard-compressed (the baked geometry was 37.6 MB of the pack and packs to
+				# about 5 MB); a plain file from an older run still reads
+				var file: FileAccess = FileAccess.open_compressed(path, FileAccess.READ, FileAccess.COMPRESSION_ZSTD)
+				if file == null:
+					file = FileAccess.open(path, FileAccess.READ)
+					# a compressed file that would not open as one is never read as plain data: the area builds live instead
+					if file != null and file.get_length() >= 4 and file.get_buffer(4).get_string_from_ascii() == "GCPF":
+						file.close()
+						push_warning("BuildCache: %s is compressed and could not be opened" % path)
+						continue
+					if file != null:
+						file.seek(0)
 				if file != null:
 					var value: Variant = file.get_var(false)
 					file.close()
@@ -180,7 +191,7 @@ static func _write(safe_key: String, value: Variant) -> void:
 		if error != OK:
 			push_warning("BuildCache: could not save %s (%d)" % [safe_key, error])
 		return
-	var file: FileAccess = FileAccess.open("%s/%s.bin" % [base, safe_key], FileAccess.WRITE)
+	var file: FileAccess = FileAccess.open_compressed("%s/%s.bin" % [base, safe_key], FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
 	if file == null:
 		return
 	file.store_var(value, false)

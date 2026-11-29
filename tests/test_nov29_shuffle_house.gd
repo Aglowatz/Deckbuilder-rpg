@@ -266,3 +266,21 @@ func test_the_panel_says_how_hal_picks() -> void:
 	assert_true(EncounterModifiers.problems().is_empty(), "the rules load cleanly: %s" % str(EncounterModifiers.problems()))
 	var hint: String = DeckPuzzles.hint("deckpuzzle_all_in")
 	assert_false(hint.to_lower().contains("crowded") or hint.to_lower().contains("full table"), "the hint no longer points at the fold")
+
+
+# ---- Part C.1: the Mutant Bee token shows bees --------------------------------------------------------------------------------------
+
+
+func test_the_mutant_bee_token_wears_the_hives_own_picture() -> void:
+	var found: bool = false
+	for trigger: EncounterScripts.Trigger in EncounterScripts.triggers("Hive of Mutant Bees"):
+		for effect: Dictionary in trigger.effects:
+			if str(effect.get("kind", "")) != "summon":
+				continue
+			found = true
+			var token: CardData = EncounterModifiers._token_of(effect, "Hive of Mutant Bees")
+			assert_eq(token.display_name, "Mutant Bee")
+			assert_eq(token.art_override, "res://assets/art/bestiary/BST-HIVE-OF-MUTANT-BEES.webp", "bees, not the Sporeling's mushroom")
+			assert_true(ResourceLoader.exists(token.art_override), "the picture is in the game")
+	assert_true(found, "the hive still swarms")
+	assert_string_contains(FileAccess.get_file_as_string("res://docs/art/batch22.csv"), "TOK-MUTANTBEE")

@@ -912,6 +912,7 @@
 					"token": "T-22",
 					"count": 2,
 					"token_name": "Mutant Bee",
+					"token_art": "res://assets/art/bestiary/BST-HIVE-OF-MUTANT-BEES.webp",
 					"token_keywords": [
 						"flying"
 					]
