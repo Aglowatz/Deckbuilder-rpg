@@ -120,6 +120,21 @@ static func first_win_bonus() -> Dictionary:
 	return {"gold": int(table.get("gold", 0)), "xp": int(table.get("xp", 0))}
 
 
+## Nov 29 (the owner): the kinds of table whose every full win pays like the first one (Classic and the Draft of the Day).
+static func full_rewards_every_win(kind: String) -> bool:
+	var kinds: Variant = (data().get("rewards", {}) as Dictionary).get("full_rewards_every_win", [])
+	return kinds is Array and (kinds as Array).has(kind)
+
+
+## Nov 29: the Draft of the Day's prize against a Classic Draft's: its gold and XP in percent, and the extra pack of a full win.
+static func daily_percent() -> int:
+	return maxi(0, int(((data().get("rewards", {}) as Dictionary).get("daily", {}) as Dictionary).get("gold_xp_percent", 100)))
+
+
+static func daily_extra_pack() -> String:
+	return str(((data().get("rewards", {}) as Dictionary).get("daily", {}) as Dictionary).get("extra_pack", ""))
+
+
 static func rivals() -> Dictionary:
 	return data().get("rivals", {}) as Dictionary
 

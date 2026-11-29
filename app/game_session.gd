@@ -4642,6 +4642,14 @@ func _pay_draft_rewards() -> Dictionary:
 	var won_flag: StringName = StringName(DraftChallenges.won_flag(draft.challenge_id))
 	var first: bool = draft.full_win() and not flag(won_flag)
 	var pay: Dictionary = DraftChallenges.reward(draft.wins, draft.full_win(), first, draft.challenge_id, draft.paths, flag(MultiPathLock.FLAG_UNLOCKED), draft.seed)
+	if DraftArena.kind_of(draft.challenge_id) == DraftArena.KIND_DAILY:
+		# Nov 29 (the owner): the Draft of the Day pays once per day - the first finished run; later runs that day pay nothing
+		var today: int = daily_today()
+		if DailyPrize.claim(CampaignSlots.active, today, counter(DAILY_CLAIM_COUNTER), save_enabled):
+			counters[DAILY_CLAIM_COUNTER] = today
+			pay["daily_prize"] = true
+		else:
+			pay = DraftChallenges.no_prize()
 	add_gold(int(pay["gold"]))
 	pending_level_ups.append_array(add_xp(int(pay["xp"])))
 	for pack: Variant in pay.get("packs", []) as Array:
@@ -4666,6 +4674,22 @@ func _pay_draft_rewards() -> Dictionary:
 	open_shuffle_house_if_due()
 	refresh_quests()
 	return pay
+
+
+## Nov 29: the day the Draft of the Day's prize was last paid in this campaign (`DailyPrize.day_number`), kept in the save beside the
+## account file's record so neither an older save nor a deleted file brings the prize back.
+const DAILY_CLAIM_COUNTER: String = "draft_daily_claim_day"
+## Tests set a day number here to walk the calendar; -1 reads the system clock.
+var daily_day_override: int = -1
+
+
+func daily_today() -> int:
+	return daily_day_override if daily_day_override >= 0 else DailyPrize.day_number()
+
+
+## True when today's Draft of the Day prize is already paid (or locked by the clock rule): a run can still be played, for nothing.
+func daily_prize_claimed() -> bool:
+	return DailyPrize.claimed(CampaignSlots.active, daily_today(), counter(DAILY_CLAIM_COUNTER))
 
 
 ## The Shuffle House opens (its flag is set, once) when all four zone drafts are won or three zones are freed. True when it

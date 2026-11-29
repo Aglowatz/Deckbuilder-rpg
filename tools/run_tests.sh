@@ -69,7 +69,7 @@ real_saves() {
 	[ -n "$APPDATA" ] && root="$(cygpath -u "$APPDATA" 2>/dev/null || echo "$APPDATA")/Deckbuilder-RPG"
 	{ find "$root/saves" -type f -printf '%P|%s|%T@
 ' 2>/dev/null
-	  for f in save.json feats_account.json meta.cfg settings.cfg; do [ -f "$root/$f" ] && find "$root/$f" -printf '%f|%s|%T@
+	  for f in save.json feats_account.json daily_account.json meta.cfg settings.cfg; do [ -f "$root/$f" ] && find "$root/$f" -printf '%f|%s|%T@
 '; done; } | sort
 }
 if [ "$FROM" = "1" ] || [ ! -f "$LOGDIR/real_saves_before.txt" ]; then real_saves > "$LOGDIR/real_saves_before.txt"; fi

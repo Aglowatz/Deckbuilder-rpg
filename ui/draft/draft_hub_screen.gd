@@ -569,10 +569,13 @@ func _choose_mode(mode: String) -> void:
 	_refresh()
 
 
+const DAILY_CLAIMED: String = "Today's prize claimed"
+
+
 ## The Draft of the Day, a small tile under Classic.
 func _daily_tile() -> Control:
 	var lit: bool = _mode == DAILY
-	var won_today: bool = Session.flag(StringName(DraftChallenges.won_flag(DraftArena.daily_id())))
+	var claimed_today: bool = Session.daily_prize_claimed()
 	var tile: Button = _frame_button("Mode_daily", Vector2(_tile.x, DOOR_HEIGHT), lit, false, Color("3a1420"))
 	tile.tooltip_text = "Draft of the Day: a Classic Draft that is the same for everybody today."
 	tile.pressed.connect(func() -> void: _choose_mode(DAILY))
@@ -580,10 +583,15 @@ func _daily_tile() -> Control:
 	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 6)
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	tile.add_child(box)
-	var name_label: Label = UIKit.label("Draft of the Day%s" % ("  (won)" if won_today else ""), &"", 24, DraftKit.MARQUEE if lit else DraftKit.CREAM, HORIZONTAL_ALIGNMENT_CENTER)
+	var name_label: Label = UIKit.label("Draft of the Day", &"", 24, DraftKit.MARQUEE if lit else DraftKit.CREAM, HORIZONTAL_ALIGNMENT_CENTER)
 	name_label.name = "Title"
 	name_label.add_theme_font_override("font", UIStyle.font_bold())
 	box.add_child(name_label)
+	if claimed_today:
+		# Nov 29 (the owner): the day's prize is paid once; the tile says so and the draft stays playable
+		var claimed_label: Label = UIKit.label(DAILY_CLAIMED, &"", 17, GlassTheme.GOOD, HORIZONTAL_ALIGNMENT_CENTER)
+		claimed_label.name = "PrizeClaimed"
+		box.add_child(claimed_label)
 	var paths: HBoxContainer = DraftKit.path_row(DraftArena.daily_paths(DraftArena.daily_id(), DraftArena.max_paths(Session.flags)), 34.0)
 	paths.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_child(paths)
@@ -802,7 +810,11 @@ func _details() -> Control:
 	side.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_child(side)
 	side.add_child(DraftKit.chip("Rewards"))
-	if not id.is_empty():
+	if _mode == DAILY and Session.daily_prize_claimed():
+		var claimed: Label = DraftKit.text("%s. You can still play today's draft; it pays nothing more until tomorrow." % DAILY_CLAIMED, 22, DraftKit.MARQUEE)
+		claimed.name = "PrizeClaimed"
+		side.add_child(claimed)
+	elif not id.is_empty():
 		side.add_child(_reward_chips(shown))
 		var pay: Label = DraftKit.text(_reward_words(shown), 20, GlassTheme.GOOD)
 		pay.name = "RewardLine"
@@ -1187,7 +1199,9 @@ func _reward_words(id: String) -> String:
 			return "For a clear.%s Every fight won pays a little even if the run ends." % ("" if Session.flag(MultiPathLock.FLAG_UNLOCKED) else " (Prismatic Packs once Primm is defeated; a Gilded Pack until then.)")
 		DraftArena.KIND_HIGH:
 			return "For three wins%s. Fewer wins pay less.%s" % ["" if won else " (the first time)", "" if Session.flag(MultiPathLock.FLAG_UNLOCKED) else " A Gilded Pack until Primm is defeated, a Prismatic Pack after."]
-	return "For three wins%s. Fewer wins still pay gold and XP. No Prismatic Packs here." % ("" if won else " (the first time)")
+	if DraftArena.kind_of(id) == DraftArena.KIND_DAILY:
+		return "Today's prize, paid once a day for your first finished run: three wins pay all of it, fewer wins pay gold and XP. No Prismatic Packs here."
+	return "For three wins, every time. Fewer wins still pay gold and XP. No Prismatic Packs here."
 
 
 # ---- The result of a finished draft: a standard pop-up (Fable Nov 24, Part 3) -------------------------------------------------------
@@ -1203,7 +1217,7 @@ static func shows(draft: DraftState) -> bool:
 
 ## A full win whose card to keep is not chosen yet (the draft table shows the picks to choose from).
 static func needs_keep(draft: DraftState) -> bool:
-	return draft != null and draft.phase == DraftState.PHASE_DONE and draft.full_win() and draft.kept_card.is_empty() and not draft.cards.is_empty()
+	return draft != null and draft.phase == DraftState.PHASE_DONE and draft.full_win() and draft.kept_card.is_empty() and not draft.cards.is_empty() and not bool(draft.result.get("no_prize", false))
 
 
 ## What the finished draft paid, as the game's standard reward box: the result in words, gold and XP, the packs and the piece
@@ -1227,6 +1241,10 @@ static func result_summary(draft: DraftState) -> RewardSummary:
 	else:
 		summary.header = "DRAFT WON" if draft.full_win() else "RUN OVER"
 		summary.subtitle = "Wins %d of %d.  Losses %d of %d.%s" % [draft.wins, DraftChallenges.wins_to_finish(draft.challenge_id), draft.losses, DraftChallenges.losses_to_finish(draft.challenge_id), "  That includes the first-win prize." if bool(pay.get("first_win", false)) else ""]
+		if bool(pay.get("no_prize", false)):
+			summary.subtitle += "  %s: this run was for the fun of it." % DAILY_CLAIMED
+		elif bool(pay.get("daily_prize", false)):
+			summary.subtitle += "  That is today's prize; the next one is tomorrow."
 	summary.gold = int(pay.get("gold", 0))
 	summary.xp = int(pay.get("xp", 0))
 	for pack: Variant in pay.get("packs", []) as Array:

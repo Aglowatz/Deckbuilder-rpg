@@ -171,6 +171,8 @@ func platform_under(pos: Vector3, margin: float = 0.0) -> Dictionary:
 ## overlaps the river banks (the river is 3.4 m wide each side of its line): on the overlap the hero stood on the sloping bank, a hand and more
 ## under the platter, and over the gravy at 0 - so they dipped stepping on and off, and bobbed as the bank passed under the turning disc.
 ## Now the whole disc is one flat height, and the last SUSAN_LIP metres of bank round it rise gently to meet it.
+## Nov 29 (Part A.3): how far under the drawn ground (`visible_ground_at`) the walking height may ever be.
+const FEET_TOLERANCE: float = 0.05
 const SUSAN_TOP: float = 0.1
 const SUSAN_LIP: float = 1.6
 
@@ -181,7 +183,12 @@ func height_at(pos: Vector3) -> float:
 		return susan_height
 	if layout.surface_at(pos.x, pos.z) == BuffetLayout.Surface.SOUP and not platform_under(pos).is_empty():
 		return 0.0
-	return layout.ground_height(pos.x, pos.z)
+	if layout.on_bridge(pos.x, pos.z) or BuffetLayout.edge_distance(pos.x, pos.z) < 0.0:
+		return layout.ground_height(pos.x, pos.z)
+	# Nov 29 (Part A.3): the walking height is the ground as it is DRAWN. The formula (`layout.ground_height`) and the terrain mesh part
+	# company wherever the ground bends inside one grid square - by up to 1.5 m at the foot and the lip of a plateau's cliff - so the
+	# hero stood knee-deep in a slope there, or in the air above it.
+	return visible_ground_at(pos.x, pos.z)
 
 
 ## The height of the lazy susan or its lip at `pos` (-INF when neither is there): its top on the disc, a smooth ramp from the bank up to it.
@@ -195,7 +202,7 @@ func susan_height_at(pos: Vector3) -> float:
 		var surface: BuffetLayout.Surface = layout.surface_at(pos.x, pos.z)
 		if surface == BuffetLayout.Surface.SOUP:
 			continue  # off the disc over the gravy: the hero falls in
-		var ground: float = layout.ground_height(pos.x, pos.z)
+		var ground: float = visible_ground_at(pos.x, pos.z)
 		var t: float = smoothstep(0.0, 1.0, (distance - susan.radius) / SUSAN_LIP)
 		return lerpf(maxf(ground, SUSAN_TOP), ground, t) if ground < SUSAN_TOP else ground
 	return -INF
@@ -336,6 +343,34 @@ func _vertex(x: float, z: float) -> Vector3:
 			snapped += gradient * (0.02 - here)
 		return Vector3(snapped.x, layout.ground_height(snapped.x, snapped.y), snapped.y)
 	return Vector3(x, layout.ground_height(x, z), z)
+
+
+## Nov 29 (Part A.3): the height of the ground as it is drawn at (x, z): the terrain mesh's own triangle there (`_build_terrain`: a grid of
+## TERRAIN_STEP squares, each cut from its north-west corner to its south-east one). Between grid points the mesh is flat where the formula
+## (`layout.ground_height`) curves, so things that must sit on what the player sees (the district wall, the feet check) ask this.
+func visible_ground_at(x: float, z: float) -> float:
+	var step: float = BuffetLayout.TERRAIN_STEP
+	var x0: float = BuffetLayout.MIN_CORNER.x - 2.0 * step
+	var z0: float = BuffetLayout.MIN_CORNER.y - 2.0 * step
+	var cx: float = x0 + floorf((x - x0) / step) * step
+	var cz: float = z0 + floorf((z - z0) / step) * step
+	var p00: Vector3 = _vertex(cx, cz)
+	var p10: Vector3 = _vertex(cx + step, cz)
+	var p01: Vector3 = _vertex(cx, cz + step)
+	var p11: Vector3 = _vertex(cx + step, cz + step)
+	for triangle: Array in [[p00, p10, p11], [p00, p11, p01]]:
+		var a: Vector3 = triangle[0] as Vector3
+		var b: Vector3 = triangle[1] as Vector3
+		var c: Vector3 = triangle[2] as Vector3
+		var denominator: float = (b.z - c.z) * (a.x - c.x) + (c.x - b.x) * (a.z - c.z)
+		if absf(denominator) < 0.000001:
+			continue
+		var wa: float = ((b.z - c.z) * (x - c.x) + (c.x - b.x) * (z - c.z)) / denominator
+		var wb: float = ((c.z - a.z) * (x - c.x) + (a.x - c.x) * (z - c.z)) / denominator
+		var wc: float = 1.0 - wa - wb
+		if wa >= -0.0005 and wb >= -0.0005 and wc >= -0.0005:
+			return wa * a.y + wb * b.y + wc * c.y
+	return layout.ground_height(x, z)  # at the table's rim the grid squares are pulled onto the outline: the formula is the best answer
 
 
 ## The painted colour of a terrain triangle: region tints on top, banded sides on cliffs, cake rim at the edge.
@@ -778,7 +813,8 @@ func _build_props() -> void:
 			"cauliflower":
 				(trees["buff_cauli"] as Array).append({"pos": pos, "scale": clampf(prop.model_scale * 0.8, 0.7, 1.05)})
 			"fence_fork", "divider":
-				posts.append(pos)
+				# Nov 29 (Part A.3): the wall stands on the ground as it is DRAWN (the terrain mesh), not on the formula under it
+				posts.append(Vector3(pos.x, visible_ground_at(pos.x, pos.z), pos.z))
 			_:
 				_place_feature(prop, pos)
 	for kind: String in trees.keys():

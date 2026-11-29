@@ -177,7 +177,10 @@ func test_high_rollers_pays_more_than_classic_prismatic_included() -> void:
 		var classic: Dictionary = DraftChallenges.reward(wins, wins == 3, false, DraftArena.CLASSIC_ID, paths, true)
 		var high: Dictionary = DraftChallenges.reward(wins, wins == 3, false, DraftArena.HIGH_ID, paths, true)
 		assert_gt(int(high["gold"]), int(classic["gold"]), "%d wins: more gold than Classic" % wins)
-		assert_gt(int(high["xp"]), int(classic["xp"]), "%d wins: more XP than Classic" % wins)
+		if wins < 3:
+			assert_gt(int(high["xp"]), int(classic["xp"]), "%d wins: more XP than Classic" % wins)
+		# Nov 29 (the owner): a Classic full win pays its first-win bonus every time (200 XP on top), so a High Rollers REPLAY's
+		# three wins now pay less XP than Classic's; its draw is the gold and the Prismatic Pack (docs/overnight_inbox.md, Nov 29)
 	var after: Dictionary = DraftChallenges.reward(3, true, false, DraftArena.HIGH_ID, paths, true)
 	assert_true((after["packs"] as Array).has(PackRules.PRISMATIC_ID), "three wins pay a Prismatic Pack")
 	var before: Dictionary = DraftChallenges.reward(3, true, false, DraftArena.HIGH_ID, paths, false)

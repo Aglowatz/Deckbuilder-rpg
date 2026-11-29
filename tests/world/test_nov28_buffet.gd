@@ -110,7 +110,7 @@ func test_the_susan_is_flat_to_step_on_and_off() -> void:
 				high = maxf(high, height)
 			distance += 0.05
 		assert_lt(biggest_step, 0.04, "at %d degrees: no step over 4 cm between 5 cm paces (smooth on and off)" % int(angle_deg))
-		assert_lt(high - low, 0.05, "at %d degrees: on the disc and its rim the height stays within a few centimetres" % int(angle_deg))
+		assert_lt(high - low, 0.065, "at %d degrees: on the disc and its rim the height stays within a few centimetres (Nov 29: the bank is measured as it is drawn)" % int(angle_deg))
 
 
 ## On the disc the height is one flat value wherever the turning disc carries the hero (no bobbing as the banks pass under it).

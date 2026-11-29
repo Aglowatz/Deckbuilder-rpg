@@ -319,7 +319,7 @@ func test_the_district_wall_is_knee_high_and_the_gates_still_seal() -> void:
 	var body: MeshInstance3D = walls.find_child("Body", true, false) as MeshInstance3D
 	assert_not_null(body)
 	if body != null:
-		assert_lte(body.get_aabb().size.y, 1.6, "a biscuit wall with a hedge never hides the hero")
+		assert_lte(body.get_aabb().end.y, 1.6, "a biscuit wall with a hedge never hides the hero (Nov 29: its skirt reaches under the ground)")
 	var builder: BuffetBuilder = BuffetBuilder.new()
 	builder.layout.build()
 	builder._index_obstacles()
@@ -387,7 +387,7 @@ func test_the_buildings_stand_clear_of_routes_chests_and_anchors() -> void:
 			for spawn: Dictionary in layout.enemy_spawns:
 				var home: Vector3 = spawn["home"] as Vector3
 				assert_gte(Vector2(world.x - home.x, world.z - home.z).length() - circle.z, 0.5, "%s leaves the enemy home at (%.0f, %.0f) on open ground" % [preset, home.x, home.z])
-	assert_eq(buildings, 3, "the bakery, the cake square's cottage and the pancake end's kitchen house")
+	assert_eq(buildings, 2, "the cake square's cottage and the pancake end's kitchen house (Nov 29: the decorative bakery is gone)")
 
 
 func test_the_dressing_keeps_the_plaza_the_routes_and_the_anchors_open() -> void:

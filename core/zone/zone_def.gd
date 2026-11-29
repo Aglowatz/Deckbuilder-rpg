@@ -94,6 +94,10 @@ var gloom_strength: float = 1.0
 var hub_anchor: String = "hub"
 var statue_offset: Vector3 = Vector3(-9.0, 0.0, 3.0)
 var banner_offsets: Array[Vector3] = [Vector3(-6.0, 0.0, -3.0), Vector3(7.0, 0.0, -3.0)]
+## Nov 29 (Part A.1): once the zone is freed a string of flags runs from each banner pole to the next. Where the poles stand too far
+## apart for one string (`RulerPresence.BUNTING_MAX_SPAN`), each pole gets a second pole of its own instead: its offset from the hub,
+## one per banner offset (empty: `RulerPresence.BUNTING_PARTNER` metres further out from the hub).
+var bunting_partner_offsets: Array[Vector3] = []
 ## NPCs who appear only once the zone is freed: [{id, model, offset, yaw, tint, scale, name, speaker}]. Their
 ## dialogue is the story key `freed_npc.<id>`.
 var freed_npcs: Array[Dictionary] = []

@@ -25,10 +25,13 @@ static func build(parent: Node3D, builder: ZoneMap, zone_def: ZoneDef, story: Zo
 	var banners: Node3D = Node3D.new()
 	banners.name = BANNERS_NAME
 	parent.add_child(banners)
+	if freed:
+		banners.add_child(_bunting(zone_def.ruler_tint, bunting_spans(zone_def, hub, builder)))
+		return
 	for offset: Vector3 in zone_def.banner_offsets:
 		var pos: Vector3 = hub + offset
 		pos.y = builder.height_at(pos)
-		var banner: Node3D = _bunting(zone_def.ruler_tint) if freed else _banner(zone_def.ruler_tint)
+		var banner: Node3D = _banner(zone_def.ruler_tint)
 		banners.add_child(banner)
 		banner.position = pos
 		var emblem: MeshInstance3D = banner.find_child("Emblem", false, false) as MeshInstance3D
@@ -344,23 +347,89 @@ static func _quad(tool: SurfaceTool, points: Array[Vector3], uvs: Array[Vector2]
 		tool.add_vertex(points[index])
 
 
-static func _bunting(tint: Color) -> Node3D:
+## Nov 29 (Part A.1): the freed zone's bunting. It was one pole per banner spot with five loose flags trailing from its top: no string,
+## no second pole (the owner's shot of the Endless Buffet). Now every string runs from one pole's top to the next pole's top, attached at
+## both ends, with one sag and one spacing (`Bunting`).
+## The longest gap one string spans; poles further apart each get a second pole of their own.
+const BUNTING_MAX_SPAN: float = 14.0
+## How far from its pole a pole's own second pole stands (when the zone names no spot for it).
+const BUNTING_PARTNER: float = 4.2
+const BUNTING_PENNANT: Vector2 = Vector2(0.44, 0.56)
+const BUNTING_NAME: String = "Bunting"
+
+
+## The height of the two poles of a string `span` metres long: taller for a longer string, so its sag still clears a head.
+static func bunting_pole_height(span: float) -> float:
+	return clampf(3.4 + span * 0.14, 4.0, 5.4)
+
+
+## The freed zone's strings: [[foot a, foot b], ...] (pole feet on the ground, world space). The banner poles in a row are joined one
+## to the next where they stand close enough; a pole left without a string gets a second pole of its own.
+static func bunting_spans(zone_def: ZoneDef, hub: Vector3, builder: ZoneMap) -> Array[Array]:
+	var feet: Array[Vector3] = []
+	for offset: Vector3 in zone_def.banner_offsets:
+		var foot: Vector3 = hub + offset
+		foot.y = builder.height_at(foot)
+		feet.append(foot)
+	var spans: Array[Array] = []
+	var strung: Dictionary = {}
+	for index: int in range(feet.size() - 1):
+		if Vector2(feet[index].x - feet[index + 1].x, feet[index].z - feet[index + 1].z).length() <= BUNTING_MAX_SPAN:
+			spans.append([feet[index], feet[index + 1]])
+			strung[index] = true
+			strung[index + 1] = true
+	for index: int in range(feet.size()):
+		if strung.has(index):
+			continue
+		var partner: Vector3
+		if index < zone_def.bunting_partner_offsets.size():
+			partner = hub + zone_def.bunting_partner_offsets[index]
+		else:
+			var out: Vector3 = Vector3(feet[index].x - hub.x, 0.0, feet[index].z - hub.z)
+			out = out.normalized() if out.length() > 0.1 else Vector3.RIGHT
+			partner = feet[index] + out * BUNTING_PARTNER
+		partner.y = builder.height_at(partner)
+		spans.append([feet[index], partner])
+	return spans
+
+
+## The poles (one per distinct foot) and the strings between their tops. Children: "Poles" and "Bunting" (the cloth, which may fade
+## when it crosses the view of the hero). Meta `Bunting.META` on the root: every string's two ends.
+static func _bunting(tint: Color, spans: Array[Array]) -> Node3D:
 	var root: Node3D = Node3D.new()
-	root.name = "Bunting"
+	root.name = BUNTING_NAME
 	root.set_meta(&"no_wind", true)  # small pennants on a line: they used to bend from their pole's foot
-	var pole: MeshInstance3D = _mesh(CylinderMesh.new(), _material(Color(0.55, 0.4, 0.25), 0.7))
-	(pole.mesh as CylinderMesh).top_radius = 0.06
-	(pole.mesh as CylinderMesh).bottom_radius = 0.08
-	(pole.mesh as CylinderMesh).height = 4.0
-	pole.position.y = 2.0
-	root.add_child(pole)
-	var colors: Array[Color] = [Color("e8625a"), Color("f2c14e"), Color("6fbf73"), Color("5aa0e0"), tint.lightened(0.3)]
-	for index: int in range(5):
-		var flag: MeshInstance3D = _mesh(PrismMesh.new(), _material(colors[index], 0.8))
-		(flag.mesh as PrismMesh).size = Vector3(0.5, 0.6, 0.05)
-		flag.rotation_degrees.z = 180.0
-		flag.position = Vector3(0.35 + 0.5 * float(index), 3.8 - 0.12 * float(index % 2), 0)
-		root.add_child(flag)
+	var poles: KitMesh = KitMesh.new()
+	poles.set_material("wood", _material(Color(0.55, 0.4, 0.25), 0.7))
+	poles.set_material("cap", _material(Color("f2c14e"), 0.5))
+	var line: KitMesh = KitMesh.new()
+	line.set_material("rope", _material(Color(0.42, 0.3, 0.2), 0.9))
+	var colours: Array[Color] = [Color("e8625a"), Color("f2c14e"), Color("6fbf73"), Color("5aa0e0"), tint.lightened(0.3)]
+	var cloths: Array[String] = []
+	for index: int in range(colours.size()):
+		line.set_material("cloth%d" % index, _material(colours[index], 0.8))
+		cloths.append("cloth%d" % index)
+	var heights: Dictionary = {}  # foot -> the tallest pole asked of it (a pole shared by two strings)
+	for span: Array in spans:
+		var height: float = bunting_pole_height((span[0] as Vector3).distance_to(span[1] as Vector3))
+		for foot: Variant in span:
+			heights[foot] = maxf(float(heights.get(foot, 0.0)), height)
+	for foot: Variant in heights.keys():
+		var top: Vector3 = (foot as Vector3) + Vector3(0.0, float(heights[foot]), 0.0)
+		poles.tube("wood", foot as Vector3, top, 0.075, 8, true)
+		poles.blob("cap", top + Vector3(0.0, 0.08, 0.0), Vector3(0.13, 0.13, 0.13), 4, 8)
+	for span: Array in spans:
+		var from: Vector3 = (span[0] as Vector3) + Vector3(0.0, float(heights[span[0]]) - 0.06, 0.0)
+		var to: Vector3 = (span[1] as Vector3) + Vector3(0.0, float(heights[span[1]]) - 0.06, 0.0)
+		Bunting.kit(line, "rope", cloths, from, to, BUNTING_PENNANT.x, BUNTING_PENNANT.y, 0.025)
+		Bunting.record(root, from, to)
+	var pole_mesh: MeshInstance3D = poles.instance("Poles")
+	pole_mesh.set_meta(&"no_occlusion_fade", true)
+	root.add_child(pole_mesh)
+	var cloth_mesh: MeshInstance3D = line.instance("Bunting")
+	cloth_mesh.set_meta(&"occlusion_overhead", true)
+	cloth_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(cloth_mesh)
 	return root
 
 

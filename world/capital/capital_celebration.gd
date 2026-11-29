@@ -118,10 +118,12 @@ static func _decor_mesh(walkable: Callable, confetti: bool) -> MeshInstance3D:
 	var tool: SurfaceTool = SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var centre: Vector3 = Vector3(CapitalLayout.PLAZA_CENTER.x, 0.0, CapitalLayout.PLAZA_CENTER.y)
+	var strings: Array = []  # Nov 29: every string's two ends, for the bunting probe (Bunting.META)
 	for index: int in range(8):
 		var angle: float = deg_to_rad(22.5 + 45.0 * float(index))
 		var lamp: Vector3 = centre + Vector3(cos(angle), 0.0, sin(angle)) * CapitalLayout.PLAZA_LAMP_RADIUS
 		_line(tool, centre + Vector3(0.0, FOUNTAIN_TOP, 0.0), lamp + Vector3(0.0, LAMP_TOP, 0.0), 0.55, index)
+		strings.append([centre + Vector3(0.0, FOUNTAIN_TOP, 0.0), lamp + Vector3(0.0, LAMP_TOP, 0.0)])
 	for index: int in range(AVENUE_LINE_Z.size()):
 		var z: float = AVENUE_LINE_Z[index]
 		var west: Vector3 = Vector3(centre.x - AVENUE_HALF, 0.0, z)
@@ -129,6 +131,7 @@ static func _decor_mesh(walkable: Callable, confetti: bool) -> MeshInstance3D:
 		_post(tool, west)
 		_post(tool, east)
 		_line(tool, west + Vector3(0.0, POST_HEIGHT - 0.1, 0.0), east + Vector3(0.0, POST_HEIGHT - 0.1, 0.0), 0.8, index + 3)
+		strings.append([west + Vector3(0.0, POST_HEIGHT - 0.1, 0.0), east + Vector3(0.0, POST_HEIGHT - 0.1, 0.0)])
 	if confetti:
 		var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 		rng.seed = 1112
@@ -156,6 +159,7 @@ static func _decor_mesh(walkable: Callable, confetti: bool) -> MeshInstance3D:
 	tool.set_material(material)
 	var instance: MeshInstance3D = MeshInstance3D.new()
 	instance.name = "CelebrationDecor"
+	instance.set_meta(Bunting.META, strings)
 	instance.mesh = tool.commit()
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	instance.set_meta(&"no_wind", true)

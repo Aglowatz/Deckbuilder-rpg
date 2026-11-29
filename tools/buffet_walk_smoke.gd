@@ -18,6 +18,10 @@ var driver: UiDriver
 var _failures: PackedStringArray = []
 var _held_keys: Dictionary = {}
 var _shots: int = 0
+## Nov 29 (Part A.3): while walking, the hero's feet against the ground that is drawn (the worst the feet were ever under it, and where).
+var _feet_samples: int = 0
+var _feet_worst: float = 0.0
+var _feet_at: Vector3 = Vector3.ZERO
 
 
 func run() -> void:
@@ -45,6 +49,7 @@ func run() -> void:
 	await _the_dungeons(zone)
 	await _the_chest_and_the_lever(zone)
 	await _back_out_over_the_bridge(zone)
+	_check(_feet_samples > 200 and _feet_worst < BuffetBuilder.FEET_TOLERANCE, "the hero's feet never went under the drawn ground (%d walking samples, worst %.3f m at (%.1f, %.1f))" % [_feet_samples, _feet_worst, _feet_at.x, _feet_at.z])
 	_finish(_failures.is_empty(), "bridge -> plaza -> NPCs, vendor, interactables -> quiz, Dinner in a Dash, taste test, stew pot -> the Raw Deal (the walk-in freezer), the Test Kitchen -> giant chest, lever -> bridge -> town (%d screenshots)" % _shots)
 
 
@@ -311,6 +316,7 @@ func _walk_to(scene: Node, target: Vector3, radius: float, limit: float) -> void
 		await _hold(KEY_D, offset.x > 0.35)
 		await driver.frames(2)
 		elapsed += 2.0 / 60.0
+		_note_feet(scene)
 	for key: Key in [KEY_W, KEY_A, KEY_S, KEY_D]:
 		await _hold(key, false)
 	var off: float = Vector2(player.position.x - target.x, player.position.z - target.z).length()
@@ -326,6 +332,25 @@ func _walk_to(scene: Node, target: Vector3, radius: float, limit: float) -> void
 		player.position = target
 		player.position.y = (scene.builder as WalkableArea).height_at(player.position) if "builder" in scene else player.position.y
 		await driver.frames(3)
+
+
+## Nov 29 (Part A.3): one walking sample - how far the hero's feet are under the terrain mesh here (on the table's own ground only:
+## the bridge, the rafts, the lazy susan and the gravy have their own floors).
+func _note_feet(scene: Node) -> void:
+	if not (scene is BuffetScene) or not is_instance_valid((scene as BuffetScene).player):
+		return
+	var zone: BuffetScene = scene as BuffetScene
+	var pos: Vector3 = zone.player.position
+	var surface: BuffetLayout.Surface = zone.buf.layout.surface_at(pos.x, pos.z)
+	if surface == BuffetLayout.Surface.SOUP or surface == BuffetLayout.Surface.BRIDGE or surface == BuffetLayout.Surface.VOID:
+		return
+	if zone.buf.susan_height_at(pos) != -INF or BuffetLayout.edge_distance(pos.x, pos.z) < 0.4:
+		return
+	_feet_samples += 1
+	var under: float = zone.buf.visible_ground_at(pos.x, pos.z) - pos.y
+	if under > _feet_worst:
+		_feet_worst = under
+		_feet_at = pos
 
 
 func _hold(key: Key, down: bool) -> void:

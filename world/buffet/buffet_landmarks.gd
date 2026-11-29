@@ -447,10 +447,9 @@ static func _test_kitchen(root: Node3D, mesh: KitMesh, size: Vector3, circles: A
 	for side: float in [-1.0, 1.0]:
 		var from: Vector3 = Vector3(side * (gate_w * 0.5 + tower_w + 0.2), gate_h + 0.3, front_z + 1.4)
 		var to: Vector3 = Vector3(side * (hw - 1.2), wall_h + 0.6 + height * 0.17, front_z)
-		mesh.tube("wood_dark", from, to, 0.05, 4, false)
-		for index: int in range(1, 7):
-			var p: Vector3 = from.lerp(to, float(index) / 7.0) - Vector3(0, 0.3 * sin(PI * float(index) / 7.0) * 3.0, 0)
-			mesh.tri("pink" if index % 2 == 0 else "mint", [p + Vector3(-0.45, 0.0, 0), p + Vector3(0.45, 0.0, 0), p + Vector3(0, -0.8, 0)], Vector3(0, 0, 1))
+		# Nov 29 (Part A.1): the pennants hung up to 0.9 m under a straight rod; now the rope itself sags and carries them (Bunting)
+		Bunting.kit(mesh, "wood_dark", ["mint", "pink"] as Array[String], from, to, 0.9, 0.8, 0.05)
+		Bunting.record(root, from, to)
 	# the footprint circles (the model stands beyond the rim: only the gate towers ever meet the hero)
 	circles.append(Vector3(0.0, -2.0, hw))
 
@@ -871,10 +870,8 @@ static func entrance_bridge(length: float, width: float) -> Node3D:
 	# overnight Oct 19: the bunting is its own mesh that fades on its own when it crosses the view of the hero (OcclusionFader, occlusion_overhead)
 	var line: KitMesh = KitMesh.new()
 	_materials(line)
-	line.tube("wood_dark", from, to, 0.04, 4, false)
-	for index: int in range(1, 8):
-		var p: Vector3 = from.lerp(to, float(index) / 8.0) - Vector3(0, 0.25 * sin(PI * float(index) / 8.0), 0)
-		line.tri("tomato" if index % 2 == 0 else "herb", [p + Vector3(-0.3, 0.0, 0), p + Vector3(0.3, 0.0, 0), p + Vector3(0, -0.55, 0)], Vector3(0, 0, 1))
+	# Nov 29 (Part A.1): the pennants sagged under a straight rod; the rope sags now and carries them, post to post (Bunting)
+	Bunting.kit(line, "wood_dark", ["herb", "tomato"] as Array[String], from, to, 0.6, 0.55, 0.04)
 	# the far landing: a biscuit square with two posts, where the way to town begins
 	var landing_z: float = length + 1.6
 	mesh.box("crust", Vector3(0.0, -0.36, landing_z), Vector3(width + 1.6, 0.42, 3.6), Basis.IDENTITY, 0.03, 0.85)
@@ -898,6 +895,7 @@ static func entrance_bridge(length: float, width: float) -> Node3D:
 	bunting.set_meta(PaintedClasses.META_NO_PAINT, true)
 	bunting.set_meta(&"occlusion_overhead", true)
 	root.add_child(bunting)
+	Bunting.record(root, from, to)
 	root.set_meta("circles", circles)
 	root.set_meta("lights", lights)
 	root.set_meta("footprint", Vector2(width + 1.6, length + 3.6))
@@ -998,7 +996,41 @@ static func _banquet_table(mesh: KitMesh, table_z: float, table_w: float, circle
 
 ## The picket fence of giant forks and the baguette dividers as ONE low biscuit wall with a herb hedge on top (knee-high: it never hides the hero), built
 ## from the layout's post positions: each post becomes a 1 m length of wall, so the blockers are unchanged and the gates' gaps stay open. `posts` are world
-## positions (x, 0, z); runs are broken where posts are more than 1.6 m apart.
+## positions (x, ground height, z); runs are broken where posts are more than 1.6 m apart.
+## Nov 29 (Part A.3, the owner's shot): a run was ONE straight box from its first post to its last, so where the ground between them dipped
+## (the fence's west end, back left) the wall hung in the air and the hero's feet showed under it. Now the wall follows the ground post by
+## post (`wall_segments`), and every piece reaches WALL_SKIRT under its line, so a dip beside it never opens a gap.
+const WALL_HEIGHT: float = 0.5
+const WALL_SKIRT: float = 0.8
+const WALL_WIDTH: float = 0.7
+
+
+## The wall's runs as pieces from post to post: [[from, to], ...] on the ground line (each run's two ends reach half a metre past its
+## end posts, as the old single box did; a lone post is a one-metre piece).
+static func wall_segments(posts: Array[Vector3]) -> Array[Array]:
+	var sorted: Array[Vector3] = posts.duplicate()
+	sorted.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.x < b.x if absf(a.z - b.z) < 0.5 else a.z < b.z)
+	var segments: Array[Array] = []
+	var index: int = 0
+	while index < sorted.size():
+		var run_start: int = index
+		while index + 1 < sorted.size() and sorted[index].distance_to(sorted[index + 1]) <= 1.6:
+			index += 1
+		if index == run_start:
+			segments.append([sorted[index] - Vector3(0, 0, 0.5), sorted[index] + Vector3(0, 0, 0.5)])
+		for at: int in range(run_start, index):
+			var from: Vector3 = sorted[at]
+			var to: Vector3 = sorted[at + 1]
+			var flat: Vector3 = Vector3(to.x - from.x, 0.0, to.z - from.z).normalized() * 0.5
+			if at == run_start:
+				from -= flat
+			if at + 1 == index:
+				to += flat
+			segments.append([from, to])
+		index += 1
+	return segments
+
+
 static func district_walls(posts: Array[Vector3]) -> Node3D:
 	var mesh: KitMesh = KitMesh.new()
 	_materials(mesh)
@@ -1018,14 +1050,14 @@ static func district_walls(posts: Array[Vector3]) -> Node3D:
 		var b: Vector3 = sorted[index]
 		var along: Vector3 = b - a
 		var length: float = along.length() + 1.0
-		var mid: Vector3 = (a + b) * 0.5
-		var basis: Basis = Basis.IDENTITY if along.length() < 0.01 else Basis.looking_at(along.normalized(), Vector3.UP)
-		mesh.box("biscuit", mid + Vector3(0, 0.25, 0), Vector3(0.7, 0.5, length), basis, 0.04, 0.86)
-		mesh.box("crust", mid + Vector3(0, 0.53, 0), Vector3(0.85, 0.08, length + 0.1), basis, 0.0)
 		var pieces: int = maxi(1, int(length / 1.4))
 		for piece: int in range(pieces):
 			var t: float = (float(piece) + 0.5) / float(pieces)
-			var at: Vector3 = a.lerp(b, t) if along.length() > 0.01 else a
+			# on the ground line of the run's own posts (the wall follows them now)
+			var along_posts: float = t * float(index - run_start)
+			var before: int = mini(run_start + int(along_posts), index)
+			var after: int = mini(before + 1, index)
+			var at: Vector3 = sorted[before].lerp(sorted[after], along_posts - floorf(along_posts)) if along.length() > 0.01 else a
 			hedge += 1
 			var s: float = 0.42 + 0.1 * float(hedge % 3)
 			if veg_art:
@@ -1034,6 +1066,15 @@ static func district_walls(posts: Array[Vector3]) -> Node3D:
 				continue
 			mesh.blob("herb" if hedge % 4 != 0 else "broccoli_light", at + Vector3(0, 0.57 + s * 0.6, 0), Vector3(s * 1.1, s * 0.9, s * 1.1), 4, 7, 0.88)
 		index += 1
+	for segment: Array in wall_segments(posts):
+		var from: Vector3 = segment[0] as Vector3
+		var to: Vector3 = segment[1] as Vector3
+		var run: Vector3 = to - from
+		var mid: Vector3 = (from + to) * 0.5
+		var basis: Basis = Basis.looking_at(run.normalized(), Vector3.UP)
+		# the biscuit from WALL_SKIRT under the ground line up to the wall's top; a hair longer than the piece so neighbours overlap at a bend
+		mesh.box("biscuit", mid + Vector3(0, (WALL_HEIGHT - WALL_SKIRT) * 0.5, 0), Vector3(WALL_WIDTH, WALL_HEIGHT + WALL_SKIRT, run.length() + 0.08), basis, 0.04, 0.86)
+		mesh.box("crust", mid + Vector3(0, WALL_HEIGHT + 0.03, 0), Vector3(WALL_WIDTH + 0.15, 0.08, run.length() + 0.12), basis, 0.0)
 	var body: MeshInstance3D = mesh.instance("Body")
 	body.set_meta(PaintedClasses.META_NO_PAINT, true)
 	body.set_meta(&"no_occlusion_fade", true)  # knee-high: nothing to hide

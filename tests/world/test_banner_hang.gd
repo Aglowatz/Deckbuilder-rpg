@@ -83,7 +83,7 @@ func test_cloth_meshes_get_their_hang_from_their_bounds_and_poles_stay_rigid() -
 	assert_almost_eq(float(stripe_params["phase"]), float(params["phase"]), 0.0001, "and in step with it")
 	var emblem: MeshInstance3D = banner.find_child("Emblem", false, false) as MeshInstance3D
 	assert_true(emblem.material_override is ShaderMaterial and (emblem.material_override as ShaderMaterial).shader.resource_path == RulerPresence.CLOTH_ICON_SHADER, "the emblem hangs with its cloth")
-	var bunting: Node3D = RulerPresence._bunting(Color.RED)
+	var bunting: Node3D = RulerPresence._bunting(Color.RED, [[Vector3.ZERO, Vector3(8.0, 0.0, 0.0)]] as Array[Array])  # Nov 29: a string from pole to pole
 	autofree(bunting)
 	assert_true(bunting.has_meta(&"no_wind"), "the freed bunting's little pennants stay still")
 	StyleToon.apply(banner, 1.5)

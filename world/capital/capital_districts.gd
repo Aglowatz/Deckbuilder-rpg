@@ -109,10 +109,11 @@ static func tram_shed(size: Vector3, restored: bool) -> Node3D:
 		mesh.blob("lamp" if restored else "lamp_off", Vector3(cx, spring - 0.6, d * 0.5 - 1.2), Vector3(0.22, 0.28, 0.22), 4, 8)
 		if restored:
 			# red-and-gold bunting across the arch
-			for flag: int in range(5):
-				var fx: float = cx - half + (float(flag) + 0.5) * half * 2.0 / 5.0
-				var sag: float = 0.3 * sin(PI * (float(flag) + 0.5) / 5.0)
-				mesh.tri("red_gold" if flag % 2 == 0 else "gold", [Vector3(fx - 0.2, spring - 0.2 - sag, d * 0.5 + 0.05), Vector3(fx + 0.2, spring - 0.2 - sag, d * 0.5 + 0.05), Vector3(fx, spring - 0.65 - sag, d * 0.5 + 0.05)], Vector3(0, 0, 1))
+			# Nov 29 (Part A.1): the flags hung in the air with no string; now a rope runs from one pier's gold cap to the next (Bunting)
+			var rope_from: Vector3 = Vector3(cx - half - 0.02, spring - 0.05, d * 0.5 + 0.05)
+			var rope_to: Vector3 = Vector3(cx + half + 0.02, spring - 0.05, d * 0.5 + 0.05)
+			Bunting.kit(mesh, "gold", ["red_gold", "gold"] as Array[String], rope_from, rope_to, 0.4, 0.45, 0.025)
+			Bunting.record(root, rope_from, rope_to)
 	# the hipped glass roof: slate-blue, holed while broken, skylights lit once restored
 	CapitalCastle._hip_roof(mesh, Vector3(0, h, 0), Vector2(w + 0.4, d + 0.4), 2.2, "roof_blue")
 	for index: int in range(3):

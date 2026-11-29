@@ -82,6 +82,16 @@
 			"gold": 300,
 			"xp": 200
 		},
+		"full_rewards_every_win": [
+			"open",
+			"daily"
+		],
+		"_full_rewards_every_win": "The owner, Nov 29: a Classic Draft replay pays the same as the first full win (the first-win bonus and its second pack on every three-win run). The Draft of the Day is a Classic Draft, so it is listed too.",
+		"daily": {
+			"gold_xp_percent": 150,
+			"extra_pack": "gilded"
+		},
+		"_daily": "The owner, Nov 29: the Draft of the Day pays ONCE per day (the first finished run of the day; core/draft/daily_prize.gd holds the day rule and the clock guard), and that prize is better than a Classic Draft's: gold and XP at gold_xp_percent of Classic's, and one extra pack on a full win (never a Prismatic Pack). Later runs that day can be played and pay nothing.",
 		"full_win_pack": {
 			"daily": "path",
 			"zone": "path",

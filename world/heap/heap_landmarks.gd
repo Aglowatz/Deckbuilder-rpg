@@ -1255,5 +1255,6 @@ static func entrance_bridge(length: float, width: float) -> Node3D:
 	bunting.set_meta(PaintedClasses.META_NO_PAINT, true)
 	bunting.set_meta(&"occlusion_overhead", true)
 	root.add_child(bunting)
+	Bunting.record(root, Vector3(-(half + 0.55), gate_h - 0.15, 0.5), Vector3(half + 0.55, gate_h - 0.15, 0.5))  # Nov 29: for the bunting probe
 	IconSign.attach(root, "ICON-ENERGY-R", Vector3(-(half + 0.55), 2.3, 0.66), 0.8)
 	return root

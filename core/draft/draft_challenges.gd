@@ -163,15 +163,19 @@ static func pack_id(word: String, paths: Array[int], after_primm: bool, pick: in
 
 
 ## What a finished TABLE run pays: gold and XP by its wins; a full win adds a pack and the card to keep; the first full win of a
-## challenge adds the first-win bonus and (for most arena tables) a second pack.
+## challenge adds the first-win bonus and (for most arena tables) a second pack. Nov 29 (the owner): a Classic Draft and the Draft
+## of the Day pay that bonus and second pack on EVERY full win (`DraftRules.full_rewards_every_win`), and the Draft of the Day's
+## gold and XP are `DraftRules.daily_percent` of that with one more pack on a full win. Whether the day's prize is still due is
+## the caller's business (`DailyPrize`; `no_prize` is what a claimed day pays).
 ## {"gold", "xp", "first_win": bool, "keep_card": bool, "packs": [pack ids]}.
 static func reward(wins: int, full_win: bool, first_win: bool, challenge_id: String = "", paths: Array[int] = [], after_primm: bool = false, pick: int = 0) -> Dictionary:
 	var base: Dictionary = DraftRules.replay_reward(wins, DraftArena.kind_of(challenge_id))
 	var packs: Array[String] = []
-	var result: Dictionary = {"gold": int(base["gold"]), "xp": int(base["xp"]), "first_win": full_win and first_win, "keep_card": full_win, "packs": packs}
-	if not full_win:
-		return result
 	var kind: String = DraftArena.kind_of(challenge_id)
+	# "first_win" is what the result screen calls out ("that includes the first-win prize"): not for a table that pays it every time
+	var result: Dictionary = {"gold": int(base["gold"]), "xp": int(base["xp"]), "first_win": full_win and first_win and not DraftRules.full_rewards_every_win(kind), "keep_card": full_win, "packs": packs}
+	if not full_win:
+		return _daily_scaled(result, kind)
 	var table: Dictionary = DraftRules.rewards()
 	var word: String = str((table.get("full_win_pack", {}) as Dictionary).get(kind, ""))
 	if after_primm and (table.get("after_primm_full_win_pack", {}) as Dictionary).has(kind):
@@ -179,11 +183,28 @@ static func reward(wins: int, full_win: bool, first_win: bool, challenge_id: Str
 	var pack: String = pack_id(word, paths, after_primm, pick)
 	if not pack.is_empty():
 		packs.append(pack)
-	if first_win:
+	if first_win or DraftRules.full_rewards_every_win(kind):
 		var bonus: Dictionary = DraftRules.first_win_bonus()
 		result["gold"] = int(result["gold"]) + int(bonus["gold"])
 		result["xp"] = int(result["xp"]) + int(bonus["xp"])
 		var first_pack: String = pack_id(str((table.get("first_win_pack", {}) as Dictionary).get(kind, "")), paths, after_primm, pick + 1)
 		if not first_pack.is_empty():
 			packs.append(first_pack)
+	if kind == DraftArena.KIND_DAILY:
+		var extra: String = pack_id(DraftRules.daily_extra_pack(), paths, false, pick + 2)  # never a Prismatic Pack (the owner, Nov 24)
+		if not extra.is_empty():
+			packs.append(extra)
+	return _daily_scaled(result, kind)
+
+
+static func _daily_scaled(result: Dictionary, kind: String) -> Dictionary:
+	if kind == DraftArena.KIND_DAILY:
+		result["gold"] = roundi(int(result["gold"]) * DraftRules.daily_percent() / 100.0)
+		result["xp"] = roundi(int(result["xp"]) * DraftRules.daily_percent() / 100.0)
 	return result
+
+
+## Nov 29: what a Draft of the Day run pays once the day's prize is claimed: nothing, and no card to keep.
+static func no_prize() -> Dictionary:
+	var packs: Array[String] = []
+	return {"gold": 0, "xp": 0, "first_win": false, "keep_card": false, "packs": packs, "no_prize": true}

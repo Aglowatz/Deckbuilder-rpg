@@ -13,14 +13,14 @@ extends RefCounted
 ## cannot be switched off.
 ##
 ## Protected: `user://saves/` (every campaign, slot, autosave, backup, temp file and thumbnail), the pre-slots `user://save.json`,
-## the account's feats (`user://feats_account.json`), the title screen's memory (`user://meta.cfg`) and, in a GUT run, the settings
+## the account's feats (`user://feats_account.json`), its Draft of the Day record (`user://daily_account.json`, Nov 29), the title screen's memory (`user://meta.cfg`) and, in a GUT run, the settings
 ## (`user://settings.cfg`; the exported-build tools seed and restore that file themselves). A GUT run starts with an empty
 ## `user://test_saves/`; a WAYWARD_TEST_SAVES run keeps what earlier runs left there. `tests/test_save_guard.gd` fails when a test run changes any of them; `tools/run_tests.sh` compares the
 ## real folder before the first shard and after the last one and fails the run when it changed.
 
 const TEST_DIR: String = "user://test_saves/"
 const REAL_SAVES: String = "user://saves/"
-const REAL_FILES: Array[String] = ["user://save.json", "user://feats_account.json", "user://meta.cfg", "user://settings.cfg"]
+const REAL_FILES: Array[String] = ["user://save.json", "user://feats_account.json", "user://daily_account.json", "user://meta.cfg", "user://settings.cfg"]
 const SETTINGS_FILE: String = "user://settings.cfg"
 
 static var _mode: int = -1

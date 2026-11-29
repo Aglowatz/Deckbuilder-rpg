@@ -680,13 +680,12 @@ func _features() -> void:
 	_prop("shaker", 41.0, 49.6, -20.0, 1.0, 0.9, 1)
 	# Butter Butte decoration.
 	_prop("butter_pat", 66.5, 55.6, 0.0, 1.0, 0.0)
-	# The three gated districts (Part C): a cottage in the cake square facing the bank road, the bakery at the cheese end, an oven-brick kitchen house at the
+	# The three gated districts (Part C): a cottage in the cake square facing the bank road, an oven-brick kitchen house at the
 	# pancake end (the show kitchen's terrace is too full for a house: the cookie dispenser, the candy chest, the lever and the saffron leave no 8 m, BF-17).
 	_prop("building", 58.1, 26.0, 0.0, 1.0, 2.5, 2)
-	# Nov 28 (Part B.4, the owner's screenshot): the bakery stood at (30.6, 25.5), 3.4 m inside the Cake Cathedral's tower. Nowhere near the
-	# cathedral keeps every rule (off the routes, clear of the chests, the anchors, the landmarks and the other houses) and also reads apart
-	# from the plaza's camera, so it moves to the Gravy Bank's west end, facing the river: a riverside bakery 24 m from the cathedral
-	_prop("building", 13.5, 42.0, 0.0, 1.0, 3.0, 0)
+	# Nov 29 (Part A.2, the owner): the bakery is gone. It was scenery only - no quest, NPC, shop, event, spot or script used it (the
+	# building props carry nothing but their blockers) - and it had no good place: on Nov 28 it moved out of the Cake Cathedral's tower
+	# (30.6, 25.5) to the Gravy Bank's west end (13.5, 42.0), where it stood alone on the river bank and looked out of place.
 	_prop("building", 90.5, 23.0, -90.0, 1.0, 3.0, 1)
 	# (the Walk-In Freezer stand-in and the taped kitchen door are gone: the Omakase Pavilion and the Test Kitchen hero models stand there, Part A)
 	# Cheddar Cliffs: wheels of cheese.

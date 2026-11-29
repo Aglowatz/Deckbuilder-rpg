@@ -8,6 +8,7 @@ script = ExtResource("2_fvvdj")
 id = "R-27"
 display_name = "Raccoon"
 color = 3
+generic_cost = 1
 colored_pips = Array[int]([3])
 attack = 1
 defense = 2

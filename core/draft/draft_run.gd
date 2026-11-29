@@ -144,7 +144,7 @@ static func record(state: DraftState, won: bool) -> bool:
 
 ## Keeps one drafted card after a full win (once). True when `card_id` was one of the picks.
 static func keep(state: DraftState, card_id: String) -> bool:
-	if not state.full_win() or not state.kept_card.is_empty() or not state.cards.has(card_id):
-		return false
+	if not state.full_win() or not state.kept_card.is_empty() or not state.cards.has(card_id) or bool(state.result.get("no_prize", false)):
+		return false  # Nov 29: a Draft of the Day played after the day's prize was claimed keeps no card
 	state.kept_card = card_id
 	return true

@@ -234,11 +234,11 @@
 		},
 		{
 			"name": "Ancient Form",
-			"text": "The Spotter's units get +5/+4.",
+			"text": "The Spotter's units get +3/+3.",
 			"icon": "delapouite/mammoth",
 			"kind": "stat",
-			"atk": 5,
-			"def": 4
+			"atk": 3,
+			"def": 3
 		},
 		{
 			"name": "Base Camp Chalk",
@@ -817,7 +817,7 @@
 	"Echo of the Rotheart": [
 		{
 			"name": "Evergreen Glass",
-			"text": "Starts with 4 Garbage, heals 2 at the start of each of its turns, and its units get +0/+1.",
+			"text": "Starts with 4 Garbage, and its units get +0/+1.",
 			"icon": "cathelineau/tree-face",
 			"kind": "starting_resources",
 			"resource": "garbage",
@@ -825,14 +825,7 @@
 		},
 		{
 			"name": "Evergreen Glass",
-			"text": "Starts with 4 Garbage, heals 2 at the start of each of its turns, and its units get +0/+1.",
-			"icon": "cathelineau/tree-face",
-			"kind": "start_of_turn_heal",
-			"amount": 2
-		},
-		{
-			"name": "Evergreen Glass",
-			"text": "Starts with 4 Garbage, heals 2 at the start of each of its turns, and its units get +0/+1.",
+			"text": "Starts with 4 Garbage, and its units get +0/+1.",
 			"icon": "cathelineau/tree-face",
 			"kind": "stat",
 			"atk": 0,

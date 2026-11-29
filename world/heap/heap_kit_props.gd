@@ -146,13 +146,9 @@ static func shack(size: Vector3, variant: int, icon: String) -> Node3D:
 	mesh.tube("wood_dark", pole, pole + Vector3(0, eave + 0.6, 0), 0.07, 5, true)
 	var top_a: Vector3 = Vector3(-w * 0.5, eave, d * 0.5 + 0.3)
 	var top_b: Vector3 = pole + Vector3(0, eave + 0.5, 0)
-	mesh.tube("rope", top_a, top_b, 0.03, 4, false)
-	var flags: int = int((top_b - top_a).length() / 0.7)
-	for flag: int in range(flags):
-		var at: Vector3 = top_a.lerp(top_b, (float(flag) + 0.5) / float(flags)) + Vector3(0, -0.05, 0.02)
-		var tint: String = ["cloth_red", "cloth_cream", "cloth_teal", "cloth_green", "cloth_rust"][flag % 5]
-		mesh.tri(tint, [at + Vector3(-0.2, 0, 0), at + Vector3(0.2, 0, 0), at + Vector3(0, -0.45, 0)], Vector3(0, 0, 1))
-		mesh.tri(tint, [at + Vector3(0.2, 0, 0), at + Vector3(-0.2, 0, 0), at + Vector3(0, -0.45, 0)], Vector3(0, 0, -1))
+	# Nov 29 (Part A.1): the same sagging rope and spacing as every other string of flags (Bunting); it was a taut rope
+	Bunting.kit(mesh, "rope", ["cloth_red", "cloth_cream", "cloth_teal", "cloth_green", "cloth_rust"] as Array[String], top_a, top_b, 0.4, 0.45, 0.03)
+	Bunting.record(root, top_a, top_b)
 	L._card(mesh, "DUMP-PLANT-WILD", Vector3(-1.4, 0.24, d * 0.5 + 0.45), 1.0, Vector3(0, 0, 1))
 	L._card(mesh, "DUMP-PLANT-WILD", Vector3(1.4, 0.24, d * 0.5 + 0.45), 0.9, Vector3(0, 0, 1))
 	mesh.tube("wood_dark", Vector3(1.0, 2.35, d * 0.5 + 0.05), Vector3(1.0, 2.35, d * 0.5 + 0.45), 0.04, 4, false)
