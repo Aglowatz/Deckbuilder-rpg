@@ -1644,3 +1644,17 @@ the Old Service Tunnels (Spotless 66, +6), the castle normals (100). Not re-meas
 | Royal Audit (C-30): cost 5 -> 3 generic | The owner's call (Nov 28). It is also in enemy decks (Captain Spotless, the castle's guards), which get it cheaper too. |
 | The Raccoon bug fixed (no number changed): every eat needs and spends a real Garbage | With a rule that blocks Garbage (the Rot Tunnel Horror's "Bad Air") a Raccoon's Possum Prowler pumped for nothing; an eat with other costs could pass its check and then fail silently. `ResourceRules.can_eat` / `eat`, `AbilityRunner.can_pay_costs` / `pay_costs`. |
 
+
+## Nov 29 (the owner's decisions)
+
+| Change | Why |
+|---|---|
+| Raccoon (R-27): cost R -> **1 + R** | Approved (Nov 26 night, proposal B1): it carried Refusemancer drafts (+12 to +22 points of win rate with it in the deck). |
+| En Garde-Manger (G-23): 2/4 -> **3/4** | Approved (proposal B2): Gourmand is the weak draft Path. |
+| The Ancient Spotter, "Ancient Form": its units +5/+4 -> **+3/+3** | Approved: one of the two postgame fights with no winning build. Sim, 40 builds x 8 games: 13 of 320 -> 22 of 320; the best build 3 of 8 -> 4 of 8 (`docs/design/sim/nov29/postgame_walls_*.md`). |
+| Echo of the Rotheart, "Evergreen Glass": **no longer heals 2 at the start of each of its turns** (still 4 Garbage and +0/+1) | Approved: the other one. Sim: see the same files and the Nov 29 report. |
+| Classic Draft: **every three-win run pays the first-win prize** (the 300 gold / 200 XP bonus and the Gilded Pack on top of 140 / 80 and the Path Pack) | The owner: replays give full rewards, the same as the first time. `rewards.full_rewards_every_win` in `data/draft/draft_rules.json`. |
+| Draft of the Day: **pays once per day** (the first finished run), gold and XP at **150 %** of Classic's and **one more Gilded Pack** on three wins | The owner. `rewards.daily`; the day rule and the clock guard are `core/draft/daily_prize.gd`. |
+| Puzzle Tables' prizes: 150/120 + General; 200/160 + **one pack of each Path**; 300/220 + Gilded General + 2 General II; 400/280 + 2 Gilded General + General II; 600/400 + 2 Prismatic + 2 Gilded General | The owner: no "your Path's Pack"; rising table by table, table 5 the best. |
+| Table 5, All In: the fold at seven units and the 2-damage sweep removed; **Hal destroys one non-Infrastructure card of yours each turn** (a fixed shuffle); Pit Boss every turn -> **every second turn**; 52 -> **44 HP** | The owner's rework. With a Pit Boss every turn at 52 HP no deck won (0 of 156); now exploit decks 75 / 58 / 58 %, late decks 100 / 83 / 42 / 33 %, the four reference decks 27 %. |
+| No reward by the player's own Path: the Clashatorium's own-Path packs and essence, the level track's Path / Gilded Packs, the Bestiary and Collection milestones -> General Pack / General Pack II / Gilded General Pack, essence of all four Paths | The owner: the Path chosen at the start decides the starting deck and nothing else. |
