@@ -688,6 +688,11 @@ func _select_item(item: ItemData) -> void:
 
 func _on_item_slot_pressed(index: int) -> void:
 	var profile: PlayerProfile = Session.profile
+	if profile == null:
+		# Nov 29 (the soak, seed 6): the page can be opened in the forest before a Path is chosen, when there is no hero sheet yet
+		Audio.sfx(&"ui_error", -6.0)
+		_say(NO_PROFILE_TEXT, Color("ff8a85"))
+		return
 	if index >= profile.item_slots:
 		Audio.sfx(&"ui_error", -6.0)
 		_say("Slot %d opens at level %d." % [index + 1, item_slot_unlock_level(index)], Color("ff8a85"))
@@ -764,7 +769,15 @@ func _open_pack(pack_id: String) -> void:
 # ---- Equipment selection page (spec 6) -------------------------------------------------------------------------------------------
 
 
+## What a slot says before the hero has a sheet (the opening, before the Path is chosen).
+const NO_PROFILE_TEXT: String = "Nothing to wear or carry yet: choose your Path first."
+
+
 func _on_equipment_slot_pressed(slot: EquipmentData.Slot) -> void:
+	if Session.profile == null:
+		Audio.sfx(&"ui_error", -6.0)
+		_say(NO_PROFILE_TEXT, Color("ff8a85"))
+		return
 	if not Session.profile.has_equipment_slot(slot):
 		Audio.sfx(&"ui_error", -6.0)
 		_say(equipment_unlock_text() + ".", Color("ff8a85"))
