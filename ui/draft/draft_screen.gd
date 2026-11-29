@@ -34,6 +34,8 @@ const SWAP_SCALE: float = 0.34
 const SIDE_WIDTH: float = 440.0
 const DECK_PANEL_WIDTH: float = 500.0
 const BAIZE_ID: String = "UI-DRAFT-BG"
+## Nov 28 (Part C.2): the baize without the three painted card places (each card on offer draws its own, `DraftKit.slot_outline`).
+const BAIZE_CLEAN_ID: String = "UI-DRAFT-BG-CLEAN"
 const REROLL_ICON: String = "ICON-UI-REROLL"
 
 var _notice: String = ""
@@ -86,15 +88,23 @@ func _build() -> void:
 
 ## The green baize of the mock-up, inside the page's gold frame and under everything the page holds.
 func _lay_baize() -> void:
-	if not UiArt.has(BAIZE_ID) or not is_glass():
+	var baize_id: String = baize_id()
+	if baize_id == "" or not is_glass():
 		return
-	var baize: Control = DraftKit.backdrop(UiArt.texture(BAIZE_ID), 0.12)
+	var baize: Control = DraftKit.backdrop(UiArt.texture(baize_id), 0.12)
 	baize.name = "Baize"
 	baize.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, GLASS_GAP + 22)
 	baize.clip_contents = true
 	add_child(baize)
 	var page: Node = get_node_or_null("GlassPage")
 	move_child(baize, page.get_index() + 1 if page != null else 0)
+
+
+## The baize picture in use: the clean one (no painted card places) when it is there, else the original; "" with neither.
+static func baize_id() -> String:
+	if UiArt.has(BAIZE_CLEAN_ID):
+		return BAIZE_CLEAN_ID
+	return BAIZE_ID if UiArt.has(BAIZE_ID) else ""
 
 
 func _refresh() -> void:
@@ -216,6 +226,7 @@ func _option(kind: String, id: String, index: int, card_scale: float = PICK_SCAL
 	tile.custom_minimum_size = size
 	tile.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	tile.pressed.connect(func() -> void: _pick(index))
+	tile.add_child(DraftKit.slot_outline(size))
 	var label: String = "Take"
 	match kind:
 		DraftEngine.KIND_CARD:
@@ -747,6 +758,7 @@ func _fill_dungeon_pick(draft: DraftState) -> void:
 		tile.toggle_mode = true
 		tile.button_pressed = index == _chosen
 		tile.custom_minimum_size = CardView.SIZE * 0.9
+		tile.add_child(DraftKit.slot_outline(CardView.SIZE * 0.9))  # Nov 28 (Part C.2): its place on the baize, under it at every size
 		var view: Control = CardView.wrapped(card, 0.9)
 		view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		view.modulate = Color.WHITE if (_chosen < 0 or index == _chosen) else Color(0.55, 0.55, 0.62)

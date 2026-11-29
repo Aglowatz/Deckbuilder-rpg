@@ -1416,6 +1416,12 @@ func pad_click_card(view: CardView) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	# Nov 28 (Part C.1): Escape backs out of a target choice, as the Cancel button and a right click do, and that press is used up, so the
+	# pause menu does not open with it (SceneManager opens it from `_unhandled_input`). The controller's B does the same (`BattlePad.back`).
+	if event.is_action_pressed(&"pause") and escape_cancels_targeting():
+		get_viewport().set_input_as_handled()
+		_cancel_targeting()
+		return
 	# Fable pass Nov 1 (late critic #1): Space, E and Enter also keep the opening hand and press Continue on the result panel (a keyboard
 	# player was stuck on both: they were mouse-only).
 	if event.is_action_pressed(&"battle_advance") or (UiInput.is_confirm(event) and (mode == Mode.MULLIGAN or mode == Mode.OVER)):
@@ -2258,6 +2264,11 @@ func _begin_targeting(source: int, options: Array[int], action_type: GameAction.
 	var self_target: bool = options.has(Targets.player(0))
 	hud.set_portrait_targets(self_target, opponent_target)
 	_refresh_ui()
+
+
+## True when Escape should cancel a target choice now (choosing a target, no confirm dialog over it).
+func escape_cancels_targeting() -> bool:
+	return mode == Mode.TARGETING and not _confirm_open
 
 
 func _cancel_targeting() -> void:

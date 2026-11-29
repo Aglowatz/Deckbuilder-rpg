@@ -62,6 +62,35 @@ static func button(words: String, node_name: String, action: Callable, size: Vec
 
 
 ## A picture that covers the whole screen (or its parent), cropped to fit.
+## Nov 28 (Part C.2): the outline of a card's place on the baize, drawn under each card on offer. The draft table's picture had the three
+## places painted in, left of centre, while the cards are laid out by the window's width and the screen's own layout: at most sizes the
+## cards missed their painted places (the owner's screenshot). The table now uses a copy with the painted places removed
+## (UI-DRAFT-BG-CLEAN, tools/art/clean_draft_baize.py; Batch 22 asks for a clean painting) and each card brings its own place.
+const SLOT_MARGIN: float = 12.0
+const SLOT_FILL: Color = Color(0.55, 0.85, 0.45, 0.13)
+const SLOT_EDGE: Color = Color(0.82, 0.95, 0.68, 0.32)
+
+
+static func slot_outline(card_size: Vector2) -> Panel:
+	var slot: Panel = Panel.new()
+	slot.name = "SlotOutline"
+	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style: StyleBoxFlat = StyleBoxFlat.new()
+	style.bg_color = SLOT_FILL
+	style.border_color = SLOT_EDGE
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(int(maxf(10.0, card_size.x * 0.07)))
+	style.anti_aliasing = true
+	slot.add_theme_stylebox_override(&"panel", style)
+	slot.set_anchors_preset(Control.PRESET_FULL_RECT)
+	slot.offset_left = -SLOT_MARGIN
+	slot.offset_top = -SLOT_MARGIN
+	slot.offset_right = SLOT_MARGIN
+	slot.offset_bottom = SLOT_MARGIN
+	slot.show_behind_parent = true
+	return slot
+
+
 static func backdrop(texture: Texture2D, shade: float = 0.0) -> Control:
 	var holder: Control = Control.new()
 	holder.name = "Backdrop"
