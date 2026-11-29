@@ -22,6 +22,12 @@ func before_each() -> void:
 	Session.set_flag(StringName(DraftChallenges.ARENA_FLAG))
 
 
+func after_each() -> void:
+	# a finished puzzle bout leaves its result for the town to show: not for the next test's town
+	Session.pending_arena_result = {}
+	Session.pending_level_ups.clear()
+
+
 # ---- B.1 the prizes -----------------------------------------------------------------------------------------------------------------
 
 

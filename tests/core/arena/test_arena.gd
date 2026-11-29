@@ -291,7 +291,7 @@ func test_first_clear_pays_the_prize_once_then_only_replay_gold() -> void:
 	assert_true(Session.is_arena_cleared("arena_warmup"))
 	assert_eq(Session.arena_cleared_count(), 1)
 	assert_gte(Session.gold, gold_before + 90)
-	assert_true(str((first["reward"] as Dictionary).get("pack", "")).begins_with("path_"), "a pack of the player's own Path (Bronze pays packs)")
+	assert_eq(str((first["reward"] as Dictionary).get("pack", "")), PackRules.GENERAL_1_ID, "a General Pack (Bronze pays packs; Nov 29, the owner: no prize by the player's own Path)")
 	var packs: int = Session.profile.total_packs()
 	var gold_mid: int = Session.gold
 	var again: Dictionary = _win("arena_warmup")

@@ -114,7 +114,7 @@ func test_the_puzzles_keep_their_ids_tiers_and_prizes() -> void:
 		"arena_lethal_lunch": [1, {"gold": 120, "xp": 40, "pack": "general_1"}],
 		"arena_hold_the_line": [2, {"gold": 150, "xp": 80, "pack": "general_2"}],
 		"arena_zero_to_hero": [3, {"gold": 200, "xp": 120, "pack": "general_2", "item": "energy_draught"}],
-		"arena_final_bell": [4, {"gold": 300, "xp": 150, "pack": "general_2", "essence": {"primary": 6}}],
+		"arena_final_bell": [4, {"gold": 300, "xp": 150, "pack": "general_2", "essence": {"B": 2, "G": 2, "R": 2, "N": 2}}],  # Nov 29 (the owner): it was 6 of the player's own Path
 	}
 	for id: String in expected.keys():
 		var encounter: ArenaEncounter = ArenaDefs.find(id)
