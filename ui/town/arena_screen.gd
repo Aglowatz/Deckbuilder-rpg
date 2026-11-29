@@ -230,7 +230,7 @@ static func reward_text(reward: Dictionary) -> String:
 		if card != null:
 			parts.append(card.display_name)
 	if reward.has("pack"):
-		var pack: PackData = PackCatalog.find(str(reward["pack"])) if str(reward["pack"]) != "primary" else PackCatalog.path_pack(Session.profile.primary_affinity)
+		var pack: PackData = PackCatalog.find(str(reward["pack"]))
 		if pack != null:
 			parts.append("a %s" % pack.display_name)
 	if reward.has("gold"):

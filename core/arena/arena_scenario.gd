@@ -170,14 +170,19 @@ static func resolve_reward(encounter: ArenaEncounter, primary: Affinity.Type, le
 	for key: String in ["gold", "xp"]:
 		if result.has(key):
 			result[key] = int(round(float(int(result[key])) * factor / 5.0)) * 5
-	# Overnight Nov 19 (Part 6.3): every win pays a pack; "primary" is the player's own Path Pack.
+	# Nov 29 (Part B.1, the owner): no prize follows the Path the player chose at the start. A prize that still says "primary" (old
+	# data) is paid Path-neutral: a General Pack II, and its essence shared out over the four Paths (rounded up).
 	if result.has("pack") and str(result["pack"]) == "primary":
-		var path_pack: PackData = PackCatalog.path_pack(primary)
-		result["pack"] = path_pack.id if path_pack != null else "general_1"
+		result["pack"] = PackRules.GENERAL_2_ID
 	var essence: Dictionary = {}
 	for key: Variant in (encounter.reward.get("essence", {}) as Dictionary).keys():
-		var path: Affinity.Type = primary if str(key) == "primary" else Affinity.from_symbol(str(key))
-		essence[path] = int(essence.get(path, 0)) + int((encounter.reward["essence"] as Dictionary)[key])
+		var amount: int = int((encounter.reward["essence"] as Dictionary)[key])
+		if str(key) == "primary":
+			for path: Affinity.Type in [Affinity.Type.BEEFCAKE, Affinity.Type.GOURMAND, Affinity.Type.NECROCRAT, Affinity.Type.REFUSEMANCER]:
+				essence[path] = int(essence.get(path, 0)) + ceili(amount / 4.0)
+			continue
+		var named: Affinity.Type = Affinity.from_symbol(str(key))
+		essence[named] = int(essence.get(named, 0)) + amount
 	if not essence.is_empty():
 		result["essence"] = essence
 	return result

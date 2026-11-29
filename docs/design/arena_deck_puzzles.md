@@ -8,6 +8,7 @@ Nov 26 night, Part A2 (brief `docs/prompts/opus_nov26_night_v2.md`). Five harder
 - **The player always goes first**, so a bout depends only on the player's own deck order. The same rules are in effect every attempt.
 - **The player brings their own deck, gear and items**, as in any main-game fight (the deck check runs before the bout).
 - **Unlimited retries, no entry fee.** The first win pays the prize; a replay pays nothing (a deterministic bout would be a farm).
+- **Nov 29 (the owner):** no prize follows the Path the player chose at the start (table 2 paid "your Path's Pack"; it pays one pack of each Path), the prizes rise table by table, and **table 5 was reworked**: Hal no longer folds at seven units and no longer sweeps the felt for 2; each of his turns he destroys one of your non-Infrastructure cards, named by a fixed shuffle (`HousePick`). With a Pit Boss every turn no deck of the sim won a game (0 of 156), so the Pit Boss comes every SECOND turn and Hal has 44 HP (it was 52). Walls and a burn rush were tried as exploits and lost every game; they are not listed.
 - **Order:** each table opens when the one before it is won (the first with the Shuffle House; the fifth also waits for Primm). Winning a table is the last step of its arena quest, so a save that finished a quest before tonight keeps it finished and can still play the table.
 
 ## The five tables
@@ -15,10 +16,10 @@ Nov 26 night, Part A2 (brief `docs/prompts/opus_nov26_night_v2.md`). Five harder
 | # | Table | Opponent | Arena quest (level) | Player level | The weakness to find | Prize |
 |---:|---|---|---|---:|---|---|
 | 1 | **The Tea Garden Grows** | Madame Darjeeling | arena_open_table | 14 | the snowball: kill the sprouts while they are small (cheap removal, Toxic blockers, bounce: a token sent back is gone) | 150 gold, 120 XP, a General Pack |
-| 2 | **Behind the Velvet Rope** | Maurice, Head of Security | arena_spin_the_wheel | 16 | a wall of 1/4 blockers: a board wipe (4 damage to every unit, or destroy them all) clears the lot | 200 gold, 160 XP, your Path's Pack |
-| 3 | **The Last Ride** | Dizzy Lizzie, Carousel Queen | arena_high_rollers | 18 | a clock and a ground wall: damage that is never blocked (Flying, Elusive, damage straight to her) wins before her turn 7 | 250 gold, 200 XP, a Gilded Pack |
-| 4 | **The Confetti Cannon** | Tilda Tinsel, Confetti Cannoneer | arena_two_of_a_kind | 20 | a rule that cuts both ways: the cannon kills your small units too, and every unit of yours that dies costs HER 2 HP | 300 gold, 250 XP, a Gilded Pack |
-| 5 | **All In** | "Honest" Hal Lowball | arena_full_house | 23 | an alternate win: control seven units at once and Hal folds on the spot, however much HP he has left | 400 gold, 300 XP, a Prismatic Pack |
+| 2 | **Behind the Velvet Rope** | Maurice, Head of Security | arena_spin_the_wheel | 16 | a wall of 1/4 blockers: a board wipe (4 damage to every unit, or destroy them all) clears the lot | 200 gold, 160 XP, one pack of each Path (four Path Packs) |
+| 3 | **The Last Ride** | Dizzy Lizzie, Carousel Queen | arena_high_rollers | 18 | a clock and a ground wall: damage that is never blocked (Flying, Elusive, damage straight to her) wins before her turn 7 | 300 gold, 220 XP, a Gilded General Pack, 2 x General Pack II |
+| 4 | **The Confetti Cannon** | Tilda Tinsel, Confetti Cannoneer | arena_two_of_a_kind | 20 | a rule that cuts both ways: the cannon kills your small units too, and every unit of yours that dies costs HER 2 HP | 400 gold, 280 XP, 2 x Gilded General Pack, a General Pack II |
+| 5 | **All In** | "Honest" Hal Lowball | arena_full_house | 23 | he removes exactly one card a turn: go wide with cheap bodies and tokens (each loss is a 1/1), lean on the Infrastructure he cannot touch, bring things back from the Refuse Pile, or end it before the Pit Bosses pile up | 600 gold, 400 XP, 2 x Prismatic Pack, 2 x Gilded General Pack |
 
 ## 1. The Tea Garden Grows (Madame Darjeeling)
 
@@ -52,13 +53,13 @@ Nov 26 night, Part A2 (brief `docs/prompts/opus_nov26_night_v2.md`). Five harder
 
 **The decks** (every list is 45+ cards within the copy caps of its level):
 
-- **Exploit: Weed Whacker (Beefcake removal)** (L14): 3x Dropped Weights, 3x Desk Flip, 3x Kettlebell, 3x Shot Putter, 3x Hammer Thrower, 3x Overclocked Mill Worker, 3x Late-ish Courier, 3x Portal Ripper, 3x Leg Day Survivor, 3x Counterweight, 16x basic Beefcake Infrastructure.
-- **Exploit: Garden Pests (Refusemancer traps)** (L14): 3x Garbage Pit, 3x Rusty Spring Trap, 3x Turf War, 3x Junkyard Giraffe, 3x Heap Tortoise, 3x Kidding Around, 3x Curbside Rat, 3x Let Them Eat Cake, 3x Alley Scrap, 3x Acid Vomitor, 16x basic Refusemancer Infrastructure.
-- **Exploit: Kitchen Traps (Gourmand)** (L14): 3x Health Code Violation, 3x Sent Back to the Kitchen, 3x Dinner Is Served, 3x Pest Control, 3x Food Critic, 3x Sourdough Sentry, 3x En Garde-Manger, 3x Soup Kitchen Volunteer, 3x Sous Chef, 2x Plate It, 17x basic Gourmand Infrastructure.
-- **Late: Beefcake Titans (L25)** (L25): 3x Portal-Ripping Titan, 3x Hulking Hauler, 3x Bomb in the Pack, 3x Protein Farts, 3x Swole Patrol Sergeant, 3x Baron Quadzilla, Lord of Leg Day, 3x Beefy Bouncer, 3x The Carpool, 3x Yeet, 3x Flex on 'Em, 2x The Big Unit, 2x Barbell of the Ancients, 3x Hammer Thrower, 18x basic Beefcake Infrastructure. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
-- **Late: Necrocrat Board Control (L25)** (L25): 3x Mass Layoffs, 3x Final Notice, 3x Pink Slip, 3x Lich of Accounts Payable, 3x Middle Management Zombie, 3x Post-Human Resources Ghoul, 3x Grave Shift Worker, 3x Audit Wraith, 3x Notary Wraith, 3x Hazmat Intern, 3x Pending Approval, 2x Mandatory Optional Team Meeting, 2x Unconscionable Contract, 3x Hall of Records, 15x basic Necrocrat Infrastructure. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
-- **Late: Gourmand Golem Kitchen (L25)** (L25): 2x Grand Chef Escoffina, 3x Chef de Golem, 2x The Infinite Pantry, 1x The Eternal Banquet, 3x Head Health Inspector, 3x Toro Toro, 3x Meatloaf Mold, 3x The Cullinator, 3x Pastry Artificer, 3x Stock The Pantry, 2x Banquet Hall, 3x Plate It, 3x Food Critic, 16x basic Gourmand Infrastructure. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
-- **Late: Refusemancer Heap (L25)** (L25): 2x Archdruid Compostella, 2x The Mother Heap, 2x Mount Trashmore, 3x Landfill Leviathan, 3x Poo-uid, 2x Raccoon, 3x Sewer Choir, 3x Acid Vomitor, 3x Manure Miracle, 3x Heap Tortoise, 3x Junkyard Giraffe, 3x Kidding Around, 16x basic Refusemancer Infrastructure. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
+- **Exploit: Weed Whacker (Beefcake removal)** (L14): 3x B-03, 3x B-36, 3x B-15, 3x B-10, 3x B-34, 3x B-24, 3x B-07, 3x B-06, 3x B-12, 3x B-19, 16x BAS-B.
+- **Exploit: Garden Pests (Refusemancer traps)** (L14): 3x R-12, 3x R-14, 3x R-15, 3x R-07, 3x R-09, 3x R-05, 3x R-06, 3x R-21, 3x R-19, 3x R-22, 16x BAS-R.
+- **Exploit: Kitchen Traps (Gourmand)** (L14): 3x G-24, 3x G-17, 3x G-16, 3x G-35, 3x G-05, 3x G-04, 3x G-23, 3x G-06, 3x G-07, 2x G-20, 17x BAS-G.
+- **Late: Beefcake Titans (L25)** (L25): 3x B-28, 3x B-13, 3x B-38, 3x B-27, 3x B-29, 3x B-37, 3x B-11, 3x B-26, 3x B-25, 3x B-21, 2x B-32, 2x B-30, 3x B-34, 18x BAS-B. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
+- **Late: Necrocrat Board Control (L25)** (L25): 3x N-29, 3x N-34, 3x N-15, 3x N-28, 3x N-23, 3x N-03, 3x N-07, 3x N-26, 3x N-06, 3x N-38, 3x N-35, 2x N-27, 2x N-32, 3x INF-02, 15x BAS-N. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
+- **Late: Gourmand Golem Kitchen (L25)** (L25): 2x G-33, 3x G-28, 2x G-30, 1x G-32, 3x G-29, 3x G-27, 3x G-12, 3x G-22, 3x G-08, 3x G-25, 2x G-26, 3x G-20, 3x G-05, 16x BAS-G. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
+- **Late: Refusemancer Heap (L25)** (L25): 2x R-33, 2x R-30, 2x R-29, 3x R-36, 3x R-28, 2x R-27, 3x R-35, 3x R-22, 3x R-25, 3x R-09, 3x R-07, 3x R-05, 16x BAS-R. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
 - **Reference decks**: each Path's `ProgressionModel.reference_deck` at L14 with `equipment_for` / `items_for` of that level.
 
 **A recorded winning line** (Exploit: Weed Whacker (Beefcake removal), the player's shuffle seed 8101, won on turn 9; the test replays it):
@@ -141,13 +142,13 @@ result: WIN (turn 9, your HP 2, Madame Darjeeling HP -9)
 
 **The decks** (every list is 45+ cards within the copy caps of its level):
 
-- **Exploit: Bomb Squad (Beefcake)** (L16): 2x Bomb in the Pack, 3x Flex on 'Em, 3x Hammer Thrower, 3x Hulking Hauler, 3x Leg Day Survivor, 3x Beefy Bouncer, 3x The Carpool, 3x Portal Ripper, 3x Late-ish Courier, 3x Yeet, 2x Protein Shake, 18x basic Beefcake Infrastructure.
-- **Exploit: The Layoff (Necrocrat)** (L16): 2x Mass Layoffs, 3x Pending Approval, 3x Infernal Intern, 3x Notary Wraith, 3x Audit Wraith, 3x Soul Collector, 2x Middle Management Zombie, 3x Post-Human Resources Ghoul, 3x Grave Shift Worker, 3x Pink Slip, 2x Final Notice, 18x basic Necrocrat Infrastructure.
-- **Exploit: Velvet Gloves (Elusive scouts + Beefcake tools)** (L16): 3x Resistance Scout, 3x Traveler's Sword, 3x Adventurer's Pack, 3x Bronzer, 3x Lifting Gloves, 3x Sledgehammer, 3x Weight Belt, 3x Pre-Workout Canister, 3x Flex on 'Em, 3x Late-ish Courier, 18x basic Beefcake Infrastructure.
-- **Late: Beefcake Titans (L25)** (L25): 3x Portal-Ripping Titan, 3x Hulking Hauler, 3x Bomb in the Pack, 3x Protein Farts, 3x Swole Patrol Sergeant, 3x Baron Quadzilla, Lord of Leg Day, 3x Beefy Bouncer, 3x The Carpool, 3x Yeet, 3x Flex on 'Em, 2x The Big Unit, 2x Barbell of the Ancients, 3x Hammer Thrower, 18x basic Beefcake Infrastructure. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
-- **Late: Necrocrat Board Control (L25)** (L25): 3x Mass Layoffs, 3x Final Notice, 3x Pink Slip, 3x Lich of Accounts Payable, 3x Middle Management Zombie, 3x Post-Human Resources Ghoul, 3x Grave Shift Worker, 3x Audit Wraith, 3x Notary Wraith, 3x Hazmat Intern, 3x Pending Approval, 2x Mandatory Optional Team Meeting, 2x Unconscionable Contract, 3x Hall of Records, 15x basic Necrocrat Infrastructure. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
-- **Late: Gourmand Golem Kitchen (L25)** (L25): 2x Grand Chef Escoffina, 3x Chef de Golem, 2x The Infinite Pantry, 1x The Eternal Banquet, 3x Head Health Inspector, 3x Toro Toro, 3x Meatloaf Mold, 3x The Cullinator, 3x Pastry Artificer, 3x Stock The Pantry, 2x Banquet Hall, 3x Plate It, 3x Food Critic, 16x basic Gourmand Infrastructure. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
-- **Late: Refusemancer Heap (L25)** (L25): 2x Archdruid Compostella, 2x The Mother Heap, 2x Mount Trashmore, 3x Landfill Leviathan, 3x Poo-uid, 2x Raccoon, 3x Sewer Choir, 3x Acid Vomitor, 3x Manure Miracle, 3x Heap Tortoise, 3x Junkyard Giraffe, 3x Kidding Around, 16x basic Refusemancer Infrastructure. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
+- **Exploit: Bomb Squad (Beefcake)** (L16): 2x B-38, 3x B-21, 3x B-34, 3x B-13, 3x B-12, 3x B-11, 3x B-26, 3x B-06, 3x B-07, 3x B-25, 2x B-35, 18x BAS-B.
+- **Exploit: The Layoff (Necrocrat)** (L16): 2x N-29, 3x N-35, 3x N-02, 3x N-06, 3x N-26, 3x N-39, 2x N-23, 3x N-03, 3x N-07, 3x N-15, 2x N-34, 18x BAS-N.
+- **Exploit: Velvet Gloves (Elusive scouts + Beefcake tools)** (L16): 3x C-23, 3x C-11, 3x C-26, 3x B-02, 3x B-16, 3x B-18, 3x B-14, 3x B-17, 3x B-21, 3x B-07, 18x BAS-B.
+- **Late: Beefcake Titans (L25)** (L25): 3x B-28, 3x B-13, 3x B-38, 3x B-27, 3x B-29, 3x B-37, 3x B-11, 3x B-26, 3x B-25, 3x B-21, 2x B-32, 2x B-30, 3x B-34, 18x BAS-B. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
+- **Late: Necrocrat Board Control (L25)** (L25): 3x N-29, 3x N-34, 3x N-15, 3x N-28, 3x N-23, 3x N-03, 3x N-07, 3x N-26, 3x N-06, 3x N-38, 3x N-35, 2x N-27, 2x N-32, 3x INF-02, 15x BAS-N. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
+- **Late: Gourmand Golem Kitchen (L25)** (L25): 2x G-33, 3x G-28, 2x G-30, 1x G-32, 3x G-29, 3x G-27, 3x G-12, 3x G-22, 3x G-08, 3x G-25, 2x G-26, 3x G-20, 3x G-05, 16x BAS-G. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
+- **Late: Refusemancer Heap (L25)** (L25): 2x R-33, 2x R-30, 2x R-29, 3x R-36, 3x R-28, 2x R-27, 3x R-35, 3x R-22, 3x R-25, 3x R-09, 3x R-07, 3x R-05, 16x BAS-R. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
 - **Reference decks**: each Path's `ProgressionModel.reference_deck` at L16 with `equipment_for` / `items_for` of that level.
 
 **A recorded winning line** (Exploit: Bomb Squad (Beefcake), the player's shuffle seed 8100, won on turn 9; the test replays it):
@@ -217,13 +218,13 @@ result: WIN (turn 9, your HP 6, Maurice, Head of Security HP -13)
 
 **The decks** (every list is 45+ cards within the copy caps of its level):
 
-- **Exploit: Flying Circus (Necrocrat flyers)** (L18): 3x Notary Wraith, 3x Audit Wraith, 3x Soul Collector, 3x Courier Pigeon, 3x Corporate-Approved Pen, 3x Traveler's Sword, 3x Rally the Village, 3x Infernal Intern, 3x Skeleton Clerk, 3x Compliance Review, 18x basic Necrocrat Infrastructure.
-- **Exploit: Burn Notice (Beefcake burn to face)** (L18): 3x Flex on 'Em, 3x Hammer Thrower, 3x Yeet, 3x Hulking Hauler, 3x Leg Day Survivor, 3x The Carpool, 3x Portal Ripper, 3x Shot Putter, 3x Protein Shake, 3x Pre-Workout Canister, 18x basic Beefcake Infrastructure.
-- **Exploit: Ghost Kitchen (Gourmand-Necrocrat flyers)** (L18): 2x The Haunted Buffet, 3x Ghost Pepper, 2x Ghoul Sommelier, 3x Line Cook, 3x Stock The Pantry, 3x Notary Wraith, 3x Audit Wraith, 3x Soul Collector, 3x Amuse-Bouche, 3x Sous Boo, 9x basic Gourmand Infrastructure, 9x basic Necrocrat Infrastructure.
-- **Late: Beefcake Titans (L25)** (L25): 3x Portal-Ripping Titan, 3x Hulking Hauler, 3x Bomb in the Pack, 3x Protein Farts, 3x Swole Patrol Sergeant, 3x Baron Quadzilla, Lord of Leg Day, 3x Beefy Bouncer, 3x The Carpool, 3x Yeet, 3x Flex on 'Em, 2x The Big Unit, 2x Barbell of the Ancients, 3x Hammer Thrower, 18x basic Beefcake Infrastructure.
-- **Late: Necrocrat Board Control (L25)** (L25): 3x Mass Layoffs, 3x Final Notice, 3x Pink Slip, 3x Lich of Accounts Payable, 3x Middle Management Zombie, 3x Post-Human Resources Ghoul, 3x Grave Shift Worker, 3x Audit Wraith, 3x Notary Wraith, 3x Hazmat Intern, 3x Pending Approval, 2x Mandatory Optional Team Meeting, 2x Unconscionable Contract, 3x Hall of Records, 15x basic Necrocrat Infrastructure.
-- **Late: Gourmand Golem Kitchen (L25)** (L25): 2x Grand Chef Escoffina, 3x Chef de Golem, 2x The Infinite Pantry, 1x The Eternal Banquet, 3x Head Health Inspector, 3x Toro Toro, 3x Meatloaf Mold, 3x The Cullinator, 3x Pastry Artificer, 3x Stock The Pantry, 2x Banquet Hall, 3x Plate It, 3x Food Critic, 16x basic Gourmand Infrastructure. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
-- **Late: Refusemancer Heap (L25)** (L25): 2x Archdruid Compostella, 2x The Mother Heap, 2x Mount Trashmore, 3x Landfill Leviathan, 3x Poo-uid, 2x Raccoon, 3x Sewer Choir, 3x Acid Vomitor, 3x Manure Miracle, 3x Heap Tortoise, 3x Junkyard Giraffe, 3x Kidding Around, 16x basic Refusemancer Infrastructure. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
+- **Exploit: Flying Circus (Necrocrat flyers)** (L18): 3x N-06, 3x N-26, 3x N-39, 3x C-04, 3x N-08, 3x C-11, 3x C-13, 3x N-02, 3x N-01, 3x N-37, 18x BAS-N.
+- **Exploit: Burn Notice (Beefcake burn to face)** (L18): 3x B-21, 3x B-34, 3x B-25, 3x B-13, 3x B-12, 3x B-26, 3x B-06, 3x B-10, 3x B-35, 3x B-17, 18x BAS-B.
+- **Exploit: Ghost Kitchen (Gourmand-Necrocrat flyers)** (L18): 2x GN-07, 3x GN-04, 2x GN-12, 3x G-01, 3x G-25, 3x N-06, 3x N-26, 3x N-39, 3x G-34, 3x GN-01, 9x BAS-G, 9x BAS-N.
+- **Late: Beefcake Titans (L25)** (L25): 3x B-28, 3x B-13, 3x B-38, 3x B-27, 3x B-29, 3x B-37, 3x B-11, 3x B-26, 3x B-25, 3x B-21, 2x B-32, 2x B-30, 3x B-34, 18x BAS-B.
+- **Late: Necrocrat Board Control (L25)** (L25): 3x N-29, 3x N-34, 3x N-15, 3x N-28, 3x N-23, 3x N-03, 3x N-07, 3x N-26, 3x N-06, 3x N-38, 3x N-35, 2x N-27, 2x N-32, 3x INF-02, 15x BAS-N.
+- **Late: Gourmand Golem Kitchen (L25)** (L25): 2x G-33, 3x G-28, 2x G-30, 1x G-32, 3x G-29, 3x G-27, 3x G-12, 3x G-22, 3x G-08, 3x G-25, 2x G-26, 3x G-20, 3x G-05, 16x BAS-G. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
+- **Late: Refusemancer Heap (L25)** (L25): 2x R-33, 2x R-30, 2x R-29, 3x R-36, 3x R-28, 2x R-27, 3x R-35, 3x R-22, 3x R-25, 3x R-09, 3x R-07, 3x R-05, 16x BAS-R. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
 - **Reference decks**: each Path's `ProgressionModel.reference_deck` at L18 with `equipment_for` / `items_for` of that level.
 
 **A recorded winning line** (Exploit: Flying Circus (Necrocrat flyers), the player's shuffle seed 8100, won on turn 7; the test replays it):
@@ -296,13 +297,13 @@ result: WIN (turn 7, your HP 19, Dizzy Lizzie, Carousel Queen HP -15)
 
 **The decks** (every list is 45+ cards within the copy caps of its level):
 
-- **Exploit: Rat Parade (Refusemancer tokens)** (L20): 3x Sewer Choir, 3x Kidding Around, 3x Curbside Rat, 3x Bird of Paradump, 3x Dumpster Diver, 3x Mulch Mole, 3x Late-Pick Hero, 3x Curb Alert, 3x Junkyard Giraffe, 3x Heap Tortoise, 18x basic Refusemancer Infrastructure.
-- **Exploit: Temp Agency (Necrocrat sacrifice)** (L20): 3x Pending Approval, 2x The Breakroom, 3x I've Made a Huge Mistake, 3x Become Useful at Work, 3x Skeleton Clerk, 3x Infernal Intern, 3x Body-builder, 3x Hazmat Intern, 3x Middle Management Zombie, 3x Grave Shift Worker, 18x basic Necrocrat Infrastructure.
-- **Exploit: Militia Muster (Pathless tokens)** (L20): 3x Mercenary Captain, 3x Ambush Party, 3x Cannon Fodder, 3x Courier Pigeon, 3x Village Militia, 3x Watchtower Archer, 3x Shield Bearer, 3x Tavern Regular, 3x Second Wind, 3x Rally the Village, 18x basic Beefcake Infrastructure.
-- **Late: Beefcake Titans (L25)** (L25): 3x Portal-Ripping Titan, 3x Hulking Hauler, 3x Bomb in the Pack, 3x Protein Farts, 3x Swole Patrol Sergeant, 3x Baron Quadzilla, Lord of Leg Day, 3x Beefy Bouncer, 3x The Carpool, 3x Yeet, 3x Flex on 'Em, 2x The Big Unit, 2x Barbell of the Ancients, 3x Hammer Thrower, 18x basic Beefcake Infrastructure. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
-- **Late: Necrocrat Board Control (L25)** (L25): 3x Mass Layoffs, 3x Final Notice, 3x Pink Slip, 3x Lich of Accounts Payable, 3x Middle Management Zombie, 3x Post-Human Resources Ghoul, 3x Grave Shift Worker, 3x Audit Wraith, 3x Notary Wraith, 3x Hazmat Intern, 3x Pending Approval, 2x Mandatory Optional Team Meeting, 2x Unconscionable Contract, 3x Hall of Records, 15x basic Necrocrat Infrastructure. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
-- **Late: Gourmand Golem Kitchen (L25)** (L25): 2x Grand Chef Escoffina, 3x Chef de Golem, 2x The Infinite Pantry, 1x The Eternal Banquet, 3x Head Health Inspector, 3x Toro Toro, 3x Meatloaf Mold, 3x The Cullinator, 3x Pastry Artificer, 3x Stock The Pantry, 2x Banquet Hall, 3x Plate It, 3x Food Critic, 16x basic Gourmand Infrastructure. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
-- **Late: Refusemancer Heap (L25)** (L25): 2x Archdruid Compostella, 2x The Mother Heap, 2x Mount Trashmore, 3x Landfill Leviathan, 3x Poo-uid, 2x Raccoon, 3x Sewer Choir, 3x Acid Vomitor, 3x Manure Miracle, 3x Heap Tortoise, 3x Junkyard Giraffe, 3x Kidding Around, 16x basic Refusemancer Infrastructure. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
+- **Exploit: Rat Parade (Refusemancer tokens)** (L20): 3x R-35, 3x R-05, 3x R-06, 3x R-23, 3x R-02, 3x R-01, 3x R-37, 3x R-34, 3x R-07, 3x R-09, 18x BAS-R.
+- **Exploit: Temp Agency (Necrocrat sacrifice)** (L20): 3x N-35, 2x N-14, 3x N-20, 3x N-21, 3x N-01, 3x N-02, 3x N-04, 3x N-38, 3x N-23, 3x N-07, 18x BAS-N.
+- **Exploit: Militia Muster (Pathless tokens)** (L20): 3x C-22, 3x C-17, 3x C-01, 3x C-04, 3x C-02, 3x C-03, 3x C-05, 3x C-08, 3x C-14, 3x C-13, 18x BAS-B.
+- **Late: Beefcake Titans (L25)** (L25): 3x B-28, 3x B-13, 3x B-38, 3x B-27, 3x B-29, 3x B-37, 3x B-11, 3x B-26, 3x B-25, 3x B-21, 2x B-32, 2x B-30, 3x B-34, 18x BAS-B. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
+- **Late: Necrocrat Board Control (L25)** (L25): 3x N-29, 3x N-34, 3x N-15, 3x N-28, 3x N-23, 3x N-03, 3x N-07, 3x N-26, 3x N-06, 3x N-38, 3x N-35, 2x N-27, 2x N-32, 3x INF-02, 15x BAS-N. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
+- **Late: Gourmand Golem Kitchen (L25)** (L25): 2x G-33, 3x G-28, 2x G-30, 1x G-32, 3x G-29, 3x G-27, 3x G-12, 3x G-22, 3x G-08, 3x G-25, 2x G-26, 3x G-20, 3x G-05, 16x BAS-G. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
+- **Late: Refusemancer Heap (L25)** (L25): 2x R-33, 2x R-30, 2x R-29, 3x R-36, 3x R-28, 2x R-27, 3x R-35, 3x R-22, 3x R-25, 3x R-09, 3x R-07, 3x R-05, 16x BAS-R. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
 - **Reference decks**: each Path's `ProgressionModel.reference_deck` at L20 with `equipment_for` / `items_for` of that level.
 
 **A recorded winning line** (Exploit: Rat Parade (Refusemancer tokens), the player's shuffle seed 8100, won on turn 7; the test replays it):
@@ -346,74 +347,80 @@ result: WIN (turn 7, your HP 2, Tilda Tinsel, Confetti Cannoneer HP -2)
 
 ## 5. All In ("Honest" Hal Lowball)
 
-*A pit boss every turn, a sweep of the felt every turn, fifty-two HP - and a dealer who has never once sat at a full table.*  Octavia's hint: "Hal can't abide a crowded table, darling. He's never beaten one. Then again, he's never let one sit down."
+*One of your cards off the table every turn, a pit boss every other turn, and forty-four HP. The house always collects.*  Octavia's hint: "Hal takes one thing off your table every turn, darling. One. So don't bring him one thing. And he never, ever touches the furniture."
 
-**HP 52.** House rules:
+**HP 44.** House rules:
 
 - **The House Plays No Cards** (hers): Hal's deck is all Infrastructure: no card is ever played from it. Everything that happens is on this list, the same way, in the same order, every time you sit down.
-- **Sweep the Felt** (hers): At the start of each of his turns Hal sweeps the table: 2 damage to each of your units.
-- **The Pit Boss** (hers): Then a 3/4 Pit Boss with Bulldoze joins him, each of his turns.
-- **Hal Folds** (timed, shown from the start): The moment you control seven or more units at once, Hal folds: you win the bout on the spot, however much HP he has.
+- **The House Collects** (hers): At the start of each of his turns Hal takes one of your cards in play off the table and destroys it: a unit, a Tool, a Wonder or a set trap, never Infrastructure. It looks random and is not. He counts your cards in the order they came into play, and the house's fixed shuffle names one place in that count for each turn: the same turn with the same number of cards always loses the same place.
+- **The Pit Boss** (hers): Then, on every second turn of his (his 2nd, 4th, 6th...), a 3/4 Pit Boss with Bulldoze joins him.
 
-**The weakness:** an alternate win: control seven units at once and Hal folds on the spot, however much HP he has left.
+**The weakness:** he removes exactly one card a turn: go wide with cheap bodies and tokens (each loss is a 1/1), lean on the Infrastructure he cannot touch, bring things back from the Refuse Pile, or end it before the Pit Bosses pile up.
 
 **Simulated** (`docs/design/sim/nov26n/puzzles_final_deckpuzzle_all_in.md`, 12 games a deck (table 2: 8), seeds 8100+; the sim's player is the planning AI at Elite skill with its level's gear, or the gear listed):
 
 | Puzzle | Deck | Kind | L | Won | Turns (wins) | HP left (wins) | Foe HP left (losses) |
 |---|---|---|---:|---:|---:|---:|---:|
-| All In | Exploit: Full Table (Refusemancer-Necrocrat swarm) | exploit | 23 | **0/12** | - | - | 52.0 |
-| All In | Exploit: Brick Wall (Gourmand walls) | exploit | 23 | **6/12** | 7.5 | 8.8 | 42.7 |
-| All In | Exploit: Mercenary Company (Pathless tokens) | exploit | 23 | **6/12** | 6.2 | 7.5 | 49.7 |
-| All In | Late: Beefcake Titans (L25) | late | 25 | **9/12** | 8.7 | 8.3 | 28.3 |
-| All In | Late: Necrocrat Board Control (L25) | late | 25 | **8/12** | 9.1 | 10.8 | 47.0 |
-| All In | Late: Gourmand Golem Kitchen (L25) | late | 25 | **9/12** | 8.1 | 10.2 | 35.3 |
-| All In | Late: Refusemancer Heap (L25) | late | 25 | **0/12** | - | - | 52.0 |
-| All In | Reference: Beefcake L23 | reference | 23 | **3/12** | 9.3 | 3.3 | 37.6 |
-| All In | Reference: Necrocrat L23 | reference | 23 | **8/12** | 8.6 | 4.6 | 31.3 |
-| All In | Reference: Gourmand L23 | reference | 23 | **8/12** | 7.4 | 4.8 | 41.3 |
-| All In | Reference: Refusemancer L23 | reference | 23 | **1/12** | 11.0 | 2.0 | 30.5 |
+| All In | Exploit: Full Table (Refusemancer-Necrocrat swarm) | exploit | 23 | **9/12** | 8.7 | 13.7 | 26.7 |
+| All In | Exploit: Mercenary Company (Pathless tokens) | exploit | 23 | **7/12** | 11.1 | 15.6 | 29.2 |
+| All In | Exploit: Rat Parade (Refusemancer tokens) | exploit | 23 | **7/12** | 9.6 | 13.7 | 22.8 |
+| All In | Late: Beefcake Titans (L25) | late | 25 | **4/12** | 13.0 | 13.5 | 14.5 |
+| All In | Late: Necrocrat Board Control (L25) | late | 25 | **12/12** | 12.8 | 21.3 | - |
+| All In | Late: Gourmand Golem Kitchen (L25) | late | 25 | **10/12** | 15.4 | 17.6 | 42.0 |
+| All In | Late: Refusemancer Heap (L25) | late | 25 | **5/12** | 11.2 | 15.0 | 24.3 |
+| All In | Reference: Beefcake L23 | reference | 23 | **1/12** | 11.0 | 8.0 | 32.2 |
+| All In | Reference: Necrocrat L23 | reference | 23 | **4/12** | 10.8 | 4.5 | 38.8 |
+| All In | Reference: Gourmand L23 | reference | 23 | **6/12** | 10.7 | 5.3 | 36.7 |
+| All In | Reference: Refusemancer L23 | reference | 23 | **2/12** | 11.0 | 7.0 | 43.4 |
 
 **The decks** (every list is 45+ cards within the copy caps of its level):
 
-- **Exploit: Full Table (Refusemancer-Necrocrat swarm)** (L23): 3x Sewer Choir, 3x Sewer Rat Courier, 3x Plague of Rats, 3x Rat Swarm, 3x Kidding Around, 3x Pending Approval, 3x Curbside Rat, 3x Infernal Intern, 3x Bird of Paradump, 3x Skeleton Clerk, 9x basic Refusemancer Infrastructure, 9x basic Necrocrat Infrastructure. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
-- **Exploit: Brick Wall (Gourmand walls)** (L23): 3x Sourdough Sentry, 3x Shield Bearer, 3x En Garde-Manger, 3x Soup Kitchen Volunteer, 3x Sous Chef, 3x Conveyor Belt Chef, 3x Meatloaf Mold, 2x Chef de Golem, 3x Stock The Pantry, 3x Heap Tortoise, 15x basic Gourmand Infrastructure, 3x basic Refusemancer Infrastructure. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
-- **Exploit: Mercenary Company (Pathless tokens)** (L23): 3x Mercenary Captain, 3x Ambush Party, 3x Pending Approval, 3x Shield Bearer, 3x Tavern Regular, 3x Old Kingdom Automaton, 3x Watchtower Archer, 3x Middle Management Zombie, 3x Body-builder, 3x Grave Shift Worker, 18x basic Necrocrat Infrastructure. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
-- **Late: Beefcake Titans (L25)** (L25): 3x Portal-Ripping Titan, 3x Hulking Hauler, 3x Bomb in the Pack, 3x Protein Farts, 3x Swole Patrol Sergeant, 3x Baron Quadzilla, Lord of Leg Day, 3x Beefy Bouncer, 3x The Carpool, 3x Yeet, 3x Flex on 'Em, 2x The Big Unit, 2x Barbell of the Ancients, 3x Hammer Thrower, 18x basic Beefcake Infrastructure. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
-- **Late: Necrocrat Board Control (L25)** (L25): 3x Mass Layoffs, 3x Final Notice, 3x Pink Slip, 3x Lich of Accounts Payable, 3x Middle Management Zombie, 3x Post-Human Resources Ghoul, 3x Grave Shift Worker, 3x Audit Wraith, 3x Notary Wraith, 3x Hazmat Intern, 3x Pending Approval, 2x Mandatory Optional Team Meeting, 2x Unconscionable Contract, 3x Hall of Records, 15x basic Necrocrat Infrastructure. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
-- **Late: Gourmand Golem Kitchen (L25)** (L25): 2x Grand Chef Escoffina, 3x Chef de Golem, 2x The Infinite Pantry, 1x The Eternal Banquet, 3x Head Health Inspector, 3x Toro Toro, 3x Meatloaf Mold, 3x The Cullinator, 3x Pastry Artificer, 3x Stock The Pantry, 2x Banquet Hall, 3x Plate It, 3x Food Critic, 16x basic Gourmand Infrastructure. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
-- **Late: Refusemancer Heap (L25)** (L25): 2x Archdruid Compostella, 2x The Mother Heap, 2x Mount Trashmore, 3x Landfill Leviathan, 3x Poo-uid, 2x Raccoon, 3x Sewer Choir, 3x Acid Vomitor, 3x Manure Miracle, 3x Heap Tortoise, 3x Junkyard Giraffe, 3x Kidding Around, 16x basic Refusemancer Infrastructure. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
+- **Exploit: Full Table (Refusemancer-Necrocrat swarm)** (L23): 3x R-35, 3x NR-01, 3x NR-09, 3x NR-06, 3x R-05, 3x N-35, 3x R-06, 3x N-02, 3x R-23, 3x N-01, 9x BAS-R, 9x BAS-N. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
+- **Exploit: Mercenary Company (Pathless tokens)** (L23): 3x C-22, 3x C-17, 3x N-35, 3x C-05, 3x C-08, 3x C-09, 3x C-03, 3x N-23, 3x N-04, 3x N-07, 18x BAS-N. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
+- **Exploit: Rat Parade (Refusemancer tokens)** (L23): 3x R-35, 3x R-05, 3x R-06, 3x R-23, 3x R-02, 3x R-01, 3x R-37, 3x R-34, 3x R-07, 3x R-09, 18x BAS-R. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
+- **Late: Beefcake Titans (L25)** (L25): 3x B-28, 3x B-13, 3x B-38, 3x B-27, 3x B-29, 3x B-37, 3x B-11, 3x B-26, 3x B-25, 3x B-21, 2x B-32, 2x B-30, 3x B-34, 18x BAS-B. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
+- **Late: Necrocrat Board Control (L25)** (L25): 3x N-29, 3x N-34, 3x N-15, 3x N-28, 3x N-23, 3x N-03, 3x N-07, 3x N-26, 3x N-06, 3x N-38, 3x N-35, 2x N-27, 2x N-32, 3x INF-02, 15x BAS-N. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
+- **Late: Gourmand Golem Kitchen (L25)** (L25): 2x G-33, 3x G-28, 2x G-30, 1x G-32, 3x G-29, 3x G-27, 3x G-12, 3x G-22, 3x G-08, 3x G-25, 2x G-26, 3x G-20, 3x G-05, 16x BAS-G. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
+- **Late: Refusemancer Heap (L25)** (L25): 2x R-33, 2x R-30, 2x R-29, 3x R-36, 3x R-28, 2x R-27, 3x R-35, 3x R-22, 3x R-25, 3x R-09, 3x R-07, 3x R-05, 16x BAS-R. Gear: saucepan_helmet, cardboard_cuirass, glass_jaw_gauntlets, dog_eared_bookmark, travelers_boots.
 - **Reference decks**: each Path's `ProgressionModel.reference_deck` at L23 with `equipment_for` / `items_for` of that level.
 
-**A recorded winning line** (Exploit: Brick Wall (Gourmand walls), the player's shuffle seed 8100, won on turn 6; the test replays it):
+**A recorded winning line** (Exploit: Full Table (Refusemancer-Necrocrat swarm), the player's shuffle seed 8101, won on turn 7; the test replays it):
 
 ```
-turn 0 begins: you 23 HP, "Honest" Hal Lowball 52 HP; her side: nothing; your side: nothing
-turn 1 begins: you 23 HP, "Honest" Hal Lowball 52 HP; her side: nothing; your side: nothing
-turn 2 begins: you 23 HP, "Honest" Hal Lowball 52 HP; her side: Pit Boss 3/4; your side: nothing
-turn 2, you: plays Soup Kitchen Volunteer
+turn 0 begins: you 23 HP, "Honest" Hal Lowball 44 HP; her side: nothing; your side: nothing
+turn 1 begins: you 23 HP, "Honest" Hal Lowball 44 HP; her side: nothing; your side: nothing
+turn 1, you: plays Curbside Rat
+turn 2 begins: you 23 HP, "Honest" Hal Lowball 44 HP; her side: nothing; your side: nothing
+turn 2, you: plays Sewer Rat Courier
 turn 2, "Honest" Hal Lowball: uses a resource
-turn 2, "Honest" Hal Lowball: uses a resource
-turn 2, "Honest" Hal Lowball: attacks with Pit Boss
-turn 3 begins: you 20 HP, "Honest" Hal Lowball 52 HP; her side: Pit Boss 3/4, Pit Boss 3/4; your side: Soup Kitchen Volunteer 0/3
+turn 3 begins: you 23 HP, "Honest" Hal Lowball 44 HP; her side: Pit Boss 3/4; your side: Rat 1/1
 turn 3: you use an item
-turn 3, you: plays En Garde-Manger
-turn 3, you: attacks with Soup Kitchen Volunteer
-turn 3, "Honest" Hal Lowball: Pit Boss blocks Soup Kitchen Volunteer
-turn 3: you use an item
+turn 3, you: plays Kidding Around
+turn 3, "Honest" Hal Lowball: uses a resource
 turn 3, "Honest" Hal Lowball: uses a resource
 turn 3, "Honest" Hal Lowball: attacks with Pit Boss
-turn 4 begins: you 17 HP, "Honest" Hal Lowball 52 HP; her side: Pit Boss 3/4, Pit Boss 3/4; your side: Soup Kitchen Volunteer 4/3, En Garde-Manger 2/4
-turn 4: you use an item
-turn 4, you: plays Conveyor Belt Chef
+turn 4 begins: you 20 HP, "Honest" Hal Lowball 44 HP; her side: Pit Boss 3/4; your side: Kidding Around 2/3, Goat 1/1
+turn 4, you: plays Sewer Choir
+turn 4, you: uses a resource
+turn 4, you: attacks with Kidding Around, Goat
 turn 4, "Honest" Hal Lowball: uses a resource
-turn 5 begins: you 21 HP, "Honest" Hal Lowball 52 HP; her side: Pit Boss 3/4, Pit Boss 3/4, Pit Boss 3/4; your side: Soup Kitchen Volunteer 2/3, En Garde-Manger 4/4, Conveyor Belt Chef 4/3
-turn 5, you: uses Conveyor Belt Chef
-turn 5, you: plays Conveyor Belt Chef
+turn 5 begins: you 20 HP, "Honest" Hal Lowball 41 HP; her side: Pit Boss 3/4, Pit Boss 3/4; your side: Kidding Around 2/3, Sewer Choir 3/1, Rat 3/1, Rat 3/1
+turn 5, you: plays Sewer Choir
+turn 5, you: plays Sewer Rat Courier
 turn 5, "Honest" Hal Lowball: uses a resource
-turn 6 begins: you 21 HP, "Honest" Hal Lowball 52 HP; her side: Pit Boss 3/4, Pit Boss 3/4, Pit Boss 3/4, Pit Boss 3/4; your side: Soup Kitchen Volunteer 2/3, En Garde-Manger 4/4, Conveyor Belt Chef 4/3, Conveyor Belt Chef 4/3
-turn 6, you: plays Sous Chef
-turn 6, you: uses Conveyor Belt Chef
-turn 6: a scripted moment fires (1 so far)
-result: WIN (turn 6, your HP 21, "Honest" Hal Lowball HP 52)
+turn 5, "Honest" Hal Lowball: attacks with Pit Boss, Pit Boss
+turn 6 begins: you 14 HP, "Honest" Hal Lowball 41 HP; her side: Pit Boss 3/4, Pit Boss 3/4; your side: Sewer Choir 3/1, Rat 3/1, Rat 3/1, Sewer Choir 3/1, Rat 3/1, Rat 3/1, Sewer Rat Courier 2/1, Rat 3/1
+turn 6: you use an item
+turn 6, you: plays Plague of Rats
+turn 6, you: uses a resource
+turn 6, you: attacks with Sewer Choir, Rat, Rat, Sewer Choir, Rat, Rat, Sewer Rat Courier, Rat
+turn 6, "Honest" Hal Lowball: uses a resource
+turn 6, "Honest" Hal Lowball: attacks with Pit Boss, Pit Boss
+turn 7 begins: you 14 HP, "Honest" Hal Lowball 18 HP; her side: Pit Boss 3/4, Pit Boss 3/4, Pit Boss 3/4; your side: Sewer Choir 3/1, Rat 3/1, Rat 3/1, Sewer Choir 3/1, Rat 3/1, Rat 3/1, Sewer Rat Courier 4/1, Rat 3/1, Rat 1/1, Rat 3/1
+turn 7, you: plays Sewer Rat Courier
+turn 7, you: uses a resource
+turn 7, you: plays Rat Swarm
+turn 7, you: attacks with Sewer Choir, Rat, Rat, Sewer Choir, Rat, Rat, Sewer Rat Courier, Rat, Rat, Rat
+result: WIN (turn 7, your HP 14, "Honest" Hal Lowball HP -11)
 ```
 

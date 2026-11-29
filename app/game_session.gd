@@ -1135,9 +1135,9 @@ func _open_the_armory(wear_blade: bool = true) -> void:
 
 ## Collection milestones (percent of all cards found): paid once each (flag "collection_<percent>").
 const COLLECTION_MILESTONES: Array[Dictionary] = [
-	{"percent": 25, "pack": "path"},
+	{"percent": 25, "pack": "general_2"},  # Nov 29 (the owner): Path-neutral (they were the player's own Path Pack and Gilded Pack)
 	{"percent": 50, "gold": 200},
-	{"percent": 75, "pack": "gilded"},
+	{"percent": 75, "pack": "gilded_general"},
 	{"percent": 100, "pack": "prismatic"},
 ]
 
@@ -4369,8 +4369,14 @@ func resolve_deck_puzzle(context: BattleContext, encounter: ArenaEncounter) -> D
 		result["first_clear"] = true
 		var reward: Dictionary = ArenaScenario.resolve_reward(encounter, profile.primary_affinity, 0)
 		# a Prismatic Pack before Primm is paid as a Gilded one (the draft rule); the last table opens only after Primm anyway
-		if str(reward.get("pack", "")) == PackRules.PRISMATIC_ID and not flag(MultiPathLock.FLAG_UNLOCKED):
-			reward["pack"] = "gilded_general"
+		if not flag(MultiPathLock.FLAG_UNLOCKED):
+			if str(reward.get("pack", "")) == PackRules.PRISMATIC_ID:
+				reward["pack"] = "gilded_general"
+			if reward.get("packs") is Array:
+				var paid: Array = []
+				for pack: Variant in reward["packs"] as Array:
+					paid.append("gilded_general" if str(pack) == PackRules.PRISMATIC_ID else str(pack))
+				reward["packs"] = paid
 		result["reward"] = reward
 		_grant_arena_reward(reward)
 		refresh_quests()
@@ -4402,6 +4408,11 @@ func _grant_arena_reward(reward: Dictionary) -> void:
 			add_cards([card] as Array[CardData])
 	if reward.has("pack"):
 		add_pack(str(reward["pack"]), 1)
+	# Nov 29 (Part B.1): a prize of several packs (Octavia's tables: "one pack of each Path")
+	if reward.get("packs") is Array:
+		for pack: Variant in reward["packs"] as Array:
+			if PackCatalog.find(str(pack)) != null:
+				add_pack(str(pack), 1)
 
 
 ## Overnight Nov 19 (Part 6.1): whether an Arena tier is open (the first always; the next once every bout of the one before is beaten).

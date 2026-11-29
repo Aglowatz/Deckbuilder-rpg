@@ -2550,26 +2550,5 @@
 			],
 			"nov26n": true
 		}
-	],
-	"arena:deckpuzzle_all_in": [
-		{
-			"id": "fold",
-			"name": "Hal Folds",
-			"icon": "lorc/poker-hand",
-			"when": {
-				"type": "foe_units_at_least",
-				"count": 7
-			},
-			"open": true,
-			"text": "The moment you control seven or more units at once, Hal folds: you win the bout on the spot, however much HP he has.",
-			"line": "Seven? SEVEN? I can't play to a table like that. I fold. I fold! Somebody fetch me a chair. A small one.",
-			"banner": "A full table: Hal folds. The pot is yours.",
-			"effects": [
-				{
-					"kind": "concede"
-				}
-			],
-			"nov26n": true
-		}
 	]
 }

@@ -17,6 +17,7 @@ extends RefCounted
 ## setup_turns {turns} (Fable pass Nov 1: the owner's units do not attack during its first turns; bosses get one by default, see `BossTempo`).
 ## Nov 26 night: note (shown, no effect) | start_of_turn_buff {atk, def} (its units, for good) | start_of_turn_damage_units {amount, whose: all/foe} |
 ## ally_death_drain {amount} (whenever a unit of this side dies, the other side loses that much HP) | cannot_block (this side's units never block).
+## Nov 29: start_of_turn_destroy_pick {count?, seed} (each of this side's turns, a non-Infrastructure card of the other side is destroyed; `HousePick`).
 
 const PATH: String = "res://data/encounters/modifiers.json"
 const DEFAULT_ICON: String = "lorc/crossed-swords"
@@ -337,6 +338,9 @@ static func build_rule(spec: Dictionary, key: String = "") -> Rule:
 			made.append(CardBuilder.modifier(Modifier.Kind.CANNOT_BLOCK, 1))
 		"always_block":
 			made.append(CardBuilder.modifier(Modifier.Kind.ALWAYS_BLOCK, 1))
+		# Nov 29 (table 5, "All In"): one of the other side's non-Infrastructure cards is destroyed each turn, named by a fixed shuffle
+		"start_of_turn_destroy_pick":
+			made.append(CardBuilder.modifier(Modifier.Kind.HOUSE_PICK_DESTROY, maxi(1, int(spec.get("count", 1))), Modifier.ANY_COLOR, int(spec.get("seed", 1))))
 		"ally_death_drain":
 			made.append(_effect_modifier(Modifier.Kind.ON_ALLY_DEATH_EFFECT, CardEnums.EffectOp.LOSE_HP, int(spec.get("amount", 1)), CardEnums.TargetKind.OPPONENT))
 		_:

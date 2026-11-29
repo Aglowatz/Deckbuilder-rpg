@@ -74,8 +74,8 @@ func test_level_ups_pay_the_track_grants() -> void:
 	assert_eq(Session.profile.level, 4)
 	assert_eq(Session.gold, gold_before + 60 + 60, "L2 60 gold, L3 60 gold (Oct 29)")
 	assert_true(Session.cosmetics.owns("hat_bowler"), "L3: the Bowler Hat")
-	assert_eq(Session.profile.total_packs(), packs_before + 1, "L4: a Path Pack")
-	assert_eq(Session.profile.pack_count("path_beefcake"), 1, "of the player's own Path")
+	assert_eq(Session.profile.total_packs(), packs_before + 1, "L4: a pack")
+	assert_eq(Session.profile.pack_count(PackRules.GENERAL_1_ID), 1, "a General Pack (Nov 29, the owner: no reward follows the Path chosen at the start; it was the player's own Path Pack)")
 
 
 func test_the_curve_reaches_30() -> void:

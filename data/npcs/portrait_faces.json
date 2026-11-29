@@ -1,0 +1,969 @@
+{
+	"_about": "Nov 29 (Part B.2): the square round the face in every portrait (PortraitFace; written by tools/portrait_faces.py). [left, top, side]: left and side are shares of the picture's width, top a share of its height. An entry with \"manual\": true was set by hand and is never measured again.",
+	"faces": {
+		"CUT-AUTOMATON": {
+			"square": [
+				0.1624,
+				0.0,
+				0.6
+			]
+		},
+		"CUT-BELLOWS": {
+			"square": [
+				0.3694,
+				0.0106,
+				0.6
+			]
+		},
+		"CUT-BETTY": {
+			"square": [
+				0.1507,
+				0.0,
+				0.6
+			]
+		},
+		"CUT-BRONSON": {
+			"square": [
+				0.12,
+				0.0735,
+				0.6
+			]
+		},
+		"CUT-CLENCH": {
+			"square": [
+				0.1478,
+				0.0865,
+				0.6
+			]
+		},
+		"CUT-CLIPWELL": {
+			"square": [
+				0.36,
+				0.14,
+				0.55
+			],
+			"manual": true
+		},
+		"CUT-CRUMB": {
+			"square": [
+				0.3606,
+				0.0,
+				0.6
+			]
+		},
+		"CUT-DOPPEL": {
+			"square": [
+				0.2744,
+				0.0457,
+				0.6
+			]
+		},
+		"CUT-FLEX": {
+			"square": [
+				0.0758,
+				0.0,
+				0.6
+			]
+		},
+		"CUT-GRAVOIS": {
+			"square": [
+				0.2481,
+				0.0504,
+				0.6
+			]
+		},
+		"CUT-ITAMAE": {
+			"square": [
+				0.1128,
+				0.0022,
+				0.6
+			]
+		},
+		"CUT-MORTIMER": {
+			"square": [
+				0.2241,
+				0.0772,
+				0.6
+			]
+		},
+		"CUT-MULLIGAN": {
+			"square": [
+				0.2122,
+				0.0606,
+				0.6
+			]
+		},
+		"CUT-NINJA": {
+			"square": [
+				0.2259,
+				0.0,
+				0.6
+			]
+		},
+		"CUT-PALLOR": {
+			"square": [
+				0.2399,
+				0.0726,
+				0.6
+			]
+		},
+		"CUT-PLUME": {
+			"square": [
+				0.2931,
+				0.0,
+				0.6
+			]
+		},
+		"CUT-PRIMM": {
+			"square": [
+				0.3271,
+				0.0,
+				0.6
+			]
+		},
+		"CUT-PRIMM_CRACKED": {
+			"square": [
+				0.3309,
+				0.0,
+				0.6
+			]
+		},
+		"CUT-PRIMM_UNRAVELLED": {
+			"square": [
+				0.276,
+				0.0,
+				0.6
+			]
+		},
+		"CUT-QUADZILLA": {
+			"square": [
+				0.1125,
+				0.017,
+				0.6
+			]
+		},
+		"CUT-QUOTA": {
+			"square": [
+				0.165,
+				0.0689,
+				0.6
+			]
+		},
+		"CUT-RACCOONKING": {
+			"square": [
+				0.2212,
+				0.0281,
+				0.6
+			]
+		},
+		"CUT-ROTHEART": {
+			"square": [
+				0.1827,
+				0.0439,
+				0.6
+			]
+		},
+		"CUT-SCUFF": {
+			"square": [
+				0.29,
+				0.0,
+				0.4
+			],
+			"manual": true
+		},
+		"CUT-SIPHON": {
+			"square": [
+				0.2487,
+				0.0,
+				0.6
+			]
+		},
+		"CUT-SPOTLESS": {
+			"square": [
+				0.2243,
+				0.005,
+				0.6
+			]
+		},
+		"CUT-SPOTTER": {
+			"square": [
+				0.2238,
+				0.0069,
+				0.6
+			]
+		},
+		"CUT-VAULTWARDEN": {
+			"square": [
+				0.3624,
+				0.0,
+				0.6
+			]
+		},
+		"CUT-WARDEN": {
+			"square": [
+				0.3357,
+				0.0494,
+				0.6
+			]
+		},
+		"NPC-AGNES": {
+			"square": [
+				0.2724,
+				0.0086,
+				0.6
+			]
+		},
+		"NPC-AUTOMATON": {
+			"square": [
+				0.1864,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-BASIL": {
+			"square": [
+				0.1943,
+				0.0295,
+				0.6
+			]
+		},
+		"NPC-BELLOWS": {
+			"square": [
+				0.2727,
+				0.0139,
+				0.6
+			]
+		},
+		"NPC-BETTY": {
+			"square": [
+				0.1332,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-BRAMBLE": {
+			"square": [
+				0.1885,
+				0.0047,
+				0.6
+			]
+		},
+		"NPC-BRISKET": {
+			"square": [
+				0.195,
+				0.0399,
+				0.6
+			]
+		},
+		"NPC-BRONSON": {
+			"square": [
+				0.0765,
+				0.0503,
+				0.6
+			]
+		},
+		"NPC-CAIRN": {
+			"square": [
+				0.1708,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-CAPITAL-GUARD": {
+			"square": [
+				0.33,
+				0.06,
+				0.56
+			],
+			"manual": true
+		},
+		"NPC-CITIZEN": {
+			"square": [
+				0.1168,
+				0.0099,
+				0.6
+			]
+		},
+		"NPC-CLENCH": {
+			"square": [
+				0.1515,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-CLIPWELL": {
+			"square": [
+				0.3,
+				0.14,
+				0.55
+			],
+			"manual": true
+		},
+		"NPC-COMPOSTELLA": {
+			"square": [
+				0.2869,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-CRUMB": {
+			"square": [
+				0.2041,
+				0.049,
+				0.6
+			]
+		},
+		"NPC-DEALER": {
+			"square": [
+				0.1785,
+				0.0594,
+				0.6
+			]
+		},
+		"NPC-DEX": {
+			"square": [
+				0.1646,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-DOPPEL": {
+			"square": [
+				0.2875,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-ECTOMUND": {
+			"square": [
+				0.2333,
+				0.0008,
+				0.6
+			]
+		},
+		"NPC-ELDER": {
+			"square": [
+				0.2739,
+				0.0243,
+				0.6
+			]
+		},
+		"NPC-ELDER_HAPPY": {
+			"square": [
+				0.2752,
+				0.0217,
+				0.6
+			]
+		},
+		"NPC-ELDER_WORRIED": {
+			"square": [
+				0.269,
+				0.023,
+				0.6
+			]
+		},
+		"NPC-ELOWEN": {
+			"square": [
+				0.2217,
+				0.0165,
+				0.6
+			]
+		},
+		"NPC-ESCOFFINA": {
+			"square": [
+				0.2868,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-EXIT-CLERK": {
+			"square": [
+				0.1676,
+				0.0594,
+				0.6
+			]
+		},
+		"NPC-FERN": {
+			"square": [
+				0.18,
+				0.1,
+				0.6
+			],
+			"manual": true
+		},
+		"NPC-FLAMBE": {
+			"square": [
+				0.3055,
+				0.0034,
+				0.6
+			]
+		},
+		"NPC-FLEX": {
+			"square": [
+				0.1527,
+				0.0516,
+				0.6
+			]
+		},
+		"NPC-FLEX_REVEAL": {
+			"square": [
+				0.1534,
+				0.0503,
+				0.6
+			]
+		},
+		"NPC-GARY": {
+			"square": [
+				0.1767,
+				0.0594,
+				0.6
+			]
+		},
+		"NPC-GATEKEEPER": {
+			"square": [
+				0.2,
+				0.13,
+				0.5
+			],
+			"manual": true
+		},
+		"NPC-GATEKEEPER_HAPPY": {
+			"square": [
+				0.18,
+				0.1,
+				0.55
+			],
+			"manual": true
+		},
+		"NPC-GATEKEEPER_STERN": {
+			"square": [
+				0.18,
+				0.1,
+				0.55
+			],
+			"manual": true
+		},
+		"NPC-GERALD": {
+			"square": [
+				0.1554,
+				0.0126,
+				0.6
+			]
+		},
+		"NPC-GRAVOIS": {
+			"square": [
+				0.2802,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-GYM-ATTENDANT": {
+			"square": [
+				0.2637,
+				0.0529,
+				0.6
+			]
+		},
+		"NPC-HESPER": {
+			"square": [
+				0.1428,
+				0.0581,
+				0.6
+			]
+		},
+		"NPC-HOB": {
+			"square": [
+				0.2291,
+				0.0126,
+				0.6
+			]
+		},
+		"NPC-HURL": {
+			"square": [
+				0.1963,
+				0.0659,
+				0.6
+			]
+		},
+		"NPC-ISLA": {
+			"square": [
+				0.2324,
+				0.0321,
+				0.6
+			]
+		},
+		"NPC-ITAMAE": {
+			"square": [
+				0.1127,
+				0.0021,
+				0.6
+			]
+		},
+		"NPC-KESTREL": {
+			"square": [
+				0.0558,
+				0.0803,
+				0.6
+			]
+		},
+		"NPC-KING": {
+			"square": [
+				0.2275,
+				0.0165,
+				0.6
+			]
+		},
+		"NPC-KYLE": {
+			"square": [
+				0.1168,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-MARLO": {
+			"square": [
+				0.1928,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-MORTIMER": {
+			"square": [
+				0.2174,
+				0.0217,
+				0.6
+			]
+		},
+		"NPC-MOUNTAIN": {
+			"square": [
+				0.2551,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-MUCKFOOT": {
+			"square": [
+				0.18,
+				0.14,
+				0.58
+			],
+			"manual": true
+		},
+		"NPC-MULLIGAN": {
+			"square": [
+				0.1687,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-NINJA": {
+			"square": [
+				0.252,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-OCTAVIA": {
+			"square": [
+				0.1466,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-OLDWELL": {
+			"square": [
+				0.1811,
+				0.0933,
+				0.6
+			]
+		},
+		"NPC-PALLOR": {
+			"square": [
+				0.2751,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-PATE": {
+			"square": [
+				0.2285,
+				0.0086,
+				0.6
+			]
+		},
+		"NPC-PELL": {
+			"square": [
+				0.2933,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-PLAYER": {
+			"square": [
+				0.1654,
+				0.0256,
+				0.6
+			]
+		},
+		"NPC-PLAYER_CONFUSED": {
+			"square": [
+				0.1657,
+				0.023,
+				0.6
+			]
+		},
+		"NPC-PLAYER_DETERMINED": {
+			"square": [
+				0.1661,
+				0.023,
+				0.6
+			]
+		},
+		"NPC-PLUME": {
+			"square": [
+				0.298,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-PRIMM": {
+			"square": [
+				0.238,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-PUMP": {
+			"square": [
+				0.1482,
+				0.036,
+				0.6
+			]
+		},
+		"NPC-QUADZILLA": {
+			"square": [
+				0.109,
+				0.0191,
+				0.6
+			]
+		},
+		"NPC-QUEEN": {
+			"square": [
+				0.2247,
+				0.0321,
+				0.6
+			]
+		},
+		"NPC-QUOTA": {
+			"square": [
+				0.1659,
+				0.0099,
+				0.6
+			]
+		},
+		"NPC-RACCOONKING": {
+			"square": [
+				0.1938,
+				0.0256,
+				0.6
+			]
+		},
+		"NPC-RESCUER": {
+			"square": [
+				0.2415,
+				0.0607,
+				0.6
+			]
+		},
+		"NPC-RHONDA": {
+			"square": [
+				0.2505,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-RIP": {
+			"square": [
+				0.36,
+				0.04,
+				0.52
+			],
+			"manual": true
+		},
+		"NPC-ROLLO": {
+			"square": [
+				0.1139,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-ROTHEART": {
+			"square": [
+				0.2801,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-SCUFF": {
+			"square": [
+				0.1678,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-SIPHON": {
+			"square": [
+				0.2067,
+				0.0165,
+				0.6
+			]
+		},
+		"NPC-SIR-LOIN": {
+			"square": [
+				0.25,
+				0.12,
+				0.56
+			],
+			"manual": true
+		},
+		"NPC-SORREL": {
+			"square": [
+				0.1684,
+				0.0594,
+				0.6
+			]
+		},
+		"NPC-SPOTLESS": {
+			"square": [
+				0.1911,
+				0.0282,
+				0.6
+			]
+		},
+		"NPC-SPOTTER": {
+			"square": [
+				0.2126,
+				0.0529,
+				0.6
+			]
+		},
+		"NPC-TARRAGON": {
+			"square": [
+				0.1251,
+				0.0607,
+				0.6
+			]
+		},
+		"NPC-THISTLEWICK": {
+			"square": [
+				0.28,
+				0.08,
+				0.56
+			],
+			"manual": true
+		},
+		"NPC-THUNDERABS": {
+			"square": [
+				0.1779,
+				0.0373,
+				0.6
+			]
+		},
+		"NPC-TOWNSFOLK": {
+			"square": [
+				0.1592,
+				0.0412,
+				0.6
+			]
+		},
+		"NPC-TOWNSFOLK-A": {
+			"square": [
+				0.1612,
+				0.0256,
+				0.6
+			]
+		},
+		"NPC-TOWNSFOLK-B": {
+			"square": [
+				0.1658,
+				0.0516,
+				0.6
+			]
+		},
+		"NPC-TOWNSFOLK-C": {
+			"square": [
+				0.1903,
+				0.0139,
+				0.6
+			]
+		},
+		"NPC-TREY": {
+			"square": [
+				0.1716,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-VAULTWARDEN": {
+			"square": [
+				0.3482,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-VELLUM": {
+			"square": [
+				0.1895,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-VILLAGER": {
+			"square": [
+				0.1595,
+				0.0412,
+				0.6
+			]
+		},
+		"NPC-WARDEN": {
+			"square": [
+				0.2764,
+				0.0,
+				0.6
+			]
+		},
+		"NPC-WREN": {
+			"square": [
+				0.2467,
+				0.0165,
+				0.6
+			]
+		},
+		"V-ALEMBIC": {
+			"square": [
+				0.2302,
+				0.0,
+				0.6
+			]
+		},
+		"V-BEETSWORTH": {
+			"square": [
+				0.152,
+				0.0321,
+				0.6
+			]
+		},
+		"V-BEETSWORTH_PROUD": {
+			"square": [
+				0.1835,
+				0.0295,
+				0.6
+			]
+		},
+		"V-BENCHLEY": {
+			"square": [
+				0.2743,
+				0.0099,
+				0.6
+			]
+		},
+		"V-FENWICK": {
+			"square": [
+				0.1874,
+				0.0334,
+				0.6
+			]
+		},
+		"V-FENWICK_EXCITED": {
+			"square": [
+				0.1603,
+				0.0295,
+				0.6
+			]
+		},
+		"V-FIGSLY": {
+			"square": [
+				0.2673,
+				0.0,
+				0.6
+			]
+		},
+		"V-GRISTLE": {
+			"square": [
+				0.2002,
+				0.0,
+				0.6
+			]
+		},
+		"V-LEDGERBONE": {
+			"square": [
+				0.1928,
+				0.0308,
+				0.6
+			]
+		},
+		"V-MIREPOIX": {
+			"square": [
+				0.2068,
+				0.0,
+				0.6
+			]
+		},
+		"V-SABLE": {
+			"square": [
+				0.2488,
+				0.0,
+				0.6
+			]
+		},
+		"V-SABLE_PLEASED": {
+			"square": [
+				0.2442,
+				0.0204,
+				0.6
+			]
+		},
+		"V-SABLE_SCHEMING": {
+			"square": [
+				0.2271,
+				0.0126,
+				0.6
+			]
+		},
+		"V-THREADWELL": {
+			"square": [
+				0.2479,
+				0.0,
+				0.6
+			]
+		},
+		"V-THREADWELL_DELIGHTED": {
+			"square": [
+				0.2282,
+				0.0,
+				0.6
+			]
+		},
+		"V-TONIC": {
+			"square": [
+				0.3122,
+				0.0,
+				0.6
+			]
+		},
+		"V-TONIC_EXCITED": {
+			"square": [
+				0.3,
+				0.0386,
+				0.6
+			]
+		},
+		"V-TONIC_OOPS": {
+			"square": [
+				0.2727,
+				0.0,
+				0.6
+			]
+		}
+	}
+}

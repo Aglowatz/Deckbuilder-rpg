@@ -730,9 +730,35 @@ func _puzzle_prize_words(reward: Dictionary, won: bool) -> String:
 	if reward.has("xp"):
 		parts.append("%d XP" % int(reward["xp"]))
 	if reward.has("pack"):
-		var pack: String = str(reward["pack"])
-		parts.append("your Path's Pack" if pack == "primary" else DraftKit.pack_name(pack))
+		parts.append(DraftKit.pack_name(str(reward["pack"])))
+	parts.append_array(pack_list_words(reward.get("packs", []) as Array))
 	return ", ".join(parts)
+
+
+## Nov 29 (Part B.1): a prize's list of packs in words: "one pack of each Path" for the four Path Packs together, "2 x Gilded General
+## Pack" for the same pack twice, each other pack by its name.
+static func pack_list_words(packs: Array) -> PackedStringArray:
+	var words: PackedStringArray = []
+	var counts: Dictionary = {}
+	var order: Array[String] = []
+	for pack: Variant in packs:
+		if not counts.has(str(pack)):
+			order.append(str(pack))
+		counts[str(pack)] = int(counts.get(str(pack), 0)) + 1
+	var path_packs: Array[String] = []
+	for path: Affinity.Type in [Affinity.Type.BEEFCAKE, Affinity.Type.GOURMAND, Affinity.Type.NECROCRAT, Affinity.Type.REFUSEMANCER]:
+		path_packs.append(PackRules.path_pack_id(path))
+	var each_path: bool = true
+	for id: String in path_packs:
+		if int(counts.get(id, 0)) != 1:
+			each_path = false
+	if each_path:
+		words.append("one pack of each Path")
+	for id: String in order:
+		if each_path and path_packs.has(id):
+			continue
+		words.append(DraftKit.pack_name(id) if int(counts[id]) == 1 else "%d x %s" % [int(counts[id]), DraftKit.pack_name(id)])
+	return words
 
 
 func _choose_puzzle(id: String) -> void:
@@ -871,7 +897,9 @@ func _crowd() -> Control:
 		frame.add_theme_stylebox_override("panel", style)
 		frame.tooltip_text = "%s: %s" % [str(who[1]), str(DraftRivals.TITLES.get(str(who[2]), ""))]
 		var face: TextureRect = TextureRect.new()
-		face.texture = Portraits.texture_for(str(who[0]))
+		# Nov 29 (Part B.2): the face, not the middle of the portrait (heads were cut off)
+		face.texture = PortraitFace.texture(str(who[0]))
+		face.name = "Face_%s" % str(who[0])
 		face.custom_minimum_size = Vector2(70, 70)
 		face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED

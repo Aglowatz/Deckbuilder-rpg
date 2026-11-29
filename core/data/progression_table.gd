@@ -168,16 +168,15 @@ static func grant_text(grant: Dictionary, primary: Affinity.Type = Affinity.Type
 	return ""
 
 
-## The pack id a pack grant names: "path" / "gilded" are the player's own Path (Beefcake when there is none yet).
-static func pack_id(grant: Dictionary, primary: Affinity.Type) -> String:
+## The pack id a pack grant names. Nov 29 (Part B.1, the owner): no reward follows the Path the player chose at the start, so the old
+## words "path" and "gilded" (the player's own Path Pack / Gilded Pack) now mean the Path-neutral packs: a General Pack and a Gilded
+## General Pack. The level track and the milestones name their packs outright; `_primary` is kept for the callers.
+static func pack_id(grant: Dictionary, _primary: Affinity.Type) -> String:
 	var raw: String = str(grant.get("pack", ""))
-	var path: Affinity.Type = primary if primary != Affinity.Type.NEUTRAL else Affinity.Type.BEEFCAKE
 	if raw == "path":
-		var pack: PackData = PackCatalog.path_pack(path)
-		return pack.id if pack != null else ""
+		return PackRules.GENERAL_1_ID
 	if raw == "gilded":
-		var gilded: PackData = PackCatalog.gilded_pack(path)
-		return gilded.id if gilded != null else ""
+		return "gilded_general"
 	return raw
 
 

@@ -20,7 +20,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODS = os.path.join(ROOT, 'data', 'encounters', 'modifiers.json')
 SCRIPTS = os.path.join(ROOT, 'data', 'encounters', 'encounter_scripts.json')
 PUZZLES = os.path.join(ROOT, 'data', 'arena', 'deck_puzzles.json')
-LINES = os.path.join(ROOT, 'docs', 'dialogue', 'nov26n_lines.csv')
+# Nov 29: PUZZLE_LINES=<path> writes the line record somewhere else (tools/nov29_puzzle_lines.py compares it with the Nov 26 night
+# record and keeps only what changed in docs/dialogue/nov29_lines.csv), so a rerun leaves the old record as it was.
+LINES = os.environ.get('PUZZLE_LINES', os.path.join(ROOT, 'docs', 'dialogue', 'nov26n_lines.csv'))
+PATH_PACKS = ["path_beefcake", "path_gourmand", "path_necrocrat", "path_refusemancer"]
 
 NOTE = lambda who: {"kind": "note", "name": "The House Plays No Cards", "icon": "faithtoken/card-random",
                     "text": "%s's deck is all Infrastructure: no card is ever played from it. Everything that happens is on this list, the same way, in the same order, every time you sit down." % who}
@@ -74,7 +77,7 @@ P.append({
     "hint": "Twenty-four bouncers and one velvet rope. Nobody gets past them one at a time, darling. All at once, though...",
     "lesson": "Twenty-four bouncers, one sweep. A wall is only a wall until something hits all of it at once.",
     "weakness": "a wall of 1/4 blockers: a board wipe (4 damage to every unit, or destroy them all) clears the lot",
-    "reward": {"gold": 200, "xp": 160, "pack": "primary"},
+    "reward": {"gold": 200, "xp": 160, "packs": PATH_PACKS},
     "rules": [
         NOTE("Maurice"),
         {"kind": "timed_summon", "every": 1, "count": 4, "token": "T-23", "token_name": "Velvet Bouncer", "token_stats": [4, 4],
@@ -112,7 +115,7 @@ P.append({
     "hint": "My ponies are lovely, sweetheart, but they never leave the ground. Mind the clock: the music always stops.",
     "lesson": "You went over the ponies (or straight past them) before the music stopped. A wall on the ground is no wall at all from above.",
     "weakness": "a clock and a ground wall: damage that is never blocked (Flying, Elusive, damage straight to her) wins before her turn 7",
-    "reward": {"gold": 250, "xp": 200, "pack": "gilded_general"},
+    "reward": {"gold": 300, "xp": 220, "packs": ["gilded_general", "general_2", "general_2"]},
     "rules": [
         NOTE("Dizzy Lizzie"),
         {"kind": "starting_tokens", "count": 4, "token": "T-04", "token_name": "Painted Pony", "token_stats": [0, 6], "token_keywords": ["wallflower"],
@@ -148,7 +151,7 @@ P.append({
     "hint": "The crowd adores a tragic exit, darling, and they're not fussy about whose. Count the curtain calls.",
     "lesson": "Her own rule paid you. Every one of YOUR units that fell cost her the cheer she meant for herself.",
     "weakness": "a rule that cuts both ways: the cannon kills your small units too, and every unit of yours that dies costs HER 2 HP",
-    "reward": {"gold": 300, "xp": 250, "pack": "gilded_general"},
+    "reward": {"gold": 400, "xp": 280, "packs": ["gilded_general", "gilded_general", "general_2"]},
     "rules": [
         NOTE("Tilda Tinsel"),
         {"kind": "start_of_turn_damage_units", "amount": 1, "whose": "all", "name": "Fire the Cannon!", "icon": "delapouite/party-popper",
@@ -171,32 +174,26 @@ P.append({
     "order": 5,
     "title": "All In",
     "enemy_name": "\"Honest\" Hal Lowball",
-    "enemy_hp": 52,
+    "enemy_hp": 44,
     "basics": "N",
     "ai": "Aggressive",
     "level": 23,
     "quest": "arena_full_house",
     "after_primm": True,
-    "pitch": "A pit boss every turn, a sweep of the felt every turn, fifty-two HP - and a dealer who has never once sat at a full table.",
-    "hint": "Hal can't abide a crowded table, darling. He's never beaten one. Then again, he's never let one sit down.",
-    "lesson": "Seven at the table and Hal folded, fifty-two HP and all. Some fights are won by the count, not the damage.",
-    "weakness": "an alternate win: control seven units at once and Hal folds on the spot, however much HP he has left",
-    "reward": {"gold": 400, "xp": 300, "pack": "prismatic"},
+    "pitch": "One of your cards off the table every turn, a pit boss every other turn, and forty-four HP. The house always collects.",
+    "hint": "Hal takes one thing off your table every turn, darling. One. So don't bring him one thing. And he never, ever touches the furniture.",
+    "lesson": "He took a card every turn and it never mattered: there was always more on your table than Hal could carry off.",
+    "weakness": "he removes exactly one card a turn: go wide with cheap bodies and tokens (each loss is a 1/1), lean on the Infrastructure he cannot touch, bring things back from the Refuse Pile, or end it before the Pit Bosses pile up",
+    "reward": {"gold": 600, "xp": 400, "packs": ["prismatic", "prismatic", "gilded_general", "gilded_general"]},
     "rules": [
         NOTE("Hal"),
-        {"kind": "start_of_turn_damage_units", "amount": 2, "whose": "foe", "name": "Sweep the Felt", "icon": "delapouite/trash-can",
-         "text": "At the start of each of his turns Hal sweeps the table: 2 damage to each of your units."},
-        {"kind": "timed_summon", "every": 1, "token": "T-16", "token_name": "Pit Boss", "token_stats": [3, 4], "token_keywords": ["bulldoze"],
+        {"kind": "start_of_turn_destroy_pick", "count": 1, "seed": 52, "name": "The House Collects", "icon": "delapouite/trash-can",
+         "text": "At the start of each of his turns Hal takes one of your cards in play off the table and destroys it: a unit, a Tool, a Wonder or a set trap, never Infrastructure. It looks random and is not. He counts your cards in the order they came into play, and the house's fixed shuffle names one place in that count for each turn: the same turn with the same number of cards always loses the same place."},
+        {"kind": "timed_summon", "every": 2, "token": "T-16", "token_name": "Pit Boss", "token_stats": [3, 4], "token_keywords": ["bulldoze"],
          "token_art": "res://assets/art/cards/TOK-HOUSESECURITY.webp", "name": "The Pit Boss", "icon": "delapouite/strong-man",
-         "text": "Then a 3/4 Pit Boss with Bulldoze joins him, each of his turns."},
+         "text": "Then, on every second turn of his (his 2nd, 4th, 6th...), a 3/4 Pit Boss with Bulldoze joins him."},
     ],
-    "beats": [
-        {"id": "fold", "name": "Hal Folds", "icon": "lorc/poker-hand", "when": {"type": "foe_units_at_least", "count": 7}, "open": True,
-         "text": "The moment you control seven or more units at once, Hal folds: you win the bout on the spot, however much HP he has.",
-         "line": "Seven? SEVEN? I can't play to a table like that. I fold. I fold! Somebody fetch me a chair. A small one.",
-         "banner": "A full table: Hal folds. The pot is yours.",
-         "effects": [{"kind": "concede"}]},
-    ],
+    "beats": [],
 })
 
 # ---------------------------------------------------------------------------------------------------------------------------
@@ -258,10 +255,10 @@ DECKS = {
     "deckpuzzle_all_in": [
         {"label": "Exploit: Full Table (Refusemancer-Necrocrat swarm)", "kind": "exploit", "level": 23, "equipment": LATE_KIT, "ai": "Balanced",
          "cards": {"R-35": 3, "NR-01": 3, "NR-09": 3, "NR-06": 3, "R-05": 3, "N-35": 3, "R-06": 3, "N-02": 3, "R-23": 3, "N-01": 3, "BAS-R": 9, "BAS-N": 9}},
-        {"label": "Exploit: Brick Wall (Gourmand walls)", "kind": "exploit", "level": 23, "equipment": LATE_KIT, "ai": "Balanced",
-         "cards": {"G-04": 3, "C-05": 3, "G-23": 3, "G-06": 3, "G-07": 3, "G-03": 3, "G-12": 3, "G-28": 2, "G-25": 3, "R-09": 3, "BAS-G": 15, "BAS-R": 3}},
         {"label": "Exploit: Mercenary Company (Pathless tokens)", "kind": "exploit", "level": 23, "equipment": LATE_KIT, "ai": "Balanced",
          "cards": {"C-22": 3, "C-17": 3, "N-35": 3, "C-05": 3, "C-08": 3, "C-09": 3, "C-03": 3, "N-23": 3, "N-04": 3, "N-07": 3, "BAS-N": 18}},
+        {"label": "Exploit: Rat Parade (Refusemancer tokens)", "kind": "exploit", "level": 23, "equipment": LATE_KIT, "ai": "Balanced",
+         "cards": {"R-35": 3, "R-05": 3, "R-06": 3, "R-23": 3, "R-02": 3, "R-01": 3, "R-37": 3, "R-34": 3, "R-07": 3, "R-09": 3, "BAS-R": 18}},
         LATE_BEEF, LATE_NECRO, LATE_GOUR, LATE_REF,
     ],
 }

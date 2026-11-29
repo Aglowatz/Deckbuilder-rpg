@@ -540,7 +540,7 @@ func _build_beasts_page() -> void:
 	left.add_child(milestones)
 	for milestone: Dictionary in Bestiary.MILESTONES:
 		var reached: bool = Session.flag(StringName("bestiary_%d" % int(milestone["percent"])))
-		var reward: String = "%d gold" % int(milestone["gold"]) if milestone.has("gold") else ("a Gilded Pack" if str(milestone.get("pack", "")) == "gilded" else "a Path Pack")
+		var reward: String = "%d gold" % int(milestone["gold"]) if milestone.has("gold") else ("a %s" % DraftKit.pack_name(str(milestone.get("pack", ""))))
 		var chip: Label = UIKit.label("%d%%: %s%s" % [int(milestone["percent"]), reward, "  (done)" if reached else ""], &"", 17, UIStyle.GOOD if reached else GlassTheme.SECONDARY)
 		chip.add_theme_stylebox_override("normal", UIStyle.box(Color(0, 0, 0, 0.35), UIStyle.GOOD if reached else Color(1, 1, 1, 0.15), 1, 8))
 		milestones.add_child(chip)

@@ -61,6 +61,7 @@ def main():
     out.append('- **The player always goes first**, so a bout depends only on the player\'s own deck order. The same rules are in effect every attempt.')
     out.append('- **The player brings their own deck, gear and items**, as in any main-game fight (the deck check runs before the bout).')
     out.append('- **Unlimited retries, no entry fee.** The first win pays the prize; a replay pays nothing (a deterministic bout would be a farm).')
+    out.append('- **Nov 29 (the owner):** no prize follows the Path the player chose at the start (table 2 paid "your Path\'s Pack"; it pays one pack of each Path), the prizes rise table by table, and **table 5 was reworked**: Hal no longer folds at seven units and no longer sweeps the felt for 2; each of his turns he destroys one of your non-Infrastructure cards, named by a fixed shuffle (`HousePick`). With a Pit Boss every turn no deck of the sim won a game (0 of 156), so the Pit Boss comes every SECOND turn and Hal has 44 HP (it was 52). Walls and a burn rush were tried as exploits and lost every game; they are not listed.')
     out.append('- **Order:** each table opens when the one before it is won (the first with the Shuffle House; the fifth also waits for Primm). '
                'Winning a table is the last step of its arena quest, so a save that finished a quest before tonight keeps it finished and can still play the table.')
     out.append('')
@@ -70,7 +71,18 @@ def main():
     out.append('|---:|---|---|---|---:|---|---|')
     for pid, p in sorted(puzzles.items(), key=lambda kv: kv[1]['order']):
         r = p['reward']
-        prize = '%d gold, %d XP, %s' % (r.get('gold', 0), r.get('xp', 0), {'primary': 'your Path\'s Pack', 'general_1': 'a General Pack', 'gilded_general': 'a Gilded Pack', 'prismatic': 'a Prismatic Pack'}.get(r.get('pack', ''), r.get('pack', '')))
+        # Nov 29: a prize may be several packs ("packs"); table 2 pays one pack of each Path
+        names = {'general_1': 'a General Pack', 'general_2': 'a General Pack II', 'gilded_general': 'a Gilded General Pack', 'prismatic': 'a Prismatic Pack'}
+        packs = ([r['pack']] if r.get('pack') else []) + list(r.get('packs', []))
+        if sorted(packs) == ['path_beefcake', 'path_gourmand', 'path_necrocrat', 'path_refusemancer']:
+            words = ['one pack of each Path (four Path Packs)']
+        else:
+            words = []
+            for pack in dict.fromkeys(packs):
+                count = packs.count(pack)
+                name = names.get(pack, pack)
+                words.append(name if count == 1 else '%d x %s' % (count, name[2:] if name.startswith('a ') else name))
+        prize = '%d gold, %d XP, %s' % (r.get('gold', 0), r.get('xp', 0), ', '.join(words))
         out.append('| %d | **%s** | %s | %s | %d | %s | %s |' % (p['order'], p['title'], p['enemy_name'], p['quest'], p['level'], p['weakness'], prize))
     out.append('')
     for pid, p in sorted(puzzles.items(), key=lambda kv: kv[1]['order']):

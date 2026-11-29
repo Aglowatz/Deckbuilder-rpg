@@ -1988,6 +1988,8 @@ func _fire_start_of_turn_effects(player_index: int) -> void:
 	for modifier: Modifier in players[player_index].modifiers.modifiers:
 		if modifier.kind == Modifier.Kind.START_OF_TURN_RESOURCES and modifier.value > 0 and not is_over():
 			ResourceRules.create(self, player_index, modifier.value2 as ResourceKind.Kind, modifier.value)
+		elif modifier.kind == Modifier.Kind.HOUSE_PICK_DESTROY and not is_over():
+			HousePick.resolve(self, player_index, modifier)  # Nov 29 (table 5): the house's fixed-shuffle pick
 	check_state()
 
 
@@ -2600,6 +2602,19 @@ func destroy_card(card: CardInstance) -> bool:
 		destroy_unit(card)
 		return true
 	return destroy_permanent(card)
+
+
+## Nov 29: destroys any card a player has in play, a set trap included (a trap goes to the Refuse Pile unsprung). False when nothing
+## left play (the card was not there, or an Unbreakable unit).
+func destroy_controlled(card: CardInstance) -> bool:
+	var player: PlayerState = players[card.owner]
+	if player.traps.has(card):
+		player.traps.erase(card)
+		card.face_down = false
+		emit_event(GameEvent.Type.CARD_TOSSED, card.owner, card.uid)
+		_send_to_refuse_pile(card)
+		return true
+	return destroy_card(card)
 
 
 ## A Tool, Wonder or Infrastructure is destroyed.

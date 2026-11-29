@@ -212,7 +212,12 @@
 			"reward": {
 				"gold": 200,
 				"xp": 160,
-				"pack": "primary"
+				"packs": [
+					"path_beefcake",
+					"path_gourmand",
+					"path_necrocrat",
+					"path_refusemancer"
+				]
 			},
 			"after_primm": false,
 			"sim_decks": [
@@ -407,9 +412,13 @@
 			"lesson": "You went over the ponies (or straight past them) before the music stopped. A wall on the ground is no wall at all from above.",
 			"weakness": "a clock and a ground wall: damage that is never blocked (Flying, Elusive, damage straight to her) wins before her turn 7",
 			"reward": {
-				"gold": 250,
-				"xp": 200,
-				"pack": "gilded_general"
+				"gold": 300,
+				"xp": 220,
+				"packs": [
+					"gilded_general",
+					"general_2",
+					"general_2"
+				]
 			},
 			"after_primm": false,
 			"sim_decks": [
@@ -589,9 +598,13 @@
 			"lesson": "Her own rule paid you. Every one of YOUR units that fell cost her the cheer she meant for herself.",
 			"weakness": "a rule that cuts both ways: the cannon kills your small units too, and every unit of yours that dies costs HER 2 HP",
 			"reward": {
-				"gold": 300,
-				"xp": 250,
-				"pack": "gilded_general"
+				"gold": 400,
+				"xp": 280,
+				"packs": [
+					"gilded_general",
+					"gilded_general",
+					"general_2"
+				]
 			},
 			"after_primm": false,
 			"sim_decks": [
@@ -774,19 +787,24 @@
 			"order": 5,
 			"title": "All In",
 			"enemy_name": "\"Honest\" Hal Lowball",
-			"enemy_hp": 52,
+			"enemy_hp": 44,
 			"basics": "N",
 			"ai": "Aggressive",
 			"level": 23,
 			"quest": "arena_full_house",
-			"pitch": "A pit boss every turn, a sweep of the felt every turn, fifty-two HP - and a dealer who has never once sat at a full table.",
-			"hint": "Hal can't abide a crowded table, darling. He's never beaten one. Then again, he's never let one sit down.",
-			"lesson": "Seven at the table and Hal folded, fifty-two HP and all. Some fights are won by the count, not the damage.",
-			"weakness": "an alternate win: control seven units at once and Hal folds on the spot, however much HP he has left",
+			"pitch": "One of your cards off the table every turn, a pit boss every other turn, and forty-four HP. The house always collects.",
+			"hint": "Hal takes one thing off your table every turn, darling. One. So don't bring him one thing. And he never, ever touches the furniture.",
+			"lesson": "He took a card every turn and it never mattered: there was always more on your table than Hal could carry off.",
+			"weakness": "he removes exactly one card a turn: go wide with cheap bodies and tokens (each loss is a 1/1), lean on the Infrastructure he cannot touch, bring things back from the Refuse Pile, or end it before the Pit Bosses pile up",
 			"reward": {
-				"gold": 400,
-				"xp": 300,
-				"pack": "prismatic"
+				"gold": 600,
+				"xp": 400,
+				"packs": [
+					"prismatic",
+					"prismatic",
+					"gilded_general",
+					"gilded_general"
+				]
 			},
 			"after_primm": true,
 			"sim_decks": [
@@ -818,33 +836,6 @@
 					}
 				},
 				{
-					"label": "Exploit: Brick Wall (Gourmand walls)",
-					"kind": "exploit",
-					"level": 23,
-					"equipment": [
-						"saucepan_helmet",
-						"cardboard_cuirass",
-						"glass_jaw_gauntlets",
-						"dog_eared_bookmark",
-						"travelers_boots"
-					],
-					"ai": "Balanced",
-					"cards": {
-						"G-04": 3,
-						"C-05": 3,
-						"G-23": 3,
-						"G-06": 3,
-						"G-07": 3,
-						"G-03": 3,
-						"G-12": 3,
-						"G-28": 2,
-						"G-25": 3,
-						"R-09": 3,
-						"BAS-G": 15,
-						"BAS-R": 3
-					}
-				},
-				{
 					"label": "Exploit: Mercenary Company (Pathless tokens)",
 					"kind": "exploit",
 					"level": 23,
@@ -868,6 +859,32 @@
 						"N-04": 3,
 						"N-07": 3,
 						"BAS-N": 18
+					}
+				},
+				{
+					"label": "Exploit: Rat Parade (Refusemancer tokens)",
+					"kind": "exploit",
+					"level": 23,
+					"equipment": [
+						"saucepan_helmet",
+						"cardboard_cuirass",
+						"glass_jaw_gauntlets",
+						"dog_eared_bookmark",
+						"travelers_boots"
+					],
+					"ai": "Balanced",
+					"cards": {
+						"R-35": 3,
+						"R-05": 3,
+						"R-06": 3,
+						"R-23": 3,
+						"R-02": 3,
+						"R-01": 3,
+						"R-37": 3,
+						"R-34": 3,
+						"R-07": 3,
+						"R-09": 3,
+						"BAS-R": 18
 					}
 				},
 				{

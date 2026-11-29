@@ -162,15 +162,31 @@ func test_confetti_drain_cuts_both_ways() -> void:
 	assert_eq(game.players[0].hp, my_hp - 2, "one of HER units died: you lose 2")
 
 
-func test_all_in_hal_folds_to_a_full_table() -> void:
+## Nov 29 (Part B.3, the owner): Hal no longer folds at seven units and no longer sweeps the felt for 2; each of his turns he destroys
+## one of your non-Infrastructure cards, named by a fixed shuffle (`HousePick`), and a Pit Boss still joins him.
+func test_all_in_hal_takes_one_card_a_turn_and_never_folds() -> void:
 	var game: GameState = _game_for("deckpuzzle_all_in")
-	for index: int in range(6):
+	for index: int in range(9):
 		game.create_token(0, TokenRegistry.data("T-16"))
 	game.check_state()
-	assert_false(game.is_over(), "six is not a full table")
-	game.create_token(0, TokenRegistry.data("T-16"))
-	game.check_state()
-	assert_true(game.is_over() and game.winner == 0, "seven units: Hal folds, you win")
+	assert_false(game.is_over(), "nine units: a full table no longer makes Hal fold")
+	var infrastructure_before: int = game.players[0].infrastructure.size()
+	_pass_until_turn(game, 2)  # into Hal's first turn
+	assert_eq(_units(game, 0).size(), 8, "Hal's first turn took exactly one of the nine")
+	for card: CardInstance in _units(game, 0):
+		assert_eq(card.damage, 0, "and nothing else was touched: the 2-damage sweep is gone")
+	assert_gte(game.players[0].infrastructure.size(), infrastructure_before, "Infrastructure is never taken")
+	assert_eq(_units(game, 1).size(), 0, "no Pit Boss on his first turn (one every SECOND turn: every turn, no deck of the sim won)")
+	_pass_until_turn(game, 4)  # into his second turn
+	assert_eq(_units(game, 0).size(), 7, "his second turn took one more")
+	assert_eq(_units(game, 1).size(), 1, "and his Pit Boss arrives")
+	var names: PackedStringArray = []
+	for rule: EncounterModifiers.Rule in EncounterModifiers.rules("arena:deckpuzzle_all_in"):
+		names.append(rule.name)
+		assert_false(rule.text.to_lower().contains("fold"), "no rule speaks of folding")
+	assert_true(names.has("The House Collects"))
+	assert_false(names.has("Sweep the Felt"))
+	assert_false(EncounterScripts.has_script("arena:deckpuzzle_all_in"), "the fold (a scripted moment) is gone")
 
 
 # ---- the game: open, the quest step, the prize -------------------------------------------------------------------------------------

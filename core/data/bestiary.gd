@@ -27,9 +27,9 @@ const SPRITE_PREFIX: String = "FOE-"
 ## Discovery milestones: percent met -> reward ({gold} or {pack: "path"/id}). Paid once each (flag "bestiary_<percent>").
 const MILESTONES: Array[Dictionary] = [
 	{"percent": 25, "gold": 100},
-	{"percent": 50, "pack": "path"},
+	{"percent": 50, "pack": "general_2"},  # Nov 29 (the owner): Path-neutral (it was the player's own Path Pack)
 	{"percent": 75, "gold": 250},
-	{"percent": 100, "pack": "gilded"},
+	{"percent": 100, "pack": "gilded_general"},
 ]
 
 
@@ -228,11 +228,9 @@ static func portrait_art(entry_name: String) -> Texture2D:
 	var full: Texture2D = Portraits.texture_for(npc.portrait_id)
 	if full == null:
 		return null
-	var side: float = minf(float(full.get_width()), float(full.get_height()))
-	var crop: AtlasTexture = AtlasTexture.new()
-	crop.atlas = full
-	crop.region = Rect2(0.0, 0.0, side, side)
-	return crop
+	# Nov 29 (Part B.2): the square round the face (`PortraitFace`), not the picture's top square (a tall hat or a pair of ears
+	# took the square and left the face at its bottom edge)
+	return PortraitFace.crop(full, npc.portrait_id)
 
 
 static func all() -> Array[Entry]:

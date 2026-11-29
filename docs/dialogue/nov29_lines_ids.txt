@@ -1,0 +1,11 @@
+data/encounters/modifiers.json::arena:deckpuzzle_all_in/1/name
+data/encounters/modifiers.json::arena:deckpuzzle_all_in/1/text
+data/encounters/modifiers.json::arena:deckpuzzle_all_in/2/text
+data/arena/deck_puzzles.json::deckpuzzle_all_in/pitch
+data/arena/deck_puzzles.json::deckpuzzle_all_in/hint
+data/arena/deck_puzzles.json::deckpuzzle_all_in/lesson
+# removed on Nov 29 (no longer in the game):
+# data/encounters/encounter_scripts.json::arena:deckpuzzle_all_in/fold/name
+# data/encounters/encounter_scripts.json::arena:deckpuzzle_all_in/fold/text
+# data/encounters/encounter_scripts.json::arena:deckpuzzle_all_in/fold/line
+# data/encounters/encounter_scripts.json::arena:deckpuzzle_all_in/fold/banner

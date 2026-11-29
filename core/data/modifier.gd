@@ -198,6 +198,11 @@ enum Kind {
 	## every attacker they legally can, every time (`AIPlayer.choose_blocks` assigns them greedily: a blocker that survives first, else the
 	## sturdiest). It makes a puzzle wall a wall, and the same wall every attempt. Added last so saved kinds keep their numbers.
 	ALWAYS_BLOCK,
+	## Nov 29 (Octavia's puzzle table 5, "All In"): at the start of each of the owner's turns, `value` non-Infrastructure cards the OTHER
+	## player has in play are destroyed, one at a time, each named by a fixed shuffle (`HousePick`; value2 = its seed): the same turn and
+	## the same number of cards always lose the same place, so a puzzle plays the same way every time. Added last so saved kinds keep
+	## their numbers.
+	HOUSE_PICK_DESTROY,
 }
 
 ## `color` value meaning "matches every card".

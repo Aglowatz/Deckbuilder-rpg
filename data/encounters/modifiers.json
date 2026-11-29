@@ -1787,17 +1787,17 @@
 			"nov26n": true
 		},
 		{
-			"kind": "start_of_turn_damage_units",
-			"amount": 2,
-			"whose": "foe",
-			"name": "Sweep the Felt",
+			"kind": "start_of_turn_destroy_pick",
+			"count": 1,
+			"seed": 52,
+			"name": "The House Collects",
 			"icon": "delapouite/trash-can",
-			"text": "At the start of each of his turns Hal sweeps the table: 2 damage to each of your units.",
+			"text": "At the start of each of his turns Hal takes one of your cards in play off the table and destroys it: a unit, a Tool, a Wonder or a set trap, never Infrastructure. It looks random and is not. He counts your cards in the order they came into play, and the house's fixed shuffle names one place in that count for each turn: the same turn with the same number of cards always loses the same place.",
 			"nov26n": true
 		},
 		{
 			"kind": "timed_summon",
-			"every": 1,
+			"every": 2,
 			"token": "T-16",
 			"token_name": "Pit Boss",
 			"token_stats": [
@@ -1810,7 +1810,7 @@
 			"token_art": "res://assets/art/cards/TOK-HOUSESECURITY.webp",
 			"name": "The Pit Boss",
 			"icon": "delapouite/strong-man",
-			"text": "Then a 3/4 Pit Boss with Bulldoze joins him, each of his turns.",
+			"text": "Then, on every second turn of his (his 2nd, 4th, 6th...), a 3/4 Pit Boss with Bulldoze joins him.",
 			"nov26n": true
 		}
 	]
