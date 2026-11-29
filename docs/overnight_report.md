@@ -1,3 +1,102 @@
+# Nov 28 - markers over heads and a "talk" bubble, a brighter Endless Buffet, the owner's playtest fixes
+
+Brief: `docs/prompts/opus_nov28.md` (tag `pre-nov28`). Shots: `docs/overnight_shots/nov28/`. Sims: `docs/design/sim/nov28/`.
+Your decisions: `docs/overnight_inbox.md`, "Nov 28" (summarised at the end of this section).
+Start: the working tree held only the brief and your four reference shots (committed); tagged `pre-nov28`. No Godot of yours was open.
+Your save folder was checked before and after every bot, probe, shot and script run: unchanged each time.
+
+**In one paragraph.** Every "!" / "?" mark and name label now sits centred just above the person's head, in every zone, the towns and the Capital, from both the default and the steepest camera. A new probe measured 776 marks: the old rule was ~17 px off on average (worst 244 px), the new rule 0 px (worst 1.7 px). People with something to say now show a small cream "…" bubble when you come within ~6.5 m. It bobs and sparkles while there is a new line, and dims once heard. It never shows over a hand-in or quest offer, and shops keep their icons. The Endless Buffet lost its brown cast: a light oppressed grade, a candy-blue sky, clear fog and polished silverware that twinkles now and then. The lazy susan is flat to step on and off, and the bakery no longer fuses with the Cake Cathedral (a new overlap probe checked 46 structures across all zones: 0 overlaps). Escape (or controller Back) now cancels battle targeting instead of opening the pause menu. The draft table outlines are drawn in the UI on a clean baize, so they fit the cards at any size. Royal Audit costs 3, the Crow looks like a bird, and the Raccoon bug is fixed: every eat needs and spends a real Garbage, everywhere. Re-measured, the Raccoon's draft lift falls from +15.7 to +12.0 points. Every test, smoke, probe and story bot is green. The 25-minute soak found three game problems, one of them caused by today's legend row, and all three are fixed. 1.0.0 is exported (789 MB zip) and passed the exported checks.
+
+| Part | Done | Where to look |
+|---|---|---|
+| A NPC markers + talk bubble | yes | `a1_*`, `a2_*` shots; `_screenshots/marker_probe/report.md` |
+| B The Endless Buffet | yes | `b_*` shots |
+| C Battle Escape, draft table | yes | `c_draft_*` shots |
+| D Royal Audit, Crow, Raccoon | yes | `tests/test_nov28_cards.gd`; `docs/design/sim/nov28/raccoon_lift.md` |
+| E Checks, build, report | see "Checks and build" | below |
+
+### A. Markers over heads, and the talk bubble
+
+**Why the marks were off.** The cause was two things together:
+1. **The mark was placed over the talk spot, not the person.** In the zones and towns, each "!" hung over the *spot* where the hero stands to talk, which sits 1-2 m in front of or beside the NPC. From the camera it read as floating off to one side (your Tarragon shot).
+2. **The height was a guess.** It used a fixed height, or the card's node scale, which painted sprites ignore. Tall or short cards, hats, and the idle "flourish" (which stretches the card up to ~2 m) all broke it. 3D models measured their shadow and glow meshes as well.
+
+**The fix.** One helper (`world/marker_anchor.gd`) finds each figure's real head: the painted card's feet plus its head height. It adds a small allowance for a hat, and shifts sideways to where the head actually is in the painting (measured once per character and facing). For 3D models it uses the bounds of the visible meshes only. Marks and labels follow the figure, not the spot, every frame for strollers. Signs, doors and other objects get their mark over the object's top. While an icon shows, the name label rises above it so the two never overlap (inbox 1).
+
+**The probe.** `bash tools/run_marker_probe.sh` checks every marked figure in Crosspath, each zone and the Capital, from the default and steepest cameras. It projects head and mark to the screen and measures the sideways gap at the mark's height (that rules out the camera's perspective lean). Result: 776 checks, all within 2 px. Before/after shots: `a1_before_*` (one per area, the old rule) and `a1_after_<area>_{default,steepest}.jpg`.
+
+**The talk bubble.** A cream "…" bubble with a dark outline shows over people who talk (quest NPCs, freed NPCs, Hob and the zone folk; in Crosspath Maren, Brannoch, the four Path leaders, Hob, Isla, the Rescuer and Brindle).
+- It shows from ~6.5 m and fades out by 8 m, so a crowd never shows a wall of bubbles.
+- Priority: a hand-in "?" beats a quest "!", which beats the bubble. Shops, the quiz, the card sharp, the minigame host and the draft host keep their own icons and get no bubble.
+- **New:** it bobs gently with a small twinkle. **Heard:** it is half-faded and still. In the zones "new" means a line you have not heard yet. Crosspath's scripted people are bright until you talk to them, and again after each zone freed or Primm's fall (inbox 2). Old saves start all-bright (inbox 3). What you have heard is kept in the save. Reduce motion turns off the bob and twinkle.
+- The full map's legend and the Glossary ("Marks over people") explain it.
+- Shots: `a2_bubble_crosspath*.jpg`, `a2_bubble_buffet_hob*.jpg`.
+- Tests: `tests/test_nov28_markers.gd` (15), including save/load of what was heard (through the test save folder only).
+
+### B. The Endless Buffet
+
+- **The brown cast.** Most of it was the "oppressed" zone grade, an olive-brown gloom at full strength over the whole zone until it is freed. The Buffet now keeps a light (30 %) pale-lavender touch of it (inbox 5). Every other zone keeps its own. On top of that: a brighter sun and fill, exposure 1.0, more saturation, clear white highlights, a pale clear fog and a candy-blue sky, with the old dinner-time panorama turned down to a wash. The battle board and dungeon map are painted art that was already bright cream, so they were left as they were (shots `b_battle_buffet_board.jpg`, `b_*_dungeon_map.jpg`). A brighter sky painting is asked for in Batch 22 (BUFF-SKY-CANDY).
+- **Silverware.** The giant forks, spoons and knives share one polished-silver material. A single MultiMesh of small additive stars gives each piece a light glint every 5-9 s, for one draw call in the whole zone, with no script per frame. The glints are off on Low-end and under Reduce motion. Cutlery cards in the dressing got the same glint.
+- **The lazy susan.** It dipped and bobbed because the disc's walk height followed the banks that passed under it. The disc now has one flat top (10 cm) and a 1.6 m lip that blends into the ground. Tests walk on and off at six angles: no step over 4 cm, within 5 cm across the disc, and one height all the way round.
+- **Tower and house.** The bakery stood inside the Cake Cathedral's footprint. It now stands on the Gravy Bank's west end by the river (inbox 4). A west hall wing that overlapped the landing stage was narrowed. A new probe (`bash tools/run_building_overlap_probe.sh`) checks every building footprint in every zone: 46 structures, 0 overlaps (`b_building_overlap_report.md`).
+- Shots before/after: `b_{before,after}_{square,turntable,tower_house,dungeon_map}.jpg`, `b_after_bakery_by_the_river.jpg`. The Buffet walk smoke and the fade probe stay green. Tests: `tests/world/test_nov28_buffet.gd` (9).
+
+### C. Battle Escape and the draft table
+
+- **Escape while choosing a target** now cancels the targeting (the card goes back to your hand, nothing is spent) instead of opening the pause menu. Escape with nothing to cancel still opens the pause menu, and controller Back does the same. Tests in `tests/ui/test_nov28_battle_draft.gd`.
+- **Draft table outlines.** The outlines were painted into the table art, so they could never match the cards once the window or UI scale changed. The table now uses a clean baize (UI-DRAFT-BG-CLEAN, made from the old one with the outlines painted out), and the outlines are drawn in the UI round each card slot. They fit at any size, on every pick screen (the draft picks and the dungeon picks). A properly painted clean table is asked for in Batch 22.
+- Shots: `c_draft_{pick,dungeon}_1280x720.jpg` and `_1920x1061.jpg`. The 1080p window comes out 19 px shorter because of the Windows title bar on this screen; the outlines still fit.
+
+### D. Royal Audit, the Crow, the Raccoon
+
+- **Royal Audit** costs 3 (was 5). It is the only number changed today. The enemies who carry it were not changed (inbox 6). Logged in `docs/design/balance_log.md`.
+- **The Crow** summoned by the Overgrown Scarecrow uses the Courier Pigeon's bird art, tinted grey, until the real crow comes (Batch 22, TOK-CROW). The Mutant Bee token still uses the mushroom art too (left for now).
+- **The Raccoon bug.** The cause: with a Raccoon out, the "can I eat?" check said yes without looking at whether Garbage could actually be used. Under a rule that blocks Garbage (the Rot Tunnel Horror's "Bad Air"), the eat then failed at the Garbage step, and that failure was ignored. So the Possum Prowler pumped with no Garbage spent, as often as you liked. Also, an eat's Garbage and energy were checked apart from the ability's other costs.
+  - **The fix:** the eat check asks whether Garbage can be used and whether a real Garbage is held. An eat's Garbage and energy are counted with the ability's other costs. If the eat fails, the whole payment fails. "Free" (the Raccoon) now only means no energy, never no Garbage.
+  - This covers every eater (Possum Prowler, Landfill Ox, Poo-uid), the AI, two Raccoons, and a Raccoon arriving mid-turn. I searched the rules engine for other "free" effects: the Raccoon's `free_eat` is the only one, so nothing else skips a resource this way. Tests: `tests/test_nov28_cards.gd` (10).
+- **Re-measured.** The same draft batches and seeds were re-run (`docs/design/sim/nov28/raccoon_lift.md`). The Raccoon's lift fell from **+15.7 to +12.0** points (37 to 35 decks). The Possum Prowler went from -10.6 to -7.3 and the Poo-uid from +10.9 to +11.5. Samples are small (about 35 decks), so read it as "a little less strong, still good". The re-run also includes Royal Audit at 3. **Earlier draft audits that rated the Raccoon may have been inflated by this bug.**
+
+### Checks and build
+
+| Check | Result |
+|---|---|
+| GUT, all 51 shards (`bash tools/run_tests.sh --size=10 --min-free=1200`) | 3991/3993 passed, 0 failing, 2 risky/pending (38 min); the soak-fix tests after: 3 new + 129 related, all pass |
+| Draft smoke | OK, 543 checks |
+| Walk smokes (Crosspath, hub, reach, Gainlands, D.N.A., Buffet, Dump, Capital) | all 8 OK |
+| Marker probe (new) | PASSED, 776 checks (old rule mean 17.5 px / worst 248 px; new 0.0 / 1.7 px) |
+| Building overlap probe (new) | OK, 46 structures, 0 overlaps |
+| NPC visibility / fade / quest hand-in probes | 158/0, 0 non-occluders fade, 32/0 |
+| Sign walkway probe | 0 problems in every zone except the two D.N.A. signs that float, the same two as on Nov 24 and Nov 25 (not new; left) |
+| Story bots (Beefcake, Gourmand, Necrocrat, Refusemancer) | each 119 passed, 0 failed, 0 script errors |
+| Soak, `bash tools/soak_bot.sh 5 25 1920x1080` | 2,202 steps, 5 issues (below); after the fixes a 10-min re-run of the same seed: 870 steps, 0 issues |
+| Export `1.0.0` | EXPORT OK; pck 911 MB (15,359 files, MD5s match); **zip 789 MB** `builds/TheWaywardPath-v1.0.0-windows.zip` |
+| Exported smoke + test pack + `play_exported.sh` rc1 a/b/c | PASSED; pack built; all three done with 0 errors in their logs |
+
+**The soak's five issues** (`docs/overnight_shots/nov28/soak/seed5_1920x1080_first/`), fixed in `tests/test_nov28_soak.gd`:
+1. **"Fast travel..." ran off the bottom of the map's legend** on a 1061 px window. Part A's talk row made the column one line taller, so this one was mine. The legend now scrolls inside its panel (and pad focus follows), and the talk row is one line.
+2. and 4. **"Invalid access to 'hp' on Nil"** when a reward pop-up closed with no zone run set (Buffet after the Shuffle House, Gainlands after a fight). The HP refresh now waits for a run. This was old code, newly reached by seed 5.
+3. A freed-node error inside the soak bot itself (not the game); left.
+5. **"Cannot convert argument 1 from Object to Object"** (9 times on the title screen): the text-size pass ran one frame late on a label already freed. It now skips it.
+
+Your save folder: checked after every step above, unchanged every time.
+
+### What is left
+- The Batch 22 rows: TOK-CROW (the real crow), UI-DRAFT-BG-CLEAN (a painted clean table), BUFF-SKY-CANDY (a bright Buffet sky), BUFF-PROP-CUTLERY.
+- The Mutant Bee token still shows the Sporeling's mushroom art.
+- Crosspath's scripted people can't preview their next line, so their bubble uses "until you talk / after each zone freed" instead (inbox 2).
+- The Nov 26 night balance proposals still wait for you.
+- Two D.N.A. signs that float (sign probe, known since Nov 24); the soak bot's own freed-node error.
+- The pck is 911 MB, over the 750 MB budget (zip 789 MB, down from Nov 27's 826 MB). Nothing was trimmed today.
+- The build is exported and checked but not uploaded anywhere.
+
+### Your decisions (≤6, with my recommendation)
+1. **Icon on the head, name above it** (inbox 1). *Recommend: keep.* It reads cleanly, and no shot shows an overlap.
+2. **Crosspath bubbles bright until talked to** (inbox 2). *Recommend: keep* until the scenes can be previewed.
+3. **The Buffet keeps 30 % of its oppressed look** (inbox 5). *Recommend: keep*, so freeing the zone still visibly brightens it. Say 0 % if you want it gone entirely.
+4. **The bakery by the river** (inbox 4). *Recommend: keep*; it was the only spot that passed every placement rule and reads apart.
+5. **Royal Audit at 3 for the enemies too** (inbox 6). *Recommend: keep*. It's one card in two decks, and a cheaper removal on their side is fair.
+6. **The Raccoon at +12** after the fix. *Recommend: no change yet.* Re-check it with a bigger draft sample before touching numbers.
+
 # Nov 27 day - the bug soak, the Extra Pocket measured, the draft audit finished
 
 Brief: `docs/prompts/opus_nov27_day.md` (tag `pre-nov27`). Shots: `docs/overnight_shots/nov27/` (soak: `soak/`). Sims: `docs/design/sim/nov27/`.
