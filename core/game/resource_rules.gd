@@ -198,23 +198,39 @@ static func use_ability(state: GameState, player_index: int, kind: ResourceKind.
 
 ## Eat garbage is a cost: pay 1 energy, use a Garbage (the Raccoon removes the energy part). Rebalance (Oct 18): no HP cost any
 ## more; the cards that should hurt carry a written "lose N HP" cost instead (script cost `lose(N)`).
+## Nov 28 (Part D.3, the Raccoon bug): "free" means no energy and no extra cost - a real Garbage is still used for every eat. An eat is never
+## possible while a rule blocks Garbage (the Rot Tunnel Horror's "Bad Air"): the old check let it through, `eat` then failed at the Garbage
+## step after skipping the energy (the Raccoon), the failure was ignored, and the Possum Prowler pumped for nothing, without end.
 static func can_eat(state: GameState, player_index: int, times: int = 1) -> bool:
 	var player: PlayerState = state.players[player_index]
-	if player.count_resource(ResourceKind.Kind.GARBAGE) < times:
+	if times <= 0:
+		return true
+	if blocked(state, ResourceKind.Kind.GARBAGE) or player.count_resource(ResourceKind.Kind.GARBAGE) < times:
 		return false
-	if StaticEffects.player_flag(state, player_index, "free_eat"):
+	if eats_free(state, player_index):
 		return true
 	return state.can_pay_energy(player_index, times, [] as Array[Affinity.Type])
 
 
+## The energy one eat costs this player now: 0 with a Raccoon out (`free_eat`), else 1.
+static func eat_energy(state: GameState, player_index: int) -> int:
+	return 0 if eats_free(state, player_index) else 1
+
+
+static func eats_free(state: GameState, player_index: int) -> bool:
+	return StaticEffects.player_flag(state, player_index, "free_eat")
+
+
+## Eats `times` Garbage: checks everything first, then pays the energy (none with a Raccoon) and uses the Garbage. False, with nothing
+## paid or used, when it cannot.
 static func eat(state: GameState, player_index: int, times: int = 1) -> bool:
 	if not can_eat(state, player_index, times):
 		return false
-	var free: bool = StaticEffects.player_flag(state, player_index, "free_eat")
-	if not free:
+	if not eats_free(state, player_index):
 		if not state.pay_energy(player_index, times, [] as Array[Affinity.Type], [] as Array[int], 0):
 			return false
 	if not use(state, player_index, ResourceKind.Kind.GARBAGE, times):
+		push_error("ResourceRules.eat: the Garbage could not be used after the checks passed")
 		return false
 	for i: int in range(times):
 		state.emit_event(GameEvent.Type.GARBAGE_EATEN, player_index)

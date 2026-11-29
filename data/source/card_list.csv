@@ -533,7 +533,7 @@ When attached unit dies, draw a card.",,"Rope, torch, snacks, regrets.","An over
 29,(E),The Wanderer,4,Unit,"This unit gets +1/+1 for each different Path among Infrastructure you control.
 
 Whenever you play a multi-path card, draw a card.",3/4,Where am I? What happened? ...Why am I so good at this?,"A mysterious traveler in a weathered cloak standing at a crossroads where four very different paths diverge, a faint glow of all four Path colors around them.",,,,,AI-new,C-29
-30,(E),Royal Audit,5,Spell,Shred target unit or Wonder.,,"""Imperfections will be removed. Kindly."" - Primm","A pristine royal seal descending from the sky like a stamp onto a creature, which dissolves into neat little squares of light.",,,,,AI-new,C-30
+30,(E),Royal Audit,3,Spell,Shred target unit or Wonder.,,"""Imperfections will be removed. Kindly."" - Primm","A pristine royal seal descending from the sky like a stamp onto a creature, which dissolves into neat little squares of light.",,,,,AI-new,C-30
 31,(E),Four-Path Compass,2,Tool,"Exhaust: add one energy of any Path.
 
 Destroy this Tool: search your deck for an Infrastructure and put it onto the field.",,Every needle points somewhere different. All of them are right.,"An ornate brass compass with four needles, each glowing a different color and pointing in a different direction.",,,,,AI-new,C-31

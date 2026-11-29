@@ -1636,3 +1636,11 @@ the Old Service Tunnels (Spotless 66, +6), the castle normals (100). Not re-meas
 | Percival Plume's room (Agnes's) | the Filing Deadline at his **12th** turn, no Red Tape | At the 10th with Red Tape it ended 18 of 24 runs on the all-allies route. |
 | The Pantry Mimic | **36 HP**, Well Fed +1/+1 | 28 HP and -1/-0 was won every time. |
 | The Arena | the bold row of every battle in `docs/balance_report_nov21.md`, section 2 | Owner approved. |
+
+## Nov 28 (the owner's changes)
+
+| Change | Why |
+|---|---|
+| Royal Audit (C-30): cost 5 -> 3 generic | The owner's call (Nov 28). It is also in enemy decks (Captain Spotless, the castle's guards), which get it cheaper too. |
+| The Raccoon bug fixed (no number changed): every eat needs and spends a real Garbage | With a rule that blocks Garbage (the Rot Tunnel Horror's "Bad Air") a Raccoon's Possum Prowler pumped for nothing; an eat with other costs could pass its check and then fail silently. `ResourceRules.can_eat` / `eat`, `AbilityRunner.can_pay_costs` / `pay_costs`. |
+

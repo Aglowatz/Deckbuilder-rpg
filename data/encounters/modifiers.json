@@ -1431,6 +1431,8 @@
 			"kind": "timed_summon",
 			"token": "T-22",
 			"token_name": "Crow",
+			"token_art": "res://assets/art/cards/C-04.webp",
+			"token_tint": "8c8798",
 			"token_keywords": [
 				"FLYING"
 			],

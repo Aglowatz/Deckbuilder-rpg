@@ -389,6 +389,7 @@ static func can_pay_costs(ctx: AbilityContext, costs: Array[CardAbility.Cost], p
 			return false
 	var needed: Dictionary = {}
 	var destroyed: Array[CardInstance] = []
+	var eat_energy: int = 0
 	for cost: CardAbility.Cost in costs:
 		var count: int = ctx.x if cost.x_count else cost.count
 		match cost.kind:
@@ -420,8 +421,11 @@ static func can_pay_costs(ctx: AbilityContext, costs: Array[CardAbility.Cost], p
 				if token_cost_options(ctx).size() < count:
 					return false
 			"eat":
+				# Nov 28 (Part D.3): an eat's Garbage counts with the ability's other Garbage costs, and its energy with the other energy
 				if not ResourceRules.can_eat(state, ctx.controller, count):
 					return false
+				needed[int(ResourceKind.Kind.GARBAGE)] = int(needed.get(int(ResourceKind.Kind.GARBAGE), 0)) + count
+				eat_energy += count * ResourceRules.eat_energy(state, ctx.controller)
 			"lose":
 				# Rebalance (Oct 18): a written "lose N HP" cost; never payable when it would reduce you to 0 HP.
 				if player.hp <= count:
@@ -438,6 +442,16 @@ static func can_pay_costs(ctx: AbilityContext, costs: Array[CardAbility.Cost], p
 				destroyed.append_array(chosen)
 	for kind_key: Variant in needed.keys():
 		if player.count_resource(int(kind_key) as ResourceKind.Kind) < int(needed[kind_key]):
+			return false
+	if eat_energy > 0:
+		var held_source: bool = false
+		if ctx.source != null and not ctx.source.exhausted and _taps(costs):
+			ctx.source.exhausted = true
+			held_source = true
+		var can_afford: bool = state.can_pay_energy(ctx.controller, int(energy["generic"]) + eat_energy, energy["pips"] as Array[Affinity.Type])
+		if held_source:
+			ctx.source.exhausted = false
+		if not can_afford:
 			return false
 	return true
 
@@ -471,7 +485,9 @@ static func pay_costs(ctx: AbilityContext, costs: Array[CardAbility.Cost], picks
 					else:
 						state.destroy_unit(card)
 			"eat":
-				ResourceRules.eat(state, ctx.controller, count)
+				# Nov 28 (Part D.3): an eat that cannot be paid stops the ability (it used to be ignored, and the ability resolved for free)
+				if not ResourceRules.eat(state, ctx.controller, count):
+					return false
 			"lose":
 				state.lose_hp(ctx.controller, count)
 			"destroy":
