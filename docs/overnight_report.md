@@ -1,3 +1,144 @@
+# Nov 29 - the Endless Buffet's flags, bakery and ground; puzzle and draft rewards; your balance decisions
+
+Brief: `docs/prompts/opus_nov29.md` (tag `pre-nov29`). Shots: `docs/overnight_shots/nov29/`. Sims: `docs/design/sim/nov29/`.
+Your decisions: `docs/overnight_inbox.md`, "Nov 29" (summarised at the end of this section).
+Start: the working tree held only the brief and your five reference shots (committed); tagged `pre-nov29`. No Godot of yours was open.
+**This run was on Fable 5.2, not Opus:** the launch command was typed into an open session, which carried the brief out itself.
+Your save folder was checked before and after every bot, probe, shot, sim and script run: unchanged each time.
+
+**In one paragraph.** Every string of flags in the game now runs from one fixing to the next, attached at both ends, with one sag and one spacing: the freed zones' bunting was a single pole with five loose flags, and a new probe checks 36 strings in every area. The riverside bakery was scenery only and is gone. The Buffet's low wall now follows the ground (it stood up to 0.83 m over the dip in your shot), and the hero walks on the ground as it is drawn (the two differed by up to 1.5 m at the plateaus' edges). The Puzzle Tables pay no "your Path's Pack": table 2 pays one pack of each Path and the prizes rise to table 5, and nothing else in the game pays by your starting Path any more. Every small NPC icon is framed on the face. Table 5 is reworked: Hal destroys one of your cards a turn by a fixed shuffle, with no fold and no sweep. All your balance decisions are in. A Classic replay pays the full first-win prize, and the Draft of the Day pays once a day, half again Classic plus a pack. Two things did not come out as hoped: **the Echo of the Rotheart is still unbeaten by the sim after losing its heal**, and **the build is still over 750 MB**.
+
+| Part | Done | Where to look |
+|---|---|---|
+| Your decisions | yes, all | `tests/test_nov29_decisions.gd`; `docs/design/balance_log.md`, "Nov 29" |
+| A The Endless Buffet | yes | `a1_*`, `a2_*`, `a3_*` shots; `_screenshots/bunting_probe/report.md` |
+| B The Shuffle House | yes | `b1_*`, `b2_*`, `b3_*` shots; `docs/design/arena_deck_puzzles.md` |
+| C Mutant Bee, build size | bee yes; **size: one safe saving only** | below |
+| D Checks, build, report | see "Checks and build" | below |
+
+### Your decisions
+
+- **The Raccoon** costs 1 + its Refusemancer pip (inbox 1 says how I read "costs 1"). **En Garde-Manger** is 3/4. The Zombie and Escoffina are unchanged.
+- **Royal Audit** stays at 3 for the enemies too; the marker, bubble, Buffet grade and Raccoon notes of Nov 28 stand as they are.
+- **The Puzzle Tables** stay in the Shuffle House's arena line, and each still pays its prize once.
+- **The two postgame walls**, re-run in batches (40 builds x 8 games each, the same seeds before and after; `docs/design/sim/nov29/postgame_walls_*.md`):
+
+| Fight | Change | Before | After | Best build after |
+|---|---|---:|---:|---|
+| The Ancient Spotter | Ancient Form +5/+4 -> +3/+3 | 13 of 320 (4 %) | **22 of 320 (7 %)** | the Necrocrat reference deck, aggro gear, heal items: 4 of 8 |
+| The Echo of the Rotheart | no 2-a-turn heal | 8 of 320 (2.5 %) | **6 of 320 (2 %)** | the late Necrocrat deck, sturdy gear, heal items: 1 of 8 |
+
+  The Spotter now has one build that wins half its games. **The Echo did not move:** the heal was not what stops the sim's player (its units still get +2/+3 on top of four Garbage). Decision 1.
+- **Classic Draft replays** pay the same as the first three-win run: 440 gold, 280 XP, a Path Pack, a Gilded Pack and a card to keep.
+- **The Draft of the Day** pays once per day: the first finished run. Its gold and XP are 150 % of Classic's and three wins add one more Gilded Pack (660 gold, 420 XP, three packs and a card). After that the tile and the Rewards strip say "Today's prize claimed", and the draft can still be played for nothing. The day is the calendar day of the system clock. It is kept per campaign in a small account file and in the save, with the latest day ever claimed, so setting the clock back, loading an older save or deleting the file pays nothing; setting it forward pays once and then locks every campaign until the real date passes that day (inbox 2-4).
+- **The draft economy** (`docs/design/sim/nov29/draft_economy.md`; a model on the audits' win rates, as on Nov 24):
+
+| An hour of | Gold | XP | Gold + packs |
+|---|---:|---:|---:|
+| Classic replays before today (57 % a fight) | 242 | 137 | 419 |
+| **Classic replays now** (57 %) | **596** | **373** | **1,246** |
+| Classic replays now, a strong drafter (72 %) | 865 | 547 | 1,890 |
+| A replayed main dungeon, counted whole | 1,328 | 945 | 1,552 |
+
+  In gold and XP the main dungeon is still the better hour (Classic pays about 45 % of its gold and 39 % of its XP). Counting packs at shop price, Classic is a little under it for an average drafter and ahead for a strong one. The Draft of the Day's one paid run is worth 321 gold, 201 XP and about 400 gold of packs on average (478 / 302 / 650 for a strong drafter).
+
+### A. The Endless Buffet
+
+- **The bunting.** The strings in your shot were the freed zone's bunting: one pole at each banner spot with five flags trailing from its top, no string and no second pole. Now a string runs from pole to pole (`a1_after_buffet_flags.jpg`; before: your `ref_buffet_flags.png`). The same code dresses every freed zone, so the D.N.A. and the Dump got the same string; the Gainlands' two poles stand 20 m apart, so each has a short string to a second pole (inbox 10).
+  Checking every other string found three more that were wrong: the Test Kitchen's gate and the Buffet bridge hung their pennants up to 0.9 m under a straight rod, and the Capital's restored tram shed had flags with no string at all. All of them, and the Dump's shacks, now use one helper: a rope that sags by 7 % of its span, pennants on the rope at even spacing from end to end.
+  **The probe** (`bash tools/run_bunting_probe.sh`) loads Crosspath, the four zones and the Capital twice (as a new game finds them, and with everything freed) and measures the gap from each end of every string to the nearest solid thing that is not the string itself: **36 strings, 0 failed**, every gap within 4 cm. Crosspath has no strings of flags.
+- **The bakery: purely decorative. Removed.** No quest, NPC, shop, event, spot or script used it; it carried nothing but its blockers. Shots `a2_before_bakery.jpg`, `a2_after_bakery.jpg`.
+- **The ground dip.** The cause: each run of the low biscuit wall was one straight box from its first post to its last, and at the back left the ground between them dips. A test measured the old box up to **0.83 m** over the ground on that run. The wall now follows the ground post by post and reaches 0.8 m under its own line, so a dip beside it cannot open a gap (`a3_after_ground_dip.jpg`, the spot of your shot). Every piece of the fence and both dividers is checked by a test.
+  Looking for it turned up a second fault: the height the hero walks at and the terrain that is drawn disagreed by up to **1.5 m** at the foot and the lip of the plateaus. The hero now walks on the drawn ground everywhere on the table (inbox 12). **The Buffet walk smoke now checks the feet against the drawn ground** while walking: 391 samples, worst 3 cm.
+- Walk smokes, the fade probe and the NPC probe: see "Checks and build".
+- Tests: `tests/world/test_nov29_bunting.gd` (8), `tests/world/test_nov29_buffet_ground.gd` (5).
+
+### B. The Shuffle House
+
+- **The prizes** (`b1_puzzle_prizes.jpg`):
+
+| Table | Before | Now |
+|---|---|---|
+| 1 The Tea Garden Grows | 150 gold, 120 XP, a General Pack | the same |
+| 2 Behind the Velvet Rope | 200, 160, your Path's Pack | 200, 160, **one pack of each Path** |
+| 3 The Last Ride | 250, 200, a Gilded Pack | 300, 220, a Gilded General Pack and two General Packs II |
+| 4 The Confetti Cannon | 300, 250, a Gilded Pack | 400, 280, two Gilded General Packs and a General Pack II |
+| 5 All In | 400, 300, a Prismatic Pack | 600, 400, two Prismatic and two Gilded General Packs |
+
+  One-time, over levels 14 to 23: 1,650 gold, 1,180 XP and about 3,900 gold of packs (it was 1,300 / 1,030 / 1,400).
+  **"Your Path" rewards found elsewhere, and replaced:** the Grand Clashatorium's four own-Path packs and its "essence of your Path"; the level track's Path Packs (levels 4, 9, 12, 16, 20, 23, 26, 28) and Gilded Packs (18, 22, 27, 29); two Bestiary and two Collection milestones. They are General and Gilded General Packs now, and essence of all four Paths. **Found and left:** the cards offered after a fight and Sable's bonus cards lean toward your Path (decision 4).
+- **The small portraits.** The row showed the middle of each portrait. Every small icon now shows a square round the face, from one data file with a square per picture: 136 pictures measured by a tool, 12 set by hand (hats, tall ears, a halberd). The same square is used by a draft rival's plate in battle and the Bestiary's pictures of people. Contact sheets of every icon: `b2_portrait_faces_1.jpg` to `_3.jpg`; the row itself: `b2_draft_of_the_day_faces.jpg`. New art: `python tools/portrait_faces.py` measures it.
+- **Table 5, All In.** The fold at seven units and the 2-damage sweep are gone. On each of his turns Hal destroys one of your cards in play that is not Infrastructure. The pick is a fixed shuffle: your cards are counted in the order they came into play, and each turn names one place in that count, so the same turn with the same number of cards always loses the same place. The panel says so (`b3_before_the_fight_all_in.jpg`).
+  **The Pit Boss changed, because the sims said so.** With a Pit Boss every turn and 52 HP, no deck won a single game: 0 of 156, the late decks included. Now he comes every second turn and Hal has 44 HP.
+
+| Decks (12 games each) | Won |
+|---|---|
+| Exploit: Full Table (Refusemancer-Necrocrat swarm) | **75 %** |
+| Exploit: Mercenary Company (Pathless tokens) | **58 %** |
+| Exploit: Rat Parade (Refusemancer tokens) | **58 %** |
+| Late: Necrocrat Board Control / Gourmand Golems (level 25) | **100 % / 83 %** |
+| Late: Refusemancer Heap / Beefcake Titans | 42 % / 33 % |
+| The four reference decks at level 23 | **27 %** (13 of 48) |
+
+  The exploit that works is the wide board: he takes one card, and it is a 1/1. Walls and a burn rush were tried and lost every game. The hint, the panel, the design doc (`docs/design/arena_deck_puzzles.md`), the recorded winning line and the tests are updated.
+- Tests: `tests/test_nov29_shuffle_house.gd` (14), `tests/test_nov26n_deck_puzzles.gd` (updated).
+
+### C. Left from Nov 28
+
+- **The Mutant Bee** wears the Hive of Mutant Bees' own Bestiary picture until its token is painted (Batch 22 row TOK-MUTANTBEE).
+- **The build size: still over the budget.** After the earlier size passes there is very little left that is safe:
+  - unused or duplicate assets: 112 unreferenced files, 0.7 MB in all; 0.7 MB of duplicates. Not worth the risk of a loader that builds its path from a name.
+  - leftover test or shot files in the export: none (tests, tools, docs, marketing and the working folders are all excluded).
+  - **applied:** the baked zone geometry was stored uncompressed (37.6 MB). It is stored compressed now, and nothing on screen changes: the exported pack went from **911 MB to 879 MB** (the zip was already compressed and stays at 790 MB).
+
+  What is left is two choices of yours (decision 3): the music is 304 MB of the pack at its 192 kbps setting (160 kbps would save about 50 MB, 128 kbps about 100 MB), and the zone kits' painted cut-outs are 201 MB in the format that loads fastest (as lossy pictures they would be about 150 MB smaller, at a cost in loading time and memory). `python tools/nov29_size_scan.py` prints the table behind these numbers.
+
+### Checks and build
+
+| Check | Result |
+|---|---|
+| GUT, all 52 shards (`bash tools/run_tests.sh --size=10 --min-free=1200`, 38 min) | 4,034 of 4,039 passed, **3 failing**, 2 risky/pending. All three came from today and are fixed and re-run green: two older Clashatorium tests still expected a prize by the player's own Path, and one of today's tests left a finished puzzle bout behind for the next test's town. |
+| New tests | `test_nov29_decisions` 15, `test_nov29_shuffle_house` 15, `test_nov29_bunting` 8, `test_nov29_buffet_ground` 5, `test_nov29_soak` 1, the cache test: all pass |
+| Draft smoke | OK, 573 checks, 0 failed |
+| Walk smokes (Crosspath, hub, reach 38/38, Gainlands, D.N.A., Buffet, Dump, Capital) | all 8 OK; the Buffet's now checks the feet (388 samples, worst 3.5 cm) |
+| Bunting probe (new) | PASSED, 36 strings, 0 failed |
+| Marker probe | PASSED, 776 checks |
+| Building overlap probe | OK, 45 structures (one fewer: the bakery), 0 overlaps |
+| NPC visibility / fade / quest hand-in probes | 158/0, 0 non-occluders fade, 32/0 |
+| Sign walkway probe | the same two D.N.A. signs as since Nov 24 (left, as you said) |
+| Story bots (Beefcake, Gourmand, Necrocrat, Refusemancer), one after another | each **119 passed, 0 failed, 0 script errors** |
+| Soak, `bash tools/soak_bot.sh 6 25 1920x1080` (save guard on) | 2,013 steps, 3 issues (below) |
+| Export `1.0.0` | **EXPORT OK**; pack **879 MB** (it was 911), 15,370 files, MD5s match; **zip 790 MB** `builds/TheWaywardPath-v1.0.0-windows.zip` (build folder `builds/_export`) |
+| Exported smoke + test pack + `play_exported.sh` rc1 a/b/c | PASSED (1.0.0); pack built; all three ran to the end with 0 script errors |
+| The compressed cache in the exported pack | all 64 compressed files read back from inside the pack |
+
+**The soak's three issues** (`docs/overnight_shots/nov29/soak/seed6_1920x1080/`):
+1. and 2. **A script error on the Character page before a Path is chosen.** In the opening forest the page can be opened while the hero has no sheet yet; clicking an item slot or an equipment slot raised an error. Old code, first reached by this seed. Both slots now say "choose your Path first". Test: `tests/test_nov29_soak.gd`.
+3. A "softlock" in the Shuffle House menu that was not one: the bot clicked mode tiles for 75 steps without starting or leaving, and its detector counts that as stuck. The menu answered every click and closed afterwards. Left.
+
+Your save folder: checked after every step above, unchanged every time. No public upload. One Godot at a time throughout.
+
+**One thing I got wrong on the way:** I edited code while a batch of sims was running; the next sim started mid-edit, failed to compile and sat until I stopped it. Nothing was lost (the batch was re-run from clean code, and the rules file it had swapped in was put back), but the rule "never edit while Godot runs" is one I already had.
+
+### What is left
+
+- **The Echo of the Rotheart** is still unbeaten by the sim (decision 1).
+- **The pack is 879 MB**, over the 750 MB budget; the zip is 790 MB (decision 3).
+- **"Today's prize claimed" has no shot.** The menu's two states are covered by a test; the shot shows the unclaimed state only.
+- **The other zones' walking height** was not measured against their drawn ground; only the Buffet's was (inbox 12).
+- Batch 22 rows waiting for art: TOK-MUTANTBEE (new today), TOK-CROW, UI-DRAFT-BG-CLEAN, BUFF-SKY-CANDY, BUFF-PROP-CUTLERY and the puzzle tokens.
+- The two D.N.A. signs that float; the soak bot's menu-browsing false alarm.
+- The build is exported and checked but not uploaded anywhere.
+
+### Your decisions (≤6, with my recommendation)
+
+1. **The Echo of the Rotheart is still unbeaten by the sim** (6 wins in 320 after losing its heal; the Spotter went to 22 in 320 with one build at half). You have said players use gear and items far better than the sim does. *Recommend: play it once before touching it again; if it is still a wall, cut its "+2/+2 more" to +1/+1.*
+2. **The Draft of the Day pays the first finished run of the day**, even a losing one (inbox 2). *Recommend: keep*; it is the only reading with nothing to farm.
+3. **The build size.** *Recommend: music from 192 to 160 kbps (about 50 MB), then check the pack*; the other lever (the zone kits' cut-outs as lossy pictures, about 150 MB) costs loading time and memory, which the Oct 25 performance pass bought back.
+4. **Card offers still lean toward your Path** (after fights, and Sable's bonus cards). *Recommend: keep* until a new player can play other Paths' cards; a Path-blind offer would mostly be cards they cannot use.
+5. **The level track's Path Packs are General Packs now** (inbox 6), the first at level 4. *Recommend: keep, and watch the first hour*; if level 4 feels thin, make that one pack a General Pack II.
+6. **High Rollers against the new Classic** (inbox 5): a three-win replay pays 380 gold after the fee and 140 XP, Classic 440 and 280. *Recommend: raise High Rollers' three-win XP to 300 and its gold to 600*, so the fee still buys more.
+
 # Nov 28 - markers over heads and a "talk" bubble, a brighter Endless Buffet, the owner's playtest fixes
 
 Brief: `docs/prompts/opus_nov28.md` (tag `pre-nov28`). Shots: `docs/overnight_shots/nov28/`. Sims: `docs/design/sim/nov28/`.

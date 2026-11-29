@@ -22,6 +22,11 @@ Brief: `docs/prompts/opus_nov29.md` (tag `pre-nov29`). Report: top of `docs/over
 12. **The Buffet's walking height is now the ground as it is drawn.** Looking for the dip, a test found that the height the hero walks at and the terrain that is drawn differ wherever the ground bends inside one grid square: by up to 1.5 m at the foot and the lip of the plateaus. The hero now walks on the drawn ground everywhere on the table. The other zones were not measured for the same thing.
 13. **Build size.** After the earlier passes there is almost nothing unused left (112 files, 0.7 MB) and no stray test or shot file in the pack. One safe saving was applied (the baked geometry, 37.6 MB, is stored compressed). The rest of the distance to 750 MB is your call: see the report.
 
+14. **The two postgame walls after your changes.** 40 builds x 8 games each, before and after: the Ancient Spotter 13 -> 22 wins in 320 (one build now wins half its games); the Echo of the Rotheart 8 -> 6 in 320 (no build at half). The Echo's heal was not what stops the sim's player. Nothing more was changed.
+15. **The soak found an old error on the Character page** (a slot clicked before a Path is chosen); fixed. Its third report, a "softlock" in the Shuffle House menu, was the bot clicking mode tiles for 75 steps: not a fault.
+
+**The decisions of the report** (each with a recommendation): 1. the Echo of the Rotheart is still unbeaten by the sim (*play it first; then its extra +2/+2 to +1/+1*). 2. The Draft of the Day pays the first finished run of the day (*keep*). 3. The build size: 879 MB of pack against 750 (*music from 192 to 160 kbps first*). 4. Card offers still lean toward your Path (*keep for now*). 5. The level track's Path Packs are General Packs (*keep, watch the first hour*). 6. High Rollers pays less XP than the new Classic (*raise its three-win prize to 600 gold and 300 XP*).
+
 ## Nov 28 - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/opus_nov28.md` (tag `pre-nov28`). Report: top of `docs/overnight_report.md`. Shots: `docs/overnight_shots/nov28/`. Sims: `docs/design/sim/nov28/`.
