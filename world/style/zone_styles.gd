@@ -111,6 +111,11 @@ static func tint(group: String) -> Color:
 	return Color.WHITE.lerp(color, strength)
 
 
+## Batch 22 (Nov 29 night): true when the current area's style lists the card `id` under "plain_cards": it takes no tree tint.
+static func plain_card(id: String) -> bool:
+	return (style(current).get("plain_cards", []) as Array).has(id)
+
+
 # ---- Preset overrides -----------------------------------------------------------------------------------------------------------------
 
 

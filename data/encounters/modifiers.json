@@ -1424,8 +1424,7 @@
 			"kind": "timed_summon",
 			"token": "T-22",
 			"token_name": "Crow",
-			"token_art": "res://assets/art/cards/C-04.webp",
-			"token_tint": "8c8798",
+			"token_art": "res://assets/art/cards/TOK-CROW.webp",
 			"token_keywords": [
 				"FLYING"
 			],
@@ -1604,6 +1603,7 @@
 			"every": 1,
 			"token": "T-22",
 			"token_name": "Tea Sprout",
+			"token_art": "res://assets/art/cards/TOK-TEASPROUT.webp",
 			"token_stats": [
 				1,
 				1
@@ -1681,6 +1681,7 @@
 			"count": 4,
 			"token": "T-04",
 			"token_name": "Painted Pony",
+			"token_art": "res://assets/art/cards/TOK-PAINTEDPONY.webp",
 			"token_stats": [
 				0,
 				6
@@ -1699,6 +1700,7 @@
 			"count": 2,
 			"token": "T-04",
 			"token_name": "Painted Pony",
+			"token_art": "res://assets/art/cards/TOK-PAINTEDPONY.webp",
 			"token_stats": [
 				0,
 				6
@@ -1807,7 +1809,7 @@
 			"token_keywords": [
 				"bulldoze"
 			],
-			"token_art": "res://assets/art/cards/TOK-HOUSESECURITY.webp",
+			"token_art": "res://assets/art/cards/TOK-PITBOSS.webp",
 			"name": "The Pit Boss",
 			"icon": "delapouite/strong-man",
 			"text": "Then, on every second turn of his (his 2nd, 4th, 6th...), a 3/4 Pit Boss with Bulldoze joins him.",

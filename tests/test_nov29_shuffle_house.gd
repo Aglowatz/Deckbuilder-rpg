@@ -286,7 +286,7 @@ func test_the_mutant_bee_token_wears_the_hives_own_picture() -> void:
 			found = true
 			var token: CardData = EncounterModifiers._token_of(effect, "Hive of Mutant Bees")
 			assert_eq(token.display_name, "Mutant Bee")
-			assert_eq(token.art_override, "res://assets/art/bestiary/BST-HIVE-OF-MUTANT-BEES.webp", "bees, not the Sporeling's mushroom")
+			assert_eq(token.art_override, "res://assets/art/cards/TOK-MUTANTBEE.webp", "its own picture (Batch 22; the hive's Bestiary picture stood in before)")
 			assert_true(ResourceLoader.exists(token.art_override), "the picture is in the game")
 	assert_true(found, "the hive still swarms")
 	assert_string_contains(FileAccess.get_file_as_string("res://docs/art/batch22.csv"), "TOK-MUTANTBEE")

@@ -90,7 +90,7 @@ FOES = {
     ], 'win before the lift reaches the top; flyers get there first'),
     # ---- The Rotheart (Refusemancer) -------------------------------------------------------------------------------------------------
     'Overgrown Scarecrow': ('D-ROT', 2, [
-        {'name': 'Crows', 'text': 'Every third turn of its, a 1/1 Crow with Flying flaps in.', 'icon': 'lorc/feathered-wing', 'kind': 'timed_summon', 'token': 'T-22', 'token_name': 'Crow', 'token_keywords': ['FLYING'], 'every': 3},
+        {'name': 'Crows', 'text': 'Every third turn of its, a 1/1 Crow with Flying flaps in.', 'icon': 'lorc/feathered-wing', 'kind': 'timed_summon', 'token': 'T-22', 'token_name': 'Crow', 'token_art': 'res://assets/art/cards/TOK-CROW.webp', 'token_keywords': ['FLYING'], 'every': 3},
         {'name': 'Shoo!', 'text': 'Your units with Swat get +1 attack. Swatters can block flyers.', 'icon': 'lorc/feathered-wing', 'side': 'player', 'kind': 'keyword_stat', 'keyword': 'swat', 'atk': 1},
     ], [], 'flyers come in over a slow deck; units that can swat them get stronger'),
     'Mutant Mushroom Troop': ('D-ROT', 3, [

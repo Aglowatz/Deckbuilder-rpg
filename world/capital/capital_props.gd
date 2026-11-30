@@ -798,7 +798,65 @@ static func recipe_card() -> Node3D:
 const MIRROR_SHADER: String = "res://assets/shaders/cracked_mirror.gdshader"
 
 
+## Batch 22 (Nov 29 night): the painted mirror (CAP-PROP-CRACKED-MIRROR: the gilt frame, the cracked blue glass, the white plinth and the
+## fallen shards, one cut-out) stands in the same place, MIRROR_ART_HEIGHT tall with its plinth on the ground. A soft cold glow breathes
+## over the painted impact point (a little right of centre) and a pale lamp lights the ground in front. Without the art the built
+## mirror of Nov 25 (`built_gallery_mirror`) stands there instead.
+const MIRROR_ART: String = "CAP-PROP-CRACKED-MIRROR"
+const MIRROR_ART_HEIGHT: float = 4.0
+## The painted impact point on the picture: across from the left edge and up from the base, as shares of the card.
+const MIRROR_ART_IMPACT: Vector2 = Vector2(0.61, 0.56)
+const MIRROR_GLOW_SHADER: String = "shader_type spatial;
+render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled;
+uniform vec4 glow : source_color = vec4(0.72, 0.88, 1.0, 0.5);
+void fragment() {
+	float d = length(UV - vec2(0.5)) * 2.0;
+	float a = pow(max(1.0 - d, 0.0), 2.2);
+	ALBEDO = glow.rgb;
+	ALPHA = a * glow.a * (0.78 + 0.22 * sin(TIME * 1.4));
+}
+"
+
+
 static func gallery_mirror() -> Node3D:
+	if not (EnvKit.has(MIRROR_ART) and EnvKit.has_art(MIRROR_ART)):
+		return built_gallery_mirror()
+	var root: Node3D = Node3D.new()
+	var painted: Node3D = KitPieces.stand(root, MIRROR_ART, Vector3.ZERO, MIRROR_ART_HEIGHT, true, 1.45)
+	if painted == null:
+		root.free()
+		return built_gallery_mirror()
+	painted.name = "PaintedMirror"
+	var width: float = MIRROR_ART_HEIGHT * EnvKit.aspect(MIRROR_ART)
+	var impact: Vector3 = Vector3((MIRROR_ART_IMPACT.x - 0.5) * width, MIRROR_ART_IMPACT.y * MIRROR_ART_HEIGHT, 0.0)
+	var glow: MeshInstance3D = MeshInstance3D.new()
+	glow.name = "CrackGlow"
+	var quad: QuadMesh = QuadMesh.new()
+	quad.size = Vector2(1.7, 1.7)
+	glow.mesh = quad
+	var shader: Shader = Shader.new()
+	shader.code = MIRROR_GLOW_SHADER
+	var material: ShaderMaterial = ShaderMaterial.new()
+	material.shader = shader
+	glow.material_override = material
+	glow.position = impact + Vector3(0.0, 0.0, 0.06)
+	glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	glow.set_meta(StyleToon.META_NO_TOON, true)
+	glow.set_meta(PaintedClasses.META_NO_PAINT, true)
+	glow.set_meta(&"no_occlusion_fade", true)
+	root.add_child(glow)
+	var light: OmniLight3D = OmniLight3D.new()
+	light.name = "MirrorGlow"
+	light.light_color = Color(0.7, 0.85, 1.0)
+	light.light_energy = 1.1
+	light.omni_range = 4.5
+	light.position = Vector3(impact.x, impact.y, 1.0)
+	root.add_child(light)
+	return root
+
+
+## The built mirror of Nov 25 night (boxes and a shader pane): the fallback when the painted prop is not imported.
+static func built_gallery_mirror() -> Node3D:
 	var root: Node3D = Node3D.new()
 	var gold: Material = M.shiny(M.GOLD, 0.3)
 	var stone: Material = M.shiny(M.STONE_GRAY, 0.5)

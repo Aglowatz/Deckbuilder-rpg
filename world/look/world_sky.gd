@@ -183,6 +183,7 @@ func _apply_palette() -> void:
 		_sky_material.set_shader_parameter("panorama_tex", panorama)
 		_sky_material.set_shader_parameter("panorama_mix", float(_palette.get("panorama_mix", 1.0)))
 		_sky_material.set_shader_parameter("panorama_stretch", float(_palette.get("panorama_stretch", 1.25)))
+		_sky_material.set_shader_parameter("panorama_wrap", 1.0 if bool(_palette.get("panorama_wrap", false)) else 0.0)
 	else:
 		_sky_material.set_shader_parameter("panorama_mix", 0.0)
 	if _sun_material != null:

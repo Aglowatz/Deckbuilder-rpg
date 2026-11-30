@@ -37,7 +37,7 @@ func test_the_buffet_grade_is_bright_and_its_own() -> void:
 	assert_ne(preset.sky_top, town.sky_top, "still its own sky")
 	assert_ne(preset.fog_color, town.fog_color, "and its own fog")
 	var looks: Dictionary = (JSON.parse_string(FileAccess.get_file_as_string("res://data/art/zone_looks.json")) as Dictionary)["buffet"] as Dictionary
-	assert_lte(float((looks["sky"] as Dictionary)["panorama_mix"]), 0.4, "the dinner-time panorama is only a wash now")
+	assert_ne(str((looks["sky"] as Dictionary)["panorama"]), "BUFF-SKY-DINNER", "the dinner-time panorama is gone (Nov 28 it was a 30 % wash; Batch 22 brought the candy sky)")
 	assert_true(FileAccess.get_file_as_string("res://docs/art/batch22.csv").contains("BUFF-SKY-CANDY,"), "a bright sky painting is asked for")
 
 

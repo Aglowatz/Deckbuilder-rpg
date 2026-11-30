@@ -51,3 +51,4 @@ BUFF-PROP-VEG-02,"Cabbage 2",Prop,CUTOUT,"See docs/art/batch17_nov17.csv (Batch 
 BUFF-PROP-VEG-03,"Cabbage 3",Prop,CUTOUT,"See docs/art/batch17_nov17.csv (Batch 17, Nov 18).","512x512 PNG, transparent","The hub vegetable patch",2,Approved
 BUFF-HERO-RAWDEAL-FRONT,"The Raw Deal front",Prop,CUTOUT,"See docs/art/batch18_nov18.csv (Batch 18, Nov 20).","1536x1024 PNG, transparent","The front of the sushi spot (side dungeon entrance)",2,Approved
 BUFF-SIGN-RAWDEAL,"The Raw Deal sign",Prop,CUTOUT,"See docs/art/batch18_nov18.csv (Batch 18, Nov 20).","1024x1024 PNG, transparent","The sign beside the freezer door",2,Approved
+BUFF-SKY-CANDY,"Candy afternoon sky",Sky / backdrop,BACKDROP,"See docs/art/batch22.csv (Batch 22, Nov 29).","4096x1024 PNG (wraps left to right)","Zone sky",2,Approved

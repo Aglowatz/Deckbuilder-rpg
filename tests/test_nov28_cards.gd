@@ -59,7 +59,7 @@ func test_the_scarecrows_crow_shows_a_bird() -> void:
 			if modifier.effect != null and modifier.effect.token != null and modifier.effect.token.display_name == "Crow":
 				crow = modifier.effect.token
 	assert_not_null(crow, "the Overgrown Scarecrow summons Crows")
-	assert_eq(crow.art_override, "res://assets/art/cards/C-04.webp", "the Courier Pigeon's bird art stands in (not the Sporeling's mushroom)")
+	assert_eq(crow.art_override, "res://assets/art/cards/TOK-CROW.webp", "its own picture (Batch 22; the tinted Courier Pigeon stood in before)")
 	assert_true(ResourceLoader.exists(crow.art_override))
 	assert_true(crow.keywords.has(CardEnums.Keyword.FLYING))
 	assert_true(FileAccess.get_file_as_string("res://docs/art/batch22.csv").contains("TOK-CROW,"), "a Batch 22 row asks for the real crow")

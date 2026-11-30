@@ -403,9 +403,10 @@
 			"cloud_opacity": 0.9,
 			"cloud_shadow": 0,
 			"cloud_tint": "fff6fb",
-			"panorama": "BUFF-SKY-DINNER",
-			"panorama_mix": 0.3,
-			"panorama_stretch": 1.25
+			"panorama": "BUFF-SKY-CANDY",
+			"panorama_mix": 0.85,
+			"panorama_stretch": 2.0,
+			"panorama_wrap": true
 		},
 		"scenery": {
 			"water": false,

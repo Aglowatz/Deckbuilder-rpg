@@ -39,7 +39,7 @@ const KINDS: Dictionary = {
 	"buff_leek": {"id": "BUFF-PLANT-LEEK", "size": Vector2(1.26, 2.1), "radius": 0.2, "plant": true},
 	"buff_cloche": {"id": "BUFF-PROP-CLOCHE", "size": Vector2(1.25, 1.0), "radius": 0.45, "prop": true},
 	"buff_pot": {"id": "BUFF-PROP-POT", "size": Vector2(1.65, 1.6), "radius": 0.6, "prop": true},
-	"buff_cutlery": {"id": "BUFF-PROP-CUTLERY", "size": Vector2(1.62, 3.4), "radius": 0.35, "prop": true},
+	"buff_cutlery": {"id": "BUFF-PROP-CUTLERY", "size": Vector2(1.65, 3.4), "radius": 0.35, "prop": true},
 	"buff_flour": {"id": "BUFF-PROP-FLOUR", "size": Vector2(1.28, 1.2), "radius": 0.5, "prop": true},
 	"buff_cakestand": {"id": "BUFF-PROP-CAKESTAND", "size": Vector2(1.15, 1.4), "radius": 0.4, "prop": true},
 	# Batch 17 (Nov 18): the east food forest's fruit tart and tall cake stand, the cabbages floating in the gravy, the Dump's pig.

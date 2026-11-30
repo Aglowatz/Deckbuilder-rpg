@@ -748,14 +748,14 @@
 			"zone": "buffet"
 		},
 		"BUFF-PROP-CUTLERY": {
-			"aspect": 0.476,
+			"aspect": 0.484,
 			"asset": "Giant cutlery",
 			"category": "Prop",
-			"cleared_alpha": 46741.0,
+			"cleared_alpha": 65791,
 			"desc": "A giant fork and spoon stuck upright in the ground like posts.",
 			"from_px": [
-				1024.0,
-				1536.0
+				1024,
+				1536
 			],
 			"group": "prop",
 			"height": 3.4,
@@ -767,8 +767,8 @@
 			],
 			"priority": "3",
 			"px": [
-				690.0,
-				1450.0
+				705,
+				1457
 			],
 			"sheet_status": "Needed",
 			"size": "1024x1536 PNG, transparent",
@@ -2301,6 +2301,35 @@
 			"slot": "prop.buff-sign-rawdeal",
 			"tinted": false,
 			"use": "The sign beside the freezer door",
+			"zone": "buffet"
+		},
+		"BUFF-SKY-CANDY": {
+			"aspect": 4.0,
+			"asset": "Candy afternoon sky",
+			"category": "Sky / backdrop",
+			"desc": "See docs/art/batch22.csv (Batch 22, Nov 29).",
+			"from_px": [
+				2172,
+				543
+			],
+			"group": "backdrop",
+			"id": "BUFF-SKY-CANDY",
+			"lock": "BACKDROP",
+			"pivot": [
+				0.5,
+				1.0
+			],
+			"priority": "2",
+			"px": [
+				2048,
+				512
+			],
+			"sheet_status": "Approved",
+			"size": "4096x1024 PNG (wraps left to right)",
+			"slot": "backdrop.buff-sky-candy",
+			"tinted": false,
+			"transparent": false,
+			"use": "Zone sky",
 			"zone": "buffet"
 		},
 		"BUFF-SKY-DINNER": {

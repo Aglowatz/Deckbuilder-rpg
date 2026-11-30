@@ -120,8 +120,8 @@ func test_the_stand_ins_are_gone() -> void:
 func test_the_sky_is_the_dinner_panorama_over_a_dry_table() -> void:
 	var mood: Dictionary = WorldLookRig.mood_for(&"buffet")
 	var sky: Dictionary = mood.get("sky", {}) as Dictionary
-	assert_eq(str(sky.get("panorama", "")), "BUFF-SKY-DINNER", "the kit sky wraps the dome")
-	assert_true(EnvKit.has("BUFF-SKY-DINNER") and EnvKit.has_art("BUFF-SKY-DINNER"), "and it is imported")
+	assert_eq(str(sky.get("panorama", "")), "BUFF-SKY-CANDY", "the kit sky wraps the dome (Batch 22: the candy afternoon, not the dinner haze)")
+	assert_true(EnvKit.has("BUFF-SKY-CANDY") and EnvKit.has_art("BUFF-SKY-CANDY"), "and it is imported")
 	var scenery: Dictionary = mood.get("scenery", {}) as Dictionary
 	assert_false(bool(scenery.get("water", true)), "no sea plane: it flooded the mashed potato (the table dips below the water height)")
 	var cards: Array = scenery.get("kit_cards", []) as Array

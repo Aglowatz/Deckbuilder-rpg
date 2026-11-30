@@ -13,6 +13,9 @@ uniform vec3 sun_color : source_color = vec3(1.0, 0.86, 0.6);
 uniform sampler2D panorama_tex : source_color, filter_linear_mipmap, repeat_enable;
 uniform float panorama_mix : hint_range(0.0, 1.0) = 0.0;
 uniform float panorama_stretch = 1.25;
+// Batch 22 (Nov 29 night): a picture painted to wrap left to right (BUFF-SKY-CANDY) goes once round the compass instead of mirrored twice;
+// its join lies due south, behind the default camera. Sampled without mipmaps: the jump of `u` at the join would otherwise draw a line.
+uniform float panorama_wrap = 0.0;
 
 float hash21(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));
@@ -45,6 +48,9 @@ void sky() {
 		float u = abs(fract(az / 6.2831853 + 0.5) * 2.0 - 1.0);
 		float v = 1.0 - clamp(h * panorama_stretch, 0.0, 1.0);
 		vec3 pano = texture(panorama_tex, vec2(u, v)).rgb;
+		if (panorama_wrap > 0.5) {
+			pano = textureLod(panorama_tex, vec2(fract(az / 6.2831853), v), 0.0).rgb;
+		}
 		col = mix(col, pano, panorama_mix * smoothstep(0.0, 0.035, h));
 	}
 	COLOR = col;

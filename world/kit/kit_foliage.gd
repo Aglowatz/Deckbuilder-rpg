@@ -80,11 +80,14 @@ static func card_material(id: String, still: bool = false) -> ShaderMaterial:
 	var town: ZonePreset = StylePresets.get_preset(StylePresets.TOWN) if crosspath_look else null
 	material_value.set_shader_parameter("light_color", town.sun_color if crosspath_look else _sun)
 	material_value.set_shader_parameter("ambient_color", town.ambient_color if crosspath_look else _ambient)
-	material_value.set_shader_parameter("mood_tint", Color.WHITE if crosspath_look else ZoneStyles.tint("tree"))
+	# Batch 22 (Nov 29 night): a card the zone style lists under "plain_cards" keeps its painted colours (the Buffet's silver cutlery was
+	# multiplied by the zone's tree green, like every card, and drew dark green)
+	var plain: bool = ZoneStyles.plain_card(id)
+	material_value.set_shader_parameter("mood_tint", Color.WHITE if crosspath_look or plain else ZoneStyles.tint("tree"))
 	material_value.set_shader_parameter("hero_pos", _hero)
 	if still:
 		material_value.set_shader_parameter("sway", 0.0)
-	if not crosspath_look:
+	if not crosspath_look and not plain:
 		_materials.append(material_value)
 	_card_materials.append(material_value)
 	_card_cache[cache_key] = material_value

@@ -24,7 +24,7 @@ func test_the_mirror_stands_in_the_ward_clear_of_everything() -> void:
 
 
 func test_the_new_look() -> void:
-	var mirror: Node3D = CapitalProps.gallery_mirror()
+	var mirror: Node3D = CapitalProps.built_gallery_mirror()  # Batch 22: the painted prop stands there now; this is the fallback
 	add_child_autofree(mirror)
 	var glass: MeshInstance3D = mirror.find_child("MirrorGlass", true, false) as MeshInstance3D
 	assert_not_null(glass, "one pane of glass")

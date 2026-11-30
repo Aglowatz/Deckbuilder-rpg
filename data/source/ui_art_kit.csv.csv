@@ -116,3 +116,4 @@ UI-DRAFT-MODE-CLASSIC,Classic Draft (mode tile emblem),Screen pieces,"The Shuffl
 UI-DRAFT-MODE-DUNGEON,Dungeon Draft (mode tile emblem),Screen pieces,"The Shuffle House menu, the Dungeon Draft tile","768x512 PNG, transparent","See docs/art/batch21.csv (Batch 21, Nov 25).",,Approved
 UI-DRAFT-MODE-MYSTERY,Mystery Mini (mode tile emblem),Screen pieces,"The Shuffle House menu, the Mystery Mini tile","768x512 PNG, transparent","See docs/art/batch21.csv (Batch 21, Nov 25).",,Approved
 UI-DRAFT-MODE-HIGH,High Rollers Draft (mode tile emblem),Screen pieces,"The Shuffle House menu, the High Rollers Draft tile","768x512 PNG, transparent","See docs/art/batch21.csv (Batch 21, Nov 25).",,Approved
+UI-DRAFT-BG-CLEAN,Draft pick table (baize, no card places),Screen pieces,"Behind the offered cards on the draft pick screen; each card draws its own place","1536x864 PNG","See docs/art/batch22.csv (Batch 22, Nov 29).",,Approved

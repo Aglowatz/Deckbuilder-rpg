@@ -805,6 +805,35 @@
 			"use": "Resistance camp",
 			"zone": "final"
 		},
+		"CAP-PROP-CRACKED-MIRROR": {
+			"aspect": 0.51,
+			"asset": "The Cracked Mirror",
+			"category": "Prop",
+			"cleared_alpha": 19672,
+			"desc": "See docs/art/batch22.csv (Batch 22, Nov 29).",
+			"from_px": [
+				1024,
+				1536
+			],
+			"group": "prop",
+			"id": "CAP-PROP-CRACKED-MIRROR",
+			"lock": "CUTOUT",
+			"pivot": [
+				0.5,
+				1.0
+			],
+			"priority": "2",
+			"px": [
+				758,
+				1487
+			],
+			"sheet_status": "Approved",
+			"size": "1024x1536 PNG, transparent",
+			"slot": "prop.cap-prop-cracked-mirror",
+			"tinted": false,
+			"use": "The way into the Shattered Gallery, at the top of Grave Row",
+			"zone": "final"
+		},
 		"CAP-PROP-CREASE-CRATES": {
 			"aspect": 1.062,
 			"asset": "Crease crates",

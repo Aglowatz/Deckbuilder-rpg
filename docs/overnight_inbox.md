@@ -4,6 +4,15 @@ Leave instructions here for the overnight run (one per line). The run reads this
 
 Older open questions (Oct 17 overnight, the rebalance, the v0.4.0 playtest build) are in `docs/overnight/inbox_archive.md`.
 
+## Nov 29 night - questions logged during the run (the safest choice was taken)
+
+Brief: `docs/prompts/fable_nov29_night.md` (tag `pre-nov29-night`). Report: top of `docs/overnight_report.md`. Shots: `docs/overnight_shots/nov29n/`.
+
+1. **Batch 22's card pictures went to `Approved/`.** The sheet says `Approved_Cards/`; the card importer has always read `Approved/` (there is no `Approved_Cards` folder on the Drive), so the five cards and five tokens were copied there and `docs/art/batch22.csv` names that folder. The bronze cutlery it replaced is in `Superseded/Batch 22 replaced/`.
+2. **The Buffet's painted props are multiplied by the zone's tree green.** Every painted card in a zone takes the zone's "tree" tint (the Buffet's is #7DBA48 at 70 %). That is why the bronze cutlery looked dark, and the new silver drew dark green. The cutlery is now exempt (`"plain_cards"` in `data/zone_styles/buffet.json`) and reads silver. **Left as they were:** the Buffet's other painted props (the silver cloche, the cake stands, the stock pots, the flour sacks) still take that green; add their ids to the same list if you want them in their painted colours.
+3. **The candy sky goes once round the horizon.** The other zones' skies are mirrored twice round the compass; BUFF-SKY-CANDY was painted to wrap (its left and right edges match exactly), so it is wrapped once, with the join due south behind the default camera (`"panorama_wrap": true`). It came at 2172x543 (asked 4096x1024); it is soft but reads well behind the game's own drifting clouds. Mix 0.85 (it was the dinner sky at 0.3).
+4. **Two full-frame pictures had a few half-transparent pixels** (the sky's top row, which drew an arc overhead, and the baize's four corners). They are made opaque in the game's copies (`tools/art/batch22_flatten.py`); the Drive files are as delivered.
+
 ## Nov 29 - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/opus_nov29.md` (tag `pre-nov29`). Report: top of `docs/overnight_report.md`. Shots: `docs/overnight_shots/nov29/`. Sims: `docs/design/sim/nov29/`.
