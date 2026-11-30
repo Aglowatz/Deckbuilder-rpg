@@ -102,7 +102,7 @@ Tests: `tests/world/test_nov29n_dump_ground.gd` (5), `tests/test_nov29_soak.gd` 
 
 | Check | Result |
 |---|---|
-| All test shards (GUT, groups of 10) | 4085 of 4092 on the first full run; the five failing were all from tonight's changes (a picture count, a card's new capitals, a test of mine that left a camera behind), fixed and re-run green. Tonight's new tests: 67 in six files, plus the card audit's 16 |
+| All test shards (GUT, groups of 10) | 4085 of 4092 on the first full run; the five failing were all from tonight's changes (a picture count, a card's new capitals, a test of mine that left a camera behind), fixed and re-run green. Tonight's new tests: 52 in five files, plus the card audit's 16 |
 | Card audit (`bash tools/card_audit/run.sh`) | 371 cards, 950 cases: 0 failing (348 pass, 6 unclear, 8 fixed, 9 for you) |
 | Draft smoke | OK, 573 checks |
 | Walk smokes (eight, each with the feet check) | Buffet, D.N.A., Crosspath, Gainlands, Dump, reach (38 targets): OK first time. **Hub: failed first time on a fault in my new feet check** (it was handed a scene that had just been freed and stopped the walk); fixed with a test, then OK. **Capital: failed once at the walk to Rollo** (the walk the code already notes as timing-sensitive), OK on the second run with nothing changed in the Capital |
