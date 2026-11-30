@@ -1,0 +1,1026 @@
+{
+	"_about": "The interaction pass (Nov 29 night, Part C.2): risky combinations on the standard board. Same steps and checks as a card's cases (docs/design/card_audit.md); 'card' is the card in my hand (SELF), when the scenario has one. Every step is followed by the 'nothing broken' checks and a loop guard (60 choices, 1,500 events).",
+	"raccoon_needs_a_garbage": {
+		"about": "The old Raccoon bug: free Eat Garbage still needs, and spends, a real Garbage.",
+		"setup": [
+			"field me card R-27 as RC",
+			"field me card R-08 as PP",
+			"res me garbage 0"
+		],
+		"do": [
+			"noact @PP 0",
+			"= stat PP 2/2"
+		]
+	},
+	"raccoon_eats_until_the_garbage_is_gone": {
+		"about": "Raccoon + Possum Prowler: three Garbage, three eats, no energy, then it stops.",
+		"setup": [
+			"field me card R-27 as RC",
+			"field me card R-08 as PP"
+		],
+		"do": [
+			"act @PP 0",
+			"act @PP 0",
+			"act @PP 0",
+			"= stat PP 8/8",
+			"= res me garbage -3",
+			"= exhinfra me 0",
+			"noact @PP 0"
+		]
+	},
+	"raccoon_and_eat_twice": {
+		"about": "Raccoon + Conscripted Constrictor: 'eat garbage twice' is free of energy and still takes two Garbage and 2 HP.",
+		"setup": [
+			"field me card R-27 as RC",
+			"field me card NR-12 as CC"
+		],
+		"do": [
+			"act @CC 0 E3",
+			"= dead E3",
+			"= res me garbage -2",
+			"= hp me -2",
+			"= exhinfra me 0"
+		]
+	},
+	"raccoon_one_garbage_for_two_eats": {
+		"about": "One Garbage cannot pay 'eat garbage twice', free or not.",
+		"setup": [
+			"field me card R-27 as RC",
+			"field me card NR-12 as CC",
+			"res me garbage 1"
+		],
+		"do": [
+			"noact @CC 0 E3"
+		]
+	},
+	"raccoon_powerlifter_chain": {
+		"about": "Raccoon + Trash Panda Powerlifter + Possum Prowler: each eat makes an Iron, each Iron is one pump; it ends when the Garbage does.",
+		"setup": [
+			"field me card R-27 as RC",
+			"field me card R-08 as PP",
+			"field me card BR-13 as TP",
+			"res me iron 0"
+		],
+		"do": [
+			"act @PP 0",
+			"act @PP 0",
+			"act @PP 0",
+			"= res me iron +3",
+			"act @TP 0",
+			"act @TP 0",
+			"act @TP 0",
+			"= stat TP 9/9",
+			"noact @TP 0",
+			"noact @PP 0"
+		]
+	},
+	"raccoon_gives_nothing_to_the_opponent": {
+		"about": "The opponent's Eat Garbage is not free because I have a Raccoon.",
+		"setup": [
+			"field me card R-27 as RC",
+			"field opp card R-08 as EP"
+		],
+		"do": [
+			"endturn",
+			"act @EP 0",
+			"= exhinfra opp 1",
+			"= res opp garbage -1"
+		]
+	},
+	"iron_filing_clerk_is_bound_by_energy": {
+		"about": "Iron Filing Clerk: Iron makes Red Tape makes Iron, but every use costs 1 energy; twelve Infrastructure, twelve uses.",
+		"setup": [
+			"field me card NB-17 as CL"
+		],
+		"do": [
+			"use iron M1",
+			"use redtape E3",
+			"use iron M1",
+			"use redtape E3",
+			"use iron M1",
+			"use redtape E3",
+			"use iron M1",
+			"use redtape E3",
+			"use iron M1",
+			"use redtape E3",
+			"use iron M1",
+			"use redtape E3",
+			"= exhinfra me 12",
+			"nouse iron M1",
+			"= res me iron +0",
+			"= res me redtape +0"
+		]
+	},
+	"clerk_and_running_tab": {
+		"about": "Iron Filing Clerk + Running Tab: 1 HP off the opponent per energy spent on a resource (12 this turn). Bound by energy; a strong late combo, not a loop.",
+		"setup": [
+			"field me card NB-17 as CL",
+			"field me card GBN-01 as TAB"
+		],
+		"do": [
+			"use iron M1",
+			"use redtape E3",
+			"use iron M1",
+			"use redtape E3",
+			"use iron M1",
+			"use redtape E3",
+			"= hp opp -6",
+			"= exhinfra me 6"
+		]
+	},
+	"two_doublers": {
+		"about": "The Infinite Pantry and Harvest Festival both double: Lunchbox's two Ingredients become eight.",
+		"setup": [
+			"field me card G-30 as IP",
+			"field me card GRB-07 as HF",
+			"field me card G-19 as LB"
+		],
+		"do": [
+			"act @LB 0",
+			"= res me ingredient +8"
+		]
+	},
+	"doubling_does_not_feed_itself": {
+		"about": "Harvest Festival + Recyc-lops + Dumpster Diver: a Garbage made makes Ingredients, and it ends there.",
+		"setup": [
+			"field me card GRB-07 as HF",
+			"field me card GR-12 as RY",
+			"field me card R-02 as DD"
+		],
+		"do": [
+			"act @DD 0",
+			"= res me garbage +2",
+			"= notover"
+		]
+	},
+	"mother_heap_and_rat_king": {
+		"about": "The Mother Heap (Garbage makes a Rat) + Rat King Bureaucrat (a Rat's death makes a Garbage): one Rat dies, one Garbage, one new Rat, and it rests.",
+		"setup": [
+			"field me card R-30 as MH",
+			"field me card NR-03 as RK",
+			"field me tok T-02 as RT"
+		],
+		"do": [
+			"kill RT",
+			"= res me garbage +1",
+			"= tok me T-02 +0",
+			"= notover"
+		]
+	},
+	"mother_heap_permit_office_and_academy": {
+		"about": "The Mother Heap + Landfill Permit Office + Gourmand Cooking Academy: the Academy is the only way to kill the Rat, once a turn.",
+		"setup": [
+			"field me card R-30 as MH",
+			"field me card NR-04 as LP",
+			"field me card G-11 as CA",
+			"field me tok T-02 as RT"
+		],
+		"do": [
+			"act @CA 0 picks=RT",
+			"= res me ingredient +2",
+			"= res me garbage +1",
+			"= tok me T-02 +0",
+			"noact @CA 0 picks=M1"
+		]
+	},
+	"wipe_fires_every_death_trigger": {
+		"about": "Mass Layoffs with The Breakroom, Soul Food Kitchen and The Afterlife Gym out: each of my three units' deaths is seen.",
+		"card": "N-29",
+		"setup": [
+			"field me card N-14 as BR",
+			"field me card GN-06 as SF",
+			"field me card NB-10 as AG"
+		],
+		"do": [
+			"play",
+			"= units me -3",
+			"= units opp -4",
+			"= hp opp -3",
+			"= res me ingredient +3",
+			"= res me iron +3",
+			"= res me redtape +7"
+		]
+	},
+	"wipe_and_mortimer": {
+		"about": "Mass Layoffs with Mortimer Grimsby among my units: he sees the others die with him.",
+		"card": "N-29",
+		"status": "decision",
+		"note": "Mortimer dies in the same wipe. The game destroys units one after another in board order, so he sees only the units that die before him: here none of my three (they were on the field first... he was last). A simultaneous-deaths rule would pay 3.",
+		"setup": [
+			"field me card N-33 as MG"
+		],
+		"do": [
+			"play",
+			"= units me -4",
+			"= notover"
+		]
+	},
+	"wipe_and_fungal_undertaker": {
+		"about": "Protein Farts with Fungal Undertaker (4/5) out: it survives the 4 damage and makes a Sporeling for each other unit that died; the Sporelings are not hit.",
+		"card": "B-27",
+		"setup": [
+			"field me card GRN-04 as FU"
+		],
+		"do": [
+			"play",
+			"= alive FU",
+			"= dmg FU 4",
+			"= tok me T-22 +5",
+			"= tokstat me T-22 1/1"
+		]
+	},
+	"wipe_and_reinstating_trap": {
+		"about": "My own Protein Farts with Permission to Die - Denied set: the first of my units to die (the 2/2) comes back unhurt and is not hit again; the 3/3 stays dead.",
+		"card": "B-27",
+		"setup": [
+			"trap me card N-25 as PD"
+		],
+		"do": [
+			"play",
+			"= onfield M1 me",
+			"= dmg M1 0",
+			"= dead M2",
+			"= dmg M3 4",
+			"= units me -1",
+			"= dead PD",
+			"= notover"
+		]
+	},
+	"exoskeleton_and_trap": {
+		"about": "A unit wearing the Salvaged Exoskeleton dies with Permission to Die - Denied set: it comes back once (one copy on the field).",
+		"card": "NBR-05",
+		"setup": [
+			"trap me card N-25 as PD"
+		],
+		"do": [
+			"play",
+			"attach M2",
+			"kill M2",
+			"= onfield M2 me",
+			"= units me +0",
+			"= notover"
+		]
+	},
+	"delayed_reinstate_of_a_shredded_card": {
+		"about": "Recycled Remains waits to Reinstate a unit that is Shredded from the pile meanwhile: nothing comes back, nothing breaks.",
+		"setup": [
+			"trap me card GRN-06 as RR"
+		],
+		"do": [
+			"endturn",
+			"kill M1",
+			"= inrefuse M1 me",
+			"endturn",
+			"= onfield M1 me"
+		]
+	},
+	"delayed_reinstate_shredded_first": {
+		"about": "The same, with Shred the Evidence taking the unit before the turn comes.",
+		"setup": [
+			"trap me card GRN-06 as RR",
+			"hand opp card C-25 as SH"
+		],
+		"do": [
+			"endturn",
+			"kill M1",
+			"oppplay card C-25 M1",
+			"= gone M1",
+			"endturn",
+			"= gone M1",
+			"= units me -1"
+		]
+	},
+	"two_traps_one_death": {
+		"about": "Permission to Die - Denied and Recycled Remains both set when a unit dies: it is back now, and the delayed Reinstate finds it already on the field.",
+		"setup": [
+			"trap me card N-25 as PD",
+			"trap me card GRN-06 as RR"
+		],
+		"do": [
+			"endturn",
+			"kill M1",
+			"= onfield M1 me",
+			"endturn",
+			"= onfield M1 me",
+			"= units me +0"
+		]
+	},
+	"reclamation_order_on_a_token": {
+		"about": "Reclamation Order destroys an attacking token: a token is gone for good, and next turn nothing is Reinstated.",
+		"setup": [
+			"trap me card NR-13 as RO",
+			"field opp tok T-05 as EG"
+		],
+		"do": [
+			"endturn",
+			"oppattack EG",
+			"= hp me +0",
+			"= tok opp T-05 -1",
+			"endturn",
+			"= units me +0",
+			"= notover"
+		]
+	},
+	"strongman_shredded_while_processing": {
+		"about": "Bone-afide Strongman dies (Processing 1: Reinstate it) and is Shredded before it resolves: it stays gone.",
+		"setup": [
+			"field me card NB-14 as BS"
+		],
+		"do": [
+			"kill BS",
+			"= inrefuse BS me",
+			"myplay card C-25 BS",
+			"= gone BS",
+			"nextturn",
+			"= gone BS"
+		]
+	},
+	"necro_cat_and_the_academy": {
+		"about": "Necro Cat (dies: return to hand) fed to the Gourmand Cooking Academy: two Ingredients a turn for the Cat's price, once.",
+		"setup": [
+			"field me card NR-15 as NC",
+			"field me card G-11 as CA"
+		],
+		"do": [
+			"act @CA 0 picks=NC",
+			"= inhand NC me",
+			"= res me ingredient +2",
+			"noact @CA 0 picks=M1"
+		]
+	},
+	"sacrifice_into_a_reinstating_trap": {
+		"about": "I've Made a Huge Mistake destroys my 5/5 as its cost with Permission to Die - Denied set: I draw two, gain 5 and keep the 5/5 (the trap is spent).",
+		"card": "N-20",
+		"setup": [
+			"trap me card N-25 as PD"
+		],
+		"do": [
+			"play picks=M3",
+			"= deck me -2",
+			"= hp me +5",
+			"= onfield M3 me",
+			"= dead PD"
+		]
+	},
+	"escoffina_x_zero": {
+		"about": "Grand Chef Escoffina cannot make a 0/0 Golem.",
+		"setup": [
+			"field me card G-33 as GE"
+		],
+		"do": [
+			"noact @GE 0 x=0"
+		]
+	},
+	"escoffina_x_too_big": {
+		"about": "X cannot be more than the Ingredients held.",
+		"setup": [
+			"field me card G-33 as GE"
+		],
+		"do": [
+			"noact @GE 0 x=4",
+			"act @GE 0 x=3",
+			"= tokstat me T-08 3/3",
+			"= res me ingredient -3"
+		]
+	},
+	"hand_over_the_limit": {
+		"about": "Second Wind with nine other cards in hand: eleven in hand now, ten after the end of the turn.",
+		"card": "C-14",
+		"setup": [
+			"hand me unit 1/1 c9 as H1",
+			"hand me unit 1/1 c9 as H2",
+			"hand me unit 1/1 c9 as H3",
+			"hand me unit 1/1 c9 as H4",
+			"hand me unit 1/1 c9 as H5",
+			"hand me unit 1/1 c9 as H6",
+			"hand me unit 1/1 c9 as H7",
+			"hand me unit 1/1 c9 as H8",
+			"hand me unit 1/1 c9 as H9"
+		],
+		"do": [
+			"play",
+			"= hand me 11",
+			"endturn",
+			"= hand me 10"
+		]
+	},
+	"octavia_into_a_full_hand": {
+		"about": "Octavia's four cards into a hand of nine: thirteen, then ten.",
+		"card": "P4-04",
+		"setup": [
+			"hand me unit 1/1 c9 as H1",
+			"hand me unit 1/1 c9 as H2",
+			"hand me unit 1/1 c9 as H3",
+			"hand me unit 1/1 c9 as H4",
+			"hand me unit 1/1 c9 as H5",
+			"hand me unit 1/1 c9 as H6",
+			"hand me unit 1/1 c9 as H7",
+			"hand me unit 1/1 c9 as H8",
+			"hand me unit 1/1 c9 as H9"
+		],
+		"do": [
+			"play",
+			"= hand me 13",
+			"endturn",
+			"= hand me 10"
+		]
+	},
+	"send_back_into_a_full_hand": {
+		"about": "Head Health Inspector sends four units back to an opponent holding nine cards: thirteen, and they toss down at the end of their turn.",
+		"card": "G-29",
+		"setup": [
+			"hand opp unit 1/1 c9 as H1",
+			"hand opp unit 1/1 c9 as H2",
+			"hand opp unit 1/1 c9 as H3",
+			"hand opp unit 1/1 c9 as H4",
+			"hand opp unit 1/1 c9 as H5",
+			"hand opp unit 1/1 c9 as H6",
+			"hand opp unit 1/1 c9 as H7"
+		],
+		"do": [
+			"play",
+			"= hand opp 13",
+			"endturn",
+			"endturn",
+			"= notover"
+		]
+	},
+	"draw_from_an_empty_deck": {
+		"about": "Drawing from an empty deck loses the game (the rule).",
+		"card": "C-14",
+		"setup": [
+			"clear deck me"
+		],
+		"do": [
+			"play",
+			"= over"
+		],
+		"soak": false
+	},
+	"peek_at_an_empty_deck": {
+		"about": "Peek with no deck: nothing happens.",
+		"card": "C-04",
+		"setup": [
+			"clear deck me"
+		],
+		"do": [
+			"play",
+			"= notover"
+		],
+		"soak": false
+	},
+	"bury_more_than_the_deck": {
+		"about": "Endless Filing (Bury 4) with two cards left: both are buried, nobody loses, a unit is Reinstated.",
+		"card": "N-24",
+		"setup": [
+			"clear deck me",
+			"deck me unit 1/1 as D1",
+			"deck me unit 1/1 as D2"
+		],
+		"do": [
+			"play",
+			"= deck me 0",
+			"= notover",
+			"= units me +1"
+		],
+		"soak": false
+	},
+	"search_an_empty_deck": {
+		"about": "Landfill Grab with no deck: nothing comes, nothing breaks.",
+		"card": "R-20",
+		"setup": [
+			"clear deck me"
+		],
+		"do": [
+			"play",
+			"= infra me +0",
+			"= notover"
+		],
+		"soak": false
+	},
+	"gross_margin_on_two_cards": {
+		"about": "Gross Margin (Bury 5) with two unit cards left: two Garbage, 2 HP.",
+		"card": "NR-11",
+		"setup": [
+			"clear deck me",
+			"deck me unit 1/1 as D1",
+			"deck me unit 1/1 as D2"
+		],
+		"do": [
+			"play",
+			"= res me garbage +2",
+			"= hp opp -2",
+			"= notover"
+		],
+		"soak": false
+	},
+	"wheel_with_empty_decks": {
+		"about": "Wheel the Table with no decks: I shuffle no cards in and must draw four; the opponent shuffles two in and must draw four. Both run out: a draw.",
+		"card": "C-38",
+		"setup": [
+			"clear deck me",
+			"clear deck opp"
+		],
+		"do": [
+			"play",
+			"= over"
+		],
+		"soak": false
+	},
+	"wheel_with_clauses": {
+		"about": "Wheel the Table after five Clauses went into the opponent's deck: each Clause they draw is Shredded and makes me a Zombie Rat; nothing breaks.",
+		"card": "C-38",
+		"do": [
+			"myplay card N-19",
+			"play",
+			"= notover"
+		]
+	},
+	"a_buried_clause": {
+		"about": "A Clause that is buried, not drawn: it is a token, so it does not sit in the Refuse Pile to be returned to a hand.",
+		"card": "NR-11",
+		"setup": [
+			"deck me tok T-12 as CL"
+		],
+		"do": [
+			"play",
+			"= gone CL"
+		]
+	},
+	"a_full_board": {
+		"about": "Eighteen units on my side (twelve tokens, then Zombie Apocalypse Drill's six): the game has no board limit and nothing breaks.",
+		"setup": [
+			"field me tok T-02 x12 as RT",
+			"trap me card NBR-06 as ZD"
+		],
+		"do": [
+			"endturn",
+			"oppattack E1",
+			"= tok me T-02 +3",
+			"= tok me T-10 +3",
+			"= units me +6",
+			"endturn",
+			"= notover"
+		]
+	},
+	"copy_a_full_board": {
+		"about": "Something Out of Nothing on twelve tokens: twenty-four.",
+		"card": "GRN-08",
+		"setup": [
+			"field me tok T-02 x12 as RT"
+		],
+		"do": [
+			"play",
+			"= tok me T-02 +12",
+			"= units me +12",
+			"= notover"
+		]
+	},
+	"move_a_tool": {
+		"about": "A Tool attached to one unit is attached to another next turn: the first loses the bonus.",
+		"card": "B-02",
+		"do": [
+			"play",
+			"attach M2",
+			"nextturn",
+			"attach M1",
+			"= attached SELF M1",
+			"= stat M1 4/2",
+			"= stat M2 3/3"
+		]
+	},
+	"a_tool_cannot_attach_twice_a_turn": {
+		"about": "Attaching exhausts the Tool: no second attach this turn.",
+		"card": "B-02",
+		"do": [
+			"play",
+			"attach M2",
+			"noattach M1"
+		]
+	},
+	"host_sent_back": {
+		"about": "The unit a Tool is attached to goes back to hand: the Tool stays on the field, attached to nothing.",
+		"card": "B-02",
+		"do": [
+			"play",
+			"attach M2",
+			"myplay card G-35 M2",
+			"= inhand M2 me",
+			"= attached SELF none",
+			"= self field me"
+		]
+	},
+	"host_stolen": {
+		"about": "The opponent takes the unit my Tool is attached to: nothing breaks, and the Tool comes off.",
+		"card": "B-02",
+		"status": "decision",
+		"note": "The Tool stays attached to the stolen unit and keeps giving it +2/+0 for the opponent; the Tool's owner can re-attach it to one of their own units next turn. Decide whether a Tool should fall off a unit that changes sides.",
+		"do": [
+			"play",
+			"attach M2",
+			"endturn",
+			"oppplay card N-32 M2",
+			"= onfield M2 opp",
+			"= notover"
+		]
+	},
+	"host_plated": {
+		"about": "The unit a Tool is attached to is Plated: it is a 1/1 Snack that still wears the Tool.",
+		"card": "B-14",
+		"do": [
+			"play",
+			"attach M2",
+			"myplay card G-20 M2",
+			"= attached SELF M2",
+			"= stat M2 2/2",
+			"= kw M2 +bulldoze"
+		]
+	},
+	"tool_on_a_token_that_dies": {
+		"about": "Adventurer's Pack on a token that dies: I draw, and the Tool stays, attached to nothing.",
+		"card": "C-26",
+		"setup": [
+			"field me tok T-05 as GO"
+		],
+		"do": [
+			"play",
+			"attach GO",
+			"kill GO",
+			"= deck me -1",
+			"= attached SELF none",
+			"= self field me"
+		]
+	},
+	"two_tools_one_unit": {
+		"about": "Two Tools on one unit both count.",
+		"card": "B-02",
+		"setup": [
+			"field me card C-35 as SH"
+		],
+		"do": [
+			"play",
+			"attach M2",
+			"attach @SH M2",
+			"= stat M2 5/5"
+		]
+	},
+	"two_traps_one_attacker": {
+		"about": "Counterweight and Sent Back to the Kitchen both set when a 2/2 attacks: the first kills it, the second has nothing to do, and nothing breaks.",
+		"setup": [
+			"trap me card B-19 as CW",
+			"trap me card G-17 as SB"
+		],
+		"do": [
+			"endturn",
+			"oppattack E1",
+			"= hp me +0",
+			"= notover"
+		]
+	},
+	"trap_on_an_untouchable_attacker": {
+		"about": "A trap does not target: Sent Back to the Kitchen sends an Untouchable attacker back.",
+		"setup": [
+			"trap me card G-17 as SB"
+		],
+		"do": [
+			"endturn",
+			"oppattack EU",
+			"= inhand EU opp",
+			"= hp me +0"
+		]
+	},
+	"trap_removes_one_of_two_attackers": {
+		"about": "One attacker is sent back by a trap, the other is blocked: combat finishes cleanly.",
+		"setup": [
+			"trap me card G-17 as SB"
+		],
+		"do": [
+			"endturn",
+			"oppattack E1 E3 | M3>E3",
+			"= notover",
+			"= traps me 0"
+		]
+	},
+	"turf_war_with_no_units": {
+		"about": "Turf War with no unit of mine: nothing brawls, the attack goes through.",
+		"setup": [
+			"trap me card R-15 as TW",
+			"clear units me"
+		],
+		"do": [
+			"endturn",
+			"oppattack E1",
+			"= hp me -2",
+			"= notover"
+		]
+	},
+	"a_fourth_trap": {
+		"about": "Three set traps is the limit.",
+		"setup": [
+			"trap me card B-19 as T1",
+			"trap me card G-17 as T2",
+			"trap me card R-14 as T3"
+		],
+		"do": [
+			"mynoplay card C-16",
+			"= traps me 3"
+		]
+	},
+	"emergency_rations_at_lethal": {
+		"about": "Emergency Rations when the hit would kill: 3 HP, 5 damage. At 0 or less the game is lost before the trap can heal.",
+		"status": "decision",
+		"note": "The trap fires as HP drops and heals before the loss is checked: 3 HP, 5 damage, +4 = 2 HP and the player lives. A trap that says 'when your HP drops to 5 or less' reads as a cushion, not as a second life; but it is how the game has always played.",
+		"setup": [
+			"trap me card C-18 as ER",
+			"hp me 3"
+		],
+		"do": [
+			"endturn",
+			"hit me 5",
+			"= notover"
+		]
+	},
+	"back_from_the_heap_at_lethal": {
+		"about": "Back From the Heap in the same spot.",
+		"status": "decision",
+		"note": "As Emergency Rations: it saves a player from a lethal hit.",
+		"setup": [
+			"trap me card R-32 as BH",
+			"hp me 3"
+		],
+		"do": [
+			"endturn",
+			"hit me 5",
+			"= notover"
+		]
+	},
+	"protected_unit_and_a_wipe": {
+		"about": "Working in Your Own Casket: the unit takes no damage from Protein Farts.",
+		"card": "N-22",
+		"do": [
+			"play M1",
+			"myplay card B-27",
+			"= alive M1",
+			"= dmg M1 0",
+			"= dead M2"
+		]
+	},
+	"protected_unit_and_destroy_all": {
+		"about": "The same unit against Mass Layoffs: 'destroy' is not damage and does not target, so it dies.",
+		"card": "N-22",
+		"do": [
+			"play M1",
+			"myplay card N-29",
+			"= dead M1"
+		]
+	},
+	"unbreakable_and_damage": {
+		"about": "An Unbreakable unit: 4 damage (Protein Farts) and 'destroy all units' (Mass Layoffs) both leave it.",
+		"setup": [
+			"field opp unit 2/2 unbreakable as UB"
+		],
+		"do": [
+			"myplay card B-27",
+			"= alive UB",
+			"myplay card N-29",
+			"= alive UB",
+			"= units opp 1"
+		]
+	},
+	"unbreakable_and_minus_defense": {
+		"about": "-2/-2 (Plague Season) kills an Unbreakable 2/2: the glossary says it can still be reduced to 0 defense.",
+		"setup": [
+			"field opp unit 2/2 unbreakable as UB"
+		],
+		"do": [
+			"myplay card NR-14",
+			"= dead UB"
+		]
+	},
+	"unbreakable_and_shred": {
+		"about": "Shred removes an Unbreakable unit.",
+		"setup": [
+			"field opp unit 2/2 unbreakable as UB"
+		],
+		"do": [
+			"myplay card C-30 UB",
+			"= gone UB"
+		]
+	},
+	"unbreakable_and_plate": {
+		"about": "Plate It turns an Unbreakable unit into a Snack with no abilities: it can then be destroyed.",
+		"setup": [
+			"field opp unit 4/4 unbreakable as UB"
+		],
+		"do": [
+			"myplay card G-20 UB",
+			"= stat UB 1/1",
+			"= kw UB -unbreakable",
+			"dmgto UB 1",
+			"= dead UB"
+		]
+	},
+	"unbreakable_and_toxic": {
+		"about": "Toxic damage does not destroy an Unbreakable blocker.",
+		"setup": [
+			"field opp unit 1/4 unbreakable as UB",
+			"field me card N-38 as HZ"
+		],
+		"do": [
+			"attack HZ | UB>HZ",
+			"= alive UB"
+		]
+	},
+	"untouchable_and_resources": {
+		"about": "Iron, Red Tape and a Contract cannot be aimed at the opponent's Untouchable unit; my own Untouchable unit can take my Iron.",
+		"setup": [
+			"field me unit 2/2 untouchable as MU1"
+		],
+		"do": [
+			"nouse iron EU",
+			"nouse redtape EU",
+			"nouse contract EU",
+			"use iron MU1",
+			"= stat MU1 3/3"
+		]
+	},
+	"stolen_unit_dies": {
+		"about": "A unit taken with Unconscionable Contract dies: it goes to its owner's Refuse Pile.",
+		"card": "N-32",
+		"do": [
+			"play E3",
+			"kill E3",
+			"= inrefuse E3 opp"
+		]
+	},
+	"stolen_token_sent_back": {
+		"about": "A stolen token sent back to hand is gone.",
+		"card": "N-32",
+		"setup": [
+			"field opp tok T-05 as EG"
+		],
+		"do": [
+			"play EG",
+			"myplay card G-35 EG",
+			"= tok me T-05 +0",
+			"= tok opp T-05 -1",
+			"= notover"
+		]
+	},
+	"mirrored_hall_copies_an_enter_trigger": {
+		"about": "Mirrored Hall copies an attacking Hamster Wheel Runner: the copy enters under my control, so its 'when this enters, create an Iron' is mine.",
+		"setup": [
+			"trap me card C-32 as MH",
+			"field opp card B-05 as HW"
+		],
+		"do": [
+			"endturn",
+			"oppattack HW",
+			"= units me +1",
+			"= res me iron +1"
+		]
+	},
+	"two_final_approvals": {
+		"about": "Two Departments of Final Approvals: the opponent's spells cost 2 more.",
+		"setup": [
+			"field me card N-31 as D1",
+			"field me card N-31 as D2"
+		],
+		"do": [
+			"= costfor opp spell 3",
+			"= costfor opp unit 1"
+		]
+	},
+	"tiggle_and_the_big_unit": {
+		"about": "Mr. Tiggle on the other side taxes The Big Unit's Team Leader price too: (B) + 1 after one card played.",
+		"card": "B-32",
+		"setup": [
+			"field opp card P4-03 as TG",
+			"field me unit 1/1 as F1",
+			"field me unit 4/4 as F4"
+		],
+		"do": [
+			"= mycost 1",
+			"myplay unit 0/1 c0 as Z",
+			"= mycost 2"
+		]
+	},
+	"red_tape_under_zero": {
+		"about": "Two Red Tape on a 2-attack unit: 0 attack, never negative; it deals no damage.",
+		"do": [
+			"use redtape E1",
+			"use redtape E1",
+			"= atk E1 0",
+			"endturn",
+			"oppattack E1",
+			"= hp me +0"
+		]
+	},
+	"healing_stops_at_the_maximum": {
+		"about": "Potluck at 29 of 30 HP: 30.",
+		"card": "GR-11",
+		"setup": [
+			"hp me 29"
+		],
+		"do": [
+			"play",
+			"= hp me 30"
+		]
+	},
+	"lose_hp_cost_at_one_hp": {
+		"about": "A 'lose 1 HP' cost cannot be paid at 1 HP.",
+		"setup": [
+			"field me card R-22 as AV",
+			"hp me 1"
+		],
+		"do": [
+			"noact @AV 0 E3"
+		]
+	},
+	"plate_then_reinstate": {
+		"about": "A Plated unit that dies is a token: it does not go to the Refuse Pile.",
+		"setup": [
+			"field me unit 3/3 as PL"
+		],
+		"do": [
+			"endturn",
+			"oppplay card G-20 PL",
+			"= stat PL 1/1",
+			"kill PL",
+			"= refuse me +0"
+		]
+	},
+	"yeet_an_unbreakable_unit": {
+		"about": "Yeet with an Unbreakable unit: it deals its damage and is not destroyed.",
+		"card": "B-25",
+		"status": "decision",
+		"note": "Yeet says 'Then destroy the unit you control'; an Unbreakable unit survives it, so with one the spell is 2(B) for a repeatable fling with no loss. Only tokens and encounter units are Unbreakable today, so it is rare.",
+		"setup": [
+			"field me unit 5/5 unbreakable as UB"
+		],
+		"do": [
+			"play UB OPP",
+			"= hp opp -5",
+			"= alive UB"
+		]
+	},
+	"agnes_appeal": {
+		"about": "Agnes's Appeal (non-unit cards cost 1 less): a 1-cost spell, Tool or Wonder is free, a unit is not, and the opponent pays full price.",
+		"do": [
+			"mod me NON_UNIT_COST_CHANGE -1",
+			"= costfor me spell 0",
+			"= costfor me tool 0",
+			"= costfor me wonder 0",
+			"= costfor me unit 1",
+			"= costfor opp spell 1"
+		]
+	},
+	"first_card_discount": {
+		"about": "A 'first card each turn costs 1 less' rule: the first card only, and again next turn.",
+		"do": [
+			"mod me FIRST_CARD_COST_CHANGE -1",
+			"= costfor me unit 0",
+			"myplay unit 1/1 c1 as A1",
+			"= exhinfra me 0",
+			"= costfor me unit 1",
+			"nextturn",
+			"= costfor me unit 0"
+		]
+	},
+	"a_cost_never_goes_below_zero": {
+		"about": "A big discount never makes a cost negative, and never pays a card's Path pips.",
+		"card": "B-39",
+		"do": [
+			"mod me COST_CHANGE -5",
+			"= costfor me unit 0",
+			"= mycost 1",
+			"play",
+			"= exhinfra me 1"
+		]
+	},
+	"a_discount_does_not_pay_an_additional_cost": {
+		"about": "A free spell still needs its additional cost: Compost Tea with one Garbage cannot be played.",
+		"card": "R-38",
+		"setup": [
+			"res me garbage 1"
+		],
+		"do": [
+			"mod me NON_UNIT_COST_CHANGE -3",
+			"noplay"
+		]
+	},
+	"team_leader_and_a_discount": {
+		"about": "The Big Unit at its Team Leader price with a discount on top: the (B) pip is still paid.",
+		"card": "B-32",
+		"setup": [
+			"field me unit 1/1 as F1",
+			"field me unit 4/4 as F4"
+		],
+		"do": [
+			"mod me COST_CHANGE -1",
+			"= mycost 1",
+			"play",
+			"= exhinfra me 1"
+		]
+	}
+}

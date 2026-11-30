@@ -109,13 +109,29 @@ static func entries_for(card: CardData) -> Array[Array]:
 	for word: String in IconArt.WORD_IDS.keys():
 		if result.size() >= MAX_ENTRIES:
 			break
-		if GLOSSARY.has(word) and (_prefix_word(text, word, "#") != text or _prefix_word(text, word.to_lower(), "#") != text):
+		if GLOSSARY.has(word) and mentions(text, word):
 			result.append([word, str(GLOSSARY[word]), str(IconArt.WORD_IDS[word])])
 	for kind: int in [ResourceKind.Kind.IRON, ResourceKind.Kind.RED_TAPE, ResourceKind.Kind.CONTRACT, ResourceKind.Kind.INGREDIENT, ResourceKind.Kind.GARBAGE]:
 		var kind_name: String = ResourceKind.display_name(kind)
 		if result.size() < MAX_ENTRIES and _prefix_word(text, kind_name, "#") != text:
 			result.append([kind_name, str(ResourceKind.DESCRIPTIONS[kind]), IconArt.resource_id(kind)])
 	return result
+
+
+## Card audit (Nov 29 night): true when rules text uses a glossary word, in any of the forms the cards write it in. The match was
+## the word as the glossary spells it or all in lower case, so four explanations never showed where they were needed: "Eat
+## garbage: ..." at the start of a sentence, "brawls", "two buffs", and "send it back to its owner's hand" (the words apart).
+static func mentions(text: String, word: String) -> bool:
+	var forms: Array[String] = [word, word.to_lower(), word.substr(0, 1).to_upper() + word.substr(1).to_lower()]
+	for form: String in forms.duplicate():
+		forms.append(form + "s")
+	for form: String in forms:
+		if _prefix_word(text, form, "#") != text:
+			return true
+	if word == "Send back":
+		var low: String = text.to_lower()
+		return low.contains("back to its owner") or low.contains("back to their owner") or low.contains("sent back")
+	return false
 
 
 ## A tooltip heading: the icon (when there is one) and the name in gold.

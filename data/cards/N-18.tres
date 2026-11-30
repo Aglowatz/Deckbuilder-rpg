@@ -14,10 +14,10 @@ colored_pips = Array[int]([4])
 defense = 0
 rules_text = "As an additional cost to play this, use a Red Tape or Contract.
 
-Draw 2 cards."
+Draw two cards."
 flavor_text = "Please allow six to eight eternities for processing."
 paths_all = Array[int]([4])
 script_text = "playcost | use(redtape|contract)
 play => draw(2)"
-rules_hash = "6e3682fdfc72"
+rules_hash = "6bb9549d07fa"
 image_description = "A towering, wobbling stack of paperwork balanced on a tiny skeleton's head as it tiptoes through a dim hallway."

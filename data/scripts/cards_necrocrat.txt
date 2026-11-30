@@ -55,7 +55,7 @@ play t=unit => processing(2,{destroy(t)})
 == N-17 @1e4132e7c5e6  # Buried in Paperwork
 play t=refuse.unit.mine => to_hand(t); create(contract)
 
-== N-18 @6e3682fdfc72  # Requisition Form
+== N-18 @6bb9549d07fa  # Requisition Form
 playcost | use(redtape|contract)
 play => draw(2)
 

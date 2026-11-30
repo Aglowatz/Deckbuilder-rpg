@@ -497,7 +497,12 @@ static func pay_costs(ctx: AbilityContext, costs: Array[CardAbility.Cost], picks
 					ctx.vars["paid_cost"] = card.data.energy_value()
 					ctx.vars["paid_def"] = state.get_defense(card)
 					ctx.vars["paid_atk"] = state.get_attack(card)
-					state.destroy_unit(card)
+					if card.data.is_resource() or card.data.is_table_token():
+						# Card audit (Nov 29 night): a Contract paid as "destroy a token you control" (Final Meal Request) is
+						# removed; `destroy_unit` only knows the field, so the cost was accepted and nothing was paid
+						ResourceRules.remove(state, card)
+					else:
+						state.destroy_unit(card)
 	for cost: CardAbility.Cost in costs:
 		if cost.kind == "destroy_self" and ctx.source != null:
 			state.destroy_permanent(ctx.source)

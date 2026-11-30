@@ -347,17 +347,30 @@ static func _cards(arg: Variant, ctx: AbilityContext) -> Array[CardInstance]:
 	for ref: int in AbilityRunner.refs(arg, ctx):
 		if Targets.is_player(ref):
 			continue
-		var card: CardInstance = ctx.state.find_card(ref)
+		var card: CardInstance = _find(ctx.state, ref)
 		if card != null:
 			result.append(card)
 	return result
+
+
+## Card audit (Nov 29 night): a card by uid, the decks included. `GameState.find_card` leaves the decks out, so an effect that
+## named a card of a deck (Recipe for Wonder: "put a random Wonder from your deck onto the field") found nothing and did nothing.
+static func _find(state: GameState, ref: int) -> CardInstance:
+	var card: CardInstance = state.find_card(ref)
+	if card != null:
+		return card
+	for player: PlayerState in state.players:
+		card = PlayerState.find_in(player.deck, ref)
+		if card != null:
+			return card
+	return null
 
 
 static func _cards_from_spec(arg: Variant, ctx: AbilityContext) -> Array[CardInstance]:
 	var result: Array[CardInstance] = []
 	if arg is String:
 		for ref: int in TargetResolver.candidates(TargetSpec.parse(arg as String), ctx, false):
-			var card: CardInstance = ctx.state.find_card(ref)
+			var card: CardInstance = _find(ctx.state, ref)
 			if card != null:
 				result.append(card)
 		return result
@@ -484,7 +497,12 @@ static func _edict(fx: CardAbility.Fx, ctx: AbilityContext) -> bool:
 static func _brawl_each(fx: CardAbility.Fx, ctx: AbilityContext) -> bool:
 	var state: GameState = ctx.state
 	var mine: Array[CardInstance] = _cards_from_spec(fx.args[0], ctx)
-	var theirs: Array[CardInstance] = _cards_from_spec(fx.args[1], ctx)
+	var theirs: Array[CardInstance] = []
+	# Card audit (Nov 29 night): "a different TARGET unit you don't control" - a unit its controller's cards cannot target
+	# (Untouchable, protected) is not brawled (Black Tie Brawl hit Untouchable units)
+	for foe: CardInstance in _cards_from_spec(fx.args[1], ctx):
+		if state.can_be_targeted_by(foe, ctx.controller):
+			theirs.append(foe)
 	mine.sort_custom(func(a: CardInstance, b: CardInstance) -> bool: return state.get_attack(a) > state.get_attack(b))
 	var did: bool = false
 	for unit: CardInstance in mine:
@@ -619,6 +637,17 @@ static func _decide(block: CardAbility.FxBlock, ctx: AbilityContext) -> bool:
 		return not _cards(first.args[0], ctx).is_empty()
 	if first.name == "use" and fx_uses_unaffordable(first, ctx):
 		return false
+	# Card audit (Nov 29 night): "... it doesn't refresh during your next turn" (Barbell of the Ancients) is declined for a unit
+	# that is already exhausted or missing. The seat that answers by itself said yes at every combat, so after the first
+	# time its unit never refreshed again.
+	for effect: CardAbility.Fx in block.effects:
+		if effect.name == "no_refresh" and not effect.args.is_empty():
+			var held: Array[CardInstance] = _cards(effect.args[0], ctx)
+			if held.is_empty():
+				return false
+			for card: CardInstance in held:
+				if card.exhausted:
+					return false
 	return true
 
 

@@ -136,7 +136,7 @@ when(resource_used:mine:ingredient) once => buff(pick(unit.mine),1)
 == GB-08 @6c58b06e4c6b  # Shaker Bottle
 act t=unit | destroy_self => pump(t,2,2,eot); create(ingredient)
 
-== GB-09 @694c15d546fe  # Recipe for Disaster
+== GB-09 @c6cbd1026e44  # Recipe for Disaster
 act ts=unit*4 | use(ingredient,2), destroy_self => damage_divided(ts,4)
 
 == GB-10 @74165f67cf35  # Meat Tenderizer
@@ -235,7 +235,7 @@ play t=unit|opp => damage(t,$paid_atk)
 == NB-05 @2ad075553522  # Squatter's Rights
 play t=infra.opp => steal(t,perm); create(iron)
 
-== NB-06 @c006fc815298  # Membership Cancellation
+== NB-06 @d472a1964937  # Membership Cancellation
 play t=tool|wonder => destroy(t)
 
 == NB-07 @55b9625cbea4  # Ball and Chain

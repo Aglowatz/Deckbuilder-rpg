@@ -13,10 +13,10 @@ color2 = 4
 generic_cost = 1
 colored_pips = Array[int]([4, 1])
 defense = 0
-rules_text = "Destroy target tool or wonder."
+rules_text = "Destroy target Tool or Wonder."
 rarity = 1
 flavor_text = "Please cancel in person, by mail, in triplicate, under a full moon."
 paths_all = Array[int]([1, 4])
 script_text = "play t=tool|wonder => destroy(t)"
-rules_hash = "c006fc815298"
+rules_hash = "d472a1964937"
 image_description = "A frustrated adventurer at a gym front desk buried under an avalanche of forms, a skeletal receptionist smiling sweetly."

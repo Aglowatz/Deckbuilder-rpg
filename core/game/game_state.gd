@@ -1840,13 +1840,15 @@ func destroy_unit(card: CardInstance) -> void:
 	if not script_runs.is_empty():
 		EncounterScripts.note_death(self, card)
 	var attached: Array[CardInstance] = attached_tools(card)
-	fire_attached_event(card, "attached_dies", {"card": card, "player": controller}, attached)
-	for tool_card: CardInstance in attached:
-		tool_card.attached_to = 0
 	# Death triggers use the card as it was; reset only after they resolve.
 	fire_trigger(card, CardEnums.Trigger.ON_DEATH, 0, 0)
 	if not card.is_token():
 		players[card.real_owner].refuse_pile.append(card)
+	# Card audit (Nov 29 night): the Tools it wore hear of the death once it is in the Refuse Pile, so "When attached unit dies,
+	# Reinstate it" (Salvaged Exoskeleton) finds it there. They heard before, while the unit was nowhere: nothing was Reinstated.
+	fire_attached_event(card, "attached_dies", {"card": card, "player": controller}, attached)
+	for tool_card: CardInstance in attached:
+		tool_card.attached_to = 0
 	_resolve_card_abilities(card, CardAbility.Kind.DIE, null, card)
 	fire_game_event("unit_dies", {"card": card, "player": controller})
 	fire_game_event("destroyed", {"card": card, "player": controller})
