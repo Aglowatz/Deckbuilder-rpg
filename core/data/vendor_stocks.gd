@@ -14,8 +14,9 @@ extends RefCounted
 const SABLE_COLORLESS_COMMONS: int = 5
 ## Cards Oct 27: Commons of the player's own Path on Sable's sample. Fix pass Nov 7 (owner decision D4): Sable stocks 5-6 singles of EVERY
 ## Path (6 of the player's own, 5 of each other; General Packs stay fully random), so a one-Path deck can be built from her stall.
-const OWN_PATH_COMMONS: int = 6
-const PATH_COMMONS: int = 5
+## Nov 29 night (the owner): nothing leans to the Path chosen at the start. Crosspath has no zone Path and no enemy, so Sable
+## stocks the same number of every Path: six of each (nobody loses the sixth card of their own Path; the others gain one).
+const PATH_COMMONS: int = 6
 const SABLE_GROWTH_LEVEL: int = 5
 const SABLE_GROWTH_ZONES: int = 1
 ## A zone shelf's Uncommons on the first visit.
@@ -26,7 +27,7 @@ const SABLE_RARE_BATCH: int = 2
 
 ## Sable's sample for `state`, behind `gate` (the Forgotten Cave cleared). Deterministic for a given level and zone count, so the
 ## shelf only changes (rotates) when the player levels up or frees a zone.
-static func sable_sample(content: ContentSet, state: UnlockState, gate: Condition, rare_levels: Array[int] = ProgressionTable.BONUS_VENDOR_UNLOCK_LEVELS, own_path: Affinity.Type = Affinity.Type.NEUTRAL) -> VendorData:
+static func sable_sample(content: ContentSet, state: UnlockState, gate: Condition, rare_levels: Array[int] = ProgressionTable.BONUS_VENDOR_UNLOCK_LEVELS, _own_path: Affinity.Type = Affinity.Type.NEUTRAL) -> VendorData:
 	var data: VendorData = VendorData.new()
 	data.vendor_name = "Sable's Card Stall"
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -41,9 +42,9 @@ static func sable_sample(content: ContentSet, state: UnlockState, gate: Conditio
 		data.add(uncommons[0], gate)
 	if uncommons.size() > 1:
 		data.add(uncommons[1], grown)
-	# Fix pass Nov 7 (D4): six Commons of the player's own Path, five of each other Path.
+	# Nov 29 night: six Commons of every Path (it was six of the player's own and five of each other; `_own_path` is not read).
 	for path: Affinity.Type in Affinity.colored_types():
-		for id: String in _pick(_pool(content, [path], CardEnums.Rarity.COMMON, earned), OWN_PATH_COMMONS if path == own_path else PATH_COMMONS, rng):
+		for id: String in _pick(_pool(content, [path], CardEnums.Rarity.COMMON, earned), PATH_COMMONS, rng):
 			data.add(id, gate)
 	# The growth step's Path Uncommon: one Path's, which Path turning with the rotation.
 	var paths: Array[Affinity.Type] = Affinity.colored_types()

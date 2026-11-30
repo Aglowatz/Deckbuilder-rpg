@@ -91,7 +91,7 @@
 			"gold_xp_percent": 150,
 			"extra_pack": "gilded"
 		},
-		"_daily": "The owner, Nov 29: the Draft of the Day pays ONCE per day (the first finished run of the day; core/draft/daily_prize.gd holds the day rule and the clock guard), and that prize is better than a Classic Draft's: gold and XP at gold_xp_percent of Classic's, and one extra pack on a full win (never a Prismatic Pack). Later runs that day can be played and pay nothing.",
+		"_daily": "The owner, Nov 29: the Draft of the Day pays its prize ONCE per day (core/draft/daily_prize.gd holds the day rule and the clock guard), and that prize is better than a Classic Draft's: gold and XP at gold_xp_percent of Classic's, and one extra pack (never a Prismatic Pack). The owner, Nov 29 night: the prize is paid ONLY for a winning run (three wins), and only that run claims the day. A run that falls short keeps the plain purse of its wins (the replay table, not scaled), does not claim the day, and the player may try again that day until they win. After the claim, runs that day can be played and pay nothing.",
 		"full_win_pack": {
 			"daily": "path",
 			"zone": "path",
@@ -136,13 +136,13 @@
 					60,
 					140,
 					260,
-					480
+					600
 				],
 				"xp": [
 					20,
 					45,
 					80,
-					140
+					300
 				]
 			}
 		},

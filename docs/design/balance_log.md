@@ -1645,6 +1645,17 @@ the Old Service Tunnels (Spotless 66, +6), the castle normals (100). Not re-meas
 | The Raccoon bug fixed (no number changed): every eat needs and spends a real Garbage | With a rule that blocks Garbage (the Rot Tunnel Horror's "Bad Air") a Raccoon's Possum Prowler pumped for nothing; an eat with other costs could pass its check and then fail silently. `ResourceRules.can_eat` / `eat`, `AbilityRunner.can_pay_costs` / `pay_costs`. |
 
 
+## Nov 29 night (the owner's decisions)
+
+| Change | Why |
+|---|---|
+| Draft of the Day: the day's prize (150 % of Classic's gold and XP, one more Gilded Pack) is paid **only for a three-win run**, and only that run claims the day. A run that falls short pays the **plain purse of its wins** (it paid half again and spent the day) and the player may try again that day | The owner. `Session._pay_draft_rewards`, `DraftChallenges.reward`; the clock guard is unchanged. Losing runs pay exactly what Classic pays, so there is nothing new to farm (`docs/design/sim/nov29n/draft_economy.md`). |
+| High Rollers: three wins pay **600 gold and 300 XP** (480 and 140). One and two wins, the fee (100) and the Prismatic Pack are unchanged | The owner: generous, so players have fun and try every card; rebalance later if needed. A three-win replay is worth 500 gold after the fee against Classic's 440. |
+| The level track: **every pack above level 17 is a Gilded General Pack** (levels 20, 21, 23, 24, 26 and 28 paid a General Pack or a General Pack II; 18, 22, 27 and 29 already paid it). Level 30 keeps its Prismatic Pack | The owner. `data/progression/level_track.json`. |
+| Card offers after a fight: **70 % the fight's Paths (the enemy's; the zone's Path in a Path zone), 20 % Pathless, 10 % any other Path**. The hero's own Path no longer weighs anything; "two of three fit your own Path" is gone | The owner: collect cards for other decks, explore other Paths. `core/dungeon/reward_paths.gd`, `docs/design/reward_paths.md`. |
+| Draft offers after the deck is built (the pick after a dungeon draft's fight, the Chained Vault, the Trade Counter): only the **Paths the draft deck holds**, plus Pathless | The owner. `DraftEngine.deck_paths`. |
+| Sable's stall: **six Commons of every Path** (six of the hero's own, five of each other) | The owner: nothing leans to the starting Path; nobody loses a card. |
+
 ## Nov 29 (the owner's decisions)
 
 | Change | Why |

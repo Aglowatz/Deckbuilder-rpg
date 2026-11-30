@@ -3,8 +3,10 @@ extends GutTest
 ##   - The Raccoon costs 1 + R; En Garde-Manger is 3/4; the Ancient Spotter's Ancient Form is +3/+3; the Echo of the Rotheart no
 ##     longer heals 2 a turn.
 ##   - A Classic Draft replay pays the same as the first full win.
-##   - The Draft of the Day pays once per day (the first finished run), about +50 % gold and XP and one more pack than Classic; the
-##     menu says "Today's prize claimed" and the draft stays playable for nothing; the clock cannot farm it.
+##   - The Draft of the Day pays once per day, about +50 % gold and XP and one more pack than Classic; the menu says "Today's
+##     prize claimed" and the draft stays playable for nothing; the clock cannot farm it.
+##   - Nov 29 night (the owner): that prize is paid only for a winning run (three wins). A run that falls short keeps the plain
+##     purse of its wins, does not claim the day, and the player can try again that day until they win.
 
 const P := Affinity.Type
 const ACCOUNT_PATH: String = "user://test_daily_account.json"
@@ -178,8 +180,10 @@ func test_the_daily_prize_is_half_again_classic_plus_a_pack() -> void:
 		assert_ne(str(pack), PackRules.PRISMATIC_ID)
 	for wins: int in range(3):
 		var short: Dictionary = DraftChallenges.reward(wins, false, false, DraftArena.daily_id(), paths, true)
-		assert_eq(int(short["gold"]), roundi(int(DraftRules.replay_reward(wins)["gold"]) * 1.5), "%d wins" % wins)
+		assert_eq(int(short["gold"]), int(DraftRules.replay_reward(wins)["gold"]), "%d wins: the plain purse, not half again (Nov 29 night)" % wins)
+		assert_eq(int(short["xp"]), int(DraftRules.replay_reward(wins)["xp"]), "%d wins" % wins)
 		assert_true((short["packs"] as Array).is_empty())
+		assert_false(bool(short.get("keep_card", false)), "no card to keep")
 
 
 func test_the_daily_pays_once_a_day_then_plays_for_nothing() -> void:
@@ -213,13 +217,68 @@ func test_the_daily_pays_once_a_day_then_plays_for_nothing() -> void:
 	Session.close_draft()
 
 
-func test_a_lost_daily_run_also_spends_the_days_prize() -> void:
+## Nov 29 night (the owner): only a winning run is paid the day's prize and claims the day.
+func test_a_lost_daily_run_keeps_its_purse_and_does_not_spend_the_day() -> void:
 	var id: String = DraftArena.daily_id()
 	var gold: int = Session.gold
+	var xp: int = Session.profile.xp
 	var lost: Dictionary = _play_table(id, [] as Array[int], 1)
-	assert_eq(Session.gold - gold, roundi(int(DraftRules.replay_reward(1)["gold"]) * 1.5), "one win: its purse, half again")
-	assert_true(bool((lost["reward"] as Dictionary).get("daily_prize", false)))
-	assert_true(Session.daily_prize_claimed(), "the first finished run is the one that is paid")
+	var pay: Dictionary = lost["reward"] as Dictionary
+	assert_eq(int(pay["gold"]), int(DraftRules.replay_reward(1)["gold"]), "one win: its plain purse")
+	assert_gte(Session.gold - gold, int(pay["gold"]), "it is paid (a draft quest may pay on top)")
+	assert_true(Session.profile.xp != xp or not Session.pending_level_ups.is_empty(), "and its XP")
+	assert_false(bool(pay.get("daily_prize", false)), "that was not the day's prize")
+	assert_true(bool(pay.get("daily_open", false)))
+	assert_true((pay["packs"] as Array).is_empty(), "no pack")
+	assert_false(Session.daily_prize_claimed(), "the day is not claimed")
+	assert_eq(Session.counter(Session.DAILY_CLAIM_COUNTER), 0, "nothing is written in the save")
+	assert_false(DraftHubScreen.needs_keep(Session.draft), "no card to keep")
+	assert_string_contains(DraftHubScreen.result_summary(Session.draft).subtitle, DraftHubScreen.DAILY_OPEN)
+	Session.close_draft()
+
+
+func test_the_player_can_try_again_the_same_day_until_they_win() -> void:
+	var id: String = DraftArena.daily_id()
+	for attempt: int in range(3):
+		var lost: Dictionary = _play_table(id, [] as Array[int], attempt)
+		assert_true(bool((lost["reward"] as Dictionary).get("daily_open", false)), "attempt %d fell short" % attempt)
+		assert_false(Session.daily_prize_claimed())
+		Session.close_draft()
+		assert_eq(Session.draft_start_problem(id, [] as Array[int]), "", "and can be tried again")
+	var gold: int = Session.gold
+	var won: Dictionary = _play_table(id, [] as Array[int], 3)
+	var pay: Dictionary = won["reward"] as Dictionary
+	assert_true(bool(pay.get("daily_prize", false)), "the winning run is paid the day's prize")
+	assert_eq(int(pay["gold"]), roundi((int(DraftRules.replay_reward(3)["gold"]) + int(DraftRules.first_win_bonus()["gold"])) * 1.5), "150 % of Classic's")
+	assert_eq((pay["packs"] as Array).size(), 3, "its packs, the extra Gilded Pack among them")
+	assert_gte(Session.gold - gold, int(pay["gold"]))
+	assert_true(Session.daily_prize_claimed(), "and now the day is claimed")
+	assert_eq(Session.counter(Session.DAILY_CLAIM_COUNTER), DAY)
+	Session.close_draft()
+	# after the claim a short run pays nothing either
+	gold = Session.gold
+	var after: Dictionary = _play_table(id, [] as Array[int], 2)
+	assert_true(bool((after["reward"] as Dictionary).get("no_prize", false)))
+	assert_eq(Session.gold, gold, "nothing more today, win or lose")
+	Session.close_draft()
+
+
+func test_losing_runs_cannot_farm_more_than_classic_pays() -> void:
+	for wins: int in range(3):
+		var daily: Dictionary = DraftChallenges.reward(wins, false, false, DraftArena.daily_id(), [] as Array[int], true)
+		var classic: Dictionary = DraftChallenges.reward(wins, false, false, DraftArena.CLASSIC_ID, [] as Array[int], true)
+		assert_eq(int(daily["gold"]), int(classic["gold"]), "%d wins: what a Classic Draft pays" % wins)
+		assert_eq(int(daily["xp"]), int(classic["xp"]))
+
+
+func test_a_clock_set_back_does_not_reopen_the_day_for_a_short_run() -> void:
+	_play_table(DraftArena.daily_id(), [] as Array[int], 3)
+	Session.close_draft()
+	Session.daily_day_override = DAY - 1
+	var gold: int = Session.gold
+	var short: Dictionary = _play_table(DraftArena.daily_id(), [] as Array[int], 2)
+	assert_true(bool((short["reward"] as Dictionary).get("no_prize", false)), "the once-a-day guard stands for every run")
+	assert_eq(Session.gold, gold)
 	Session.close_draft()
 
 
@@ -305,6 +364,8 @@ func test_the_menu_says_todays_prize_claimed() -> void:
 	assert_not_null(_find(screen, "RewardChips"), "the prize is shown")
 	var line: Label = _find(screen, "RewardLine") as Label
 	assert_string_contains(line.text, "once a day")
+	assert_string_contains(line.text, "three wins", "Nov 29 night: the prize is for a winning run")
+	assert_string_contains(line.text, "try again today")
 	assert_true(DailyPrize.claim(CampaignSlots.active, DAY, 0, false))
 	screen._refresh()
 	await wait_frames(2)

@@ -1,5 +1,5 @@
 extends GutTest
-## Fable pass Nov 1, Part 7 (the yes-to-all list), the rules-side pieces: boss card picks offer at least 2 of 3 on-Path or Colorless, the
+## Fable pass Nov 1, Part 7 (the yes-to-all list), the rules-side pieces: boss card picks (their own-Path rule was removed on Nov 29 night), the
 ## Lab's -5 max life rides the run (the map HUD shows it) and is not added again per battle, arena first-clear prizes scale with the
 ## level, the Intake Corridor's foe has its own name.
 
@@ -10,21 +10,29 @@ func before_each() -> void:
 	Session.ensure_game(Affinity.Type.BEEFCAKE)
 
 
-func test_a_boss_pick_offers_two_of_three_on_path_or_colorless() -> void:
+## Nov 29 night (the owner's decision 4): the rule above ("two of three fit the hero's own Path") is gone. A boss's pick is the
+## same three cards whatever Path the hero started on, and leans to the fight's Paths (`RewardPaths`, tests/test_nov29_night.gd).
+func test_a_boss_pick_no_longer_follows_the_heros_own_path() -> void:
 	var content: ContentSet = Session.content
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
-	for path: Affinity.Type in Affinity.colored_types():
-		for seed_value: int in range(40):
+	var gourmand: Array[Affinity.Type] = [Affinity.Type.GOURMAND]
+	var of_the_fight: int = 0
+	var total: int = 0
+	for seed_value: int in range(40):
+		var first: Array[CardData] = []
+		for path: Affinity.Type in Affinity.colored_types():
 			rng.seed = 1000 + seed_value
-			# The Test Kitchen's boss (Gourmand) seen by a hero of `path`: the encounter weight pulls toward Gourmand cards.
-			var chosen: Array[CardData] = RewardPicks.choose(content, rng, [Affinity.Type.GOURMAND] as Array[Affinity.Type], path, 14, true, false)
+			# The Test Kitchen's boss (Gourmand) seen by a hero of `path`
+			var chosen: Array[CardData] = RewardPicks.choose(content, rng, gourmand, path, 14, true, false)
 			assert_eq(chosen.size(), 3)
-			var fitting: int = 0
-			for card: CardData in chosen:
-				if RewardPicks.fits_own(card, path):
-					fitting += 1
-			assert_gte(fitting, 2, "%s seed %d: %s / %s / %s" % [Affinity.display_name(path), seed_value, chosen[0].id, chosen[1].id, chosen[2].id])
-			assert_true(RewardPicks.fits_own(chosen[0], path) and RewardPicks.fits_own(chosen[1], path), "the first two slots fit (the third may be the chase card)")
+			if first.is_empty():
+				first = chosen
+			assert_eq(chosen, first, "seed %d: the same pick for a %s hero" % [seed_value, Affinity.display_name(path)])
+		for card: CardData in first:
+			total += 1
+			if RewardPaths.group_of(card, gourmand) == RewardPaths.Group.SOURCE:
+				of_the_fight += 1
+	assert_gt(float(of_the_fight) / float(total), 0.55, "mostly Gourmand cards from a Gourmand boss")
 
 
 func test_fits_own_means_on_path_or_colorless() -> void:

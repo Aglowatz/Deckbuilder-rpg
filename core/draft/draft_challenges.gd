@@ -175,7 +175,9 @@ static func reward(wins: int, full_win: bool, first_win: bool, challenge_id: Str
 	# "first_win" is what the result screen calls out ("that includes the first-win prize"): not for a table that pays it every time
 	var result: Dictionary = {"gold": int(base["gold"]), "xp": int(base["xp"]), "first_win": full_win and first_win and not DraftRules.full_rewards_every_win(kind), "keep_card": full_win, "packs": packs}
 	if not full_win:
-		return _daily_scaled(result, kind)
+		# Nov 29 night (the owner): the Draft of the Day's big prize is for a winning run only; a run that falls short keeps the plain
+		# purse of its wins (what a Classic Draft pays), not half again
+		return result
 	var table: Dictionary = DraftRules.rewards()
 	var word: String = str((table.get("full_win_pack", {}) as Dictionary).get(kind, ""))
 	if after_primm and (table.get("after_primm_full_win_pack", {}) as Dictionary).has(kind):

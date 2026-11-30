@@ -1,7 +1,9 @@
 class_name DailyPrize
 extends RefCounted
-## Nov 29 (the owner): the Draft of the Day pays its prize once per day. The first finished run of a day is paid (better than a
-## Classic Draft: `DraftRules.daily_percent`, `daily_extra_pack`); every later run that day can be played and pays nothing.
+## Nov 29 (the owner): the Draft of the Day pays its prize once per day (better than a Classic Draft: `DraftRules.daily_percent`,
+## `daily_extra_pack`). Nov 29 night (the owner): the prize is paid only for a WINNING run (three wins), and only that run claims
+## the day; a run that falls short keeps the purse of its wins and the player may try again that day. After the claim, every run
+## that day can be played and pays nothing.
 ##
 ## "A day" is the local calendar day of the system clock, as a day number (days since 1970). The game has no other daily system and
 ## no server, so the guard is the simplest safe rule:

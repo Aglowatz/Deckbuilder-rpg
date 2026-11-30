@@ -602,7 +602,7 @@ const KIND_DUNGEON_TRADE: String = "dungeon_trade"
 ## After a fight won in a dungeon draft: three cards on the table (`high`: the top two rarities, after a champion or a boss).
 ## The player adds one, swaps one in for a card of the deck, or passes (`dungeon_pick`). `room` seeds the offer.
 static func make_dungeon_offer(content: ContentSet, state: DraftState, room: int, high: bool) -> void:
-	var probe: DraftState = _probe(state, 500 + room)
+	var probe: DraftState = _probe(state, 500 + room, deck_paths(content, state))
 	var options: Array[String] = card_offer(content, probe, high)
 	state.offer = {"kind": KIND_DUNGEON_PICK, "room": room, "high": high, "options": options} if not options.is_empty() else {}
 
@@ -610,12 +610,12 @@ static func make_dungeon_offer(content: ContentSet, state: DraftState, room: int
 ## The Trade Counter: three multi-Path cards that fit the draft's Paths (two-Path cards once they are open, three- and four-Path
 ## cards after Primm; the best single-Path cards when the draft has no multi-Path card to show). Taking one costs a card of the deck.
 static func make_trade_offer(content: ContentSet, state: DraftState, room: int) -> void:
-	var probe: DraftState = _probe(state, 900 + room)
+	var probe: DraftState = _probe(state, 900 + room, deck_paths(content, state))
 	var rng: RandomNumberGenerator = _rng(probe, 3)
 	var picked: Array[CardData] = picked_cards(content, probe)
 	var multi: Array[CardData] = []
 	var fine: Array[CardData] = []
-	for card: CardData in card_pool(content, state):
+	for card: CardData in card_pool(content, probe):
 		if card.paths().size() >= 2:
 			multi.append(card)
 		elif int(card.rarity) >= int(CardEnums.Rarity.EPIC):
@@ -623,7 +623,7 @@ static func make_trade_offer(content: ContentSet, state: DraftState, room: int) 
 	var chosen: Array[String] = []
 	var count: int = int(DraftRules.dungeon().get("trade_options", 3))
 	var rest: Array[CardData] = []
-	for card: CardData in card_pool(content, state):
+	for card: CardData in card_pool(content, probe):
 		if not multi.has(card) and not fine.has(card):
 			rest.append(card)
 	for source: Array[CardData] in [multi, fine, rest]:
@@ -636,11 +636,30 @@ static func make_trade_offer(content: ContentSet, state: DraftState, room: int) 
 	state.offer = {"kind": KIND_DUNGEON_TRADE, "room": room, "options": chosen} if not chosen.is_empty() else {}
 
 
+## Nov 29 night (the owner's decision 4): the Paths of the draft DECK as it stands - every Path a card of the deck has (benched
+## picks do not count). Every offer made once the deck is built (the pick after a dungeon draft's fight, the Trade Counter, the
+## Chained Vault) comes only from these Paths plus Pathless. A deck of Pathless cards alone falls back to the draft's own Paths.
+static func deck_paths(content: ContentSet, state: DraftState) -> Array[int]:
+	var result: Array[int] = []
+	for i: int in range(state.cards.size()):
+		if state.bench.has(i):
+			continue
+		var card: CardData = content.card(state.cards[i])
+		if card == null:
+			continue
+		for path: Affinity.Type in card.paths():
+			if not result.has(int(path)) and state.paths.has(int(path)):
+				result.append(int(path))
+	result.sort()
+	return result if not result.is_empty() else state.paths.duplicate()
+
+
 ## A copy of the draft that only carries what an offer reads, with its own step (so a dungeon offer never repeats a draft offer).
-static func _probe(state: DraftState, step: int) -> DraftState:
+## `paths`: the Paths the offer may show (a dungeon offer: the draft deck's, `deck_paths`); empty keeps the draft's own.
+static func _probe(state: DraftState, step: int, paths: Array[int] = []) -> DraftState:
 	var probe: DraftState = DraftState.new()
 	probe.challenge_id = state.challenge_id
-	probe.paths = state.paths.duplicate()
+	probe.paths = state.paths.duplicate() if paths.is_empty() else paths.duplicate()
 	probe.seed = state.seed
 	probe.step = step
 	probe.two_path_ok = state.two_path_ok

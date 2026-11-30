@@ -4654,9 +4654,15 @@ func _pay_draft_rewards() -> Dictionary:
 	var first: bool = draft.full_win() and not flag(won_flag)
 	var pay: Dictionary = DraftChallenges.reward(draft.wins, draft.full_win(), first, draft.challenge_id, draft.paths, flag(MultiPathLock.FLAG_UNLOCKED), draft.seed)
 	if DraftArena.kind_of(draft.challenge_id) == DraftArena.KIND_DAILY:
-		# Nov 29 (the owner): the Draft of the Day pays once per day - the first finished run; later runs that day pay nothing
+		# Nov 29 (the owner): the Draft of the Day pays its prize once per day. Nov 29 night (the owner): only a WINNING run (three
+		# wins) is paid the day's prize and claims the day. A run that falls short keeps the purse of its wins, claims nothing, and
+		# the player may try again that day until they win. Once the day is claimed, every run that day pays nothing.
 		var today: int = daily_today()
-		if DailyPrize.claim(CampaignSlots.active, today, counter(DAILY_CLAIM_COUNTER), save_enabled):
+		if not DailyPrize.available(CampaignSlots.active, today, counter(DAILY_CLAIM_COUNTER)):
+			pay = DraftChallenges.no_prize()
+		elif not draft.full_win():
+			pay["daily_open"] = true
+		elif DailyPrize.claim(CampaignSlots.active, today, counter(DAILY_CLAIM_COUNTER), save_enabled):
 			counters[DAILY_CLAIM_COUNTER] = today
 			pay["daily_prize"] = true
 		else:
@@ -4698,7 +4704,8 @@ func daily_today() -> int:
 	return daily_day_override if daily_day_override >= 0 else DailyPrize.day_number()
 
 
-## True when today's Draft of the Day prize is already paid (or locked by the clock rule): a run can still be played, for nothing.
+## True when today's Draft of the Day prize is already paid, by a three-win run (or locked by the clock rule): a run can still be
+## played, for nothing.
 func daily_prize_claimed() -> bool:
 	return DailyPrize.claimed(CampaignSlots.active, daily_today(), counter(DAILY_CLAIM_COUNTER))
 
@@ -5095,7 +5102,7 @@ func complete_battle(context: BattleContext) -> void:
 		# Overnight Oct 23, Part 4: an elite's or boss's pick is themed to the fight (RewardPicks); a cleared one offers less.
 		offer.cards = reward_pick(context, context.is_boss)
 	else:
-		offer.cards = RewardGenerator.card_choices(content, profile, rng, context.card_choices, context.is_boss, earned_cards_map())
+		offer.cards = RewardGenerator.card_choices(content, profile, rng, context.card_choices, context.is_boss, earned_cards_map(), offer_paths(context))
 	# Cards Oct 27, Part 2: a main dungeon's boss always offers the dungeon's REWARD-LOCKED chase card until the player has earned it.
 	_force_chase_card(offer, context)
 	_castle_rarity_floor(offer.cards, context)
@@ -5104,7 +5111,7 @@ func complete_battle(context: BattleContext) -> void:
 		offer.reroll_price = Economy.reroll_price(profile.level)
 		var themed: bool = context.card_choices > 0 and _node_is_elite_or_boss(context)
 		offer.reroll = func() -> Array[CardData]:
-			var fresh: Array[CardData] = reward_pick(context, context.is_boss, false) if themed else RewardGenerator.card_choices(content, profile, rng, context.card_choices, context.is_boss, earned_cards_map())
+			var fresh: Array[CardData] = reward_pick(context, context.is_boss, false) if themed else RewardGenerator.card_choices(content, profile, rng, context.card_choices, context.is_boss, earned_cards_map(), offer_paths(context))
 			var again: RewardOffer = RewardOffer.new()
 			again.cards = fresh
 			_force_chase_card(again, context)
@@ -5160,7 +5167,24 @@ func reward_pick(context: BattleContext, boss: bool, count_the_win: bool = true)
 			owned[id] = 1
 	if flag(MultiPathLock.FLAG_UNLOCKED):
 		owned[MultiPathLock.UNLOCK_KEY] = 1  # Fable Nov 21 (Part 3): after Primm the picks may hold three- and four-Path cards
-	return RewardPicks.choose(content, rng, RewardPicks.deck_paths(foe_deck_of(context.game)), profile.primary_affinity, profile.level, boss, repeat, owned, caps, gatekeeper_pick_path(context))
+	return RewardPicks.choose(content, rng, offer_paths(context), Affinity.Type.NEUTRAL, profile.level, boss, repeat, owned, caps, gatekeeper_pick_path(context))
+
+
+## Nov 29 night (the owner's decision 4): the Paths a card offer after this fight leans to (`RewardPaths.source`) - the enemy
+## deck's Paths, and in a Path zone that zone's Path. Never the Path the player chose at the start.
+func offer_paths(context: BattleContext) -> Array[Affinity.Type]:
+	var enemy: Array[Affinity.Type] = RewardPicks.deck_paths(foe_deck_of(context.game)) if context != null else ([] as Array[Affinity.Type])
+	return RewardPaths.source(enemy, offer_zone_path())
+
+
+## The Path of the Path zone the player is fighting in: its roads and its own dungeons. NEUTRAL in Crosspath, the Capital, the
+## postgame dungeons (they use the enemy deck's Paths) and during a draft.
+func offer_zone_path() -> Affinity.Type:
+	if not in_zone() or zone_def() == null or draft_dungeon_active:
+		return Affinity.Type.NEUTRAL
+	if in_dungeon() and OPPONENT_HANDS.is_postgame_dungeon(dungeon_key):
+		return Affinity.Type.NEUTRAL
+	return ZoneEffects.path_of(zone_def().id)
 
 
 ## Fixes Oct 25, Part 1: a zone gatekeeper's pick offers only cards of that gatekeeper's Path (Brick Bronson: Beefcake, Prudence Pallor:
@@ -5251,7 +5275,7 @@ func in_castle_run() -> bool:
 
 func _castle_rarity_floor(cards: Array[CardData], context: BattleContext) -> void:
 	if in_castle_run() and not cards.is_empty():
-		RewardGenerator.with_rarity_floor(cards, content, profile, rng, CASTLE_REWARD_FLOOR, context != null and context.is_boss, earned_cards_map())
+		RewardGenerator.with_rarity_floor(cards, content, profile, rng, CASTLE_REWARD_FLOOR, context != null and context.is_boss, earned_cards_map(), offer_paths(context))
 
 
 func _force_chase_card(offer: RewardOffer, context: BattleContext) -> void:

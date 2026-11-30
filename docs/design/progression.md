@@ -15,7 +15,7 @@ generate_progression_doc.gd` - edit the table, not this file, then regenerate.
 - **Equipment slots** (Helm/Weapon/Armor/Boots/Relic): 0 at level 1; one is chosen
   and unlocked at levels 5, 10, 15, 20 and 25 - all five are unlocked by level 25.
 - **Owning cards** (Nov 18 evening): 3 copies of every card at all times, at any level; a 4th converts into essence.
-- **Deck copy limit**: up to 3 copies of any one card in a deck, depending on your level (Common 3; Uncommon 2, 3 from level 9; Epic 1, 2 from level 12, 3 from level 22; Legendary 1, 2 from level 18, 3 at level 30 - `CopyCaps`, `data/progression/level_track.json`); basic infrastructure is unlimited. A copy bought past the deck limit asks first and waits in the collection until the level that lets it in.
+- **Deck copy limit**: up to 3 copies of any one card, depending on your level (Common 3; Uncommon 2, 3 from level 9; Epic 1, 2 from level 12, 3 from level 22; Legendary 1, 2 from level 18, 3 at level 30 - `CopyCaps`, `data/progression/level_track.json`); infrastructure is unlimited.
   (The old rarity-based limits were removed - the levels that raised them now grant vendor
   discounts, a bigger max hand size, vendor-stock unlocks and the deck box expansion instead.)
 - **Max hand size**: 10, +1 at levels 14 and 28.
@@ -29,33 +29,33 @@ generate_progression_doc.gd` - edit the table, not this file, then regenerate.
 | 1 | 0 | 15 | 5 | 10 | 2 | Starting stats. |
 | 2 | 50 | 16 | 5 | 10 | 2 | 60 gold. +1 starting HP (16). |
 | 3 | 120 | 16 | 5 | 10 | 2 | Bowler Hat (cosmetic). 60 gold. |
-| 4 | 200 | 17 | 5 | 10 | 2 | Beefcake Pack. +1 starting HP (17). |
+| 4 | 200 | 17 | 5 | 10 | 2 | General Pack. +1 starting HP (17). |
 | 5 | 300 | 17 | 5 | 10 | 2 | 120 gold. |
 | 6 | 580 | 18 | 5 | 10 | 3 | +1 item slot (3). 85 gold. +1 starting HP (18). |
 | 7 | 880 | 18 | 5 | 10 | 3 | Deck Station: 4 to 6 deck slots. General Pack. |
 | 8 | 1220 | 19 | 6 | 10 | 3 | Opening hand size +1 (6). 130 gold. +1 starting HP (19). |
-| 9 | 1600 | 19 | 6 | 10 | 3 | Uncommon cards: up to 3 copies. Beefcake Pack. |
+| 9 | 1600 | 19 | 6 | 10 | 3 | Uncommon cards: up to 3 copies in a deck. General Pack. |
 | 10 | 2025 | 20 | 6 | 10 | 3 | Pathwork Cloak (cosmetic). 130 gold. +1 starting HP (20). |
 | 11 | 2460 | 20 | 6 | 10 | 3 | Permanent vendor discount +10%. 130 gold. |
-| 12 | 2905 | 21 | 6 | 10 | 4 | Epic cards: up to 2 copies. +1 item slot (4). Beefcake Pack. +1 starting HP (21). |
+| 12 | 2905 | 21 | 6 | 10 | 4 | Epic cards: up to 2 copies in a deck. +1 item slot (4). General Pack. +1 starting HP (21). |
 | 13 | 3360 | 21 | 6 | 10 | 4 | Unlocks Bertram's advanced equipment rack. 170 gold. |
 | 14 | 3825 | 22 | 6 | 10 | 4 | Deck Station: 6 to 8 deck slots. General Pack, Tier II. +1 starting HP (22). |
 | 15 | 4300 | 22 | 6 | 10 | 4 | Tricorn (cosmetic). 170 gold. |
-| 16 | 4785 | 23 | 7 | 10 | 4 | Opening hand size +1 (7). Beefcake Pack. +1 starting HP (23). |
+| 16 | 4785 | 23 | 7 | 10 | 4 | Opening hand size +1 (7). General Pack, Tier II. +1 starting HP (23). |
 | 17 | 5280 | 23 | 7 | 10 | 4 | Unlocks a small batch of rarer cards at Sable's stall. Unlocks the second half of Tilly's stock. 215 gold. |
-| 18 | 5785 | 24 | 7 | 10 | 4 | Legendary cards: up to 2 copies. Gilded Beefcake Pack. +1 starting HP (24). |
+| 18 | 5785 | 24 | 7 | 10 | 4 | Legendary cards: up to 2 copies in a deck. Gilded General Pack. +1 starting HP (24). |
 | 19 | 6300 | 24 | 7 | 10 | 4 | 215 gold. |
-| 20 | 6825 | 25 | 7 | 10 | 4 | Beefcake Pack. 255 gold. +1 starting HP (25). |
-| 21 | 7360 | 25 | 7 | 10 | 4 | Deck Station: 8 to 10 deck slots. Permanent vendor discount +10%. General Pack. |
-| 22 | 7930 | 26 | 7 | 10 | 4 | Epic cards: up to 3 copies. Gilded Beefcake Pack. +1 starting HP (26). |
-| 23 | 8535 | 26 | 7 | 10 | 4 | 130 gold. Beefcake Pack. |
-| 24 | 9175 | 27 | 8 | 10 | 4 | Opening hand size +1 (8). General Pack, Tier II. +1 starting HP (27). |
+| 20 | 6825 | 25 | 7 | 10 | 4 | Gilded General Pack. 255 gold. +1 starting HP (25). |
+| 21 | 7360 | 25 | 7 | 10 | 4 | Deck Station: 8 to 10 deck slots. Permanent vendor discount +10%. Gilded General Pack. |
+| 22 | 7930 | 26 | 7 | 10 | 4 | Epic cards: up to 3 copies in a deck. Gilded General Pack. +1 starting HP (26). |
+| 23 | 8535 | 26 | 7 | 10 | 4 | 130 gold. Gilded General Pack. |
+| 24 | 9175 | 27 | 8 | 10 | 4 | Opening hand size +1 (8). Gilded General Pack. +1 starting HP (27). |
 | 25 | 9850 | 27 | 8 | 10 | 4 | Red Cape (cosmetic). 170 gold. |
-| 26 | 10560 | 28 | 8 | 10 | 4 | 170 gold. Beefcake Pack. +1 starting HP (28). |
-| 27 | 11305 | 28 | 8 | 10 | 4 | Unlocks a small batch of rarer cards at Sable's stall. Gilded Beefcake Pack. |
-| 28 | 12085 | 29 | 8 | 10 | 4 | 215 gold. Beefcake Pack. +1 starting HP (29). |
-| 29 | 12900 | 29 | 8 | 10 | 4 | 255 gold. Gilded Beefcake Pack. |
-| 30 | 13750 | 30 | 8 | 10 | 4 | Legendary cards: up to 3 copies. Prismatic Pack. Wizard Hat (cosmetic). +1 starting HP (30). |
+| 26 | 10560 | 28 | 8 | 10 | 4 | 170 gold. Gilded General Pack. +1 starting HP (28). |
+| 27 | 11305 | 28 | 8 | 10 | 4 | Unlocks a small batch of rarer cards at Sable's stall. Gilded General Pack. |
+| 28 | 12085 | 29 | 8 | 10 | 4 | 215 gold. Gilded General Pack. +1 starting HP (29). |
+| 29 | 12900 | 29 | 8 | 10 | 4 | 255 gold. Gilded General Pack. |
+| 30 | 13750 | 30 | 8 | 10 | 4 | Legendary cards: up to 3 copies in a deck. Prismatic Pack. Wizard Hat (cosmetic). +1 starting HP (30). |
 
 ## Level-up rewards (New brief, Part D)
 

@@ -413,7 +413,7 @@ static func summary(challenge_id: String) -> String:
 		KIND_OPEN:
 			return "Choose your Paths, draft a deck, then play three random opponents from all over the kingdom. Their Paths and decks are their own: you never know who sits down, or with what."
 		KIND_DAILY:
-			return "Today's table: the Paths, the offers and the opponents are the same for everybody who sits down today. A new one every day, and its prize, better than a Classic Draft's, is paid once a day."
+			return "Today's table: the Paths, the offers and the opponents are the same for everybody who sits down today. A new one every day, and its prize, better than a Classic Draft's, is paid once a day, for three wins."
 		KIND_PAIR, KIND_TRIO, KIND_QUAD:
 			return "Draft from %s and the Pathless cards, then win three fights against rivals who drafted the same way." % path_names(fixed_paths(challenge_id))
 		KIND_HIGH:

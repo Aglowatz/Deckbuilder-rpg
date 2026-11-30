@@ -570,6 +570,8 @@ func _choose_mode(mode: String) -> void:
 
 
 const DAILY_CLAIMED: String = "Today's prize claimed"
+## Nov 29 night: what a Draft of the Day run that fell short is told (the prize is for three wins, and the day is not spent).
+const DAILY_OPEN: String = "Today's prize is still waiting: three wins take it. Try again today."
 
 
 ## The Draft of the Day, a small tile under Classic.
@@ -837,7 +839,7 @@ func _details() -> Control:
 	row.add_child(side)
 	side.add_child(DraftKit.chip("Rewards"))
 	if _mode == DAILY and Session.daily_prize_claimed():
-		var claimed: Label = DraftKit.text("%s. You can still play today's draft; it pays nothing more until tomorrow." % DAILY_CLAIMED, 22, DraftKit.MARQUEE)
+		var claimed: Label = DraftKit.text("%s. You won it today. You can still play today's draft; it pays nothing more until tomorrow." % DAILY_CLAIMED, 22, DraftKit.MARQUEE)
 		claimed.name = "PrizeClaimed"
 		side.add_child(claimed)
 	elif not id.is_empty():
@@ -957,12 +959,18 @@ func _most_paths(id: String) -> int:
 	return maxi(1, mini(DraftArena.choice_range(id)[1], DraftChallenges.max_open_paths(Session.flags)))
 
 
+## Nov 29 night (the owner's decision 4): the Path lit when the menu opens is not the one the player chose at the start. It
+## turns with every draft run finished, so the menu itself suggests a different Path each time.
+static func default_path() -> int:
+	return int(DraftKit.PATH_ORDER[Session.counter("draft_runs_finished") % DraftKit.PATH_ORDER.size()])
+
+
 ## Your Paths: four big rectangles you switch on and off, lit when on, with the Path's icon and name. Switching on more than
 ## the story allows opens a pop-up that says why (the toggles of Nov 23 could not be clicked at all).
 func _path_choice(id: String) -> Control:
 	var most: int = _most_paths(id)
 	if _paths.is_empty() and Session.profile != null:
-		_paths.append(int(Session.profile.primary_affinity) if int(Session.profile.primary_affinity) != 0 else DraftKit.PATH_ORDER[0])
+		_paths.append(default_path())
 	while _paths.size() > most:
 		_paths.pop_back()
 	var box: VBoxContainer = UIKit.vbox(4)
@@ -1228,7 +1236,7 @@ func _reward_words(id: String) -> String:
 		DraftArena.KIND_HIGH:
 			return "For three wins%s. Fewer wins pay less.%s" % ["" if won else " (the first time)", "" if Session.flag(MultiPathLock.FLAG_UNLOCKED) else " A Gilded Pack until Primm is defeated, a Prismatic Pack after."]
 	if DraftArena.kind_of(id) == DraftArena.KIND_DAILY:
-		return "Today's prize, paid once a day for your first finished run: three wins pay all of it, fewer wins pay gold and XP. No Prismatic Packs here."
+		return "Today's prize, paid once a day for three wins. Fall short and you keep the gold and XP of your wins, and may try again today until you win. No Prismatic Packs here."
 	return "For three wins, every time. Fewer wins still pay gold and XP. No Prismatic Packs here."
 
 
@@ -1273,6 +1281,8 @@ static func result_summary(draft: DraftState) -> RewardSummary:
 			summary.subtitle += "  %s: this run was for the fun of it." % DAILY_CLAIMED
 		elif bool(pay.get("daily_prize", false)):
 			summary.subtitle += "  That is today's prize; the next one is tomorrow."
+		elif bool(pay.get("daily_open", false)):
+			summary.subtitle += "  %s" % DAILY_OPEN
 	summary.gold = int(pay.get("gold", 0))
 	summary.xp = int(pay.get("xp", 0))
 	for pack: Variant in pay.get("packs", []) as Array:
