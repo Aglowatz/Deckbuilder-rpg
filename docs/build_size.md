@@ -1,14 +1,14 @@
-Estimated export payload: **898.2 MB** (7912 source files)
+Estimated export payload: **868.3 MB** (7945 source files)
 
 | Category | Files | MB |
 |---|---:|---:|
 | audio: music/ambience | 126 | 303.8 |
-| other images | 1086 | 236.1 |
+| other images | 1113 | 237.2 |
 | world textures (TEX/ENV/DEC, kit) | 157 | 82.1 |
-| other (scripts, scenes, data) | 1283 | 72.2 |
-| UI and icons | 1833 | 48.8 |
+| UI and icons | 1833 | 48.7 |
 | world test art (assets/art/world_test) | 1533 | 42.6 |
-| card art | 719 | 24.2 |
+| other (scripts, scenes, data) | 1284 | 40.9 |
+| card art | 724 | 24.5 |
 | audio: sfx | 504 | 17.6 |
 | portraits | 136 | 16.3 |
 | backgrounds/key art | 56 | 13.9 |
@@ -19,14 +19,13 @@ Estimated export payload: **898.2 MB** (7912 source files)
 | world: normal/roughness maps | 54 | 4.5 |
 | vendor screens | 15 | 2.4 |
 | fonts | 5 | 0.6 |
-| **Total** | 7912 | **898.2** |
+| **Total** | 7945 | **868.3** |
 
 ### 30 largest files (packed size)
 
 | MB | File |
 |---:|---|
 | 6.1 | `assets/audio/music/MUS-CREDITS.ogg` |
-| 4.2 | `build_cache/capital_rim_v2_c96cbbdb3c1f.bin` |
 | 3.7 | `assets/audio/music/MUS-SIPHON-BOSS.ogg` |
 | 3.6 | `assets/audio/music/MUS-REF-DUN-BATTLE.ogg` |
 | 3.6 | `assets/audio/music/MUS-REF-BOSS.ogg` |
@@ -55,3 +54,4 @@ Estimated export payload: **898.2 MB** (7912 source files)
 | 3.0 | `assets/audio/music/MUS-REF-BATTLE.ogg` |
 | 2.9 | `assets/audio/music/MUS-WAIT-BOSS.ogg` |
 | 2.9 | `assets/audio/music/MUS-BEEF-DUN-EXP.ogg` |
+| 2.9 | `assets/audio/music/MUS-REF-DUN-EXP.ogg` |

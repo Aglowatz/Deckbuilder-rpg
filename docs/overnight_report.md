@@ -1,3 +1,145 @@
+# Nov 29 night - Batch 22, your decisions, card rewards by place, and the card and mechanics audit
+
+Brief: `docs/prompts/fable_nov29_night.md` (tag `pre-nov29-night`). Shots: `docs/overnight_shots/nov29n/`. Your decisions: `docs/overnight_inbox.md`, "Nov 29 night" (summarised at the end of this section).
+Start: the working tree held only the brief (committed); tagged `pre-nov29-night`. No Godot of yours was open at any point.
+**This run was on Fable 5.2**: the launch line was typed into an open session, which carried the brief out itself.
+Your save folder was hashed before and after every shot, probe, smoke, bot, test run and script: **unchanged every time**.
+
+**In one paragraph.** All 14 pictures of Batch 22 are in the game. Your six decisions are in: the Draft of the Day's prize is for a winning run and can be tried for all day, High Rollers pays 600 and 300, the level track pays Gilded General Packs above level 17, and **cards offered after a fight now follow where you are, not the Path you started on** (70 % the fight's Paths, 20 % Pathless, 10 % any other). The big part: **every one of the 371 cards and tokens was played on a known board, in the player's seat and the AI's, and checked against its own text**, with every keyword, 76 risky combinations, the 18 items and the AI's own turn with each card. It found **five real bugs, all fixed**: an Epic Tool that took its whole cost and did nothing, a spell that was free whenever you held a Contract, an Epic Tool whose main ability never worked, a card that ignored Untouchable, and an AI answer that locked the AI's own unit for the rest of a fight. No loop and no infinite combo was found. The harness stays and runs with the tests. Of the small items: the hero's feet were measured against the drawn ground over every walkable metre of every area; four areas were exact, and **the Verdant Dump had the Buffet's fault** (up to a metre over the drawn slope at bank and terrace lips), now fixed the same way.
+
+| Part | Done | Where to look |
+|---|---|---|
+| A Batch 22 | yes, all 14 | `a_before_*` / `a_after_*` shots; `tests/test_batch22_import.gd` |
+| B Your decisions | yes, all six | `tests/test_nov29_night.gd`, `tests/test_nov29_decisions.gd`; `docs/design/reward_paths.md` |
+| C The card audit | yes: all 371 cards, keywords, interactions, text | `docs/design/card_audit.md`, `docs/design/card_audit_table.md`; `tools/card_audit/` |
+| D Small items | yes, all three | `d1_*`, `d2_*` shots; `_screenshots/feet_probe/report.md` |
+| E Checks, build, report | yes; one old probe failure stands (two D.N.A. signs) | "Checks and build" below |
+
+### A. Batch 22
+
+All 14 pictures were copied to their Approved folders (the bronze cutlery went to `Superseded/Batch 22 replaced/`), converted and wired; `docs/art/batch22.csv` marks them In Game and leaves NPC-OCTAVIA-FULL Optional. The sheet tab "Batch 22 Nov 29" was not edited.
+
+- **The five cards** (Cool-Down Stretch, Soul Collector, Compost Tea, Bone Broth Cook, Field Bandages) have their own art on every face and their own thumbnails (`a_after_card_faces.jpg`). Making the thumbnails turned up that 20 draft cards had never had one; they do now.
+- **The five tokens** wear their own art in every rule that makes them: Tea Sprout, Painted Pony (both rules), Pit Boss, Crow (its grey tint is gone: it is painted black), Mutant Bee. Contact sheet of the art before and after: `a_before_cards_tokens_art.jpg`, `a_after_cards_tokens_art.jpg`.
+- **The Cracked Mirror** is the painted prop, at the same spot at the top of Grave Row, 4 m tall with its plinth on the ground, a soft cold glow that breathes over the painted impact point and a pale lamp on the yard (`a_before_mirror.jpg`, `a_after_mirror.jpg`, `a_after_mirror_wide.jpg`). In the Capital's evening light the cut-out read dark bronze at first; it is lifted so the marble and gold read as painted. The built mirror stays in the code as the fallback.
+- **The draft table** is the painted clean baize (`a_before_draft_pick.jpg`, `a_after_draft_pick.jpg`, `a_after_draft_dungeon.jpg`, and 1920 wide).
+- **The Buffet's sky** is BUFF-SKY-CANDY at mix 0.85 (the dinner sky was a 0.3 wash). It was painted to wrap, and its left and right edges match exactly, so it goes once round the horizon instead of mirrored twice like the other zones' skies; the join is due south, behind the default camera, and a shot looking south shows none (`a_after_sky_looking_south.jpg`). The Buffet keeps its 30 % oppressed look before it is freed (`a_after_sky_not_freed.jpg` against `a_after_sky_freed.jpg`). The picture came at 2172x543, about half the size asked: soft, but it sits behind the game's own drifting clouds and reads well.
+- **The silver cutlery** replaced the bronze, twinkles kept (`a_before_cutlery.jpg`, `a_after_cutlery.jpg`). **It first drew dark green.** Every painted card in a zone is multiplied by that zone's tree tint, and the Buffet's is a strong green; that is also why the old bronze looked so dark. The cutlery is now exempt. The Buffet's other painted props (the silver cloche, the cake stands, the pots) still take that green (decision 6).
+- **Transparency:** the mirror and the cutlery have real transparency (checked on dark and on magenta, no fringe; the importer cleared 19,672 and 65,791 faint pixels). The sky's top pixel row and the baize's corners came half-transparent and are made opaque in the game's copies.
+- Tests: `tests/test_batch22_import.gd` (9).
+
+### B. Your decisions
+
+1. **Echo of the Rotheart:** untouched.
+2. **Draft of the Day.** The day's prize (660 gold, 420 XP, a Path Pack, two Gilded Packs and a card to keep) is paid only for a three-win run, and only that run claims the day. A run that falls short keeps the plain purse of its wins (20 / 45 / 80 gold and 10 / 25 / 45 XP: what Classic pays for the same result, so there is nothing new to farm), is told "Today's prize is still waiting: three wins take it. Try again today.", and the table stays open. After the winning run every run that day pays nothing, as before; the clock guard is unchanged and tested for a short run too. The menu says: "Today's prize, paid once a day for three wins. Fall short and you keep the gold and XP of your wins, and may try again today until you win."
+3. **Build size:** no change.
+4. **Card rewards by where you are.** The exact weights, for every card of a choice after a fight outside a draft:
+
+| Share | Group |
+|---:|---|
+| **70 %** | a card of the fight's Paths |
+| **20 %** | a Pathless card |
+| **10 %** | a card of any other Path |
+
+   "The fight's Paths" are: in a Path zone (its roads, its dungeon, its caves) **the zone's Path**, plus the enemy's own when a one-Path enemy of another Path is fought there; against a **mixed-Path enemy**, in **the Capital** and in **the postgame dungeons**, the enemy deck's Paths. A group with nothing to give hands its share to the others. A card of several Paths is offered only when all its Paths are the fight's. Rarity weights, copy caps, the gatekeepers' own-Path picks, the chase card, the castle's Uncommon floor and the reroll are unchanged. Measured over 400 offers each (tests): an ordinary fight and an elite's pick in the Gainlands, a fight and a boss's pick in the Capital, a postgame boss's pick inside a zone: each within a few points of 70 / 20 / 10.
+   **In drafts** every offer comes only from the Paths of the draft deck, plus Pathless: the table's picks (the draft's Paths, as before), and the pick after a dungeon draft's fight, the Chained Vault and the Trade Counter (the Paths the deck actually holds).
+   **Where the starting Path was removed:** the three cards after an ordinary fight (it weighed x3); the pick of three after an elite or boss (+2); "two of three fit your own Path" (Nov 1), gone; a two-Path card allowed because one Path was yours; Sable's sixth Common of your own Path (she now stocks six of every Path, so nobody loses a card); the Path lit when the draft menu opens (it now turns with every draft finished).
+   **Where it is still read, and left:** the starting deck; the Forgotten Cave's first three picks and the secret tunnel's three cards, which complete the starting deck (decision 5); the Deck Station's free basic Infrastructure on a deck with no Path; Elder Maren's directions and the map's tint. Full list: `docs/design/reward_paths.md`.
+5. **The level track:** every pack above level 17 is a Gilded General Pack (levels 20, 21, 23, 24, 26, 28 changed; 18, 22, 27, 29 already were). Level 30 keeps its Prismatic Pack: turning the last level's prize into a lesser pack did not seem to be what you meant (inbox 6). The level-up screen and the docs name the new packs.
+6. **High Rollers:** three wins pay 600 gold and 300 XP. After the 100 gold fee a three-win replay is worth 500 gold against Classic's 440, and 300 XP against 280. The economy note: `docs/design/sim/nov29n/draft_economy.md`.
+
+Tests: `tests/test_nov29_night.gd` (18), `tests/test_nov29_decisions.gd` (18).
+
+### C. The card and mechanics audit
+
+Everything is in **`docs/design/card_audit.md`** (method, findings, decisions) and **`docs/design/card_audit_table.md`** (a row for every card, interaction and item).
+
+| | |
+|---|---|
+| Cards and tokens audited | **371**, 950 cases, each in the player's seat and the AI's |
+| Pass | **348** |
+| Pass, with a text that reads two ways | 6 |
+| **Fixed in code** | **5** |
+| **Fixed in text** | **3** |
+| A decision for you | 9 (four that matter; five edge cases recorded) |
+| Keywords | all 13 against the glossary, on all 150 units |
+| Interactions | 76 scenarios, 0 failing, **0 loops** |
+| Items | all 18, and the once-a-battle rule with and without the Extra Pocket |
+| The AI's own turn with each card | 342 turns, 0 errors; it played 332 |
+
+**The worst bugs found** (all fixed, each with a test):
+
+1. **Recipe for Wonder** (Epic) took 1(G), three Ingredients and itself, and put nothing onto the field, every time. The engine's card lookup never searched a deck.
+2. **Final Meal Request** ("destroy a token you control: draw two cards") was free whenever you had a Contract: the Contract was accepted as the token and left on the table.
+3. **Salvaged Exoskeleton** (Epic) never Reinstated the unit that wore it; the Tool only destroyed itself.
+4. **Black Tie Brawl** (Epic) brawled Untouchable units although it says "target".
+5. **Barbell of the Ancients in the AI's hands:** the AI said yes to "+3/+0 and it doesn't refresh next turn" at every combat, also for an exhausted unit, so after one swing its unit never refreshed again.
+
+Also fixed: the glossary's explanations of Eat Garbage, Brawl, Buff and Send back never showed on the cards that write them another way ("Eat garbage: ...", "brawls", "two buffs", "send it back to its owner's hand"). And three wordings: Requisition Form ("Draw two cards."), Membership Cancellation ("Tool or Wonder"), Recipe for Disaster (the game divides the damage: it no longer says "as you choose"). **Those three are in the sheet's CSV, not in your Google Sheet.**
+
+The harness (`bash tools/card_audit/run.sh`, three minutes, headless) is kept for release checks and is in the test suite as `tests/core/game/test_card_audit.gd` (16 tests, 85 seconds). No balance number was changed.
+
+### D. Small items
+
+1. **Walking height against the drawn ground, every area.** A new probe (`bash tools/run_feet_probe.sh`) compares the height the hero walks at with the ground as it is drawn over every walkable metre he can reach.
+
+| Area | Walkable metres checked | Off the drawn ground before | Now |
+|---|---:|---|---|
+| Crosspath | 6,357 | 0 | 0 |
+| The Gainlands | 5,954 | 33: one staircase, 17 cm | the same |
+| The D.N.A. | 2,941 | 0 | 0 |
+| The Endless Buffet | 2,779 | 0 (fixed Nov 29) | 0 |
+| **The Verdant Dump** | 4,063 | **71: up to 1.07 m over the drawn slope** | **0** |
+| The Capital | 10,631 | 0 | 0 |
+
+   The Dump had the Buffet's fault: the hero walked at the layout formula's height while the land is drawn as a 1.25 m grid, so at the lip of a bank or a terrace he stood over the slope (`d1_before_dump_bank_20_102.jpg`, `d1_after_dump_bank_20_102.jpg`). Its walking height is now the drawn land's own height. Stairs are walked as a ramp and drawn as steps, so on a staircase the feet are up to half a riser off (17 cm in the Gainlands, about 20 in the Dump); left as it is (inbox 18). **Every walk smoke now checks the feet while walking**: within 6 cm, 30 cm on stairs.
+2. **"Today's prize claimed"** is shot: `d2_todays_prize_claimed.jpg` (and `d2_todays_prize_to_win.jpg`). `--open=daily[:claimed]` takes it again.
+3. **The soak bot's false alarm** is gone: its fingerprint of a screen now includes what the screen shows and which buttons are lit, so clicks on the Shuffle House's mode tiles that are answered no longer count as "nothing changing". A screen that ignores its clicks is still caught.
+
+Tests: `tests/world/test_nov29n_dump_ground.gd` (5), `tests/test_nov29_soak.gd` (+1).
+
+### Checks and build
+
+| Check | Result |
+|---|---|
+| All test shards (GUT, groups of 10) | 4085 of 4092 on the first full run; the five failing were all from tonight's changes (a picture count, a card's new capitals, a test of mine that left a camera behind), fixed and re-run green. Tonight's new tests: 67 in six files, plus the card audit's 16 |
+| Card audit (`bash tools/card_audit/run.sh`) | 371 cards, 950 cases: 0 failing (348 pass, 6 unclear, 8 fixed, 9 for you) |
+| Draft smoke | OK, 573 checks |
+| Walk smokes (eight, each with the feet check) | Buffet, D.N.A., Crosspath, Gainlands, Dump, reach (38 targets): OK first time. **Hub: failed first time on a fault in my new feet check** (it was handed a scene that had just been freed and stopped the walk); fixed with a test, then OK. **Capital: failed once at the walk to Rollo** (the walk the code already notes as timing-sensitive), OK on the second run with nothing changed in the Capital |
+| Feet probe | all six areas pass |
+| Probes: bunting, marker, building overlap, NPC visibility, fade, quest hand-in | all pass (36 strings; 776 marker checks; 45 structures; 158 NPC checks; 32 hand-ins) |
+| Sign walkway probe | **fails as it has since Nov 25**: two D.N.A. signs counted as floating (the same two, not from tonight; left alone) |
+| Story bots, one after another | Beefcake, Gourmand, Necrocrat, Refusemancer: 119 of 119 steps each |
+| 25-minute soak, save guard on (seed 6, 1920x1080) | 1,740 steps, **0 issues** (the Shuffle House false alarm did not come back); `docs/overnight_shots/nov29n/soak/` |
+| Export 1.0.0 | OK. **`builds/TheWaywardPath-v1.0.0-windows.zip`, 829 MB (791 MiB)**; not uploaded |
+| Exported smoke | PASSED (1.0.0) |
+| Exported play checks a, b, c | all ran to the end, 0 script errors |
+| Your save folder | unchanged after every one of these |
+
+### What is left
+
+- **Your Google Sheet** needs the three card wordings, and the "Batch 22 Nov 29" tab was not marked.
+- **The card audit did not cover** encounter rules (Echo, Mirrors, the bosses' scripted events: they have their own tests) or equipment other than the Extra Pocket.
+- **The sign walkway probe** still counts two D.N.A. signs as floating (since Nov 25).
+- **Stairs:** feet up to half a riser off, in the Gainlands and the Dump.
+- **The Buffet's other painted props** are still tinted green (decision 6).
+- NPC-OCTAVIA-FULL was not made (Optional).
+- The Echo of the Rotheart is as it was (your call of tonight).
+- The build is exported and checked but not uploaded anywhere.
+
+### Your decisions (≤6, with my recommendation)
+
+1. **Traps that watch your own side spring on your own turn too** (Permission to Die - Denied, Second-Hand Life, Leftovers, Recycled Remains, Swole Revenge, Death Grip and the two "HP drops" traps): destroying your own unit as a cost can spring them. The glossary says "on your opponent's turn". *Recommend: keep the behaviour and let the glossary say "when its condition is met".*
+2. **Emergency Rations and Back From the Heap save you from a lethal hit** (they heal before the loss is checked). *Recommend: keep.*
+3. **Waste Manager's "use a token" is paid with a resource**; the glossary says resources are not tokens. *Recommend: unit tokens and Contracts only* (it makes the card dearer).
+4. **The AI never plays Processing cards or Resting In Peace Clause**, and the "necro_control" enemy deck holds two Processing Delays. *Recommend: swap them for Pink Slip in that deck.*
+5. **The Forgotten Cave's first three picks are still of your starting Path** (they complete the starting deck), and with "two of three fit your own Path" gone, a hero in another Path's zone is offered mostly cards the starting deck cannot play yet. That is your decision 4 working as written. *Recommend: keep the cave as it is, and watch one first hour in a zone that is not your own.*
+6. **The Buffet's other painted props still take the zone's tree-green tint** (the cloche, the cake stands, the pots, the flour sacks); and **the Heap of Rubbish says "You lose 1 HP" and takes none.** *Recommend: clear the tint for the silver and white props; make the junk card's text "Pay 1 to throw it away."*
+
+(Five more edge cases are recorded in `docs/design/card_audit.md` and need nothing from you.)
+
+---
+
 # Nov 29 - the Endless Buffet's flags, bakery and ground; puzzle and draft rewards; your balance decisions
 
 Brief: `docs/prompts/opus_nov29.md` (tag `pre-nov29`). Shots: `docs/overnight_shots/nov29/`. Sims: `docs/design/sim/nov29/`.
