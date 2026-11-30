@@ -24,8 +24,8 @@ func before_each() -> void:
 
 
 func after_each() -> void:
-	if Session.in_zone():
-		Session.leave_zone()
+	# (not leave_zone(): it travels to the town scene, whose camera then stays in the tree for the tests that follow)
+	Session.zone_run = null
 	Session.pending_popups.clear()
 	Session.draft = null
 	Session.draft_dungeon_active = false
@@ -125,7 +125,7 @@ func test_every_path_zone_offers_its_own_path() -> void:
 	for zone_id: String in expected.keys():
 		Session.begin_zone_visit(zone_id)
 		assert_eq(Session.offer_zone_path(), expected[zone_id] as Affinity.Type, zone_id)
-		Session.leave_zone()
+		Session.zone_run = null
 	assert_eq(Session.offer_zone_path(), P.NEUTRAL, "Crosspath has no Path")
 
 

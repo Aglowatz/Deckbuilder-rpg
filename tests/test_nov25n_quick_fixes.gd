@@ -86,7 +86,7 @@ func test_every_way_out_of_a_house_draft_arrives_at_the_door() -> void:
 
 func test_membership_cancellation_is_cheaper_and_destroys_a_tool_or_a_wonder() -> void:
 	var card: CardData = CardSet.card("NB-06")
-	assert_eq(card.rules_text, "Destroy target tool or wonder.")
+	assert_eq(card.rules_text, "Destroy target Tool or Wonder.")  # the card audit (Nov 29 night) gave the types their capitals
 	assert_eq(_sheet_row("NB-06")[3], "1(N)(B)")
 	assert_eq(card.energy_value(), 3, "1, a Necrocrat and a Beefcake energy (it was 2 and both)")
 	var game: GameState = _game()
