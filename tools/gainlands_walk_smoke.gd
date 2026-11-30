@@ -15,6 +15,8 @@ const TAG: String = "gainlands_walk_smoke"
 
 var driver: UiDriver
 var _failures: PackedStringArray = []
+## Nov 29 night (Part D.1): the hero's feet against the drawn ground while walking (`FeetCheck`).
+var _feet: FeetCheck = FeetCheck.new()
 var _held_keys: Dictionary = {}
 var _shots: int = 0
 
@@ -42,6 +44,7 @@ func run() -> void:
 	await _locked_swolympus(zone)
 	await _open_swolympus(zone)
 	await _back_out_over_the_bridge(zone)
+	_check(_feet.ok(), _feet.summary())
 	_finish(_failures.is_empty(), "bridge -> plaza -> Iron Cave -> left road, west span, mesa stairs -> House of Gains gate -> sealed Swolympus gate -> bridge -> town (%d screenshots)" % _shots)
 
 
@@ -239,6 +242,7 @@ func _walk_to(scene: Node, target: Vector3, radius: float, limit: float) -> void
 		await _hold(KEY_D, offset.x > 0.35)
 		await driver.frames(2)
 		elapsed += 2.0 / 60.0
+		_feet.note(scene)
 	for key: Key in [KEY_W, KEY_A, KEY_S, KEY_D]:
 		await _hold(key, false)
 	var off: float = Vector2(player.position.x - target.x, player.position.z - target.z).length()

@@ -27,6 +27,9 @@ Brief: `docs/prompts/fable_nov29_night.md` (tag `pre-nov29-night`). Report: top 
 15. **Three card wordings were changed in the sheet's CSV, not in your Google Sheet:** Requisition Form "Draw two cards.", Membership Cancellation "Destroy target Tool or Wonder.", Recipe for Disaster "...deal 4 damage divided among up to four target units. It finishes off what it can first." (`tools/card_audit/text_fixes.py`). The next export of the sheet will undo them unless the sheet gets them too.
 16. **The audit's AI fix is the only thing that changes how an enemy plays:** an enemy holding Barbell of the Ancients no longer locks its own unit after the first swing. No enemy deck in `EnemyDecks` holds the card today; a drafted rival can.
 
+17. **The Verdant Dump's walking height is now the land as it is drawn** (as the Buffet's since Nov 29). The new feet probe measured every walkable metre of every area: Crosspath, the D.N.A., the Buffet and the Capital were exact; the Dump had 71 reachable spots where the hero stood over the drawn slope at the lip of a bank or a terrace (worst 1.07 m, at the west end of the stream's south bank). Its walking height was the layout's formula, which steps within a metre where the 1.25 m terrain grid cannot. Nothing on flat ground moved. NPCs, chests and spots placed by the walking height sit on the drawn land too.
+18. **Stairs are walked as a ramp and drawn as steps**, so on a staircase the feet are up to half a riser off: 17 cm on the Gainlands' mesa stairs (the only spots outside 6 cm in that zone), about 19 to 25 cm on the Dump's. Left: making the hero step would change how walking feels. The walk smokes allow 30 cm on stairs and 6 cm everywhere else.
+
 ## Nov 29 - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/opus_nov29.md` (tag `pre-nov29`). Report: top of `docs/overnight_report.md`. Shots: `docs/overnight_shots/nov29/`. Sims: `docs/design/sim/nov29/`.

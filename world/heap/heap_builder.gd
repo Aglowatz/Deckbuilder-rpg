@@ -164,7 +164,39 @@ func height_at(pos: Vector3) -> float:
 	if (surface == HeapLayout.Surface.HAZARD or surface == HeapLayout.Surface.GROUND) and on_grown_bridge(pos):
 		var bridge: HeapLayout.Bridge = layout.bridge_at(pos.x, pos.z)
 		return bridge.deck_height(bridge.fraction_at(pos.x, pos.z))
-	return layout.ground_height(pos.x, pos.z)
+	# Nov 29 night (Part D.1): the land AS IT IS DRAWN (it was the layout's formula: at the lip of a bank or a terrace the formula
+	# steps within a metre and the 1.25 m terrain grid cannot, so the hero stood up to a metre over the drawn slope)
+	return visible_ground_at(pos.x, pos.z)
+
+
+## Nov 29 night (Part D.1), as the Buffet's on Nov 29: the height of the land as it is drawn at (x, z) - the terrain mesh's own
+## triangle there (`_terrain_arrays`: a grid of TERRAIN_STEP squares, each cut from its north-west corner to its south-east one).
+## Outside the fine grid (the rim beyond the valley's walls, where nobody walks) the formula is the answer.
+func visible_ground_at(x: float, z: float) -> float:
+	var step: float = HeapLayout.TERRAIN_STEP
+	var x0: float = HeapLayout.MIN_CORNER.x - TERRAIN_MARGIN
+	var z0: float = HeapLayout.MIN_CORNER.y - TERRAIN_MARGIN - 15.0
+	var cx: float = x0 + floorf((x - x0) / step) * step
+	var cz: float = z0 + floorf((z - z0) / step) * step
+	if not Rect2(x0 + 35.0, z0 + 50.0, 75.0, 145.0).has_point(Vector2(cx + step * 0.5, cz + step * 0.5)):
+		return layout.ground_height(x, z)
+	var p00: Vector3 = _vertex(cx, cz)
+	var p10: Vector3 = _vertex(cx + step, cz)
+	var p01: Vector3 = _vertex(cx, cz + step)
+	var p11: Vector3 = _vertex(cx + step, cz + step)
+	for triangle: Array in [[p00, p10, p11], [p00, p11, p01]]:
+		var a: Vector3 = triangle[0] as Vector3
+		var b: Vector3 = triangle[1] as Vector3
+		var c: Vector3 = triangle[2] as Vector3
+		var denominator: float = (b.z - c.z) * (a.x - c.x) + (c.x - b.x) * (a.z - c.z)
+		if absf(denominator) < 0.000001:
+			continue
+		var wa: float = ((b.z - c.z) * (x - c.x) + (c.x - b.x) * (z - c.z)) / denominator
+		var wb: float = ((c.z - a.z) * (x - c.x) + (a.x - c.x) * (z - c.z)) / denominator
+		var wc: float = 1.0 - wa - wb
+		if wa >= -0.0005 and wb >= -0.0005 and wc >= -0.0005:
+			return wa * a.y + wb * b.y + wc * c.y
+	return layout.ground_height(x, z)
 
 
 ## True when (x, z) is in the stream or a pit with no grown bridge under it: the player falls in.

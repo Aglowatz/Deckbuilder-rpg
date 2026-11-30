@@ -12,6 +12,8 @@ const TAG: String = "hub_walk_smoke"
 
 var driver: UiDriver
 var _failures: PackedStringArray = []
+## Nov 29 night (Part D.1): the hero's feet against the drawn ground while walking (`FeetCheck`).
+var _feet: FeetCheck = FeetCheck.new()
 var _held_keys: Dictionary = {}
 var _shots: int = 0
 
@@ -44,6 +46,7 @@ func run() -> void:
 			_finish(false, "lost the town after %s" % zone_id)
 			return
 	await _undercroft_open(town)
+	_check(_feet.ok(), _feet.summary())
 	_finish(_failures.is_empty(), "five roads blocked/open and back, the Undercroft chained and open (%d screenshots)" % _shots)
 
 
@@ -185,6 +188,7 @@ func _walk_to(scene: Node, target: Vector3, radius: float, limit: float, may_lea
 		await _hold(KEY_D, offset.x > 0.35)
 		await driver.frames(2)
 		elapsed += 2.0 / 60.0
+		_feet.note(scene)
 	for key: Key in [KEY_W, KEY_A, KEY_S, KEY_D]:
 		await _hold(key, false)
 	if not may_leave and is_instance_valid(player):

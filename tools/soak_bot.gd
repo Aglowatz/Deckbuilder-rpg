@@ -26,6 +26,8 @@ const TALK_SCRIPTS: Array[String] = ["DialogueBox", "StoryStillScreen", "Cutscen
 const NOISE: Array[String] = ["leaked", "RID allocations", "still in use", "ObjectDB instances", "Pages in use", "shader cache", "BUG: Unreferenced", "resources still in use"]
 const SEGMENTS: Array[String] = ["title", "newgame", "town", "town", "zone", "shuffle", "zone_draft", "dungeon", "dungeon", "fight", "fight", "save", "save"]
 
+const SOAK_SIGNATURE = preload("res://tools/soak_signature.gd")
+
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var seed_value: int = 1
 var _issues: Array[Dictionary] = []
@@ -705,6 +707,9 @@ func _signature() -> String:
 		texts.append(_text_of(control).left(24))
 	texts.sort()
 	parts.append("|".join(texts.slice(0, 40)))
+	# Nov 29 night (Part D.3): what the top screen shows counts too. In the Shuffle House every click on a mode tile changes the
+	# text and the lit tile and leaves the buttons as they were: 75 answered clicks were reported as a softlock.
+	parts.append(SOAK_SIGNATURE.state_of(top))
 	return "#".join(parts)
 
 

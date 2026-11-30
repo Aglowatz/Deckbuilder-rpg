@@ -3775,6 +3775,18 @@ func _screenshot_open(what: String) -> void:
 			if child is DraftHubScreen:
 				(child as DraftHubScreen)._choose_mode(DraftHubScreen.PUZZLES)
 		return
+	# Nov 29 night (Part D.2 shots): `--open=daily` the Shuffle House on the Draft of the Day; `--open=daily:claimed` with today's prize
+	# already won (kept in memory only: nothing is written)
+	if what.begins_with("daily"):
+		Session.set_flag(StringName(DraftChallenges.ARENA_FLAG))
+		Session.set_flag(StringName(DraftArena.MET_FLAG))
+		if what.ends_with(":claimed"):
+			DailyPrize.claim(CampaignSlots.active, Session.daily_today(), Session.counter(Session.DAILY_CLAIM_COUNTER), false)
+		_open_draft({})
+		for child: Node in _overlay_layer.get_children():
+			if child is DraftHubScreen:
+				(child as DraftHubScreen)._choose_mode(DraftHubScreen.DAILY)
+		return
 	if what.begins_with("bestiary:"):
 		# Fable Nov 9 (Batch 14 shots): `--open=bestiary:Antechamber_Sentry` - that Bestiary page, met once (underscores are spaces).
 		var beast_name: String = what.trim_prefix("bestiary:").replace("_", " ")

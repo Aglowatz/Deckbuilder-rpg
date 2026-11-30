@@ -12,6 +12,8 @@ const VENDORS: Array[String] = ["vendor", "item_vendor", "equipment_vendor", "pa
 
 var driver: UiDriver
 var _failures: PackedStringArray = []
+## Nov 29 night (Part D.1): the hero's feet against the drawn ground while walking (`FeetCheck`).
+var _feet: FeetCheck = FeetCheck.new()
 var _held_keys: Dictionary = {}
 var _shots: int = 0
 
@@ -44,6 +46,7 @@ func run() -> void:
 	await _alley(town)
 	await _lake(town)
 	await _undercroft(town)
+	_check(_feet.ok(), _feet.summary())
 	_finish(_failures.is_empty(), "the loop round the town, %d shop doors (the store room too), the alley, the lakeshore and the hatch (%d screenshots)" % [VENDORS.size(), _shots])
 
 
@@ -226,6 +229,7 @@ func _walk_to(scene: Node, target: Vector3, radius: float, limit: float) -> void
 		await _hold(KEY_D, offset.x > 0.35)
 		await driver.frames(2)
 		elapsed += 2.0 / 60.0
+		_feet.note(scene)
 	for key: Key in [KEY_W, KEY_A, KEY_S, KEY_D]:
 		await _hold(key, false)
 

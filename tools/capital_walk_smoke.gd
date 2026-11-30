@@ -17,6 +17,8 @@ const TAG: String = "capital_walk_smoke"
 
 var driver: UiDriver
 var _failures: PackedStringArray = []
+## Nov 29 night (Part D.1): the hero's feet against the drawn ground while walking (`FeetCheck`).
+var _feet: FeetCheck = FeetCheck.new()
 var _held_keys: Dictionary = {}
 var _shots: int = 0
 
@@ -55,6 +57,7 @@ func run() -> void:
 	await _save_and_load()
 	await _back_out_through_the_gate(zone)
 	await _the_districts_restored()
+	_check(_feet.ok(), _feet.summary())
 	_finish(_failures.is_empty(), "Gate Road -> gate, camp, tunnels, outpost, rift fields (a rift sealed) -> the west strip and the hidden hole -> plaza, approach, the five districts, the Ward -> the castle door -> save/load -> through the gate -> town -> back with the four Paths freed: every district restored and welcomed (%d screenshots)" % _shots)
 
 
@@ -404,6 +407,7 @@ func _walk_to(scene: Node, target: Vector3, radius: float, limit: float) -> void
 			await _hold(KEY_A, across.x < -0.35)
 			await _hold(KEY_D, across.x > 0.35)
 			await driver.frames(2)
+			_feet.note(scene)
 			elapsed += step
 			sidestep -= step
 			continue
@@ -427,6 +431,7 @@ func _walk_to(scene: Node, target: Vector3, radius: float, limit: float) -> void
 		await _hold(KEY_A, offset.x < -0.35)
 		await _hold(KEY_D, offset.x > 0.35)
 		await driver.frames(2)
+		_feet.note(scene)
 		elapsed += step
 	for key: Key in [KEY_W, KEY_A, KEY_S, KEY_D]:
 		await _hold(key, false)

@@ -16,6 +16,8 @@ const TAG: String = "heap_walk_smoke"
 
 var driver: UiDriver
 var _failures: PackedStringArray = []
+## Nov 29 night (Part D.1): the hero's feet against the drawn ground while walking (`FeetCheck`).
+var _feet: FeetCheck = FeetCheck.new()
 var _held_keys: Dictionary = {}
 var _shots: int = 0
 
@@ -55,6 +57,7 @@ func run() -> void:
 	await _the_dungeons(zone)
 	await _the_chest_and_the_lever(zone)
 	await _back_out_over_the_bridge(zone)
+	_check(_feet.ok(), _feet.summary())
 	_finish(_failures.is_empty(), "bridge -> plaza -> NPCs, vendor, interactables, the boar -> quiz, the fair, the Seed Shrine -> the Landfill Depths door at the throne, the Rotheart's root gate -> giant chest, lever -> bridge -> town (%d screenshots)" % _shots)
 
 
@@ -304,6 +307,7 @@ func _walk_to(scene: Node, target: Vector3, radius: float, limit: float) -> void
 			await _hold(KEY_D, across.x > 0.35)
 			await driver.frames(2)
 			elapsed += 2.0 / 60.0
+			_feet.note(scene)
 			sidestep -= 2.0 / 60.0
 			continue
 		if player.position.distance_to(last_pos) < 0.02:
@@ -328,6 +332,7 @@ func _walk_to(scene: Node, target: Vector3, radius: float, limit: float) -> void
 		await _hold(KEY_D, offset.x > 0.35)
 		await driver.frames(2)
 		elapsed += 2.0 / 60.0
+		_feet.note(scene)
 	for key: Key in [KEY_W, KEY_A, KEY_S, KEY_D]:
 		await _hold(key, false)
 	var off: float = Vector2(player.position.x - target.x, player.position.z - target.z).length()

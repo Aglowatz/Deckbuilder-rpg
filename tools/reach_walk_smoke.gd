@@ -22,6 +22,8 @@ const PLAN_BODY: float = 0.55
 
 var driver: UiDriver
 var _failures: PackedStringArray = []
+## Nov 29 night (Part D.1): the hero's feet against the drawn ground while walking (`FeetCheck`).
+var _feet: FeetCheck = FeetCheck.new()
 var _held_keys: Dictionary = {}
 var _rows: PackedStringArray = []
 
@@ -46,6 +48,7 @@ func run() -> void:
 	if report != null:
 		report.store_string("# Reach walk smoke\n\n| Area | Target | Result | Route (m) | Walked (s) | Left (m) |\n|---|---|---|---:|---:|---:|\n" + "\n".join(_rows) + "\n")
 		report.close()
+	_check(_feet.ok(), _feet.summary())
 	_finish(_failures.is_empty(), "%d targets, %d failed" % [_rows.size(), _failures.size()])
 
 
@@ -213,6 +216,7 @@ func _walk_to(scene: Node, target: Vector3, radius: float, limit: float) -> void
 		await _hold(KEY_D, dir.x > 0.3)
 		await driver.frames(2)
 		elapsed += 2.0 / 60.0
+		_feet.note(scene)
 	for key: Key in [KEY_W, KEY_A, KEY_S, KEY_D]:
 		await _hold(key, false)
 
