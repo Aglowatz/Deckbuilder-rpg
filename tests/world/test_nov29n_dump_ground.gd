@@ -64,3 +64,15 @@ func test_the_entrance_bridge_keeps_its_deck() -> void:
 	var z: float = (HeapLayout.ENTRANCE_Z0 + HeapLayout.ENTRANCE_Z1) * 0.5
 	assert_eq(builder.layout.surface_at(HeapLayout.ENTRANCE_X, z), HeapLayout.Surface.BRIDGE)
 	assert_eq(builder.height_at(Vector3(HeapLayout.ENTRANCE_X, 0.0, z)), 0.0, "the deck's own height, not the pool under it")
+
+
+## Part E: a walk that leaves the area hands the feet check a scene that has just been freed. That is no sample and no error (the
+## hub walk smoke stopped with its keys held down on it).
+func test_the_feet_check_takes_a_freed_scene_quietly() -> void:
+	var check: FeetCheck = FeetCheck.new()
+	var gone: Node = Node.new()
+	gone.free()
+	check.note(gone)
+	check.note(null)
+	assert_eq(check.samples, 0)
+	assert_false(check.ok(), "and a walk with no samples does not pass")

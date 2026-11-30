@@ -26,8 +26,13 @@ var _built_at: int = 0
 
 
 ## One walking sample. Places with a floor of their own (bridges, rafts, the turntable, water) are left out.
-func note(scene: Node) -> void:
-	if scene == null or not is_instance_valid(scene) or not (scene.get("player") is Node3D):
+## (`from` is untyped on purpose: a walk that leaves the area hands over a scene that has just been freed, and a typed argument
+## makes that a script error that stops the walk with its keys held down.)
+func note(from: Variant) -> void:
+	if not is_instance_valid(from) or not (from is Node):
+		return
+	var scene: Node = from as Node
+	if not (scene.get("player") is Node3D):
 		return
 	var player: Node3D = scene.get("player") as Node3D
 	var pos: Vector3 = player.position
