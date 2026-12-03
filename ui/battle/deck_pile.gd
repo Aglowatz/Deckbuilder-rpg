@@ -45,7 +45,7 @@ func setup(index: int) -> void:
 	_stack = Control.new()
 	_stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_stack)
-	var back: Texture2D = UiArt.texture("UI-CARDBACK-C" if index != 0 else CardView.player_back_id())
+	var back: Texture2D = UiArt.texture("UI-CARDBACK-C" if index != 0 else CardView.player_sleeve_back_id())  # Dec 3 sleeves: the deck's sleeve
 	for layer: int in range(3):
 		var picture: TextureRect = TextureRect.new()
 		picture.texture = back

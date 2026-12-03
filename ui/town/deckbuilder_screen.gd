@@ -46,6 +46,9 @@ var _prompt_layer: Control
 ## empty slot a new, unsaved deck (`_editing` -1) was started in.
 var _editing_label: Label
 var _cover_layer: Control
+## Dec 3 sleeves: the deck's Sleeve button and the small picture on it.
+var _sleeve_button: FancyButton
+var _sleeve_thumb: TextureRect
 var _new_slot: int = 0
 ## UI + economy fixes Oct 22: the pieces `_relayout` sizes to the screen.
 var _card_scale: float = CARD_SCALE
@@ -255,6 +258,7 @@ func _build_deck_panel() -> Control:
 		name_row.add_child(_close_button)
 	if _uses_deck_box():
 		column.add_child(_build_deck_bar())
+		column.add_child(_build_sleeve_button())
 	_count_label = UIKit.label("", &"", 15, UIStyle.MUTED)
 	_count_label.visible = false
 	column.add_child(_count_label)
@@ -420,6 +424,42 @@ func _build_deck_bar() -> Control:
 	return bar
 
 
+## Dec 3 sleeves: the deck's Sleeve button, a row of its own under the deck bar - a small picture of the sleeve the deck wears and its
+## name; it opens the picker (`SleevePicker`).
+func _build_sleeve_button() -> FancyButton:
+	var height: float = 40.0 if not _compact else 34.0
+	_sleeve_button = FancyButton.make("", &"GhostButton", Vector2(0, height))
+	_sleeve_button.name = "SleeveButton"
+	_sleeve_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_sleeve_button.clip_text = true
+	_sleeve_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_sleeve_button.add_theme_font_size_override("font_size", 16 if not _compact else 14)
+	_sleeve_button.tooltip_text = "Choose the card sleeve of this deck: the back your cards show in a duel."
+	_sleeve_button.pressed.connect(open_sleeve_picker)
+	_sleeve_thumb = SleevePicker.add_thumb(_sleeve_button, Sleeves.DEFAULT, height - 6.0)
+	return _sleeve_button
+
+
+## The sleeve the deck being edited wears (what a duel would show; "" = its Path's own back).
+func editing_sleeve() -> String:
+	var saved: DeckBox.SavedDeck = _editing_deck()
+	return Sleeves.effective(saved.sleeve, Session.flags) if saved != null else Sleeves.DEFAULT
+
+
+func open_sleeve_picker() -> SleevePicker:
+	var index: int = _box_index()
+	if index < 0:
+		_say("Save this deck first, then choose its sleeve.", Color("ffcf70"))
+		return null
+	var picker: SleevePicker = SleevePicker.open(self, Session.deck_box.decks[index].name, editing_sleeve(), Session.flags)
+	picker.picked.connect(func(id: String) -> void:
+		if Session.set_deck_sleeve(index, id):
+			_say("\"%s\" now wears the sleeve %s." % [Session.deck_box.decks[index].name, Sleeves.display_name(id)], UIStyle.GOOD)
+		_refresh_deck_bar()
+		_refresh_rack())
+	return picker
+
+
 func _bar_button(text: String, tip: String, callback: Callable) -> FancyButton:
 	var height: float = 30.0 if not _compact else 26.0
 	var button: FancyButton = FancyButton.make(text, &"GhostButton", Vector2(0, height))
@@ -460,6 +500,9 @@ func _refresh_deck_bar() -> void:
 	_editing_label.tooltip_text = "Slot %d: %s%s" % [_editing_slot() + 1, saved.name if saved != null else "a new deck (not saved yet)", "  (in use)" if saved != null and _editing == Session.deck_box.active else ""]
 	_use_button.disabled = saved == null or _editing == Session.deck_box.active
 	_use_button.text = "In use" if saved != null and _editing == Session.deck_box.active else "Use"
+	if _sleeve_button != null:
+		_sleeve_button.text = "Sleeve: %s" % Sleeves.display_name(editing_sleeve())
+		_sleeve_thumb.texture = SleevePicker.texture_of(editing_sleeve())
 
 
 func _edit_deck(index: int) -> void:

@@ -55,6 +55,8 @@ var dungeon_key: String = ""
 var dungeon_over: bool = false
 var dungeon_cleared: bool = false
 var fights_won: int = 0
+## Dec 3 sleeves: the card sleeve of the draft deck (`Sleeves`; it starts as the player's last pick, `Session.last_sleeve`).
+var sleeve: String = ""
 
 
 func is_dungeon() -> bool:
@@ -85,6 +87,7 @@ func to_dict() -> Dictionary:
 		"rerolls_left": rerolls_left, "rerolled": rerolled, "bench": bench.duplicate(), "basics": _string_keys(basics), "wins": wins, "losses": losses,
 		"rivals": rivals.duplicate(true), "fee_paid": fee_paid, "rewarded": rewarded, "kept_card": kept_card, "result": result.duplicate(true),
 		"offered_equipment": offered_equipment.duplicate(), "dungeon_key": dungeon_key, "dungeon_over": dungeon_over, "dungeon_cleared": dungeon_cleared, "fights_won": fights_won,
+		"sleeve": sleeve,
 	}
 
 
@@ -96,6 +99,7 @@ static func from_dict(data: Dictionary) -> DraftState:
 	for value: Variant in data.get("paths", []) as Array:
 		state.paths.append(int(value))
 	state.seed = int(data.get("seed", 1))
+	state.sleeve = str(data.get("sleeve", ""))
 	state.level = int(data.get("level", 1))
 	state.two_path_ok = bool(data.get("two_path_ok", false))
 	state.multi_path_ok = bool(data.get("multi_path_ok", false))

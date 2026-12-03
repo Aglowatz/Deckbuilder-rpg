@@ -446,6 +446,15 @@ func _deck_panel(draft: DraftState) -> Control:
 	count.name = "DeckCount"
 	count.add_theme_font_override("font", UIStyle.font_bold())
 	name_row.add_child(count)
+	# Dec 3 sleeves: the draft deck's sleeve, the same choice as a saved deck's (it starts as the player's last pick)
+	var sleeve_id: String = Sleeves.effective(draft.sleeve, Session.flags)
+	var sleeve: FancyButton = DraftKit.button("Sleeve: %s" % Sleeves.display_name(sleeve_id), "SleeveButton", open_sleeve_picker, Vector2(0, 44))
+	sleeve.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sleeve.clip_text = true
+	sleeve.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	sleeve.tooltip_text = "Choose the card sleeve of your draft deck: the back your cards show in its duels."
+	SleevePicker.add_thumb(sleeve, sleeve_id, 38.0)
+	column.add_child(sleeve)
 	var rules_row: HBoxContainer = UIKit.hbox(10)
 	rules_row.name = "RulesRow"
 	column.add_child(rules_row)
@@ -506,6 +515,18 @@ func _deck_panel(draft: DraftState) -> Control:
 	go.tooltip_text = problem if not ready else "Lock this deck and meet what waits for it."
 	buttons.add_child(go)
 	return panel
+
+
+## Dec 3 sleeves: the picker for the draft deck's sleeve.
+func open_sleeve_picker() -> SleevePicker:
+	var draft: DraftState = Session.draft
+	if draft == null:
+		return null
+	var picker: SleevePicker = SleevePicker.open(self, "Your Draft Deck", draft.sleeve, Session.flags)
+	picker.picked.connect(func(id: String) -> void:
+		Session.set_draft_sleeve(id)
+		_refresh())
+	return picker
 
 
 func _check(ok: bool, words: String) -> Control:

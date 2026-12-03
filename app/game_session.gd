@@ -30,6 +30,10 @@ var deck: Deck:
 		_sync_active_deck()
 ## Brief 16: the saved decks (names + card ids). See DeckBox.
 var deck_box: DeckBox = DeckBox.new()
+## Dec 3 sleeves: the unlockable sleeves this save has already been told about (a notice is shown once per sleeve), and the sleeve the
+## player chose last, on any deck (a new draft deck starts with it).
+var sleeves_known: Array[String] = []
+var last_sleeve: String = ""
 var _deck_sync_paused: bool = false
 var flags: Dictionary = {}
 var run: DungeonRun
@@ -162,6 +166,8 @@ func new_game() -> void:
 	profile = null
 	_steps_seen = {}
 	deck_box = DeckBox.new()
+	sleeves_known = []
+	last_sleeve = ""
 	deck = Deck.new()
 	deck.deck_name = DECK_NAME
 	gold = STARTING_GOLD
@@ -1340,6 +1346,7 @@ func to_dict() -> Dictionary:
 		"deck": deck_ids,
 		"decks": deck_box.to_array(),
 		"active_deck": deck_box.active,
+		"sleeves": {"known": sleeves_known.duplicate(), "last": last_sleeve},
 		"flags": flags,
 		"gold_spent_total": gold_spent_total,
 		"cleared_dungeons": cleared_dungeons,
@@ -1493,6 +1500,13 @@ func from_dict(data: Dictionary) -> bool:
 	quest_migration_pending = quest_log.version < QuestLog.VERSION
 	counters = (data.get("counters", {}) as Dictionary).duplicate()
 	draft = DraftState.from_dict(data.get("draft", {}) as Dictionary)  # absent in old saves: no draft
+	# Dec 3 sleeves: a save from before sleeves has no record; every sleeve it already earned is simply there (no notice per sleeve)
+	var saved_sleeves: Dictionary = data.get("sleeves", {}) as Dictionary
+	sleeves_known = []
+	for id: Variant in saved_sleeves.get("known", []) as Array:
+		sleeves_known.append(str(id))
+	last_sleeve = str(saved_sleeves.get("last", ""))
+	sync_sleeves(false)
 	pending_draft_result = {}
 	cosmetics = CosmeticState.new()
 	if data.has("cosmetics"):
@@ -1761,6 +1775,60 @@ func delete_saved_deck(index: int) -> bool:
 		_sync_active_deck()
 		save_game()
 	return true
+
+
+# ---- Dec 3 sleeves ------------------------------------------------------------------------------------------------------------
+
+
+## Brings `sleeves_known` up to date with the flags and returns the sleeves that unlocked with this call. With `announce` each one
+## gets its notice ("New card sleeve unlocked: ..."); a loading save takes them quietly.
+func sync_sleeves(announce: bool = true) -> Array[String]:
+	var fresh: Array[String] = Sleeves.newly_unlocked(flags, sleeves_known)
+	for id: String in fresh:
+		sleeves_known.append(id)
+		if announce and toasts != null:
+			toasts.show_toast(Sleeves.unlock_notice(id), UIStyle.GOLD, CardIcons.ui("card-pick"))
+	return fresh
+
+
+func sleeve_unlocked(id: String) -> bool:
+	return Sleeves.is_unlocked(id, flags)
+
+
+## Puts sleeve `id` on saved deck `index` ("" = back to the Path's own back). A locked or unknown sleeve is refused.
+func set_deck_sleeve(index: int, id: String) -> bool:
+	if not deck_box.is_valid_index(index) or not Sleeves.is_unlocked(id, flags):
+		return false
+	deck_box.decks[index].sleeve = id
+	last_sleeve = id
+	save_game()
+	return true
+
+
+## Puts sleeve `id` on the draft deck. A locked or unknown sleeve is refused.
+func set_draft_sleeve(id: String) -> bool:
+	if draft == null or not Sleeves.is_unlocked(id, flags):
+		return false
+	draft.sleeve = id
+	last_sleeve = id
+	save_game()
+	return true
+
+
+## The sleeve the player's cards wear in the fight that is on (or would start now): the draft deck's during a draft fight or a draft
+## dungeon, else the battle deck's. "" = no sleeve: the back of the hero's Path. A sleeve that is not unlocked is never worn.
+func player_sleeve() -> String:
+	var chosen: String = ""
+	if draft != null and (_draft_real_profile != null or draft_dungeon_active):
+		chosen = draft.sleeve
+	elif deck_box != null and deck_box.active_deck() != null:
+		chosen = deck_box.active_deck().sleeve
+	return Sleeves.effective(chosen, flags)
+
+
+## The UI art id of `player_sleeve` ("" = none: the caller shows the Path back).
+func player_sleeve_art() -> String:
+	return Sleeves.art_id(player_sleeve())
 
 
 ## Sets saved deck `index`'s cover card (Part 4); "" goes back to the default (its rarest card).
@@ -4529,6 +4597,7 @@ func start_draft(challenge_id: String, paths: Array[int]) -> bool:
 	var multi_ok: bool = chosen.size() >= 3 and flag(MultiPathLock.FLAG_UNLOCKED)
 	draft = DraftEngine.start(content, challenge_id, chosen, profile.level, DraftArena.daily_seed(challenge_id) if daily else rng.randi() % 1000000 + 1, two_ok, multi_ok)
 	draft.max_paths = DraftArena.max_paths(flags)  # Fable Nov 24: the opponents' Paths follow the story, never the player's choice
+	draft.sleeve = Sleeves.effective(last_sleeve, flags)  # Dec 3 sleeves: a draft deck starts in the sleeve the player chose last
 	draft.fee_paid = fee
 	draft.dungeon_key = DraftArena.dungeon_key_of(challenge_id)
 	save_game()
@@ -5557,6 +5626,7 @@ func feats_snapshot() -> Dictionary:
 
 ## Re-checks every state feat (after a flag, counter, zone or collection change). `announce` false (a load) shows one summary toast.
 func check_feats(announce: bool = true) -> void:
+	sync_sleeves(announce)  # Dec 3 sleeves: the same moments (a flag set, a zone freed, a save loaded) unlock card sleeves
 	if _feats_busy or profile == null:
 		return
 	_feats_busy = true

@@ -18,6 +18,8 @@ class SavedDeck:
 	## cover card ("" = the default, `DeckSlots.cover_id`).
 	var slot: int = -1
 	var cover_id: String = ""
+	## Dec 3 sleeves: the card sleeve this deck wears (`Sleeves`; "" = none chosen: the back of the hero's Path, as before sleeves).
+	var sleeve: String = ""
 
 	func card_count() -> int:
 		return card_ids.size()
@@ -30,7 +32,7 @@ class SavedDeck:
 		return count
 
 	func to_dict() -> Dictionary:
-		return {"name": name, "cards": card_ids.duplicate(), "slot": slot, "cover": cover_id}
+		return {"name": name, "cards": card_ids.duplicate(), "slot": slot, "cover": cover_id, "sleeve": sleeve}
 
 	static func from_dict(data: Dictionary) -> SavedDeck:
 		var deck: SavedDeck = SavedDeck.new()
@@ -39,6 +41,7 @@ class SavedDeck:
 			deck.card_ids.append(str(id))
 		deck.slot = int(data.get("slot", -1))
 		deck.cover_id = str(data.get("cover", ""))
+		deck.sleeve = str(data.get("sleeve", ""))  # absent in saves from before sleeves: no choice, nothing changes
 		return deck
 
 
@@ -140,6 +143,7 @@ func duplicate_deck(index: int, capacity: int) -> int:
 	var created: int = create(clean_name("%s (copy)" % source.name.substr(0, MAX_NAME_LENGTH - 7)), source.card_ids, capacity)
 	if created >= 0:
 		decks[created].cover_id = source.cover_id
+		decks[created].sleeve = source.sleeve
 	return created
 
 

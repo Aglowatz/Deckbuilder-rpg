@@ -193,7 +193,7 @@ static func _keeps_canvas(id: String) -> bool:
 		return false  # Import Nov 8: the shelf board is a strip in a 3:2 canvas - trimmed to the board
 	if id == "UI-NODE-BANNER":
 		return true  # Batch 15: an opaque painted alcove, kept whole
-	return id.begins_with("UI-FRAME-") or id.begins_with("UI-CARDBACK-") or id.begins_with("UI-PACK-") or id.begins_with("UI-BG-") or id.begins_with("MG-BG-")
+	return id.begins_with("UI-FRAME-") or id.begins_with("UI-CARDBACK-") or id.begins_with("UI-SLEEVE-") or id.begins_with("UI-PACK-") or id.begins_with("UI-BG-") or id.begins_with("MG-BG-")
 
 
 ## Batch 21 (Nov 25): the four mode emblems of the Shuffle House menu keep their 3:2 canvas (one framing for all four, so the
@@ -258,7 +258,7 @@ static func import_from_source(source: String, out_dir: String, manifest_path: S
 			rows.erase(id)
 			continue
 		image.convert(Image.FORMAT_RGBA8)
-		if not id.begins_with("UI-BG-") and not id.begins_with("MG-BG-") and not id.begins_with("UI-CARDBACK-") and id != "UI-NODE-BANNER" and Portraits.remove_flat_background(image):
+		if not id.begins_with("UI-BG-") and not id.begins_with("MG-BG-") and not id.begins_with("UI-CARDBACK-") and not id.begins_with("UI-SLEEVE-") and id != "UI-NODE-BANNER" and Portraits.remove_flat_background(image):
 			result.background_removed.append(file_name)
 		if not _keeps_canvas(id):
 			image = trimmed(image)

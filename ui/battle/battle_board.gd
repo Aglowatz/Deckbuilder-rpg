@@ -158,6 +158,7 @@ func ensure_view(uid: int, zone: Zone, owner_index: int, from: Vector2 = Vector2
 		if not hidden:
 			view.show_as_mirror_copy()
 	view.set_meta("opponent_back", owner_index != human)
+	view.set_meta("player_sleeve", owner_index == human)  # Dec 3 sleeves: the human's cards wear the deck's sleeve
 	view.set_meta("hidden", hidden)
 	_mark_trap(view, zone, hidden)
 	view.hovered.connect(func(v: CardView) -> void: _on_hover(v))
@@ -814,6 +815,7 @@ func set_controller(uid: int, owner_index: int) -> void:
 		return
 	view.set_meta("owner", owner_index)
 	view.set_meta("opponent_back", owner_index != human)
+	view.set_meta("player_sleeve", owner_index == human)
 	var zone: Zone = zones.get(uid, Zone.FIELD) as Zone
 	var hidden: bool = _is_hidden(owner_index, zone)
 	view.set_meta("hidden", hidden)

@@ -56,6 +56,30 @@ func _ready() -> void:
 	refresh()
 
 
+## Dec 3 sleeves (Part B): Escape (and B on a controller) closes the chooser, the same as its Back button. A question on top of it
+## (start over, copy, delete) and the list of a slot's other saves take the press first.
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"ui_cancel") and can_cancel():
+		get_viewport().set_input_as_handled()
+		closed.emit()
+
+
+## True when a cancel press belongs to this screen: it is on show and nothing is open on top of it.
+func can_cancel() -> bool:
+	if is_queued_for_deletion() or not is_visible_in_tree():
+		return false
+	for child: Node in get_children():
+		if child is ConfirmDialog and not child.is_queued_for_deletion():
+			return false
+	var host: Node = get_parent()
+	if host != null:
+		for index: int in range(get_index() + 1, host.get_child_count()):
+			var above: Node = host.get_child(index)
+			if above is SaveSlotsScreen and not above.is_queued_for_deletion():
+				return false
+	return true
+
+
 func refresh() -> void:
 	for child: Node in _list.get_children():
 		child.queue_free()

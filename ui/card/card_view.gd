@@ -1025,6 +1025,22 @@ func frame_id() -> String:
 func back_id() -> String:
 	if bool(get_meta("opponent_back", false)):
 		return "UI-CARDBACK-C"
+	# Dec 3 sleeves: the human's own cards in a duel (`BattleBoard` marks them) wear the deck's sleeve; every other face-down card of
+	# the game (an unseen card in the Collection Book, a locked one on a shelf) keeps the Path back
+	if bool(get_meta("player_sleeve", false)):
+		return player_sleeve_back_id()
+	return player_back_id()
+
+
+## Dec 3 sleeves: the back of the player's cards in a duel - the sleeve of the deck being played (`Session.player_sleeve_art`), or the
+## Path back when the deck wears none (or its picture is missing).
+static func player_sleeve_back_id() -> String:
+	var loop: SceneTree = Engine.get_main_loop() as SceneTree
+	var session: Node = loop.root.get_node_or_null("Session") if loop != null else null
+	if session != null and session.has_method(&"player_sleeve_art"):
+		var art: String = str(session.call(&"player_sleeve_art"))
+		if not art.is_empty() and UiArt.has(art):
+			return art
 	return player_back_id()
 
 
