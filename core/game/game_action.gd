@@ -32,6 +32,9 @@ var target: int = 0
 var targets: Array[int] = []
 var picks: Array[int] = []
 var x: int = 0
+## Dec 3 (Part A2): PLAY only - the amount chosen for the card's "use any number of ..." (-1 = not chosen: the game asks, or
+## decides for a seat that answers by itself).
+var amount: int = -1
 var effect_index: int = 0
 ## Attacker uids (DECLARE_ATTACKERS) or discarded card uids (DISCARD).
 var uids: Array[int] = []

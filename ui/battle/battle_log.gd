@@ -142,6 +142,13 @@ func describe(event: GameEvent) -> String:
 			return "%s got a %s" % [_who(event.player), _card(event.card)]
 		GameEvent.Type.ABILITY_ACTIVATED:
 			return "%s used an ability" % _card(event.card)
+		GameEvent.Type.AMOUNT_CHOSEN:
+			# Dec 3 (Part A2): the amount chosen for "use any number of ..." / "use X ..."
+			var kind: ResourceKind.Kind = event.value as ResourceKind.Kind
+			var what: String = ResourceKind.display_name(kind) if event.amount == 1 else str(ResourceKind.PLURALS[kind])
+			if event.amount <= 0:
+				return "%s used no %s for %s" % [_who(event.player), str(ResourceKind.PLURALS[kind]), _card(event.card)]
+			return "%s used %d %s for %s%s" % [_who(event.player), event.amount, what, _card(event.card), (": " + event.detail) if event.detail != "" else ""]
 		GameEvent.Type.STATS_CHANGED:
 			return "%s got %+d/%+d" % [_card(event.card), event.amount, event.value]
 		GameEvent.Type.CARD_SHREDDED:

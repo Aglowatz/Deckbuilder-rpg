@@ -191,7 +191,7 @@ func _screenshot_script_banner() -> void:
 
 func _screenshot_scenario() -> void:
 	_screenshot_script_banner()
-	var keys: Array[String] = ["bury", "hand", "energy", "play", "pick", "aim", "viewer", "field", "mark", "efield", "combat", "endturn", "traps", "tape", "etape"]
+	var keys: Array[String] = ["bury", "hand", "energy", "play", "pick", "aim", "viewer", "field", "mark", "efield", "combat", "endturn", "traps", "tape", "etape", "res", "act", "amount"]
 	var wanted: bool = false
 	for key: String in keys:
 		wanted = wanted or _screenshot_args.has(key)
@@ -243,6 +243,11 @@ func _screenshot_scenario() -> void:
 	for index_text: String in str(_screenshot_args.get("etape", "")).split(",", false):
 		if int(index_text) < game.players[0].field.size():
 			game.change_stats_until_turn_of(game.players[0].field[int(index_text)], -ResourceRules.red_tape_amount(game, 1), 0, 1)
+	## Dec 3 (Part A2): `--res=ingredient:5,garbage:4` gives you resources (for the "how many?" pop-up).
+	for part: String in str(_screenshot_args.get("res", "")).split(",", false):
+		var res_kind: int = ResourceKind.from_word(part.get_slice(":", 0))
+		if res_kind != ResourceKind.NONE:
+			ResourceRules.create(game, 0, res_kind as ResourceKind.Kind, int(part.get_slice(":", 1)))
 	if _screenshot_args.has("energy"):
 		for number: int in range(1, 12):
 			var infra: CardData = load("res://data/cards/INF-%02d.tres" % number) as CardData
@@ -261,6 +266,17 @@ func _screenshot_scenario() -> void:
 				_try_play(card.uid)
 				break
 		await get_tree().create_timer(0.6).timeout
+	## Dec 3 (Part A2): `--act=G-33` uses the first usable ability of that card on your field (its X pop-up opens); `--amount=N` sets
+	## the open "how many?" pop-up to N.
+	if _screenshot_args.has("act"):
+		for card: CardInstance in game.players[0].field:
+			if card.data.id == str(_screenshot_args["act"]) and not _usable_abilities(card).is_empty():
+				_begin_ability(card, _usable_abilities(card)[0])
+				break
+		await get_tree().create_timer(0.6).timeout
+	if _screenshot_args.has("amount") and amount_picker != null:
+		amount_picker.set_amount(int(_screenshot_args["amount"]))
+		await get_tree().create_timer(0.3).timeout
 	## Overnight Oct 30-31, Part 4: `--aim=N` (after `--play` of a targeted card) aims at target option N as the mouse would (the aim preview).
 	if _screenshot_args.has("aim") and mode == Mode.TARGETING:
 		var nth_aim: int = int(_screenshot_args["aim"])
@@ -958,6 +974,7 @@ func _chain_preview_action(ref: int) -> GameAction:
 		return null
 	var targets: Array[int] = []
 	var picks: Array[int] = []
+	var amount: int = -1
 	for index: int in range(_chain_pos):
 		var earlier: Dictionary = _chain_steps[index]
 		match str(earlier.get("role", "")):
@@ -966,11 +983,14 @@ func _chain_preview_action(ref: int) -> GameAction:
 			"pick":
 				picks.append_array(earlier["picked"] as Array[int])
 			"x":
-				return null
+				if not bool(earlier.get("amount", false)):
+					return null
+				amount = int(earlier["value"])  # Dec 3 (Part A2): the aim preview counts the amount just picked
 	targets.append(ref)
 	var action: GameAction = GameAction.play_card(0, _chain_source, targets[0])
 	action.targets = targets
 	action.picks = picks
+	action.amount = amount
 	return action
 
 
@@ -1517,6 +1537,7 @@ func _try_play(uid: int) -> void:
 		var action: GameAction = GameAction.play_card(0, uid, chosen[0] if not chosen.is_empty() else 0)
 		action.targets = chosen
 		action.picks = result["picks"] as Array[int]
+		action.amount = int(result.get("amount", -1))  # Dec 3 (Part A2): the amount picked for "use any number of ..."
 		_submit(action)
 	)
 
@@ -1535,6 +1556,9 @@ func _play_steps(card: CardInstance) -> Array[Dictionary]:
 			steps.append(pick_step)
 		else:
 			forced.append_array(_forced_cost_picks(ctx, cost))
+	var amount_step: Dictionary = _amount_step(card)
+	if not amount_step.is_empty():
+		steps.append(amount_step)
 	var ability: CardAbility = game.play_ability_of(card.data)
 	if ability != null:
 		for index: int in range(ability.targets.size()):
@@ -1544,6 +1568,25 @@ func _play_steps(card: CardInstance) -> Array[Dictionary]:
 				continue
 			steps.append(_target_step(decl, options))
 	return steps
+
+
+## Dec 3 (Part A2): a card that enters and "uses any number of" a resource (Sir Loin, Mount Trashmore) asks how many BEFORE it is
+## played, so Cancel takes the whole play back. No step when the player has none of that resource (the amount can only be 0).
+func _amount_step(card: CardInstance) -> Dictionary:
+	if card.data.type == CardEnums.CardType.SPELL:
+		return {}
+	var found: Dictionary = AmountPolicy.spec(card.data)
+	if found.is_empty() or bool(found["x"]):
+		return {}
+	var ability: CardAbility = card.data.abilities()[int(found["ability"])]
+	if ability.kind != CardAbility.Kind.ENTER:
+		return {}
+	var kind: ResourceKind.Kind = int(found["kind"]) as ResourceKind.Kind
+	var most: int = AmountPolicy.available(game, 0, kind)
+	if most <= 0:
+		return {}
+	return {"role": "x", "kind": "x", "amount": true, "min": 0, "max": most, "value": most, "picked": [] as Array[int],
+		"title": card.data.display_name, "resource": int(kind), "ability": ability}
 
 
 ## The units a "destroy a unit you control" cost takes with no choice left to the player (as many candidates as the cost needs, or fewer).
@@ -1691,7 +1734,10 @@ func _chain_advance() -> void:
 			"pick":
 				(result["picks"] as Array[int]).append_array(step["picked"] as Array[int])
 			"x":
-				result["x"] = int(step["value"])
+				if bool(step.get("amount", false)):
+					result["amount"] = int(step["value"])
+				else:
+					result["x"] = int(step["value"])
 	var done: Callable = _chain_done
 	_chain_reset()
 	_clear_selection_state()
@@ -1706,35 +1752,52 @@ func _chain_reset() -> void:
 	_chain_done = Callable()
 
 
-## "Use X Ingredients": the player picks X (1 to the most they can afford).
+## The open "how many?" pop-up (Dec 3, Part A2), or null.
+var amount_picker: AmountPicker = null
+
+
+## "Use X Ingredients" and "use any number of ...": the player picks the amount (`AmountPicker`: - and +, a slider, the effect in
+## words). X runs from 1, "any number" from 0, both up to what the player has. Cancel backs out of the whole play or ability:
+## nothing was paid yet, so nothing needs refunding.
 func _show_x_dialog(step: Dictionary) -> void:
-	var panel: PanelContainer = UIKit.panel(&"DarkPanel")
-	panel.name = "XDialog"
-	panel.position = Vector2(760, 420)
-	prompt_layer().add_child(panel)
-	var column: VBoxContainer = UIKit.vbox(10)
-	panel.add_child(column)
-	column.add_child(UIKit.label("Choose X", &"HeadingLabel", 26, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_CENTER))
-	var row: HBoxContainer = UIKit.hbox(8)
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	column.add_child(row)
-	for value: int in range(1, int(step["max"]) + 1):
-		var button: FancyButton = FancyButton.make(str(value), &"", Vector2(70, 56))
-		var chosen: int = value
-		button.pressed.connect(func() -> void:
-			step["value"] = chosen
-			panel.queue_free()
-			_chain_advance()
-		)
-		row.add_child(button)
-	var cancel: FancyButton = FancyButton.make("Cancel", &"GhostButton", Vector2(160, 46))
-	cancel.pressed.connect(func() -> void:
-		panel.queue_free()
-		_cancel_targeting()
+	var kind: ResourceKind.Kind = int(step.get("resource", int(ResourceKind.Kind.INGREDIENT))) as ResourceKind.Kind
+	var ability: CardAbility = step.get("ability") as CardAbility
+	var low: int = int(step.get("min", 1))
+	var high: int = int(step["max"])
+	var plural: String = str(ResourceKind.PLURALS[kind])
+	var question: String = "How many %s? You have %d." % [plural, AmountPolicy.available(game, 0, kind)]
+	if low > 0:
+		question = "How many %s? At least %d; you have %d." % [plural, low, AmountPolicy.available(game, 0, kind)]
+	var effect: Callable = func(amount: int) -> String:
+		return AmountPolicy.preview(ability, kind, amount) if ability != null else "Use %d %s" % [amount, plural]
+	_close_amount_picker()
+	amount_picker = AmountPicker.make(str(step.get("title", "Choose X")), question, low, high, int(step["value"]), effect, true)
+	amount_picker.confirmed.connect(func(amount: int) -> void:
+		step["value"] = amount
+		_close_amount_picker()
+		_chain_advance()
 	)
-	column.add_child(cancel)
-	panel.set_meta(BattlePad.META_CANCEL, cancel)
-	PadFocus.register(panel)
+	amount_picker.cancelled.connect(func() -> void:
+		_close_amount_picker()
+		_cancel_chain()
+	)
+	prompt_layer().add_child(amount_picker)
+
+
+func _close_amount_picker() -> void:
+	if amount_picker != null and is_instance_valid(amount_picker):
+		amount_picker.queue_free()
+	amount_picker = null
+
+
+## Backs out of a chain of choices whatever the mode (the pop-up of a first step opens before any target is asked for).
+func _cancel_chain() -> void:
+	_pending_item = null
+	_chain_reset()
+	_clear_selection_state()
+	mode = Mode.MAIN
+	Audio.sfx(&"ui_back")
+	_refresh_ui()
 
 
 ## Resources and Contract tokens sit on the table (BattleBoard Zone.RESOURCES and TOKENS). Your Iron, Red Tape and Contract glow when you can use one now.
@@ -1826,7 +1889,8 @@ func _begin_ability(card: CardInstance, index: int) -> void:
 			for kind: ResourceKind.Kind in cost.resource_kinds:
 				most = maxi(most, game.players[0].count_resource(kind))
 			if most > 1:
-				steps.append({"role": "x", "kind": "x", "max": mini(most, 12), "value": 1, "picked": [] as Array[int]})
+				steps.append({"role": "x", "kind": "x", "min": 1, "max": most, "value": 1, "picked": [] as Array[int],
+					"title": card.data.display_name, "resource": int(cost.resource_kinds[0]) if not cost.resource_kinds.is_empty() else int(ResourceKind.Kind.INGREDIENT), "ability": ability})
 		else:
 			var pick_step: Dictionary = _cost_pick_step(ctx, cost)
 			if not pick_step.is_empty():
@@ -2561,6 +2625,9 @@ func _show_choice() -> void:
 		return
 	var request: Dictionary = game.choice_requests[0]
 	var options: Array[int] = request["options"]
+	if str(request["kind"]) == "amount":
+		_show_amount_choice(request)
+		return
 	var labels: Array[String] = []
 	if request.has("labels"):
 		labels = request["labels"]
@@ -2582,8 +2649,30 @@ func _show_choice() -> void:
 	_choice_layer.add_child(panel)
 
 
+## Dec 3 (Part A2): "how many?" asked in the middle of an effect (a unit that uses any number of a resource came back from the
+## Refuse Pile or was put onto the field). The same pop-up as when the card is played, without Cancel: 0 declines.
+func _show_amount_choice(request: Dictionary) -> void:
+	var kind: ResourceKind.Kind = int(request.get("resource", 0)) as ResourceKind.Kind
+	var ctx: AbilityContext = request.get("ctx") as AbilityContext
+	var source: CardInstance = game.find_card(int(request.get("source", 0)))
+	var plural: String = str(ResourceKind.PLURALS[kind])
+	var effect: Callable = func(amount: int) -> String:
+		return AmountPolicy.preview(ctx.ability, kind, amount) if ctx != null and ctx.ability != null else "Use %d %s" % [amount, plural]
+	_choice_layer = CanvasLayer.new()
+	_choice_layer.name = "ChoiceLayer"
+	_choice_layer.layer = BattleHud.MODAL_LAYER
+	add_child(_choice_layer)
+	_close_amount_picker()
+	amount_picker = AmountPicker.make(source.data.display_name if source != null else "How many?", "How many %s? You have %d." % [plural, int(request.get("max", 0))],
+		int(request.get("min", 0)), int(request.get("max", 0)), int(request.get("max", 0)), effect, false)
+	amount_picker.confirmed.connect(_answer_choice)
+	_choice_layer.add_child(amount_picker)
+
+
 func _close_choice() -> void:
 	if _choice_layer != null:
+		if amount_picker != null and is_instance_valid(amount_picker) and _choice_layer.is_ancestor_of(amount_picker):
+			amount_picker = null
 		_choice_layer.queue_free()
 		_choice_layer = null
 

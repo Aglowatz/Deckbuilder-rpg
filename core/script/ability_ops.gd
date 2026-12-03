@@ -13,7 +13,7 @@ const OP_NAMES: Array[String] = [
 	"reinstate", "reinstate_all", "reinstate_up_to", "reinstate_diff_paths", "reinstate_destroyed", "steal", "steal_all", "create", "create_x",
 	"copy_token", "copy_all_tokens", "morph_tokens", "shuffle_into", "shuffle_refuse_into_deck", "pump", "pump_kill", "buff", "kw_grant",
 	"set_def", "set_atk", "cant_block", "protect", "exhaust", "no_refresh", "attach", "add", "gain", "lose", "draw", "peek", "bury", "search",
-	"put_field", "use", "use_any", "set", "if", "may", "ifdid", "flip", "choose", "processing", "delay_start_next_turn",
+	"put_field", "use", "use_any", "use_all", "set", "if", "may", "ifdid", "flip", "choose", "processing", "delay_start_next_turn",
 	"stat", "kw", "flag", "selfstat", "cost_set", "cost_plus", "wheel", "reveal_hand",
 ]
 
@@ -272,14 +272,18 @@ static func execute(fx: CardAbility.Fx, ctx: AbilityContext) -> bool:
 				return false
 			return ResourceRules.use(state, ctx.controller, kind as ResourceKind.Kind, AbilityRunner.eval_int(fx.args[1], ctx) if fx.args.size() > 1 else 1)
 		"use_any":
-			var any_kind: int = ResourceKind.from_word(str(fx.args[0]))
-			if any_kind == ResourceKind.NONE:
+			return _use_any(fx, ctx)
+		"use_all":
+			# "Use all your Garbage": every one, no choice (what "use any number" did until Dec 3)
+			var all_kind: int = ResourceKind.from_word(str(fx.args[0]))
+			if all_kind == ResourceKind.NONE:
 				return false
-			var available: int = state.players[ctx.controller].count_resource(any_kind as ResourceKind.Kind)
+			var available: int = AmountPolicy.available(state, ctx.controller, all_kind as ResourceKind.Kind)
 			ctx.vars["used"] = available
 			if available <= 0:
 				return false
-			return ResourceRules.use(state, ctx.controller, any_kind as ResourceKind.Kind, available)
+			_announce_amount(ctx, all_kind as ResourceKind.Kind, available)
+			return ResourceRules.use(state, ctx.controller, all_kind as ResourceKind.Kind, available)
 		# ---- Control flow ---------------------------------------------------------------------
 		"set":
 			ctx.vars[str(fx.args[0])] = AbilityRunner.evaluate(fx.args[1], ctx)
@@ -623,6 +627,63 @@ static func _add_energy(fx: CardAbility.Fx, ctx: AbilityContext) -> bool:
 	if added > 0:
 		ctx.state.emit_event(GameEvent.Type.ENERGY_ADDED, ctx.controller, ctx.source_uid(), 0, added)
 	return added > 0
+
+
+## Dec 3 (Part A2): "use any number of Ingredients / Garbage": the controller chooses how many, from none to all they have.
+## The amount comes from, in this order: the answer to a waiting "how many?"; the amount picked when the card was played
+## (GameAction.amount, carried in the context); a question to a seat that chooses by hand (the card entered some other way:
+## Reinstated, put onto the field); `AmountPolicy.choose` for a seat that answers by itself (the AI, auto-play, the sim player).
+## `$used` is the amount for the effects that follow.
+static func _use_any(fx: CardAbility.Fx, ctx: AbilityContext) -> bool:
+	var state: GameState = ctx.state
+	var kind_value: int = ResourceKind.from_word(str(fx.args[0]))
+	if kind_value == ResourceKind.NONE:
+		return false
+	var kind: ResourceKind.Kind = kind_value as ResourceKind.Kind
+	var most: int = AmountPolicy.available(state, ctx.controller, kind)
+	var amount: int = 0
+	if ctx.data.has(AbilityRunner.AMOUNT_ANSWER):
+		amount = int(ctx.data[AbilityRunner.AMOUNT_ANSWER])
+		ctx.data.erase(AbilityRunner.AMOUNT_ANSWER)
+	elif ctx.vars.has(AmountPolicy.CHOSEN):
+		amount = int(ctx.vars[AmountPolicy.CHOSEN])
+		ctx.vars.erase(AmountPolicy.CHOSEN)
+	elif most > 0 and _ask_amount(kind, most, ctx):
+		return false
+	else:
+		amount = AmountPolicy.choose(state, ctx, kind, most)
+	amount = clampi(amount, 0, most)
+	ctx.vars["used"] = amount
+	_announce_amount(ctx, kind, amount)
+	if amount <= 0:
+		return false
+	return ResourceRules.use(state, ctx.controller, kind, amount)
+
+
+## Asks a seat that chooses by hand "how many?" (0 to `most`). Returns true when it waits (use_any runs again with the answer).
+static func _ask_amount(kind: ResourceKind.Kind, most: int, ctx: AbilityContext) -> bool:
+	var state: GameState = ctx.state
+	if not state.wants_choice(ctx.controller) or state.defer_state_checks <= 0 or ctx.data.has(AbilityRunner.PEEK_WAIT):
+		return false
+	var options: Array[int] = []
+	var labels: Array[String] = []
+	for value: int in range(most + 1):
+		options.append(value)
+		labels.append("%d: %s" % [value, AmountPolicy.preview(ctx.ability, kind, value)])
+	var source: CardInstance = ctx.source
+	state.push_choice({
+		"kind": "amount", "player": ctx.controller, "options": options, "labels": labels, "source": source.uid if source != null else 0,
+		"prompt": "%s: how many %s?" % [source.data.display_name if source != null else "The effect", str(ResourceKind.PLURALS[kind])],
+		"ctx": ctx, "auto": AmountPolicy.choose(state, ctx, kind, most), "resource": int(kind), "min": 0, "max": most,
+	})
+	ctx.data[AbilityRunner.PEEK_WAIT] = true
+	ctx.data[AbilityRunner.WAIT_RETRY] = true
+	return true
+
+
+## The battle log's line for a chosen amount ("You used 3 Ingredients for Sir Loin: Deal 6 damage").
+static func _announce_amount(ctx: AbilityContext, kind: ResourceKind.Kind, amount: int) -> void:
+	ctx.state.emit_event(GameEvent.Type.AMOUNT_CHOSEN, ctx.controller, ctx.source_uid(), 0, amount, int(kind), AmountPolicy.preview(ctx.ability, kind, amount))
 
 
 ## "You may ...": the engine takes the option unless it would hurt its controller (destroying its own permanent).

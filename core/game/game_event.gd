@@ -65,6 +65,9 @@ enum Type {
 	CHOICE_MADE,
 	## Fable big pass Nov 23 (Signal Reader): `player` looked at the hand of seat `other` (amount = cards, detail = names joined by "|").
 	HAND_REVEALED,
+	## Dec 3 (Part A2): an amount was chosen for "use any number of ..." or "use X ..." (card = the source, amount = how many,
+	## value = the ResourceKind, detail = what it does: "Deal 6 damage").
+	AMOUNT_CHOSEN,
 }
 
 var sequence: int = 0

@@ -361,16 +361,19 @@ static func _args(run: Run, words: PackedStringArray, from: int) -> Dictionary:
 	var targets: Array[int] = []
 	var picks: Array[int] = []
 	var x: int = 0
+	var amount: int = -1
 	for index: int in range(from, words.size()):
 		var word: String = words[index]
 		if word.begins_with("x="):
 			x = int(word.substr(2))
+		elif word.begins_with("amount="):
+			amount = int(word.substr(7))  # Dec 3 (Part A2): the amount picked for "use any number of ..."
 		elif word.begins_with("picks="):
 			for name: String in word.substr(6).split(",", false):
 				picks.append(run.ref(name))
 		else:
 			targets.append(run.ref(word))
-	return {"targets": targets, "x": x, "picks": picks}
+	return {"targets": targets, "x": x, "picks": picks, "amount": amount}
 
 
 static func _activated_index(data: CardData, number: int, attach: bool = false) -> int:
@@ -530,7 +533,7 @@ static func step(run: Run, text: String) -> void:
 			if run.data.is_infrastructure():
 				ok = game.play_infrastructure(me, run.card.uid)
 			else:
-				ok = game.play_card(me, run.card.uid, first, [] as Array[int], rest, args["picks"] as Array[int])
+				ok = game.play_card(me, run.card.uid, first, [] as Array[int], rest, args["picks"] as Array[int], int(args["amount"]))
 			if words[0] == "noplay":
 				if ok:
 					run.fail("the card could be played, and the text says it cannot here")

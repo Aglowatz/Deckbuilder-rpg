@@ -738,6 +738,7 @@ func play_card(
 	activate_uids: Array[int] = [] as Array[int],
 	extra_targets: Array[int] = [] as Array[int],
 	picks: Array[int] = [] as Array[int],
+	amount: int = -1,
 ) -> bool:
 	var chosen_targets: Array[int] = []
 	if target != 0:
@@ -765,6 +766,9 @@ func play_card(
 	if not _pay(player_index, generic, pips, activate_uids, uid):
 		return false
 	var seed_ctx: AbilityContext = play_context(player_index, card, ability)
+	if amount >= 0:
+		# Dec 3 (Part A2): the amount the player picked for the card's "use any number of ..." travels to its enter ability
+		seed_ctx.vars[AmountPolicy.CHOSEN] = amount
 	if not extra.is_empty():
 		AbilityRunner.pay_costs(seed_ctx, extra, picks)
 	player.hand.erase(card)
@@ -1660,7 +1664,7 @@ func auto_choice_answer() -> int:
 					if not picked.is_empty() and options.has(picked[0]):
 						return picked[0]
 			return options[0]
-		"choose", "may":
+		"choose", "may", "amount":
 			return int(request.get("auto", options[0]))
 	return options[0]
 
@@ -1703,6 +1707,10 @@ func resolve_choice(player_index: int, answer: int) -> bool:
 		"may":
 			if ctx != null:
 				ctx.data[AbilityRunner.MAY_ANSWER] = answer
+			_run_rest(ctx, rest)
+		"amount":
+			if ctx != null:
+				ctx.data[AbilityRunner.AMOUNT_ANSWER] = answer
 			_run_rest(ctx, rest)
 	defer_state_checks -= 1
 	if defer_state_checks == 0:
@@ -2327,6 +2335,9 @@ func activate_ability(player_index: int, uid: int, ability_index: int, targets: 
 		if ref > 0:
 			card.targeted_this_turn.append(ref)
 	emit_event(GameEvent.Type.ABILITY_ACTIVATED, player_index, uid, targets[0] if not targets.is_empty() else 0, ability_index)
+	var x_spec: Dictionary = AmountPolicy.spec_of(ability)
+	if bool(x_spec.get("x", false)):
+		emit_event(GameEvent.Type.AMOUNT_CHOSEN, player_index, uid, 0, x, int(x_spec["kind"]), AmountPolicy.preview(ability, int(x_spec["kind"]) as ResourceKind.Kind, x))
 	AbilityRunner.resolve(ctx)
 	check_state()
 	return true
@@ -3019,7 +3030,7 @@ func apply_action(action: GameAction) -> bool:
 		GameAction.Type.PLAY_INFRASTRUCTURE:
 			return play_infrastructure(action.player, action.card_uid)
 		GameAction.Type.PLAY:
-			return play_card(action.player, action.card_uid, action.target, [] as Array[int], action.targets.slice(1) if action.targets.size() > 1 else ([] as Array[int]), action.picks)
+			return play_card(action.player, action.card_uid, action.target, [] as Array[int], action.targets.slice(1) if action.targets.size() > 1 else ([] as Array[int]), action.picks, action.amount)
 		GameAction.Type.ACTIVATE:
 			return activate(action.player, action.card_uid, action.effect_index, action.target)
 		GameAction.Type.ACTIVATE_ABILITY:

@@ -1,0 +1,4 @@
+{
+	"R-29": {"status": "fixed_code", "note": "Mount Trashmore: 'use any number of Garbage' always used all of them. Dec 3: the player chooses how many (0 to all) in a pop-up when the card is played; a seat that answers by itself usually takes all."},
+	"GB-13": {"status": "fixed_code", "note": "Sir Loin: 'use any number of Ingredients' always used all of them. Dec 3: the player chooses how many; a seat that answers by itself takes no more than kills its target and keeps back what a card it can still use this turn needs."}
+}

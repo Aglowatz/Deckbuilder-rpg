@@ -26,6 +26,8 @@ const WAIT_RETRY: String = "_wait_retry"
 const PICK_ANSWERS: String = "_pick_answers"
 const CHOOSE_ANSWER: String = "_choose_answer"
 const MAY_ANSWER: String = "_may_answer"
+## Dec 3 (Part A2): the answer to a waiting "how many?" (use any number of ...).
+const AMOUNT_ANSWER: String = "_amount_answer"
 
 
 ## Resolves an ability's effects (after costs were paid and targets chosen). Returns whether it ran.

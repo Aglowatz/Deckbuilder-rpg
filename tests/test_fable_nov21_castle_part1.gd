@@ -18,12 +18,16 @@ func test_the_prompt_layer_is_above_the_table_and_under_the_modals() -> void:
 
 func test_every_battle_prompt_is_built_in_the_prompt_layer() -> void:
 	var source: String = FileAccess.get_file_as_string("res://ui/battle/battle_screen.gd")
-	for panel_name: String in ["AbilityMenu", "XDialog", "PathChooser"]:
+	for panel_name: String in ["AbilityMenu", "PathChooser"]:
 		var at: int = source.find("name = \"%s\"" % panel_name)
 		assert_gt(at, 0, panel_name)
 		var after: String = source.substr(at, 400)
 		assert_true(after.contains("prompt_layer().add_child("), "%s goes into the prompt layer" % panel_name)
 		assert_false(after.contains("_overlay_layer.add_child(panel)"), "%s is not under the cards any more" % panel_name)
+	# Dec 3 (Part A2): the Choose-X box is the "how many?" pop-up (AmountPicker) now; it goes into the same layer
+	var x_at: int = source.find("func _show_x_dialog")
+	assert_gt(x_at, 0, "the X pop-up")
+	assert_true(source.substr(x_at, 2200).contains("prompt_layer().add_child(amount_picker)"), "the amount pop-up goes into the prompt layer")
 
 
 func test_a_prompt_stands_beside_its_card_and_on_the_screen() -> void:

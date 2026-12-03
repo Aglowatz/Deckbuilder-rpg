@@ -39,6 +39,7 @@ const GLOSSARY: Dictionary = {
 	"Peek": "Look at the top cards of your deck and put any of them on the bottom.",
 	"Bury": "The top cards of a deck go to its owner's Refuse Pile.",
 	"Processing": "A delayed effect: it resolves at the start of your turn after the listed number of your turns.",
+	"Any number": "You choose how many, from none to all you have: a pop-up asks when the card is played, and shows what each amount does. \"Use X\" works the same and needs at least one. A card that says \"use all your...\" takes every one, with no choice.",
 	"Buff": "+1/+1 permanently.",
 	"Overexert": "Exhaust, and this unit does not refresh next turn.",
 	"Eat Garbage": "A cost: pay 1 energy and use a Garbage. (The Raccoon makes the energy free.) Some cards also say \"lose N HP\" - that is a separate, written cost.",
@@ -111,11 +112,20 @@ static func entries_for(card: CardData) -> Array[Array]:
 			break
 		if GLOSSARY.has(word) and mentions(text, word):
 			result.append([word, str(GLOSSARY[word]), str(IconArt.WORD_IDS[word])])
+	# Dec 3 (Part A2): "use any number of ..." and "use X ..." explain the "how many?" choice
+	if result.size() < MAX_ENTRIES and chooses_amount(text):
+		result.append(["Any number", str(GLOSSARY["Any number"]), ""])
 	for kind: int in [ResourceKind.Kind.IRON, ResourceKind.Kind.RED_TAPE, ResourceKind.Kind.CONTRACT, ResourceKind.Kind.INGREDIENT, ResourceKind.Kind.GARBAGE]:
 		var kind_name: String = ResourceKind.display_name(kind)
 		if result.size() < MAX_ENTRIES and _prefix_word(text, kind_name, "#") != text:
 			result.append([kind_name, str(ResourceKind.DESCRIPTIONS[kind]), IconArt.resource_id(kind)])
 	return result
+
+
+## Dec 3 (Part A2): true when the text lets the player choose an amount ("use any number of Garbage", "use X Ingredients").
+static func chooses_amount(text: String) -> bool:
+	var low: String = text.to_lower()
+	return low.contains("any number of") or low.contains("any amount of") or text.contains("use X ")
 
 
 ## Card audit (Nov 29 night): true when rules text uses a glossary word, in any of the forms the cards write it in. The match was
