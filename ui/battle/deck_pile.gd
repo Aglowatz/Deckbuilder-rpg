@@ -123,9 +123,11 @@ func _show_top(card: CardInstance) -> void:
 	_top_holder.add_child(rim)
 	var view: CardView = CardView.create(card.data, CardView.Mode.FULL, true)
 	view.instance_uid = card.uid
-	view.scale = Vector2.ONE * (TOP_SIZE.x / CardView.SIZE.x)
-	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_top_holder.add_child(view)
+	CardView.fit(view, TOP_SIZE.x / CardView.SIZE.x)  # a card scales about its centre: `fit` puts its corner back on the holder's
+	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for child: Node in view.find_children("*", "Control", true, false):
+		(child as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_top_holder.mouse_entered.connect(func() -> void: top_hovered.emit(view))
 	_top_holder.mouse_exited.connect(func() -> void: top_unhovered.emit())
 

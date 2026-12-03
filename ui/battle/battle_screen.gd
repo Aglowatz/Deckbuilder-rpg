@@ -83,6 +83,15 @@ var pad: BattlePad
 
 func screenshot_prepare(args: Dictionary) -> void:
 	_screenshot_args = args
+	# Dec 3 sleeves: `--sleeve=flex` puts that card sleeve on the battle deck for the shot (its unlock flags are set for the shot only:
+	# shots never save)
+	if args.has("sleeve") and Sleeves.exists(str(args["sleeve"])):
+		Session.ensure_game()
+		for flag_name: String in Sleeves.unlock_flags(str(args["sleeve"])):
+			Session.flags[flag_name] = true
+		Session.sleeves_known.append(str(args["sleeve"]))
+		if Session.deck_box.active_deck() != null:
+			Session.deck_box.active_deck().sleeve = str(args["sleeve"])
 	# Fresh eyes round 2 (Oct 31): `--hand_style=classic|compact|fan` photographs a hand layout (BattleBoard.HAND_STYLES).
 	if BattleBoard.HAND_STYLES.has(str(args.get("hand_style", ""))):
 		BattleBoard.hand_style = str(args["hand_style"])
@@ -248,6 +257,11 @@ func _screenshot_scenario() -> void:
 		var res_kind: int = ResourceKind.from_word(part.get_slice(":", 0))
 		if res_kind != ResourceKind.NONE:
 			ResourceRules.create(game, 0, res_kind as ResourceKind.Kind, int(part.get_slice(":", 1)))
+	## Dec 3 sleeves: `--gear=dealers_visor` wears a piece of equipment for the shot (the Visor's face-up top card).
+	for id: String in str(_screenshot_args.get("gear", "")).split(",", false):
+		var piece: EquipmentData = load("res://data/equipment/zone/%s.tres" % id) as EquipmentData
+		if piece != null:
+			game.players[0].modifiers.add_source(piece)
 	if _screenshot_args.has("energy"):
 		for number: int in range(1, 12):
 			var infra: CardData = load("res://data/cards/INF-%02d.tres" % number) as CardData

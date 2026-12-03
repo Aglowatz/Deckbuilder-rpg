@@ -105,6 +105,21 @@ static func halls_cleared(flags: Dictionary) -> bool:
 	return bool(flags.get(str(DraftChallenges.won_flag(DraftArena.HALLS_ID)), false))
 
 
+## The flags that unlock `id` when they are all set (none for a sleeve that is open from the start). Screenshots and tests use it.
+static func unlock_flags(id: String) -> Array[String]:
+	var result: Array[String] = []
+	var entry: Dictionary = row(id)
+	match str(entry.get("unlock", START)):
+		ZONE:
+			result.append(str(ZoneCompletion.flag_name(str(entry["zone"]))))
+		ARENA:
+			for encounter: ArenaEncounter in ArenaDefs.in_tier(ArenaDefs.TIER_COUNT):
+				result.append(str(ArenaDefs.flag_name(encounter.id)))
+		HALLS:
+			result.append(str(DraftChallenges.won_flag(DraftArena.HALLS_ID)))
+	return result
+
+
 ## The sleeves the player may choose now, in the picker's order.
 static func unlocked(flags: Dictionary) -> Array[String]:
 	var result: Array[String] = []
