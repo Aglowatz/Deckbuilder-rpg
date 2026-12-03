@@ -1,0 +1,446 @@
+{
+	"active_deck": 0,
+	"cleared_dungeons": [
+		"The Forgotten Cave",
+		"The Raw Deal",
+		"The Test Kitchen",
+		"The House of Gains"
+	],
+	"completed_quests": [
+		"meet_the_merchants",
+		"first_deck_edit",
+		"storeroom_ghosts",
+		"some_assembly_required",
+		"buf_mend",
+		"main_gourmand",
+		"gain_power",
+		"main_beefcake"
+	],
+	"cosmetics": {
+		"cloak": "",
+		"cloak_dye": -1,
+		"dyes": [],
+		"hat": "",
+		"mirrored_cards": [],
+		"mirrored_unlocked": false,
+		"owned": [
+			"hat_bowler"
+		],
+		"version": 2
+	},
+	"counters": {
+		"bestiary_met:Corrupted Wanderers": 2.0,
+		"bestiary_won:Corrupted Wanderers": 2.0,
+		"duels_won": 2.0,
+		"gain_shakes_bought": 1,
+		"memories_recovered": 2,
+		"pick_wins:Brick Bronson": 1.0,
+		"pick_wins:Chef Fennel Gravois": 1.0
+	},
+	"deck": [
+		"BAS-G",
+		"BAS-G",
+		"BAS-G",
+		"BAS-G",
+		"BAS-G",
+		"BAS-G",
+		"BAS-G",
+		"BAS-G",
+		"BAS-G",
+		"BAS-G",
+		"BAS-G",
+		"BAS-G",
+		"BAS-G",
+		"BAS-G",
+		"BAS-G",
+		"BAS-G",
+		"BAS-G",
+		"BAS-G",
+		"BAS-G",
+		"C-02",
+		"C-02",
+		"C-02",
+		"C-03",
+		"C-03",
+		"C-03",
+		"C-04",
+		"C-04",
+		"C-05",
+		"C-05",
+		"C-14",
+		"C-14",
+		"C-16",
+		"G-01",
+		"G-01",
+		"G-01",
+		"G-06",
+		"G-06",
+		"G-06",
+		"G-08",
+		"G-08",
+		"G-12",
+		"G-12",
+		"G-23",
+		"G-23",
+		"G-34"
+	],
+	"decks": [
+		{
+			"cards": [
+				"BAS-G",
+				"BAS-G",
+				"BAS-G",
+				"BAS-G",
+				"BAS-G",
+				"BAS-G",
+				"BAS-G",
+				"BAS-G",
+				"BAS-G",
+				"BAS-G",
+				"BAS-G",
+				"BAS-G",
+				"BAS-G",
+				"BAS-G",
+				"BAS-G",
+				"BAS-G",
+				"BAS-G",
+				"BAS-G",
+				"BAS-G",
+				"C-02",
+				"C-02",
+				"C-02",
+				"C-03",
+				"C-03",
+				"C-03",
+				"C-04",
+				"C-04",
+				"C-05",
+				"C-05",
+				"C-14",
+				"C-14",
+				"C-16",
+				"G-01",
+				"G-01",
+				"G-01",
+				"G-06",
+				"G-06",
+				"G-06",
+				"G-08",
+				"G-08",
+				"G-12",
+				"G-12",
+				"G-23",
+				"G-23",
+				"G-34"
+			],
+			"cover": "",
+			"name": "Wanderer's Deck",
+			"slot": 0
+		}
+	],
+	"draft": {},
+	"dungeon_fog": {
+		"D-HOG": {
+			"all": false,
+			"entered": true,
+			"seen": [
+				0
+			]
+		},
+		"D-TTK": {
+			"all": false,
+			"entered": true,
+			"seen": [
+				0.0,
+				0.0
+			]
+		},
+		"D-TUT": {
+			"all": false,
+			"entered": true,
+			"seen": [
+				0.0
+			]
+		},
+		"S-GOUR": {
+			"all": false,
+			"entered": true,
+			"seen": [
+				0.0
+			]
+		}
+	},
+	"earned_cards": [
+		"G-27",
+		"G-33",
+		"B-32"
+	],
+	"equipment_slots": [
+		0,
+		1,
+		2,
+		3,
+		4
+	],
+	"equipped": [
+		"starter_blade"
+	],
+	"equipped_items": [],
+	"essence": {},
+	"feats": {
+		"unlocked": {
+			"chef_always_tastes": 1796031023,
+			"first_gate": 1796030983,
+			"hold_my_coat": 1796031094,
+			"leaves_in_your_hair": 1796030954,
+			"old_stone_cold_nights": 1796030955,
+			"one_perfect_word": 1796031016,
+			"right_up_to_my_door": 1796030963
+		},
+		"version": 1
+	},
+	"flags": {
+		"alchemist_announced": true,
+		"arena_announced": true,
+		"armory_unlocked": true,
+		"beefcake_zone_unlocked": true,
+		"buf_golem_mended": true,
+		"buf_mini_dungeon_cleared": true,
+		"cave_mouth_1_seen": true,
+		"elder_greeted": true,
+		"entered_beefcake": true,
+		"entered_gourmand": true,
+		"gain_wheel_powered": true,
+		"general_tier2_announced": true,
+		"gourmand_zone_unlocked": true,
+		"map_marker": 0,
+		"maren_met": true,
+		"maren_path_direction": true,
+		"maren_return_1": true,
+		"maren_return_2": true,
+		"maren_sent_to_alembic": true,
+		"memory_1": true,
+		"memory_2": true,
+		"own_path_gourmand": true,
+		"scene_seen_cave_mouth_1": true,
+		"side_unlocked_s_gour": true,
+		"tip_collection_deck": true,
+		"tip_map": true,
+		"title_seen_buffet": true,
+		"title_seen_dungeon_the_forgotten_cave": true,
+		"title_seen_dungeon_the_house_of_gains": true,
+		"title_seen_dungeon_the_raw_deal": true,
+		"title_seen_dungeon_the_test_kitchen": true,
+		"title_seen_gainlands": true,
+		"title_seen_town": true,
+		"trial_cleared": true,
+		"vendor_new_alchemist": true,
+		"vendor_new_arena": true,
+		"vendor_new_pack_vendor": true,
+		"vendor_new_zone_beefcake": true,
+		"vendor_new_zone_gourmand": true,
+		"wake_still_seen": true,
+		"zone_beefcake_completed": true,
+		"zone_gourmand_completed": true
+	},
+	"found_secrets": [],
+	"gold": 2765,
+	"gold_spent_total": 0,
+	"grandfathered_cards": [],
+	"intro_cleared": true,
+	"level": 8,
+	"map_fog": {
+		"beefcake": {
+			"data": "eJzt1jEKgDAUBUFz/0tbKEJIIhaR94uZE2y5xwEAAAAAAAAAAAAAAAAAAAB80W7pjl7rpGsebZAuuoxdNcpmXRXK5l35slVXumzdFS6rGvbWFS0TtrUrWCZMmDBhe8pyXcL2liW76ob9ttYn4JgCww==",
+			"h": 132,
+			"ox": -22.0,
+			"oz": -22.0,
+			"w": 153
+		},
+		"gourmand": {
+			"data": "eJzt1bENwCAQBEHov2knZAYS7mUjzRSwFz20BgAAAAAAwFf6UBqvmegvxfnowCwfHJjnYwOrfGhgnc8MFPd3+cTA5f19/nxAX//P/dvvt7x/+/t/+D8+bbUCww==",
+			"h": 94.0,
+			"ox": 2.0,
+			"oz": 2.0,
+			"w": 96.0
+		},
+		"start": {
+			"data": "eJxjYBiGgBEKcAijyzGiA9wycDksMoy4ZRjJkWHELcNIjgwjvWQY6SRDbf8AAO/BAeA=",
+			"h": 30.0,
+			"ox": -9.0,
+			"oz": -23.0,
+			"w": 26.0
+		},
+		"town": {
+			"data": "eJzt1skCwjAIRdHm/3/atTWhl9FoYP3oSRwo1yXWoCU/JkLYmeCClVAIRxMaoYl9CJtwHmEUKiY5JuxCBQENj8AIl8CMbxLwCEZBdU0Lof0k1QK7JzdI/JmQEJQlxBJhQUbMu+FROAF+KPSu8BIkoyJQ61xwfd2RxKL33uwgVsKtGx5ESQwS8wkVxAA5p/AnxHgOeoVawvzXO46wDvMCQrXl/CoBwsGEcY/SCPHbINp0fATKE0I/4JTPFwzcbzVCgakRLXwgCcC7kgV0dXV17V3ZIzB9lKe/kPJfq/nLwVyINFZCoLEmogxBCCIkIciQiRAjn3gQKogAo4kmmjAYpxAvwPAM6A==",
+			"h": 97,
+			"ox": -24.0,
+			"oz": -25.0,
+			"w": 99
+		}
+	},
+	"meta": {
+		"gold": 2765,
+		"level": 8,
+		"location": "Crosspath",
+		"name": "bot_gourmand_town_after_beefcake",
+		"playtime": 129.130688484851,
+		"saved_at": 1796031116,
+		"scene": "town"
+	},
+	"new_cards": [
+		"G-11",
+		"GR-04",
+		"G-27",
+		"G-33",
+		"B-03",
+		"B-32"
+	],
+	"owned": [
+		"C-02",
+		"C-02",
+		"C-02",
+		"C-03",
+		"C-03",
+		"C-03",
+		"C-04",
+		"C-04",
+		"C-05",
+		"C-05",
+		"C-14",
+		"C-14",
+		"C-16",
+		"G-01",
+		"G-01",
+		"G-01",
+		"G-06",
+		"G-06",
+		"G-06",
+		"G-08",
+		"G-08",
+		"G-12",
+		"G-12",
+		"G-23",
+		"G-23",
+		"G-34",
+		"G-11",
+		"GR-04",
+		"G-27",
+		"G-33",
+		"B-03",
+		"B-32"
+	],
+	"owned_equipment": [
+		"participation_trophy",
+		"starter_blade",
+		"doggy_bag",
+		"velvet_rope",
+		"elastic_waistband",
+		"kettlebell_locket",
+		"gotta_go_galoshes",
+		"glass_jaw_gauntlets"
+	],
+	"owned_items": [
+		{
+			"id": "energy_draught",
+			"uses_left": 1
+		},
+		{
+			"id": "reckless_tonic",
+			"uses_left": 1
+		},
+		{
+			"id": "healing_salve",
+			"uses_left": 1
+		}
+	],
+	"packs": {
+		"general_1": 3,
+		"gilded_beefcake": 1,
+		"gilded_gourmand": 1,
+		"path_beefcake": 3,
+		"path_gourmand": 4
+	},
+	"pending_equipment_choices": 0,
+	"playtime": 129.130688484851,
+	"postgame": false,
+	"primary": 2,
+	"quests": {
+		"active": [
+			"fragments",
+			"free_the_kingdom",
+			"main_necrocrat",
+			"main_refusemancer",
+			"alembic_cauldron"
+		],
+		"baselines": {
+			"alembic_cauldron|cards_crafted": 0.0,
+			"gain_power|gain_shakes_bought": 0,
+			"meet_the_merchants|cards_bought": 0.0,
+			"some_assembly_required|duels_won": 0.0
+		},
+		"completed": [
+			"meet_the_merchants",
+			"first_deck_edit",
+			"storeroom_ghosts",
+			"some_assembly_required",
+			"buf_mend",
+			"main_gourmand",
+			"gain_power",
+			"main_beefcake"
+		],
+		"milestones_paid": [
+			"main_gourmand#0",
+			"main_gourmand#2",
+			"main_beefcake#0",
+			"main_beefcake#2"
+		],
+		"progress_seen": {
+			"alembic_cauldron": 0,
+			"buf_mend": 1.0,
+			"first_deck_edit": 0.0,
+			"fragments": 4,
+			"free_the_kingdom": 2,
+			"gain_power": 2,
+			"main_beefcake": 4,
+			"main_gourmand": 4.0,
+			"main_necrocrat": 0,
+			"main_refusemancer": 0,
+			"meet_the_merchants": 0.0,
+			"some_assembly_required": 0.0,
+			"storeroom_ghosts": 0.0
+		},
+		"tracked": "fragments",
+		"version": 4
+	},
+	"save_format": 3,
+	"seen_cards": [],
+	"seen_triggers": [],
+	"spent_item_slots": {},
+	"talk_heard": {
+		"town:elder": {
+			"lines": [],
+			"stamp": 0
+		},
+		"town:guard": {
+			"lines": [],
+			"stamp": 0
+		},
+		"town:npc_beefcake": {
+			"lines": [],
+			"stamp": 2
+		},
+		"town:npc_gourmand": {
+			"lines": [],
+			"stamp": 0
+		},
+		"town:rescuer": {
+			"lines": [],
+			"stamp": 2
+		}
+	},
+	"vendor_discount_percent": 0,
+	"version": 1,
+	"xp": 1245,
+	"zone_log": []
+}

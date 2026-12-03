@@ -30,8 +30,13 @@ func _initialize() -> void:
 			_args[parts[0]] = parts[1] if parts.size() > 1 else "true"
 	_seconds = float(_args.get("seconds", 6.0))
 	_warm = float(_args.get("warm", 3.0))
-	root.size = Vector2i(1600, 900)
-	DisplayServer.window_set_size(Vector2i(1600, 900))
+	# Dec 3 (Part C.6): `--res=1920x1080` measures at another window size (the budgets are for 1600x900)
+	var window: Vector2i = Vector2i(1600, 900)
+	var wanted: PackedStringArray = str(_args.get("res", "")).split("x", false)
+	if wanted.size() == 2:
+		window = Vector2i(int(wanted[0]), int(wanted[1]))
+	root.size = window
+	DisplayServer.window_set_size(window)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = 0
 

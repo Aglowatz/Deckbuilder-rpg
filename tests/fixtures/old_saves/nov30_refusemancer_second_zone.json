@@ -1,0 +1,470 @@
+{
+	"active_deck": 0,
+	"cleared_dungeons": [
+		"The Forgotten Cave",
+		"The Trash Panda Throne",
+		"The Rotheart",
+		"The House of Gains"
+	],
+	"completed_quests": [
+		"meet_the_merchants",
+		"first_deck_edit",
+		"storeroom_ghosts",
+		"some_assembly_required",
+		"heap_dam",
+		"main_refusemancer",
+		"gain_power",
+		"main_beefcake"
+	],
+	"cosmetics": {
+		"cloak": "",
+		"cloak_dye": -1,
+		"dyes": [],
+		"hat": "",
+		"mirrored_cards": [],
+		"mirrored_unlocked": false,
+		"owned": [
+			"hat_bowler"
+		],
+		"version": 2
+	},
+	"counters": {
+		"bestiary_met:Corrupted Wanderers": 3,
+		"bestiary_won:Corrupted Wanderers": 3,
+		"duels_won": 3,
+		"gain_shakes_bought": 1.0,
+		"memories_recovered": 2.0,
+		"pick_wins:Brick Bronson": 1.0,
+		"pick_wins:Moss Mulligan": 1.0,
+		"pick_wins:Prudence Pallor": 1
+	},
+	"deck": [
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"C-02",
+		"C-02",
+		"C-02",
+		"C-03",
+		"C-03",
+		"C-03",
+		"C-06",
+		"C-06",
+		"C-09",
+		"C-09",
+		"C-11",
+		"C-11",
+		"C-17",
+		"R-02",
+		"R-02",
+		"R-05",
+		"R-06",
+		"R-06",
+		"R-06",
+		"R-08",
+		"R-08",
+		"R-08",
+		"R-14",
+		"R-22",
+		"R-22",
+		"R-34"
+	],
+	"decks": [
+		{
+			"cards": [
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"C-02",
+				"C-02",
+				"C-02",
+				"C-03",
+				"C-03",
+				"C-03",
+				"C-06",
+				"C-06",
+				"C-09",
+				"C-09",
+				"C-11",
+				"C-11",
+				"C-17",
+				"R-02",
+				"R-02",
+				"R-05",
+				"R-06",
+				"R-06",
+				"R-06",
+				"R-08",
+				"R-08",
+				"R-08",
+				"R-14",
+				"R-22",
+				"R-22",
+				"R-34"
+			],
+			"cover": "",
+			"name": "Wanderer's Deck",
+			"slot": 0
+		}
+	],
+	"draft": {},
+	"dungeon_fog": {
+		"D-HOG": {
+			"all": false,
+			"entered": true,
+			"seen": [
+				0.0
+			]
+		},
+		"D-ROT": {
+			"all": false,
+			"entered": true,
+			"seen": [
+				0.0,
+				0.0
+			]
+		},
+		"D-TUT": {
+			"all": false,
+			"entered": true,
+			"seen": [
+				0.0
+			]
+		},
+		"S-REF": {
+			"all": false,
+			"entered": true,
+			"seen": [
+				0.0
+			]
+		}
+	},
+	"earned_cards": [
+		"R-27",
+		"R-33",
+		"B-32"
+	],
+	"equipment_slots": [
+		0,
+		1,
+		2,
+		3,
+		4
+	],
+	"equipped": [
+		"starter_blade"
+	],
+	"equipped_items": [],
+	"essence": {},
+	"feats": {
+		"unlocked": {
+			"first_gate": 1796032044,
+			"hold_my_coat": 1796032158,
+			"leaves_in_your_hair": 1796032015,
+			"old_stone_cold_nights": 1796032016,
+			"right_up_to_my_door": 1796032023,
+			"the_twelfth_tree": 1796032088,
+			"we_sampled_it": 1796032080
+		},
+		"version": 1
+	},
+	"flags": {
+		"alchemist_announced": true,
+		"arena_announced": true,
+		"armory_unlocked": true,
+		"beefcake_zone_unlocked": true,
+		"cave_mouth_1_seen": true,
+		"cave_mouth_2_seen": true,
+		"elder_greeted": true,
+		"entered_beefcake": true,
+		"entered_necrocrat": true,
+		"entered_refusemancer": true,
+		"gain_wheel_powered": true,
+		"general_tier2_announced": true,
+		"heap_mini_dungeon_cleared": true,
+		"heap_smashed_dam": true,
+		"map_marker": 0.0,
+		"maren_met": true,
+		"maren_path_direction": true,
+		"maren_return_1": true,
+		"maren_return_2": true,
+		"maren_sent_to_alembic": true,
+		"memory_1": true,
+		"memory_2": true,
+		"necrocrat_zone_unlocked": true,
+		"own_path_refusemancer": true,
+		"refusemancer_zone_unlocked": true,
+		"scene_seen_cave_mouth_1": true,
+		"scene_seen_cave_mouth_2": true,
+		"side_unlocked_s_ref": true,
+		"tip_collection_deck": true,
+		"tip_map": true,
+		"title_seen_dna": true,
+		"title_seen_dump": true,
+		"title_seen_dungeon_the_forgotten_cave": true,
+		"title_seen_dungeon_the_house_of_gains": true,
+		"title_seen_dungeon_the_rotheart": true,
+		"title_seen_dungeon_the_trash_panda_throne": true,
+		"title_seen_gainlands": true,
+		"title_seen_town": true,
+		"trial_cleared": true,
+		"vendor_new_alchemist": true,
+		"vendor_new_arena": true,
+		"vendor_new_pack_vendor": true,
+		"vendor_new_zone_beefcake": true,
+		"vendor_new_zone_refusemancer": true,
+		"wake_still_seen": true,
+		"zone_beefcake_completed": true,
+		"zone_refusemancer_completed": true
+	},
+	"found_secrets": [],
+	"gold": 2965,
+	"gold_spent_total": 0,
+	"grandfathered_cards": [],
+	"intro_cleared": true,
+	"level": 8,
+	"map_fog": {
+		"beefcake": {
+			"data": "eJzt1jEKgDAUBUFz/0tbKEJIIhaR94uZE2y5xwEAAAAAAAAAAAAAAAAAAAB80W7pjl7rpGsebZAuuoxdNcpmXRXK5l35slVXumzdFS6rGvbWFS0TtrUrWCZMmDBhe8pyXcL2liW76ob9ttYn4JgCww==",
+			"h": 132.0,
+			"ox": -22.0,
+			"oz": -22.0,
+			"w": 153.0
+		},
+		"necrocrat": {
+			"data": "eJzt1MENgCAUBUHov2mPHhRM/Dxi4mwBc9zWJEmSJEmSflSPoGcpd6ndr8XgNfQtvIIewHV6CJfpmDyBi3RMnsIlmrxFfoCD9HuYvEn+5pEOHMsCdQ==",
+			"h": 72,
+			"ox": 0.0,
+			"oz": 0.0,
+			"w": 90
+		},
+		"refusemancer": {
+			"data": "eJzt1DEOgDAMBMHk/5+moSOJbHBhoZkHbHW6MQAAAAAAAAAAqDdvnwPvM/OhIJGOrBLJyDqRiuwSicg+EY8UNE6JaKRJ45yIRTT+2+iy05JGl/9If+EF3X0Cww==",
+			"h": 152.0,
+			"ox": 16.0,
+			"oz": 2.0,
+			"w": 68.0
+		},
+		"start": {
+			"data": "eJxjYBiGgBEKcAijyzGiA9wycDksMoy4ZRjJkWHELcNIjgwjvWQY6SRDbf8AAO/BAeA=",
+			"h": 30.0,
+			"ox": -9.0,
+			"oz": -23.0,
+			"w": 26.0
+		},
+		"town": {
+			"data": "eJzt2MsWxCAIA9CZ///p2Y8UEggc29o18apV+/h83OuLXn4zCiFN4MLGBCG8mmCEQ7QK7yOSwsAZOHGSw0ReQImCgBr9REnADKaRAcKqVsxTFNATtBELawucAQhGA0gNI1hxrAoWzHB+vEUiXHwMYaaTQ8AJYrAYsaSxqgphF1VW1H/2SsjvC4JI7u4l6QgTROoYXIKu8BAi8UhacoGwMUHM075E3IcbEEAntKNo2hcEEQt7HCBNhzls9BOIgD35SwKYHiAaXtWQlzVUIKY5CZB3MgNUF8shBgih8GhCKeBfrLcjtAL4D0RMRNVlAqusEIKuuGm4IzNrQozYgtK4EoTGNaEyHEFEeILI8AmJ0U8EwgQhMA5xiEMkjLcQP4yKDqI=",
+			"h": 97,
+			"ox": -24.0,
+			"oz": -25.0,
+			"w": 99
+		}
+	},
+	"meta": {
+		"gold": 2965,
+		"level": 8,
+		"location": "Crosspath",
+		"name": "bot_refusemancer_enter_necrocrat",
+		"playtime": 161.501833531988,
+		"saved_at": 1796032222,
+		"scene": "zone:necrocrat"
+	},
+	"new_cards": [
+		"R-34",
+		"R-27",
+		"R-33",
+		"B-20",
+		"B-32",
+		"N-23"
+	],
+	"owned": [
+		"C-02",
+		"C-02",
+		"C-02",
+		"C-03",
+		"C-03",
+		"C-03",
+		"C-06",
+		"C-06",
+		"C-09",
+		"C-09",
+		"C-11",
+		"C-11",
+		"C-17",
+		"R-02",
+		"R-02",
+		"R-05",
+		"R-06",
+		"R-06",
+		"R-06",
+		"R-08",
+		"R-08",
+		"R-08",
+		"R-14",
+		"R-22",
+		"R-22",
+		"R-34",
+		"R-34",
+		"R-27",
+		"R-33",
+		"B-20",
+		"B-32",
+		"N-23"
+	],
+	"owned_equipment": [
+		"participation_trophy",
+		"starter_blade",
+		"compost_boots",
+		"dumpster_gloves",
+		"mystery_stain_bib",
+		"raccoon_crown",
+		"kettlebell_locket",
+		"gotta_go_galoshes",
+		"glass_jaw_gauntlets"
+	],
+	"owned_items": [
+		{
+			"id": "vitality_charm",
+			"uses_left": 1
+		},
+		{
+			"id": "reckless_tonic",
+			"uses_left": 1
+		},
+		{
+			"id": "healing_salve",
+			"uses_left": 1
+		},
+		{
+			"id": "energy_draught",
+			"uses_left": 1
+		}
+	],
+	"packs": {
+		"general_1": 3,
+		"gilded_beefcake": 1,
+		"gilded_refusemancer": 1,
+		"path_beefcake": 3,
+		"path_necrocrat": 1,
+		"path_refusemancer": 4
+	},
+	"pending_equipment_choices": 0,
+	"playtime": 161.501833531988,
+	"postgame": false,
+	"primary": 3,
+	"quests": {
+		"active": [
+			"fragments",
+			"free_the_kingdom",
+			"main_necrocrat",
+			"main_gourmand",
+			"alembic_cauldron"
+		],
+		"baselines": {
+			"alembic_cauldron|cards_crafted": 0.0,
+			"gain_power|gain_shakes_bought": 0.0,
+			"meet_the_merchants|cards_bought": 0.0,
+			"some_assembly_required|duels_won": 0.0
+		},
+		"completed": [
+			"meet_the_merchants",
+			"first_deck_edit",
+			"storeroom_ghosts",
+			"some_assembly_required",
+			"heap_dam",
+			"main_refusemancer",
+			"gain_power",
+			"main_beefcake"
+		],
+		"milestones_paid": [
+			"main_refusemancer#0",
+			"main_refusemancer#2",
+			"main_beefcake#0",
+			"main_beefcake#2",
+			"main_necrocrat#0"
+		],
+		"progress_seen": {
+			"alembic_cauldron": 0,
+			"first_deck_edit": 0.0,
+			"fragments": 4,
+			"free_the_kingdom": 2,
+			"gain_power": 2.0,
+			"heap_dam": 1.0,
+			"main_beefcake": 4.0,
+			"main_gourmand": 0,
+			"main_necrocrat": 2,
+			"main_refusemancer": 4.0,
+			"meet_the_merchants": 0.0,
+			"some_assembly_required": 0.0,
+			"storeroom_ghosts": 0.0
+		},
+		"tracked": "main_necrocrat",
+		"version": 4
+	},
+	"save_format": 3,
+	"seen_cards": [],
+	"seen_triggers": [],
+	"spent_item_slots": {},
+	"talk_heard": {
+		"town:elder": {
+			"lines": [],
+			"stamp": 0
+		},
+		"town:guard": {
+			"lines": [],
+			"stamp": 0
+		},
+		"town:npc_beefcake": {
+			"lines": [],
+			"stamp": 2
+		},
+		"town:npc_necrocrat": {
+			"lines": [],
+			"stamp": 4
+		},
+		"town:npc_refusemancer": {
+			"lines": [],
+			"stamp": 0
+		},
+		"town:rescuer": {
+			"lines": [],
+			"stamp": 4
+		}
+	},
+	"vendor_discount_percent": 0,
+	"version": 1,
+	"xp": 1320,
+	"zone_log": []
+}

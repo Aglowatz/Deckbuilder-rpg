@@ -1,0 +1,672 @@
+{
+	"active_deck": 0,
+	"cleared_dungeons": [
+		"The Forgotten Cave",
+		"The House of Gains",
+		"The Waiting Room of Eternity",
+		"The Hall of Final Approvals",
+		"The Raw Deal",
+		"The Test Kitchen",
+		"The Trash Panda Throne",
+		"The Rotheart",
+		"Primm's Castle"
+	],
+	"completed_quests": [
+		"meet_the_merchants",
+		"first_deck_edit",
+		"storeroom_ghosts",
+		"some_assembly_required",
+		"gain_power",
+		"main_beefcake",
+		"dna_onboarding",
+		"main_necrocrat",
+		"buf_mend",
+		"main_gourmand",
+		"heap_dam",
+		"main_refusemancer",
+		"fragments",
+		"free_the_kingdom",
+		"under_the_capital",
+		"city_gathers"
+	],
+	"cosmetics": {
+		"cloak": "",
+		"cloak_dye": -1,
+		"dyes": [],
+		"hat": "",
+		"mirrored_cards": [],
+		"mirrored_unlocked": false,
+		"owned": [
+			"hat_bowler",
+			"cloak_patchwork",
+			"cloak_royal"
+		],
+		"version": 2
+	},
+	"counters": {
+		"bestiary_met:Corrupted Wanderers": 4.0,
+		"bestiary_won:Corrupted Wanderers": 4.0,
+		"dna_coffee_brewed": 1.0,
+		"dna_punched_in": 1.0,
+		"duels_won": 4.0,
+		"gain_shakes_bought": 1.0,
+		"memories_recovered": 4.0,
+		"pick_wins:Brick Bronson": 1.0,
+		"pick_wins:Chef Fennel Gravois": 1.0,
+		"pick_wins:Moss Mulligan": 1.0,
+		"pick_wins:Prudence Pallor": 1.0
+	},
+	"deck": [
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"B-03",
+		"B-03",
+		"B-05",
+		"B-05",
+		"B-05",
+		"B-09",
+		"B-09",
+		"B-12",
+		"B-12",
+		"B-21",
+		"B-24",
+		"B-35",
+		"C-02",
+		"C-02",
+		"C-02",
+		"C-04",
+		"C-04",
+		"C-06",
+		"C-06",
+		"C-08",
+		"C-08",
+		"C-11",
+		"C-11",
+		"C-13",
+		"C-13",
+		"C-16"
+	],
+	"decks": [
+		{
+			"cards": [
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"B-03",
+				"B-03",
+				"B-05",
+				"B-05",
+				"B-05",
+				"B-09",
+				"B-09",
+				"B-12",
+				"B-12",
+				"B-21",
+				"B-24",
+				"B-35",
+				"C-02",
+				"C-02",
+				"C-02",
+				"C-04",
+				"C-04",
+				"C-06",
+				"C-06",
+				"C-08",
+				"C-08",
+				"C-11",
+				"C-11",
+				"C-13",
+				"C-13",
+				"C-16"
+			],
+			"cover": "",
+			"name": "Wanderer's Deck",
+			"slot": 0
+		}
+	],
+	"draft": {},
+	"dungeon_fog": {
+		"D-HFA": {
+			"all": false,
+			"entered": true,
+			"seen": [
+				0.0
+			]
+		},
+		"D-HOG": {
+			"all": false,
+			"entered": true,
+			"seen": [
+				0.0,
+				0.0
+			]
+		},
+		"D-PC": {
+			"all": false,
+			"entered": true,
+			"seen": [
+				0
+			]
+		},
+		"D-ROT": {
+			"all": false,
+			"entered": true,
+			"seen": [
+				0.0
+			]
+		},
+		"D-TTK": {
+			"all": false,
+			"entered": true,
+			"seen": [
+				0.0
+			]
+		},
+		"D-TUT": {
+			"all": false,
+			"entered": true,
+			"seen": [
+				0.0
+			]
+		},
+		"S-GOUR": {
+			"all": false,
+			"entered": true,
+			"seen": [
+				0.0
+			]
+		},
+		"S-NECRO": {
+			"all": false,
+			"entered": true,
+			"seen": [
+				0.0
+			]
+		},
+		"S-REF": {
+			"all": false,
+			"entered": true,
+			"seen": [
+				0.0
+			]
+		}
+	},
+	"earned_cards": [
+		"B-32",
+		"N-30",
+		"N-29",
+		"G-27",
+		"G-33",
+		"R-27",
+		"R-33",
+		"P4-02"
+	],
+	"equipment_slots": [
+		0,
+		1,
+		2,
+		3,
+		4
+	],
+	"equipped": [
+		"starter_blade"
+	],
+	"equipped_items": [],
+	"essence": {},
+	"feats": {
+		"unlocked": {
+			"a_name": 1796030717,
+			"carry_them_gently": 1796030796,
+			"chef_always_tastes": 1796030633,
+			"first_gate": 1796030449,
+			"four_paths_one_kingdom": 1796030705,
+			"hold_my_coat": 1796030490,
+			"home": 1796030813,
+			"leaves_in_your_hair": 1796030419,
+			"number_4000212": 1796030561,
+			"old_stone_cold_nights": 1796030421,
+			"one_perfect_word": 1796030632,
+			"right_up_to_my_door": 1796030428,
+			"sorry_about_the_hats": 1796030772,
+			"take_a_number_mortimer": 1796030562,
+			"the_twelfth_tree": 1796030705,
+			"we_sampled_it": 1796030704
+		},
+		"version": 1
+	},
+	"flags": {
+		"alchemist_announced": true,
+		"arena_announced": true,
+		"arena_met": true,
+		"armory_unlocked": true,
+		"beefcake_zone_unlocked": true,
+		"buf_golem_mended": true,
+		"buf_mini_dungeon_cleared": true,
+		"cap_inside": true,
+		"cave_mouth_1_seen": true,
+		"cave_mouth_2_seen": true,
+		"cave_mouth_3_seen": true,
+		"cave_mouth_4_seen": true,
+		"dna_mini_dungeon_cleared": true,
+		"draft_arena_open": true,
+		"elder_greeted": true,
+		"elowen_seized": true,
+		"ending_seen": true,
+		"entered_beefcake": true,
+		"entered_gourmand": true,
+		"entered_necrocrat": true,
+		"entered_refusemancer": true,
+		"gain_wheel_powered": true,
+		"general_tier2_announced": true,
+		"gourmand_zone_unlocked": true,
+		"heap_mini_dungeon_cleared": true,
+		"heap_smashed_dam": true,
+		"isla_home": true,
+		"lab_quest_forest_arrived": true,
+		"lab_revealed": true,
+		"map_marker": 0,
+		"maren_capture_seen": true,
+		"maren_met": true,
+		"maren_path_direction": true,
+		"maren_return_1": true,
+		"maren_return_2": true,
+		"maren_return_3": true,
+		"maren_return_4": true,
+		"maren_sent_to_alembic": true,
+		"memory_1": true,
+		"memory_2": true,
+		"memory_3": true,
+		"memory_4": true,
+		"multi_path_notice_shown": true,
+		"necrocrat_zone_unlocked": true,
+		"own_path_beefcake": true,
+		"primm_defeated": true,
+		"prince_revealed": true,
+		"refusemancer_zone_unlocked": true,
+		"rescuer_named": true,
+		"rift_met_town": true,
+		"rift_station_forest": true,
+		"rip_forest_tip": true,
+		"rival_warned_necrocrat": true,
+		"royal_funeral_seen": true,
+		"scene_seen_cave_mouth_1": true,
+		"scene_seen_cave_mouth_2": true,
+		"scene_seen_cave_mouth_3": true,
+		"scene_seen_cave_mouth_4": true,
+		"scene_seen_isla_homecoming": true,
+		"scene_seen_maren_after_capture": true,
+		"scene_seen_pc_capture": true,
+		"scene_seen_royal_funeral": true,
+		"side_unlocked_s_gour": true,
+		"side_unlocked_s_necro": true,
+		"side_unlocked_s_ref": true,
+		"tip_collection_deck": true,
+		"tip_map": true,
+		"title_seen_buffet": true,
+		"title_seen_capital": true,
+		"title_seen_dna": true,
+		"title_seen_dump": true,
+		"title_seen_dungeon_primm's_castle": true,
+		"title_seen_dungeon_the_forgotten_cave": true,
+		"title_seen_dungeon_the_house_of_gains": true,
+		"title_seen_dungeon_the_raw_deal": true,
+		"title_seen_dungeon_the_trash_panda_throne": true,
+		"title_seen_dungeon_the_waiting_room_of_eternity": true,
+		"title_seen_gainlands": true,
+		"title_seen_start": true,
+		"title_seen_town": true,
+		"trial_cleared": true,
+		"vendor_new_alchemist": true,
+		"vendor_new_pack_vendor": true,
+		"vendor_new_zone_beefcake": true,
+		"vendor_new_zone_gourmand": true,
+		"vendor_new_zone_necrocrat": true,
+		"vendor_new_zone_refusemancer": true,
+		"wake_still_seen": true,
+		"zone_beefcake_completed": true,
+		"zone_final_completed": true,
+		"zone_gourmand_completed": true,
+		"zone_necrocrat_completed": true,
+		"zone_refusemancer_completed": true
+	},
+	"found_secrets": [],
+	"gold": 6570,
+	"gold_spent_total": 0,
+	"grandfathered_cards": [],
+	"intro_cleared": true,
+	"level": 12,
+	"map_fog": {
+		"beefcake": {
+			"data": "eJzt1jEKgDAUBUFz/0tbKEJIIhaR94uZE2y5xwEAAAAAAAAAAAAAAAAAAAB80W7pjl7rpGsebZAuuoxdNcpmXRXK5l35slVXumzdFS6rGvbWFS0TtrUrWCZMmDBhe8pyXcL2liW76ob9ttYn4JgCww==",
+			"h": 132.0,
+			"ox": -22.0,
+			"oz": -22.0,
+			"w": 153.0
+		},
+		"final": {
+			"data": "eJztmkEOwyAMBMn/P91rUVSEydpLysw5YlaOACO5tW+uAS2fkb4iwLpfk3HRryrTWP9rZd2PWvKHKqX3RyqV4A+VSu+P1Uruj4Xd3h/d/8HP8T8KENTLC1DhD23oDH/kQPtLf+BCyfHPX+hZ/tvC0zlF/n7p+Zwy/ULKE/3u54rdL+6/hAGK9Nr+WxagUK98f2kSVNu7CBY5AAAAAAAAAAAAAAAAAAAAvJstph52GPvYYO7FPvdjn3uyz33Z596OGPwb6U8Y/DT7x/r8APjx4/f53efP8X73/Wv3u/sve/9p77/t7w/7++uWoNreRbDIAQAAAAAAYJoPi+YIzw==",
+			"h": 157,
+			"ox": -8.0,
+			"oz": 0.0,
+			"w": 128
+		},
+		"gourmand": {
+			"data": "eJzt1bENwCAQBEHov2knZAYS7mUjzRSwFz20BgAAAAAAwFf6UBqvmegvxfnowCwfHJjnYwOrfGhgnc8MFPd3+cTA5f19/nxAX//P/dvvt7x/+/t/+D8+bbUCww==",
+			"h": 94.0,
+			"ox": 2.0,
+			"oz": 2.0,
+			"w": 96.0
+		},
+		"necrocrat": {
+			"data": "eJzt1MENgCAUBUHov2mPHhRM/Dxi4mwBc9zWJEmSJEmSflSPoGcpd6ndr8XgNfQtvIIewHV6CJfpmDyBi3RMnsIlmrxFfoCD9HuYvEn+5pEOHMsCdQ==",
+			"h": 72.0,
+			"ox": 0.0,
+			"oz": 0.0,
+			"w": 90.0
+		},
+		"refusemancer": {
+			"data": "eJzt1DEOgDAMBMHk/5+moSOJbHBhoZkHbHW6MQAAAAAAAAAAqDdvnwPvM/OhIJGOrBLJyDqRiuwSicg+EY8UNE6JaKRJ45yIRTT+2+iy05JGl/9If+EF3X0Cww==",
+			"h": 152.0,
+			"ox": 16.0,
+			"oz": 2.0,
+			"w": 68.0
+		},
+		"start": {
+			"data": "eJxjYBiGgBEKcAijyzGiA9wycDksMoy4ZRjJkWHELcNIjgwjvWQY6SRDJ/+QEdbUTAckp0QiUjy+XDIKRgF5AAAXeAKb",
+			"h": 62,
+			"ox": -9.0,
+			"oz": -23.0,
+			"w": 26
+		},
+		"town": {
+			"data": "eJzt2EEOwyAMRNFw/0t3VQm1CZn5NsiJYFd1zCNAq8BxnLdmtotuRm0Tm9jEEwgguMYrCCRYBhRWELqBBdkICCsIzQgJScQ4GyK+34/TVHAKEGFW+II/qnzBWxAmOAYV9BXkwtVOhwPRDZKxCCllCOrOzSSCMaFWzFmCTLQkQg1OIloKIScfTLQEQo8uICzD2YpliaMY0eeZYL11yoT+J/hXBA2rihlWFSNqGXxXmSNbYfwcWiTCf/r+s0aEXlbV6AICnxwcQlOihMLMn6gAIQKckAGDwAIjHIARUUE4Ys0huEAIU1CJ3Ic460JYqyCRLdzdOyQId3cnGUTfjTSPRBi26QB/155AYKDErXms9ypEgrGA2DO1iU28lqjw8y5BfAAtjhVa",
+			"h": 97,
+			"ox": -24.0,
+			"oz": -25.0,
+			"w": 99
+		}
+	},
+	"meta": {
+		"gold": 6570,
+		"level": 12,
+		"location": "Crosspath",
+		"name": "bot_beefcake_forest_postgame",
+		"playtime": 344.590693606029,
+		"saved_at": 1796030856,
+		"scene": "start"
+	},
+	"new_cards": [
+		"B-21",
+		"B-32",
+		"N-18",
+		"N-30",
+		"N-29",
+		"G-18",
+		"GR-04",
+		"G-27",
+		"G-33",
+		"R-16",
+		"R-27",
+		"R-33",
+		"P4-02"
+	],
+	"owned": [
+		"B-03",
+		"B-03",
+		"B-05",
+		"B-05",
+		"B-05",
+		"B-09",
+		"B-09",
+		"B-12",
+		"B-12",
+		"B-21",
+		"B-24",
+		"B-35",
+		"C-02",
+		"C-02",
+		"C-02",
+		"C-04",
+		"C-04",
+		"C-06",
+		"C-06",
+		"C-08",
+		"C-08",
+		"C-11",
+		"C-11",
+		"C-13",
+		"C-13",
+		"C-16",
+		"B-21",
+		"B-32",
+		"N-18",
+		"N-30",
+		"N-29",
+		"G-18",
+		"GR-04",
+		"G-27",
+		"G-33",
+		"R-16",
+		"R-27",
+		"R-33",
+		"P4-02"
+	],
+	"owned_equipment": [
+		"participation_trophy",
+		"starter_blade",
+		"kettlebell_locket",
+		"gotta_go_galoshes",
+		"glass_jaw_gauntlets",
+		"red_tape_dispenser",
+		"paper_plane_cape",
+		"overdue_library_book",
+		"doggy_bag",
+		"velvet_rope",
+		"elastic_waistband",
+		"compost_boots",
+		"dumpster_gloves",
+		"mystery_stain_bib",
+		"raccoon_crown"
+	],
+	"owned_items": [
+		{
+			"id": "reckless_tonic",
+			"uses_left": 1
+		},
+		{
+			"id": "healing_salve",
+			"uses_left": 2
+		},
+		{
+			"id": "energy_draught",
+			"uses_left": 2
+		},
+		{
+			"id": "vitality_charm",
+			"uses_left": 1
+		}
+	],
+	"packs": {
+		"general_1": 5,
+		"gilded_beefcake": 1,
+		"gilded_gourmand": 1,
+		"gilded_necrocrat": 1,
+		"gilded_refusemancer": 1,
+		"path_beefcake": 3,
+		"path_gourmand": 4,
+		"path_necrocrat": 3,
+		"path_refusemancer": 4,
+		"prismatic": 1
+	},
+	"pending_equipment_choices": 0,
+	"playtime": 344.590693606029,
+	"postgame": true,
+	"primary": 1,
+	"quests": {
+		"active": [
+			"alembic_cauldron",
+			"main_shuffle_house",
+			"arena_open_table",
+			"arena_two_of_a_kind",
+			"arena_high_rollers",
+			"arena_lost_in_the_halls",
+			"arena_spin_the_wheel",
+			"arena_dungeon_regular",
+			"under_the_forest",
+			"after_the_fall",
+			"arena_threes_company",
+			"arena_full_house",
+			"loose_ends",
+			"the_shattered_gallery"
+		],
+		"baselines": {
+			"alembic_cauldron|cards_crafted": 0.0,
+			"arena_dungeon_regular|draft_won_kind:dungeon": 0.0,
+			"arena_high_rollers|draft_won_kind:high": 0.0,
+			"arena_open_table|draft_finished:open": 0.0,
+			"dna_onboarding|dna_coffee_brewed": 0.0,
+			"dna_onboarding|dna_punched_in": 0.0,
+			"gain_power|gain_shakes_bought": 0.0,
+			"main_shuffle_house|draft_halls_played": 0.0,
+			"meet_the_merchants|cards_bought": 0.0,
+			"some_assembly_required|duels_won": 0.0
+		},
+		"completed": [
+			"meet_the_merchants",
+			"first_deck_edit",
+			"storeroom_ghosts",
+			"some_assembly_required",
+			"gain_power",
+			"main_beefcake",
+			"dna_onboarding",
+			"main_necrocrat",
+			"buf_mend",
+			"main_gourmand",
+			"heap_dam",
+			"main_refusemancer",
+			"fragments",
+			"free_the_kingdom",
+			"under_the_capital",
+			"city_gathers"
+		],
+		"milestones_paid": [
+			"main_beefcake#0",
+			"main_beefcake#2",
+			"main_necrocrat#0",
+			"main_necrocrat#2",
+			"main_gourmand#0",
+			"main_gourmand#2",
+			"main_refusemancer#0",
+			"main_refusemancer#2"
+		],
+		"progress_seen": {
+			"after_the_fall": 0,
+			"alembic_cauldron": 0,
+			"arena_dungeon_regular": 0,
+			"arena_full_house": 0,
+			"arena_high_rollers": 0,
+			"arena_lost_in_the_halls": 1,
+			"arena_open_table": 0,
+			"arena_spin_the_wheel": 0,
+			"arena_threes_company": 0,
+			"arena_two_of_a_kind": 0,
+			"buf_mend": 1.0,
+			"city_gathers": 2,
+			"dna_onboarding": 2.0,
+			"first_deck_edit": 0.0,
+			"fragments": 8.0,
+			"free_the_kingdom": 6,
+			"gain_power": 2.0,
+			"heap_dam": 1.0,
+			"loose_ends": 0,
+			"main_beefcake": 4.0,
+			"main_gourmand": 4.0,
+			"main_necrocrat": 4.0,
+			"main_refusemancer": 4.0,
+			"main_shuffle_house": 0,
+			"meet_the_merchants": 0.0,
+			"some_assembly_required": 0.0,
+			"storeroom_ghosts": 0.0,
+			"the_shattered_gallery": 0,
+			"under_the_capital": 3,
+			"under_the_forest": 2
+		},
+		"tracked": "under_the_forest",
+		"version": 4
+	},
+	"save_format": 3,
+	"seen_cards": [],
+	"seen_triggers": [],
+	"spent_item_slots": {},
+	"talk_heard": {
+		"final:old_hob": {
+			"lines": [],
+			"stamp": 9
+		},
+		"town:elder": {
+			"lines": [],
+			"stamp": 9
+		},
+		"town:guard": {
+			"lines": [],
+			"stamp": 9
+		},
+		"town:npc_beefcake": {
+			"lines": [],
+			"stamp": 0
+		},
+		"town:npc_gourmand": {
+			"lines": [],
+			"stamp": 4
+		},
+		"town:npc_necrocrat": {
+			"lines": [],
+			"stamp": 2
+		},
+		"town:npc_refusemancer": {
+			"lines": [],
+			"stamp": 6
+		},
+		"town:rescuer": {
+			"lines": [],
+			"stamp": 8
+		}
+	},
+	"vendor_discount_percent": 10,
+	"version": 1,
+	"xp": 3355,
+	"zone_log": []
+}
