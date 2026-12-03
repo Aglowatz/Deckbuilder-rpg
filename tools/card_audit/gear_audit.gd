@@ -4,7 +4,8 @@ extends RefCounted
 ## worn in a short scripted fight and checked against an expectation WRITTEN FROM ITS TEXT (`tools/card_audit/gear.json`):
 ##   - "start": what a real duel looks like when it begins with the piece worn, against the same duel without it
 ##       maxhp +2 | starthp +2 (HP over the maximum) | opening +1 (opening hand) | drawn1 +1 (extra cards drawn by the first main
-##       phase, the opening hand apart) | drawn2 +1 (extra cards at the start of the second turn) | hand1 +0 | refuse1 +1 |
+##       phase, the opening hand apart) | drawn2 +1 (extra cards at the start of the second turn; drawn3, drawn4) | seetop |
+##       hand1 +0 | refuse1 +1 |
 ##       maxhand +2 | res iron 2 | opphp -1 | heal 4 (from 10 HP under the maximum) | first | itemuses 2 | playcap 1
 ##   - "cases": steps and checks in the card audit's own language on its standard board, with the piece worn by "me"
 ##       (the `gear <id> ...` step; `= costcut me 1 card G-08` compares a card's generic cost with its printed one).
@@ -168,21 +169,42 @@ static func start_check(gear: Array[ModifierSource], line: String, seat: int) ->
 			return _want("extra cards in hand in the first main phase (the opening hand apart)", (mine.hand.size() - plain.hand.size()) - opening, _delta(words[1]))
 		"refuse1":
 			return _want("cards in the Refuse Pile in the first main phase", mine.refuse_pile.size() - plain.refuse_pile.size(), _delta(words[1]))
-		"drawn2":
+		"seetop":
+			# Dec 3 sleeves (the Dealer's Visor): I may look at the top card of my deck, it is the card I draw next, and nobody else may
+			if not with.sees_top_card(seat) or with.top_card_seen(seat) == null:
+				return "the wearer may not look at the top card of their deck"
+			if with.sees_top_card(1 - seat) or with.top_card_seen(1 - seat) != null:
+				return "the other player may look at the top card of their deck too"
+			if bare.sees_top_card(seat):
+				return "the top card can be seen without the piece"
+			var walker_top: CardAudit.Run = CardAudit.Run.new()
+			walker_top.game = with
+			walker_top.me = seat
+			walker_top.opp = 1 - seat
+			CardAudit._pass_turn(walker_top)
+			var seen: CardInstance = with.top_card_seen(seat)
+			CardAudit._pass_turn(walker_top)
+			if seen == null or not with.players[seat].hand.has(seen):
+				return "the card seen on top was not the card drawn next"
+			return "" if with.top_card_seen(seat) != seen else "the top card did not change after the draw"
+		"drawn2", "drawn3", "drawn4":
+			# the extra cards at the start of my 2nd (3rd, 4th) turn: pass to the opponent's turn before it, count, pass once more
+			var nth: int = int(words[0].trim_prefix("drawn"))
 			var took: Array[int] = []
 			for game: GameState in [with, bare]:
 				var run: CardAudit.Run = CardAudit.Run.new()
 				run.game = game
 				run.me = seat
 				run.opp = 1 - seat
-				CardAudit._pass_turn(run)
+				for _skip: int in range(2 * (nth - 1) - 1):
+					CardAudit._pass_turn(run)
 				var before: int = game.players[seat].deck.size() + game.players[seat].hand.size() + game.players[seat].refuse_pile.size()
 				var deck_before: int = game.players[seat].deck.size()
 				CardAudit._pass_turn(run)
 				took.append(deck_before - game.players[seat].deck.size())
 				if before != game.players[seat].deck.size() + game.players[seat].hand.size() + game.players[seat].refuse_pile.size():
 					return "cards went missing over the turn"
-			return _want("extra cards drawn at the start of the second turn", took[0] - took[1], _delta(words[1]))
+			return _want("extra cards drawn at the start of turn %d" % nth, took[0] - took[1], _delta(words[1]))
 		"res":
 			var kind: KIND = int(CardAudit.RES_WORDS[words[1]]) as KIND
 			return _want("%s at the start" % words[1], mine.count_resource(kind) - plain.count_resource(kind), int(words[2]))

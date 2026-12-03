@@ -1,5 +1,5 @@
 {
-	"_about": "Performance budgets (docs/perf/budgets.md). frame: per area and quality on the development PC (Ryzen 5 4500U iGPU, 1600x900, vsync off) - avg_ms and p99_ms (1% low as a frame time) are 1.3x / 1.4x the Oct 25 numbers, draw_calls 1.2x, vram_mb 1.15x, ram_mb 1.12x. structure: headless counts per area at Medium, 1.2x. Re-base after a deliberate change with tools/perf_run.sh + this file.",
+	"_about": "Performance budgets (docs/perf/budgets.md). frame: per area and quality on the development PC (Ryzen 5 4500U iGPU, 1600x900, vsync off) - avg_ms and p99_ms (1% low as a frame time) are 1.3x / 1.4x the Oct 25 numbers, draw_calls 1.2x, vram_mb 1.15x, ram_mb 1.12x. structure: headless counts per area at Medium, 1.2x. Re-base after a deliberate change with tools/perf_run.sh + this file. Dec 3 2026 (the owner's answer): the Medium draw-call budgets of crosspath, capital_out and capital_in were raised to that day's measured numbers (964, 716, 864), rounded up to the next ten: 970, 720, 870.",
 	"frame": {
 		"crosspath": {
 			"Low": {
@@ -12,7 +12,7 @@
 			"Medium": {
 				"avg_ms": 19.5,
 				"p99_ms": 25.3,
-				"draw_calls": 890,
+				"draw_calls": 970,
 				"vram_mb": 960,
 				"ram_mb": 1850
 			}
@@ -108,7 +108,7 @@
 			"Medium": {
 				"avg_ms": 18.2,
 				"p99_ms": 24.3,
-				"draw_calls": 690,
+				"draw_calls": 720,
 				"vram_mb": 870,
 				"ram_mb": 1740
 			}
@@ -124,7 +124,7 @@
 			"Medium": {
 				"avg_ms": 18.5,
 				"p99_ms": 25,
-				"draw_calls": 850,
+				"draw_calls": 870,
 				"vram_mb": 880,
 				"ram_mb": 1770
 			}

@@ -292,6 +292,10 @@ func _build_side_panel() -> void:
 			pile.setup(index)
 			pile.position = DECK_PILE_POSITIONS[index]
 			_deck_piles.append(pile)
+			if index == 0:
+				# Dec 3 sleeves (Part 0, the Dealer's Visor): the human's pile shows its top card face up while the piece is worn
+				pile.top_hovered.connect(func(view: CardView) -> void: show_preview(view, "The top card of your deck (Dealer's Visor)."))
+				pile.top_unhovered.connect(hide_preview)
 			_counts.append(pile.count_label)
 			continue
 		var counter: PanelContainer = UIKit.panel(&"DarkPanel")
@@ -500,6 +504,8 @@ var _played_active: int = 0
 
 func refresh_all() -> void:
 	_refresh_pool()
+	if not _deck_piles.is_empty() and _deck_piles[0]._game != game:
+		_deck_piles[0].watch(game)
 	for index: int in range(2):
 		var player: PlayerState = game.players[index]
 		_portraits[index].set_hp(player.hp, false)

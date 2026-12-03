@@ -6,12 +6,14 @@
 
 [sub_resource type="Resource" id="Resource_3vt6c"]
 script = ExtResource("1_fy2gw")
-value = 2
+kind = 70
+value = 1
+value2 = 3
 
 [resource]
 script = ExtResource("3_rp42j")
 id = "fair_play_badge"
-description = "Max HP +2."
+description = "Draw an extra card on your third turn."
 flavor_text = "Awarded for shaking hands before the match. Polished by people who lost it."
 tier = 1
 source = "Bertram's equipment stall, Crosspath"

@@ -7,9 +7,20 @@ const PILE_SIZE: Vector2 = Vector2(150, 150)
 const BASE_SIZE: Vector2 = Vector2(150, 76)
 const BACK_SIZE: Vector2 = Vector2(54, 81)
 
+## Dec 3 sleeves (Part 0, the Dealer's Visor): the face-up top card on the human's pile, a little bigger than the backs under it.
+const TOP_SIZE: Vector2 = Vector2(72, 108)
+
+## The pointer is on (or has left) the face-up top card: the HUD shows the card large, as for a card in hand.
+signal top_hovered(view: CardView)
+signal top_unhovered
+
 var player_index: int = 0
 var count_label: Label
 var _stack: Control
+## The battle whose deck this pile shows (`watch`); null = a pile that only counts.
+var _game: GameState
+var _top_holder: Control
+var _top_uid: int = -1
 
 
 ## True when the base art exists (the HUD then uses this instead of its plain counter chip).
@@ -53,6 +64,70 @@ func setup(index: int) -> void:
 	count_label.size = Vector2(PILE_SIZE.x, 28)
 	count_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(count_label)
+
+
+## Dec 3 sleeves (Part 0, the Dealer's Visor: "You can see the top card of your deck"): from now on the pile follows `game` and, while
+## its seat may look (`GameState.top_card_seen`), shows the top card of the deck face up on the pile. It is checked every frame and
+## redrawn only when the top card changes (a draw, a shuffle, a card put back on top). Only the human's pile is ever watched: the
+## opponent's top card is never shown, whatever it wears.
+func watch(game: GameState) -> void:
+	_game = game
+	_top_uid = -1
+	_show_top(null)
+	set_process(game != null)
+
+
+func _process(_delta: float) -> void:
+	refresh_top()
+
+
+## Redraws the face-up top card when it changed; true when it did.
+func refresh_top() -> bool:
+	if _game == null or player_index >= _game.players.size():
+		return false
+	var card: CardInstance = _game.top_card_seen(player_index)
+	var uid: int = card.uid if card != null else -1
+	if uid == _top_uid:
+		return false
+	_top_uid = uid
+	_show_top(card)
+	return true
+
+
+## The card shown face up on the pile (null when none is).
+func top_view() -> CardView:
+	if _top_holder == null or not is_instance_valid(_top_holder) or _top_holder.get_child_count() == 0:
+		return null
+	return _top_holder.get_child(_top_holder.get_child_count() - 1) as CardView
+
+
+func _show_top(card: CardInstance) -> void:
+	if _top_holder != null and is_instance_valid(_top_holder):
+		_top_holder.queue_free()
+		top_unhovered.emit()
+	_top_holder = null
+	if card == null or card.data == null:
+		return
+	_top_holder = Control.new()
+	_top_holder.name = "TopCard"
+	_top_holder.size = TOP_SIZE
+	_top_holder.position = Vector2((PILE_SIZE.x - TOP_SIZE.x) * 0.5, 4.0)
+	_top_holder.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(_top_holder)
+	move_child(_top_holder, _stack.get_index() + 1)
+	var rim: Panel = Panel.new()
+	rim.position = Vector2(-3, -3)
+	rim.size = TOP_SIZE + Vector2(6, 6)
+	rim.add_theme_stylebox_override("panel", UIStyle.box(Color(0, 0, 0, 0.35), UIStyle.GOLD, 2, 6, 0))
+	rim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_top_holder.add_child(rim)
+	var view: CardView = CardView.create(card.data, CardView.Mode.FULL, true)
+	view.instance_uid = card.uid
+	view.scale = Vector2.ONE * (TOP_SIZE.x / CardView.SIZE.x)
+	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_top_holder.add_child(view)
+	_top_holder.mouse_entered.connect(func() -> void: top_hovered.emit(view))
+	_top_holder.mouse_exited.connect(func() -> void: top_unhovered.emit())
 
 
 ## Where cards leave the deck / return to it, in the pile's parent coordinates.

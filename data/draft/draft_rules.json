@@ -56,7 +56,8 @@
 	"rival_equipment_only_at": {
 		"hover_boots": [
 			"high"
-		]
+		],
+		"dealers_visor": []
 	},
 	"_rival_equipment_only_at": "Pieces an OPPONENT may draft only at the kinds of challenge listed (the player's own offers are not touched). The owner, Nov 25: Hover Boots only for opponents at the High Rollers table (high) - never in a zone draft, Classic, the Draft of the Day, a Dungeon Draft, Mystery Mini or the Shuffled Halls.",
 	"banned_items": [],

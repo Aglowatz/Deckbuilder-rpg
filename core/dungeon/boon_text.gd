@@ -154,6 +154,11 @@ static func modifier_text(modifier: Modifier, enemy: bool = false) -> String:
 			return "the first Trap you set each turn is set twice"
 		Modifier.Kind.MAX_HP:
 			return "" if modifier.value == 0 else "%s max HP" % _signed(modifier.value)
+		# Dec 3 sleeves (Part 0): the Fair-Play Badge and the Dealer's Visor in words
+		Modifier.Kind.NTH_TURN_EXTRA_DRAW:
+			return "" if modifier.value == 0 else ("the enemy draws %d extra card%s on turn %d" if enemy else "draw %d extra card%s on your turn %d") % [modifier.value, "" if modifier.value == 1 else "s", maxi(1, modifier.value2)]
+		Modifier.Kind.SEE_TOP_CARD:
+			return "the enemy sees the top card of its deck" if enemy else "you can see the top card of your deck"
 		Modifier.Kind.STARTING_HP:
 			return "" if modifier.value == 0 else "%s HP at the start of each fight" % _signed(modifier.value)
 		Modifier.Kind.STAT_CHANGE:

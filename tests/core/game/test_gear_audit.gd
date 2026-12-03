@@ -66,8 +66,8 @@ func test_no_piece_promises_a_bigger_hand_than_the_ten_card_limit() -> void:
 		assert_false(piece.description.to_lower().contains("max hand size"), "%s: %s" % [piece.id, piece.description])
 		for modifier: Modifier in piece.modifiers:
 			assert_ne(int(modifier.kind), int(Modifier.Kind.MAX_HAND_SIZE), "%s carries a hand-size rule that can do nothing" % piece.id)
-	assert_eq(GearAudit.piece("dealers_visor").description, "Start every duel with 2 extra HP.")
-	assert_eq(GearAudit.piece("fair_play_badge").description, "Max HP +2.")
+	assert_eq(GearAudit.piece("dealers_visor").description, "You can see the top card of your deck.", "Dec 3 sleeves: the owner's new effect")
+	assert_eq(GearAudit.piece("fair_play_badge").description, "Draw an extra card on your third turn.")
 	assert_eq(PlayerProfile.DEFAULT_MAX_HAND_SIZE, GameState.MAX_HAND_CAP, "the reason: a hand starts at the limit")
 
 

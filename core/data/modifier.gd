@@ -203,6 +203,13 @@ enum Kind {
 	## the same number of cards always lose the same place, so a puzzle plays the same way every time. Added last so saved kinds keep
 	## their numbers.
 	HOUSE_PICK_DESTROY,
+	## Dec 3 sleeves (Part 0, the Fair-Play Badge): the owner draws `value` extra cards at the start of their own `value2`-th turn of a
+	## duel, once ("draw an extra card on your third turn"). See `GameState` (start of turn). Added last so saved kinds keep their numbers.
+	NTH_TURN_EXTRA_DRAW,
+	## Dec 3 sleeves (Part 0, the Dealer's Visor): presence means the owner may look at the top card of their own deck at any time
+	## (`GameState.sees_top_card`, `GameState.top_card_seen`; the battle screen shows it face up beside the draw pile). It changes no
+	## rule of the game, only what the owner knows. Added last so saved kinds keep their numbers.
+	SEE_TOP_CARD,
 }
 
 ## `color` value meaning "matches every card".

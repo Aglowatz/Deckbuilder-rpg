@@ -731,6 +731,24 @@ func can_play_card(player_index: int, uid: int, targets: Array[int] = [] as Arra
 ## Plays a card from hand. `target` is the first chosen target (a Targets ref); `extra_targets` are the rest, in declaration
 ## order (the last declaration may take several). `picks` choose the cards destroyed or used for additional costs, `x` the X of
 ## "use X Ingredients". `activate_uids` optionally names the exact infrastructure to exhaust; otherwise energy is paid automatically.
+## Dec 3 sleeves (Part 0, the Dealer's Visor): whether `player_index` may look at the top card of their own deck.
+func sees_top_card(player_index: int) -> bool:
+	return player_index >= 0 and player_index < players.size() and players[player_index].modifiers.has(Modifier.Kind.SEE_TOP_CARD)
+
+
+## The top card of `player_index`'s deck when they may look at it (`sees_top_card`); null otherwise, and with an empty deck.
+func top_card_seen(player_index: int) -> CardInstance:
+	if not sees_top_card(player_index):
+		return null
+	return top_of_deck(player_index)
+
+
+## The card `player_index` draws next (null with an empty deck). The draw takes it from the same end.
+func top_of_deck(player_index: int) -> CardInstance:
+	var pile: Array[CardInstance] = players[player_index].deck
+	return null if pile.is_empty() else pile.back()
+
+
 func play_card(
 	player_index: int,
 	uid: int,
@@ -1217,6 +1235,10 @@ func _begin_turn() -> void:
 		draws += 1 + maxi(0, player.modifiers.sum(Modifier.Kind.EXTRA_DRAWS))
 	if is_players_first_turn:
 		draws += maxi(0, player.modifiers.sum(Modifier.Kind.FIRST_TURN_EXTRA_DRAW))
+	# Dec 3 sleeves (Part 0, the Fair-Play Badge): extra cards on one named turn of the owner's own (their third), once
+	for modifier: Modifier in player.modifiers.modifiers:
+		if modifier.kind == Modifier.Kind.NTH_TURN_EXTRA_DRAW and player.turns_taken == maxi(1, modifier.value2):
+			draws += maxi(0, modifier.value)
 	# Fable Nov 21 (Part 4.3): a dungeon drawback takes cards from the first turn draw of the duel (the first turn that draws at all:
 	# the player who goes first draws nothing on turn 1, so the penalty waits for their second turn)
 	var penalty: int = player.modifiers.sum(Modifier.Kind.FIRST_DRAW_PENALTY) - player.draw_penalty_used

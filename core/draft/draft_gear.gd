@@ -60,8 +60,9 @@ static func ids() -> Array[String]:
 
 static func add_all(result: Dictionary) -> void:
 	# -- Two weak, early pieces (tier 1, Common): on Bertram's stall.
-	_add(result, "lucky_pack_wrapper", "Lucky Pack Wrapper", S.RELIC, R.COMMON, 1, "Start every duel with 1 extra HP. Gain 10% more XP from everything.", "",
-		"The pack it came off had nothing good in it. The wrapper has been apologising ever since.", [_mod(K.STARTING_HP, 1), _mod(K.XP_BONUS_PERCENT, 10)])
+	_add(result, "lucky_pack_wrapper", "Lucky Pack Wrapper", S.RELIC, R.COMMON, 1, "Max HP +1. Gain 10% more XP from everything.", "",
+		# Dec 3 sleeves (Part 0.5): its HP half was "Start every duel with 1 extra HP" (nothing inside a dungeon)
+		"The pack it came off had nothing good in it. The wrapper has been apologising ever since.", [_mod(K.MAX_HP, 1), _mod(K.XP_BONUS_PERCENT, 10)])
 	_add(result, "card_sleeve_gauntlets", "Card-Sleeve Gauntlets", S.WEAPON, R.COMMON, 1, "When a duel starts, deal 2 damage to the opponent.", "",
 		"Double-sleeved, for protection. Yours, not theirs.", [_eff(K.START_OF_DUEL_EFFECT, O.DEAL_DAMAGE, 2, G.OPPONENT)])
 	# -- The introduction's prize (tier 2, Uncommon).
@@ -89,9 +90,10 @@ static func add_all(result: Dictionary) -> void:
 	# Helms.
 	_add(result, "thinking_cap", "Thinking Cap", S.HELM, R.COMMON, 1, "You draw an extra card on your first turn.", "",
 		"The tassel swings toward the right answer. Usually.", [_mod(K.FIRST_TURN_EXTRA_DRAW, 1)])
-	_add(result, "dealers_visor", "Dealer's Visor", S.HELM, R.COMMON, 1, "Start every duel with 2 extra HP.", "",
-		# Dec 3 (the equipment audit): it also said "Max hand size +2", which did nothing: every hand is already at the 10-card limit
-		"Everything looks greener under it. Mostly the table.", [_mod(K.STARTING_HP, 2)])
+	_add(result, "dealers_visor", "Dealer's Visor", S.HELM, R.COMMON, 1, "You can see the top card of your deck.", "",
+		# Dec 3 (the equipment audit): it said "Max hand size +2", which did nothing: every hand is already at the 10-card limit.
+		# Dec 3 sleeves (Part 0.3, the owner's answer): a new effect in place of its HP - the top card of your deck lies face up
+		"Everything looks greener under it. Mostly the table.", [_mod(K.SEE_TOP_CARD, 1)])
 	# Armor.
 	_add(result, "pathwork_waistcoat", "Pathwork Waistcoat", S.ARMOR, R.UNCOMMON, 2, "Start every duel with 1 Iron, 1 Red Tape, 1 Ingredient and 1 Garbage.", "",
 		"One panel for every Path, and a button for each time they agreed on something.", [_mod(K.STARTING_RESOURCES, 1, Modifier.ANY_COLOR, int(ResourceKind.Kind.IRON)),
@@ -100,16 +102,20 @@ static func add_all(result: Dictionary) -> void:
 	# Boots.
 	_add(result, "shuffle_slippers", "Shuffle Slippers", S.BOOTS, R.COMMON, 1, "When a duel starts, draw a card, then toss a card.", "",
 		"Fluffy, silent, and the pom-poms are suited.", [_eff(K.START_OF_DUEL_EFFECT, O.DRAW, 1, G.CONTROLLER), _eff(K.START_OF_DUEL_EFFECT, O.TOSS, 1, G.CONTROLLER)])
-	_add(result, "steady_sandals", "Steady Sandals", S.BOOTS, R.COMMON, 1, "Max HP +1. Start every duel with 2 extra HP.", "",
-		"Four straps, two buckles, zero surprises.", [_mod(K.MAX_HP, 1), _mod(K.STARTING_HP, 2)])
+	_add(result, "steady_sandals", "Steady Sandals", S.BOOTS, R.COMMON, 1, "Max HP +2. Restore 1 HP at the start of each duel.", "",
+		# Dec 3 sleeves (Part 0.5): it was "Max HP +1. Start every duel with 2 extra HP" (the second half gave nothing in a dungeon).
+		# The steady piece: a little more max HP and a little back before every fight, dungeon fights included.
+		"Four straps, two buckles, zero surprises.", [_mod(K.MAX_HP, 2), _eff(K.START_OF_DUEL_EFFECT, O.GAIN_HP, 1, G.CONTROLLER)])
 	# Relics.
-	_add(result, "lucky_dice", "Lucky Dice", S.RELIC, R.COMMON, 1, "Start every duel with 1 extra HP, and draw an extra card on your first turn.", "",
-		"Both sixes. Do not ask what is on the other sides.", [_mod(K.STARTING_HP, 1), _mod(K.FIRST_TURN_EXTRA_DRAW, 1)])
+	_add(result, "lucky_dice", "Lucky Dice", S.RELIC, R.COMMON, 1, "Max HP +1, and draw an extra card on your first turn.", "",
+		# Dec 3 sleeves (Part 0.5): its HP half was "Start every duel with 1 extra HP" (nothing inside a dungeon)
+		"Both sixes. Do not ask what is on the other sides.", [_mod(K.MAX_HP, 1), _mod(K.FIRST_TURN_EXTRA_DRAW, 1)])
 	_add(result, "pocket_hourglass", "Pocket Hourglass", S.RELIC, R.UNCOMMON, 2, "Your first card each turn costs 1 less.", "Max HP -3.",
 		"It saves you a moment every turn and keeps a little of you for itself.", [_mod(K.FIRST_CARD_COST_CHANGE, -1), _mod(K.MAX_HP, -3)])
-	_add(result, "fair_play_badge", "Fair-Play Badge", S.RELIC, R.COMMON, 1, "Max HP +2.", "",
-		# Dec 3 (the equipment audit): it also said "Max hand size +1", which did nothing: every hand is already at the 10-card limit
-		"Awarded for shaking hands before the match. Polished by people who lost it.", [_mod(K.MAX_HP, 2)])
+	_add(result, "fair_play_badge", "Fair-Play Badge", S.RELIC, R.COMMON, 1, "Draw an extra card on your third turn.", "",
+		# Dec 3 (the equipment audit): it said "Max hand size +1", which did nothing: every hand is already at the 10-card limit.
+		# Dec 3 sleeves (Part 0.3, the owner's answer): a new effect in place of its HP
+		"Awarded for shaking hands before the match. Polished by people who lost it.", [_mod(K.NTH_TURN_EXTRA_DRAW, 1, Modifier.ANY_COLOR, 3)])
 
 
 static func _add(result: Dictionary, id: String, title: String, slot: EquipmentData.Slot, rarity: EquipmentData.Rarity, tier: int, effect_text: String, drawback: String, flavor: String, modifiers: Array[Modifier]) -> void:

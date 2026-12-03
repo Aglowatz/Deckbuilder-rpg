@@ -123,11 +123,11 @@ func test_a_path_bound_piece_is_only_offered_to_its_path() -> void:
 func test_the_modest_pieces_do_what_they_say() -> void:
 	var expect: Dictionary = {
 		"practice_foil": [Modifier.Kind.FIRST_UNIT_STAT_CHANGE], "rolled_rulebook": [Modifier.Kind.FIRST_SPELL_COST_CHANGE], "tinkers_wrench": [Modifier.Kind.STAT_CHANGE],
-		"thinking_cap": [Modifier.Kind.FIRST_TURN_EXTRA_DRAW], "dealers_visor": [Modifier.Kind.STARTING_HP],  # Dec 3: its "Max hand size +2" did nothing (the 10-card limit) and is gone
+		"thinking_cap": [Modifier.Kind.FIRST_TURN_EXTRA_DRAW], "dealers_visor": [Modifier.Kind.SEE_TOP_CARD],  # Dec 3: its "Max hand size +2" did nothing (the 10-card limit) and is gone
 		"pathwork_waistcoat": [Modifier.Kind.STARTING_RESOURCES, Modifier.Kind.STARTING_RESOURCES, Modifier.Kind.STARTING_RESOURCES, Modifier.Kind.STARTING_RESOURCES],
-		"shuffle_slippers": [Modifier.Kind.START_OF_DUEL_EFFECT, Modifier.Kind.START_OF_DUEL_EFFECT], "steady_sandals": [Modifier.Kind.MAX_HP, Modifier.Kind.STARTING_HP],
-		"lucky_dice": [Modifier.Kind.STARTING_HP, Modifier.Kind.FIRST_TURN_EXTRA_DRAW], "pocket_hourglass": [Modifier.Kind.FIRST_CARD_COST_CHANGE, Modifier.Kind.MAX_HP],
-		"fair_play_badge": [Modifier.Kind.MAX_HP],
+		"shuffle_slippers": [Modifier.Kind.START_OF_DUEL_EFFECT, Modifier.Kind.START_OF_DUEL_EFFECT], "steady_sandals": [Modifier.Kind.MAX_HP, Modifier.Kind.START_OF_DUEL_EFFECT],
+		"lucky_dice": [Modifier.Kind.MAX_HP, Modifier.Kind.FIRST_TURN_EXTRA_DRAW], "pocket_hourglass": [Modifier.Kind.FIRST_CARD_COST_CHANGE, Modifier.Kind.MAX_HP],
+		"fair_play_badge": [Modifier.Kind.NTH_TURN_EXTRA_DRAW],
 	}
 	for id: Variant in expect.keys():
 		var piece: EquipmentData = content.equipment_piece(str(id))

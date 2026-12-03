@@ -33,8 +33,9 @@ const SOURCES: Dictionary = {
 
 static func add_all(result: Dictionary) -> void:
 	# -- Five weak early pieces (tier 1, common): small and cheap.
-	_add(result, "lucky_sock", "Lucky Sock", S.RELIC, R.COMMON, 1, "Start every duel with 2 extra HP.", "",
-		"Unwashed since the tutorial. That's what makes it lucky.", [_mod(K.STARTING_HP, 2)])
+	_add(result, "lucky_sock", "Lucky Sock", S.RELIC, R.COMMON, 1, "Max HP +2.", "",
+		# Dec 3 sleeves (Part 0.5): it was "Start every duel with 2 extra HP", which gave nothing inside a dungeon (HP is carried there)
+		"Unwashed since the tutorial. That's what makes it lucky.", [_mod(K.MAX_HP, 2)])
 	_add(result, "cardboard_cuirass", "Cardboard Cuirass", S.ARMOR, R.COMMON, 1, "Max HP +2.", "",
 		"Box-fresh armour. Literally. Do not get it wet.", [_mod(K.MAX_HP, 2)])
 	_add(result, "pointy_stick", "A Very Pointy Stick", S.WEAPON, R.COMMON, 1, "When a duel starts, deal 1 damage to the opponent.", "",
