@@ -88,6 +88,17 @@ func _check() -> void:
 		var p: Vector3 = icon.global_position
 		var holder: Node3D = icon.get_parent() as Node3D
 		var line: String = "sign_walkway: %s %s %s at (%.2f, %.2f, %.2f) lowest %.2f ground %.2f" % [label, verdict, _scene.get_path_to(holder), p.x, p.y, p.z, _lowest_point(holder if holder != null else icon), _ground_y(area, Vector3(p.x, 0.0, p.z))]
+		# Dec 3: the layout's own name of the sign, where the area keeps one (the D.N.A.'s `sign_spots`), so a finding can be traced
+		var spots: Variant = area.get("sign_spots")
+		if spots is Array:
+			var nearest: String = ""
+			var nearest_far: float = 0.6
+			for spot: Variant in spots as Array:
+				var far: float = (((spot as Dictionary)["pos"] as Vector3) - p).length()
+				if far < nearest_far:
+					nearest_far = far
+					nearest = str((spot as Dictionary)["key"])
+			line += " key %s" % (nearest if nearest != "" else "?")
 		if verdict == "walkway" or verdict == "floats":
 			problems += 1
 			print(line)

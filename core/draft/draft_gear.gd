@@ -89,8 +89,9 @@ static func add_all(result: Dictionary) -> void:
 	# Helms.
 	_add(result, "thinking_cap", "Thinking Cap", S.HELM, R.COMMON, 1, "You draw an extra card on your first turn.", "",
 		"The tassel swings toward the right answer. Usually.", [_mod(K.FIRST_TURN_EXTRA_DRAW, 1)])
-	_add(result, "dealers_visor", "Dealer's Visor", S.HELM, R.COMMON, 1, "Max hand size +2. Start every duel with 2 extra HP.", "",
-		"Everything looks greener under it. Mostly the table.", [_mod(K.MAX_HAND_SIZE, 2), _mod(K.STARTING_HP, 2)])
+	_add(result, "dealers_visor", "Dealer's Visor", S.HELM, R.COMMON, 1, "Start every duel with 2 extra HP.", "",
+		# Dec 3 (the equipment audit): it also said "Max hand size +2", which did nothing: every hand is already at the 10-card limit
+		"Everything looks greener under it. Mostly the table.", [_mod(K.STARTING_HP, 2)])
 	# Armor.
 	_add(result, "pathwork_waistcoat", "Pathwork Waistcoat", S.ARMOR, R.UNCOMMON, 2, "Start every duel with 1 Iron, 1 Red Tape, 1 Ingredient and 1 Garbage.", "",
 		"One panel for every Path, and a button for each time they agreed on something.", [_mod(K.STARTING_RESOURCES, 1, Modifier.ANY_COLOR, int(ResourceKind.Kind.IRON)),
@@ -106,8 +107,9 @@ static func add_all(result: Dictionary) -> void:
 		"Both sixes. Do not ask what is on the other sides.", [_mod(K.STARTING_HP, 1), _mod(K.FIRST_TURN_EXTRA_DRAW, 1)])
 	_add(result, "pocket_hourglass", "Pocket Hourglass", S.RELIC, R.UNCOMMON, 2, "Your first card each turn costs 1 less.", "Max HP -3.",
 		"It saves you a moment every turn and keeps a little of you for itself.", [_mod(K.FIRST_CARD_COST_CHANGE, -1), _mod(K.MAX_HP, -3)])
-	_add(result, "fair_play_badge", "Fair-Play Badge", S.RELIC, R.COMMON, 1, "Max HP +2. Max hand size +1.", "",
-		"Awarded for shaking hands before the match. Polished by people who lost it.", [_mod(K.MAX_HP, 2), _mod(K.MAX_HAND_SIZE, 1)])
+	_add(result, "fair_play_badge", "Fair-Play Badge", S.RELIC, R.COMMON, 1, "Max HP +2.", "",
+		# Dec 3 (the equipment audit): it also said "Max hand size +1", which did nothing: every hand is already at the 10-card limit
+		"Awarded for shaking hands before the match. Polished by people who lost it.", [_mod(K.MAX_HP, 2)])
 
 
 static func _add(result: Dictionary, id: String, title: String, slot: EquipmentData.Slot, rarity: EquipmentData.Rarity, tier: int, effect_text: String, drawback: String, flavor: String, modifiers: Array[Modifier]) -> void:

@@ -775,7 +775,10 @@ func _furnish_executive() -> void:
 	_wall_lamp(Vector3(54.5, 0.0, 13.5), 2, Color(1.0, 0.85, 0.6))
 	_wall_lamp(Vector3(35.5, 0.0, 6.5), 3, Color(1.0, 0.85, 0.6))
 	_wall_lamp(Vector3(54.5, 0.0, 6.5), 1, Color(1.0, 0.85, 0.6))
-	_sign("sign.executive", Vector3(45.0, 1.8, 13.8), 180.0, "sign", 1.1)
+	# Dec 3 (Part D.1): the Executive Floor's sign hangs on the tall elevator wall beside the way up, facing the elevator bank. It
+	# was set in the middle of the corridor's mouth (no wall there), and the mount put it over a waist-high rail: the sign probe
+	# counted it as floating
+	_sign("sign.executive", Vector3(42.5, 2.6, 16.2), 0.0, "sign", 1.1)
 	_card("DNA-TREE-DEAD", cell_center(37, 3) + Vector3(0.2, 0, 0.2), 2.0, 0.4)
 	_card("DNA-TREE-DEAD", cell_center(53, 3) + Vector3(-0.2, 0, 0.2), 2.0, 0.4)
 	# The main dungeon: the foot of the Hall's stair on the north edge; the icon board stands beside it (no lettered plate over the spot).

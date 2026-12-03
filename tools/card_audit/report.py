@@ -75,6 +75,29 @@ def main():
         row = items[name]
         item_fail += 1 if row['fails'] else 0
         lines.append('| %s | %s | %s |' % (cell(row.get('name', name)), cell(row.get('text', '')) or 'the once-a-battle rule, with and without the Extra Pocket', 'pass' if not row['fails'] else '**FAILS**: ' + cell(row['fails'][0])))
+    # Dec 3 (Part B): the equipment and the encounter rules
+    gear = results.get('_gear', {})
+    gear_fail = 0
+    if gear:
+        lines += ['', '## Equipment', '', 'Every piece worn in a short scripted fight and checked against the expectation written from its text (`tools/card_audit/gear.json`), in both seats. The last rows wear several pieces at once.', '',
+                  '| Piece | Slot | Its text | Result | Note |', '|---|---|---|---|---|']
+        words = {'fixed_code': '**fixed (code)**', 'fixed_text': '**fixed (text)**', 'decision': '**decision**', 'unclear': 'pass, text unclear'}
+        for name in sorted(gear, key=lambda n: (n.startswith('_'), gear[n].get('slot', ''), n)):
+            row = gear[name]
+            gear_fail += 1 if row['fails'] else 0
+            label = cell(row.get('name', name)) if not name.startswith('_stack') else 'Together: ' + ', '.join(str(g).replace('_', ' ') for g in row.get('gear', []))
+            result = '**FAILS**: ' + cell(row['fails'][0]) if row['fails'] else words.get(row.get('status', ''), 'pass')
+            lines.append('| %s | %s | %s | %s | %s |' % (label, row.get('slot', ''), cell(row.get('text', '') or row.get('name', '')), result, cell(row.get('note', ''))))
+    rules = results.get('_rules', {})
+    rule_fail = 0
+    if rules:
+        lines += ['', '## Encounter rules', '', 'Every rule of every "Before the fight" panel (`data/encounters/modifiers.json`), built by the game and checked against its own numbers with its owner as "me" (`tools/card_audit/rules_audit.gd`). "elsewhere" names the test that covers a kind with no probe here.', '',
+                  '| Fight | Rule | Side | Its text | Result |', '|---|---|---|---|---|']
+        for name in rules:
+            row = rules[name]
+            rule_fail += 1 if row['fails'] else 0
+            result = '**FAILS**: ' + cell(row['fails'][0]) if row['fails'] else ('holds' if row.get('probed') else 'elsewhere: ' + cell(row.get('covered', '')))
+            lines.append('| %s | %s | %s | %s | %s |' % (cell(name.rsplit('#', 1)[0]), cell(row.get('name', '')), row.get('side', 'enemy'), cell(row.get('text', '')), result))
     text = load('_logs/card_audit/text_pass.json', {})
     if text is not None:
         lines += ['', '## The text pass', '', 'What `python tools/card_audit/text_pass.py` still reports after the wording fixes (nothing here is a rules problem).', '', '| ID | Card | Finding |', '|---|---|---|']
@@ -87,6 +110,7 @@ def main():
     print('  pass %d, pass with unclear text %d, fixed in code %d, fixed in text %d, decision %d, FAILING %d' % (counts['pass'], counts['unclear'], counts['fixed_code'], counts['fixed_text'], counts['decision'], counts['FAILING']))
     print('AI: played %d of %d cards on its own turn' % (ai_played, ai_tried))
     print('interactions: %d, failing %d; items: %d, failing %d' % (len(scenarios), scenario_fail, len(items), item_fail))
+    print('equipment: %d pieces and stacks, failing %d; encounter rules: %d (%d probed), failing %d' % (len(gear), gear_fail, len(rules), sum(1 for r in rules.values() if r.get('probed')), rule_fail))
 
 
 if __name__ == '__main__':

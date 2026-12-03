@@ -128,6 +128,64 @@ func _run() -> void:
 			print("  FAIL item rule %s" % str(rule_name))
 			for line: String in rule_lines:
 				print("    %s" % line)
+	# the equipment (Dec 3, Part B): every piece against the expectation written from its text, ids "E-<id>" for --only
+	var gear_rows: Dictionary = {}
+	var gear_expected: Dictionary = GearAudit.expected()
+	var gear_ids: Array = GearAudit.pieces().keys()
+	for stack: Variant in gear_expected.keys():
+		if str(stack).begins_with("_stack"):
+			gear_ids.append(stack)
+	for gear_id: Variant in gear_ids:
+		if only != null and only.search("E-" + str(gear_id)) == null:
+			continue
+		print("AUDIT gear %s" % str(gear_id))
+		var worn: EquipmentData = GearAudit.piece(str(gear_id))
+		var gear_lines: Array[String] = []
+		var gear_entry: Dictionary = gear_expected.get(str(gear_id), {}) as Dictionary
+		if not gear_expected.has(str(gear_id)):
+			gear_lines.append("no expectation written for this piece")
+		else:
+			for seat: Variant in seats:
+				for line: String in GearAudit.run_entry(str(gear_id), gear_entry, int(seat)):
+					gear_lines.append("seat %d: %s" % [int(seat), line])
+		gear_rows[str(gear_id)] = {"name": worn.source_name if worn != null else str(gear_entry.get("about", gear_id)), "text": worn.description if worn != null else "",
+			"slot": EquipmentData.slot_name(worn.slot) if worn != null else "", "fails": gear_lines, "status": str(gear_entry.get("status", "")), "note": str(gear_entry.get("note", "")),
+			"gear": gear_entry.get("gear", [])}
+		if not gear_lines.is_empty():
+			scenario_failed += 1
+			print("  FAIL gear %s" % str(gear_id))
+			for line: String in gear_lines:
+				print("    %s" % line)
+	results["_gear"] = gear_rows
+	# the encounter rules (Dec 3, Part B.2): every rule of every "Before the fight" panel, ids "R-<key>#<n>" for --only
+	var rule_rows: Dictionary = {}
+	var rules_probed: int = 0
+	for found: Dictionary in RulesAudit.all_specs():
+		var rule_id: String = "%s#%d" % [str(found["key"]), int(found["index"]) + 1]
+		if only != null and only.search("R-" + rule_id) == null:
+			continue
+		var spec: Dictionary = found["spec"] as Dictionary
+		print("AUDIT rule %s" % rule_id)
+		var rule_lines: Array[String] = []
+		var probed: bool = false
+		var covered: String = ""
+		for seat: Variant in seats:
+			var outcome: Dictionary = RulesAudit.run_rule(str(found["key"]), spec, int(seat))
+			probed = bool(outcome["probed"])
+			covered = str(outcome["covered"])
+			for line: Variant in outcome["fails"] as Array:
+				rule_lines.append("seat %d: %s" % [int(seat), str(line)])
+		rules_probed += 1 if probed else 0
+		rule_rows[rule_id] = {"name": str(spec.get("name", "")), "text": str(spec.get("text", "")), "kind": str(spec.get("kind", "")), "side": str(spec.get("side", "enemy")),
+			"probed": probed, "covered": covered, "fails": rule_lines}
+		if not rule_lines.is_empty():
+			scenario_failed += 1
+			print("  FAIL rule %s (%s, %s)" % [rule_id, str(spec.get("name", "")), str(spec.get("kind", ""))])
+			for line: String in rule_lines:
+				print("    %s" % line)
+	results["_rules"] = rule_rows
+	print("card_audit: %d encounter rules, %d probed" % [rule_rows.size(), rules_probed])
+	print("card_audit: %d pieces of equipment and stacks" % gear_rows.size())
 	results["_items"] = item_rows
 	results["_interactions"] = scenario_rows
 	failed += scenario_failed

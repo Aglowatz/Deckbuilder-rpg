@@ -200,7 +200,7 @@ static func _add_resource_gear(result: Dictionary) -> void:
 	var knuckles: EquipmentData = _piece("iron_knuckles", "Iron Knuckles", EquipmentData.Slot.WEAPON, "Start every duel with 2 Iron.", [_mod(K.STARTING_RESOURCES, 2, Modifier.ANY_COLOR, int(ResourceKind.Kind.IRON))], true)
 	knuckles.flavor_text = "Heavy enough to count as a gym membership."
 	_add(result, knuckles)
-	var apron: EquipmentData = _piece("pantry_apron", "Pantry Apron", EquipmentData.Slot.ARMOR, "Start every duel with 2 Ingredients, and whenever you create Ingredients, create 1 extra.", [_mod(K.STARTING_RESOURCES, 2, Modifier.ANY_COLOR, int(ResourceKind.Kind.INGREDIENT)), _mod(K.RESOURCE_BONUS, 1, Modifier.ANY_COLOR, int(ResourceKind.Kind.INGREDIENT))], true)
+	var apron: EquipmentData = _piece("pantry_apron", "Pantry Apron", EquipmentData.Slot.ARMOR, "Start every duel with 2 Ingredients, and whenever you create Ingredients, create 1 extra (so you start with 3).", [_mod(K.STARTING_RESOURCES, 2, Modifier.ANY_COLOR, int(ResourceKind.Kind.INGREDIENT)), _mod(K.RESOURCE_BONUS, 1, Modifier.ANY_COLOR, int(ResourceKind.Kind.INGREDIENT))], true)
 	apron.flavor_text = "Stained in every colour of dinner."
 	_add(result, apron)
 	var lid: EquipmentData = _piece("bin_lid", "Bin Lid Helm", EquipmentData.Slot.HELM, "Whenever you create Garbage, create 1 extra.", [_mod(K.RESOURCE_BONUS, 1, Modifier.ANY_COLOR, int(ResourceKind.Kind.GARBAGE))], true)

@@ -1026,7 +1026,9 @@ var elevator_walls: int = 0
 var lift_banks: Array[Node3D] = []
 ## Nov 18 evening (Part 1.6): the Waiting Room's hanging sign - its bracket arm's height, how far it reaches out from the wall, the sign's centre.
 const WAITING_SIGN_ARM_Y: float = 3.75
-const WAITING_SIGN_OUT: float = 0.6
+## Dec 3 (Part D.1): 0.25 m out from the wall on a short bracket (it hung 0.6 m out, far enough for the sign probe to find
+## nothing behind it and count it as floating)
+const WAITING_SIGN_OUT: float = 0.25
 const WAITING_SIGN_Y: float = 3.0
 
 

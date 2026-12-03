@@ -654,6 +654,17 @@ static func step(run: Run, text: String) -> void:
 			for index: int in range(2, words.size()):
 				listed.append(int(PATH_WORDS[words[index]]))
 			game.players[me].deck_paths = listed
+		"gear":
+			# Dec 3 (Part B): "gear earned_blade solid_plate": I wear these pieces of equipment for the rest of the fight
+			for index: int in range(1, words.size()):
+				var worn: ModifierSource = GearAudit.source(words[index])
+				if worn == null:
+					run.fail("no piece of equipment '%s'" % words[index])
+					return
+				var wearer: PlayerState = game.players[me]
+				wearer.modifiers.add_source(worn)
+				wearer.non_infrastructure_play_cap = wearer.modifiers.cap(Modifier.Kind.MAX_NON_INFRASTRUCTURE_PLAYS_PER_TURN)
+				wearer.item_uses_per_battle = maxi(1, 1 + wearer.modifiers.sum(Modifier.Kind.ITEM_USES_PER_BATTLE))
 		"mod":
 			# "mod me FIRST_CARD_COST_CHANGE -1": a rule on that player for the rest of the fight (an encounter's or an ally's)
 			if not Modifier.Kind.has(words[2]):
@@ -1070,6 +1081,19 @@ static func _check(run: Run, words: PackedStringArray) -> void:
 			var cost: int = game.generic_cost_for(payer, probe)
 			if cost != int(words[4]):
 				run.fail("a 1-cost %s costs %s %d, the text says %d" % [words[3], words[2], cost, int(words[4])])
+		"costcut":
+			# Dec 3 (Part B): "= costcut me 1 card G-08": that card's generic cost for that player is its printed one less 1
+			# (0 = unchanged). The card must have that much generic cost to cut, or the check proves nothing.
+			var cutter: int = run.player(words[2])
+			var cut_made: Dictionary = _make_data(run, words, 4)
+			var cut_data: CardData = cut_made["data"] as CardData
+			if cut_data != null:
+				var now_cost: int = game.generic_cost_for(cutter, cut_data)
+				var cut: int = int(words[3])
+				if cut > 0 and cut_data.generic_cost < cut:
+					run.fail("%s has %d generic cost: nothing to cut %d from" % [cut_data.id, cut_data.generic_cost, cut])
+				elif cut_data.generic_cost - now_cost != cut:
+					run.fail("%s costs %d generic (printed %d): %d less, the text says %d less" % [cut_data.id, now_cost, cut_data.generic_cost, cut_data.generic_cost - now_cost, cut])
 		"mycost":
 			# "= mycost 1": what the card under test costs in all (generic + pips) while in hand
 			var total: int = game.generic_cost_for(run.me, run.data, run.card) + game.pips_for(run.me, run.data, run.card).size()
