@@ -1,3 +1,163 @@
+# Dec 3 - your Nov 29 answers, tokens defined, "any number" with a picker, the audit extended to equipment and encounter rules, release readiness
+
+Brief: `docs/prompts/fable_dec03_day_v2.md` (tag `pre-dec03`). Shots: `docs/overnight_shots/dec03/`. Your decisions: `docs/overnight_inbox.md`, "Dec 3" (summarised at the end of this section).
+Start: the working tree held only the two briefs (committed); tagged `pre-dec03`. No Godot of yours was open at any point.
+**This run was on Fable 5.2**: the launch line was typed into an open session, which carried the brief out itself.
+Your save folder was hashed before and after every shot, probe, smoke, bot, test run and script: **unchanged every time (hash `34ec85dbcb1a` from the first check to the last; your `settings.cfg` too)**.
+
+**In one paragraph.** Your six answers are in. A token is now, everywhere, a unit token or a Contract and never a resource: three cards changed because of it (Waste Manager, Littering Citation, Something Out of Nothing) and nothing broke. "Use any number of..." is a real choice: a small pop-up asks how many before the card is played, shows what each amount does, and Cancel takes the card back; the AI chooses sensibly. The audit now covers **every piece of equipment (81, plus 11 stacks)** and **every rule of every "Before the fight" panel (182)**: the equipment had three wrong texts (two pieces promised a bigger hand than the 10-card limit allows), the encounter rules had none. For the release: saves from four earlier builds load and play on, every option survives a save, a first launch with an empty folder reaches the title, the licences are listed and now ship with the build, and two icon authors who were missing from the Credits are named. Every check is green and **the 1.0.0 build is fresh: `builds/TheWaywardPath-v1.0.0-windows.zip`, 829 MB**, exported at 14:20 with Godot closed, smoke-tested and played by three scripts as an exported game.
+
+| Part | Done | Where to look |
+|---|---|---|
+| A Your answers | yes, all six | `tests/test_dec03_part_a.gd`; `a6_before_*` / `a6_after_*` shots |
+| A2 "Any number" | yes: picker, AI, log, tests, shots | `tests/ui/test_dec03_amounts.gd`; `a2_picker_*` shots |
+| B Equipment and encounter rules | yes: 81 pieces, 11 stacks, 182 rules | `docs/design/card_audit.md` (the Dec 3 part); `tests/core/game/test_gear_audit.gd` |
+| C Release readiness | C1 to C6 done; no upload | `docs/release/RELEASE_CHECKLIST.md`, `RELEASE_NOTES_v1.0.0.md`, `THIRD_PARTY_LICENSES.md` |
+| D Small polish | yes, both | `d1_dna_signs_after.jpg`; `docs/design/card_wordings_dec03.md` |
+| E Checks, build, report | yes: every check, the export, this report | "Checks and build" below |
+
+### A. Your answers
+
+1. **Traps** spring whenever their condition is met, on either player's turn: the behaviour is kept, and the Glossary and the card tooltip now say so. None of the 42 trap cards says "on your opponent's turn" in its own text, and **none is opponent's-turn-only by rule** (most can only meet their condition then). The ones that can spring on your own turn are listed in the inbox (1).
+2. **Emergency Rations and Back From the Heap** still save you from a lethal hit (a test holds it).
+3. **Tokens**: the next section.
+4. **The necro_control deck** runs five Pink Slips and no Processing Delay. **The AI now plays delayed cards**: its evaluation counts what is on its way, so it plays Processing Delay (at the biggest enemy unit), Pending Approval and Resting In Peace Clause. On the audit's board it now plays 335 of the 342 cards on its own turn (it was 332). No story enemy holds one of the three today; a drafted rival can.
+5. **The Forgotten Cave's first three picks**: untouched.
+6. **The Buffet's cloche, cake stands, pots and flour sacks** are their painted colours (`a6_before_flour.jpg`, `a6_after_flour.jpg`: the sacks were olive green and are white). **The Heap of Rubbish** reads "Pay 1 to throw it away. Somebody has to take it out."
+
+#### The token rule: every card affected
+
+**Everything on the table that is not a resource or a card is a token: unit tokens and Contracts.** Nothing else sits on the table (a Clause is a token card inside a deck and is Shredded as it is drawn). The engine, the Glossary ("Token", "Resource") and the cards agree; every "token" check takes any token and never a resource or a card.
+
+| Card | Before | Now |
+|---|---|---|
+| **Waste Manager** ("use a token") | paid with the cheapest thing, usually a resource | a unit token or a Contract only; with resources and no token it cannot be used |
+| **Littering Citation** ("when your opponent creates a token") | sprang on the opponent's first resource, so in practice always | a unit token or a Contract only: **narrower than it played** |
+| **Something Out of Nothing** ("create a copy of each token you control...") | also doubled every resource | copies unit tokens and Contracts; resources are not copied |
+| Final Meal Request, Staff Appreciation Dinner, The Eternal Kitchen, Madame Mortadella, the four "a token you control dies" cards | | unchanged: they already meant unit tokens (and a Contract, for Final Meal Request's cost) |
+
+The 60 cards that mention tokens, Contracts or Clauses were run through the harness before and after: all pass both times, apart from the three whose behaviour was meant to change. **Problems: none** (no loop, no broken combo). Two things were kept as they were on purpose and are yours to call: only unit tokens "become a copy" in Something Out of Nothing (Contracts turning into copies of your best unit would make it far stronger), and "a token dies" still means a unit token (a Contract is used or destroyed).
+
+### A2. "Any number" costs
+
+**Every such card:** the whole game was searched (cards, tokens, items, equipment, encounter and draft rules). Three cards choose an amount; nothing else does.
+
+| Card | Its text (unchanged) | Before | Now |
+|---|---|---|---|
+| **Sir Loin, Prime Cut** | "When this unit enters, use any number of Ingredients. Deal 2 damage to target unit or opponent for each Ingredient used this way." | used all of them | **the picker**, 0 to all |
+| **Mount Trashmore** | "When this unit enters, use any number of Garbage. Put a buff on it for each Garbage used." | used all of them | **the picker**, 0 to all |
+| **Grand Chef Escoffina** | "Exhaust, use X Ingredients: create an X/X Golem token." | a row of buttons 1 to 12 | **the picker**, 1 to all |
+
+None was changed to "use all": on all three, holding resources back can matter. **No card in the game says "use all your..." today**; the second behaviour exists in the engine (`use_all`, tested) for when one should.
+
+- **The picker** (`a2_picker_sir_loin_1280x720.jpg` and five more, at 1280x720 and 1920x1080): the card's name, "How many Ingredients? You have 5.", - and +, a slider, the number, what that amount does ("Deal 6 damage", "Put 3 buffs on it (+3/+3)", "Create a 4/4 Golem token"), Confirm and Cancel. Mouse; keyboard (arrows, - and +, Home, End, Enter, Escape); controller (left and right, A, B). It opens **before** the card is played, so Cancel and Escape take the whole play back: no energy, no resource, the card in hand.
+- **When the unit enters some other way** (Reinstated), the same pop-up asks in the middle of the effect, without Cancel; 0 declines.
+- **The AI, auto-play and the sim player** share one rule: all of them, but no more than kills the target, exactly enough to finish the opponent, and what another of its cards can still use this turn is kept back.
+- **The display:** the battle log says the amount ("You used 2 Ingredients for Sir Loin, Prime Cut: Deal 4 damage"); the card's tooltip and the Glossary explain "Any number"; when a target is aimed at after the pop-up, the aim preview counts the chosen amount.
+- **Tests:** `tests/ui/test_dec03_amounts.gd` (16): the range with none, one and many; Cancel, Escape and B refund; the effect scales; "use all" spends all; the AI's choices; the controller path. The three cards carry 13 new cases in the audit harness, both behaviours.
+- **No balance number changed.** A choice only adds options, so the two cards are a little better in a player's hands than "always all" was (inbox 9).
+
+### B. The equipment and encounter audit
+
+Everything is in **`docs/design/card_audit.md`** (the Dec 3 part) and **`docs/design/card_audit_table.md`** (a row for every piece and every rule).
+
+| | |
+|---|---|
+| Equipment | **81 pieces** (the main game's and the draft pool's, all five slots) and **11 stacks** of pieces from different slots, each in both seats: 0 failing |
+| What is checked | the start of a real duel with and without the piece (HP, hands, draws, resources, who goes first); on a known board: the right units and no others, once-a-duel and once-a-turn limits, my turns only, stacking |
+| Draft against the main game | a draft wears the very same piece objects (a test), so behaviour cannot differ |
+| Encounter rules | **182 rules** in 91 rule sets: 170 probed against their own numbers, 12 covered by named tests, 0 failing; panel texts against the numbers: 0 findings |
+| Icons, and ending with the fight | every rule in effect is shown as a badge (`RuleAudit`, green); run-only losses restore the real deck (existing tests, green) |
+
+**The worst bugs** (all three are texts; the fixing rule of Nov 29 night was followed, and no number changed):
+
+1. **Dealer's Visor**: "Max hand size +2. Start every duel with 2 extra HP." The hand-size half did nothing, ever: every hand is already at the 10-card limit. Now "Start every duel with 2 extra HP."
+2. **Fair-Play Badge**: "Max HP +2. Max hand size +1." The same. Now "Max HP +2."
+3. **Pantry Apron**: "Start every duel with 2 Ingredients, and whenever you create Ingredients, create 1 extra": a duel starts with 3. The text now adds "(so you start with 3)".
+
+The encounter rules had **no fault**. Not re-audited today: the dungeons' boons and curses, the Silver Reserve's boons and the event rooms' effects, which are built in code and keep their own tests.
+
+### C. Release readiness
+
+1. **`docs/release/RELEASE_CHECKLIST.md`** opens with where 1.0.0 stands today: what is done, and the eight things only you can do.
+2. **Release notes** in players' words: `builds/RELEASE_NOTES_v1.0.0.md` (the `builds` folder is not in git, so the same text is also `docs/release/RELEASE_NOTES_v1.0.0.md`).
+3. **Credits and licences.** The in-game Credits name Alex Glowatz as the creator ("A game by", and "Game design, direction and production") and print the engine's notice and the engine's own third-party list in full. `docs/release/THIRD_PARTY_LICENSES.md` lists every third-party asset and tool with its licence; the build now carries `THIRD_PARTY_LICENSES.txt` (the page, the fonts' Open Font Licence, the icons' licence). **Flags** below.
+4. **Old saves.** Nine real bot saves from four earlier builds (Nov 9, Nov 16, Nov 27, Nov 30; `tests/fixtures/old_saves/`, never your own folder): every one loads with no error, keeps its level, gold, cards, quests and gear, gets today's rewards sensibly (4,000 XP levels it up and every pack paid exists), plays a real fight to its end with its own deck, and goes through today's format and back unchanged (`tests/core/data/test_old_saves_dec03.gd`, 5 tests).
+5. **Settings and first run.** Every option the Settings hold (read from the script itself, more than 35 of them) survives a save, a reset and a load; the volume sliders reach their audio buses; the three window modes come back (`tests/test_dec03_settings.gd`). A first launch with an empty user folder (no saves, no settings) reached the title in 1.1 seconds with no error and picked the Low-end preset for this laptop. Nothing needed fixing.
+6. **Performance** below.
+
+#### Licence flags
+
+- **Fixed today: two icon authors were not named in the game.** Caro Asercion (three icons) and Darkzaitzev (one) are in the build under CC BY 3.0, which requires the name. The Credits now name all nine authors.
+- **Fixed today: the fonts' licence text was not in the build.** It ships in `THIRD_PARTY_LICENSES.txt` now.
+- **`CREDITS.md` still described the old soundtrack** (LMMS and VSCO samples); corrected. The game's Credits were already right.
+- **FluidR3_GM is MIT on the evidence of the Debian package it came from** (its original site is gone). Only audio made with it is in the build. Not a blocker; recorded.
+- **The paintings are AI-generated**: no third-party licence, but itch.io requires the AI disclosure (checklist step 20), and such pictures have little copyright protection in several countries.
+- **Nothing else is unclear**: every model pack and sound is CC0 with its licence file; no non-commercial or unknown-licence asset is in `assets/`.
+
+#### Performance (Medium, this laptop; `docs/perf/runs/dec03_1600.md`, `dec03_1080.md`)
+
+| Scene | Oct 25, 1600x900 | Today, 1600x900 | Today, 1920x1080 | RAM today | Video memory today |
+|---|---|---|---|---|---|
+| Crosspath | 15.0 ms (67 fps) | **13.7 ms (73 fps)** | 16.9 ms (59 fps) | 1.80 GB (1.65) | 902 MB (834) |
+| The Capital, outside | 14.0 ms (71 fps) | 15.9 to 16.9 ms (59 to 63 fps) | 19.6 ms (51 fps) | 1.73 GB (1.55) | 879 MB (751) |
+| The Capital, inside | 14.3 ms (70 fps) | 15.5 ms (65 fps) | 18.9 ms (53 fps) | 1.73 GB (1.58) | 885 MB (759) |
+| A battle | 2.9 ms | 2.8 ms | 3.8 ms | 0.84 GB (0.82) | 165 MB (168) |
+| A full table (six units a side) | - | - | 5.2 ms (194 fps) | 0.98 GB | 291 MB |
+| The Shuffle House's corner of Crosspath | - | - | 20.3 ms (49 fps) | 1.75 GB | 896 MB |
+| The Shuffle House's menu | - | - | 8.8 ms (114 fps) | 1.74 GB | 882 MB |
+
+- **Frame times are inside the budgets** (`docs/perf/budgets.json`) everywhere; Crosspath is faster than on Oct 25. The Capital is 10 to 20 % slower than on Oct 25: that is the rebuilt Capital of Nov 1 and 2 (twice the draw calls), which the budgets already allow for.
+- **Three small overruns of the budget file**, none of them frame time: draw calls in Crosspath (964 against 890), the Capital outside (716 against 690) and inside (862 against 850); video memory in the Capital 1 % over. The likely cause is what was added since the budgets were set (the Shuffle House building, the bunting, the reward chests, the painted props); that was not measured piece by piece. **Reported, not fixed**: no cheap, safe win was found in the time, and no frame budget is missed.
+- 1920x1080 costs about 20 to 25 % more frame time than 1600x900 on this integrated GPU; every scene holds 49 fps or more on Medium. The slowest spot measured is the Shuffle House's corner of Crosspath (49 fps).
+- Memory: Crosspath and the Capital use about 150 MB more RAM and 70 to 130 MB more video memory than on Oct 25 (more painted art in view).
+
+### D. Small polish
+
+1. **The two D.N.A. signs** the walkway probe counted as floating hang on the tall elevator wall: the Waiting Room's hourglass 0.25 m out on its bracket (it hung 0.6 m out), the Executive Floor's sign on the wall just left of the way up (it had been set in the middle of the corridor's mouth, where there is no wall). The probe passes for the D.N.A.: 23 signs, 0 problems (`d1_dna_signs_after.jpg`). It now also prints each sign's own name.
+2. **The card CSV** already carries the three wordings (Requisition Form, Membership Cancellation, Recipe for Disaster). **`docs/design/card_wordings_dec03.md`** lists the three cells for your Google Sheet and every other wording changed today (none of them is in the card sheet: the Glossary's Trap, Token, Resource and the new "Any number", the Heap of Rubbish, three equipment texts).
+
+### Checks and build
+
+All of these ran one after another, one Godot at a time, under the save guard (`tools/checks_dec03.sh`; one line per check in `_logs/dec03/checks.txt`).
+
+| Check | Result |
+|---|---|
+| The whole test suite (sharded) | **4,143 of 4,145 passed, 0 failing**, 2 pending (41 minutes). Two test files were added after it and pass on their own: the credits (4) and the pop-up fix (2) |
+| The card audit, with the AI's turn | 371 cards and tokens, 980 cases, 0 failing; the AI plays 335 of 342; equipment 92 pieces and stacks, 0 failing; encounter rules 182 (170 probed), 0 failing; both text passes 0 findings |
+| The draft smoke | OK, 570 checks, 0 failed |
+| The eight walk smokes | all OK. **The Capital's failed once and passed on the re-run**: the walker stopped 3 m short of Rollo in the Transit Yards. The same step did the same on Nov 26 and Nov 29 (inbox 17) |
+| The probes | feet 0 areas failed; bunting 36 strings, 0 failed; markers 776 checks, 0 failed; building overlap 45 structures, 0 overlaps; NPC visibility 158 checks, 0 failed; fade: only tall occluders fade; quest hand-in 32 passed, 0 failed; signs: the Capital 58 signs, 0 problems (the D.N.A. 23 signs, 0 problems, in Part D) |
+| The four story bots, new game to the postgame | Beefcake, Gourmand, Necrocrat, Refusemancer: **119 of 119 steps each**, about 9 minutes each, 0 script errors |
+| The 25-minute soak (seed 6, 1920x1080, save guard on) | 1,958 steps, no crash, no stall, **1 issue, fixed**: a reward pop-up logged an engine error when its rows were replaced while they were still coming in one by one (`ui/widgets/popup_frame.gd`; `tests/ui/test_dec03_popup_reveal.gd`). Nothing was visible to a player. Output: `docs/overnight_shots/dec03/soak/` |
+| The export | `EXPORT OK`: **`builds/TheWaywardPath-v1.0.0-windows.zip`, 829 MB** (the pack 923 MB unzipped), nine files, with `README.txt` and the new `THIRD_PARTY_LICENSES.txt` beside the game. It was built after the soak fix |
+| The exported smoke | PASSED (1.0.0): the version, Report a Problem, a manual save and a load |
+| The three exported play checks | A (title, Credits, new game, shop, Deck Station, Wardrobe, packs, a battle, Settings, the save screen): done, 0 script errors. B (Continue, save, quit to title, the load screen, the Gainlands quiz): done, 0 script errors, after a save was seeded for it (it found none the first time: inbox 18). C (the Low-end preset: a zone, the town, a battle): done, 0 script errors |
+| Your saves and your settings file | the save folder's hash is the same after every one of these; `settings.cfg` is byte for byte what it was |
+
+Not checked by anything today: that a setting changed in the exported game survives a restart of the exported game. Under the save guard the game does not write your real `settings.cfg`, so play check B can no longer show it; the round trip itself is covered by `tests/test_dec03_settings.gd`.
+
+### What is left
+
+- **Escape does not close "Choose a campaign" on the title screen** (only its Back button does). Found by play check B today; it has been so since the campaign slots were added, and it is not from today's work. Not changed, because the build was already made and checked (inbox 19).
+- **The Capital walk smoke's Rollo step is flaky** (one run in about five): the walker, not the game, as far as three re-runs show. Not investigated further.
+- **"Start every duel with N extra HP" inside a dungeon**, and the drafted Lucky Pack Wrapper's XP half (decision 5, inbox 14 and 15).
+- **Not re-audited:** the dungeons' boons and curses, the Silver Reserve's boons and the event rooms' effects (they keep their own tests, green today).
+- **The draw-call budgets** (decision 6).
+- **`docs/release/known_issues.md`** is from Nov 21 and partly out of date; the release notes carry today's list.
+- **Yours:** the eight "Needs you" rows at the top of `docs/release/RELEASE_CHECKLIST.md`. Nothing was uploaded.
+
+### Your decisions (≤6, with my recommendation)
+
+1. **Littering Citation is narrower now** ("when your opponent creates a token" no longer hears a resource): against a deck that makes no tokens it never springs. *Recommend: keep, it is what the card says. The other way to keep its old strength is the text "creates a token or a resource".*
+2. **Something Out of Nothing**: Contracts are copied, but only unit tokens "become a copy" of the chosen token, and resources are no longer doubled. *Recommend: keep both. Letting Contracts become copies would turn one Golem and three Contracts into eight Golems.*
+3. **The Dealer's Visor and the Fair-Play Badge lost half their text** (the hand-size half never worked). The Visor now reads the same as the Lucky Sock. *Recommend: give each a small real half in HP, the stat they already have: the Visor "Max HP +1. Start every duel with 2 extra HP." and the Badge "Max HP +3." Both are balance choices, so nothing was done.*
+4. **The Pantry Apron starts with 3 Ingredients** and now says so. *Recommend: keep 3 (it is an Epic quest reward and has always played this way).*
+5. **"Start every duel with N extra HP" does nothing inside a dungeon** (five pieces; known since Oct 27). With the Visor now only that, it matters more. *Recommend: let it apply to the first fight of a run, or say "outside dungeons" in those five texts. Yours to choose; the audit checks them in a plain duel.*
+6. **The draw-call budget is a few percent over in Crosspath and the Capital**, with frame times inside budget. *Recommend: raise the three draw-call budgets to today's numbers in `docs/perf/budgets.json` (the additions were wanted), and look for instancing wins after release.*
+
+---
+
 # Nov 29 night - Batch 22, your decisions, card rewards by place, and the card and mechanics audit
 
 Brief: `docs/prompts/fable_nov29_night.md` (tag `pre-nov29-night`). Shots: `docs/overnight_shots/nov29n/`. Your decisions: `docs/overnight_inbox.md`, "Nov 29 night" (summarised at the end of this section).

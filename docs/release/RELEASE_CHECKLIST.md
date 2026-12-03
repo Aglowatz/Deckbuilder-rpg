@@ -1,6 +1,60 @@
 # Release checklist - The Wayward Path 1.0 on itch.io
 
-Written Nov 21 2026 (Fable Nov 21 review, Part 7). Every step from the final build to the page going Public, in order.
+## Where 1.0.0 stands (Dec 3 2026)
+
+Everything a script or a test can check is checked and green in today's build. What is left is yours: playing it, the itch.io
+page, and the upload. Nothing has been uploaded anywhere.
+
+### Done (today's build, `builds/TheWaywardPath-v1.0.0-windows.zip`)
+
+| Check | Result on Dec 3 |
+|---|---|
+| The whole test suite | 4,143 of 4,145 passed, 0 failing, 2 pending; six tests added after it pass on their own |
+| The card audit: every card and token against its text, both seats; the AI's turn with each card | 371 cards and tokens, 980 cases, 0 failing; the AI plays 335 of 342 |
+| The equipment audit: every piece and 11 stacks against their text | 81 pieces and 11 stacks, 0 failing (3 texts corrected today) |
+| The encounter rules audit: every "Before the fight" rule against its own numbers and its text | 182 rules, 0 failing; texts 0 findings |
+| The draft smoke | OK, 570 checks |
+| The eight walk smokes (each checks the hero's feet against the drawn ground) | all OK (the Capital's on its second run: a flaky step at Rollo) |
+| The probes: feet, bunting, markers, building overlap, NPC visibility, fade, quest hand-in, signs | all pass |
+| The four story bots, new game to the postgame, one per Path | 119 of 119 steps on each of the four Paths |
+| A 25-minute random-play soak with the save guard on | 1,958 steps, no crash or stall; 1 logged error, fixed before the export |
+| The export, the exported smoke, the three exported play checks | 829 MB zip, exported 14:20; smoke PASSED; play checks A, B, C done with 0 script errors |
+| Old saves: nine saves from four earlier builds load, keep their progress and play on | green (`tests/core/data/test_old_saves_dec03.gd`) |
+| Settings: every option survives a save and a load; the sliders reach their audio buses | green (`tests/test_dec03_settings.gd`) |
+| A first launch with an empty user folder | reaches the title in about a second, no error |
+| Performance against the Oct 25 budgets (Crosspath, the Capital, a battle, the Shuffle House; 1600x900 and 1920x1080) | frame times inside budget; draw calls 1 to 8 % over in Crosspath and the Capital (report, "Performance") |
+| Credits and licences | the Credits name the creator and every author a licence asks for; `THIRD_PARTY_LICENSES.txt` ships beside the game (`docs/release/THIRD_PARTY_LICENSES.md`) |
+| Release notes for players | `builds/RELEASE_NOTES_v1.0.0.md` (also `docs/release/RELEASE_NOTES_v1.0.0.md`) |
+| Your own saves | never touched: hashed before and after every run |
+
+### Needs you
+
+| # | What | Why only you |
+|---|---|---|
+| 1 | **Play the postgame**: the Path-ology Lab, the Shattered Gallery, Mount Swolympus, the Warden of the Four Seals. | The sim's player is weaker than a person with items and equipment; whether these are hard in a good way is a judgement. The Echo of the Rotheart and the Ancient Spotter are the two to look at. |
+| 2 | **Play Table 5, "All In"**, at the Puzzle Tables (and the other four if you have not since Nov 29). | Its rule was reworked on Nov 29 (Hal destroys one of your cards a turn) and has only been played by the sim. |
+| 3 | **Try the new "how many?" pop-up**: Sir Loin, Mount Trashmore, Grand Chef Escoffina (F10, the Dev Menu, gives the cards), with mouse and with a controller. | It is new today; the tests say it works, not that it feels right. |
+| 4 | **The six decisions** at the end of the Dec 3 section of `docs/overnight_report.md`. | Card and equipment calls. |
+| 5 | **Your Google Sheet**: three card wordings (`docs/design/card_wordings_dec03.md`). | The next export of the sheet would undo them. |
+| 6 | **Play the real `.exe` for 20 minutes** from the unzipped zip in a fresh folder (step 16 below), if you can also on a second PC. | A person at the real game finds what bots do not. |
+| 7 | **The itch.io page** (steps 17 to 24): the project, the texts from `docs/release/itch_page.md`, the AI disclosure, the screenshots, your donation link. | Your account, your words. |
+| 8 | **The upload, playtesters, and going Public** (steps 23 to 30). | Nothing is ever uploaded for you. |
+
+### Known and not fixed in this build
+
+- Escape does not close "Choose a campaign" on the title screen (the Back button does). Old; found today after the build.
+
+### Before the upload, re-read
+
+- `docs/release/known_issues.md` was written on Nov 21; several of its lines have been fixed since (the Buffet's map, the locked
+  Necrocrat pack). `docs/release/RELEASE_NOTES_v1.0.0.md` has today's shorter list. Use that one for the page.
+- `docs/release/THIRD_PARTY_LICENSES.md`, "Flags": nothing blocks; the AI disclosure on the page is required.
+
+---
+
+The step-by-step list below was written on Nov 21 2026 (Fable Nov 21 review, Part 7) and still holds. Every step from the
+final build to the page going Public, in order.
+
 **Who:** "Owner" = you, by hand. "Claude" = a Claude Code session can do it if you ask (it never uploads or publishes anything).
 Nothing is public until step 30, and that step is yours.
 

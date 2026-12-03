@@ -15,7 +15,7 @@ run from the sheet, then a short Claude run to import it. **Size:** S under an h
 
 Where the facts behind each line are: the audit, the performance numbers and the polish list in `docs/overnight_report.md`
 ("Fable Nov 21 review"); the balance tables in `docs/balance_report_nov21.md`; the steps of the release itself in
-`docs/release/release_checklist.md`.
+`docs/release/RELEASE_CHECKLIST.md`.
 
 ## The short version
 

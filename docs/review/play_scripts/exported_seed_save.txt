@@ -1,0 +1,16 @@
+# Dec 3: seeds the test save folder with one manual save (slot 1), so run B's Continue and Load have a save to find.
+wait 5
+button New Game
+wait 8
+skip_dialogue 40
+dev travel town
+wait 10
+skip_dialogue 20
+key Escape
+wait 1.5
+button Save Game
+wait 2
+button Save here
+wait 2
+dump
+shot s01_seeded
