@@ -113,3 +113,131 @@ The AI's whole turn with each of the 342 playable cards produced no illegal acti
 - **Equipment** other than the Extra Pocket was not audited here (the equipment audit of Nov 26 night covers it).
 - **Your Google Sheet** needs the three wordings.
 - The text pass still lists 17 cards: 16 write the mechanic "Eat garbage" with a small g (the glossary's entry is "Eat Garbage"; they are consistent with each other and the tooltip now finds them), and Elowen Vey's token.
+
+---
+
+# Dec 3: your answers, "any number", and the audit extended to equipment and encounter rules
+
+Everything above is the audit of Nov 29 night as it was written. This part is what changed on Dec 3 (brief
+`docs/prompts/fable_dec03_day_v2.md`): your answers to its decisions, the "use any number" choice, and two new audits that run
+with the same harness.
+
+| | Now |
+|---|---|
+| Cards and tokens | 371, **980 cases**, each in both seats: 0 failing |
+| Fixed in code since Nov 29 | Waste Manager, Littering Citation, Something Out of Nothing (the token rule); Sir Loin, Mount Trashmore (a real choice); the AI and delayed effects |
+| The AI's own turn with each card | it plays **335** of 342 (it now plays Processing Delay, Pending Approval and Resting In Peace Clause) |
+| **Equipment** | **81 pieces and 11 stacks**, both seats: 0 failing; 3 texts corrected |
+| **Encounter rules** | **182 rules** in 91 rule sets: 170 probed against their own numbers, 12 covered by named tests; 0 failing; the text pass: 0 findings |
+
+```
+bash tools/card_audit/run.sh                    # everything: cards, interactions, items, equipment, encounter rules (about 4 minutes)
+bash tools/card_audit/run.sh --only="^E-"       # the equipment only ("^R-" the encounter rules, about 30 seconds together)
+python tools/card_audit/rules_text_pass.py      # every rule's panel text against its own numbers
+python tools/card_audit/report.py               # rewrites docs/design/card_audit_table.md (now with Equipment and Encounter rules)
+```
+
+In the test suite: `tests/core/game/test_gear_audit.gd` (9 tests, about 25 seconds), beside `test_card_audit.gd`.
+
+## Your answers to the Nov 29 decisions
+
+1. **Traps spring whenever their condition is met, on either turn: kept.** The Glossary and the card tooltip say so now. No trap
+   card says "on your opponent's turn" in its own text, and none is opponent's-turn-only by rule (most can only meet their
+   condition then: "an opposing unit attacks").
+2. **Emergency Rations and Back From the Heap save you from a lethal hit: kept**, with a test.
+3. **A token is everything on the table that is not a resource or a card**: see the next section.
+4. **The necro_control deck** runs five Pink Slips (its two Processing Delays are gone), **and the AI plays delayed cards**: its
+   evaluation counts what is on its way (`AIEvaluator.pending_value`: a Processing effect is worth 60 to 75 % of what it will
+   do, a Clause in the other deck 30 % of a 2/2).
+5. **The Forgotten Cave's first three picks:** untouched.
+6. **The Buffet's cloche, cake stands, pots and flour sacks** take no tree tint; **the Heap of Rubbish** reads "Pay 1 to throw
+   it away."
+
+## The token rule
+
+**Everything on the table that is not a resource or a card is a token: unit tokens and Contracts.** Nothing else sits on the
+table (a Clause is a token card inside a deck, Shredded as it is drawn; buffs and Processing are states of a card). The engine,
+the Glossary and the cards now agree: every "token" check takes any token and never a resource or a card.
+
+| Card | Its text | Before | Now |
+|---|---|---|---|
+| **Waste Manager** (NR-02) | "Exhaust, use a token: return target unit from your Refuse Pile to your hand." | paid with the cheapest thing, usually a resource | paid with a unit token or a Contract only; with twelve resources and no token it cannot be used |
+| **Littering Citation** (NR-07) | "When your opponent creates a token, they lose 1 HP and you create a Garbage." | sprang on the first resource the opponent made (their next Infrastructure): in practice always | springs on a unit token or a Contract only. **Narrower than it played** |
+| **Something Out of Nothing** (GRN-08) | "Create a copy of each token you control. Then choose a token you control; each other token you control becomes a copy of it." | also doubled every resource | copies unit tokens and Contracts. **Kept on purpose:** only unit tokens "become a copy" (six Contracts turning into six copies of the best unit would make it far stronger than it ever was) |
+| Final Meal Request (GN-10) | "destroy a token you control" | a unit token or a Contract (since Nov 29) | the same; resources alone still cannot pay |
+| Staff Appreciation Dinner, The Eternal Kitchen, Madame Mortadella | "tokens you control get / have..." | unit tokens (a Contract has no stats) | the same |
+| Bone Broth Brewer, Ghoul Sommelier, Madame Mortadella, Landfill Permit Office | "whenever a token you control dies" | unit tokens | the same: "dies" is said of units; a Contract is used or destroyed |
+
+Run before and after with the harness: the 60 cards that mention tokens, Contracts or Clauses pass both times except the three
+whose behaviour was meant to change. No loop, no broken combo. The two things recorded as decisions (Littering Citation is
+narrower; Contracts do not "become a copy") are in the report.
+
+## "Use any number": a real choice
+
+Three cards choose an amount: **Sir Loin, Prime Cut** ("use any number of Ingredients"), **Mount Trashmore** ("use any number
+of Garbage") and **Grand Chef Escoffina** ("use X Ingredients"). No item, piece of equipment or encounter rule does. All three
+get the picker (on each, holding resources back can matter); none became "use all". No card says "use all your..." today; the
+engine has that second behaviour (`use_all(...)`), tested.
+
+- **The picker** (`AmountPicker`): a pop-up with - and +, a slider, the number, what that amount does ("Deal 6 damage"),
+  Confirm and Cancel. Mouse, keyboard (arrows, - and +, Home, End, Enter, Escape) and controller (left and right, A, B). It
+  opens before the card is played, so Cancel takes the whole play back: nothing was paid.
+- **When the card enters some other way** (Reinstated), the same pop-up asks in the middle of the effect, without Cancel.
+- **A seat that answers by itself** (the AI, auto-play, the sim player) uses `AmountPolicy`: all of them, but no more than
+  kills its target, exactly enough to finish the opponent, and it keeps back what another of its cards can still use this turn.
+- The battle log says the amount ("You used 2 Ingredients for Sir Loin: Deal 4 damage"); the card tooltip and the Glossary
+  explain "Any number".
+
+## The equipment audit
+
+Every piece in the game (the main game's and the draft pool's, all five slots) is worn in a short scripted fight and checked
+against an expectation written from its text (`tools/card_audit/gear.json`), in both seats:
+
+- **what a real duel looks like when it starts** with the piece worn, against the same duel without it: max HP, HP over the
+  maximum, the opening hand, extra cards on the first turn and on the second, starting resources, damage or healing as the duel
+  starts, who goes first, cards allowed per turn, item uses;
+- **what happens on the card audit's board** with the piece worn: stats and keywords for the right units and no others
+  (the right Path, not the opponent's), once-a-duel and once-a-turn limits (the first unit of the duel, the first spell or card
+  of each turn, the first enemy unit of each turn), start and end of MY turns only, each death, each attack declared;
+- **eleven stacks** of pieces from different slots: bonuses add up, the tighter play limit wins, cost cuts add and never go
+  under zero, one death pays every death piece, the Toque's extra HP applies to the Ladle's heal, the Bin Lid's extra Garbage to
+  the Gloves' two;
+- **a draft wears the very same pieces** as the main game (a test), so their behaviour cannot differ; six pieces are kept out
+  of drafts by the draft rules.
+
+**Found:**
+
+| Piece | What was wrong | What was done |
+|---|---|---|
+| **Dealer's Visor** | "Max hand size +2. Start every duel with 2 extra HP." The hand-size half did nothing: every hand is already at the 10-card limit | text and rule: "Start every duel with 2 extra HP." A replacement for the lost half is yours to choose |
+| **Fair-Play Badge** | "Max HP +2. Max hand size +1." The same | "Max HP +2." |
+| **Pantry Apron** | "Start every duel with 2 Ingredients, and whenever you create Ingredients, create 1 extra": a duel starts with 3 (its own extra one applies) | the text adds "(so you start with 3)"; starting with exactly 2 would be a balance change |
+
+Known and left: "start every duel with N extra HP" gives nothing inside a dungeon run, where HP is carried from fight to fight
+(logged Oct 27); a drafted Lucky Pack Wrapper's XP half follows the hero's own equipped pieces.
+
+## The encounter rules audit
+
+Every rule of every "Before the fight" panel in `data/encounters/modifiers.json` (the zone dungeons' fights, the castle, the
+postgame fights, the town and arena fights, the Puzzle Tables: 182 rules in 91 sets):
+
+- **does what its own numbers say**: the rule is built by the game's own `EncounterModifiers.build_rule`, worn by one seat, and
+  probed (a +1/+1 rule gives exactly +1/+1 to its side's units of the right Path and nothing to the other side; "2 every 2nd
+  turn" brings 2 on turns 2 and 4 and none on turn 1; a start-of-turn rule fires on its owner's turns only...). 170 rules of 26
+  kinds are probed; the 12 others (always-block walls, banned card types, the mirror, Table 5's pick, notes) are named with the
+  test that covers them;
+- **says what its numbers are**: `rules_text_pass.py` checks every panel text for its rule's numbers, keyword and resource, and
+  that a rule on your side speaks to "you": 0 findings (6 flagged lines were read and are right as written);
+- **keeps its icon on screen**: every rule in effect in every fight of the game is covered by a badge (`RuleAudit`,
+  `tests/test_rule_audit.gd`, unchanged and green);
+- **ends with the fight or the run**: a rule lives in its fight's own game and cannot outlast it; run-only losses (the Specimen
+  Trial's shred, a patrol's banned type, the distracted guard's card) restore the real deck after the run
+  (`tests/test_nov25n_encounter_library.gd`, `tests/core/dungeon/test_fixes_nov4b_house_of_gains.gd`).
+
+**Found: nothing wrong.** Two controls in the tests prove the probes do fail when a rule is built to do something else.
+
+Not covered by a probe of its own: the dungeons' boons and curses, the Silver Reserve's boons and the event rooms' effects,
+which are built in code rather than in the rule file. They were not re-audited today; they keep their own tests
+(`tests/core/dungeon/test_boon_effects.gd`, `test_choice_nodes_nov19.gd`, `test_dungeon_events.gd`,
+`tests/test_nov25n_gallery.gd` for the Silver Reserve, `tests/test_nov25n_encounter_library.gd` for the events and curses of
+the library), all green in today's run.

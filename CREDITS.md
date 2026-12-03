@@ -149,6 +149,7 @@ No new third-party asset packs were needed. The Gainlands reuses packs that are 
 ## Music and stings (assets/audio/music, assets/audio/stings)
 
 - **assets/audio/music/** and **assets/audio/stings/** - the game's soundtrack: 123 music cues (loops, story cues, motif references) and 21 musical stings, original compositions for this game (catalogue: `data/source/music_list.csv`; ID registry: `data/audio/audio_registry.json`)
-  - Author: the project's composer (this repo's designer), rendered with LMMS 1.2.2 from selected sampled and modeled instruments
-  - Sample sources (all CC0 1.0): VSCO 2 Community Edition (Sam Gossner, Simon Dalzell; https://github.com/sgossner/VSCO-2-CE), Karoryfer and Virtuosity recordings, plus original modeled organ, banjo and synth patches. Pinned revisions, hashes and licenses: `DEPENDENCIES.md` and the manifests of the Drive folder `Approved_Audio`.
-  - License: the compositions are original; every sample set is CC0, so no attribution is required (listed here for provenance). Imported 2026-10-12 (copy-only from the Drive folder; long story cues converted to OGG).
+  - Author: the game's creator, with AI assistance: every cue is an original score written as code (`tools/music/`), rendered with FluidSynth 2.6.1 and the FluidR3_GM soundfont (the three music passes of 2026-10-31 and the Gainlands rock set of 2026-11-03 replaced every earlier render; `docs/audio/music_toolchain.md`)
+  - Soundfont: FluidR3_GM by Frank Wen (Copyright 2000-2002, 2008 Frank Wen; 2008 Toby Smithe), MIT License, from the Debian package `fluid-soundfont-gm_3.1-6`. The soundfont itself is not in the repository or the build; only the audio made with it.
+  - License: the compositions are original. The soundfont's notice is given in the game's Credits and in `docs/release/THIRD_PARTY_LICENSES.md`.
+  - History: the first soundtrack (2026-10-12) was rendered with LMMS from CC0 sample sets (VSCO 2 Community Edition and others). None of those renders is in the game any more.

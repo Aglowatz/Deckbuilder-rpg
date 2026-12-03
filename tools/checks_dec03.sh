@@ -17,7 +17,7 @@ for name in $names; do
 		gut) timeout 7200 bash tools/run_tests.sh --min-free=1200 > "$log" 2>&1 ;;
 		card_audit) { timeout 1800 bash tools/card_audit/run.sh; python tools/card_audit/text_pass.py | tail -1; python tools/card_audit/rules_text_pass.py | tail -1; python tools/card_audit/report.py; } > "$log" 2>&1 ;;
 		story:*) timeout 1500 bash tools/run_story_playthrough.sh "--path=${name#story:}" > "$log" 2>&1 ;;
-		soak) TAG=_dec03 timeout 2400 bash tools/soak_bot.sh 6 25 1920x1080 > "$log" 2>&1 ;;
+		soak) SOAK_DIR=docs/overnight_shots/dec03/soak timeout 2400 bash tools/soak_bot.sh 6 25 1920x1080 > "$log" 2>&1 ;;
 		*) timeout 2400 bash "tools/run_$name.sh" > "$log" 2>&1 ;;
 	esac
 	code=$?

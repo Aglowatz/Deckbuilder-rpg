@@ -132,6 +132,10 @@ if [ "${PLAYTEST_BUILD:-0}" = "1" ]; then readme_src="tools/playtest_kit/README_
 rm -f "$stage/README_PLAYTEST.txt" "$stage/README.txt"
 node -e "const fs=require('fs');fs.writeFileSync(process.argv[2],fs.readFileSync(process.argv[1],'utf8').replace(/\r?\n/g,'\r\n'))" "$readme_src" "$stage/$readme_name" || stop "could not write $readme_name"
 echo "read-me: $readme_name (from $readme_src)"
+# Dec 3 (release readiness, Part C.3): the required notices travel with the build (the engine's MIT text, the icons' attribution,
+# the soundfont's notice, and the fonts' Open Font Licence, whose text is not inside the pack).
+[ -f docs/release/THIRD_PARTY_LICENSES.md ] || stop "no docs/release/THIRD_PARTY_LICENSES.md"
+node tools/write_licences.js docs/release/THIRD_PARTY_LICENSES.md "$stage/THIRD_PARTY_LICENSES.txt" assets/fonts/Cinzel/OFL.txt assets/fonts/AlegreyaSans/OFL.txt assets/icons/game-icons/license.txt || stop "could not write THIRD_PARTY_LICENSES.txt"
 expected=$( (cd "$stage" && ls -1) | sort)
 pck_mb=$(mb_of "$pck")
 total_mb=$(du -sm "$stage" | awk '{print $1}')

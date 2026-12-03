@@ -1,0 +1,95 @@
+# The Wayward Path 1.0.0
+
+A single-player deck-building adventure for Windows. You walk a small painted kingdom, win cards, build your deck and free the
+land from a regime that has put every part of life in order. Free to download; made by Alex Glowatz.
+
+## What the game is
+
+You wake at the edge of a forest with a handful of cards and no memory of how you got there. An old tortoise named Maren points
+you to the crossroads town of Crosspath. From there four roads lead to four lands, each held by one of Minister Primm's
+lieutenants, and each with its own way of playing cards. You fight by playing units, spells, traps, tools and wonders from a
+deck you build yourself; between fights you explore on foot, talk to people, take quests, open packs, and change your deck at
+any Deck Station.
+
+The story takes about 12 to 20 hours. There is a good deal to do after it.
+
+## The main features
+
+- **Four Paths, four ways to play.**
+  - **Beefcake** (red): big units, Iron that pumps them, hitting first and hitting hard.
+  - **Necrocrat** (violet): Red Tape that shrinks the other side, Contracts that hold a unit down, units that come back from the
+    Refuse Pile, and effects that arrive a turn or two late.
+  - **Gourmand** (blue): Ingredients cooked into Golems, healing, and plating an enemy into a 1/1 Snack.
+  - **Refusemancer** (green): Garbage as fuel, swarms of Rats, and a deck that feeds on its own Refuse Pile.
+  - You start on one Path and can mix in the others as you find their cards. Cards of two Paths reward a deck that walks both.
+- **342 cards** to collect, in four rarities, with painted art. Own up to three copies of each.
+- **A kingdom to walk.** The Opening Forest and its cave, the town of Crosspath, the Gainlands (an open-air gym on a sandstone
+  plateau), the D.N.A. (a haunted office hall), the Endless Buffet (a land made of food), the Verdant Dump (a green ravine of
+  scrap), and the Capital with Primm's castle. Each land has a main dungeon, side caves, shops, people with quests, small
+  games, hidden chests and its own music.
+- **Dungeons with choices.** Each dungeon is a map of rooms: fights, elites, events, treasure, a place to rest, a boss. Every
+  fight shows its special rules before it starts ("Before the fight"), and keeps them on screen as icons while you play.
+- **Equipment and items.** Five slots of equipment (81 pieces: some plain, some with a drawback worth building around) and
+  single-use items you carry into a fight.
+- **The Shuffle House.** It opens in Crosspath as the story goes on. Four games: **Classic Draft**, **Dungeon
+  Draft**, **Mystery Mini** and **High Rollers**. You pick your deck card by card from what is offered and play it against
+  rivals who drafted theirs the same way. The **Draft of the Day** is the same for everybody on that day and pays a prize for
+  three wins. Behind it lie the **Shuffled Halls**, a dungeon you play with a drafted deck.
+- **The puzzles.** Octavia's five **Puzzle Tables** each change the rules and ask you to build a deck that beats them. The
+  **Grand Clashatorium** under the town has four tiers of arena fights and set-piece card puzzles with one right line of play.
+- **The postgame.** After the story: the Path-ology Lab, the Shattered Gallery, Mount Swolympus and the Warden of the Four
+  Seals, with their own rules, rewards and the hardest fights in the game; cards of three and four Paths; the level track up
+  to level 30.
+- **A Collection Book, a Bestiary and feats** that keep count of what you have found and done.
+- **Made to be comfortable.** Three campaign slots with autosave; keyboard and mouse or a controller, with rebindable keys;
+  text size and UI scale; a colour-blind aid; reduce shake, motion and flashing; battle speed up to 4x; a Low-end graphics
+  preset for laptops without a graphics card; a Glossary of every keyword and rule in the pause menu.
+
+## New in this build (Dec 3)
+
+- **"Use any number of..." is a real choice.** Sir Loin, Mount Trashmore and Grand Chef Escoffina ask how many Ingredients or
+  Garbage you want to spend, in a small pop-up that shows what each amount does. Cancel takes the card back into your hand.
+- **Tokens are tokens, resources are resources.** A card that says "token" now means unit tokens and Contracts, never Iron,
+  Red Tape, Ingredients or Garbage. Waste Manager is paid with a token only; Littering Citation springs on a token only;
+  Something Out of Nothing no longer doubles your resources.
+- **Traps:** the Glossary now says what the cards always did: a trap springs whenever its condition is met, on either
+  player's turn.
+- **Enemies play their delayed cards.** A foe that holds Processing Delay, Pending Approval or Resting In Peace Clause now
+  uses them.
+- **Equipment texts corrected:** the Dealer's Visor and the Fair-Play Badge no longer promise a bigger hand (ten cards is the
+  limit for everyone); the Pantry Apron says it starts you with three Ingredients.
+- **The Endless Buffet:** the silver cloche, the cake stands, the pots and the flour sacks are their painted colours, not green.
+- **The Heap of Rubbish** says what it does: "Pay 1 to throw it away."
+- **The D.N.A.:** two signs that hung in the air are on the wall.
+- The licences of everything the game uses are in `THIRD_PARTY_LICENSES.txt` beside the game.
+
+## Starting the game
+
+Unzip the whole folder somewhere you can write to (Desktop or Documents, not Program Files) and run `TheWaywardPath.exe`.
+If Windows says "Windows protected your PC", click "More info", then "Run anyway": the game is not signed with a paid
+certificate. Saves from earlier test versions carry over.
+
+## Known issues
+
+- **Windows warns you before the first start** (see above).
+- **The first start and the first visit to a big place take a while.** The Capital and Crosspath take 5 to 10 seconds to load
+  on a laptop without a graphics card. Later visits are quicker.
+- **There is no difficulty setting**, and some fights are much harder for one Path than for another. If a boss walls you,
+  read the level hint on the dungeon's door, add a few cards of a second Path, and use your items.
+- **Two postgame fights are very hard**: the Ancient Spotter and the Echo of the Rotheart. They are optional.
+- **"Start every duel with extra HP" equipment does nothing inside a dungeon**, where your HP carries from fight to fight.
+  It works in every fight outside one.
+- **If you save inside a dungeon**, you start that dungeon again from its entrance when you load.
+- **With a controller you cannot type in the Deck Station's search box.** The Path, type, cost and rarity filters do the
+  same job.
+- **On stairs your feet can sit a few centimetres off the steps** in the Gainlands and the Verdant Dump.
+- **The download is large** (about 830 MB zipped): the music is kept at full quality.
+- If the game will not start or is slow, try "Start (Safe Mode).bat" beside the game, then Settings > Display > Graphics
+  quality > Low-end. If you find a bug, press **F8** in the game: it makes a report folder you can send.
+
+## About how it was made
+
+The Wayward Path was made by one person with AI tools. The paintings were generated with an image model from the creator's
+descriptions and chosen and edited by hand; the music is an original score written as code with AI assistance; the code and
+much of the writing were made with an AI assistant, directed and tested by the creator. The in-game Credits list every tool
+and every asset.

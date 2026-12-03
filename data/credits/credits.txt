@@ -27,7 +27,7 @@ Freesound (freesound.org) contributors - CC0. With thanks to: _natiKatz, Adielee
 # 3D models and icons
 KayKit by Kay Lousberg (kaylousberg.itch.io) - CC0
 Kenney 3D kits (kenney.nl) - CC0
-Icons from game-icons.net by Lorc, Delapouite, Sbed, Skoll, Carl Olsen, Cathelineau and Faithtoken - CC BY 3.0
+Icons from game-icons.net by Lorc, Delapouite, Sbed, Skoll, Carl Olsen, Cathelineau, Faithtoken, Caro Asercion and Darkzaitzev - CC BY 3.0
 
 # Tools
 Godot Engine 4 - the game engine (MIT License, above)
