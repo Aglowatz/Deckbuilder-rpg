@@ -2527,14 +2527,15 @@ func copy_unit_as_token(card: CardInstance, controller: int) -> CardInstance:
 	return copy
 
 
-## "Create a copy of each token you control" (unit tokens and resources).
+## "Create a copy of each token you control": unit tokens and Contracts. Dec 3 (the owner's rule: a resource is not a token):
+## the four resources are no longer copied.
 func copy_each_token(player_index: int) -> bool:
 	var made: bool = false
 	for card: CardInstance in players[player_index].units():
 		if card.is_token():
 			made = copy_unit_as_token(card, player_index) != null or made
 	var kinds: Dictionary = {}
-	for resource: CardInstance in players[player_index].resources + players[player_index].tokens:
+	for resource: CardInstance in players[player_index].tokens:
 		kinds[resource.data.resource_kind] = int(kinds.get(resource.data.resource_kind, 0)) + 1
 	for kind: Variant in kinds.keys():
 		ResourceRules.create(self, player_index, int(kind) as ResourceKind.Kind, int(kinds[kind]))

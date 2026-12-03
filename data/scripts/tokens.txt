@@ -60,5 +60,4 @@ kw elusive,unbreakable
 
 == T-25 @d41d8cd98f00  # Failed Experiment
 
-== JUNK-01 @42595878c399  # Heap of Rubbish
-play => lose(me,1)
+== JUNK-01 @26e8a61040da  # Heap of Rubbish

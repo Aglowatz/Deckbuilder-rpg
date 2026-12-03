@@ -521,11 +521,11 @@ static func destroy_cost_options(ctx: AbilityContext, cost: CardAbility.Cost) ->
 	return result
 
 
+## Dec 3 (the owner's rule): everything on the table that is not a resource or a card is a token - unit tokens and Contracts.
+## "Use a token" (Waste Manager) is paid with one of those and never with a resource (it used to take the cheapest resource first).
 static func token_cost_options(ctx: AbilityContext) -> Array[CardInstance]:
 	var result: Array[CardInstance] = []
 	var player: PlayerState = ctx.state.players[ctx.controller]
-	for card: CardInstance in player.resources:
-		result.append(card)
 	for card: CardInstance in player.tokens:
 		result.append(card)
 	for card: CardInstance in player.units():

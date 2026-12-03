@@ -33,6 +33,13 @@ its own token area with a counter). Everything else cards create (Contracts, Cla
 resource. Effects that say "resource" (Hostile Takeover, Rusty Can Opener, Harvest Festival doubling, "whenever you use a
 resource") never include Contracts; effects that say "token" (Waste Manager "use a token") do.
 
+**What a token is (the owner's rule, Dec 3).** Everything on the table that is not a resource and not a card is a token: unit
+tokens (Rats, Golems, token copies, a Plated unit) and Contracts. Every "token" check takes any of them and never a resource or a
+card: "use a token" (Waste Manager), "destroy a token you control" (Final Meal Request), "tokens you control get..." and "when your
+opponent creates a token" (Littering Citation). "Dies" is said of units only, so "whenever a token you control dies" hears unit
+tokens; a Contract is used or destroyed, it does not die. A Clause is a token card in a deck, never on the table. One exception,
+kept on purpose: Something Out of Nothing copies Contracts but only unit tokens "become a copy" of the chosen token.
+
 | Resource | Path | What it does |
 |----------|------|--------------|
 | Iron | Beefcake | Pay 1, use an Iron: target unit gets +1/+1 until end of turn (Oct 18 rebalance; was +1 attack permanently). |
@@ -68,7 +75,7 @@ Card types: **Unit, Spell, Trap, Tool, Wonder, Infrastructure**; Resources and T
 - **Unit** - enters the field with Just Arrived (Hustle: can attack and activate at once). Units with an `Exhaust` ability
   cannot use it while it has Just Arrived unless they have Hustle.
 - **Spell** - played on your turn, resolves, goes to your Refuse Pile.
-- **Trap** - played face-down on your turn (max 3 set); springs on whichever turn its condition is met, resolves, goes to the Refuse Pile.
+- **Trap** - played face-down on your turn (max 3 set); springs whenever its condition is met, on either player's turn, resolves, goes to the Refuse Pile.
 - **Tool** - a permanent. "Exhaust: attach to target unit you control" (your turn; it may be moved to another unit later) gives the
   attached unit its bonuses. One-shot Tools: "Destroy this Tool: ...". When the attached unit leaves the field the Tool stays unattached.
 - **Wonder** - a permanent with static or repeatable effects.

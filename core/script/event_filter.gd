@@ -33,7 +33,7 @@ static func _match_one(state: GameState, filter: String, source: CardInstance, c
 		"other":
 			return card == null or card != source
 		"tok":
-			return card != null and card.is_token()
+			return card != null and card.is_token() and not card.data.is_resource()
 		"nontok":
 			return card != null and not card.is_token()
 		"golem":
@@ -103,5 +103,5 @@ static func _is_type(card: CardInstance, word: String) -> bool:
 		"resource":
 			return card.data.is_resource()
 		"token":
-			return card.is_token()
+			return card.is_token() and not card.data.is_resource()
 	return false

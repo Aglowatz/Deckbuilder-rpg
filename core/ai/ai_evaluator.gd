@@ -85,6 +85,7 @@ func _evaluate(state: GameState, me: int, attack_now: bool) -> float:
 	score += personality.hand_weight * (hand_value(mine) - hand_value(foe))
 	score += personality.energy_weight * float(mine.infrastructure.size())
 	score += resource_value(state, mine) - resource_value(state, foe)
+	score += pending_value(state, me)
 	# The opponent's next attack against the blockers I will have then.
 	var incoming: Dictionary = threat(state, me)
 	var face: int = int(incoming["face"])
@@ -108,6 +109,66 @@ func _evaluate(state: GameState, me: int, attack_now: bool) -> float:
 		score += personality.enemy_hp_weight * (hp_value(foe.hp) - hp_value(foe.hp - now_face)) * 0.8
 		score += personality.enemy_board_weight * float(now["their_loss"]) - personality.board_weight * float(now["my_loss"])
 	return score
+
+
+## Dec 3 (the owner's answer 4): what is on its way. A Processing effect (Processing Delay, Pending Approval, a delayed Reinstate)
+## and the Clauses waiting in a deck change nothing on the turn they are played, so the search valued them at nothing and the AI
+## never played those cards. Each is now worth a share of what it will do: the unit it will destroy, the units and resources it
+## will make, the unit it will bring back, and a 2/2 for each Clause still in the other deck. From `me`'s point of view.
+const PENDING_SOON: float = 0.75
+const PENDING_LATER: float = 0.6
+const CLAUSE_SHARE: float = 0.3
+const CLAUSE_ID: String = "T-12"
+
+
+func pending_value(state: GameState, me: int) -> float:
+	var total: float = 0.0
+	for entry: Dictionary in state.delayed:
+		var owner: int = int(entry["player"])
+		var share: float = PENDING_SOON if int(entry["turns_left"]) <= 1 else PENDING_LATER
+		var worth: float = _pending_block_value(state, entry["ctx"] as AbilityContext, entry["block"] as CardAbility.FxBlock, owner)
+		total += share * worth * (1.0 if owner == me else -1.0)
+	for player: PlayerState in state.players:
+		for card: CardInstance in player.deck:
+			if card.creator >= 0 and card.data.id == CLAUSE_ID:
+				var rat: CardData = TokenRegistry.data("T-11")
+				var each: float = CLAUSE_SHARE * personality.board_weight * (_data_value(rat) if rat != null else 3.0)
+				total += each if card.creator == me else -each
+	return total
+
+
+## What a delayed block is worth to its `owner` when it resolves (positive = good for the owner).
+func _pending_block_value(state: GameState, ctx: AbilityContext, block: CardAbility.FxBlock, owner: int) -> float:
+	if ctx == null or block == null:
+		return 0.0
+	var total: float = 0.0
+	for effect: CardAbility.Fx in block.effects:
+		match effect.name:
+			"destroy":
+				for refs: Variant in ctx.targets.values():
+					for uid: Variant in refs as Array:
+						var victim: CardInstance = state.find_permanent(int(uid))
+						if victim != null and victim.data.is_unit():
+							total += (personality.enemy_board_weight if victim.owner != owner else -personality.board_weight) * unit_value(state, victim)
+			"create":
+				var made: CardData = TokenRegistry.data(str(effect.args[0])) if not effect.args.is_empty() else null
+				var count: int = int(str(effect.args[1])) if effect.args.size() > 1 and str(effect.args[1]).is_valid_int() else 1
+				if made != null and made.is_unit():
+					total += personality.board_weight * _data_value(made) * float(count)
+				else:
+					total += FUEL_VALUE * float(count)
+			"reinstate":
+				var back: CardInstance = ctx.source
+				if str(effect.args[0] if not effect.args.is_empty() else "") == "trig" and ctx.trigger != null:
+					back = ctx.trigger
+				if back != null and back.data.is_unit():
+					total += personality.board_weight * _data_value(back.data)
+	return total
+
+
+## A unit's worth from its printed numbers (a unit that is not on the table yet).
+func _data_value(data: CardData) -> float:
+	return (2.0 * float(data.attack) * personality.attack_value + float(maxi(1, data.defense)) * personality.defense_value + float(data.keywords.size())) * BOARD_UNIT + BODY_VALUE
 
 
 ## The evaluation's terms as text (tools/ai_probe.gd).

@@ -52,7 +52,10 @@ static func create(state: GameState, player_index: int, kind: ResourceKind.Kind,
 			break
 		if ResourceKind.is_resource(kind):
 			state.fire_game_event("resource_created", {"card": card, "player": player_index, "kind": int(kind), "source": source_uid})
-		state.fire_game_event("creates_token", {"card": card, "player": player_index, "source": source_uid})
+		else:
+			# Dec 3 (the owner's rule): a resource is not a token, so "when your opponent creates a token" (Littering Citation)
+			# hears a Contract and a unit token and no longer an Iron, a Red Tape, an Ingredient or a Garbage
+			state.fire_game_event("creates_token", {"card": card, "player": player_index, "source": source_uid})
 	return created
 
 

@@ -553,8 +553,11 @@ func test_token_copies_and_somethinb_out_of_nothing() -> void:
 	var rat: CardInstance = game.create_token(0, CardSet.card("T-02"))
 	var golem: CardInstance = game.create_token(0, CardSet.card("T-06"))
 	_give(game, 0, KIND.GARBAGE, 2)
+	_give(game, 0, KIND.CONTRACT, 1)
 	_play(game, "GRN-08")
 	assert_eq(_on_field(game, 0, "T-06").size() + _on_field(game, 0, "T-02").size(), 4, "each unit token was copied, then every token became a copy of the best")
-	assert_eq(_count(game, 0, KIND.GARBAGE), 4, "resource tokens are copied too")
+	# Dec 3 (the owner's rule): a resource is not a token and is not copied; a Contract is a token and is
+	assert_eq(_count(game, 0, KIND.GARBAGE), 2, "resources are not tokens: not copied")
+	assert_eq(_count(game, 0, KIND.CONTRACT), 2, "a Contract is a token: copied")
 	assert_not_null(rat)
 	assert_not_null(golem)

@@ -1,0 +1,10 @@
+{
+	"NR-02": {"status": "fixed_code", "note": "Waste Manager's 'use a token' was paid with a resource when the player had one. Dec 3 (the owner's rule: everything on the table that is not a resource or a card is a token): only a unit token or a Contract pays it."},
+	"NR-07": {"status": "fixed_code", "note": "Littering Citation ('when your opponent creates a token') sprang when the opponent made a resource, which is every Infrastructure they play. Dec 3 (the owner's rule: a resource is not a token): it springs on a unit token or a Contract only. The card is narrower than it played."},
+	"GRN-08": {"status": "fixed_code", "note": "Something Out of Nothing ('create a copy of each token you control') also doubled every resource. Dec 3 (the owner's rule): it copies unit tokens and Contracts. Kept on purpose: only unit tokens 'become a copy' of the chosen token (turning six Contracts into six copies of the best unit would make the card far stronger)."},
+	"JUNK-01": {"status": "fixed_text", "note": "The Heap of Rubbish said 'You lose 1 HP' and took none. Dec 3 (the owner's answer): 'Pay 1 to throw it away. Somebody has to take it out.'"},
+	"N-25": {"status": "fixed_text", "note": "Traps that watch your own side also spring on your own turn. Dec 3 (the owner's answer): the behaviour is kept and the glossary's Trap line says 'whenever its condition is met, on either player's turn'."},
+	"C-18": null,
+	"R-32": null,
+	"N-16": {"status": "fixed_code", "note": "The AI never played Processing cards or Resting In Peace Clause. Dec 3: its evaluation counts what is on its way (AIEvaluator.pending_value), and the necro_control deck holds Pink Slip in place of its two Processing Delays."}
+}

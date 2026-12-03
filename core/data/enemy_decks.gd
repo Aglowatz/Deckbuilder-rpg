@@ -53,7 +53,7 @@ const ARCHETYPES: Dictionary = {
 	},
 	"necro_control": {
 		"paths": [Affinity.Type.NECROCRAT],
-		"cards": {"N-01": 3, "N-02": 3, "N-03": 3, "N-15": 3, "N-16": 2, "N-13": 1, "N-11": 2, "N-26": 3, "N-09": 3, "N-08": 3, "N-31": 1},
+		"cards": {"N-01": 3, "N-02": 3, "N-03": 3, "N-15": 5, "N-13": 1, "N-11": 2, "N-26": 3, "N-09": 3, "N-08": 3, "N-31": 1},
 	},
 	# ---- Two-Path decks (dungeon and zone bosses, Path-pair opponents) ---------------------------------------------
 	"gourmand_beefcake": {

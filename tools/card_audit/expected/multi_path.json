@@ -34,7 +34,8 @@
 	"GRN-06": {"kw": [], "cases": [{"do": ["play", "endturn", "kill M1", "= res me ingredient +1", "= inrefuse M1 me", "= self refuse me", "endturn", "= onfield M1 me"]}]},
 	"GRN-07": {"kw": [], "cases": [{"do": ["play", "= onfield M1 me", "= dead M2", "= dead M3", "= units opp -4", "= units me -2"]}]},
 	"GRN-08": {"kw": [], "cases": [{"setup": ["field me tok T-02 as RT", "field me tok T-05 as GO"], "do": ["play", "= tok me T-05 +3", "= tok me T-02 -1", "= tokstat me T-05 3/3"]},
-		{"name": "no tokens: nothing happens", "do": ["play", "= units me +0"]}]},
+		{"name": "no unit tokens: only the Contract is copied; a resource is not a token (Dec 3)", "do": ["play", "= units me +0", "= res me contract +1", "= res me iron +0", "= res me garbage +0", "= res me ingredient +0", "= res me redtape +0"]},
+		{"name": "no token at all: nothing happens", "setup": ["res me contract 0"], "do": ["play", "= units me +0", "= restotal me +0"]}]},
 
 	"NBR-01": {"kw": [], "cases": [{"do": ["play", "endturn", "oppplay tool as OT", "= dead OT", "= res me redtape +1", "= res me iron +1", "= res me garbage +1", "= self refuse me"]}]},
 	"NBR-02": {"kw": [], "cases": [{"name": "a Wonder", "do": ["play", "act 0 EW", "= dead EW", "= self refuse me"]},

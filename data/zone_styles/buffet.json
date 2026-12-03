@@ -70,7 +70,7 @@
 		"ENV-TREE-FRUIT": "BUFF-TREE-CAULI",
 		"ENV-TREE-BIRCH": "BUFF-TREE-CAULI"
 	},
-	"plain_cards": ["BUFF-PROP-CUTLERY"],
+	"plain_cards": ["BUFF-PROP-CUTLERY", "BUFF-PROP-CLOCHE", "BUFF-PROP-CAKESTAND", "BUFF-PROP-CAKESTAND-TALL", "BUFF-PROP-POT", "BUFF-PROP-FLOUR"],
 	"tint_strength": 0.7,
 	"tints": {
 		"wall": "#F6B8C4",

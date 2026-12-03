@@ -43,7 +43,7 @@
 	"T-23": {"kw": ["wallflower"], "cases": [{"do": ["= stat SELF 0/1"]}]},
 	"T-24": {"kw": ["elusive", "unbreakable"], "note": "Inside Knowledge and Sabotage belong to the Path-ology Lab's boss fight (the Protocols) and are checked by that fight's own tests", "cases": [{"do": ["= stat SELF 3/5"]}]},
 	"T-25": {"kw": [], "cases": [{"do": ["= stat SELF 3/3"]}]},
-	"JUNK-01": {"kw": [], "from_hand": true, "zone": "any", "note": "The text says 'You lose 1 HP'. Playing it costs 1 energy, removes it, and takes no HP (a card of the Token type never runs its play effect). Either the text loses the HP line or the card takes the HP; the second makes the Capital's Clutter rule harder.", "status": "decision", "cases": [{"name": "as the game stands: it costs 1 energy and no HP", "do": ["play", "= hp me +0", "= exhinfra me 1", "= self gone"]}]},
+	"JUNK-01": {"kw": [], "from_hand": true, "zone": "any", "note": "Dec 3 (the owner's answer): the text is 'Pay 1 to throw it away.', which is what it does.", "cases": [{"name": "it costs 1 energy and no HP, and it is gone", "do": ["play", "= hp me +0", "= exhinfra me 1", "= self gone"]}]},
 	"RES-IRON": {"kw": [], "cases": [{"name": "pay 1, use it: +1/+1 until the end of the turn", "do": ["use iron M1", "= res me iron -1", "= exhinfra me 1", "= stat M1 3/3", "endturn", "= stat M1 2/2"]},
 		{"name": "on an enemy unit too", "do": ["use iron E1", "= stat E1 3/3"]},
 		{"name": "not on the opponent's Untouchable unit", "do": ["nouse iron EU"]}]},

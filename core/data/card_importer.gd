@@ -315,7 +315,8 @@ static func _junk_entry() -> Entry:
 	card.not_in_packs = true
 	card.generic_cost = 1
 	card.defense = 0
-	card.rules_text = "You lose 1 HP. Somebody has to take it out."
+	# Dec 3 (the owner's answer 6): the text says what the card does (it never took the HP it named)
+	card.rules_text = "Pay 1 to throw it away. Somebody has to take it out."
 	card.flavor_text = "Banished behind the facade for being untidy. It did not go quietly."
 	card.image_description = "A teetering heap of tidy-looking rubbish bags with one unmistakably untidy banana peel on top."
 	entry.rules_text = card.rules_text

@@ -15,7 +15,7 @@ const STATUSES: Array[Array] = [
 	["Until the end of your turn", "A pump that fades when the turn it was made in ends: yours for Iron's +1/+1, the enemy's for a trap that fired on theirs. One turn is both players' turns; 'your turn' is your half of it."],
 	["Buff", "+1/+1 for good, for as long as the unit stays on the field. Several buffs stack."],
 	["The fight's rules", "Some fights give one side's units extra stats (\"its units get +1/+1\"). Hover a unit to see what it gets from the rules."],
-	["Token", "A unit or object made by an effect instead of drawn from a deck. It plays like a normal card; when it leaves the field it is gone for good."],
+	["Token", "Everything on the table that is not a card and not a Resource: a unit made by an effect (a Rat, a Golem, a token copy) and a Contract. A card that says \"token\" means any of these, and never a Resource. When a token leaves the table it is gone for good."],
 	["Equipped", "A Tool attached to a unit gives its bonus for as long as it stays attached."],
 	["Shield", "Some bosses absorb the next few points of damage dealt to them. Hover their portrait to see it."],
 	["Can't block", "The unit can't be declared as a blocker (for good, or this turn only)."],
@@ -25,10 +25,10 @@ const CARD_TYPES: Array[Array] = [
 	["Infrastructure", "One per turn. Gives energy every turn; a basic Infrastructure also makes its Path's Resource when it enters. Basic Infrastructure is unlimited; special Infrastructure is collected from packs, rewards and shops: own up to 3 copies like any card, deck limits by rarity."],
 	["Unit", "Stays on the field. Attacks, blocks, and is destroyed when its damage reaches its defense."],
 	["Spell", "Resolves once, then goes to the Refuse Pile."],
-	["Trap", "Set face-down on your turn. It springs by itself on your opponent's turn when its condition is met. You see the enemy's traps only as card backs."],
+	["Trap", "Set face-down on your turn. It springs by itself whenever its condition is met, on either player's turn (a trap that watches your own units can spring on your own turn). You see the enemy's traps only as card backs."],
 	["Tool", "Stays on the table. Its ability attaches it to one of your units, which then gets its bonus."],
 	["Wonder", "A permanent with an ongoing effect. It stays until something destroys it."],
-	["Resource", "A token in its own tray (Iron, Red Tape, Contract, Ingredient, Garbage). It waits until a card or its own ability spends it."],
+	["Resource", "Iron, Red Tape, Ingredients and Garbage, in their own tray. A Resource waits until a card or its own ability spends it. Resources are not tokens and not cards. (A Contract sits in the same tray but is a token.)"],
 ]
 
 const RULE_ICONS: Array[Array] = [
