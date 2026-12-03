@@ -2,6 +2,16 @@
 
 ## v1.0.0 (Nov 13 2026)
 
+- Dec 3: **"use any number of..." is a real choice** - Sir Loin, Mount Trashmore and Grand Chef Escoffina ask how many in a pop-up
+  (- and +, a slider, what the amount does, Confirm and Cancel; mouse, keys, controller), and Cancel takes the card back; the AI
+  spends no more than it needs; **tokens are unit tokens and Contracts, never resources** (Waste Manager is paid with a token,
+  Littering Citation springs on a token, Something Out of Nothing copies no resources); the Glossary says traps spring on either
+  player's turn; **enemies play Processing cards and the Clause**, and the necro_control deck runs Pink Slip for its Processing
+  Delays; **equipment:** the Dealer's Visor and the Fair-Play Badge no longer promise a bigger hand than the ten-card limit, the
+  Pantry Apron says it starts with three Ingredients; the Buffet's silver and white props are their painted colours; the Heap of
+  Rubbish reads "Pay 1 to throw it away."; two D.N.A. signs hang on the wall; the build ships `THIRD_PARTY_LICENSES.txt`, and the
+  Credits name two more icon authors (Caro Asercion, Darkzaitzev).
+
 - Nov 25: **Primm's Castle has a new map** - a castle interior seen in cutaway, the gate at the bottom and the Model Room at the
   top, that scrolls (wheel, drag, keys, right stick; it follows you), the same 22 rooms and 41 links, and no more second set of
   rooms under the real ones; **the Shuffle House is a real 3D building** (half-timbered walls, a striped big top, two turrets with

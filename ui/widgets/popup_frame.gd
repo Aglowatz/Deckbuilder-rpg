@@ -251,7 +251,12 @@ func reveal_body(step: float = 0.13) -> void:
 	_reveal_tween.tween_callback(func() -> void: _revealing = false)
 
 
-func _reveal_item(item: Control) -> void:
+## Dec 3 (the soak): `item_ref` is untyped on purpose. A row freed while the reveal runs (the box's body rebuilt) reaches this call as a
+## freed object, which a typed `Control` argument refuses with an engine error before the check below can run.
+func _reveal_item(item_ref: Variant) -> void:
+	if not is_instance_valid(item_ref):
+		return
+	var item: Control = item_ref as Control
 	if not is_instance_valid(item):
 		return
 	item.pivot_offset = item.size * 0.5
