@@ -19,7 +19,24 @@ var _rift: MeshInstance3D
 var _time: float = 0.0
 
 
+## Dec 4 (Part D3, the owner: the Rip station in the forest was too small): EVERY Rip station of the game is this size. `build`
+## sets it, whatever the scene that made the station set before, so no area can have a station of its own size again; the frame is
+## `FRAME_HEIGHT` tall (its top bar) and `FRAME_WIDTH` wide (its uprights) before the scale.
+const WORLD_SCALE: float = 1.0
+const FRAME_HEIGHT: float = 2.5
+const FRAME_WIDTH: float = 2.5
+## The room a station takes on the ground (the radius the scenes block for it).
+const FOOTPRINT: float = 1.3
+
+
+## The station's size in the world: (width, height) of its frame in metres. The rift station probe compares it across the areas.
+func world_size() -> Vector2:
+	var scale_now: Vector3 = global_transform.basis.get_scale() if is_inside_tree() else scale
+	return Vector2(FRAME_WIDTH * scale_now.x, FRAME_HEIGHT * scale_now.y)
+
+
 func build(sign_lines: Array[String], active_now: bool) -> void:
+	scale = Vector3.ONE * WORLD_SCALE
 	_add_platform()
 	for side: float in [-1.25, 1.25]:
 		_add_upright(side)

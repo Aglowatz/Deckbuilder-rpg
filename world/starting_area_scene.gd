@@ -222,9 +222,23 @@ func _build_ui() -> void:
 	hints.position = Vector2(1200, 1030)
 	hints.size = Vector2(700, 30)
 	host.add_child(hints)
+	# Dec 4 (Part D2, the owner: back in the forest on the way to the Lab, the menu, the character screen and the equipment would
+	# not open): once the opening is done the forest is an area like any other. It gets the same HUD as the town and the zones
+	# (the quest tracker, the gold, the Menu button with Character, Deck, Quests, Wardrobe, Packs, Glossary, Feats and Settings)
+	# and every hotkey works. During the opening it keeps its bare HUD: there is no kit to open yet.
+	if opening_done():
+		hud = TownHud.new()
+		host.add_child(hud)
+		dialogue.stand_behind(hud)
+		hud.character_pressed.connect(func() -> void: _open_screen(CharacterScreen.new()))
+		hud.deck_pressed.connect(_open_deck_builder)
+		hud.quests_pressed.connect(_open_quest_log)
+		hud.wardrobe_pressed.connect(func() -> void: _open_screen(WardrobeScreen.new()))
+		hud.packs_pressed.connect(func() -> void: _open_screen(PacksScreen.new()))
+		hints.visible = false  # the HUD has its own line
 	# New brief, Part B: only shown once a deck actually exists (a returning profile - see
 	# docs/design/open_questions.md D64); a brand-new arrival has nothing to edit yet.
-	if Session.deck != null:
+	elif Session.deck != null:
 		var deck_button: FancyButton = FancyButton.make("", &"", Vector2(180, 52))
 		PromptText.bind(deck_button, "Deck ({open_deck})")
 		# Fresh eyes Oct 30: left of the minimap ring (at x 1650 it sat under the ring's top edge).
@@ -242,12 +256,15 @@ func _build_ui() -> void:
 	# Fix pass Nov 7 (item 14, C5 F2): in the postgame the forest is a normal zone - the quest tracker, J for the Quest Log, the goal pin on
 	# the hatch (the quest marker layer resolves the "lab" spot).
 	if Session.flag(&"primm_defeated"):
-		var tracker: QuestTracker = QuestTracker.new()
-		tracker.position = Vector2(24, 24)
-		host.add_child(tracker)
+		if hud == null:  # Dec 4: the full HUD brings its own tracker
+			var tracker: QuestTracker = QuestTracker.new()
+			tracker.position = Vector2(24, 24)
+			host.add_child(tracker)
 		_postgame_markers = QuestMarkerLayer.install(self, Areas.START, _camera, _resolve_postgame_spot, host)
 		if not _screenshot_args.has("plain"):
 			_show_pending_popups.call_deferred()  # Dec 4: back from the Lab, its reward boxes open here
+	if not _screenshot_args.is_empty():
+		_shot_hooks.call_deferred()
 		TownHud.bind_hints(hints, "WASD / arrows: move      E / Space / Click: interact      {open_quests}: quests      {open_map}: map      Esc: menu", false)
 
 
@@ -568,16 +585,23 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		_open_full_map()
 		return
-	if not _locked and not dialogue.active and Session.flag(&"primm_defeated") and event.is_action_pressed(&"open_quests"):
+	if not _locked and not dialogue.active and (Session.flag(&"primm_defeated") or opening_done()) and event.is_action_pressed(&"open_quests"):
 		get_viewport().set_input_as_handled()
 		_open_quest_log()
 		return
+	# Dec 4 (Part D2): after the opening, C, P and the wardrobe key open their screens here as everywhere
+	if not _locked and not dialogue.active and opening_done():
+		for action: StringName in MENU_SCREENS.keys():
+			if event.is_action_pressed(action):
+				get_viewport().set_input_as_handled()
+				_open_screen(menu_screen(action))
+				return
 	if not _locked and not dialogue.active and Session.deck != null and event.is_action_pressed(&"open_deck"):
 		get_viewport().set_input_as_handled()
 		_open_deck_builder()
 		return
 	# Overnight Nov 17 (the first-30-minutes critic's #5: J, C and P did nothing here, with no word why): the hero says where they open
-	if not _locked and not dialogue.active and not Session.flag(&"primm_defeated"):
+	if not _locked and not dialogue.active and not Session.flag(&"primm_defeated") and not opening_done():
 		for action: StringName in [&"open_quests", &"open_character", &"open_packs", &"open_wardrobe"]:
 			if event.is_action_pressed(action):
 				get_viewport().set_input_as_handled()
@@ -703,6 +727,58 @@ func _open_deck_builder() -> void:
 		Audio.sfx(&"ui_close", -4.0))
 
 
+## Dec 4 (screenshots): `--stand=station` puts the hero in front of Rip's station, `--open=menu` opens the HUD's menu,
+## `--open=character` the Character screen.
+func _shot_hooks() -> void:
+	if str(_screenshot_args.get("stand", "")) == "station" and area.anchors.has("station") and player != null:
+		player.position = (area.anchors["station"] as Vector3) + Vector3(-1.6, 0.0, 2.4)
+	match str(_screenshot_args.get("open", "")):
+		"menu":
+			if hud != null:
+				hud.toggle_menu()
+		"character":
+			_open_screen(CharacterScreen.new())
+
+
+## Dec 4 (Part D2): the town's HUD, here once the opening is done (null during the opening).
+var hud: TownHud
+## The screens the hotkeys open after the opening (the Deck Station and the Quest Log have their own functions).
+const MENU_SCREENS: Dictionary = {&"open_character": "character", &"open_packs": "packs", &"open_wardrobe": "wardrobe"}
+
+
+## True once the opening is over: the hero has a profile and has come through the Forgotten Cave (or the hidden tunnel). From then
+## on the forest is a normal area, whenever and however the hero comes back to it.
+static func opening_done() -> bool:
+	return Session.profile != null and Session.profile.intro_dungeon_cleared
+
+
+static func menu_screen(action: StringName) -> Control:
+	match str(MENU_SCREENS.get(action, "")):
+		"character":
+			return CharacterScreen.new()
+		"packs":
+			return PacksScreen.new()
+		"wardrobe":
+			return WardrobeScreen.new()
+	return null
+
+
+## Opens a menu screen over the forest (it closes itself with its `closed` signal).
+func _open_screen(screen: Control) -> void:
+	if screen == null:
+		return
+	if _locked or dialogue.active or _popup_open:
+		screen.free()
+		return
+	Audio.sfx(&"ui_open")
+	_locked = true
+	_overlay_layer.add_child(screen)
+	screen.connect(&"closed", func() -> void:
+		screen.queue_free()
+		_locked = false
+		Audio.sfx(&"ui_close", -4.0))
+
+
 func _confirm_enter() -> void:
 	Audio.sfx(&"door")
 	if Session.flag(&"trial_cleared"):
@@ -740,12 +816,13 @@ func _build_postgame() -> void:
 	_station = FastTravelStation.new()
 	add_child(_station)
 	_station.position = pos
-	_station.scale = Vector3.ONE * 0.62
+	_station.icon_sign = true
+	# Dec 4 (Part D3): the forest's station was built at 0.62 of the others' size; `build` gives every station the one size
 	_station.build(travel.get_lines("travel.sign.forest"), true)
-	area.obstacles.append(Vector3(pos.x, pos.z, 0.8))
+	area.obstacles.append(Vector3(pos.x, pos.z, FastTravelStation.FOOTPRINT))
 	var rip: Dictionary = NpcSprites.rift_operator()
 	_rip = rip["node"] as Node3D
-	var rip_pos: Vector3 = pos + Vector3(1.2, 0.0, 0.5)
+	var rip_pos: Vector3 = pos + Vector3(1.9, 0.0, 0.6)  # Dec 4: beside the full-size station (he stood inside its frame at 1.2)
 	ModelKit.place(self, _rip, rip_pos, -40.0, TownPlayer.MODEL_SCALE * (1.0 if _rip is SpriteActor else 1.2))
 	area.obstacles.append(Vector3(rip_pos.x, rip_pos.z, 0.3))
 	var animation: AnimationPlayer = ModelKit.animation_player(_rip)

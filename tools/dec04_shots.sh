@@ -39,3 +39,7 @@ shot $BATTLE a_battle_flex_full_art_sleeve --sleeve=flex_full --no_intro=true --
 # Part E1: the reward screen with cards at their cap
 shot res://scenes/rewards.tscn e1_reward_at_cap --at_cap=true --boss=false --wait=4
 SHOT_RES=1280x720 shot res://scenes/rewards.tscn e1_reward_at_cap_1280 --at_cap=true --boss=false --wait=4
+# Part D: the world
+shot res://scenes/starting_area.tscn d2_forest_menu_open --postgame=1 --stand=station --open=menu --wait=8
+shot res://scenes/starting_area.tscn d2_forest_character_screen --postgame=1 --open=character --wait=8
+shot res://scenes/starting_area.tscn d3_forest_rip_station --postgame=1 --stand=station --wait=8
