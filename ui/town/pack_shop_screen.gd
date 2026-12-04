@@ -216,6 +216,12 @@ func _buy(pack: PackData, open_now: bool) -> void:
 		else:
 			_say(_pick(story.get_lines("pack.vendor.poor")), Color("ff8a85"))
 		return
+	# Dec 4 (Part D4): a plain Buy asks how many when the purse pays for more than one ("Buy and open" stays one pack)
+	if not open_now and not _skip_quantity and QuantityAsk.most(Session.gold, price) > 1:
+		quantity_picker = QuantityAsk.open(self, pack.display_name, price, Session.gold, 0, "They go to your inventory (Packs, in the Menu).")
+		quantity_picker.confirmed.connect(func(count: int) -> void: _buy_many(pack, count))
+		quantity_picker.tree_exited.connect(func() -> void: quantity_picker = null)
+		return
 	if not Session.buy_pack(pack):
 		return
 	Audio.sting(&"STG-PURCHASE")
@@ -226,6 +232,22 @@ func _buy(pack: PackData, open_now: bool) -> void:
 	_refresh()
 	if open_now:
 		PackOpeningScreen.open_from_inventory(self, pack.id, func() -> void: _refresh())
+
+
+## The open "how many?" pop-up (null when none), and a switch for callers that buy exactly one without asking (tests, scripts).
+var quantity_picker: AmountPicker = null
+var _skip_quantity: bool = false
+
+
+func _buy_many(pack: PackData, count: int) -> void:
+	if Session.buy_packs(pack, count) != count:
+		Audio.sfx(&"ui_error", -4.0)
+		return
+	Audio.sting(&"STG-PURCHASE")
+	if stage != null:
+		vendor_react("buy")
+	_say("Bought %d x %s." % [count, pack.display_name] if count > 1 else _pick(StoryText.shared().get_lines("pack.vendor.bought")), UIStyle.GOOD)
+	_refresh()
 
 
 func _pick(lines: Array[String]) -> String:

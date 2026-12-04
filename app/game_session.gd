@@ -861,6 +861,33 @@ func buy_item(item: ItemData, price: int) -> bool:
 	return true
 
 
+## Dec 4 (Part D4): buys `count` of the same item at `price` each in one go. All or nothing: with too little gold for all of them
+## nothing is bought. Returns how many were bought (0 or `count`).
+func buy_items(item: ItemData, price: int, count: int) -> int:
+	if item == null or count <= 0 or price < 0 or gold < price * count:
+		return 0
+	if not spend_gold(price * count):
+		return 0
+	for _copy: int in range(count):
+		add_item(item)
+	save_game()
+	return count
+
+
+## Dec 4 (Part D4): buys `count` of the same pack in one go, all or nothing. Returns how many were bought.
+func buy_packs(pack: PackData, count: int) -> int:
+	if profile == null or pack == null or count <= 0:
+		return 0
+	var price: int = PackShop.price_for(pack, profile)
+	if gold < price * count or not spend_gold(price * count):
+		return 0
+	for _copy: int in range(count):
+		add_pack(pack.id)
+		bump_counter("packs_bought")
+	save_game()
+	return count
+
+
 # ---- Progression (Part E) ----------------------------------------------------------------
 
 

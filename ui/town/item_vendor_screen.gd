@@ -167,19 +167,23 @@ func _ask_to_buy(item: ItemData, price: int) -> void:
 		_say("Not enough gold: %s costs %d." % [item.display_name, price], Color("ff8a85"))
 		vendor_react("poor")
 		return
+	# Dec 4 (Part D4, the owner): several of the same item at once - the "how many?" pop-up, from 1 to the most the purse pays for
 	var owned: bool = Session.profile.owns_item(item)
-	var detail: String = "%d gold. You will have %d gold left." % [price, Session.gold - price]
-	if owned:
-		detail += " You already own this - buying it tops up its uses."
-	var dialog: ConfirmDialog = ConfirmDialog.ask(self, "Buy %s?" % item.display_name, detail, "Buy", "Not now")
-	dialog.confirmed.connect(func() -> void: _buy(item, price))
+	quantity_picker = QuantityAsk.open(self, item.display_name, price, Session.gold, 0, "You already own this: each one bought is one more use." if owned else "Each one is one use in a fight.")
+	quantity_picker.confirmed.connect(func(count: int) -> void: _buy(item, price, count))
+	quantity_picker.tree_exited.connect(func() -> void: quantity_picker = null)
 
 
-func _buy(item: ItemData, price: int) -> void:
-	if not Session.buy_item(item, price):
+## The open "how many?" pop-up (null when none).
+var quantity_picker: AmountPicker = null
+
+
+func _buy(item: ItemData, price: int, count: int = 1) -> void:
+	if Session.buy_items(item, price, count) != count:
+		Audio.sfx(&"ui_error", -4.0)
 		return
 	Audio.sting(&"STG-PURCHASE")
-	_say("Bought %s." % item.display_name, UIStyle.GOOD)
+	_say("Bought %s." % item.display_name if count == 1 else "Bought %d x %s for %d gold." % [count, item.display_name, price * count], UIStyle.GOOD)
 	vendor_react("buy")
 	_refresh()
 

@@ -43,3 +43,8 @@ SHOT_RES=1280x720 shot res://scenes/rewards.tscn e1_reward_at_cap_1280 --at_cap=
 shot res://scenes/starting_area.tscn d2_forest_menu_open --postgame=1 --stand=station --open=menu --wait=8
 shot res://scenes/starting_area.tscn d2_forest_character_screen --postgame=1 --open=character --wait=8
 shot res://scenes/starting_area.tscn d3_forest_rip_station --postgame=1 --stand=station --wait=8
+if [ -z "$ONLY" ] || [[ "$ONLY" == d4_* ]]; then
+	for res in 1920x1080 1280x720; do
+		timeout 300 /c/Tools/Godot/Godot_v4.7.2-stable_win64.exe --path . --resolution "$res" -s res://tools/dec04_shop_shots.gd 2>&1 | grep -E "dec04_shop_shots|SCRIPT ERROR"
+	done
+fi
