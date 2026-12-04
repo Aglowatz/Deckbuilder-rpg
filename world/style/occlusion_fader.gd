@@ -354,7 +354,7 @@ func _piece_type(piece: MeshInstance3D) -> StringName:
 ## Starts a scan of the tree for candidates. The work is spread over frames (SCAN_BATCH meshes each): a big zone has thousands of meshes and one frame of scanning was a
 ## visible hitch. The old candidate list keeps working until the new one is complete.
 func _scan() -> void:
-	var path: Affinity.Type = Session.profile.primary_affinity if Session.profile != null else Affinity.Type.NEUTRAL
+	var path: Affinity.Type = Session.deck_main_path() if Session.profile != null else Affinity.Type.NEUTRAL  # Dec 4: the deck in use, not the starting Path
 	outline_color = Color(1.0, 0.96, 0.86) if path == Affinity.Type.NEUTRAL else PathPalette.main(path).lightened(0.45)
 	_pending = root.find_children("*", "MeshInstance3D", true, false)
 	_pending_index = 0

@@ -55,6 +55,9 @@ func setup(index: int) -> void:
 		picture.position = Vector2((PILE_SIZE.x - BACK_SIZE.x) * 0.5 + float(layer - 1) * 2.5, 30.0 - float(layer) * 2.5)
 		picture.modulate = Color(0.78, 0.74, 0.82) if layer < 2 else Color.WHITE
 		picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if layer == 2 and index == 0:
+			picture.name = "TopBack"
+			SleeveShimmer.apply(picture, CardView.player_sleeve_id())  # Dec 4 (Part A4): the Path-ology sleeve shimmers on the pile
 		_stack.add_child(picture)
 	count_label = UIKit.label("Deck 0", &"", 22, Color("fff3d6"), HORIZONTAL_ALIGNMENT_CENTER)
 	count_label.add_theme_font_override("font", UIStyle.font_bold())

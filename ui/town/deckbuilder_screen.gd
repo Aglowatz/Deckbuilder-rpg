@@ -443,7 +443,7 @@ func _build_sleeve_button() -> FancyButton:
 ## The sleeve the deck being edited wears (what a duel would show; "" = its Path's own back).
 func editing_sleeve() -> String:
 	var saved: DeckBox.SavedDeck = _editing_deck()
-	return Sleeves.effective(saved.sleeve, Session.flags) if saved != null else Sleeves.DEFAULT
+	return Session.shown_sleeve(saved.sleeve if saved != null else Sleeves.DEFAULT)  # Dec 4: never "no sleeve"
 
 
 func open_sleeve_picker() -> SleevePicker:
@@ -503,6 +503,7 @@ func _refresh_deck_bar() -> void:
 	if _sleeve_button != null:
 		_sleeve_button.text = "Sleeve: %s" % Sleeves.display_name(editing_sleeve())
 		_sleeve_thumb.texture = SleevePicker.texture_of(editing_sleeve())
+		SleeveShimmer.apply(_sleeve_thumb, editing_sleeve())
 
 
 func _edit_deck(index: int) -> void:
@@ -1375,7 +1376,11 @@ func open_suggest() -> void:
 ## The Path choices offered: each Path the player owns 8+ cards of (the main Path first), then pairs with it when two Paths are allowed.
 func suggest_choices() -> Array[Array]:
 	var mix: Dictionary = DeckInsights.path_mix(Session.profile.owned_cards)
+	# Dec 4: "the main Path" is the Path the player owns the most cards of, not the one chosen at the start
 	var main: Affinity.Type = Session.profile.primary_affinity
+	for path: Affinity.Type in Affinity.colored_types():
+		if int(mix.get(int(path), 0)) > int(mix.get(int(main), 0)):
+			main = path
 	var singles: Array[Affinity.Type] = [main]
 	for path: Affinity.Type in Affinity.colored_types():
 		if path != main and int(mix.get(int(path), 0)) >= 8:

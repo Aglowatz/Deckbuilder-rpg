@@ -1509,6 +1509,9 @@ func from_dict(data: Dictionary) -> bool:
 		sleeves_known.append(str(id))
 	last_sleeve = str(saved_sleeves.get("last", ""))
 	sync_sleeves(false)
+	dress_decks()  # Dec 4 (Part A1): a deck on "Your Path's back" gets the matching Path sleeve
+	if draft != null and draft.sleeve == Sleeves.DEFAULT:
+		draft.sleeve = shown_sleeve(last_sleeve)
 	pending_draft_result = {}
 	cosmetics = CosmeticState.new()
 	if data.has("cosmetics"):
@@ -1654,6 +1657,7 @@ func _essence_to_dict() -> Dictionary:
 
 
 func save_game() -> void:
+	dress_decks()  # Dec 4 (Part A1): no deck is ever saved without a sleeve
 	if not save_enabled or profile == null:
 		return
 	if _draft_real_profile != null:
@@ -1692,8 +1696,10 @@ func _sync_active_deck() -> void:
 	if deck_box.size() == 0:
 		deck_box.create(deck.deck_name if not deck.deck_name.is_empty() else DECK_NAME, DeckBox.ids_of(deck), ProgressionTable.EXPANDED_DECK_SLOTS)
 		deck_box.active = 0
+		dress_decks()  # Dec 4 (Part A1): a new game's first deck starts in the sleeve of the Path the player chose
 		return
 	deck_box.set_cards(deck_box.active, DeckBox.ids_of(deck))
+	dress_decks()  # the first deck may exist before the Path is chosen: it is dressed as soon as there is a hero
 
 
 func deck_lookup() -> Callable:
@@ -1719,6 +1725,8 @@ func save_deck_to_slot(slot: int, edited: Deck, deck_name: String, cover: String
 	if not slot_open(slot):
 		return -1
 	var index: int = deck_box.save_to_slot(slot, deck_name, DeckBox.ids_of(edited), cover)
+	if index >= 0 and deck_box.decks[index].sleeve == Sleeves.DEFAULT:
+		deck_box.decks[index].sleeve = new_deck_sleeve(deck_box.decks[index].card_ids)  # Dec 4 (Part A1): a new deck's first sleeve
 	if index >= 0 and not flag(&"deck_edited"):
 		set_flag(&"deck_edited")  # Part 9: the first deck edit (quest "Make It Yours")
 		refresh_quests()
@@ -1756,6 +1764,7 @@ func store_deck(index: int, edited: Deck) -> bool:
 func new_saved_deck(deck_name: String = DeckBox.DEFAULT_NAME, ids: Array[String] = [] as Array[String]) -> int:
 	var index: int = deck_box.create(deck_name, ids, deck_capacity())
 	if index >= 0:
+		deck_box.decks[index].sleeve = new_deck_sleeve(ids)  # Dec 4 (Part A1): its main Path's sleeve, or the last one picked
 		save_game()
 	return index
 
@@ -1794,13 +1803,59 @@ func sync_sleeves(announce: bool = true) -> Array[String]:
 	return fresh
 
 
+## Dec 4 (Part A1): the sleeve of the Path the player chose at the start (Pathless for a hero on no Path). There is no "Your Path's
+## back" any more: this is what a deck with no sleeve of its own shows, and what a new game's first deck starts in.
+func hero_path_sleeve() -> String:
+	return Sleeves.path_sleeve(profile.primary_affinity if profile != null else Affinity.Type.NEUTRAL)
+
+
+## Dec 4 (the owner's rule: the starting Path decides only the starting deck): the main Path of the deck being played - the Path most
+## of its cards are on - or no Path (NEUTRAL) when it has no clear one. What follows "your Path" after the start reads this, never
+## `profile.primary_affinity`: the warning in a zone that works against your Path, the tint of the hero's outline behind walls, the
+## colour the old well answers in.
+func deck_main_path() -> Affinity.Type:
+	if deck == null:
+		return Affinity.Type.NEUTRAL
+	var path: int = Sleeves.main_path(deck.cards)
+	return Affinity.Type.NEUTRAL if path < 0 else path as Affinity.Type
+
+
+## What a deck with sleeve `chosen` shows: `chosen` when it is set and unlocked, else the hero's Path sleeve.
+func shown_sleeve(chosen: String) -> String:
+	var worn: String = Sleeves.effective(chosen, flags)
+	return worn if worn != Sleeves.DEFAULT else hero_path_sleeve()
+
+
+## The sleeve a NEW deck made of `ids` starts in: its main Path's (the most cards), or the sleeve picked last when it has no clear
+## main Path (an empty deck, two Paths level), or the hero's Path sleeve when no sleeve was ever picked.
+func new_deck_sleeve(ids: Array[String]) -> String:
+	var cards: Array[CardData] = []
+	for id: String in ids:
+		cards.append(card_by_id(id))
+	var main: String = Sleeves.main_path_sleeve(cards)
+	if not main.is_empty():
+		return main
+	return shown_sleeve(last_sleeve)
+
+
+## Every saved deck with no sleeve gets the hero's Path sleeve: a new game's first deck, and the decks of a save from before Dec 4
+## that wore "Your Path's back" (they look exactly as they did). Nothing happens before the hero has a profile.
+func dress_decks() -> void:
+	if profile == null or deck_box == null:
+		return
+	for saved: DeckBox.SavedDeck in deck_box.decks:
+		if saved.sleeve == Sleeves.DEFAULT:
+			saved.sleeve = hero_path_sleeve()
+
+
 ## Shows the waiting "New card sleeve unlocked" notices unless a battle is pending (a zone is freed by its boss fight: the notice
 ## comes when the fight is over, with the feats, never across the battle). `flush_feat_toasts` calls it too.
 func flush_sleeve_notices() -> void:
 	if _sleeve_notice_queue.is_empty() or pending_battle != null or toasts == null:
 		return
-	for id: String in _sleeve_notice_queue:
-		toasts.show_toast(Sleeves.unlock_notice(id), UIStyle.GOLD, CardIcons.ui("card-pick"))
+	# Dec 4: one notice for the sleeves that unlocked together (a medallion sleeve and its Full Art; Primm's three)
+	for words: String in Sleeves.unlock_notices(_sleeve_notice_queue):
+		toasts.show_toast(words, UIStyle.GOLD, CardIcons.ui("card-pick"))
 	_sleeve_notice_queue = []
 
 
@@ -1836,7 +1891,7 @@ func player_sleeve() -> String:
 		chosen = draft.sleeve
 	elif deck_box != null and deck_box.active_deck() != null:
 		chosen = deck_box.active_deck().sleeve
-	return Sleeves.effective(chosen, flags)
+	return shown_sleeve(chosen)  # Dec 4: never "no sleeve" - the hero's Path sleeve stands in
 
 
 ## The UI art id of `player_sleeve` ("" = none: the caller shows the Path back).
@@ -4649,7 +4704,7 @@ func start_draft(challenge_id: String, paths: Array[int]) -> bool:
 	var multi_ok: bool = chosen.size() >= 3 and flag(MultiPathLock.FLAG_UNLOCKED)
 	draft = DraftEngine.start(content, challenge_id, chosen, profile.level, DraftArena.daily_seed(challenge_id) if daily else rng.randi() % 1000000 + 1, two_ok, multi_ok)
 	draft.max_paths = DraftArena.max_paths(flags)  # Fable Nov 24: the opponents' Paths follow the story, never the player's choice
-	draft.sleeve = Sleeves.effective(last_sleeve, flags)  # Dec 3 sleeves: a draft deck starts in the sleeve the player chose last
+	draft.sleeve = shown_sleeve(last_sleeve)  # Dec 3 sleeves: a draft deck starts in the sleeve the player chose last (Dec 4: never none)
 	draft.fee_paid = fee
 	draft.dungeon_key = DraftArena.dungeon_key_of(challenge_id)
 	save_game()

@@ -40,6 +40,11 @@ func _clear_arena() -> void:
 	Session.check_feats()
 
 
+## Dec 4: a medallion sleeve and its Full Art unlock together and share one notice.
+func _pair_notice(id: String) -> String:
+	return Sleeves.unlock_notices([id, Sleeves.full_of(id)] as Array[String])[0]
+
+
 func _listen() -> ToastLayer:
 	var layer: ToastLayer = ToastLayer.new()
 	add_child_autofree(layer)
@@ -66,11 +71,12 @@ func _station() -> DeckbuilderScreen:
 # ---- the catalogue ----------------------------------------------------------------------------------------------------------------
 
 
-func test_twelve_sleeves_six_open_from_the_start() -> void:
-	assert_eq(Sleeves.ids().size(), 12)
+func test_twenty_two_sleeves_six_open_from_the_start() -> void:
+	assert_eq(Sleeves.ids().size(), 22)
 	var start: Array[String] = Sleeves.unlocked({})
 	assert_eq(start, ["beefcake", "gourmand", "necrocrat", "refusemancer", "pathless", "dex"] as Array[String], "every painted back already in the game")
-	assert_eq(Sleeves.unlockable(), ["flex", "escoffina", "agnes", "compostella", "clashatorium", "shuffle_house"] as Array[String])
+	assert_eq(Sleeves.character_sleeves(), ["flex", "escoffina", "agnes", "compostella", "clashatorium", "shuffle_house", "primm"] as Array[String])
+	assert_eq(Sleeves.unlockable().size(), 16, "seven pairs, Prismatic and Path-ology")
 	for id: String in Sleeves.ids():
 		assert_true(UiArt.has(Sleeves.art_id(id)), "%s has a picture (%s)" % [id, Sleeves.art_id(id)])
 		assert_false(Sleeves.display_name(id).is_empty())
@@ -116,7 +122,8 @@ func test_a_leaders_sleeve_unlocks_when_their_zone_is_freed() -> void:
 		_free_zone(str(pairs[id]))
 		assert_true(Session.sleeve_unlocked(id), "%s unlocks with %s" % [id, pairs[id]])
 		assert_true(Session.sleeves_known.has(id))
-		assert_true(toasts.history.has(Sleeves.unlock_notice(id)), "the notice: %s" % Sleeves.unlock_notice(id))
+		assert_true(Session.sleeve_unlocked(Sleeves.full_of(id)), "and so does its Full Art")
+		assert_true(toasts.history.has(_pair_notice(id)), "the notice: %s" % _pair_notice(id))
 	assert_false(Session.sleeve_unlocked("clashatorium"), "the arena's is another matter")
 	assert_false(Session.sleeve_unlocked("shuffle_house"))
 
@@ -126,8 +133,9 @@ func test_the_notice_is_shown_once() -> void:
 	_free_zone(GainlandsZone.ID)
 	Session.check_feats()
 	Session.set_flag(&"some_other_flag")
-	assert_eq(toasts.history.count(Sleeves.unlock_notice("flex")), 1)
-	assert_true(Sleeves.unlock_notice("flex").begins_with("New card sleeve unlocked: Grandmaster Flex"))
+	assert_eq(toasts.history.count(_pair_notice("flex")), 1)
+	assert_true(_pair_notice("flex").begins_with("New card sleeves unlocked: Grandmaster Flex, with its Full Art."), _pair_notice("flex"))
+	assert_true(Sleeves.unlock_notice("pathology").begins_with("New card sleeve unlocked: Path-ology"))
 
 
 func test_the_notice_waits_for_the_battle_to_end() -> void:
@@ -136,10 +144,10 @@ func test_the_notice_waits_for_the_battle_to_end() -> void:
 	Session.pending_battle = BattleContext.new()
 	_free_zone(HeapZone.ID)
 	assert_true(Session.sleeve_unlocked("compostella"), "the sleeve is unlocked at once")
-	assert_false(toasts.history.has(Sleeves.unlock_notice("compostella")), "no notice over the battle")
+	assert_false(toasts.history.has(_pair_notice("compostella")), "no notice over the battle")
 	Session.pending_battle = null
 	Session.flush_feat_toasts()
-	assert_true(toasts.history.has(Sleeves.unlock_notice("compostella")), "shown once the battle is over")
+	assert_true(toasts.history.has(_pair_notice("compostella")), "shown once the battle is over")
 
 
 func test_the_arena_sleeve_unlocks_when_every_bout_of_the_last_tier_is_won() -> void:
@@ -151,7 +159,8 @@ func test_the_arena_sleeve_unlocks_when_every_bout_of_the_last_tier_is_won() -> 
 	assert_false(Session.sleeve_unlocked("clashatorium"), "one bout of the Diamond Sand is left")
 	Session.set_flag(ArenaDefs.flag_name(last[last.size() - 1].id))
 	assert_true(Session.sleeve_unlocked("clashatorium"), "the Diamond Sand is complete")
-	assert_true(toasts.history.has(Sleeves.unlock_notice("clashatorium")))
+	assert_true(Session.sleeve_unlocked("clashatorium_full"))
+	assert_true(toasts.history.has(_pair_notice("clashatorium")))
 
 
 func test_the_shuffle_house_sleeve_unlocks_when_the_halls_are_cleared() -> void:
@@ -160,7 +169,8 @@ func test_the_shuffle_house_sleeve_unlocks_when_the_halls_are_cleared() -> void:
 	assert_false(Session.sleeve_unlocked("shuffle_house"), "a won table is not the Halls")
 	Session.set_flag(StringName(DraftChallenges.won_flag(DraftArena.HALLS_ID)))
 	assert_true(Session.sleeve_unlocked("shuffle_house"))
-	assert_true(toasts.history.has(Sleeves.unlock_notice("shuffle_house")))
+	assert_true(Session.sleeve_unlocked("shuffle_house_full"))
+	assert_true(toasts.history.has(_pair_notice("shuffle_house")))
 	# the same flag finishes the side quest "Lost in the Halls"
 	assert_true(FileAccess.get_file_as_string("res://core/draft/draft_arena_quests.gd").contains("Condition.flag(DraftChallenges.won_flag(DraftArena.HALLS_ID))"))
 
@@ -183,10 +193,11 @@ func test_each_deck_keeps_its_own_sleeve_through_a_save() -> void:
 	assert_true(Session.sleeves_known.has("flex"))
 
 
-func test_a_new_deck_and_a_deck_from_an_older_save_wear_no_sleeve() -> void:
-	assert_eq(Session.deck_box.decks[0].sleeve, Sleeves.DEFAULT, "a new game's deck")
-	assert_eq(DeckBox.SavedDeck.from_dict({"name": "Old", "cards": [], "slot": 0, "cover": ""}).sleeve, Sleeves.DEFAULT, "a deck saved before sleeves")
-	assert_eq(Session.player_sleeve(), Sleeves.DEFAULT)
+func test_a_new_games_deck_wears_its_paths_sleeve_and_the_duel_looks_as_before() -> void:
+	# Dec 4 (Part A1): no deck wears "no sleeve" any more; the first deck starts in the sleeve of the Path the player chose
+	assert_eq(Session.deck_box.decks[0].sleeve, "beefcake", "a new game's deck")
+	assert_eq(DeckBox.SavedDeck.from_dict({"name": "Old", "cards": [], "slot": 0, "cover": ""}).sleeve, Sleeves.DEFAULT, "a deck saved before sleeves is read as not set")
+	assert_eq(Session.player_sleeve(), "beefcake")
 	assert_eq(CardView.player_sleeve_back_id(), CardView.player_back_id(), "so the duel shows what it showed before: the Path's back")
 	assert_eq(CardView.player_back_id(), "UI-CARDBACK-B")
 
@@ -203,11 +214,12 @@ func test_a_copied_deck_keeps_the_sleeve() -> void:
 func test_a_locked_sleeve_cannot_be_put_on_a_deck() -> void:
 	for id: String in Sleeves.unlockable():
 		assert_false(Session.set_deck_sleeve(0, id), "%s is locked" % id)
-	assert_eq(Session.deck_box.decks[0].sleeve, Sleeves.DEFAULT)
+	assert_eq(Session.deck_box.decks[0].sleeve, "beefcake")
 	assert_false(Session.set_deck_sleeve(0, "no_such_sleeve"))
+	assert_false(Session.set_deck_sleeve(0, Sleeves.DEFAULT), "and no deck can be set to no sleeve")
 	# a save edited (or from a later build) to wear a locked sleeve shows the Path's back
 	Session.deck_box.decks[0].sleeve = "agnes"
-	assert_eq(Session.player_sleeve(), Sleeves.DEFAULT)
+	assert_eq(Session.player_sleeve(), "beefcake")
 	assert_eq(CardView.player_sleeve_back_id(), "UI-CARDBACK-B")
 	_free_zone(DnaZone.ID)
 	assert_eq(Session.player_sleeve(), "agnes", "and wears it once it is earned")
@@ -242,7 +254,7 @@ func test_each_decks_sleeve_shows_in_its_duel() -> void:
 	add_child_autofree(theirs)
 	theirs.setup(1)
 	assert_eq((theirs._stack.get_child(0) as TextureRect).texture, UiArt.texture("UI-CARDBACK-C"), "the opponent's pile")
-	assert_eq(_back_view(false, false).back_id(), "UI-CARDBACK-B", "an unseen card in the Collection Book keeps the Path back")
+	assert_eq(_back_view(false, false).back_id(), CardView.player_sleeve_back_id(), "Dec 4: an unseen card in the Collection Book wears the sleeve of the deck in use, not the starting Path's back")
 	# the other deck
 	assert_true(Session.use_deck(second))
 	assert_eq(Session.player_sleeve(), "escoffina")
@@ -266,13 +278,15 @@ func test_the_station_has_a_sleeve_button_that_opens_the_picker() -> void:
 	var screen: DeckbuilderScreen = await _station()
 	var button: FancyButton = screen.find_child("SleeveButton", true, false) as FancyButton
 	assert_not_null(button, "the deck has a Sleeve button")
-	assert_eq(button.text, "Sleeve: Your Path's back")
+	assert_eq(button.text, "Sleeve: Beefcake")
 	assert_not_null(button.find_child("SleeveThumb", true, false), "with a picture of the sleeve")
 	button.pressed.emit()
 	await wait_process_frames(2)
 	var picker: SleevePicker = screen.find_child("SleevePicker", true, false) as SleevePicker
 	assert_not_null(picker, "it opens the picker")
-	assert_eq(picker.tiles.size(), 13, "the Path's own back and the twelve sleeves")
+	assert_eq(picker.tiles.size(), 22, "the twenty-two sleeves, and no tile for the Path's own back")
+	assert_false(picker.tiles.has(Sleeves.DEFAULT))
+	assert_null(picker.find_child("Sleeve_default", true, false))
 	# a locked one is greyed out under a padlock, says how to unlock it, and cannot be chosen
 	var locked: FancyButton = picker.tiles["agnes"] as FancyButton
 	assert_true(bool(locked.get_meta(&"locked")))
@@ -282,7 +296,7 @@ func test_the_station_has_a_sleeve_button_that_opens_the_picker() -> void:
 	locked.pressed.emit()
 	await wait_process_frames(1)
 	assert_false(picker.is_queued_for_deletion(), "the picker stays open")
-	assert_eq(Session.deck_box.decks[0].sleeve, Sleeves.DEFAULT, "nothing was chosen")
+	assert_eq(Session.deck_box.decks[0].sleeve, "beefcake", "nothing was chosen")
 	assert_true(picker.info.text.contains("Locked. Free the D.N.A."), picker.info.text)
 	# hover and focus name the sleeve and its source
 	(picker.tiles["dex"] as FancyButton).mouse_entered.emit()
@@ -315,18 +329,19 @@ func test_the_picker_works_from_the_keyboard_and_the_controller() -> void:
 	await wait_process_frames(2)
 	assert_null(screen.find_child("SleevePicker", true, false), "Escape closes the picker")
 	assert_true(is_instance_valid(screen) and not screen.is_queued_for_deletion(), "and not the station")
-	assert_eq(Session.deck_box.decks[0].sleeve, Sleeves.DEFAULT)
+	assert_eq(Session.deck_box.decks[0].sleeve, "beefcake")
 	# Enter / A on a focused tile chooses it (a button's own press)
 	picker = screen.open_sleeve_picker()
 	await wait_process_frames(3)
 	assert_true(picker.choose("pathless"))
 	assert_eq(Session.deck_box.decks[0].sleeve, "pathless")
-	# back to no sleeve
+	# there is no way back to "no sleeve": a Path sleeve is a sleeve like any other
 	await wait_process_frames(2)
 	picker = screen.open_sleeve_picker()
 	await wait_process_frames(2)
-	assert_true(picker.choose(Sleeves.DEFAULT))
-	assert_eq(Session.deck_box.decks[0].sleeve, Sleeves.DEFAULT)
+	assert_false(picker.choose(Sleeves.DEFAULT))
+	assert_true(picker.choose("beefcake"))
+	assert_eq(Session.deck_box.decks[0].sleeve, "beefcake")
 
 
 # ---- the draft deck ---------------------------------------------------------------------------------------------------------------
@@ -365,7 +380,7 @@ func test_the_draft_deck_screen_has_the_sleeve_button() -> void:
 	await wait_process_frames(3)
 	var button: FancyButton = screen.find_child("SleeveButton", true, false) as FancyButton
 	assert_not_null(button, "the draft deck has a Sleeve button")
-	assert_eq(button.text, "Sleeve: Your Path's back")
+	assert_eq(button.text, "Sleeve: Beefcake")
 	button.pressed.emit()
 	await wait_process_frames(2)
 	var picker: SleevePicker = screen.find_child("SleevePicker", true, false) as SleevePicker

@@ -106,7 +106,7 @@ func _tile(slot: int, rect: Rect2) -> FancyButton:
 	var face: Control = cover_tile(cover, rect.size, saved.name, paths, index == box.active)
 	tile.add_child(face)
 	# Dec 3 sleeves: the deck's card back, small, on the right edge of its tile (the sleeve it wears, or its Path's own back)
-	var sleeve: TextureRect = SleevePicker.thumb(Sleeves.effective(saved.sleeve, Session.flags), minf(42.0, rect.size.y * 0.3))
+	var sleeve: TextureRect = SleevePicker.thumb(Session.shown_sleeve(saved.sleeve), minf(42.0, rect.size.y * 0.3))
 	sleeve.name = "Sleeve"
 	sleeve.position = Vector2(rect.size.x - sleeve.size.x - 7.0, rect.size.y * 0.3)
 	tile.add_child(sleeve)

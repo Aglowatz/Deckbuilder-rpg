@@ -31,9 +31,117 @@ SLEEVES = {
     "UI-SLEEVE-ESCOFFINA": ("UI-CARDBACK-G", 0.53, 0.85, 0.82, ("portrait", "NPC-ESCOFFINA"), (268, 150), 150, (230, 184, 90), (22, 52, 96)),
     "UI-SLEEVE-AGNES": ("UI-CARDBACK-N", -0.03, 0.85, 0.66, ("portrait", "NPC-AGNES"), (262, 150), 150, (196, 200, 216), (40, 26, 66)),
     "UI-SLEEVE-COMPOSTELLA": ("UI-CARDBACK-R", 0.05, 0.95, 0.74, ("portrait", "NPC-COMPOSTELLA"), (250, 170), 156, (220, 176, 76), (20, 54, 34)),
-    "UI-SLEEVE-CLASHATORIUM": ("UI-CARDBACK-C", 0.0, 0.25, 0.80, ("icon", "ICON-MAP-ARENA"), (128, 128), 132, (236, 194, 96), (74, 46, 26)),
-    "UI-SLEEVE-SHUFFLEHOUSE": ("UI-CARDBACK-N", 0.13, 1.0, 0.82, ("icon", "ICON-MAP-DRAFT"), (128, 128), 132, (240, 200, 104), (30, 24, 70)),
+    # Dec 4 (Part A2): the arena's sleeve shows its walrus host, Announcer Grand Bellows; the Shuffle House's shows Octavia Eightfold
+    "UI-SLEEVE-CLASHATORIUM": ("UI-CARDBACK-C", 0.0, 0.25, 0.80, ("portrait", "NPC-BELLOWS"), (280, 190), 150, (236, 194, 96), (110, 30, 26)),
+    "UI-SLEEVE-SHUFFLEHOUSE": ("UI-CARDBACK-N", 0.13, 1.0, 0.82, ("portrait", "NPC-OCTAVIA"), (184, 176), 140, (240, 200, 104), (70, 22, 60)),
+    # Dec 4 (Part A4): Primm, ivory and gold
+    "UI-SLEEVE-PRIMM": ("UI-CARDBACK-C", 0.0, 0.12, 1.0, ("portrait", "NPC-PRIMM"), (268, 124), 116, (246, 214, 120), (232, 226, 208)),
 }
+
+CARDS = os.path.join(ROOT, "assets", "art", "cards")
+# Dec 4 (Part A3): the Full Art sleeves - the character edge to edge, a thin ornamental border. id: (source folder, file, field
+# colour behind a cut-out, zoom, vertical focus 0..1, border colour)
+FULL_ART = {
+    "UI-SLEEVE-FLEX-FULL": (CARDS, "T-15", None, 1.0, 0.5, (224, 172, 70)),
+    "UI-SLEEVE-ESCOFFINA-FULL": (CARDS, "G-33", None, 1.0, 0.5, (230, 184, 90)),
+    "UI-SLEEVE-AGNES-FULL": (PORTRAITS, "NPC-AGNES", ((58, 36, 92), (18, 12, 34)), 1.0, 0.5, (196, 200, 216)),
+    "UI-SLEEVE-COMPOSTELLA-FULL": (CARDS, "R-33", None, 1.0, 0.5, (220, 176, 76)),
+    "UI-SLEEVE-CLASHATORIUM-FULL": (CARDS, "C-36", None, 1.0, 0.5, (236, 194, 96)),
+    "UI-SLEEVE-SHUFFLEHOUSE-FULL": (CARDS, "P4-04", None, 1.0, 0.5, (240, 200, 104)),
+    "UI-SLEEVE-PRIMM-FULL": (PORTRAITS, "CUT-PRIMM", ((236, 228, 206), (150, 132, 96)), 1.0, 0.5, (246, 214, 120)),
+}
+SPECIAL = ("UI-SLEEVE-PRISMATIC", "UI-SLEEVE-PATHOLOGY")
+ALL_IDS = list(SLEEVES) + list(FULL_ART) + list(SPECIAL)
+
+
+def thin_border(image, colour):
+    """A thin ornamental border: a dark hairline, a gold line, a second fine line inside, and four small corner diamonds."""
+    draw = ImageDraw.Draw(image)
+    w, h = image.size
+    dark = (22, 14, 12)
+    draw.rectangle((0, 0, w - 1, h - 1), outline=dark, width=5)
+    draw.rectangle((5, 5, w - 6, h - 6), outline=colour, width=7)
+    draw.rectangle((12, 12, w - 13, h - 13), outline=dark, width=2)
+    draw.rectangle((22, 22, w - 23, h - 23), outline=colour, width=2)
+    for cx, cy in ((22, 22), (w - 23, 22), (22, h - 23), (w - 23, h - 23)):
+        draw.polygon([(cx, cy - 15), (cx + 15, cy), (cx, cy + 15), (cx - 15, cy)], fill=colour, outline=dark)
+    return image
+
+
+def build_full(sleeve_id):
+    folder, name, field, zoom, focus, colour = FULL_ART[sleeve_id]
+    source = Image.open(os.path.join(folder, name + ".webp")).convert("RGBA")
+    back = Image.new("RGBA", SIZE, (0, 0, 0, 255))
+    if field is not None:
+        top, bottom = field
+        gradient = Image.new("RGB", (1, SIZE[1]))
+        for y in range(SIZE[1]):
+            k = y / float(SIZE[1] - 1)
+            gradient.putpixel((0, y), tuple(int(top[i] + (bottom[i] - top[i]) * k) for i in range(3)))
+        back = gradient.resize(SIZE).convert("RGBA")
+        glow = Image.new("RGBA", SIZE, (0, 0, 0, 0))
+        ImageDraw.Draw(glow).ellipse((60, 80, SIZE[0] - 60, SIZE[1] - 260), fill=(255, 255, 255, 70))
+        back.alpha_composite(glow.filter(ImageFilter.GaussianBlur(90)))
+    scale = max(SIZE[0] / float(source.size[0]), SIZE[1] / float(source.size[1])) * zoom
+    scaled = source.resize((int(source.size[0] * scale + 0.5), int(source.size[1] * scale + 0.5)), Image.LANCZOS)
+    left = (scaled.size[0] - SIZE[0]) // 2
+    top_px = int((scaled.size[1] - SIZE[1]) * focus)
+    back.alpha_composite(scaled.crop((left, top_px, left + SIZE[0], top_px + SIZE[1])))
+    return thin_border(back.convert("RGB"), colour)
+
+
+def build_prismatic():
+    """Four Paths at once: the four painted Path backs as four diagonal quarters that melt into each other, the Pathless back's
+    medallion in the middle, and a light prismatic wash over it all."""
+    names = ["UI-CARDBACK-B", "UI-CARDBACK-G", "UI-CARDBACK-R", "UI-CARDBACK-N"]
+    backs = [Image.open(os.path.join(UI, name + ".webp")).convert("RGB").resize(SIZE, Image.LANCZOS) for name in names]
+    w, h = SIZE
+    out = backs[0].copy()
+    for index, corner in enumerate(((0, 0), (w, 0), (0, h), (w, h))):
+        mask = Image.new("L", SIZE, 0)
+        cx, cy = corner
+        ImageDraw.Draw(mask).rectangle((min(cx, w // 2), min(cy, h // 2), max(cx, w // 2), max(cy, h // 2)), fill=255)
+        out = Image.composite(backs[index], out, mask.filter(ImageFilter.GaussianBlur(46)))
+    centre = Image.open(os.path.join(UI, "UI-CARDBACK-C.webp")).convert("RGB").resize(SIZE, Image.LANCZOS)
+    ring = Image.new("L", SIZE, 0)
+    ImageDraw.Draw(ring).ellipse((CENTRE[0] - 176, CENTRE[1] - 176, CENTRE[0] + 176, CENTRE[1] + 176), fill=255)
+    out = Image.composite(centre, out, ring.filter(ImageFilter.GaussianBlur(5)))
+    wash = Image.new("RGB", SIZE)
+    pixels = wash.load()
+    for y in range(h):
+        for x in range(w):
+            r, g, b = colorsys.hsv_to_rgb(((x + y * 0.6) / float(w * 1.3)) % 1.0, 0.55, 1.0)
+            pixels[x, y] = (int(r * 255), int(g * 255), int(b * 255))
+    out = Image.blend(out, ImageChops.screen(out, wash), 0.22)
+    return ImageEnhance.Contrast(out).enhance(1.05)
+
+
+def build_pathology():
+    """Shiny, colourful and special: the Pathless back turned to mother-of-pearl - its hue runs through the whole rainbow along the
+    diagonal, bright and saturated, with the gold trim kept. The game adds a moving shimmer on top (ui/shaders/sleeve_shimmer)."""
+    base = Image.open(os.path.join(UI, "UI-CARDBACK-C.webp")).convert("RGB").resize(SIZE, Image.LANCZOS)
+    w, h = SIZE
+    grey = ImageEnhance.Contrast(base.convert("L")).enhance(1.25)
+    rainbow = Image.new("RGB", SIZE)
+    pixels = rainbow.load()
+    values = grey.load()
+    for y in range(h):
+        for x in range(w):
+            turn = ((x * 1.0 + y * 0.75) / float(w) * 0.9 + 0.55) % 1.0
+            v = values[x, y] / 255.0
+            r, g, b = colorsys.hsv_to_rgb(turn, 0.62 - 0.25 * v, min(1.0, 0.22 + v * 1.05))
+            pixels[x, y] = (int(r * 255), int(g * 255), int(b * 255))
+    hsv = base.convert("HSV")
+    hh, ss, vv = hsv.split()
+    gold = hh.point(lambda value: 255 if GOLD_HUE[0] <= value <= GOLD_HUE[1] else 0)
+    gold = ImageChops.multiply(gold, ss.point(lambda value: 255 if value >= 95 else 0))
+    gold = ImageChops.multiply(gold, vv.point(lambda value: 255 if value >= 120 else 0)).filter(ImageFilter.GaussianBlur(1.2))
+    silver = ImageEnhance.Brightness(ImageEnhance.Color(base).enhance(0.25)).enhance(1.25)
+    out = Image.composite(silver, rainbow, gold)
+    sheen = Image.new("L", SIZE, 0)
+    ImageDraw.Draw(sheen).polygon([(w * 0.1, 0), (w * 0.42, 0), (w * 0.9, h), (w * 0.58, h)], fill=70)
+    white = Image.new("RGB", SIZE, (255, 255, 255))
+    return Image.composite(white, out, sheen.filter(ImageFilter.GaussianBlur(60)))
 
 
 def shifted(image, hue, saturation, brightness):
@@ -93,6 +201,12 @@ def medallion(kind, name, crop_centre, crop_radius, rim, field):
 
 
 def build(sleeve_id):
+    if sleeve_id in FULL_ART:
+        return build_full(sleeve_id)
+    if sleeve_id == "UI-SLEEVE-PRISMATIC":
+        return build_prismatic()
+    if sleeve_id == "UI-SLEEVE-PATHOLOGY":
+        return build_pathology()
     base_id, hue, saturation, brightness, source, crop_centre, crop_radius, rim, field = SLEEVES[sleeve_id]
     base = Image.open(os.path.join(UI, base_id + ".webp")).convert("RGB").resize(SIZE, Image.LANCZOS)
     back = shifted(base, hue, saturation, brightness)
@@ -115,7 +229,10 @@ def main():
     if os.path.exists(TEMP_LIST):
         still_temp = set(line.strip() for line in open(TEMP_LIST, encoding="utf-8") if line.strip() and not line.startswith("#"))
     built = []
-    for sleeve_id in SLEEVES:
+    only = [arg.split("=", 1)[1] for arg in sys.argv[1:] if arg.startswith("--only=")]
+    for sleeve_id in ALL_IDS:
+        if only and sleeve_id not in only:
+            continue
         target = os.path.join(UI, sleeve_id + ".webp")
         painted = os.path.exists(target) and sleeve_id not in still_temp
         if painted and not force:
@@ -132,13 +249,12 @@ def main():
         for sleeve_id in sorted(still_temp):
             handle.write(sleeve_id + "\n")
     if sheet_path:
-        ids = list(SLEEVES)
-        sheet = Image.new("RGB", (len(ids) * 350 + 10, 530 + 150), (24, 22, 30))
+        ids = list(ALL_IDS)
+        sheet = Image.new("RGB", (len(ids) * 180 + 10, 270 + 110), (24, 22, 30))
         for index, sleeve_id in enumerate(ids):
             image = Image.open(os.path.join(UI, sleeve_id + ".webp")).convert("RGB")
-            sheet.paste(image.resize((340, 510), Image.LANCZOS), (10 + index * 350, 10))
-            sheet.paste(image.resize((54, 81), Image.LANCZOS), (10 + index * 350, 540))  # the size of the back on the draw pile
-            sheet.paste(image.resize((80, 120), Image.LANCZOS), (80 + index * 350, 540))
+            sheet.paste(image.resize((170, 255), Image.LANCZOS), (10 + index * 180, 10))
+            sheet.paste(image.resize((54, 81), Image.LANCZOS), (10 + index * 180, 280))  # the size of the back on the draw pile
         sheet.save(sheet_path, quality=88)
         print("sheet: %s" % sheet_path)
 

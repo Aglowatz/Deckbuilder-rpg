@@ -2696,7 +2696,7 @@ func _build_vault_hatch() -> void:
 ## and starts the hidden quest; while it runs the well whispers where the two hums are; with both found it opens the duel against the
 ## Wellspring's Echo; afterwards it only hums. The iron hatch beside it (the Forgotten Vault) is a separate spot and is unchanged.
 func _use_well() -> void:
-	var color: Affinity.Type = Session.profile.primary_affinity
+	var color: Affinity.Type = Session.deck_main_path()  # Dec 4: the colour the Wanderer carries now (the deck in use), not the starting Path
 	_well_burst(color)
 	player.face(town.anchors["well"] as Vector3)
 	var story: OldWellStory = OldWellStory.shared()

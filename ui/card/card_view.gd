@@ -1029,7 +1029,9 @@ func back_id() -> String:
 	# the game (an unseen card in the Collection Book, a locked one on a shelf) keeps the Path back
 	if bool(get_meta("player_sleeve", false)):
 		return player_sleeve_back_id()
-	return player_back_id()
+	# Dec 4 (the starting Path decides only the starting deck): every other face-down card of the player's (an unseen card in the
+	# Collection Book, a locked one on a shelf) shows the sleeve of the deck in use too, not the back of the Path chosen at the start
+	return player_sleeve_back_id()
 
 
 ## Dec 3 sleeves: the back of the player's cards in a duel - the sleeve of the deck being played (`Session.player_sleeve_art`), or the
@@ -1042,6 +1044,13 @@ static func player_sleeve_back_id() -> String:
 		if not art.is_empty() and UiArt.has(art):
 			return art
 	return player_back_id()
+
+
+## Dec 4: the id of the sleeve the player's cards wear in the duel that is on ("" outside a session).
+static func player_sleeve_id() -> String:
+	var loop: SceneTree = Engine.get_main_loop() as SceneTree
+	var session: Node = loop.root.get_node_or_null("Session") if loop != null else null
+	return str(session.call(&"player_sleeve")) if session != null and session.has_method(&"player_sleeve") else ""
 
 
 ## The back of the player's primary Path (the default back when there is none).

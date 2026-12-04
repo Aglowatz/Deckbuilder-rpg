@@ -1104,7 +1104,7 @@ func _warn_rival_path() -> void:
 	if Session.profile == null:
 		return
 	var key: StringName = StringName("rival_warned_" + def.id)
-	var text: String = ZoneEffects.rival_warning(def.id, Session.profile.primary_affinity)
+	var text: String = ZoneEffects.rival_warning(def.id, Session.deck_main_path())  # Dec 4: the deck you play, not the Path you started on
 	if text.is_empty() or Session.flag(key):
 		return
 	Session.set_flag(key)

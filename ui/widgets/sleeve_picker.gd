@@ -1,17 +1,18 @@
 class_name SleevePicker
 extends Control
-## Dec 3 sleeves (Part A.2): the picker a deck's Sleeve button opens, at the Deck Station and on the draft deck screen. A grid of every
-## card sleeve of the game (`Sleeves`): the deck's own Path back first ("no sleeve"), the six painted backs that are open from the
-## start, then the six to unlock. A locked sleeve is greyed out under a padlock and cannot be chosen; its tile says how to unlock
-## it. The line under the grid names the sleeve under the pointer or the focus and where it comes from, so a controller reads the
-## same as a mouse. Click, Enter or A chooses; Escape, B or Back closes without a change.
+## The picker a deck's Sleeve button opens, at the Deck Station and on the draft deck screen (Dec 3; grown Dec 4, Part A5). A grid
+## of every card sleeve of the game (`Sleeves`), eight to a row: the six that are open from the start with Prismatic and Path-ology,
+## then the character sleeves in pairs, each medallion sleeve with its Full Art beside it (the Full Art wears a small "Full Art"
+## chip). There is no "Your Path's back" tile any more. A locked sleeve is greyed out under a padlock and cannot be chosen; its
+## tile and the line under the grid say how to unlock it. That line names the sleeve under the pointer or the focus, so a controller
+## reads the same as a mouse. Click, Enter or A chooses; Escape, B or Back closes without a change.
 
 signal picked(id: String)
 signal closed
 
-const TILE: Vector2 = Vector2(150, 252)
-const BACK_SIZE: Vector2 = Vector2(126, 189)
-const COLUMNS: int = 7
+const TILE: Vector2 = Vector2(140, 226)
+const BACK_SIZE: Vector2 = Vector2(112, 168)
+const COLUMNS: int = Sleeves.PICKER_COLUMNS
 const LOCKED_TINT: Color = Color(0.42, 0.42, 0.5, 1.0)
 
 var current: String = Sleeves.DEFAULT
@@ -25,14 +26,14 @@ var _deck_name: String = ""
 ## Opens the picker over `host` for a deck called `deck_name` that wears `current_sleeve` now.
 static func open(host: Control, deck_name: String, current_sleeve: String, game_flags: Dictionary) -> SleevePicker:
 	var picker: SleevePicker = SleevePicker.new()
-	picker.current = Sleeves.effective(current_sleeve, game_flags)
+	picker.current = Sleeves.effective(current_sleeve, game_flags)  # callers pass `Session.shown_sleeve`: there is always one
 	picker.flags = game_flags
 	picker._deck_name = deck_name
 	host.add_child(picker)
 	return picker
 
 
-## The picture of a sleeve: its own art, or the back of the hero's Path for "no sleeve" (and for a picture that is missing).
+## The picture of a sleeve: its own art, or the back of the hero's Path for a picture that is missing.
 static func texture_of(id: String) -> Texture2D:
 	var art: String = Sleeves.art_id(id)
 	if art.is_empty() or not UiArt.has(art):
@@ -50,6 +51,7 @@ static func thumb(id: String, height: float) -> TextureRect:
 	picture.custom_minimum_size = Vector2(height * 2.0 / 3.0, height)
 	picture.size = picture.custom_minimum_size
 	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	SleeveShimmer.apply(picture, id)  # Dec 4 (Part A4): the Path-ology sleeve shimmers wherever its picture is shown
 	return picture
 
 
@@ -98,9 +100,7 @@ func _ready() -> void:
 	grid.add_theme_constant_override("h_separation", 8)
 	grid.add_theme_constant_override("v_separation", 8)
 	column.add_child(grid)
-	var order: Array[String] = [Sleeves.DEFAULT]
-	order.append_array(Sleeves.ids())
-	for id: String in order:
+	for id: String in Sleeves.ids():
 		var tile: FancyButton = _tile(id)
 		tiles[id] = tile
 		grid.add_child(tile)
@@ -118,7 +118,7 @@ func _ready() -> void:
 	back.focus_mode = Control.FOCUS_ALL
 	_describe(current)
 	PadFocus.register(self)
-	var first: FancyButton = tiles.get(current, tiles[Sleeves.DEFAULT]) as FancyButton
+	var first: FancyButton = tiles.get(current, tiles[Sleeves.ids()[0]]) as FancyButton
 	_focus_first.call_deferred(first)
 
 
@@ -134,7 +134,7 @@ func is_locked(id: String) -> bool:
 func _tile(id: String) -> FancyButton:
 	var locked: bool = is_locked(id)
 	var tile: FancyButton = FancyButton.make("", &"GhostButton", TILE)
-	tile.name = "Sleeve_%s" % ("default" if id == Sleeves.DEFAULT else id)
+	tile.name = "Sleeve_%s" % id
 	tile.focus_mode = Control.FOCUS_ALL
 	tile.set_meta(&"locked", locked)
 	var chosen: bool = id == current
@@ -145,7 +145,8 @@ func _tile(id: String) -> FancyButton:
 	picture.name = "Back"
 	picture.position = Vector2((TILE.x - BACK_SIZE.x) * 0.5, 8)
 	tile.add_child(picture)
-	var caption: Label = UIKit.label(Sleeves.display_name(id), &"", 15, UIStyle.PARCHMENT, HORIZONTAL_ALIGNMENT_CENTER)
+	# a Full Art tile is named by its "Full Art" chip; its caption is the character's name, like the medallion sleeve beside it
+	var caption: Label = UIKit.label(Sleeves.display_name(Sleeves.medallion_of(id)), &"", 14, UIStyle.PARCHMENT, HORIZONTAL_ALIGNMENT_CENTER)
 	caption.name = "Name"
 	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	caption.position = Vector2(4, BACK_SIZE.y + 12)
@@ -154,7 +155,16 @@ func _tile(id: String) -> FancyButton:
 	caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tile.add_child(caption)
+	if Sleeves.is_full_art(id):
+		var full: Label = UIKit.label("Full Art", &"", 12, Color("1b1020"), HORIZONTAL_ALIGNMENT_CENTER)
+		full.name = "FullArt"
+		full.add_theme_stylebox_override("normal", UIStyle.box(Color("d9c7f2"), Color("d9c7f2"), 0, 6, 2))
+		full.position = Vector2((TILE.x - 70.0) * 0.5, picture.position.y + BACK_SIZE.y - 24.0)
+		full.size = Vector2(70, 18)
+		full.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tile.add_child(full)
 	if locked:
+		SleeveShimmer.apply(picture, Sleeves.DEFAULT)  # a locked sleeve keeps still
 		picture.modulate = LOCKED_TINT
 		caption.add_theme_color_override("font_color", UIStyle.MUTED)
 		var lock: TextureRect = IconArt.rect("ICON-PADLOCK", 56.0)

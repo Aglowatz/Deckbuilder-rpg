@@ -447,7 +447,7 @@ func _deck_panel(draft: DraftState) -> Control:
 	count.add_theme_font_override("font", UIStyle.font_bold())
 	name_row.add_child(count)
 	# Dec 3 sleeves: the draft deck's sleeve, the same choice as a saved deck's (it starts as the player's last pick)
-	var sleeve_id: String = Sleeves.effective(draft.sleeve, Session.flags)
+	var sleeve_id: String = Session.shown_sleeve(draft.sleeve)
 	var sleeve: FancyButton = DraftKit.button("Sleeve: %s" % Sleeves.display_name(sleeve_id), "SleeveButton", open_sleeve_picker, Vector2(0, 44))
 	sleeve.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sleeve.clip_text = true
@@ -522,7 +522,7 @@ func open_sleeve_picker() -> SleevePicker:
 	var draft: DraftState = Session.draft
 	if draft == null:
 		return null
-	var picker: SleevePicker = SleevePicker.open(self, "Your Draft Deck", draft.sleeve, Session.flags)
+	var picker: SleevePicker = SleevePicker.open(self, "Your Draft Deck", Session.shown_sleeve(draft.sleeve), Session.flags)
 	picker.picked.connect(func(id: String) -> void:
 		Session.set_draft_sleeve(id)
 		_refresh())

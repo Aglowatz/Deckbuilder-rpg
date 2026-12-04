@@ -28,3 +28,11 @@ shot $BATTLE c7_ambrose_jammed --lab_fight=16:elowen --no_intro=true --fast=true
 SHOT_RES=1280x720 shot $BATTLE c7_ambrose_choose_protocol_1280 --lab_fight=16:elowen --no_intro=true --fast=true --energy=1 --wait=12
 SHOT_RES=1280x720 shot $BATTLE c7_ambrose_jammed_1280 --lab_fight=16:elowen --no_intro=true --fast=true --energy=1 --jam=0 --wait=12
 shot $BATTLE c7_ambrose_alone --lab_fight=16 --no_intro=true --fast=true --energy=1 --wait=12
+# Part A: sleeves
+if [ -z "$ONLY" ] || [[ "a_picker" == *"$ONLY"* ]] || [[ "$ONLY" == a_* ]]; then
+	for res in 1920x1080 1280x720; do
+		timeout 300 /c/Tools/Godot/Godot_v4.7.2-stable_win64.exe --path . --resolution "$res" -s res://tools/dec04_sleeve_shots.gd 2>&1 | grep -E "dec04_sleeve_shots|SCRIPT ERROR"
+	done
+fi
+shot $BATTLE a_battle_pathology_sleeve --sleeve=pathology --no_intro=true --fast=true --energy=1 "--traps=0:R-14;1:R-14" --wait=9
+shot $BATTLE a_battle_flex_full_art_sleeve --sleeve=flex_full --no_intro=true --fast=true --energy=1 "--traps=0:R-14;1:R-14" --wait=9
