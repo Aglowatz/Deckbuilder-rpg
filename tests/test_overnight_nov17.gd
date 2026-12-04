@@ -83,6 +83,8 @@ func test_after_the_fall_completes_with_both_parts() -> void:
 	for flag_name: String in ["rip_forest_tip", QuestDefinitions.FLAG_FOREST_ARRIVED, QuestDefinitions.FLAG_LAB_ENTERED, str(PathologyLab.FLAG_RESCUER_FREED)]:
 		Session.set_flag(StringName(flag_name))
 		Session.refresh_quests()
+	assert_true(Session.turn_in_quest(QuestDefinitions.UNDER_THE_FOREST), "Dec 4 (Part C8): handed in to Elowen outside the hatch")
+	Session.refresh_quests()
 	assert_true(Session.quest_log.is_completed(QuestDefinitions.UNDER_THE_FOREST))
 	assert_false(Session.quest_log.is_completed(QuestDefinitions.AFTER_THE_FALL), "the Gallery is still left")
 	assert_eq(Session.quest_log.tracked_id(), QuestDefinitions.AFTER_THE_FALL, "the tracker is back on After the Fall")

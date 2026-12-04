@@ -544,7 +544,7 @@ Every piece worn in a short scripted fight and checked against the expectation w
 | Participation Trophy | Relic | Gain 15% more XP from everything. | pass | Outside battle: Session.add_xp reads the rule. |
 | Plume's Notary Quill | Relic | Start every duel with 2 Red Tape and 1 Contract. Max HP +2. | pass |  |
 | Pocket Hourglass | Relic | Your first card each turn costs 1 less. Max HP -3. | pass |  |
-| Quota's Stopwatch | Relic | You always take the first turn and draw an extra card on it. Max HP +3. | pass |  |
+| Quota's Stopwatch | Relic | You always go first. Restore 1 HP at the start of each of your turns. The first Infrastructure you play each duel gives one extra resource. | pass |  |
 | Red Tape Dispenser | Relic | At the start of your turn, create 1 Red Tape. | pass |  |
 | Refusemancer Seed Satchel | Relic | At the start of your turn, your units get +0/+1 permanently. | pass |  |
 | Sideboard Satchel | Relic | When a duel starts, draw 2 cards and gain 2 HP. | pass |  |
@@ -615,11 +615,11 @@ Every rule of every "Before the fight" panel (`data/encounters/modifiers.json`),
 | Dex Shufflewick | House Edge | enemy | Dex starts the duel with a Garbage and a Red Tape. The house always starts a little ahead. | holds |
 | Dex Shufflewick | House Edge | enemy | Dex starts the duel with a Garbage and a Red Tape. The house always starts a little ahead. | holds |
 | Dizzy Lizzie, Carousel Queen | The Ride Never Stops | enemy | Lizzie's units have Hustle: they come off the carousel already running. | holds |
-| Dr. Ambrose Siphon, Chief Path-ologist | Augmentation | enemy | Protocol: his units get +2/+1. (If you rescued Elowen in this run, she jams one Protocol each turn.) | holds |
+| Dr. Ambrose Siphon, Chief Path-ologist | Augmentation | enemy | Protocol: his units get +2/+1. (With Elowen beside you, you choose one Protocol for her to jam at the start of each of your turns.) | holds |
 | Dr. Ambrose Siphon, Chief Path-ologist | Replication | enemy | Protocol: at the start of every third turn of his, a 3/3 Failed Experiment joins him. | holds |
 | Dr. Ambrose Siphon, Chief Path-ologist | Extraction | enemy | Protocol: at the start of each of his turns he drains you: you lose 1 life and he gains 1. | holds |
 | Dr. Ambrose Siphon, Chief Path-ologist | Extraction | enemy | Protocol: at the start of each of his turns he drains you: you lose 1 life and he gains 1. | holds |
-| Dr. Ambrose Siphon, Chief Path-ologist | Containment | player | Protocol: your first card each turn costs 1 more. (Only when Elowen is with you: alone, you face three Protocols.) | holds |
+| Dr. Ambrose Siphon, Chief Path-ologist | Containment | player | Protocol: your first card each turn costs 1 more. | holds |
 | Echo of Chancellor Clench | Iron in the Glass | enemy | Starts the duel with 3 Iron and two 1/1 Militia on the field: Clench at the height of his reign. | holds |
 | Echo of Chancellor Clench | Iron in the Glass | enemy | Starts the duel with 3 Iron and two 1/1 Militia on the field: Clench at the height of his reign. | holds |
 | Echo of Chancellor Clench | Reinforcements, Reflected | enemy | Every fifth turn of his, a 2/2 Patchwork Body marches in, as it did for him. | holds |

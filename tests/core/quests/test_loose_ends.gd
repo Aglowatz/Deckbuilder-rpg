@@ -30,5 +30,6 @@ func test_its_steps_follow_real_progress() -> void:
 	for flag_name: String in [QuestDefinitions.FLAG_FOREST_ARRIVED, QuestDefinitions.FLAG_LAB_ENTERED, str(PathologyLab.FLAG_RESCUER_FREED)]:
 		Session.set_flag(StringName(flag_name))
 	Session.refresh_quests()
+	Session.turn_in_quest(QuestDefinitions.UNDER_THE_FOREST)  # Dec 4 (Part C8): handed in to Elowen outside the hatch
 	Session.refresh_quests()
 	assert_false(Session.quest_log.is_active(QuestDefinitions.LOOSE_ENDS), "all three done: the quest is ready or complete")

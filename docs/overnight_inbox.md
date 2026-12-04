@@ -4,6 +4,51 @@ Leave instructions here for the overnight run (one per line). The run reads this
 
 Older open questions (Oct 17 overnight, the rebalance, the v0.4.0 playtest build) are in `docs/overnight/inbox_archive.md`.
 
+## Dec 4 - questions logged during the run (the safest choice was taken)
+
+Brief: `docs/prompts/fable_dec04_day.md` (tag `pre-dec04`). Report: top of `docs/overnight_report.md`. Shots: `docs/overnight_shots/dec04/`.
+
+**The Lab (Part C)**
+
+1. **The Decontamination heal: the unit's own defence, capped at max HP** (your wording; a 5-defence unit heals 5). Printed defence is read, with no fight rule on top. A deck with no unit at all: nothing happens. At full HP the room cannot be used (the Reveal button says so), as with every test that can only heal: at full HP it would be all risk. The room's panel gives the deck's chance to pass before you press Reveal.
+2. **The Night Shift Break Room's card effect: three choices and "leave".** *Run a card through the photocopier* (a copy of the costliest non-basic card of your deck joins it for this run), *leave your weakest card in a locker* (the cheapest non-basic card leaves it for this run, never below the smallest legal deck), *drink the coffee* (+1 card in your opening hand in the next fight, for 2 HP: the house rule that no choice in a dungeon is purely good has its own test, and the coffee needed a price). Neither card effect is random: the same deck always gives the same card, and the result names it. A choice of card by the player would need a new picker in the room; say if you want that.
+3. **The Blast Doors are 0/4 on the table, so the Lab's "Enemy units enter with +1/+1" passes them by.** Otherwise they would be 1/5. Their card says "A door, not a specimen". Every other unit in that fight still gets the +1/+1. The Sentry's lockdown at half health (+2/+0 to its units) does still reach the doors; they are Wallflowers and never attack, so it changes nothing.
+4. **Dr. Ambrose alone is harder now: four Protocols where there were three.** That is your rule (Containment was dropped on Nov 7-8 when Elowen was not there). The model player wins 3 % alone (it was 7 %) and 34 % with Elowen (unchanged). See decision 1 in the report.
+5. **The jam is chosen once a turn.** The pop-up comes at the start of each of your turns and must be answered before anything else; the choice then holds until your next turn. Before today the Protocol could be switched any number of times during the turn (jam Containment, play your first card, then jam Augmentation). If Elowen is destroyed, nothing is jammed from then on, as before.
+6. **Stat pop-ups.** The "+0/+0" came from the jam itself: switching a Protocol on or off redrew every unit with a stat event that carried no numbers. The same redraw event is sent when a "until your next turn" change (Red Tape) ends, so that case showed "+0/+0" too. The board and the log now ignore an event with no numbers, game-wide; a real change still shows.
+7. **The hand-in to Elowen.** "Under the Forest" is now handed in to her outside the hatch (she wears the hand-in marker; the quest no longer closes by itself underground). Cleared WITH her, Siphon's Lens and the Lab's bonus gold and XP wait for that talk and arrive in a reward box. Cleared WITHOUT her (Cell 4 skipped) nobody waits outside, so the Lens and the bonus are still paid at the clear, as before. **An old save** that cleared the Lab and holds no Lens gets the Lens when it talks to her (the gold and XP were paid at its clear). One more thing found on the way: **the forest never showed reward boxes** (they waited for the next visit to town), which is probably why the Lens looked missing. They open in the forest now.
+8. **Rip in the forest moved 0.7 m** to stand beside the full-size station (he would have stood inside its frame).
+
+**Sleeves (Part A)**
+
+9. **The walrus is Announcer Grand Bellows**, the arena master of the Grand Clashatorium (`NPC-BELLOWS`, species walrus), not Maurice of the Shuffled Halls. No question was needed. The two sleeves are now named after the people on them: "Announcer Grand Bellows" and "Octavia Eightfold" (they were "The Grand Clashatorium" and "The Shuffle House"); their unlocks are unchanged.
+10. **"Main Path" of a new deck** = the Path most of its cards are on; a card on two Paths counts for both. Two Paths level, or no Path card at all (an empty new deck), is "no clear main Path": the last sleeve picked, or the hero's Path sleeve when none was ever picked. The sleeve is set once, when the deck is made; it does not follow later edits, and a sleeve you chose is never changed for you.
+11. **One notice per unlock.** A medallion sleeve and its Full Art arrive together in one notice ("Grandmaster Flex, with its Full Art"); Primm's defeat gives one notice for Primm, its Full Art and Prismatic.
+12. **The shimmer** is on the Path-ology sleeve's picture in the picker, on the Deck Station's Sleeve button and deck tiles, and on the top card of your draw pile in a duel. Face-down traps and cards in flight show the sleeve without the shimmer (many small moving cards; kept cheap). "Reduce motion" holds it still.
+13. **The temporary Prismatic sleeve reads warm** (its four quarters blend toward the gold medallion). It is a stand-in; the Batch 23 row asks for four clear quarters.
+
+**The starting Path (your rule)**
+
+14. **What still followed the starting Path, and what was done.** Changed today to follow the deck in use (its main Path) instead: the back of your face-down cards outside a duel (Collection Book, shelves: now the sleeve of the deck in use), the "this place works against your Path" warning on entering a zone, the tint of the hero's outline behind walls, the colour the old well answers in, and which Path the Deck Station's "Suggest a deck" lists first (now the Path you own most cards of). Already neutral since Nov 29: level-up packs, arena prizes, Sable's shelf. **Left as it is: Elder Maren sending you to your own Path's zone first** (the tracked gatekeeper quest and its map tint). That is your Nov 7 decision D3 ("the starting Path only decides the deck, but its zone is the easiest first road"), it is advice and gives nothing, and removing it means choosing another first road for every new player. See decision 3.
+
+**Equipment (Part B)**
+
+15. **Both sides "go first": the old rule stands.** A fight with a fixed order keeps it; otherwise it is the coin flip it always was (D92). The player does not win the tie. Where only the player has it, the player goes first even in a fight that put the opponent first (today's Arena puzzles and deck puzzles all put the player first already).
+16. **"The first Infrastructure you play each duel gives one extra resource" is read literally.** It is the first Infrastructure played, whatever it is: a Powerhouse gives two Iron; a first Infrastructure that makes nothing (a Pathless one) gives nothing and the bonus is spent. Say if it should wait for the first Infrastructure that makes something.
+17. **The Stopwatch lost "Max HP +3" and the first-turn card**, as your new text has neither.
+
+**The world (Part D)**
+
+18. **Which signs were "the Exit Interview signs".** The two boards by the booth in your screenshot: "EXIT INTERVIEW" at the gate's inside (`sign.gate_exit_inside`) and "EXIT INTERVIEWS" in the plaza (`sign.plaza_exit_interview`). The booth, its clerk and its name plate stay. The Outskirts' "EXIT RULES" board (it also names the booth) was kept as an arrow sign and now points left, at the road back to Crosspath.
+19. **Arrow signs that lost their arrow.** Three zone exits (the Gainlands, the Buffet, the Dump) have their "way to town" board standing square in front of the exit: no left-or-right arrow can point at it, so each shows the map pictogram instead. Six D.N.A. plaques were room names on the room's own wall and now carry a fitting plaque (ghost, stamp, folder, raised hand). No new sign art was needed.
+20. **Crosspath's signposts are built from boards now**, each pointing down its real road with a pictogram, instead of the painted post (one picture, the same three arrows at every junction). The painted post art (`ENV-SIGNPOST`) is no longer used in town. If you prefer the painted look, the fix is one painted board per direction: say so and it goes into a batch.
+21. **The forest's HUD after the opening is the town's** (tracker, gold, Menu). During the opening it stays bare, as there is nothing to open. The forest is the only walkable area that had a HUD of its own; the town, the four zones and the Capital already shared the full one.
+22. **The shop pop-up never offers more than 20 at once**, and a purchase is all or nothing. Besides Tilly's, the pack shops' plain "Buy" asks how many when you can afford more than one ("Buy and open" stays one pack). Card shops (three copies at most), the armory, the tailor and Pip sell one of each and were left alone.
+
+**Checks**
+
+23. **Three older smokes click "Buy" in the item shop's old yes/no box** (`e2e_demo`, `town_interact_smoke`, `gamepad_smoke`); they are not part of today's check list and were not updated for the "how many?" pop-up (its button is "Confirm").
+
 ## Dec 3 sleeves - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec03_sleeves_v2.md` (tag `pre-dec03-sleeves`). Report: top of `docs/overnight_report.md`. Shots: `docs/overnight_shots/dec03s/`.

@@ -1,30 +1,32 @@
-# Known issues - The Wayward Path 1.0 (as of Nov 21 2026)
+# Known issues - The Wayward Path 1.0 (as of Dec 4 2026)
 
-For the itch.io page or the playtest notes: what is still open after the Nov 21 review, in players' words. Edit freely.
-Nothing here stops you from finishing the game. (The developer's list with causes is in `docs/overnight_report.md`, "Fable Nov 21
-review", and `docs/release/two_week_plan.md`.)
+For the itch.io page or the playtest notes: what is still open in today's build, in players' words. Edit freely.
+Nothing here stops you from finishing the game. (The developer's list is at the top of `docs/overnight_report.md`, "Dec 4".
+This file was last rewritten on Nov 21. Today it follows the list in `docs/release/RELEASE_NOTES_v1.0.0.md` (Dec 3), with
+today's changes added. Fixed since Nov 21 and gone from here: the Buffet's map, the locked Necrocrat pack, Escape on "Choose
+a campaign". Not re-checked today and left out because the Dec 3 notes no longer list them: the two people in the Gainlands
+who had not heard the news, and the D.N.A.'s cheerful map.)
 
 ## Things you may notice
 
 - **Windows warns you before the first start.** "Windows protected your PC" appears because the game is not signed with a paid
   certificate. Click "More info", then "Run anyway".
-- **The first start and the first visit to a big place take a while.** The Capital can take 6 to 9 seconds to load on a laptop
-  without a graphics card (there is a loading screen). Later visits are quicker.
-- **The Arena's first fights are easy, and the last one is hard.** The Arena under the town is being rebalanced; the puzzles are
-  finished. It is optional: nothing in the story needs it.
-- **Some fights are much harder for one Path than for another.** If a boss walls you, look at the level hint on the dungeon's door,
-  buy a few cards of a second Path, and use your items: they are single-use but cheap. There is no difficulty setting.
-- **Two people in the Gainlands have not heard the news.** After you free the Gainlands, Gary is still stuck under his barbell and
-  the rep-counting host still talks about the regime banning his show.
-- **The Endless Buffet's map shows the sushi shop in its old place.** The Raw Deal moved to the east district; its icon on the big
-  map (M) is right, the painted shop under the old spot is not. A repainted map is on the way.
-- **The D.N.A.'s map looks like a sunny village.** The place itself is a haunted office at dusk. The map is correct, only cheerful.
-- **One locked pack in Foil Fenwick's shop looks unwrapped.** The Necrocrat Pack you cannot buy yet is drawn as an open pack with a
-  padlock, the other three as sealed parcels. It is locked all the same.
-- **With a controller you cannot type in the Deck Station's search box.** Everything else in the Deck Station works with a
-  controller; the Path, type, cost and rarity filters do the same job.
+- **The first start and the first visit to a big place take a while.** The Capital and Crosspath take 5 to 10 seconds to load on
+  a laptop without a graphics card (there is a loading screen). Later visits are quicker.
+- **There is no difficulty setting**, and some fights are much harder for one Path than for another. If a boss walls you, read
+  the level hint on the dungeon's door, add a few cards of a second Path, and use your items: they are single-use but cheap.
+- **The fights after the story are very hard**, above all the Ancient Spotter, the Echo of the Rotheart, and Dr. Ambrose Siphon
+  if you go to him without freeing the prisoner in Cell 4 first (alone you face all four of his Protocols). They are optional.
+- **Some card sleeves have temporary pictures.** The sleeves you earn (the leaders, the two hosts, Primm, Prismatic, Path-ology
+  and the Full Art ones) wear stand-in pictures until the painted ones arrive. The picker says so under each.
+- **Three tokens have temporary pictures**: the Blast Door, the Safety Bar and the Gym Golem.
+- **With a controller you cannot type in the Deck Station's search box**, and the Dealer's Visor's face-up card cannot be
+  enlarged. Everything else works with a controller; the Path, type, cost and rarity filters do the search's job.
+- **On stairs your feet can sit a few centimetres off the steps** in the Gainlands and the Verdant Dump.
 - **Rip Tearson does not walk.** He turns to face you where he stands.
 - **Pressing Esc during a story scene you have not seen asks before skipping.** A scene you have seen before skips at once.
+- **If you save inside a dungeon**, you start that dungeon again from its entrance when you load.
+- **The download is large** (about 830 MB zipped): the music is kept at full quality.
 
 ## If you are loading a save from a test version
 

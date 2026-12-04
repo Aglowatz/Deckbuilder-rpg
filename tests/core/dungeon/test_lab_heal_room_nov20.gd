@@ -103,14 +103,14 @@ func test_the_locker_never_takes_a_deck_below_the_smallest_legal_size() -> void:
 
 func test_the_coffee_gives_one_more_opening_card_in_the_next_fight_only() -> void:
 	var run: DungeonRun = DungeonRun.enter(Session.profile, Session.deck)
-	run.hp = 4
+	run.hp = 4  # the coffee takes 2 of them
 	var result: EventResolver.Result = EventResolver.resolve(_event(), 2, run, Session.content, 0, false)
 	assert_true(result.ok)
-	assert_eq(run.hp, 4, "no heal")
+	assert_eq(run.hp, 2, "no heal: the coffee costs 2 HP (no choice in a dungeon is purely good)")
 	assert_eq(result.boons.size(), 1)
 	var boon: ModifierSource = result.boons[0]
 	assert_eq(boon.source_name, "Night-Shift Coffee")
-	assert_false(BoonText.is_curse(boon), "a boon, with no drawback")
+	assert_false(BoonText.is_curse(boon), "a boon; its price is the 2 HP")
 	assert_eq(boon.fights_left, 1, "for the next fight only")
 	assert_eq(boon.modifiers.size(), 1)
 	assert_eq(boon.modifiers[0].kind, Modifier.Kind.OPENING_HAND_SIZE)

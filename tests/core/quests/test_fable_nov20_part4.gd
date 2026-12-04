@@ -136,6 +136,10 @@ func test_every_hand_in_has_a_place_and_its_spot_exists() -> void:
 		if quest.turn_in_area == "town":
 			assert_has(town_spots, quest.turn_in_spot, "%s: a talking NPC of Crosspath" % quest.id)
 			continue
+		if quest.turn_in_area == Areas.START:
+			# Dec 4 (Part C8): "Under the Forest" is handed in to Elowen by the Lab's hatch in the forest (the scene's "rescuer" spot)
+			assert_eq(quest.turn_in_spot, PathologyLab.TURN_IN_SPOT, "%s: Elowen's spot in the forest" % quest.id)
+			continue
 		assert_true(ZoneDefs.has_def(quest.turn_in_area), "%s: a real zone (%s)" % [quest.id, quest.turn_in_area])
 		if not ZoneDefs.has_def(quest.turn_in_area):
 			continue

@@ -31,23 +31,22 @@ page, and the upload. Nothing has been uploaded anywhere.
 
 | # | What | Why only you |
 |---|---|---|
-| 1 | **Play the postgame**: the Path-ology Lab, the Shattered Gallery, Mount Swolympus, the Warden of the Four Seals. | The sim's player is weaker than a person with items and equipment; whether these are hard in a good way is a judgement. The Echo of the Rotheart and the Ancient Spotter are the two to look at. |
-| 2 | **Play Table 5, "All In"**, at the Puzzle Tables (and the other four if you have not since Nov 29). | Its rule was reworked on Nov 29 (Hal destroys one of your cards a turn) and has only been played by the sim. |
-| 3 | **Try the new "how many?" pop-up**: Sir Loin, Mount Trashmore, Grand Chef Escoffina (F10, the Dev Menu, gives the cards), with mouse and with a controller. | It is new today; the tests say it works, not that it feels right. |
-| 4 | **The six decisions** at the end of the Dec 3 section of `docs/overnight_report.md`. | Card and equipment calls. |
-| 5 | **Your Google Sheet**: three card wordings (`docs/design/card_wordings_dec03.md`). | The next export of the sheet would undo them. |
-| 6 | **Play the real `.exe` for 20 minutes** from the unzipped zip in a fresh folder (step 16 below), if you can also on a second PC. | A person at the real game finds what bots do not. |
-| 7 | **The itch.io page** (steps 17 to 24): the project, the texts from `docs/release/itch_page.md`, the AI disclosure, the screenshots, your donation link. | Your account, your words. |
-| 8 | **The upload, playtesters, and going Public** (steps 23 to 30). | Nothing is ever uploaded for you. |
+| 1 | **Play Table 5, "All In"**, at the Puzzle Tables again, later (you said the retest can wait). | Its rule was reworked on Nov 29 (Hal destroys one of your cards a turn). |
+| 2 | **Try today's three new things by hand**: the Dr. Ambrose fight with Elowen (the "which Protocol?" pop-up each turn), Tilly's "how many?", and the menu in the forest on the way to the Lab. | New on Dec 4; the tests say they work, not that they feel right. |
+| 3 | **The five decisions** at the end of the Dec 4 section of `docs/overnight_report.md`. | Fight, room and sign calls. |
+| 4 | **Play the real `.exe` for 20 minutes** from the unzipped zip in a fresh folder (step 16 below), if you can also on a second PC; then playtesters. | A person at the real game finds what bots do not. |
+| 5 | **The itch.io page** (steps 17 to 24): the project, the texts from `docs/release/itch_page.md`, the AI disclosure, the screenshots, your donation link. | Your account, your words. |
+| 6 | **The upload, and going Public** (steps 23 to 30). | Nothing is ever uploaded for you. |
 
-### Known and not fixed in this build
+### Done by you since Dec 3
 
-- Escape does not close "Choose a campaign" on the title screen (the Back button does). Old; found today after the build.
+- **The postgame**: played (the Lab, the Gallery, Swolympus, the Warden): fine. Your notes from it are today's Lab changes.
+- **The "how many?" pop-up**: tried, works.
+- **Your Google Sheet's Card List** is synced with the game (Dec 4).
 
 ### Before the upload, re-read
 
-- `docs/release/known_issues.md` was written on Nov 21; several of its lines have been fixed since (the Buffet's map, the locked
-  Necrocrat pack). `docs/release/RELEASE_NOTES_v1.0.0.md` has today's shorter list. Use that one for the page.
+- `docs/release/known_issues.md` was brought up to today (Dec 4). `docs/release/RELEASE_NOTES_v1.0.0.md` is the list for players.
 - `docs/release/THIRD_PARTY_LICENSES.md`, "Flags": nothing blocks; the AI disclosure on the page is required.
 
 ---

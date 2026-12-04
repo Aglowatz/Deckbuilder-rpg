@@ -25,7 +25,10 @@ func test_the_quest_is_given_in_the_postgame_and_walks_rip_forest_hatch_elowen()
 	for flag_name: String in ["rip_forest_tip", QuestDefinitions.FLAG_FOREST_ARRIVED, QuestDefinitions.FLAG_LAB_ENTERED, str(PathologyLab.FLAG_RESCUER_FREED)]:
 		Session.set_flag(StringName(flag_name))
 	Session.refresh_quests()
-	assert_false(Session.quest_log.active.has(QuestDefinitions.UNDER_THE_FOREST), "done once Elowen is free")
+	# Dec 4 (Part C8): with Elowen free the quest is ready, and it is handed in to her outside the hatch
+	assert_true(Session.quest_log.is_ready_to_turn_in(quest, Session.unlock_state()), "ready once Elowen is free")
+	assert_true(Session.turn_in_quest(QuestDefinitions.UNDER_THE_FOREST))
+	assert_false(Session.quest_log.active.has(QuestDefinitions.UNDER_THE_FOREST), "done once it is handed in to her")
 
 
 func test_loose_ends_points_at_it() -> void:
