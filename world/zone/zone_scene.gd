@@ -97,8 +97,85 @@ func _build_sign_spots() -> void:
 	var index: int = 0
 	for sign: Object in layout.get("signs") as Array:
 		var pos: Vector3 = sign.get("pos") as Vector3
-		_add_spot("sign_%d" % index, "Sign", Vector3(pos.x, 0.0, pos.z), 1.4, "Read the sign", false, "sign", {"hidden": true, "key": str(sign.get("key"))})
+		var key: String = str(sign.get("key"))
+		var title: String = "Sign"
+		# Dec 4 (Part D1): an arrow sign names the place it points to, and is aimed at it once its board is built
+		if ARROW_SIGN_PLACES.has(key):
+			var place: Dictionary = arrow_sign_place(key)
+			if not place.is_empty():
+				title = "Signpost: %s" % str(place["name"])
+				_arrow_signs.append({"key": key, "pos": pos, "target": place["pos"], "name": place["name"]})
+		_add_spot("sign_%d" % index, title, Vector3(pos.x, 0.0, pos.z), 1.4, "Read the sign", false, "sign", {"hidden": true, "key": key})
 		index += 1
+
+
+## Dec 4 (Part D1, the owner): the arrow signs (the `IconSign.ARROW_ICON` pictogram) and the real place each points to, as the id
+## of a spot of the zone: every zone's own "sign.exit" stands by the road back to Crosspath, and the Capital's "EXIT RULES" board
+## in the Outskirts points down the same road. A board that shows the arrow and is not listed here points nowhere: it loses its
+## arrow (`_aim_arrow_signs`).
+const ARROW_SIGN_PLACES: Dictionary = {"sign.exit": "exit", "sign.out_exit_rules": "exit"}
+
+## The arrow signs still to aim: {key, pos, target, name}. Their boards are built in stages, so the aiming waits for them.
+var _arrow_signs: Array[Dictionary] = []
+var _arrow_tries: int = 40
+var _arrow_wait: float = 0.5
+## What became of every arrow sign of the zone: {key, verdict ("right" / "left" / "none" / "missing"), name, pos, target}.
+var arrow_sign_report: Array[Dictionary] = []
+
+
+## The place an arrow sign points to: {"name", "pos"} of the zone spot `ARROW_SIGN_PLACES` names ({} when the zone has none).
+func arrow_sign_place(key: String) -> Dictionary:
+	var spot_id: String = str(ARROW_SIGN_PLACES.get(key, ""))
+	for spot: ZoneSpot in spots:
+		if spot.id == spot_id:
+			return {"name": spot.title, "pos": spot.position}
+	return {}
+
+
+## The sign pictures (`IconSign.NODE_NAME`) that show the arrow pictogram, anywhere in the built zone.
+func arrow_pictures() -> Array[MeshInstance3D]:
+	var result: Array[MeshInstance3D] = []
+	for node: Node in find_children(IconSign.NODE_NAME, "MeshInstance3D", true, false):
+		var picture: MeshInstance3D = node as MeshInstance3D
+		if str(picture.get_meta(&"icon_id", "")) == IconSign.ARROW_ICON:
+			result.append(picture)
+	return result
+
+
+## Aims every arrow sign at its place (mirrored when the place is to its left; a map instead of an arrow when it lies ahead or
+## behind), and takes the arrow off any board that has no place to point to. Runs until every listed sign's board exists.
+func _aim_arrow_signs(delta: float) -> void:
+	if _arrow_tries <= 0:
+		return
+	_arrow_wait -= delta
+	if _arrow_wait > 0.0:
+		return
+	_arrow_wait = 0.5
+	_arrow_tries -= 1
+	var pictures: Array[MeshInstance3D] = arrow_pictures()
+	var open: Array[Dictionary] = []
+	for sign: Dictionary in _arrow_signs:
+		var board: MeshInstance3D = null
+		var sign_pos: Vector3 = sign["pos"] as Vector3
+		for picture: MeshInstance3D in pictures:
+			var at: Vector3 = picture.global_position
+			if Vector2(at.x - sign_pos.x, at.z - sign_pos.z).length() <= 1.2:
+				board = picture
+		if board == null:
+			open.append(sign)
+			continue
+		pictures.erase(board)
+		arrow_sign_report.append({"key": sign["key"], "verdict": IconSign.aim(board, sign["target"] as Vector3), "name": sign["name"], "pos": board.global_position, "target": sign["target"]})
+	_arrow_signs = open
+	# a board with the arrow and no place: no arrow (once every listed sign has found its board, or the wait is over)
+	if open.is_empty() or _arrow_tries == 0:
+		for picture: MeshInstance3D in pictures:
+			if not picture.has_meta(IconSign.META_ARROW):
+				IconSign.no_arrow(picture)
+				arrow_sign_report.append({"key": "", "verdict": IconSign.ARROW_NONE, "name": "", "pos": picture.global_position, "target": Vector3.ZERO})
+		for sign: Dictionary in open:
+			arrow_sign_report.append({"key": sign["key"], "verdict": "missing", "name": sign["name"], "pos": sign["pos"], "target": sign["target"]})
+		_arrow_tries = 0
 
 
 ## Called after the map, player, NPCs, spots and enemies exist (lights, ambience, extra props).
@@ -1238,6 +1315,7 @@ func _route_budget_usec() -> int:
 
 func _process(delta: float) -> void:
 	_time += delta
+	_aim_arrow_signs(delta)
 	_invulnerable = maxf(0.0, _invulnerable - delta)
 	# Batch 15 pass (Part 3.2): the grace period after an arrival counts only while the hero can move. On a real entry the arrival card,
 	# the fade and any first conversation ran it out before the player had control, so a roamer could hit at once.

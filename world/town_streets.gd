@@ -399,12 +399,16 @@ func _signposts() -> void:
 		if not town.is_floor_at(pos):
 			continue
 		var directions: Array[float] = []
+		var icons: Array[String] = []
 		var lines: Array[String] = []
 		for board: Variant in sign_data["boards"] as Array:
 			var board_data: Dictionary = board as Dictionary
-			directions.append(TownLayout.yaw_for_direction(str(board_data["dir"])))
+			directions.append(TownLayout.board_yaw(pos, board_data))
+			icons.append(str(board_data.get("icon", "")))
 			lines.append("%s: %s" % [TownLayout.direction_name(str(board_data["dir"])), str(board_data["text"])])
-		var post: Node3D = PropKit.signpost(directions)
+		# Dec 4 (Part D1): arrow boards that really point down their roads (the painted post showed the same three arrows at every
+		# junction, whatever lay that way)
+		var post: Node3D = PropKit.signpost(directions, icons, true)
 		post.name = "Signpost"
 		root.add_child(post)
 		post.position = pos

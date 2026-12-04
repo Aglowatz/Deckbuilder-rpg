@@ -702,7 +702,7 @@ func _walls_and_gate() -> void:
 	_sign("sign.gate_inside", 67.5, float(WALL_Z1) + 1.3, 180.0, 1.3, "wall")
 	_sign("sign.gate_requirements", 65.8, 85.0, 270.0, 1.0, "sign")
 	_sign("sign.gate_height", 47.0, 77.5, 0.0, 0.9, "sign")
-	_sign("sign.gate_exit_inside", 72.5, 66.5, 180.0, 0.9, "sign")
+	# Dec 4 (Part D1, the owner): the Exit Interview signs are removed (sign.gate_exit_inside here, sign.plaza_exit_interview in the plaza)
 	# The hidden way in: the hole's inside end, behind the Reek's west yards (no prop, sign or spot marks it; `CapitalLandmarks.hole_piece` is the wall).
 	anchors["wall_passage"] = Vector3(3.0, 0.0, float(HOLE_Z0) + float(HOLE_W) * 0.5)
 	_prop("gate_barrier", 60.0, float(WALL_Z0) + 1.0, 0.0, 1.0, 0.0)
@@ -743,7 +743,6 @@ func _plaza() -> void:
 			var angle: float = deg_to_rad(22.5 + 45.0 * float(index))
 			_prop("lamp_perfect", centre.x + cos(angle) * SIDE_LAMP_RADIUS, centre.y + sin(angle) * SIDE_LAMP_RADIUS, 0.0, 1.0, 0.0)
 	_sign("sign.facade_welcome", 66.0, 49.0, 0.0, 1.2, "banner")
-	_sign("sign.plaza_exit_interview", 73.5, 60.5, 270.0, 0.8, "sign")
 	_sign("sign.plaza_complaints", 46.0, 63.0, 90.0, 0.8, "sign")
 	# Fable Nov 14 (Part 3.1): the small sign beside the plaza's manhole (sign.net_plaza) is removed.
 

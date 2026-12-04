@@ -311,12 +311,35 @@ static func lamps() -> Array[Vector3]:
 ## The words are never drawn: the boards carry the Path crest, and the post's popup reads the lines.
 static func signposts() -> Array[Dictionary]:
 	return [
-		{"pos": Vector3(13.6, 0, 15.5), "boards": [{"text": "Market Street", "dir": "W"}, {"text": "The Verdant Dump", "dir": "W"}]},
-		{"pos": Vector3(36.8, 0, 15.5), "boards": [{"text": "Market Street", "dir": "E"}, {"text": "The Endless Buffet", "dir": "E"}]},
-		{"pos": Vector3(28.3, 0, 0.9), "boards": [{"text": "The Capital", "dir": "N"}, {"text": "Elder Maren's home", "dir": "N"}, {"text": "The Forgotten Cave", "dir": "N"}]},
-		{"pos": Vector3(22.0, 0, 23.8), "boards": [{"text": "Grave Road: the D.N.A.", "dir": "SW"}, {"text": "The Undercroft", "dir": "S"}]},
-		{"pos": Vector3(28.6, 0, 39.6), "boards": [{"text": "The Undercroft", "dir": "S"}, {"text": "The Gainlands", "dir": "SE"}]},
+		# Dec 4 (Part D1, the owner: an arrow sign stays only if it points accurately toward a real place): every board has the point
+		# its road leads to ("to": the next bend or the end of the road it names, from `roads()`), and the board is built pointing
+		# there (`board_yaw`); "icon" is the pictogram it carries. "dir" stays the word the popup reads ("West: ...").
+		{"pos": Vector3(13.6, 0, 15.5), "boards": [
+			{"text": "Market Street", "dir": "W", "to": Vector3(-6.0, 0, 12.47), "icon": "ICON-MAP-VENDOR"},
+			{"text": "The Verdant Dump", "dir": "W", "to": Vector3(-18.6, 0, 12.47), "icon": "ICON-ENERGY-R"}]},
+		{"pos": Vector3(36.8, 0, 15.5), "boards": [
+			{"text": "Market Street", "dir": "E", "to": Vector3(60.0, 0, 12.47), "icon": "ICON-MAP-VENDOR"},
+			{"text": "The Endless Buffet", "dir": "E", "to": Vector3(69.0, 0, 12.47), "icon": "ICON-ENERGY-G"}]},
+		{"pos": Vector3(28.3, 0, 0.9), "boards": [
+			{"text": "The Capital", "dir": "N", "to": Vector3(25.2, 0, -7.5), "icon": "ICON-MAP-TRAVEL"},
+			{"text": "Elder Maren's home", "dir": "N", "to": Vector3(27.2, 0, -12.0), "icon": "ICON-MAP-QUEST"},
+			{"text": "The Forgotten Cave", "dir": "N", "to": Vector3(19.8, 0, -12.0), "icon": "ICON-MAP-DUNGEON"}]},
+		{"pos": Vector3(22.0, 0, 23.8), "boards": [
+			{"text": "Grave Road: the D.N.A.", "dir": "W", "to": Vector3(8.0, 0, 26.7), "icon": "ICON-ENERGY-N"},
+			{"text": "The Undercroft", "dir": "S", "to": Vector3(25.2, 0, 41.0), "icon": "ICON-MAP-ARENA"}]},
+		{"pos": Vector3(28.6, 0, 39.6), "boards": [
+			{"text": "The Undercroft", "dir": "S", "icon": "ICON-MAP-ARENA"},
+			{"text": "The Gainlands", "dir": "SE", "to": Vector3(34.4, 0, 50.0), "icon": "ICON-ENERGY-B"}]},
 	]
+
+
+## Dec 4 (Part D1): the yaw (degrees, 0 = +z, 90 = +x) a signpost's board points to: straight at its "to" point, or its compass
+## word when it has none.
+static func board_yaw(post: Vector3, board: Dictionary) -> float:
+	if board.get("to") is Vector3:
+		var to: Vector3 = board["to"] as Vector3
+		return rad_to_deg(atan2(to.x - post.x, to.z - post.z))
+	return yaw_for_direction(str(board.get("dir", "S")))
 
 
 ## The arrow drawn in front of a signpost board for `dir`.

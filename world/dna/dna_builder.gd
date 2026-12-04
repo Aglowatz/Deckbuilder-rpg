@@ -713,8 +713,13 @@ func _mount_top(sign_spec: DnaLayout.Sign) -> float:
 const PLAQUE_BY_KEY: Dictionary = {
 	"sign.lobby_main": 1, "sign.motto": 1, "sign.requisitions": 1, "sign.filed_complaint": 1, "sign.executive": 1, "sign.main_dungeon": 1,
 	"poster.safety": 5, "poster.performance": 1, "sign.take_number": 2, "sign.now_serving": 2, "sign.time_clock": 2, "memo.lunch": 2,
-	"sign.elevator_rule": 5, "sign.exit": 3, "sign.cubicle_farm_a": 3, "sign.cubicle_farm_b": 3, "sign.mailroom": 3, "sign.filing_maze": 3,
-	"sign.elevator_bank": 3, "sign.records": 3, "sign.mini_dungeon": 2, "sign.suggestion_box": 5, "sign.heal_couch": 5, "sign.coffee": 5,
+	# Dec 4 (Part D1, the owner: an arrow sign stays only if it points accurately toward a real place): six of the seven arrow
+	# plaques were room names on the room's own wall (the two cubicle farms, the mail room, the filing department, the lift bank,
+	# Records): an arrow there pointed along the wall at nothing. Each has a plaque that fits its words now (the ghost for the
+	# farms' haunting rule, the stamp for the mail room, the folder for the files, the raised hand for the lifts). The exit's keeps
+	# the arrow and is aimed at the way to town by the zone scene (`ZoneScene._aim_arrow_signs`), or takes the stamp of its permit.
+	"sign.elevator_rule": 5, "sign.exit": 3, "sign.cubicle_farm_a": 6, "sign.cubicle_farm_b": 6, "sign.mailroom": 1, "sign.filing_maze": 4,
+	"sign.elevator_bank": 5, "sign.records": 4, "sign.mini_dungeon": 2, "sign.suggestion_box": 5, "sign.heal_couch": 5, "sign.coffee": 5,
 	"sign.fun_day": 6, "poster.synergy": 6, "poster.hang_in_there": 6, "poster.wellness": 6, "memo.cubicle_coffin": 6,
 }
 
@@ -725,12 +730,20 @@ static func plaque_index(key: String) -> int:
 	return 4  # memos, the printer, the quiz, the puzzle, the matching game: a folder
 
 
+const ARROW_PLAQUE: String = "DNA-SHEET-SIGNS-03"
+const NO_ARROW_PLAQUE: String = "DNA-SHEET-SIGNS-01"
+
+
 static func _plaque(id: String, width: float) -> MeshInstance3D:
 	var quad: QuadMesh = QuadMesh.new()
 	quad.size = Vector2(width, width / maxf(EnvKit.aspect(id), 0.1))
 	var instance: MeshInstance3D = MeshInstance3D.new()
 	instance.name = IconSign.NODE_NAME  # a sign picture (the hub sign test counts them)
 	instance.mesh = quad
+	if id == ARROW_PLAQUE:
+		# Dec 4 (Part D1): an arrow plaque is aimed like any arrow sign; where no arrow can point, it becomes the stamp plaque
+		instance.set_meta(&"icon_id", IconSign.ARROW_ICON)
+		instance.set_meta(&"no_arrow_texture", EnvKit.texture(NO_ARROW_PLAQUE))
 	var material: StandardMaterial3D = StandardMaterial3D.new()
 	material.albedo_texture = EnvKit.texture(id)
 	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR

@@ -286,9 +286,12 @@ static func hanging_lantern() -> Node3D:
 
 
 ## A signpost whose boards carry the Path crest and an arrow tip (no text): `directions` are the yaw angles (degrees, 0 = +z, 90 = +x) the boards point to.
-static func signpost(directions: Array[float] = [90.0, -60.0]) -> Node3D:
+## Dec 4 (Part D1): `pointing` builds the post from real boards, each pointing exactly along its yaw with an arrow tip, and each
+## carrying the pictogram of `icons` (an icon id; "" = a bare board). Without it the painted post is used where its art exists: a
+## picture of a post whose arrows are painted in, good as set dressing and no good as a direction.
+static func signpost(directions: Array[float] = [90.0, -60.0], icons: Array[String] = [], pointing: bool = false) -> Node3D:
 	var mesh: KitMesh = KitMesh.new()
-	if EnvKit.has_art("ENV-SIGNPOST"):
+	if EnvKit.has_art("ENV-SIGNPOST") and not pointing:
 		# the painted signpost (Path symbols on arrow boards, no text) as two crossed cards, post base on the origin
 		mesh.set_material("card", EnvKit.material("ENV-SIGNPOST", true))
 		var post_h: float = 2.0
@@ -314,6 +317,24 @@ static func signpost(directions: Array[float] = [90.0, -60.0]) -> Node3D:
 		mesh.tri("board", [tip + Vector3(0, 0.19, 0), tip + Vector3(0, -0.19, 0), tip + dir * 0.3], -n)
 		var crest_center: Vector3 = Vector3(0, board_y, 0) + dir * 0.5
 		var half: float = 0.2
+		if pointing:
+			# the board's own pictogram, upright on both faces (never mirrored: a picture, not an arrow; the board is the arrow)
+			var icon_id: String = icons[index] if index < icons.size() else ""
+			if icon_id.is_empty() or not IconArt.has(icon_id):
+				continue
+			var slot: String = "pictogram_%d" % index
+			var picture: StandardMaterial3D = StandardMaterial3D.new()
+			picture.albedo_texture = IconArt.texture(icon_id, 128.0)
+			picture.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+			picture.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			picture.set_meta(StyleToon.META_NO_TOON, true)
+			mesh.set_material(slot, picture)
+			half = 0.17
+			for face: float in [-1.0, 1.0]:
+				var out: Vector3 = n * face * 0.05
+				var along: Vector3 = dir * half * -face  # the picture reads left to right from the side it is seen from
+				mesh.quad(slot, [crest_center - along - Vector3(0, half, 0) + out, crest_center + along - Vector3(0, half, 0) + out, crest_center + along + Vector3(0, half, 0) + out, crest_center - along + Vector3(0, half, 0) + out], n * face, [], [Vector2(0, 1), Vector2(1, 1), Vector2(1, 0), Vector2(0, 0)])
+			continue
 		for face: float in [-1.0, 1.0]:
 			var out: Vector3 = n * face * 0.045
 			mesh.quad("icon", [crest_center - dir * half - Vector3(0, half, 0) + out, crest_center + dir * half - Vector3(0, half, 0) + out, crest_center + dir * half + Vector3(0, half, 0) + out, crest_center - dir * half + Vector3(0, half, 0) + out], n * face, [], [Vector2(0, 1), Vector2(1, 1), Vector2(1, 0), Vector2(0, 0)])
