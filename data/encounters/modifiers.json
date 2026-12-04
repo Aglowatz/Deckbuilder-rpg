@@ -368,7 +368,7 @@
 	"Dr. Ambrose Siphon, Chief Path-ologist": [
 		{
 			"name": "Augmentation",
-			"text": "Protocol: his units get +2/+1. (If you rescued Elowen in this run, she jams one Protocol each turn.)",
+			"text": "Protocol: his units get +2/+1. (With Elowen beside you, you choose one Protocol for her to jam at the start of each of your turns.)",
 			"icon": "lorc/bubbling-flask",
 			"kind": "stat",
 			"atk": 2,
@@ -399,7 +399,7 @@
 		},
 		{
 			"name": "Containment",
-			"text": "Protocol: your first card each turn costs 1 more. (Only when Elowen is with you: alone, you face three Protocols.)",
+			"text": "Protocol: your first card each turn costs 1 more.",
 			"icon": "lorc/padlock",
 			"kind": "first_card_cost",
 			"amount": 1,
@@ -1161,7 +1161,14 @@
 			"icon": "delapouite/temporary-shield",
 			"kind": "starting_tokens",
 			"token": "T-23",
+			"token_id": "TOK-BLASTDOOR",
 			"token_name": "Blast Door",
+			"token_stats": [
+				0,
+				4
+			],
+			"token_text": "Wallflower. A door, not a specimen: Enhanced Specimens passes it by.",
+			"token_art": "res://assets/art/cards/TOK-BLASTDOOR.webp",
 			"count": 2,
 			"nov25n": true
 		}
@@ -1183,7 +1190,14 @@
 			"icon": "delapouite/weight-lifting-up",
 			"kind": "starting_tokens",
 			"token": "T-23",
+			"token_id": "TOK-SAFETYBAR",
 			"token_name": "Safety Bar",
+			"token_stats": [
+				0,
+				4
+			],
+			"token_text": "Wallflower.",
+			"token_art": "res://assets/art/cards/TOK-SAFETYBAR.webp",
 			"count": 1,
 			"nov25n": true
 		},
@@ -1193,7 +1207,14 @@
 			"icon": "delapouite/weight-lifting-up",
 			"kind": "timed_summon",
 			"token": "T-21",
+			"token_id": "TOK-GYMGOLEM",
 			"token_name": "Gym Golem",
+			"token_stats": [
+				2,
+				2
+			],
+			"token_text": "It steps off the rack every fourth turn.",
+			"token_art": "res://assets/art/cards/TOK-GYMGOLEM.webp",
 			"every": 4,
 			"nov25n": true
 		}

@@ -41,7 +41,7 @@ func setup(game_state: GameState, enemy: String, card_names: Dictionary) -> void
 	_list.scroll_following = true
 	_list.custom_minimum_size = PANEL_SIZE - Vector2(28, 28)
 	_body.add_child(_list)
-	_toggle = FancyButton.make("Battle log", &"GhostButton", Vector2(150, 38))
+	_toggle = FancyButton.make("Battle log", &"GhostButton", Vector2(TOGGLE_WIDTH, 38))
 	_toggle.name = "LogToggle"
 	_toggle.add_theme_font_size_override("font_size", 18)
 	_toggle.pressed.connect(toggle)
@@ -55,6 +55,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		toggle()
 
 
+## Dec 4 (Part C7): the log's button moved (it opened or closed): what sits beside it follows.
+signal moved
+
+const TOGGLE_WIDTH: float = 150.0
+
+
 func toggle() -> void:
 	expanded = not expanded
 	_body.visible = expanded
@@ -62,6 +68,7 @@ func toggle() -> void:
 	# The log grows upward from its button.
 	position.y += -(PANEL_SIZE.y + 4.0) if expanded else PANEL_SIZE.y + 4.0
 	Audio.sfx(&"ui_tick")
+	moved.emit()
 
 
 func add_event(event: GameEvent) -> void:
@@ -150,6 +157,8 @@ func describe(event: GameEvent) -> String:
 				return "%s used no %s for %s" % [_who(event.player), str(ResourceKind.PLURALS[kind]), _card(event.card)]
 			return "%s used %d %s for %s%s" % [_who(event.player), event.amount, what, _card(event.card), (": " + event.detail) if event.detail != "" else ""]
 		GameEvent.Type.STATS_CHANGED:
+			if event.amount == 0 and event.value == 0:
+				return ""  # Dec 4: a redraw, not a change
 			return "%s got %+d/%+d" % [_card(event.card), event.amount, event.value]
 		GameEvent.Type.CARD_SHREDDED:
 			return "%s was shredded" % _card(event.card)

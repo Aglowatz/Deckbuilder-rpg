@@ -261,6 +261,12 @@ static func event_outcome(token: String, def: MainDungeonDef) -> DungeonEvent.Ou
 			return DungeonEvent.reveal_unit(int(reveal[0]), boon_from(reveal[1]))
 		"shred_type":
 			return DungeonEvent.shred_type(arg.strip_edges().to_lower())
+		# Dec 4 (Part C4, the Lab's Night Shift Break Room): "copy_card" - a copy of the costliest non-basic card of the run's deck joins it
+		# for this run; "trim_card" - the cheapest non-basic card leaves it for this run. Neither is random: the result names the card.
+		"copy_card":
+			return DungeonEvent.copy_card()
+		"trim_card":
+			return DungeonEvent.trim_card()
 	return null
 
 
@@ -363,6 +369,8 @@ static func _add_challenge(def: MainDungeonDef, blueprint: DungeonCatalog.Bluepr
 			kind = ChallengeData.Kind.TOP_N_TYPE_COUNT
 		"total_cost":
 			kind = ChallengeData.Kind.TOP_N_TOTAL_COST
+		"unit_defense":
+			kind = ChallengeData.Kind.RANDOM_UNIT_DEFENSE
 	var challenge: ChallengeData = MainDungeonDef.make_challenge(id, "", "", kind, int(data.get("reveal", 5)), int(data.get("threshold", 2)))
 	if str(data.get("card_type", "")) == "unit":
 		challenge.card_type = CardEnums.CardType.UNIT
@@ -383,6 +391,11 @@ static func _challenge_outcomes(tokens: Array) -> Array[ChallengeOutcome]:
 				result.append(MainDungeonDef.outcome(ChallengeOutcome.Kind.HEAL, int(arg), "Heal %d HP." % int(arg)))
 			"lose":
 				result.append(MainDungeonDef.outcome(ChallengeOutcome.Kind.LOSE_HP, int(arg), "Lose %d HP." % int(arg)))
+			# Dec 4 (Part C2): amount 0 = "as much as the revealed unit's defence" (ChallengeData.Kind.RANDOM_UNIT_DEFENSE)
+			"heal_def":
+				result.append(MainDungeonDef.outcome(ChallengeOutcome.Kind.HEAL, 0, "Heal HP equal to its defence."))
+			"lose_def":
+				result.append(MainDungeonDef.outcome(ChallengeOutcome.Kind.LOSE_HP, 0, "Lose HP equal to its defence."))
 			"boon":
 				var boon: ModifierSource = boon_from(arg)
 				var outcome: ChallengeOutcome = MainDungeonDef.outcome(ChallengeOutcome.Kind.GAIN_BOON, 0, "Gain the boon %s." % boon.source_name)

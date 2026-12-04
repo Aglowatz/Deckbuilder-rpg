@@ -1568,19 +1568,25 @@
 			"events": {
 				"9": {
 					"title": "Night Shift Break Room",
-					"body": "A kettle, a row of lockers and a vending machine that hums to itself. Somebody has left a pot of night-shift coffee on the hot plate, and a note: DO NOT. The note doesn't say who it is for.",
+					"body": "A kettle, a row of lockers, a photocopier with a queue of one, and a vending machine that hums to itself. It has been out of everything for years. Somebody has left a pot of night-shift coffee on the hot plate, and a note: DO NOT. The note doesn't say who it is for.",
 					"choices": [
 						[
-							"Feed the vending machine",
-							"Eighty coins rattle down, and a hot meal in a tin slides out. It is better than it has any right to be.",
-							"heal:5",
-							"pay:80"
+							"Run a card through the photocopier",
+							"The photocopier thinks about it for a long time, then delivers a second one, still warm and only slightly crooked.",
+							"copy_card",
+							"hint:a copy of the costliest card in your deck joins it for this run"
+						],
+						[
+							"Leave your weakest card in a locker",
+							"Locker 9 is open and empty. You shut your weakest card inside, and your deck feels lighter. You can collect it on the way out.",
+							"trim_card",
+							"hint:the cheapest non-basic card in your deck leaves it for this run"
 						],
 						[
 							"Drink the night shift's coffee",
-							"It is strong enough to stand a spoon in. You feel wonderful, and your hands won't stop shaking: in the next fight the first card you play each turn costs 1 more.",
-							"heal:5",
-							"curse:Night-Shift Jitters|first_cost=1,next=1"
+							"It is strong enough to stand a spoon in. You have never been so awake: you start the next fight with an extra card in hand.",
+							"boon:Night-Shift Coffee|draw=1,next=1",
+							"hint:+1 card in your opening hand in the next fight"
 						],
 						[
 							"Leave the room as you found it",
@@ -1647,7 +1653,7 @@
 						[
 							"Take the journal for Wren's true record",
 							"You take the journal for Wren's true record. The alarm in the study goes off as you lift it, and the whole Lab hears it.",
-							"boon:The True Record|max_hp=2",
+							"boon:The True Record|max_hp=5",
 							"curse:Alarm Raised|foe_unit=25,next=1"
 						],
 						[
@@ -1661,16 +1667,14 @@
 			"challenges": {
 				"6": {
 					"title": "Decontamination",
-					"text": "Four nozzles hiss in four colours. A sensor asks whether your deck can carry more than one Path at a time.",
-					"kind": "infra",
-					"reveal": 6,
-					"threshold": 3,
+					"text": "Four nozzles hiss in four colours. A sensor picks one unit out of your deck and measures how much it can take: the sturdy are rinsed and patched up, the rest are scrubbed. So are you.",
+					"kind": "unit_defense",
+					"threshold": 4,
 					"success": [
-						"boon:Pathwalker|max_hp=2",
-						"heal:3"
+						"heal_def"
 					],
 					"failure": [
-						"lose:4"
+						"lose_def"
 					]
 				}
 			},

@@ -1,0 +1,9 @@
+D-LAB:2	D-LAB:2                                       15%  turns 4.4  TOO HARD (-65), fast
+D-LAB:3	D-LAB:3                                       60%  turns 5.8  TOO HARD (-20), fast
+D-LAB:5	D-LAB:5                                       30%  turns 4.8  TOO HARD (-30), fast
+D-LAB:8	D-LAB:8                                       84%  turns 6.6  ok
+D-LAB:10	D-LAB:10                                      70%  turns 6.8  TOO HARD (-10)
+D-LAB:13	D-LAB:13                                      19%  turns 4.2  TOO HARD (-41), fast
+D-LAB:15	D-LAB:15                                      52%  turns 6.0  TOO HARD (-28), fast
+D-LAB:16	D-LAB:16                                       3%  turns 3.5  TOO HARD (-37), fast
+D-LAB:16:elowen	D-LAB:16:elowen                               34%  turns 5.8  TOO HARD (-6), fast

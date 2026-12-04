@@ -302,6 +302,10 @@ func _screenshot_scenario() -> void:
 		if nth >= 0 and nth < _target_options.size():
 			_finish_targeting(_target_options[nth])
 		await get_tree().create_timer(1.5).timeout
+	# Dec 4 (screenshots): `--jam=<n>` answers the waiting choice with option n (the Protocol Elowen jams)
+	if _screenshot_args.has("jam") and not game.choice_requests.is_empty():
+		_answer_choice(int(_screenshot_args["jam"]))
+		await get_tree().create_timer(1.0).timeout
 	if _screenshot_args.has("endturn"):
 		_on_end_turn()
 	## `--combat=all` goes to combat and selects every attacker (the combat preview); `--combat=1` selects only the first.
@@ -337,6 +341,23 @@ func _ready() -> void:
 			Session.begin_zone_visit(fight[0])
 			Session.zone_empower_next = fight.size() > 2 and fight[2] == "rift"
 			context = Session.make_zone_battle(fight[1], "shot")
+		elif _screenshot_args.has("lab_fight"):
+			# Dec 4 (screenshots): `--lab_fight=16:elowen` is that room's real fight in the Path-ology Lab (":elowen" = she was rescued)
+			var lab: PackedStringArray = str(_screenshot_args["lab_fight"]).split(":")
+			Session.ensure_game()
+			Session.dungeon_key = PathologyLab.DUNGEON_ID
+			Session.dungeon_map = MainDungeons.build_map(PathologyLab.DUNGEON_ID)
+			Session.mini_active = true
+			Session.town_side_active = true
+			var lab_sources: Array[ModifierSource] = []
+			if DungeonRules.player_source(PathologyLab.DUNGEON_ID) != null:
+				lab_sources.append(DungeonRules.player_source(PathologyLab.DUNGEON_ID))
+			if lab.size() > 1 and lab[1] == "elowen":
+				lab_sources.append(PathologyLab.rescuer_boon())
+			Session.run = DungeonRun.enter(Session.profile, Session.deck, lab_sources)
+			for lab_node: DungeonMap.MapNode in Session.dungeon_map.nodes:
+				if lab_node.number == int(lab[0]):
+					context = Session.make_dungeon_battle(lab_node)
 		else:
 			context = Session.make_practice_battle(str(_screenshot_args.get("enemy", "Cave Scavenger")))
 			context.zone_id = str(_screenshot_args.get("zone", ""))
@@ -549,6 +570,10 @@ func _build_scene() -> void:
 	battle_log.setup(game, plate_name(context), board.card_data)
 	battle_log.position = Vector2(24, 646)
 	battle_log.z_index = 50
+	# Dec 4 (Part C7): Elowen's Protocol line sits beside the log's button and follows it when the log opens
+	hud.jam_anchor = battle_log
+	battle_log.moved.connect(hud.refresh_jam)
+	hud.refresh_jam()
 	if _flag("log"):
 		battle_log.toggle()
 	_overlay_layer = Control.new()
@@ -2659,6 +2684,11 @@ func _show_choice() -> void:
 	_choice_layer.layer = BattleHud.MODAL_LAYER
 	add_child(_choice_layer)
 	var panel: ChoicePanel = ChoicePanel.make(str(request.get("prompt", "")), options, labels, option_cards, on_board)
+	# Dec 4 (Part C7): a choice may say what each option does (the Protocol Elowen jams) and carry its own heading
+	if request.get("hints") is Array:
+		for hint: Variant in request["hints"] as Array:
+			panel.hints.append(str(hint))
+	panel.heading = str(request.get("heading", panel.heading))
 	panel.chosen.connect(_answer_choice)
 	_choice_layer.add_child(panel)
 

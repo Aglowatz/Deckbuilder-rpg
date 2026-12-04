@@ -1686,7 +1686,7 @@ func auto_choice_answer() -> int:
 					if not picked.is_empty() and options.has(picked[0]):
 						return picked[0]
 			return options[0]
-		"choose", "may", "amount":
+		"choose", "may", "amount", ProtocolJam.CHOICE_KIND:
 			return int(request.get("auto", options[0]))
 	return options[0]
 
@@ -1734,6 +1734,8 @@ func resolve_choice(player_index: int, answer: int) -> bool:
 			if ctx != null:
 				ctx.data[AbilityRunner.AMOUNT_ANSWER] = answer
 			_run_rest(ctx, rest)
+		ProtocolJam.CHOICE_KIND:
+			ProtocolJam.answer(self, player_index, request, answer)  # Dec 4 (Part C7): the Protocol Elowen jams this turn
 	defer_state_checks -= 1
 	if defer_state_checks == 0:
 		check_state()

@@ -226,6 +226,8 @@ const ANY_COLOR: int = -1
 @export var tokens: Array[CardData] = []
 ## Fable Nov 20: a STAT_CHANGE that leaves tokens alone (Clipwell's Topiaries enter at their printed size).
 @export var skip_tokens: bool = false
+## Dec 4 (Part C6): card ids a STAT_CHANGE passes by (the Lab's Enhanced Specimens and its 0/4 Blast Doors).
+@export var skip_ids: PackedStringArray = []
 
 
 func matches_color(card_color: Affinity.Type) -> bool:

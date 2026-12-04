@@ -894,9 +894,19 @@ func _open_from_screenshot(what: String) -> void:
 				_show_rules_brief(shown_badges, "Before the fight: %s" % target.enemy_name, Callable(), target)
 		"challenge":
 			var well: ChallengeScreen = ChallengeScreen.new()
-			_open_modal(well, 2)
+			# Dec 4 (screenshots): `--challenge_room=6` is that room's own test (the Lab's Decontamination), `--hp=9` sets the run's HP
+			# first, and `--reveal=true` presses Reveal
+			var room_id: int = 2
+			for candidate: DungeonMap.MapNode in map.nodes:
+				if candidate.number == int(_screenshot_args.get("challenge_room", -1)):
+					room_id = candidate.id
+			if _screenshot_args.has("hp") and Session.run != null:
+				Session.run.hp = int(_screenshot_args["hp"])
+			_open_modal(well, room_id)
 			if _screenshot_args.has("accept"):  # Fable Nov 12c: the shot after the offer is taken
 				well.call_deferred(&"_on_offer_accept")
+			if _screenshot_args.has("reveal"):
+				well.call_deferred(&"_on_reveal")
 		"shrine":
 			_open_modal(ShrineScreen.new(), 4)
 		"event":

@@ -1690,7 +1690,7 @@
 			{
 				"n": 9,
 				"name": "Night Shift Break Room",
-				"type": "heal",
+				"type": "event",
 				"note": "skipping 10-11 skips the rescue",
 				"x": 62,
 				"y": 68,

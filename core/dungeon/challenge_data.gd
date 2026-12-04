@@ -19,6 +19,9 @@ enum Kind {
 	## this dungeon run (it returns when the run ends) for the `on_success` outcomes (a heal). Once per run; not offered at full HP or
 	## with the deck at the minimum dungeon deck size (`ChallengeResolver.offer_block`).
 	RANDOM_SACRIFICE,
+	## Dec 4 (Part C2, the Lab's Decontamination): one random unit of the deck is revealed; success if its defence >= threshold. An
+	## outcome with amount 0 (HEAL or LOSE_HP) uses the revealed unit's defence. A deck with no unit: nothing happens.
+	RANDOM_UNIT_DEFENSE,
 }
 
 @export var id: String = ""

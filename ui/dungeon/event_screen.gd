@@ -159,6 +159,8 @@ static func summary_chips(result: EventResolver.Result) -> Array[Array]:
 		chips.append(["ICON-MECH-BUFF", "%s: %s. %s" % [BoonText.kind_word(boon), boon.source_name, BoonText.describe(boon)], NodeCard.GOOD_INK if boon.source_kind == ModifierSource.SourceKind.BOON else NodeCard.BAD_INK])
 	for gained: CardData in result.cards:
 		chips.append(["ICON-UI-COLLECTION", "Card: %s" % gained.display_name, NodeCard.GOLD_INK])
+	for copied: CardData in result.copied_cards:
+		chips.append(["ICON-UI-DECK", "Copied for this run: %s" % copied.display_name, NodeCard.GOOD_INK])
 	for lost: CardData in result.lost_cards:
 		chips.append(["ICON-UI-DECK", "Lost for this run: %s (back after the run)" % lost.display_name, NodeCard.BAD_INK])
 	return chips

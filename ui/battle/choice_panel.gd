@@ -15,6 +15,10 @@ var options: Array[int] = []
 var labels: Array[String] = []
 ## Option -> CardData for card options (empty for choose/may).
 var cards: Dictionary = {}
+## Dec 4 (Part C7): what each option does, under its button and as its hover ("" or missing = none); and the panel's own heading.
+var hints: Array[String] = []
+var heading: String = "Your choice"
+const HINT_WIDTH: float = 250.0
 ## True when every option is a card on the table: the panel docks at the top and leaves the board clickable.
 var on_board: bool = false
 
@@ -44,7 +48,7 @@ func _ready() -> void:
 	add_child(frame)
 	var column: VBoxContainer = UIKit.vbox(10)
 	frame.add_child(UIKit.margin(column, 14))
-	column.add_child(UIKit.label("Your choice", &"HeadingLabel", 30, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_CENTER))
+	column.add_child(UIKit.label(heading, &"HeadingLabel", 30, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_CENTER))
 	var text: Label = UIKit.label(prompt, &"", 22, UIStyle.PARCHMENT, HORIZONTAL_ALIGNMENT_CENTER)
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text.custom_minimum_size = Vector2(520, 0)
@@ -83,4 +87,16 @@ func _option(i: int) -> Control:
 	button.name = "Option%d" % i
 	button.pressed.connect(func() -> void: chosen.emit(option))
 	column.add_child(button)
+	var hint: String = hints[i] if i < hints.size() else ""
+	if not hint.is_empty():
+		button.tooltip_text = hint
+		button.custom_minimum_size.x = maxf(button.custom_minimum_size.x, HINT_WIDTH - 20.0)
+		button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		var words: Label = UIKit.label(hint, &"", 18, UIStyle.PARCHMENT, HORIZONTAL_ALIGNMENT_CENTER)
+		words.name = "Hint%d" % i
+		words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		words.custom_minimum_size = Vector2(HINT_WIDTH, 0)  # a wrapped label with no width grows without end
+		words.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		column.alignment = BoxContainer.ALIGNMENT_BEGIN
+		column.add_child(words)
 	return column

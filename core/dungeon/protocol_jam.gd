@@ -50,16 +50,30 @@ static func has_ally(state: GameState, player_index: int) -> bool:
 	return false
 
 
-## Overnight Nov 7-8, Part 4 (approved): Siphon fought without Elowen drops one Protocol (Containment) for the whole fight - checked once, at the
-## first turn start (Elowen is already on the field by then when she was rescued). The sims take the same path.
-const ALONE_DROPPED: String = "Containment"
+## Dec 4 (Part C7, the owner): all four Protocols are always active, with or without Elowen (Nov 7-8 dropped Containment when she was
+## not there). What each does, in the words of the choice pop-up and of the hover (data/encounters/modifiers.json says the same after
+## "Protocol: "; a test holds the two together).
+const TEXTS: Dictionary = {
+	"Augmentation": "His units get +2/+1.",
+	"Replication": "At the start of every third turn of his, a 3/3 Failed Experiment joins him.",
+	"Extraction": "At the start of each of his turns he drains you: you lose 1 life and he gains 1.",
+	"Containment": "Your first card each turn costs 1 more.",
+}
+## The waiting choice of a seat that chooses by hand (`GameState.choice_requests`): the answer is an index into its "labels".
+const CHOICE_KIND: String = "jam"
+const CHOICE_PROMPT: String = "Elowen can jam one of her father's Protocols until your next turn. Which one?"
 
 
+## What Protocol `label` does ("" for a word that is no Protocol).
+static func describe(label: String) -> String:
+	return str(TEXTS.get(label, ""))
+
+
+## Dec 4 (Part C7): at the start of her side's turn the last jam ends, and a new one is chosen. A player who chooses by hand
+## (`GameState.wants_choice`) is ASKED, and nothing is jammed until they answer: the engine never picks for them. A seat that does not
+## choose by hand (the AI, the sims, a bot) takes `pick`.
 static func on_turn_start(state: GameState, active: int) -> void:
-	if not state.protocols_checked:
-		state.protocols_checked = true
-		if not available(state).is_empty() and not has_ally(state, 0) and not has_ally(state, 1):
-			drop(state, ALONE_DROPPED)
+	state.protocols_checked = true
 	if state.jam_player == active:
 		_release(state)
 	if not has_ally(state, active):
@@ -67,8 +81,48 @@ static func on_turn_start(state: GameState, active: int) -> void:
 	var options: Array[String] = available(state)
 	if options.is_empty():
 		return
+	if state.wants_choice(active):
+		_ask(state, active, options)
+		return
 	var label: String = state.jam_request if options.has(state.jam_request) else pick(state, active, options)
 	_jam(state, active, label)
+
+
+static func _ask(state: GameState, player_index: int, options: Array[String]) -> void:
+	var indices: Array[int] = []
+	var hints: Array[String] = []
+	for index: int in range(options.size()):
+		indices.append(index)
+		hints.append(describe(options[index]))
+	var ally_uid: int = 0
+	for card: CardInstance in state.players[player_index].field:
+		if card.data.id == ALLY_TOKEN_ID:
+			ally_uid = card.uid
+	state.choice_requests.append({
+		"kind": CHOICE_KIND, "player": player_index, "options": indices, "labels": options, "hints": hints, "source": ally_uid,
+		"prompt": CHOICE_PROMPT, "heading": "Elowen's Inside Knowledge", "auto": maxi(0, options.find(pick(state, player_index, options))),
+		"rest": [] as Array[CardAbility.Fx],
+	})
+	state.emit_event(GameEvent.Type.CHOICE_REQUESTED, player_index, ally_uid, 0, indices.size())
+
+
+## The player's answer to the waiting choice (`GameState.resolve_choice`): option `index` of the request is jammed until their next turn.
+static func answer(state: GameState, player_index: int, request: Dictionary, index: int) -> void:
+	var labels: Array = request.get("labels", []) as Array
+	if index < 0 or index >= labels.size() or not has_ally(state, player_index):
+		return
+	var label: String = str(labels[index])
+	if available(state).has(label):
+		state.jam_request = label
+		_jam(state, player_index, label)
+
+
+## True while `player_index` still has to say which Protocol Elowen jams this turn.
+static func waiting(state: GameState, player_index: int) -> bool:
+	for request: Dictionary in state.choice_requests:
+		if str(request.get("kind", "")) == CHOICE_KIND and int(request.get("player", -1)) == player_index:
+			return true
+	return false
 
 
 ## Switches the jam to `label` during the jamming side's own turn (the player's choice in the HUD). Returns true when it changed.
@@ -97,7 +151,8 @@ static func _release(state: GameState) -> void:
 	_stats_changed(state)
 
 
-## A jam can change every unit's stats (Augmentation): the board redraws them.
+## A jam can change every unit's stats (Augmentation): the board redraws them. The event carries no numbers (0/0), and since Dec 4
+## the board and the log show a stat pop-up only for a real change, so this redraw is silent.
 static func _stats_changed(state: GameState) -> void:
 	for card: CardInstance in state.all_units():
 		state.emit_event(GameEvent.Type.STATS_CHANGED, card.owner, card.uid, 0, 0, 0)

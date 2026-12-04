@@ -22,6 +22,11 @@ static func explain(challenge: ChallengeData, result: ChallengeResult) -> String
 		ChallengeData.Kind.TOP_N_INFRASTRUCTURE_COUNT:
 			var count: int = _count(result.revealed, func(c: CardData) -> bool: return c.is_infrastructure())
 			return "%d of the %d cards %s Infrastructure; %d %s needed." % [count, shown, _were(count), challenge.threshold, _were(challenge.threshold)]
+		ChallengeData.Kind.RANDOM_UNIT_DEFENSE:
+			if result.revealed.is_empty():
+				return "Your deck has no unit to reveal. Nothing happens."
+			var unit: CardData = result.revealed[0]
+			return "Revealed: %s, with %d defence. %s" % [unit.display_name, unit.defense, ("%d or more: it passes." if result.success else "Under %d: it fails.") % challenge.threshold]
 		ChallengeData.Kind.TOP_N_TYPE_COUNT:
 			var wanted: CardEnums.CardType = challenge.card_type
 			var count: int = _count(result.revealed, func(c: CardData) -> bool: return c.type == wanted)
@@ -104,6 +109,7 @@ static func resolve(
 	result.challenge_id = challenge.id
 	var deck_cards: Array[CardData] = run.current_deck().cards
 	var sacrificed: CardData = null
+	var scaled: int = -1  # RANDOM_UNIT_DEFENSE: the revealed unit's defence, the amount of every outcome written with amount 0
 	match challenge.kind:
 		ChallengeData.Kind.FIRST_UNIT_ATTACK:
 			var shuffled: Array[CardData] = deck_cards.duplicate()
@@ -126,6 +132,17 @@ static func resolve(
 			for card: CardData in result.revealed:
 				total += card.energy_value()
 			result.success = total >= challenge.threshold
+		ChallengeData.Kind.RANDOM_UNIT_DEFENSE:
+			var units: Array[CardData] = []
+			for card: CardData in deck_cards:
+				if card.is_unit():
+					units.append(card)
+			if units.is_empty():
+				return result
+			var shown: CardData = RngUtil.pick(units, rng) as CardData
+			result.revealed.append(shown)
+			result.success = shown.defense >= challenge.threshold
+			scaled = shown.defense
 		ChallengeData.Kind.SACRIFICE_CARD:
 			sacrificed = picked.sacrifice_card
 			if sacrificed != null and not deck_cards.has(sacrificed):
@@ -148,6 +165,10 @@ static func resolve(
 				run.used_challenges.append(challenge.id)
 	var outcomes: Array[ChallengeOutcome] = challenge.on_success if result.success else challenge.on_failure
 	for outcome: ChallengeOutcome in outcomes:
+		if scaled >= 0 and outcome.amount == 0 and (outcome.kind == ChallengeOutcome.Kind.HEAL or outcome.kind == ChallengeOutcome.Kind.LOSE_HP):
+			var sized: ChallengeOutcome = ChallengeOutcome.make(outcome.kind, scaled)
+			sized.description = outcome.description
+			outcome = sized
 		_apply(outcome, run, rng, result, sacrificed, to_deck)
 	return result
 
@@ -244,6 +265,8 @@ static func rule_text(challenge: ChallengeData) -> String:
 			return "The test: draw %d cards from your deck - %d+ must be %s cards." % [challenge.reveal_count, challenge.threshold, str(CardEnums.CardType.keys()[challenge.card_type]).capitalize()]
 		ChallengeData.Kind.TOP_N_TOTAL_COST:
 			return "The test: draw %d cards from your deck - together they must cost %d+ energy." % [challenge.reveal_count, challenge.threshold]
+		ChallengeData.Kind.RANDOM_UNIT_DEFENSE:
+			return "The test: one random unit from your deck is revealed. Defence %d or more: you heal HP equal to its defence. Less: you lose HP equal to its defence." % challenge.threshold
 	return ""
 
 
@@ -254,6 +277,11 @@ static func passes(challenge: ChallengeData, revealed: Array[CardData]) -> bool:
 			for card: CardData in revealed:
 				if card.is_unit():
 					return card.attack >= challenge.threshold
+			return false
+		ChallengeData.Kind.RANDOM_UNIT_DEFENSE:
+			for card: CardData in revealed:
+				if card.is_unit():
+					return card.defense >= challenge.threshold  # the first unit of a shuffle is a random unit
 			return false
 		ChallengeData.Kind.TOP_N_INFRASTRUCTURE_COUNT:
 			return _count(revealed, func(c: CardData) -> bool: return c.is_infrastructure()) >= challenge.threshold
@@ -275,7 +303,7 @@ static func odds(challenge: ChallengeData, deck: Array[CardData], trials: int = 
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = 7
 	var wins: int = 0
-	var count: int = deck.size() if challenge.kind == ChallengeData.Kind.FIRST_UNIT_ATTACK else mini(challenge.reveal_count, deck.size())
+	var count: int = deck.size() if challenge.kind == ChallengeData.Kind.FIRST_UNIT_ATTACK or challenge.kind == ChallengeData.Kind.RANDOM_UNIT_DEFENSE else mini(challenge.reveal_count, deck.size())
 	for _trial: int in range(trials):
 		var shuffled: Array[CardData] = deck.duplicate()
 		RngUtil.shuffle(shuffled, rng)

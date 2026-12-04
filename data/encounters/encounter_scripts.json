@@ -2258,14 +2258,14 @@
 				"type": "hp_below",
 				"pct": 50
 			},
-			"text": "At half health the Specimen sheds its skin: it heals 3.",
+			"text": "At half health the Specimen sheds its skin: it heals 8.",
 			"effects": [
 				{
 					"kind": "heal",
-					"amount": 3
+					"amount": 8
 				}
 			],
-			"banner": "The Specimen heals 3.",
+			"banner": "The Specimen heals 8.",
 			"line": "*The Specimen wriggles out of its old skin, looking very pleased with itself.*"
 		}
 	],

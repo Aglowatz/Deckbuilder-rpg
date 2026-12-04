@@ -3985,11 +3985,50 @@ func _grant_gallery_first_clear(result: Dictionary) -> void:
 
 ## The Lab's first clear: Siphon's Lens (equipment), gold and XP on top of the unique card.
 func _grant_lab_first_clear(result: Dictionary) -> void:
+	# Dec 4 (Part C8): cleared with Elowen, the Lens and the bonus wait for the talk with her outside (`lab_hand_in`)
+	if PathologyLab.rescued(run):
+		set_flag(PathologyLab.FLAG_REWARD_WAITING)
+		result["lab_reward_waiting"] = true
+		return
+	_pay_lab_first_clear(result)
+
+
+## Dec 4 (Part C8): talking to Elowen outside the hatch. Hands in "Under the Forest" when it is ready, and gives the Lab's first-clear
+## rewards that waited for her. An old save that cleared the Lab and holds no Siphon's Lens gets the Lens here too. Everything given
+## is queued as reward boxes (`pending_popups`). Returns true when something was given.
+func lab_hand_in() -> bool:
+	if profile == null:
+		return false
+	var gave: bool = false
+	for quest: QuestData in quests_ready_for(PathologyLab.TURN_IN_NPC):
+		if turn_in_quest(quest.id):
+			gave = true
+	var piece: EquipmentData = content.equipment_piece(PathologyLab.REWARD_EQUIPMENT_ID)
+	var waiting: bool = flag(PathologyLab.FLAG_REWARD_WAITING)
+	var missing: bool = flag(PathologyLab.FLAG_CLEARED) and piece != null and not profile.owned_equipment.has(piece)
+	if waiting or missing:
+		var result: Dictionary = {}
+		if waiting:
+			_pay_lab_first_clear(result)
+			set_flag(PathologyLab.FLAG_REWARD_WAITING, false)
+		elif grant_equipment(piece):
+			result["equipment"] = piece.source_name
+		var names: Array[String] = []
+		if result.has("equipment"):
+			names.append(str(result["equipment"]))
+		queue_reward_box("The Path-ology Lab", "From Elowen, for shutting the Lab down.", int(result.get("gold", 0)), int(result.get("xp", 0)), names, "NEW GEAR!" if not names.is_empty() else "REWARD")
+		gave = true
+	if gave:
+		save_game()
+	return gave
+
+
+func _pay_lab_first_clear(result: Dictionary) -> void:
 	var piece: EquipmentData = content.equipment_piece(PathologyLab.REWARD_EQUIPMENT_ID)
 	if piece != null and grant_equipment(piece):
 		result["equipment"] = piece.source_name
 	add_gold(PathologyLab.REWARD_GOLD)
-	add_xp(PathologyLab.REWARD_XP)
+	pending_level_ups.append_array(add_xp(PathologyLab.REWARD_XP))
 	result["gold"] = PathologyLab.REWARD_GOLD
 	result["xp"] = PathologyLab.REWARD_XP
 

@@ -12,7 +12,9 @@ extends RefCounted
 ## units of that Path in the run's deck the player gets `boon` for the rest of the dungeon, otherwise loses `damage` HP. REVEAL_UNIT - a
 ## random unit of the run's deck is shown: attack at least `amount` gives `boon`, less and EVERY copy of it leaves the deck for this run.
 ## SHRED_TYPE - every card of the type in `event_id` ("wonder", "tool"...) leaves the run's deck for this run (back after the run).
-enum OutcomeKind { NOTHING, HEAL, DAMAGE, GOLD, PAY_GOLD, BOON, CARD, NEXT, LOSE_CARD, HINT, CHECK_UNITS, REVEAL_UNIT, SHRED_TYPE }
+## Dec 4 (Part C4): COPY_CARD - a copy of the costliest non-basic card of the run's deck joins it for this run. TRIM_CARD - the cheapest
+## non-basic card leaves it for this run (never below the smallest legal deck).
+enum OutcomeKind { NOTHING, HEAL, DAMAGE, GOLD, PAY_GOLD, BOON, CARD, NEXT, LOSE_CARD, HINT, CHECK_UNITS, REVEAL_UNIT, SHRED_TYPE, COPY_CARD, TRIM_CARD }
 
 
 class Outcome:
@@ -51,6 +53,10 @@ class Outcome:
 				return "a random unit is revealed. Attack %d+: %s; less: all its copies leave your deck for this run" % [amount, _boon_words()]
 			OutcomeKind.SHRED_TYPE:
 				return "every %s in your deck is shredded for this run" % event_id.capitalize()
+			OutcomeKind.COPY_CARD:
+				return "a copy of the costliest card in your deck joins it for this run"
+			OutcomeKind.TRIM_CARD:
+				return "the cheapest non-basic card in your deck leaves it for this run"
 		return ""
 
 	## The boon of a check, in the words of a choice button ("Head Chef's Nod: your units get +1 attack").
@@ -228,6 +234,14 @@ static func shred_type(type_word: String) -> Outcome:
 	var outcome: Outcome = _outcome(OutcomeKind.SHRED_TYPE)
 	outcome.event_id = type_word
 	return outcome
+
+
+static func copy_card() -> Outcome:
+	return _outcome(OutcomeKind.COPY_CARD)
+
+
+static func trim_card() -> Outcome:
+	return _outcome(OutcomeKind.TRIM_CARD)
 
 
 static func next(event_id: String) -> Outcome:

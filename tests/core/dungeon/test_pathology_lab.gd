@@ -135,10 +135,14 @@ func test_clearing_the_lab_rewards_the_lens_gold_and_xp_once_and_a_rescue_sets_a
 	var gold_before: int = Session.gold
 	var result: Dictionary = Session.resolve_mini_dungeon(true, false)
 	assert_true(bool(result.get("first_clear", false)))
-	assert_eq(str(result.get("equipment", "")), "Siphon's Lens")
-	assert_eq(Session.gold, gold_before + PathologyLab.REWARD_GOLD)
 	assert_true(Session.flag(PathologyLab.FLAG_CLEARED))
 	assert_true(Session.flag(PathologyLab.FLAG_RESCUER_FREED))
+	# Dec 4 (Part C8): cleared with Elowen, the Lens and the bonus are given when the player talks to her outside
+	assert_false(result.has("equipment"))
+	assert_true(Session.flag(PathologyLab.FLAG_REWARD_WAITING))
+	gold_before = Session.gold
+	assert_true(Session.lab_hand_in())
+	assert_true(Session.gold >= gold_before + PathologyLab.REWARD_GOLD)
 	assert_true(Session.profile.owned_equipment.has(Session.content.equipment_piece("siphons_lens")))
 	# A repeat clear pays small gold and no second lens.
 	Session.dungeon_key = PathologyLab.DUNGEON_ID

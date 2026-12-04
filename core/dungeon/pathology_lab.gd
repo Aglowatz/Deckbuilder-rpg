@@ -22,6 +22,13 @@ const FLAG_REVEALED: StringName = &"lab_revealed"
 const REWARD_EQUIPMENT_ID: String = "siphons_lens"
 const REWARD_GOLD: int = 320  # Fable pass Nov 10 (Part 4.3): 400 x 0.8
 const REWARD_XP: int = 320  # Fable pass Nov 10 (Part 4.3): 400 x 0.8
+## Dec 4 (Part C8): "Under the Forest" is handed in to Elowen, who waits by the hatch once she is free: she wears the hand-in marker
+## (`QuestData.turn_in_*`), and talking to her completes the quest and gives the Lab's first-clear rewards then (Siphon's Lens, the
+## bonus gold and XP), in a reward box. `FLAG_REWARD_WAITING` = the Lab was cleared with her and that talk has not happened yet. A Lab
+## cleared WITHOUT her still pays at the clear (nobody waits outside).
+const TURN_IN_NPC: String = "Elowen"
+const TURN_IN_SPOT: String = "rescuer"
+const FLAG_REWARD_WAITING: StringName = &"lab_reward_waiting"
 ## Cell 4's event (built here, after the boon exists).
 const RESCUE_EVENT: String = "lab_cell4"
 

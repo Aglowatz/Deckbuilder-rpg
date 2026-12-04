@@ -150,7 +150,7 @@ static func _entries(dungeon_id: String) -> Array[Dictionary]:
 			# Oct 21 (the sheet's D-LAB row): Specimen Conditions. Siphon's four Protocols are his own encounter rules (ProtocolJam).
 			return [
 				_rule("Specimen Conditions", "Your max life is 5 lower in the Lab.", "player", [CardBuilder.modifier(Modifier.Kind.MAX_HP, -5)] as Array[Modifier], [], true),
-				_rule("Enhanced Specimens", "Enemy units enter with +1/+1.", "enemy", [CardBuilder.modifier(Modifier.Kind.STAT_CHANGE, 1, Modifier.ANY_COLOR, 1)] as Array[Modifier]),
+				_rule("Enhanced Specimens", "Enemy units enter with +1/+1.", "enemy", [_enhanced_specimens()] as Array[Modifier]),
 			]
 		"S-TOWN":
 			return [_rule("Old Kingdom", "Pathless units get +1/+1.", "both", [CardBuilder.modifier(Modifier.Kind.STAT_CHANGE, 1, Affinity.Type.NEUTRAL, 1)] as Array[Modifier])]
@@ -165,6 +165,16 @@ const MIRRORS_NODES: Array = [2, 9]
 ## `harmful`: a player-side rule that hurts the player (the Lab's lower max life), shown as a bad badge.
 ## Overnight Nov 19 (Part 5.4): the Hall of Final Approvals' fights under Processing Time (3 Intake Clerk, 13 Executive Elevator Operator, 14 Mortimer).
 const PROCESSING_TIME_NODES: Array = [3, 13, 14]
+
+
+## Dec 4 (Part C6): the Lab's +1/+1 is for specimens; the Antechamber's Blast Doors are doors and stay 0/4 as their rule says.
+const BLAST_DOOR_ID: String = "TOK-BLASTDOOR"
+
+
+static func _enhanced_specimens() -> Modifier:
+	var modifier: Modifier = CardBuilder.modifier(Modifier.Kind.STAT_CHANGE, 1, Modifier.ANY_COLOR, 1)
+	modifier.skip_ids = PackedStringArray([BLAST_DOOR_ID])
+	return modifier
 
 
 static func _rule(rule_name: String, text: String, scope: String, modifiers: Variant, nodes: Array = [], harmful: bool = false) -> Dictionary:

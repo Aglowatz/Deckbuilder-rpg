@@ -14,6 +14,8 @@ class Result:
 	var cards: Array[CardData] = []
 	## Cards that left the run's deck for the rest of the run (LOSE_CARD).
 	var lost_cards: Array[CardData] = []
+	## Dec 4 (Part C4): copies that joined the run's deck for this run only (COPY_CARD; never the collection).
+	var copied_cards: Array[CardData] = []
 	## Nov 25 night (Part G): what a check found ("You have 6 Gourmand units: the chef nods."), one line each, shown under the result.
 	var notes: Array[String] = []
 	## The id of the event this choice leads into ("" = the event is over).
@@ -82,7 +84,37 @@ static func resolve(event: DungeonEvent, choice_index: int, run: DungeonRun, con
 				_reveal_unit(outcome, run, result, rng)
 			DungeonEvent.OutcomeKind.SHRED_TYPE:
 				_shred_type(outcome, run, result)
+			DungeonEvent.OutcomeKind.COPY_CARD:
+				var best: CardData = pick_by_cost(run, true)
+				if best == null:
+					result.notes.append("Your deck holds nothing but basic cards. The photocopier refuses them.")
+				else:
+					run.gain_card(best)
+					result.copied_cards.append(best)
+			DungeonEvent.OutcomeKind.TRIM_CARD:
+				var weakest: CardData = pick_by_cost(run, false)
+				if weakest == null or run.current_deck().size() <= run.min_deck_size():
+					result.notes.append("Your deck is already as small as a deck may be. Nothing is left behind.")
+				elif run.lose_card(weakest):
+					result.lost_cards.append(weakest)
 	return result
+
+
+## Dec 4 (Part C4): the costliest (`highest`) or the cheapest non-basic card of the run's deck; ties go to the first by name, so the
+## same deck always gives the same card. Null when the deck holds only basic cards.
+static func pick_by_cost(run: DungeonRun, highest: bool) -> CardData:
+	var best: CardData = null
+	for card: CardData in run.current_deck().cards:
+		if card.is_basic:
+			continue
+		if best == null:
+			best = card
+			continue
+		var value: int = card.energy_value()
+		var held: int = best.energy_value()
+		if (value > held if highest else value < held) or (value == held and card.display_name < best.display_name):
+			best = card
+	return best
 
 
 ## Nov 25 night (Part G): a deck-building check - enough units of the Path in the run's deck earns the boon, otherwise the HP cost.

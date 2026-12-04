@@ -1033,6 +1033,10 @@ func present(event: GameEvent) -> void:
 			await _wait(0.16)
 		GameEvent.Type.STATS_CHANGED:
 			_refresh_view(event.card)
+			# Dec 4 (Part C7): an event with no numbers is only a redraw (a rule switched on or off, a lingering change that ended):
+			# no "+0/+0" over the unit, no sound, no pause. A stat pop-up is shown only when a stat actually changed.
+			if event.amount == 0 and event.value == 0:
+				return
 			if event.amount > 0 or event.value > 0:
 				_sfx(&"buff")
 				fx.burst(center_of(event.card), Color("9be49f"), 10, 120.0)

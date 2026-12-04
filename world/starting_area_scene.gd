@@ -246,6 +246,8 @@ func _build_ui() -> void:
 		tracker.position = Vector2(24, 24)
 		host.add_child(tracker)
 		_postgame_markers = QuestMarkerLayer.install(self, Areas.START, _camera, _resolve_postgame_spot, host)
+		if not _screenshot_args.has("plain"):
+			_show_pending_popups.call_deferred()  # Dec 4: back from the Lab, its reward boxes open here
 		TownHud.bind_hints(hints, "WASD / arrows: move      E / Space / Click: interact      {open_quests}: quests      {open_map}: map      Esc: menu", false)
 
 
@@ -796,8 +798,45 @@ func _use_postgame(id: String) -> void:
 			_enter_lab()
 		"rescuer":
 			var key: String = "postgame.rescuer.cleared" if Session.flag(PathologyLab.FLAG_CLEARED) else "postgame.rescuer.freed"
+			# Dec 4 (Part C8): she takes the quest and gives the Lab's rewards; the boxes open when she has finished speaking
+			if lab_hand_in_waits():
+				key = "postgame.rescuer.hand_in"
 			player.face(area.anchors["rescuer"] as Vector3)
 			dialogue.start(RoyalFamily.fill("{rescuer}"), StoryText.shared().get_lines(key), "NPC-ELOWEN")
+			dialogue.finished.connect(func() -> void:
+				if Session.lab_hand_in():
+					_show_pending_popups(), CONNECT_ONE_SHOT)
+
+
+## Dec 4 (Part C8): true while Elowen has something to hand over (the quest is ready, the Lab's rewards wait, or an old save cleared
+## the Lab and never got the Lens).
+static func lab_hand_in_waits() -> bool:
+	if Session.profile == null:
+		return false
+	if not Session.quests_ready_for(PathologyLab.TURN_IN_NPC).is_empty() or Session.flag(PathologyLab.FLAG_REWARD_WAITING):
+		return true
+	var piece: EquipmentData = Session.content.equipment_piece(PathologyLab.REWARD_EQUIPMENT_ID)
+	return Session.flag(PathologyLab.FLAG_CLEARED) and piece != null and not Session.profile.owned_equipment.has(piece)
+
+
+var _popup_open: bool = false
+
+
+## Dec 4 (Part C8): the reward boxes that wait in the session (a quest handed in here, the Lab's first clear), one after another.
+## The forest never showed them: they waited for the next visit to town.
+func _show_pending_popups() -> void:
+	if _popup_open or Session.pending_popups.is_empty() or not is_inside_tree():
+		return
+	_popup_open = true
+	_locked = true
+	var popup: RewardPopup = RewardPopup.make(Session.pending_popups.pop_front() as RewardSummary)
+	_overlay_layer.add_child(popup)
+	Audio.sfx(&"ui_open")
+	popup.finished.connect(func() -> void:
+		popup.queue_free()
+		_popup_open = false
+		_locked = false
+		_show_pending_popups())
 
 
 func _use_station() -> void:
@@ -829,7 +868,7 @@ func _enter_lab() -> void:
 	_locked = true
 	var dialog: ConfirmDialog = ConfirmDialog.ask(
 		_overlay_layer, "The Path-ology Lab",
-		"A clean steel hatch, and below it a white staircase. This is where the Wanderer was kept. The place is far deadlier than the castle, and nothing heals between fights except the one quiet room near the end. Go down?",
+		"A clean steel hatch, and below it a white staircase. This is where the Wanderer was kept. The place is far deadlier than the castle, and no room down there simply heals you: a few offer a little HP back, each at a price or a risk. Go down?",
 		"Descend", "Not yet",
 	).with_level_hint(PathologyLab.DUNGEON_ID)  # Day pass Nov 9
 	dialog.confirmed.connect(func() -> void:

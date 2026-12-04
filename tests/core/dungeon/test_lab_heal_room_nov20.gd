@@ -1,6 +1,7 @@
 extends GutTest
-## Fable Nov 20 day (Part 3.1, the owner's answer): the Path-ology Lab's Night Shift Break Room follows the zone dungeons' rule - heal 5
-## for a cost (gold, or a drawback in the next fight) or do nothing - scaled for a postgame dungeon. Primm's Castle keeps its full heal.
+## The Path-ology Lab's Night Shift Break Room. Nov 20 made it "heal 5 for a cost". Dec 4 (Part C4, the owner): it no longer heals; it
+## gives a card effect for the run instead - a copy of your costliest card, your cheapest card left in a locker, or an extra card in
+## the next fight's opening hand - or nothing. Primm's Castle keeps its full heal.
 
 const ROOM: int = 9
 
@@ -23,73 +24,108 @@ func test_the_break_room_is_a_choice_room_not_a_shrine() -> void:
 	for node: DungeonCatalog.BlueprintNode in plan.nodes:
 		if node.number == ROOM:
 			assert_eq(node.node_name, "Night Shift Break Room")
+			assert_eq(node.type, "event", "the dungeon list calls it an event now, not a heal")
 			assert_eq(DungeonBuilder.node_kind(node, content), DungeonMap.Kind.EVENT, "a choice room")
 		assert_ne(DungeonBuilder.node_kind(node, content), DungeonMap.Kind.SHRINE, "the Lab has no full heal (%s)" % node.node_name)
 
 
-func test_two_ways_to_heal_five_each_with_a_cost_and_one_way_to_do_nothing() -> void:
+func test_no_choice_of_the_break_room_heals_or_costs_gold() -> void:
 	var event: DungeonEvent = _event()
 	assert_not_null(event)
-	assert_eq(event.choices.size(), 3)
-	var pay: DungeonEvent.Choice = event.choices[0]
-	assert_eq(pay.gold_cost(), 80, "the postgame price: more than the Dump's 50")
+	assert_eq(event.choices.size(), 4, "copy, trim, coffee, nothing")
 	var kinds: Array[int] = []
-	for choice_index: int in [0, 1]:
-		var heal: int = 0
-		for outcome: DungeonEvent.Outcome in event.choices[choice_index].outcomes:
+	for choice: DungeonEvent.Choice in event.choices:
+		assert_eq(choice.gold_cost(), 0)
+		for outcome: DungeonEvent.Outcome in choice.outcomes:
 			kinds.append(int(outcome.kind))
-			if outcome.kind == DungeonEvent.OutcomeKind.HEAL:
-				heal += outcome.amount
-		assert_eq(heal, 5, "option %d heals exactly 5" % choice_index)
-	assert_has(kinds, int(DungeonEvent.OutcomeKind.PAY_GOLD))
+			assert_ne(outcome.kind, DungeonEvent.OutcomeKind.HEAL, "the Break Room no longer heals")
+	assert_has(kinds, int(DungeonEvent.OutcomeKind.COPY_CARD))
+	assert_has(kinds, int(DungeonEvent.OutcomeKind.TRIM_CARD))
 	assert_has(kinds, int(DungeonEvent.OutcomeKind.BOON))
-	var curse: ModifierSource = null
-	for outcome: DungeonEvent.Outcome in event.choices[1].outcomes:
-		if outcome.kind == DungeonEvent.OutcomeKind.BOON:
-			curse = outcome.boon
-	assert_not_null(curse)
-	assert_true(BoonText.is_curse(curse), "the coffee is a drawback")
-	assert_eq(curse.fights_left, 1, "for the next fight only")
-	assert_eq(curse.source_name, "Night-Shift Jitters")
-	assert_eq(event.choices[2].outcomes.size(), 0 if event.choices[2].outcomes.is_empty() else event.choices[2].outcomes.size())
-	for outcome: DungeonEvent.Outcome in event.choices[2].outcomes:
-		assert_false(outcome.kind in [DungeonEvent.OutcomeKind.HEAL, DungeonEvent.OutcomeKind.PAY_GOLD, DungeonEvent.OutcomeKind.BOON, DungeonEvent.OutcomeKind.DAMAGE], "doing nothing changes nothing")
+	for index: int in range(3):
+		assert_false(event.choices[index].hint().is_empty(), "choice %d says what it does" % index)
 
 
-func test_paying_heals_five_and_takes_eighty_gold() -> void:
+func test_the_photocopier_copies_the_costliest_card_for_this_run_only() -> void:
 	var run: DungeonRun = DungeonRun.enter(Session.profile, Session.deck)
 	run.hp = 4
-	var event: DungeonEvent = _event()
-	var poor: EventResolver.Result = EventResolver.resolve(event, 0, run, Session.content, 79, false)
-	assert_false(poor.ok, "80 gold is needed")
-	assert_eq(run.hp, 4)
-	var paid: EventResolver.Result = EventResolver.resolve(event, 0, run, Session.content, 80, false)
-	assert_true(paid.ok)
-	assert_eq(run.hp, 9, "5 HP, not a full heal")
-	assert_eq(paid.gold_delta, -80)
+	var size_before: int = run.current_deck().size()
+	var real_before: int = Session.deck.size()
+	var best: CardData = EventResolver.pick_by_cost(run, true)
+	assert_not_null(best)
+	for card: CardData in run.current_deck().cards:
+		if not card.is_basic:
+			assert_true(card.energy_value() <= best.energy_value(), "%s is not costlier than the pick" % card.display_name)
+	var result: EventResolver.Result = EventResolver.resolve(_event(), 0, run, Session.content, 0, false)
+	assert_true(result.ok)
+	assert_eq(result.copied_cards.size(), 1)
+	assert_eq(result.copied_cards[0], best)
+	assert_eq(run.current_deck().size(), size_before + 1, "one more card in the run's deck")
+	assert_eq(Session.deck.size(), real_before, "the real deck is untouched")
+	assert_eq(result.cards.size(), 0, "nothing is added to the collection")
+	assert_eq(run.hp, 4, "no heal")
+	var chips: Array[Array] = EventScreen.summary_chips(result)
+	assert_true(str(chips[0][1]).contains(best.display_name), "the result names the card")
+	# the same deck always gives the same card
+	assert_eq(EventResolver.pick_by_cost(DungeonRun.enter(Session.profile, Session.deck), true), best)
 
 
-func test_the_coffee_heals_five_and_the_next_fights_first_card_each_turn_costs_one_more() -> void:
+func test_the_locker_takes_the_cheapest_non_basic_card_for_this_run() -> void:
 	var run: DungeonRun = DungeonRun.enter(Session.profile, Session.deck)
-	run.hp = 4
+	var weakest: CardData = EventResolver.pick_by_cost(run, false)
+	assert_not_null(weakest)
+	assert_false(weakest.is_basic)
+	var size_before: int = run.current_deck().size()
 	var result: EventResolver.Result = EventResolver.resolve(_event(), 1, run, Session.content, 0, false)
 	assert_true(result.ok)
-	assert_eq(run.hp, 9)
-	assert_eq(result.gold_delta, 0)
+	if size_before > run.min_deck_size():
+		assert_eq(result.lost_cards.size(), 1)
+		assert_eq(result.lost_cards[0], weakest)
+		assert_eq(run.current_deck().size(), size_before - 1)
+	else:
+		assert_eq(result.lost_cards.size(), 0, "a deck at the smallest legal size loses nothing")
+		assert_eq(result.notes.size(), 1)
+	assert_eq(Session.deck.size(), size_before, "the real deck is untouched")
+
+
+func test_the_locker_never_takes_a_deck_below_the_smallest_legal_size() -> void:
+	var run: DungeonRun = DungeonRun.enter(Session.profile, Session.deck)
+	while run.current_deck().size() > run.min_deck_size():
+		var victim: CardData = EventResolver.pick_by_cost(run, false)
+		if victim == null or not run.lose_card(victim):
+			break
+	var size_now: int = run.current_deck().size()
+	var result: EventResolver.Result = EventResolver.resolve(_event(), 1, run, Session.content, 0, false)
+	assert_eq(run.current_deck().size(), size_now)
+	assert_eq(result.lost_cards.size(), 0)
+	assert_false(result.notes.is_empty(), "and it says why")
+
+
+func test_the_coffee_gives_one_more_opening_card_in_the_next_fight_only() -> void:
+	var run: DungeonRun = DungeonRun.enter(Session.profile, Session.deck)
+	run.hp = 4
+	var result: EventResolver.Result = EventResolver.resolve(_event(), 2, run, Session.content, 0, false)
+	assert_true(result.ok)
+	assert_eq(run.hp, 4, "no heal")
 	assert_eq(result.boons.size(), 1)
-	var kinds: Array[int] = []
-	for modifier: Modifier in result.boons[0].modifiers:
-		kinds.append(int(modifier.kind))
-	assert_eq(DungeonBuilder.boon_from("Night-Shift Jitters|first_cost=1,next=1").modifiers[0].kind, result.boons[0].modifiers[0].kind, "the same rule the Corrupted Pantry's jars use (first card each turn costs 1 more)")
+	var boon: ModifierSource = result.boons[0]
+	assert_eq(boon.source_name, "Night-Shift Coffee")
+	assert_false(BoonText.is_curse(boon), "a boon, with no drawback")
+	assert_eq(boon.fights_left, 1, "for the next fight only")
+	assert_eq(boon.modifiers.size(), 1)
+	assert_eq(boon.modifiers[0].kind, Modifier.Kind.OPENING_HAND_SIZE)
+	assert_eq(boon.modifiers[0].value, 1)
 
 
 func test_walking_on_changes_nothing() -> void:
 	var run: DungeonRun = DungeonRun.enter(Session.profile, Session.deck)
 	run.hp = 4
-	var none: EventResolver.Result = EventResolver.resolve(_event(), 2, run, Session.content, 500, false)
+	var size_before: int = run.current_deck().size()
+	var none: EventResolver.Result = EventResolver.resolve(_event(), 3, run, Session.content, 500, false)
 	assert_true(none.ok)
-	assert_eq([none.hp_delta, none.gold_delta, none.boons.size()], [0, 0, 0])
+	assert_eq([none.hp_delta, none.gold_delta, none.boons.size(), none.copied_cards.size(), none.lost_cards.size()], [0, 0, 0, 0, 0])
 	assert_eq(run.hp, 4)
+	assert_eq(run.current_deck().size(), size_before)
 
 
 func test_primms_castle_keeps_its_full_heal() -> void:

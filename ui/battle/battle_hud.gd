@@ -60,9 +60,12 @@ var _phase_index: int = 0
 var _processing_row: HBoxContainer
 var _side_panel: PanelContainer
 var _processing_label: Label
-## Oct 21: Elowen's Protocol chooser (Siphon's fight, when she was rescued): one toggle per Protocol, the jammed one lit.
+## Oct 21: Elowen's Protocol line (Siphon's fight, when she was rescued). Dec 4 (Part C7): the player chooses the Protocol in a pop-up
+## at the start of each of their turns (`ProtocolJam`, a waiting choice); this line only says which one is jammed, beside the battle
+## log's button (`jam_anchor`), where it overlaps neither the log nor the rules.
 var _jam_row: PanelContainer
-var _jam_buttons: Dictionary = {}
+var _jam_label: Label
+var jam_anchor: Control
 
 
 func setup(game_state: GameState, enemy_name: String, enemy_icon: String) -> void:
@@ -333,41 +336,48 @@ func _build_jam_row() -> void:
 	_jam_row = UIKit.panel(&"DarkPanel")
 	_jam_row.name = "ProtocolJam"
 	add_child(_jam_row)
-	var row: HBoxContainer = UIKit.hbox(6)
-	_jam_row.add_child(row)
-	var heading: Label = UIKit.label("Elowen jams:", &"", 17, UIStyle.GOLD, HORIZONTAL_ALIGNMENT_LEFT)
-	heading.tooltip_text = "Inside Knowledge: at the start of your turn Elowen switches off one of the Chief Path-ologist's Protocols until your next turn. Click another to switch."
-	heading.mouse_filter = Control.MOUSE_FILTER_PASS
-	row.add_child(heading)
-	for label: String in ProtocolJam.available(game):
-		var button: Button = Button.new()
-		button.text = label
-		button.name = "Jam_%s" % label
-		button.toggle_mode = true
-		button.focus_mode = Control.FOCUS_NONE
-		button.add_theme_font_size_override("font_size", 15)
-		button.custom_minimum_size = Vector2(0, 30)
-		button.pressed.connect(func() -> void:
-			if ProtocolJam.request(game, 0, label):
-				Audio.sfx(&"ui_select")
-				refresh_all()
-			_refresh_jam())
-		row.add_child(button)
-		_jam_buttons[label] = button
+	_jam_row.mouse_filter = Control.MOUSE_FILTER_STOP
+	_jam_label = UIKit.label("", &"", 17, UIStyle.GOLD, HORIZONTAL_ALIGNMENT_LEFT)
+	_jam_label.name = "JamLabel"
+	_jam_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_jam_row.add_child(_jam_label)
+	_refresh_jam()
+
+
+## The line's words: the choice still to make, the Protocol that is jammed, or that Elowen is gone.
+func jam_text() -> String:
+	if game == null:
+		return ""
+	if ProtocolJam.waiting(game, 0):
+		return "Elowen: choose a Protocol to jam"
+	if not game.jammed_label.is_empty():
+		return "Elowen jams: %s" % game.jammed_label
+	return "Elowen jams: nothing" if ProtocolJam.has_ally(game, 0) else "Elowen is down: nothing is jammed"
+
+
+func refresh_jam() -> void:
 	_refresh_jam()
 
 
 func _refresh_jam() -> void:
 	if _jam_row == null:
 		return
-	# Under the fight's rule icons (they stack down the left side as they are added).
-	_jam_row.position = Vector2(24, _side_y)
-	var yours: bool = game.active == 0 and ProtocolJam.has_ally(game, 0)
-	for label: Variant in _jam_buttons.keys():
-		var button: Button = _jam_buttons[label] as Button
-		button.set_pressed_no_signal(str(label) == game.jammed_label)
-		button.disabled = not yours
-		button.tooltip_text = "Jammed until your next turn." if str(label) == game.jammed_label else "Click to jam this Protocol instead."
+	_jam_label.text = jam_text()
+	var about: String = "Inside Knowledge: at the start of each of your turns you choose one of the Chief Path-ologist's Protocols, and Elowen switches it off until your next turn."
+	if not game.jammed_label.is_empty():
+		about = "%s is switched off until your next turn.\n%s: %s\n\n%s" % [game.jammed_label, game.jammed_label, ProtocolJam.describe(game.jammed_label), about]
+	_jam_row.tooltip_text = about
+	_jam_row.reset_size()
+	# Beside the battle log's button, on its line (the log's button is 150 wide at x 24; it moves up when the log opens).
+	var at: Vector2 = Vector2(24.0 + BattleLog.TOGGLE_WIDTH + 12.0, 646.0)
+	if jam_anchor != null and is_instance_valid(jam_anchor):
+		at = Vector2(jam_anchor.position.x + BattleLog.TOGGLE_WIDTH + 12.0, jam_anchor.position.y + (BattleLog.PANEL_SIZE.y + 4.0 if jam_anchor.get("expanded") else 0.0))
+	_jam_row.position = at
+
+
+## The line's rectangle (tests: it overlaps neither the battle log nor the rules).
+func jam_rect() -> Rect2:
+	return Rect2(_jam_row.position, _jam_row.size) if _jam_row != null else Rect2()
 
 
 func _refresh_processing() -> void:

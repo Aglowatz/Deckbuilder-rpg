@@ -149,6 +149,9 @@ func _line(badge: RuleBadges.Badge) -> HBoxContainer:
 	text.add_theme_color_override("default_color", UIStyle.PARCHMENT)
 	text.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.92))
 	text.add_theme_constant_override("outline_size", 5)
+	# Dec 4 (Part C7): pointing at a rule's words shows what it does, like its icon (a long rule is cut short in the line)
+	text.mouse_filter = Control.MOUSE_FILTER_PASS
+	HoverTip.attach_dynamic(text, badge.name, func() -> String: return badge.tooltip(), badge.color())
 	line.add_child(text)
 	return line
 

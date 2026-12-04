@@ -93,6 +93,10 @@ static func _under_the_forest() -> QuestData:
 	] as Array[QuestObjective]
 	quest.reward_gold = 200
 	quest.reward_xp = 200
+	# Dec 4 (Part C8): handed in to Elowen outside the hatch (she had no marker, and the quest closed by itself underground)
+	quest.turn_in_npc = PathologyLab.TURN_IN_NPC
+	quest.turn_in_area = Areas.START
+	quest.turn_in_spot = PathologyLab.TURN_IN_SPOT
 	return quest
 
 
