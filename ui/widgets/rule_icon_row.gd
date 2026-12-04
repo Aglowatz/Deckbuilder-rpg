@@ -356,12 +356,43 @@ func toggle_panel() -> void:
 		var column: VBoxContainer = UIKit.vbox(6)
 		_panel.add_child(column)
 		column.add_child(UIKit.label(caption_text if not caption_text.is_empty() else "Rules", &"HeadingLabel", 21))
+		# Dec 3 sleeves (the soak): a fight with six long rules ran off the bottom of the screen, so the rows scroll inside the
+		# panel when the list is taller than the room under the row (`fit_panel`).
+		var scroll: ScrollContainer = ScrollKit.list(ScrollContainer.new())
+		scroll.name = "RulesScroll"
+		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		column.add_child(scroll)
+		var rows: VBoxContainer = UIKit.vbox(6)
+		rows.name = "RulesRows"
+		rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		scroll.add_child(rows)
 		for badge: RuleBadges.Badge in badges:
-			column.add_child(_full_row(badge))
+			rows.add_child(_full_row(badge))
 		add_child(_panel)
 		_panel.position = Vector2(0.0, size.y + 6.0 if size.y > 0.0 else ICON_PX + 28.0)
 	_panel.visible = true
+	fit_panel()
+	fit_panel.call_deferred()  # again once the wrapped lines know their width
 	toggled.emit(true)
+
+
+## The open list never reaches below the screen: its rows get the room between the panel's top and the bottom edge, and scroll
+## inside it when they need more.
+func fit_panel() -> void:
+	if _panel == null or not is_instance_valid(_panel) or not is_inside_tree():
+		return
+	var scroll: ScrollContainer = _panel.find_child("RulesScroll", true, false) as ScrollContainer
+	var rows: Control = _panel.find_child("RulesRows", true, false) as Control
+	if scroll == null or rows == null:
+		return
+	var wanted: float = rows.get_combined_minimum_size().y
+	scroll.custom_minimum_size.y = 0.0
+	var chrome: float = _panel.get_combined_minimum_size().y  # the frame and the heading, without the rows
+	var step: float = maxf(get_global_transform().get_scale().y, 0.01)
+	var top: float = get_global_position().y + _panel.position.y * step
+	var room: float = (get_viewport_rect().size.y - 10.0 - top) / step - chrome
+	scroll.custom_minimum_size.y = minf(wanted, maxf(room, 96.0))
+	_panel.reset_size()
 
 
 func _full_row(badge: RuleBadges.Badge) -> HBoxContainer:

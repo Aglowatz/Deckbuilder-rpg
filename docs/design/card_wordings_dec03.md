@@ -36,3 +36,16 @@ Check: `python tools/card_audit/text_fixes.py` prints "changed 0 card texts" whe
   never a resource).
 - **The "any amount" cards.** Sir Loin, Prime Cut ("use any number of Ingredients"), Mount Trashmore ("use any number of
   Garbage") and Grand Chef Escoffina ("use X Ingredients") keep their texts: the game now asks how many.
+
+## 4. Dec 3 evening: six equipment texts (the owner's answers; brief `fable_dec03_sleeves_v2.md`)
+
+| Piece | Where | Old text | New text |
+|---|---|---|---|
+| Equipment: **Dealer's Visor** | `core/draft/draft_gear.gd` | Start every duel with 2 extra HP. | You can see the top card of your deck. |
+| Equipment: **Fair-Play Badge** | `core/draft/draft_gear.gd` | Max HP +2. | Draw an extra card on your third turn. |
+| Equipment: **Lucky Sock** | `core/data/expansion_gear.gd` | Start every duel with 2 extra HP. | Max HP +2. |
+| Equipment: **Lucky Dice** | `core/data/expansion_gear.gd` | Start every duel with 1 extra HP, and draw an extra card on your first turn. | Max HP +1, and draw an extra card on your first turn. |
+| Equipment: **Lucky Pack Wrapper** | `core/data/expansion_gear.gd` | Start every duel with 1 extra HP. Gain 10% more XP from everything. | Max HP +1. Gain 10% more XP from everything. |
+| Equipment: **Steady Sandals** | `core/draft/draft_gear.gd` | Max HP +1. Start every duel with 2 extra HP. | Max HP +2. Restore 1 HP at the start of each duel. |
+
+No piece says "Start every duel with N extra HP" any more (a test). The Pantry Apron keeps its 3 Ingredients.

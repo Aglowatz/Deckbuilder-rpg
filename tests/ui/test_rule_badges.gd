@@ -127,6 +127,39 @@ func test_the_icon_row_draws_one_icon_per_badge_and_opens_the_full_list() -> voi
 	assert_eq(compact.find_children("Badge_*", "Button", true, false).size(), badges.size())
 
 
+## Dec 3 sleeves (the soak): a fight with six long rules opened a list that ran off the bottom of the screen.
+func test_the_open_rule_list_stays_on_the_screen_and_scrolls() -> void:
+	var badges: Array[RuleBadges.Badge] = []
+	for _copy: int in range(5):
+		badges.append_array(RuleBadges.for_zone(GainlandsZone.ID))
+		badges.append_array(RuleBadges.for_dungeon(HouseOfGainsDungeon.ZONE_ID))
+	assert_gt(badges.size(), 9, "a long list")
+	var view: Vector2 = get_viewport().get_visible_rect().size
+	var row: RuleIconRow = RuleIconRow.make_battle(badges, 380.0)
+	row.position = Vector2(24.0, view.y * 0.18)
+	add_child_autofree(row)
+	await wait_process_frames(3)
+	row.toggle_panel()
+	await wait_process_frames(4)
+	var panel: Control = row.find_child("RulesPanel", true, false) as Control
+	var scroll: ScrollContainer = row.find_child("RulesScroll", true, false) as ScrollContainer
+	var rows: Control = row.find_child("RulesRows", true, false) as Control
+	assert_not_null(scroll, "the rows are in a scroll")
+	assert_lte(panel.get_global_rect().end.y, view.y, "the list ends on the screen")
+	assert_gt(rows.get_combined_minimum_size().y, scroll.size.y, "and the rows that do not fit scroll inside it")
+	assert_eq(rows.get_child_count(), badges.size(), "every rule is in the list")
+	# a short list is not squeezed
+	var few: Array[RuleBadges.Badge] = RuleBadges.for_zone(GainlandsZone.ID)
+	var short_row: RuleIconRow = RuleIconRow.make(few, "Rules")
+	add_child_autofree(short_row)
+	await wait_process_frames(2)
+	short_row.toggle_panel()
+	await wait_process_frames(4)
+	var short_scroll: ScrollContainer = short_row.find_child("RulesScroll", true, false) as ScrollContainer
+	var short_rows: Control = short_row.find_child("RulesRows", true, false) as Control
+	assert_almost_eq(short_scroll.size.y, short_rows.get_combined_minimum_size().y, 2.0, "a short list shows whole")
+
+
 func test_the_battle_hud_keeps_a_persistent_icon_row() -> void:
 	var context: BattleContext = Session.make_town_battle(TownEnemies.HOUND, "town_hound")
 	var hud: BattleHud = BattleHud.new()
