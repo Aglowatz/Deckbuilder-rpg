@@ -47,7 +47,28 @@ The story takes about 12 to 20 hours. There is a good deal to do after it.
   text size and UI scale; a colour-blind aid; reduce shake, motion and flashing; battle speed up to 4x; a Low-end graphics
   preset for laptops without a graphics card; a Glossary of every keyword and rule in the pause menu.
 
-## New in this build (Dec 3)
+## New in this build (Dec 4)
+
+- **Card sleeves, 22 of them.** Each of the seven great characters has a Full Art sleeve beside the medallion one; Primm,
+  Prismatic and a shimmering Path-ology sleeve are new. "Your Path's back" is gone: every deck simply wears a sleeve, and a
+  new deck starts in the sleeve of its main Path.
+- **The Path you start on decides your starting deck and nothing else.** Zone warnings, the hero's outline and the old well
+  follow the deck you are playing now.
+- **The Path-ology Lab:** the Decontamination room reveals a unit of your deck and heals or hurts by its defence; the Night
+  Shift Break Room changes a card of your deck for the run instead of healing; the True Record gives +5 max HP; the Blast
+  Doors are real 0/4 doors; Shed Skin restores 8.
+- **Dr. Ambrose** always runs all four Protocols. With Elowen beside you, you choose the one she jams at the start of each of
+  your turns.
+- **Elowen** waits outside the hatch with your reward: "Under the Forest" is handed in to her.
+- **No more "+0/+0"** floating over units when nothing changed.
+- **Quota's Stopwatch:** "You always go first. Restore 1 HP at the start of each of your turns. The first Infrastructure you
+  play each duel gives one extra resource."
+- **Tilly asks "how many?"** so you can buy several of an item at once; the pack shops too.
+- **The forest** has the full menu when you come back to it, and its Rip station is full size.
+- **Signs:** every arrow sign points at the place it names; Crosspath's signposts point down their real roads.
+- The Safety Bar is a real 0/4; the "AT CAP" note on a reward card no longer runs into the line below it.
+
+## Earlier (Dec 3)
 
 - **"Use any number of..." is a real choice.** Sir Loin, Mount Trashmore and Grand Chef Escoffina ask how many Ingredients or
   Garbage you want to spend, in a small pop-up that shows what each amount does. Cancel takes the card back into your hand.

@@ -1,3 +1,203 @@
+# Dec 4 - sleeves reworked and new ones, the Path-ology Lab fixes, Quota's Stopwatch, signs, the forest revisit, Tilly's shop, small UI fixes
+
+Brief: `docs/prompts/fable_dec04_day.md` (tag `pre-dec04`). Shots: `docs/overnight_shots/dec04/`. Questions logged: `docs/overnight_inbox.md`, "Dec 4" (23 items; the ones that need you are at the end of this section).
+Start: the working tree held only the brief and your five reference shots (committed); tagged `pre-dec04`. No Godot of yours was open at any point I looked (before each run and before the export).
+**This run was on Fable 5.2**: the launch line was typed into an open session, which carried the brief out itself.
+Your save folder was hashed before and after every test run, shot, probe, sim, smoke and bot: `81412e729de7` every time. Nothing of yours was touched.
+
+**In one paragraph.** Every part of the brief is done. **The Lab:** Shed Skin heals 8; Decontamination reveals a random unit of your deck and heals or hurts by its defence; the Break Room gives a card effect instead of a heal; the Study's boon is +5; the Blast Doors are 0/4; Dr. Ambrose always runs all four Protocols, and with Elowen you choose the one she jams in a pop-up at the start of each of your turns; the "+0/+0" pop-ups are gone game-wide; and Elowen outside the hatch wears the hand-in marker and gives the quest's and the Lab's rewards when you talk to her. **Sleeves:** "Your Path's back" is gone, there are 22 sleeves (a Full Art twin for each of the seven characters, Primm, Prismatic, and a shimmering Path-ology sleeve), and the picker shows them in pairs. **Quota's Stopwatch** has your new text. **The world:** the Exit Interview signs are gone and every arrow sign now points at a real place or carries no arrow; the forest has the full menu after the opening; every Rip station is one size; Tilly sells several at once. **Battles:** the "AT CAP" note no longer crowds the instructions, the Safety Bar is a 0/4, and the Exhaust rule holds for every unit in both seats. All checks are green and **1.0.0 is exported again** (833 MB, 16:43) with everything above in it. Nothing was uploaded.
+
+| Part | Done | Where to look |
+|---|---|---|
+| A Sleeves | yes, A1 to A6 | `tests/test_dec04_sleeves.gd` (19), `tests/test_dec03s_sleeves.gd` (22, updated); the `a_*` shots |
+| B Quota's Stopwatch | yes | `tests/test_dec04_stopwatch.gd` (8); the equipment audit |
+| C The Lab | yes, C1 to C8 | `tests/test_dec04_lab.gd` (28), `tests/core/dungeon/test_lab_heal_room_nov20.gd` (8, rewritten); the `c*` shots |
+| D The world | yes, D1 to D4 | `tests/world/test_dec04_arrow_signs.gd` (6), `tests/world/test_dec04_forest_revisit.gd` (6), `tests/ui/test_dec04_shop_quantity.gd` (6); two new probes; the `d*` shots |
+| E Battles and rewards | yes, E1 to E3 | `tests/ui/test_dec04_rewards_cap.gd` (2), `tests/core/dungeon/test_dec04_token_texts.gd` (3), `tests/core/game/test_dec04_exhaust_on_arrival.gd` (6); `e1_*` shots |
+| F Checks, build, report | yes, export included | "Checks and build" below |
+
+### Your answers to "Dec 3 sleeves"
+
+1 and 2: the Steady Sandals and the Lucky Sock are kept as they are. 3: the Visor's controller zoom waits until after release (it is in `known_issues.md`). 4: replaced by Part A1.
+
+### The starting Path decides only the starting deck
+
+I went through every place the game still read the Path chosen at the start (41 uses in the code).
+
+| What followed the starting Path | Now |
+|---|---|
+| The back of your face-down cards outside a duel (unseen cards in the Collection Book, shelves) | the sleeve of the deck in use |
+| "This place works against your Path" on entering a zone | the main Path of the deck in use |
+| The tint of the hero's outline behind walls | the main Path of the deck in use (cream for a deck with no clear Path) |
+| The colour the old well answers in | the main Path of the deck in use |
+| Which Path "Suggest a deck" lists first | the Path you own the most cards of |
+| "Your Path's back" on a deck | gone (Part A1) |
+| Level-up packs, arena prizes, Sable's shelf | already Path-neutral since Nov 29 (checked) |
+| The starter deck, its Infrastructure, the cave's three reward picks, the tutorial's resource | kept: that is the starting deck |
+| **Elder Maren sending you to your own Path's zone first** (the tracked gatekeeper quest, its map tint) | **left, see decision 3** |
+
+"Main Path" of a deck = the Path most of its cards are on (a card on two Paths counts for both); two Paths level means none.
+
+### Part A. Card sleeves, reworked and extended
+
+**A1. No "Your Path's back".** The picker has no such tile. A new game's first deck starts in the sleeve of the Path you chose; another new deck starts in the sleeve of its main Path, or in the last sleeve you picked when it has no clear main Path (an empty new deck, two Paths level); a deck of an old save that wore "Your Path's back" gets the matching Path sleeve on load, so it looks exactly as it did. The draft deck still starts in your last pick. No deck is ever saved without a sleeve, and a sleeve you chose is never changed for you.
+
+**A2. The two hosts.** The arena's sleeve shows **Announcer Grand Bellows**, the walrus who runs the Grand Clashatorium (he is the arena master in the game's own data; Maurice was not in question). The Shuffle House's shows **Octavia Eightfold**. Both sleeves now carry those names. Same unlocks as before.
+
+**A3 and A4. The sleeves and how each unlocks (22)**
+
+| Sleeve | Full Art twin | Unlocks |
+|---|---|---|
+| Beefcake, Gourmand, Necrocrat, Refusemancer, Pathless, Dex's Deck | - | from the start |
+| Grandmaster Flex | yes | the Gainlands are freed |
+| The Grand Chef | yes | the Endless Buffet is freed |
+| Agnes Overdue | yes | the D.N.A. is freed |
+| Archdruid Compostella | yes | the Verdant Dump is freed |
+| Announcer Grand Bellows | yes | the Grand Clashatorium is cleared (every bout of the Diamond Sand) |
+| Octavia Eightfold | yes | the Shuffled Halls are cleared (Octavia beaten at the Big Wheel) |
+| **Primm** (new) | yes | Primm is defeated |
+| **Prismatic** (new) | - | Primm is defeated |
+| **Path-ology** (new) | - | the Path-ology Lab is cleared |
+
+A Full Art sleeve unlocks with its medallion sleeve, in the same notice ("New card sleeves unlocked: Grandmaster Flex, with its Full Art."). Defeating Primm gives one notice for his two sleeves and Prismatic. An old save that already meets a condition has the sleeves when it loads, without a row of notices (a test loads a Dec 3 save that knew only the medallion sleeve).
+
+**The Path-ology sleeve** is an iridescent back that runs through the rainbow, and in the game it shimmers: a slow drift of colour and a bright band that crosses it every few seconds, on its picture in the picker, on the Sleeve button and deck tile at the Deck Station, and on the top card of your draw pile in a duel (`a_battle_pathology_sleeve.jpg`). It is one shared shader with one texture read per pixel on a card-sized rectangle, so it costs next to nothing; "Reduce motion" holds it still.
+
+**A5. The picker** (`a_picker_all_unlocked_1920x1061.jpg`, `a_picker_new_game_*.jpg`, `a_picker_locked_full_art_*.jpg`, also at 1280x720): three rows of eight. The first row is the six open sleeves with Prismatic and Path-ology; then the characters in pairs, each Full Art beside its medallion sleeve under a small "Full Art" chip. A locked sleeve is greyed out under a padlock, and its hover and the line under the grid say how to unlock it ("Primm (Full Art) - Locked. Defeat Primm."). The first line counts them ("6 of 22 sleeves unlocked").
+
+**A6. Art.** Every new sleeve has a temporary picture built from art already in the game (`tools/build_temp_sleeves.py`): the medallion sleeves from a recoloured back with the character's face, the Full Art sleeves from the character's own card art or portrait with a thin border, Prismatic from the four Path backs, Path-ology from the Pathless back turned to mother-of-pearl. The Batch 23 list is under "The Batch 23 list" below.
+
+### Part B. Quota's Stopwatch
+
+**"You always go first. Restore 1 HP at the start of each of your turns. The first Infrastructure you play each duel gives one extra resource."** (It was "You always take the first turn and draw an extra card on it. Max HP +3.")
+
+- **Always go first** also holds in a fight whose order is fixed (a puzzle, a scripted fight): if the fight put the opponent first and you wear the Stopwatch, you go first. **If both sides have a go-first effect, the rule that was already there stands**: a fixed order stays as the fight fixed it, otherwise it is the coin flip it always was. The player does not win the tie.
+- **1 HP** at the start of each of your own turns, never over your maximum, nothing for the opponent.
+- **The extra resource**: the first Infrastructure you play in a duel makes one more of what it makes (a Powerhouse: two Iron). Once per duel, and it is the first Infrastructure played: one that makes nothing gives nothing (inbox 16).
+- The equipment audit's expectation was rewritten from the new text (first turn, no extra card, no max HP, 1 HP a turn on my turns only, two Iron then one): 92 pieces and stacks, 0 failing.
+
+### Part C. The Path-ology Lab
+
+| # | Change | Shot |
+|---|---|---|
+| 1 | **Escaped Specimen: Shed Skin restores 8 HP** (it was 3) | - |
+| 2 | **Decontamination**: one random unit of your deck is revealed. Defence 4 or more: you heal HP equal to its defence, capped at your max HP. Less: you lose HP equal to its defence. The revealed card is shown with the result in words and on the HP bar. Run-only: no card or boon is touched. The panel shows your deck's chance to pass first | `c2_decontamination.jpg`, `c2_decontamination_result.jpg` |
+| 3 | **The hatch's words**: "...no room down there simply heals you: a few offer a little HP back, each at a price or a risk." (true: the tea, the draining chair and Decontamination) | - |
+| 4 | **The Night Shift Break Room** no longer heals. Four choices: copy your costliest card for this run; leave your cheapest non-basic card in a locker for this run; coffee: +1 card in your opening hand in the next fight, for 2 HP; or leave | `c4_break_room.jpg` |
+| 5 | **The Mentor's Study**: The True Record is +5 max HP (it was +2) | `c5_mentors_study.jpg` |
+| 6 | **Antechamber Sentry**: two 0/4 Blast Doors, their own token with a stand-in picture. They were the borrowed 0/1 "Schmuck" token under the Lab's +1/+1: the rule named 0/4 and never set it. The text matched already | `c6_blast_doors.jpg`, `c6_before_the_fight_sentry.jpg` |
+| 7 | **Dr. Ambrose**: see below | the `c7_*` shots |
+| 8 | **Elowen** wears the hand-in marker; talking to her completes "Under the Forest" and gives the rewards | - |
+
+**C7, the Dr. Ambrose fight.**
+- **All four Protocols are always active**, with or without Elowen (alone, Containment used to be dropped). The fight's texts say so.
+- **With Elowen, you choose.** At the start of each of your turns a pop-up, "Elowen's Inside Knowledge", shows the four Protocols as buttons with what each does under it; the one you pick is jammed until your next turn (`c7_ambrose_choose_protocol.jpg`). Nothing is jammed until you answer and nothing else can be done first. The engine never picks for a player; only the AI's seat, the sims and the bots pick by themselves.
+- **Hover**: pointing at a rule's words in "Rules of this fight" now shows the whole rule (it did only on the icon), in every fight; the pop-up's buttons and the Protocol line have their own hover too.
+- **The overlap**: Elowen's line ("Elowen jams: Augmentation") sits beside the Battle log button, on its line, clear of the log and of the rules at both window sizes (`c7_ambrose_jammed.jpg`, `c7_ambrose_jammed_1280.jpg`). The row of four buttons that lay across the log is gone (the choice is the pop-up).
+- **The "+0/+0"**: the cause was the jam itself. Switching a Protocol redrew every unit with a stat event that carried no numbers, and the board showed it as "+0/+0" with a sound and a pause. A stat pop-up (and its line in the log) now appears only when a stat actually changes, game-wide; the same fix covers the end of a "until your next turn" change.
+- **The re-sim** (25 games per Path and fight, the model player at level 25, each fight alone at full HP):
+
+| Fight | Before | After |
+|---|---:|---:|
+| Escaped Specimen (Shed Skin 8) | 63 % | 60 % |
+| Antechamber Sentry (two real 0/4 doors) | 59 % | 52 % |
+| Dr. Ambrose, with Elowen | 34 % | 34 % |
+| Dr. Ambrose, alone (four Protocols) | 7 % | 3 % |
+
+The other five Lab fights are unchanged to the percent. The fight is still beatable: with Elowen the model player wins one in three, and you have said players do far better than it does. Alone it is now very hard (3 wins in 100): see decision 1. Tables: `docs/design/sim/dec04/lab_after.md`.
+
+**C8.** The quest's last step is unchanged ("Free the prisoner in Cell 4"); when the Lab is cleared with her it becomes "ready" and Elowen wears the hand-in marker. Talking to her completes it (200 gold, 200 XP, the usual notice and box) and gives **Siphon's Lens with the Lab's bonus (320 gold, 320 XP) in a "NEW GEAR!" box**, after her two new lines. An old save that cleared the Lab and holds no Lens gets it from her. Reward boxes now open in the forest (they used to wait for the next visit to town): that is very likely why the Lens seemed never to arrive.
+
+### Part D. The world
+
+**D1. Signs.** The two Exit Interview boards by the booth are removed. Then the audit: "arrow sign" means every board that shows an arrow - the right-pointing signpost pictogram, the D.N.A.'s brass arrow plaque, and Crosspath's signposts.
+
+| Where | Sign | Was | Now |
+|---|---|---|---|
+| The Capital, gate inside | "EXIT INTERVIEW" | arrow | **removed** |
+| The Capital, plaza | "EXIT INTERVIEWS" | arrow | **removed** |
+| The Capital, Outskirts | "EXIT RULES" | arrow pointing right, away from the road | arrow **mirrored**: points left at the Road Back to Crosspath (19 degrees off) |
+| The Gainlands | the Gorge Bridge board | arrow pointing right, along the wall | **the map pictogram** (the bridge is straight ahead of the board: no arrow can point there) |
+| The Endless Buffet | the Orchard Lane board | the same | **the map pictogram** |
+| The Verdant Dump | the Forest Path board | the same | **the map pictogram** |
+| The D.N.A. | "The Checkpoint Road" plaque | arrow | arrow kept: it points right at the Way to Town (38 degrees off) |
+| The D.N.A. | Cubicle Farm A, Cubicle Farm B | arrow plaques on the rooms' own walls | **the ghost plaque** ("haunting counts") |
+| The D.N.A. | Mail Room | arrow plaque on its own wall | **the stamp plaque** |
+| The D.N.A. | Filing Department, Records Basement | arrow plaques on their own walls | **the folder plaque** |
+| The D.N.A. | Elevator Bank | arrow plaque on its own wall | **the raised-hand plaque** (like the lift rule beside it) |
+| Crosspath | five signposts, eleven boards | one painted post, the same three arrows at every junction | **built from boards, each pointing down its real road** with a pictogram (the Dump, the Buffet, the Gainlands and the D.N.A. by their Path, Market Street, the Capital road, Maren's home, the cave, the Undercroft); "Grave Road" is read as West now, where it goes |
+
+Each arrow sign that kept its arrow is named for its place when you stand at it ("Signpost: The Road Back to Crosspath"). No new sign art was needed. `bash tools/run_arrow_sign_probe.sh` loads each zone and fails on any arrow that is unaimed or more than 56 degrees off.
+
+**D2. The forest revisited.** Once the opening is done (you have come through the cave), the forest has the same HUD as the town and the zones: the quest tracker, the gold, and the Menu button with Character (and the equipment on it), Deck, Quests, Packs, Wardrobe, Glossary, Feats and Settings; C, B, J, P and T work, and Escape opens the pause menu as before (`d2_forest_menu_open.jpg`, `d2_forest_character_screen.jpg`). During the opening it keeps its bare HUD. The other areas were checked: the town has its own full HUD, and the four zones and the Capital share one; the forest was the only area with a cut-down HUD of its own.
+
+**D3. Rip stations.** The forest's was built at 0.62 of the others' size. The size now lives in the station itself, so no area can give it another: all seven measure 2.5 m by 2.5 m (`d3_forest_rip_station.jpg`). New probe: `bash tools/run_rift_station_probe.sh` loads the forest, the town, the four zones and the Capital and fails if any two differ.
+
+**D4. Tilly's shop.** Clicking an item opens "how many?": minus and plus, a slider, from 1 to the most you can pay for (20 at most), the total price and the gold left under the number, Confirm and Cancel; arrow keys, Enter and Escape; D-pad, A and B (`d4_tilly_how_many_*.jpg`). The pack shops' plain "Buy" asks the same when you can afford more than one. The card shops, the armory, the tailor and Pip sell one of each and were left alone.
+
+### Part E. Battles and rewards
+
+**E1. "AT CAP".** The note hung below its card, outside the card's own room, so it ran into the line under the row. The row is now that much taller when any card is at its cap: the note sits under its card and the instructions start below it (`e1_reward_at_cap.jpg`, `e1_reward_at_cap_1280.jpg`).
+
+**E2. Tokens.** The Safety Bar is a real 0/4 (it was the same borrowed 0/1 token as the Blast Doors). The Safety Bar and the Gym Golem are their own tokens now with stand-in pictures, and `TOK-SAFETYBAR`, `TOK-GYMGOLEM` and `TOK-BLASTDOOR` are in Batch 23. **Every token an encounter rule or a scripted event puts on the table is now checked against the "N/M Name" in its own text** (a new test over both data files): no other mismatch.
+
+**E3. Exhaust on the turn a unit enters.** The rule holds. It lives in one place, the cost check every activation goes through, for the player's clicks and for the AI's list of moves alike. The new test sweeps every unit card and unit token with an Exhaust ability (26 abilities) in both seats: just arrived, no Exhaust ability; the turn after, or with Hustle, yes. It also covers the ways a unit arrives (played, made as a token, taken from the opponent). Nothing had to be fixed.
+- **Tools:** no Tool has an ability that exhausts the unit it is attached to. A Tool's own "Exhaust: attach to target unit" exhausts the Tool, so a Tool may attach to a unit that just arrived; that unit still cannot use its own Exhaust ability.
+- **Cards whose text or design expects otherwise: none.** One unit has Hustle of its own and so may use its Exhaust ability at once, as the rule says: Scrapheap Lich (NBR-07).
+
+### The Batch 23 list
+
+`docs/art/batch23.csv` is rewritten whole: **19 rows**, each with the size, the layout, a full description, where it goes, and its references. The references are in `G:\My Drive\Card Game Art\Batch 23 Refs`: 58 JPGs, the largest 401 KB, and a README (three older reference files are no longer used and were left in place).
+
+| Rows | What |
+|---|---|
+| `UI-SLEEVE-FLEX`, `-ESCOFFINA`, `-AGNES`, `-COMPOSTELLA` | the four leaders' medallion sleeves (as on Dec 3) |
+| `UI-SLEEVE-CLASHATORIUM`, `UI-SLEEVE-SHUFFLEHOUSE` | updated: the medallions are Announcer Grand Bellows and Octavia Eightfold |
+| `UI-SLEEVE-PRIMM`, `UI-SLEEVE-PRISMATIC`, `UI-SLEEVE-PATHOLOGY` | the three new sleeves |
+| `UI-SLEEVE-FLEX-FULL`, `-ESCOFFINA-FULL`, `-AGNES-FULL`, `-COMPOSTELLA-FULL`, `-CLASHATORIUM-FULL`, `-SHUFFLEHOUSE-FULL`, `-PRIMM-FULL` | the seven Full Art sleeves |
+| `TOK-BLASTDOOR`, `TOK-SAFETYBAR`, `TOK-GYMGOLEM` | three token pictures |
+
+To import a painted sleeve: import UI art as usual (the id is the file name), then remove its line from `data/sleeves/temp_sleeves.txt`. A painted token replaces the file of the same name in `assets/art/cards/`.
+
+### Checks and build
+
+Everything below was run today, one Godot at a time; your saves hashed the same (`81412e729de7`) before and after each. Log: `_logs/dec04/checks.txt`.
+
+| Check | Result |
+|---|---|
+| The whole test suite (the last run, after every fix) | **4,273 of 4,275 passed, 0 failing**, 2 pending. The first run had 5 failing: the Break Room's coffee had no price (it costs 2 HP now), and four older tests expected "Under the Forest" to close by itself (they hand it in to Elowen now) |
+| The card audit | 371 cards and tokens, 980 cases, 0 failing |
+| The equipment audit | 92 pieces and stacks, 0 failing (the Stopwatch's new text included) |
+| The encounter rules audit | 182 rules (170 probed), 0 failing |
+| The draft smoke | OK, 613 checks |
+| The eight walk smokes | all OK. The reach smoke first failed in the forest: the arrival spot lay inside the now full-size Rip station. The spot was moved out and it passes (38 targets) |
+| The probes: feet, bunting (36), markers (776), building overlap (45), NPC visibility (158), fade, signs on walkways | all pass |
+| The quest hand-in probe | 33 of 33 (first run 32: it did not know a hand-in in the forest; it does now) |
+| New: the arrow sign probe, the Rip station probe | both pass |
+| The four story bots, new game to the postgame | **120 of 120 steps on each of the four Paths** (one step more than before: the hand-in to Elowen) |
+| The 25-minute soak with the save guard | 1,774 steps, 0 issues (`docs/overnight_shots/dec04/soak/`) |
+| The export | **`builds/TheWaywardPath-v1.0.0-windows.zip`, 833 MB (832,603,639 bytes), exported 16:43** |
+| The exported smoke | PASSED (1.0.0) |
+| The three exported play checks (A, B, C) | all done, 0 script errors; their test saves were deleted afterwards |
+
+### What is left
+
+- **The 16 painted sleeves and three token pictures** (Batch 23). Until then they wear the stand-ins.
+- **Playing it.** Nothing here was played by a person. The Ambrose fight's pop-up, Tilly's "how many?", and the forest's menu are the three to try by hand.
+- **Three older smokes** (`e2e_demo`, `town_interact_smoke`, `gamepad_smoke`) still click "Buy" in the item shop's old yes/no box; they are not part of the check list and were not updated.
+- **The dialogue record**: `docs/dialogue/dec04_lines.csv` (14 lines: 10 changed, 4 new). To take the 10 changed lines back: `node tools/apply_dialogue_pass.js --revert=docs/dialogue/dec04_lines_ids.txt`.
+- **The upload.** Nothing was uploaded anywhere.
+
+### Decisions needed (5, each with my recommendation)
+
+1. **Dr. Ambrose without Elowen now faces all four Protocols** (your rule). The model player wins 3 in 100 alone, 34 in 100 with her. *Recommend: keep, and let the hatch or Cell 4 say plainly that he is far harder alone; the rescue is the intended way. Tell me if you want that line added.*
+2. **The Break Room's card effects are fixed, not chosen**: the costliest card is copied, the cheapest non-basic card is left behind. *Recommend: keep for 1.0 (clear, no new screen). A "choose the card" picker is a small job after release if you want the room to be a real decision.*
+3. **Elder Maren still sends a new player to their own Path's zone first.** It is the last thing the starting Path steers; it is advice only, and your Nov 7 decision. *Recommend: keep. The alternative is one fixed first zone for everyone (the Gainlands), which I can do in an hour.*
+4. **Crosspath's signposts are built from boards now**, not the painted post. They point right; they are plainer. *Recommend: keep, and if you want the painted look back, add one painted arrow board to a later batch (I would build the posts from it).*
+5. **The Stopwatch's extra resource is spent on the first Infrastructure even if that one makes nothing.** *Recommend: keep as written; every Path's basic Infrastructure makes a resource, so it only matters for a Pathless first play.*
+
+---
+
 # Dec 3 sleeves - your Dec 3 answers, and card sleeves you choose for each deck
 
 Brief: `docs/prompts/fable_dec03_sleeves_v2.md` (tag `pre-dec03-sleeves`). Shots: `docs/overnight_shots/dec03s/`. Questions logged: `docs/overnight_inbox.md`, "Dec 3 sleeves" (15 items; the four that need you are at the end of this section).

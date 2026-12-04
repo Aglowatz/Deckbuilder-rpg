@@ -1,28 +1,28 @@
 # Release checklist - The Wayward Path 1.0 on itch.io
 
-## Where 1.0.0 stands (Dec 3 2026)
+## Where 1.0.0 stands (Dec 4 2026)
 
 Everything a script or a test can check is checked and green in today's build. What is left is yours: playing it, the itch.io
 page, and the upload. Nothing has been uploaded anywhere.
 
 ### Done (today's build, `builds/TheWaywardPath-v1.0.0-windows.zip`)
 
-| Check | Result on Dec 3 |
+| Check | Result on Dec 4 (rows not re-run today say so) |
 |---|---|
-| The whole test suite | 4,187 of 4,189 passed, 0 failing, 2 pending (the evening run, with card sleeves in) |
-| The card audit: every card and token against its text, both seats; the AI's turn with each card | 371 cards and tokens, 980 cases, 0 failing; the AI plays 335 of 342 |
-| The equipment audit: every piece and 11 stacks against their text | 92 pieces and stacks, 0 failing (the evening's six new texts included) |
-| The encounter rules audit: every "Before the fight" rule against its own numbers and its text | 182 rules, 0 failing; texts 0 findings |
-| The draft smoke | OK, 584 checks |
-| The eight walk smokes (each checks the hero's feet against the drawn ground) | all OK (the Capital's on its second run: a flaky step at Rollo) |
-| The probes: feet, bunting, markers, building overlap, NPC visibility, fade, quest hand-in, signs | all pass |
-| The four story bots, new game to the postgame, one per Path | 119 of 119 steps on each of the four Paths |
-| A 25-minute random-play soak with the save guard on | evening: 1,910 steps, no crash, stall or issue (a first run found a rule list running off the screen; fixed, with a test) |
-| The export, the exported smoke, the three exported play checks | 830 MB zip, exported 21:10 (card sleeves and the evening's equipment changes in); smoke PASSED; play checks A, B, C done with 0 script errors |
-| Old saves: nine saves from four earlier builds load, keep their progress and play on | green (`tests/core/data/test_old_saves_dec03.gd`) |
-| Settings: every option survives a save and a load; the sliders reach their audio buses | green (`tests/test_dec03_settings.gd`) |
-| A first launch with an empty user folder | reaches the title in about a second, no error |
-| Performance against the Oct 25 budgets (Crosspath, the Capital, a battle, the Shuffle House; 1600x900 and 1920x1080) | frame times inside budget; draw calls 1 to 8 % over in Crosspath and the Capital (report, "Performance") |
+| The whole test suite | 4,273 of 4,275 passed, 0 failing, 2 pending (the last run of the day) |
+| The card audit: every card and token against its text, both seats; the AI's turn with each card | 371 cards and tokens, 980 cases, 0 failing |
+| The equipment audit: every piece and 11 stacks against their text | 92 pieces and stacks, 0 failing (Quota's Stopwatch's new text included) |
+| The encounter rules audit: every "Before the fight" rule against its own numbers and its text | 182 rules (170 probed), 0 failing |
+| The draft smoke | OK, 613 checks |
+| The eight walk smokes (each checks the hero's feet against the drawn ground) | all OK (the reach smoke after one fix: the forest's arrival spot stood inside the full-size Rip station) |
+| The probes: feet, bunting, markers, building overlap, NPC visibility, fade, quest hand-in (33 of 33), signs, and two new ones: arrow signs, Rip station size | all pass |
+| The four story bots, new game to the postgame, one per Path | 120 of 120 steps on each of the four Paths (the hand-in to Elowen is the new step) |
+| A 25-minute random-play soak with the save guard on | 1,774 steps, no crash, stall or issue |
+| The export, the exported smoke, the three exported play checks | 833 MB zip, exported Dec 4 16:43 (everything of Dec 4 in); smoke PASSED; play checks A, B, C done with 0 script errors |
+| Old saves: nine saves from four earlier builds load, keep their progress and play on | green (`tests/core/data/test_old_saves_dec03.gd`); in the suite again today |
+| Settings: every option survives a save and a load; the sliders reach their audio buses | green (`tests/test_dec03_settings.gd`); in the suite again today |
+| A first launch with an empty user folder | reaches the title in about a second, no error (Dec 3; not repeated today) |
+| Performance against the Oct 25 budgets (Crosspath, the Capital, a battle, the Shuffle House; 1600x900 and 1920x1080) | frame times inside budget; draw calls 1 to 8 % over in Crosspath and the Capital (measured Dec 3; not repeated today) |
 | Credits and licences | the Credits name the creator and every author a licence asks for; `THIRD_PARTY_LICENSES.txt` ships beside the game (`docs/release/THIRD_PARTY_LICENSES.md`) |
 | Release notes for players | `builds/RELEASE_NOTES_v1.0.0.md` (also `docs/release/RELEASE_NOTES_v1.0.0.md`) |
 | Your own saves | never touched: hashed before and after every run |
