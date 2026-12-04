@@ -23,6 +23,8 @@ Brief: `docs/prompts/fable_dec03_sleeves_v2.md` (tag `pre-dec03-sleeves`). Repor
 13. **The references were copied to `G:\My Drive\Card Game Art\Batch 23 Refs`** (25 JPGs and a README, each under 300 KB). It is a new folder; nothing else on the Drive was touched.
 14. **Escape on "Choose a campaign"** also answers B on a controller (the same action). A question on top of the chooser (start over, copy, delete) and the list of a slot's other saves take the press first.
 
+15. **The open "Rules of this fight" list scrolls now.** The soak found it running off the bottom of the screen in a fight with six long rules (Madame Darjeeling's table); it was there before today. It was fixed rather than left for you because the last rule could not be read at all: the list takes the room under the icons and scrolls inside it. A short list looks as before.
+
 ## Dec 3 - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec03_day_v2.md` (tag `pre-dec03`). Report: top of `docs/overnight_report.md`. Shots: `docs/overnight_shots/dec03/`.

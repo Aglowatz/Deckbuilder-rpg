@@ -1,3 +1,121 @@
+# Dec 3 sleeves - your Dec 3 answers, and card sleeves you choose for each deck
+
+Brief: `docs/prompts/fable_dec03_sleeves_v2.md` (tag `pre-dec03-sleeves`). Shots: `docs/overnight_shots/dec03s/`. Questions logged: `docs/overnight_inbox.md`, "Dec 3 sleeves" (15 items; the four that need you are at the end of this section).
+Start: the working tree held only the two briefs (committed); tagged `pre-dec03-sleeves`. No Godot of yours was open at any point.
+**This run was on Fable 5.2**: the launch line was typed into an open session, which carried the brief out itself.
+Your save folder was hashed before and after every test run, shot, smoke, bot and script: **unchanged every time** (hash `34ec85dbcb1a`).
+
+**In one paragraph.** Your six answers are applied. The Dealer's Visor shows the top card of your deck, face up on the draw pile; the Fair-Play Badge draws an extra card on your third turn; the four pieces that gave "extra HP for a duel" raise max HP instead and so work in dungeons. **Card sleeves are in:** every saved deck, and the draft deck, has a Sleeve button that opens a picker of twelve card backs. Six are open from the start and six are earned (the four leaders, the arena, the Shuffle House); the sleeve shows on your draw pile and face-down cards in a duel. Escape closes "Choose a campaign". **1.0.0 is exported again** (`builds/TheWaywardPath-v1.0.0-windows.zip`, 830 MB, 21:10) with every check green, and nothing was uploaded anywhere.
+
+| Part | Done | Where to look |
+|---|---|---|
+| 0 Your answers | yes, all six | `tests/test_dec03s_part0.gd` (15 tests); `p0_dealers_visor_top_card.jpg` |
+| A Sleeves | yes: the system, the picker, the unlocks, temporary art, the Batch 23 rows, tests, shots | `tests/test_dec03s_sleeves.gd`; the `a_*` shots |
+| B Escape on "Choose a campaign" | yes | the same test file (3 tests) |
+| C Checks, build, report | yes: every check green, 1.0.0 exported and checked as an exe, pushed | "Checks and build" below |
+
+### Part 0. Your answers
+
+1. **Littering Citation:** kept as it is. Nothing changed.
+2. **Something Out of Nothing:** both kept (Contracts are copied, only unit tokens become copies, resources are not doubled). Nothing changed.
+3. **The two new effects.**
+   - **The Dealer's Visor: "You can see the top card of your deck."** The top card lies face up on your own draw pile for the whole duel, a little larger than the backs under it, with a gold rim; pointing at it shows it large, like a card in hand. It changes the moment the top card changes (a draw, a shuffle, a card put back). Your opponent never sees it, and an opponent who wears the Visor shows you nothing (`p0_dealers_visor_top_card.jpg`). The Glossary has a new entry, "Top card of your deck".
+   - **The Fair-Play Badge: "Draw an extra card on your third turn."** Your third turn, whoever went first; once.
+   - **Drafts and the main game:** a draft wears the very same piece objects, and both pieces are in the draft pool (a test). **The AI:** the Badge simply gives an AI that wears it one more card on its third turn. The Visor would do nothing for it, since it does not plan around the top of its own deck, so **draft rivals can no longer pick the Visor** (a wasted pick).
+4. **The Pantry Apron** keeps starting with 3 Ingredients. Nothing changed.
+5. **The "extra HP for a duel" pieces.** There were five; the Visor's HP text is replaced by its new effect (answer 3), so four were changed. No piece in the game carries "start every duel with N extra HP" any more (a test).
+
+   | Piece | Old text | New text | Why this form |
+   |---|---|---|---|
+   | **Lucky Sock** | Start every duel with 2 extra HP. | **Max HP +2.** | a plain luck charm: the same 2 HP, now everywhere |
+   | **Lucky Dice** | Start every duel with 1 extra HP, and draw an extra card on your first turn. | **Max HP +1, and draw an extra card on your first turn.** | the same |
+   | **Lucky Pack Wrapper** | Start every duel with 1 extra HP. Gain 10% more XP from everything. | **Max HP +1. Gain 10% more XP from everything.** | the same |
+   | **Steady Sandals** | Max HP +1. Start every duel with 2 extra HP. | **Max HP +2. Restore 1 HP at the start of each duel.** | the "steady" piece is the one about recovery: one of its extra HP became max HP, the other a small heal before every fight |
+   | Dealer's Visor | Start every duel with 2 extra HP. | You can see the top card of your deck. | answer 3 |
+
+   - **In a plain duel** at full HP the Sock, the Dice and the Wrapper play exactly as before (you start as many HP higher). The Sandals start 2 ahead where they started 3.
+   - **In a dungeon** every one of them now counts: the run starts that much higher and the max HP holds in every fight. The Sandals also give 1 HP back as each fight starts, the second fight and the tenth alike; the run keeps it (tests: `test_max_hp_pieces_count_in_a_dungeon_run`, `test_the_sandals_restore_one_hp_at_the_start_of_every_dungeon_fight`).
+   - **"No healing after battles" zones:** the Sandals' restore applies there too. It is the piece's own effect inside the duel, not healing between fights; the Head Chef's Ladle already heals in those zones the same way. It never heals over the maximum.
+   - The equipment audit's expectations were rewritten from the new texts (`tools/card_audit/gear.json`: six entries, two stacks) and pass in both seats: 92 pieces and stacks, 0 failing.
+6. **The draw-call budgets** in `docs/perf/budgets.json` are 970 (Crosspath), 720 (the Capital outside) and 870 (inside), Medium: the day's measured 964, 716 and 864 rounded up to the next ten, so the next run does not fail by one call.
+
+### Part A. Card sleeves
+
+**What a sleeve is.** The back of your own cards wherever a duel shows it: the draw pile, your face-down traps and hidden cards, and your cards flying to and from the deck. The opponent's cards keep their own back. At the Deck Station the sleeve is on the deck's Sleeve button and, small, on the deck's tile in the racks.
+
+**Choosing one.** In the Deck Station every saved deck has a **Sleeve** row under Rename / Use / Cover / Copy / Delete: a button with the sleeve's name and a small picture of it (`a_station_sleeve_button_1920x1061.jpg`). It opens the picker (`a_picker_1920x1061.jpg`): the Path's own back first, then the twelve sleeves; the one on the deck is ringed in gold; locked ones are greyed out under a padlock; the line under the grid names the sleeve under the pointer or the focus and where it comes from (`a_picker_locked_sleeve_1920x1061.jpg`: "Agnes Overdue - Locked. Free the D.N.A."). Click, Enter or A chooses; a locked sleeve only says how to earn it; Escape, B or Back closes without a change. **The draft deck** has the same button on its deck screen and starts in the sleeve you chose last (`a_draft_deck_sleeve_button_1920x1061.jpg`, `a_draft_picker_1920x1061.jpg`). The choice is stored per deck in the save (and in the draft's own state). All shots are also there at 1280x720.
+
+**In a duel:** `a_battle_deck_in_flex_sleeve.jpg` and `a_battle_deck_in_dex_sleeve.jpg` are two decks in different sleeves (the draw pile bottom right, a face-down trap beside the hand; the opponent's pile and trap keep their back); `a_battle_no_sleeve_path_back.jpg` is a deck with no sleeve, as the game looked before.
+
+**The twelve sleeves, and how each unlocks**
+
+| Sleeve | Picture | Unlocks |
+|---|---|---|
+| Your Path's back (no sleeve) | the back of the hero's own Path | always: what every deck shows until you choose |
+| Beefcake, Gourmand, Necrocrat, Refusemancer | the four painted Path backs | from the start |
+| Pathless | the painted grey-and-gold back | from the start |
+| Dex's Deck | the painted back of Dex's matching table | from the start |
+| **Grandmaster Flex** | temporary | when the Gainlands are freed |
+| **The Grand Chef** | temporary | when the Endless Buffet is freed |
+| **Agnes Overdue** | temporary | when the D.N.A. is freed |
+| **Archdruid Compostella** | temporary | when the Verdant Dump is freed |
+| **The Grand Clashatorium** | temporary | when the arena is cleared: every bout of its last tier, the Diamond Sand, is won |
+| **The Shuffle House** | temporary | when the Shuffled Halls are cleared: Octavia Eightfold is beaten at the Big Wheel (the side quest "Lost in the Halls") |
+
+Those six are every painted card back in the game's art folder (a test checks none is left out). The leaders' names are the ones the game uses, and a test checks each stands in that zone.
+
+**Unlocks.** A notice like the other unlocks: "New card sleeve unlocked: Agnes Overdue. Put it on a deck at the Deck Station (the Sleeve button)." (`a_unlock_notice_1920x1061.jpg`). It is shown once, and it waits for the battle to end (a zone is freed by its boss fight). There is no unlock or collection screen in the game, so the picker is the list: all twelve are always shown, and its first line counts them. **Old saves:** the nine saves from four earlier builds were loaded; each has exactly the sleeves its flags have earned, can wear them, and gets no row of notices.
+
+**Temporary art.** `tools/build_temp_sleeves.py` builds each new sleeve from a painted Path back, recoloured with the gold trim kept, with a new round medallion: the leader's face from their portrait, or the place's map icon. They read as card backs at the draw pile's size. The picker says "temporary picture" under them until the painted ones are imported.
+
+**Tests** (`tests/test_dec03s_sleeves.gd`, 22 for sleeves): per-deck storage through a save; a copied deck keeps its sleeve; each deck's sleeve in its duel (the pile and the face-down cards; the opponent's and every other face-down card unchanged); a locked sleeve cannot be chosen by the picker, by the session or by an edited save; each of the six unlocks with its notice, shown once and after the battle; the arena only with the last bout; old saves; the draft deck's sleeve (the last pick, its own choice, a draft fight and a draft dungeon wear it); the picker by mouse, keyboard and controller.
+
+### The Batch 23 rows
+
+`docs/art/batch23.csv` is new and holds six rows, written by `tools/art/batch23_sleeves.py`: **`UI-SLEEVE-FLEX`, `UI-SLEEVE-ESCOFFINA`, `UI-SLEEVE-AGNES`, `UI-SLEEVE-COMPOSTELLA`, `UI-SLEEVE-CLASHATORIUM`, `UI-SLEEVE-SHUFFLEHOUSE`**. Each asks for a 1024x1536 opaque PNG in `Approved_UI/` in the layout of the existing backs (symmetrical, a carved gold frame, one round medallion in the middle, no text), with the colours and the medallion's subject described, where it shows in the game, and its references. The references are in **`G:\My Drive\Card Game Art\Batch 23 Refs`**: 25 JPGs under 300 KB each (the six existing backs, the four leaders' portraits and Octavia's, the arena's and the Shuffle House's icons and boards, and the six temporary sleeves for layout) and a README. It is a new folder; nothing else on the Drive was touched. To import a painted one: import UI art as usual (the id is the file name), then remove its line from `data/sleeves/temp_sleeves.txt`.
+
+### Part B. Escape on "Choose a campaign"
+
+Escape (and B on a controller) closes the chooser on the title screen, the same as its Back button, for Load Game and for New Game. A question on top of it (start over, copy, delete) and the list of a slot's other saves take the press first. Three tests.
+
+### Checks and build
+
+| Check | Result |
+|---|---|
+| The whole test suite (all shards) | **4,187 of 4,189 passed, 0 failing**, 2 pending (the second full run, 20:35, after the two fixes below) |
+| The card audit, the equipment audit, the encounter rules audit | 0 failing: 92 pieces and stacks; 182 rules |
+| The draft smoke | OK, 584 checks |
+| The eight walk smokes | all OK (the Capital's on its second run: the known flaky step at Rollo, 3.2 m off) |
+| The probes: feet, bunting, markers, building overlap, NPC visibility, fade, quest hand-in, signs | all pass |
+| The four story bots, one after another | 119 of 119 steps on each of the four Paths |
+| The 25-minute soak, save guard on | second run: 1,910 steps, **0 issues**, no crash or stall (the first run found one, fixed: below) |
+| The export `EXPORT_LOW_MEMORY_OK=1 bash tools/export_windows.sh 1.0.0` | EXPORT OK, **830 MB zip**, `THIRD_PARTY_LICENSES.txt` inside; the pack holds the six sleeve pictures and `data/sleeves/` |
+| The exported smoke | PASSED (1.0.0) |
+| The three exported play checks (A, B with a seeded save, C) | all ran to "done", 0 script errors; the test saves they made were deleted |
+| Your save folder | unchanged after every single run (`34ec85dbcb1a`) |
+
+**Three things the checks found, all fixed with a test before the export:**
+
+- **The sleeve notice appeared over a battle** (the first full test run, 2 failing). A zone is freed by its boss fight, so the notice now waits for the battle to end, like the feat notices.
+- **The Visor's small card tripped the "every card can be enlarged" probe.** It can be (hover shows it large); the draw pile is now on that probe's list of places that handle it themselves.
+- **The soak: the open "Rules of this fight" list ran off the bottom of the screen** in a fight with six long rules (Madame Darjeeling's table; `docs/overnight_shots/dec03s/soak_first/`). This was there before today. The list now takes the room it has and scrolls inside it (`tests/ui/test_rule_badges.gd`); the second soak, same seed, is clean.
+
+### What is left
+
+- **The six painted sleeves** (Batch 23). Until then the six earned sleeves wear the temporary pictures.
+- **The Visor with a controller** (decision 3).
+- **Playing it.** Nothing here was played by a person: the sleeves and the two new pieces of equipment are checked by tests, shots and bots only. Ten minutes at the Deck Station and one duel with the Visor would tell you more than the shots.
+- **The upload.** Nothing was uploaded anywhere; the zip is `builds/TheWaywardPath-v1.0.0-windows.zip` (830 MB), with `builds/RELEASE_NOTES_v1.0.0.md` beside it.
+
+### Decisions needed (4, each with my recommendation)
+
+1. **The Steady Sandals: "Max HP +2. Restore 1 HP at the start of each duel."** Over a ten-fight dungeon that is up to 10 HP back, more than any other Common gives. *Recommend: keep it and watch it in play; if it feels like too much, "Max HP +3." is the plain form.*
+2. **The Lucky Sock now reads the same as the Cardboard Cuirass** ("Max HP +2.", another slot). *Recommend: keep. They are both first-hour pieces, and wearing both for +4 is a fair early choice.*
+3. **The Dealer's Visor cannot be enlarged with a controller** (the draw pile is not a focus stop; the small card is readable at 1080p and tight at 720p). *Recommend: after release, let the pad's "look at a card" stick movement reach the pile. Not done now: it changes the battle's focus order.*
+4. **A deck with no sleeve shows the hero's Path back, not the deck's main Path.** It is what the game always showed, so nothing changed for existing decks. *Recommend: keep. A player who wants a deck's Path on its back now has the four Path sleeves for exactly that.*
+
+---
+
 # Dec 3 - your Nov 29 answers, tokens defined, "any number" with a picker, the audit extended to equipment and encounter rules, release readiness
 
 Brief: `docs/prompts/fable_dec03_day_v2.md` (tag `pre-dec03`). Shots: `docs/overnight_shots/dec03/`. Your decisions: `docs/overnight_inbox.md`, "Dec 3" (summarised at the end of this section).

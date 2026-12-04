@@ -9,16 +9,16 @@ page, and the upload. Nothing has been uploaded anywhere.
 
 | Check | Result on Dec 3 |
 |---|---|
-| The whole test suite | 4,143 of 4,145 passed, 0 failing, 2 pending; six tests added after it pass on their own |
+| The whole test suite | 4,187 of 4,189 passed, 0 failing, 2 pending (the evening run, with card sleeves in) |
 | The card audit: every card and token against its text, both seats; the AI's turn with each card | 371 cards and tokens, 980 cases, 0 failing; the AI plays 335 of 342 |
-| The equipment audit: every piece and 11 stacks against their text | 81 pieces and 11 stacks, 0 failing (3 texts corrected today) |
+| The equipment audit: every piece and 11 stacks against their text | 92 pieces and stacks, 0 failing (the evening's six new texts included) |
 | The encounter rules audit: every "Before the fight" rule against its own numbers and its text | 182 rules, 0 failing; texts 0 findings |
-| The draft smoke | OK, 570 checks |
+| The draft smoke | OK, 584 checks |
 | The eight walk smokes (each checks the hero's feet against the drawn ground) | all OK (the Capital's on its second run: a flaky step at Rollo) |
 | The probes: feet, bunting, markers, building overlap, NPC visibility, fade, quest hand-in, signs | all pass |
 | The four story bots, new game to the postgame, one per Path | 119 of 119 steps on each of the four Paths |
-| A 25-minute random-play soak with the save guard on | 1,958 steps, no crash or stall; 1 logged error, fixed before the export |
-| The export, the exported smoke, the three exported play checks | 829 MB zip, exported 14:20; smoke PASSED; play checks A, B, C done with 0 script errors |
+| A 25-minute random-play soak with the save guard on | evening: 1,910 steps, no crash, stall or issue (a first run found a rule list running off the screen; fixed, with a test) |
+| The export, the exported smoke, the three exported play checks | 830 MB zip, exported 21:10 (card sleeves and the evening's equipment changes in); smoke PASSED; play checks A, B, C done with 0 script errors |
 | Old saves: nine saves from four earlier builds load, keep their progress and play on | green (`tests/core/data/test_old_saves_dec03.gd`) |
 | Settings: every option survives a save and a load; the sliders reach their audio buses | green (`tests/test_dec03_settings.gd`) |
 | A first launch with an empty user folder | reaches the title in about a second, no error |
