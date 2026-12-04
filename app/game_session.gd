@@ -34,6 +34,7 @@ var deck_box: DeckBox = DeckBox.new()
 ## player chose last, on any deck (a new draft deck starts with it).
 var sleeves_known: Array[String] = []
 var last_sleeve: String = ""
+var _sleeve_notice_queue: Array[String] = []
 var _deck_sync_paused: bool = false
 var flags: Dictionary = {}
 var run: DungeonRun
@@ -168,6 +169,7 @@ func new_game() -> void:
 	deck_box = DeckBox.new()
 	sleeves_known = []
 	last_sleeve = ""
+	_sleeve_notice_queue = []
 	deck = Deck.new()
 	deck.deck_name = DECK_NAME
 	gold = STARTING_GOLD
@@ -1786,9 +1788,20 @@ func sync_sleeves(announce: bool = true) -> Array[String]:
 	var fresh: Array[String] = Sleeves.newly_unlocked(flags, sleeves_known)
 	for id: String in fresh:
 		sleeves_known.append(id)
-		if announce and toasts != null:
-			toasts.show_toast(Sleeves.unlock_notice(id), UIStyle.GOLD, CardIcons.ui("card-pick"))
+		if announce:
+			_sleeve_notice_queue.append(id)
+	flush_sleeve_notices()
 	return fresh
+
+
+## Shows the waiting "New card sleeve unlocked" notices unless a battle is pending (a zone is freed by its boss fight: the notice
+## comes when the fight is over, with the feats, never across the battle). `flush_feat_toasts` calls it too.
+func flush_sleeve_notices() -> void:
+	if _sleeve_notice_queue.is_empty() or pending_battle != null or toasts == null:
+		return
+	for id: String in _sleeve_notice_queue:
+		toasts.show_toast(Sleeves.unlock_notice(id), UIStyle.GOLD, CardIcons.ui("card-pick"))
+	_sleeve_notice_queue = []
 
 
 func sleeve_unlocked(id: String) -> bool:
@@ -5680,6 +5693,7 @@ func _feats_earned(ids: Array[String], announce: bool) -> void:
 
 ## Shows the queued feat toasts (with the sting) unless a battle is pending; `complete_battle` calls it once the battle is over.
 func flush_feat_toasts() -> void:
+	flush_sleeve_notices()  # Dec 3 sleeves: the same moment (the battle is over)
 	if _feat_toast_queue.is_empty() or pending_battle != null or toasts == null:
 		return
 	for index: int in range(_feat_toast_queue.size()):

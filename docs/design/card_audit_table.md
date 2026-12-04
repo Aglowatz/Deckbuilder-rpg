@@ -511,12 +511,12 @@ Every piece worn in a short scripted fight and checked against the expectation w
 | Hall Pass Slippers | Boots | Outside battle, roaming troublemakers and hazards can't hurt you: no HP lost to bumps, rifts, pits, gravy or falls. | pass | Outside battle: ZoneRun reads WORLD_IMMUNITY for bumps, rifts, pits, gravy and falls. |
 | Hover Boots | Boots | Your units have Flying, and can block only units with Flying. | pass |  |
 | Shuffle Slippers | Boots | When a duel starts, draw a card, then toss a card. | pass |  |
-| Steady Sandals | Boots | Max HP +1. Start every duel with 2 extra HP. | pass |  |
+| Steady Sandals | Boots | Max HP +2. Restore 1 HP at the start of each duel. | **fixed (code)** | Dec 3 sleeves (the owner's answer): it was 'Max HP +1. Start every duel with 2 extra HP.'; now 'Max HP +2. Restore 1 HP at the start of each duel.' |
 | Traveler's Boots | Boots | Draw an extra card at the start of your first turn. | pass |  |
 | Big Brain Beret | Helm | Draw an extra card each turn, but you can play only one non-infrastructure card per turn. Max HP -2. | pass |  |
 | Bin Lid Helm | Helm | Whenever you create Garbage, create 1 extra. | pass |  |
 | Champion's Laurels | Helm | At the start of the duel, gain 4 HP and draw a card. | pass |  |
-| Dealer's Visor | Helm | Start every duel with 2 extra HP. | **fixed (text)** | It said 'Max hand size +2. Start every duel with 2 extra HP.' The hand size half did nothing: every hand is already at the 10-card limit (the owner's rule of Nov 12). The text now says only what it does; a replacement for the lost half is the owner's call. |
+| Dealer's Visor | Helm | You can see the top card of your deck. | **fixed (code)** | Dec 3 sleeves (the owner's answer): a new effect, 'You can see the top card of your deck.', in place of its HP. Before that it said 'Max hand size +2. Start every duel with 2 extra HP.' (the hand size half did nothing). |
 | Draft Champion's Laurels | Helm | Your opening hand has 1 more card, and you draw an extra card each turn. Max HP -5. | pass |  |
 | First-Pick Fedora | Helm | Your opening hand has 1 more card. | pass |  |
 | Head Chef's Toque | Helm | Whenever you gain HP, gain 1 extra HP. | pass |  |
@@ -532,13 +532,13 @@ Every piece worn in a short scripted fight and checked against the expectation w
 | Soul Courier's Lanyard | Relic | Draw an extra card on your first turn. Max HP +2. | pass |  |
 | Dog-Eared Bookmark | Relic | When a duel starts, draw 2 cards. | pass |  |
 | Extra Pocket | Relic | You can use each equipped item twice per duel. The first use spends one copy, and the second is free, even if it was your last copy. | pass | The two uses themselves are the items audit's rule cases (the first use spends a copy, the second is free). |
-| Fair-Play Badge | Relic | Max HP +2. | **fixed (text)** | It said 'Max HP +2. Max hand size +1.' The hand size half did nothing (the 10-card limit). The text now says only what it does. |
+| Fair-Play Badge | Relic | Draw an extra card on your third turn. | **fixed (code)** | Dec 3 sleeves (the owner's answer): a new effect, 'Draw an extra card on your third turn.', in place of its HP. Before that it said 'Max HP +2. Max hand size +1.' (the hand size half did nothing). |
 | Phial of First Water | Relic | Your multi-Path cards cost 1 less generic energy. At the start of your turn, gain 1 HP. Max HP +3. | pass |  |
 | Four-Seal Signet | Relic | Max HP +5. Start every duel with 1 Iron, 1 Ingredient, 1 Garbage and 1 Red Tape, and draw an extra card on your first turn. | pass |  |
 | Kettlebell Locket | Relic | Whenever you declare attackers, create 1 Iron. | pass |  |
-| Lucky Dice | Relic | Start every duel with 1 extra HP, and draw an extra card on your first turn. | pass |  |
-| Lucky Pack Wrapper | Relic | Start every duel with 1 extra HP. Gain 10% more XP from everything. | pass |  |
-| Lucky Sock | Relic | Start every duel with 2 extra HP. | pass |  |
+| Lucky Dice | Relic | Max HP +1, and draw an extra card on your first turn. | **fixed (code)** | Dec 3 sleeves (the owner's answer): its HP half was 'Start every duel with 1 extra HP'; now 'Max HP +1'. |
+| Lucky Pack Wrapper | Relic | Max HP +1. Gain 10% more XP from everything. | **fixed (code)** | Dec 3 sleeves (the owner's answer): its HP half was 'Start every duel with 1 extra HP'; now 'Max HP +1'. |
+| Lucky Sock | Relic | Max HP +2. | **fixed (code)** | Dec 3 sleeves (the owner's answer): 'Start every duel with 2 extra HP.' gave nothing inside a dungeon; it is 'Max HP +2.' now. |
 | Notarized Seal of Unlife | Relic | Your Necrocrat units get +0/+2. | pass |  |
 | Overdue Library Book | Relic | Draw 1 extra card each turn. Then toss 1 card at random. | pass |  |
 | Participation Trophy | Relic | Gain 15% more XP from everything. | pass | Outside battle: Session.add_xp reads the rule. |
@@ -577,7 +577,7 @@ Every piece worn in a short scripted fight and checked against the expectation w
 | Together: thinking cap, travelers boots, lucky dice |  | three 'extra card on your first turn' pieces draw three | pass |  |
 | Together: bin lid, dumpster gloves |  | the Bin Lid's extra Garbage applies to the Gloves' two | pass |  |
 | Together: head chef toque, head chef ladle |  | the Toque's extra HP applies to the Ladle's turn heal | pass |  |
-| Together: cardboard cuirass, steady sandals, fair play badge |  | max HP and starting HP from three slots add up | pass |  |
+| Together: cardboard cuirass, steady sandals, lucky sock |  | max HP from three slots adds up, and one restore at the start | pass |  |
 | Together: sucker punch mitts, hover boots |  | keywords from two pieces | pass |  |
 | Together: big brain beret, elastic waistband |  | one card a turn (Beret) with two a turn (Waistband): the tighter limit holds | pass |  |
 | Together: iron knuckles, pathwork waistcoat, four seal signet |  | starting resources from three pieces add up | pass |  |

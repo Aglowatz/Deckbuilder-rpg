@@ -2,6 +2,15 @@
 
 ## v1.0.0 (Nov 13 2026)
 
+- Dec 3 (evening): **card sleeves** - every saved deck (and the draft deck) has a Sleeve button that opens a picker of twelve card
+  backs: the six painted backs of the game from the start, and six to earn (Grandmaster Flex, the Grand Chef, Agnes Overdue and
+  Archdruid Compostella when their land is freed, the Grand Clashatorium's when its last tier is won, the Shuffle House's when the
+  Shuffled Halls are cleared); the sleeve shows on your draw pile and your face-down cards in a duel and on the deck's tile; a
+  notice says when one unlocks; saves from earlier builds have the ones they earned; **equipment:** the Dealer's Visor shows the
+  top card of your deck face up on the draw pile, the Fair-Play Badge draws an extra card on your third turn, and the Lucky Sock,
+  Lucky Dice, Lucky Pack Wrapper and Steady Sandals raise max HP (the Sandals also restore 1 HP at the start of each duel), so
+  they work inside dungeons; **Escape closes "Choose a campaign"** on the title screen.
+
 - Dec 3: **"use any number of..." is a real choice** - Sir Loin, Mount Trashmore and Grand Chef Escoffina ask how many in a pop-up
   (- and +, a slider, what the amount does, Confirm and Cancel; mouse, keys, controller), and Cancel takes the card back; the AI
   spends no more than it needs; **tokens are unit tokens and Contracts, never resources** (Waste Manager is paid with a token,

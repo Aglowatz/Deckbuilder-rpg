@@ -130,6 +130,18 @@ func test_the_notice_is_shown_once() -> void:
 	assert_true(Sleeves.unlock_notice("flex").begins_with("New card sleeve unlocked: Grandmaster Flex"))
 
 
+func test_the_notice_waits_for_the_battle_to_end() -> void:
+	# a zone is freed by winning its boss fight: the notice must not lie across the battle
+	var toasts: ToastLayer = _listen()
+	Session.pending_battle = BattleContext.new()
+	_free_zone(HeapZone.ID)
+	assert_true(Session.sleeve_unlocked("compostella"), "the sleeve is unlocked at once")
+	assert_false(toasts.history.has(Sleeves.unlock_notice("compostella")), "no notice over the battle")
+	Session.pending_battle = null
+	Session.flush_feat_toasts()
+	assert_true(toasts.history.has(Sleeves.unlock_notice("compostella")), "shown once the battle is over")
+
+
 func test_the_arena_sleeve_unlocks_when_every_bout_of_the_last_tier_is_won() -> void:
 	var toasts: ToastLayer = _listen()
 	var last: Array[ArenaEncounter] = ArenaDefs.in_tier(ArenaDefs.TIER_COUNT)

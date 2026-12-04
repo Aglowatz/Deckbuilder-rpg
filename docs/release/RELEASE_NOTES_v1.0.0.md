@@ -40,6 +40,8 @@ The story takes about 12 to 20 hours. There is a good deal to do after it.
 - **The postgame.** After the story: the Path-ology Lab, the Shattered Gallery, Mount Swolympus and the Warden of the Four
   Seals, with their own rules, rewards and the hardest fights in the game; cards of three and four Paths; the level track up
   to level 30.
+- **Card sleeves.** Every deck you save can wear its own card back. Six are yours from the start; six more are earned by
+  freeing each land, clearing the Grand Clashatorium and clearing the Shuffled Halls.
 - **A Collection Book, a Bestiary and feats** that keep count of what you have found and done.
 - **Made to be comfortable.** Three campaign slots with autosave; keyboard and mouse or a controller, with rebindable keys;
   text size and UI scale; a colour-blind aid; reduce shake, motion and flashing; battle speed up to 4x; a Low-end graphics
@@ -56,8 +58,15 @@ The story takes about 12 to 20 hours. There is a good deal to do after it.
   player's turn.
 - **Enemies play their delayed cards.** A foe that holds Processing Delay, Pending Approval or Resting In Peace Clause now
   uses them.
-- **Equipment texts corrected:** the Dealer's Visor and the Fair-Play Badge no longer promise a bigger hand (ten cards is the
-  limit for everyone); the Pantry Apron says it starts you with three Ingredients.
+- **Card sleeves:** at the Deck Station each deck has a Sleeve button (the draft deck too). It opens a picker with twelve card
+  backs; locked ones say how to earn them. A sleeve shows on your draw pile and your face-down cards in a duel.
+- **Two pieces of equipment do something new.** The Dealer's Visor: "You can see the top card of your deck" (it lies face
+  up on your draw pile). The Fair-Play Badge: "Draw an extra card on your third turn."
+- **Extra-HP equipment works in dungeons.** The Lucky Sock, the Lucky Dice, the Lucky Pack Wrapper and the Steady Sandals
+  raise your maximum HP now (the Sandals also give 1 HP back as each duel starts), where they used to add HP to single
+  duels only and did nothing inside a dungeon.
+- **Escape closes "Choose a campaign"** on the title screen, like its Back button.
+- **Equipment text corrected:** the Pantry Apron says it starts you with three Ingredients.
 - **The Endless Buffet:** the silver cloche, the cake stands, the pots and the flour sacks are their painted colours, not green.
 - **The Heap of Rubbish** says what it does: "Pay 1 to throw it away."
 - **The D.N.A.:** two signs that hung in the air are on the wall.
@@ -77,8 +86,6 @@ certificate. Saves from earlier test versions carry over.
 - **There is no difficulty setting**, and some fights are much harder for one Path than for another. If a boss walls you,
   read the level hint on the dungeon's door, add a few cards of a second Path, and use your items.
 - **Two postgame fights are very hard**: the Ancient Spotter and the Echo of the Rotheart. They are optional.
-- **"Start every duel with extra HP" equipment does nothing inside a dungeon**, where your HP carries from fight to fight.
-  It works in every fight outside one.
 - **If you save inside a dungeon**, you start that dungeon again from its entrance when you load.
 - **With a controller you cannot type in the Deck Station's search box.** The Path, type, cost and rarity filters do the
   same job.
