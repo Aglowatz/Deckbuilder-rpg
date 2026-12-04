@@ -36,3 +36,6 @@ if [ -z "$ONLY" ] || [[ "a_picker" == *"$ONLY"* ]] || [[ "$ONLY" == a_* ]]; then
 fi
 shot $BATTLE a_battle_pathology_sleeve --sleeve=pathology --no_intro=true --fast=true --energy=1 "--traps=0:R-14;1:R-14" --wait=9
 shot $BATTLE a_battle_flex_full_art_sleeve --sleeve=flex_full --no_intro=true --fast=true --energy=1 "--traps=0:R-14;1:R-14" --wait=9
+# Part E1: the reward screen with cards at their cap
+shot res://scenes/rewards.tscn e1_reward_at_cap --at_cap=true --boss=false --wait=4
+SHOT_RES=1280x720 shot res://scenes/rewards.tscn e1_reward_at_cap_1280 --at_cap=true --boss=false --wait=4

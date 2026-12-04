@@ -52,6 +52,11 @@ func _ready() -> void:
 		offer.reroll_price = Economy.reroll_price(Session.profile.level)
 		offer.reroll = func() -> Array[CardData]: return RewardGenerator.card_choices(Session.content, Session.profile, Session.rng, 3, offer.is_boss)
 		Session.pending_reward = offer
+		# Dec 4 (screenshots): `--at_cap=true` - the first and the last card offered are already owned to their cap
+		if _screenshot_args.has("at_cap"):
+			for capped: int in [0, offer.cards.size() - 1]:
+				while not Session.at_copy_cap(offer.cards[capped]):
+					Session.profile.owned_cards.append(offer.cards[capped])
 		if _screenshot_args.has("board"):
 			offer.board_key = str(_screenshot_args["board"])
 		Session.trial_finished = offer.is_boss
@@ -128,11 +133,22 @@ func _build_rewards() -> void:
 		_await_pick()
 
 
+## Dec 4 (Part E1): the room under a card for its "AT CAP: becomes essence" note.
+const CAP_NOTE_ROOM: float = 32.0
+
+
 ## The card views of the offer's current cards, in the card row (built once, and again after a reroll).
 func _fill_cards() -> void:
+	# Dec 4 (Part E1): the "AT CAP" note hung below its card, outside the card's own room, and ran into the line under the row
+	# ("Click a card to choose it..."). When any card of the row is at its cap, every card's holder is that much taller: the note
+	# sits neatly under its card, inside the row, and the instructions start below it.
+	var cap_room: float = 0.0
+	for offered: CardData in _offer.cards:
+		if Session.at_copy_cap(offered):
+			cap_room = CAP_NOTE_ROOM
 	for index: int in range(_offer.cards.size()):
 		var holder: Control = Control.new()
-		holder.custom_minimum_size = CardView.SIZE * 0.8
+		holder.custom_minimum_size = CardView.SIZE * 0.8 + Vector2(0, cap_room)
 		var view: CardView = CardView.create(_offer.cards[index], CardView.Mode.FULL)
 		holder.add_child(view)
 		CardView.fit(view, 0.8)
@@ -153,8 +169,9 @@ func _fill_cards() -> void:
 			# Overnight Nov 7-8, Part 0 (critic CF #4): marked before the choice.
 			var tag: Label = UIKit.label("AT CAP: becomes essence", &"", 16, UIStyle.GOLD, HORIZONTAL_ALIGNMENT_CENTER)
 			tag.name = "AtCapTag"
-			tag.position = Vector2(0, CardView.SIZE.y * 0.8 + 4.0)
-			tag.size = Vector2(CardView.SIZE.x * 0.8, 22)
+			tag.position = Vector2(0, CardView.SIZE.y * 0.8 + 6.0)
+			tag.size = Vector2(CardView.SIZE.x * 0.8, CAP_NOTE_ROOM - 8.0)
+			tag.clip_text = true
 			holder.add_child(tag)
 		_card_row.add_child(holder)
 		_cards.append(view)
