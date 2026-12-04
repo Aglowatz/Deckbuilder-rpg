@@ -150,6 +150,11 @@ func start() -> void:
 	else:
 		rng.randomize()
 	first_player = options.first_player if options.first_player >= 0 else _pick_first_player()
+	# Dec 4 (Part B, the owner): "You always go first" also holds in a fight whose order is fixed (a puzzle, a scripted fight, the
+	# tutorial): the player who wears it goes first there too. When BOTH sides have a go-first effect the rule that was already
+	# there stands: the fight's own fixed order, or a coin flip where it has none (`_pick_first_player`, D92).
+	if options.first_player == 1 and players[0].modifiers.has(Modifier.Kind.ALWAYS_FIRST) and not players[1].modifiers.has(Modifier.Kind.ALWAYS_FIRST):
+		first_player = 0
 	active = first_player
 	for player: PlayerState in players:
 		RngUtil.shuffle(player.deck, rng)
@@ -634,13 +639,33 @@ func play_infrastructure(player_index: int, uid: int) -> bool:
 	if not player.first_infrastructure_exhaust_done and player.modifiers.has(Modifier.Kind.FIRST_INFRASTRUCTURE_ENTER_EXHAUSTED):
 		player.first_infrastructure_exhaust_done = true
 		card.exhausted = true
+	# Dec 4 (Part B, Quota's Stopwatch): the first Infrastructure of the duel gives one extra of each resource it creates as it enters
+	var extra: int = 0 if player.first_infrastructure_played else player.modifiers.sum(Modifier.Kind.FIRST_INFRASTRUCTURE_EXTRA_RESOURCE)
+	player.first_infrastructure_played = true
+	var before: Dictionary = _resource_counts(player) if extra > 0 else {}
 	player.infrastructure_played += 1
 	player.cards_played_this_turn += 1
 	emit_event(GameEvent.Type.INFRASTRUCTURE_PLAYED, player_index, uid, 0, 1, player.infrastructure.size())
 	_infrastructure_entered(card)
+	if extra > 0:
+		var after: Dictionary = _resource_counts(player)
+		for kind: Variant in after.keys():
+			if int(after[kind]) > int(before.get(kind, 0)):
+				ResourceRules.create(self, player_index, int(kind) as ResourceKind.Kind, extra, uid)
 	fire_game_event("plays", {"card": card, "player": player_index})
 	check_state()
 	return true
+
+
+## How many resources of each kind `player` holds (kind -> count), Contracts included.
+func _resource_counts(player: PlayerState) -> Dictionary:
+	var counts: Dictionary = {}
+	for pile: Array[CardInstance] in [player.resources, player.tokens]:
+		for held: CardInstance in pile:
+			var kind: int = ResourceKind.from_card_id(held.data.id)
+			if kind != ResourceKind.NONE:
+				counts[kind] = int(counts.get(kind, 0)) + 1
+	return counts
 
 
 ## The additional play costs of a card ("As an additional cost to play this, ...").

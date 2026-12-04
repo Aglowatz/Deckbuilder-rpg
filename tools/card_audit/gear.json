@@ -93,7 +93,7 @@
 	"compliance_clipboard": {"cases": [{"name": "the end of my turns only", "do": ["endturn", "= hp opp -1", "endturn", "= hp opp -1", "endturn", "= hp opp -2"]}]},
 	"overdue_library_book": {"start": ["drawn2 +1"], "cases": [{"name": "draw two, THEN toss one of the hand", "do": ["nextturn", "= deck me -2", "= hand me +1", "= refuse me +1"]}]},
 	"plumes_quill": {"start": ["res redtape 2", "res contract 1", "maxhp +2"]},
-	"quotas_stopwatch": {"start": ["first", "drawn1 +1", "maxhp +3"]},
+	"quotas_stopwatch": {"start": ["first", "drawn1 +0", "maxhp +0"], "cases": [{"name": "1 HP back at the start of each of MY turns", "do": ["endturn", "= hp me +0", "= hp opp +0", "endturn", "= hp me +1", "nextturn", "= hp me +2", "= hp opp +0"]}, {"name": "the first Infrastructure gives one extra of what it makes, once", "do": ["myplay infra B", "= res me iron +2", "nextturn", "myplay infra B", "= res me iron +3", "= res me garbage +0"]}]},
 	"seed_satchel": {"cases": [{"name": "my turns, my units, for good", "do": ["endturn", "= stat M1 2/2", "endturn", "= stat M1 2/3", "= stat M3 5/6", "= stat E1 2/2", "nextturn", "= stat M1 2/4"]}]},
 	"sideboard_satchel": {"start": ["drawn1 +2", "heal 2"]},
 	"siphons_lens": {"start": ["drawn2 +1", "maxhp -2"]},

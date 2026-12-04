@@ -1,31 +1,39 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Script" path="res://core/data/modifier.gd" id="1_7ktmh"]
-[ext_resource type="Script" path="res://core/data/card_data.gd" id="2_8tsqw"]
-[ext_resource type="Script" path="res://core/data/equipment_data.gd" id="3_vi0mc"]
+[ext_resource type="Script" path="res://core/data/modifier.gd" id="1_8tsqw"]
+[ext_resource type="Script" path="res://core/data/card_data.gd" id="2_vi0mc"]
+[ext_resource type="Script" path="res://core/data/effect_data.gd" id="3_i3237"]
+[ext_resource type="Script" path="res://core/data/equipment_data.gd" id="4_wq5vf"]
 
-[sub_resource type="Resource" id="Resource_i3237"]
-script = ExtResource("1_7ktmh")
+[sub_resource type="Resource" id="Resource_doalq"]
+script = ExtResource("1_8tsqw")
 kind = 12
 value = 1
 
-[sub_resource type="Resource" id="Resource_wq5vf"]
-script = ExtResource("1_7ktmh")
-kind = 13
+[sub_resource type="Resource" id="Resource_8kxxv"]
+script = ExtResource("3_i3237")
+target = 1
+op = 9
+amount = 1
+
+[sub_resource type="Resource" id="Resource_iymqw"]
+script = ExtResource("1_8tsqw")
+kind = 11
+effect = SubResource("Resource_8kxxv")
+
+[sub_resource type="Resource" id="Resource_i21hu"]
+script = ExtResource("1_8tsqw")
+kind = 72
 value = 1
 
-[sub_resource type="Resource" id="Resource_doalq"]
-script = ExtResource("1_7ktmh")
-value = 3
-
 [resource]
-script = ExtResource("3_vi0mc")
+script = ExtResource("4_wq5vf")
 id = "quotas_stopwatch"
-description = "You always take the first turn and draw an extra card on it. Max HP +3."
+description = "You always go first. Restore 1 HP at the start of each of your turns. The first Infrastructure you play each duel gives one extra resource."
 advanced = true
 flavor_text = "It still clicks every second. You never asked it to."
 rarity = 2
 tier = 3
 source = "The House of Gains (a first win)"
 source_name = "Quota's Stopwatch"
-modifiers = Array[ExtResource("1_7ktmh")]([SubResource("Resource_i3237"), SubResource("Resource_wq5vf"), SubResource("Resource_doalq")])
+modifiers = Array[ExtResource("1_8tsqw")]([SubResource("Resource_doalq"), SubResource("Resource_iymqw"), SubResource("Resource_i21hu")])

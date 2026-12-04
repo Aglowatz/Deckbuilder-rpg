@@ -173,7 +173,7 @@ const BLAST_DOOR_ID: String = "TOK-BLASTDOOR"
 
 static func _enhanced_specimens() -> Modifier:
 	var modifier: Modifier = CardBuilder.modifier(Modifier.Kind.STAT_CHANGE, 1, Modifier.ANY_COLOR, 1)
-	modifier.skip_ids = PackedStringArray([BLAST_DOOR_ID])
+	modifier.skip_id = BLAST_DOOR_ID
 	return modifier
 
 

@@ -210,6 +210,10 @@ enum Kind {
 	## (`GameState.sees_top_card`, `GameState.top_card_seen`; the battle screen shows it face up beside the draw pile). It changes no
 	## rule of the game, only what the owner knows. Added last so saved kinds keep their numbers.
 	SEE_TOP_CARD,
+	## Dec 4 (Part B, Quota's Stopwatch): the FIRST Infrastructure the owner plays in a duel gives `value` extra of each resource it
+	## creates as it enters (one more Iron from a Powerhouse...). Once per duel; an Infrastructure that creates nothing gives nothing.
+	## See `GameState.play_infrastructure`. Added last so saved kinds keep their numbers.
+	FIRST_INFRASTRUCTURE_EXTRA_RESOURCE,
 }
 
 ## `color` value meaning "matches every card".
@@ -226,8 +230,9 @@ const ANY_COLOR: int = -1
 @export var tokens: Array[CardData] = []
 ## Fable Nov 20: a STAT_CHANGE that leaves tokens alone (Clipwell's Topiaries enter at their printed size).
 @export var skip_tokens: bool = false
-## Dec 4 (Part C6): card ids a STAT_CHANGE passes by (the Lab's Enhanced Specimens and its 0/4 Blast Doors).
-@export var skip_ids: PackedStringArray = []
+## Dec 4 (Part C6): the id of a card a STAT_CHANGE passes by (the Lab's Enhanced Specimens and its 0/4 Blast Doors). A plain
+## string, so a saved modifier that has none writes nothing.
+@export var skip_id: String = ""
 
 
 func matches_color(card_color: Affinity.Type) -> bool:
