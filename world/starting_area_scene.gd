@@ -828,7 +828,9 @@ func _build_postgame() -> void:
 	var animation: AnimationPlayer = ModelKit.animation_player(_rip)
 	if animation != null and animation.has_animation("Idle"):
 		animation.play("Idle")
-	area.anchors["station"] = pos + Vector3(0.0, 0.0, 1.0)
+	# Dec 4 (Part D3): the spot in front of the station (where the Rift Express sets the hero down, and where E reaches Rip) lies
+	# outside the full-size station's blocked circle; at 1 m it was inside it, and no route led from there to the Lab's hatch
+	area.anchors["station"] = pos + Vector3(0.0, 0.0, FastTravelStation.FOOTPRINT + 0.7)
 	if Session.flag(PathologyLab.FLAG_RESCUER_FREED):
 		_rescuer_npc = _elowen_figure(Color(0.78, 0.76, 0.86))
 		var spot: Vector3 = _postgame_anchor("rescuer")
@@ -843,7 +845,7 @@ func _build_postgame() -> void:
 func _find_postgame_spot() -> String:
 	if not Session.flag(PathologyLab.FLAG_FOREST_OPEN):
 		return ""
-	var reach: Dictionary = {"station": 1.7, "lab": 1.6, "rescuer": 1.5}
+	var reach: Dictionary = {"station": 1.9, "lab": 1.6, "rescuer": 1.5}
 	for id: String in reach.keys():
 		if not area.anchors.has(id):
 			continue

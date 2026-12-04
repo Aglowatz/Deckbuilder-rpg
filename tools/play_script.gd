@@ -955,6 +955,13 @@ func _handins(only_area: String) -> void:
 			var ready: bool = Session.quest_log.is_ready_to_turn_in(quest, Session.unlock_state())
 			if area == "town":
 				DevActions.travel_town()
+			elif area == Areas.START:
+				# Dec 4 (Part C8): a hand-in in the forest (Elowen by the Lab's hatch) - the forest as it is after Primm
+				for flag_name: StringName in [&"primm_defeated", &"rip_forest_tip", &"rescuer_met", &"awakened", PathologyLab.FLAG_FOREST_OPEN, PathologyLab.FLAG_REVEALED, PathologyLab.FLAG_RESCUER_FREED, PathologyLab.FLAG_CLEARED]:
+					Session.flags[str(flag_name)] = true
+				ready = Session.quest_log.is_ready_to_turn_in(quest, Session.unlock_state())
+				Session.arrive_at_station = false
+				SceneManager.go_to_start_area()
 			else:
 				DevActions.travel_zone(area)
 			await driver.seconds(14.0 if area == "final" else 9.0)
@@ -962,7 +969,7 @@ func _handins(only_area: String) -> void:
 			var scene_now: Node = get_tree().current_scene
 			if scene_now != null and "_spawn_grace" in scene_now:
 				scene_now.set("_spawn_grace", 600.0)
-			var went: String = _goto_spot(quest.turn_in_spot)
+			var went: String = _goto_forest_anchor(quest.turn_in_spot) if area == Areas.START else _goto_spot(quest.turn_in_spot)
 			if went.begins_with("goto: no spot") and area == "final":
 				DevActions.travel_capital_inside()
 				await driver.seconds(12.0)
@@ -988,6 +995,19 @@ func _handins(only_area: String) -> void:
 				_say("  handin | FAIL | %s | %s | %s/%s | talking %d times did not complete it (ready before the talk: %s)" % [quest.id, quest.turn_in_npc, area, quest.turn_in_spot, tries, str(ready)])
 			await _skip_dialogue(20)
 	_say("  handin: %d passed, %d failed" % [passed, failed])
+
+
+## Dec 4: the forest has anchors, not spots - the hero is set down a step in front of anchor `id` ("rescuer": Elowen).
+func _goto_forest_anchor(id: String) -> String:
+	var scene: Node = get_tree().current_scene
+	if scene == null or not ("area" in scene) or not ("player" in scene):
+		return "goto: this is not the forest"
+	var anchors: Dictionary = (scene.get("area") as Object).get("anchors") as Dictionary
+	if not anchors.has(id):
+		return "goto: no spot %s here" % id
+	var player: Node3D = scene.get("player") as Node3D
+	player.position = (anchors[id] as Vector3) + Vector3(0.0, 0.0, 1.0)
+	return "goto %s at %s" % [id, str(player.position)]
 
 
 func _goto_spot(id: String) -> String:

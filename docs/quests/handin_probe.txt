@@ -3,6 +3,7 @@ handin | PASS | first_deck_edit | Elder Maren | town/elder | talks 2
 handin | PASS | storeroom_ghosts | Elder Maren | town/elder | talks 2
 handin | PASS | side_s_town | Elder Maren | town/elder | talks 2
 handin | PASS | town_outskirts_watch | Gatekeeper Brannoch | town/guard | talks 2
+handin | PASS | under_the_forest | Elowen | start/rescuer | talks 1
 handin | PASS | dna_backlog | Agnes Overdue | necrocrat/dolores | talks 2
 handin | PASS | dna_onboarding | Gerald | necrocrat/barnaby | talks 1
 handin | PASS | dna_hall_monitor | Kyle | necrocrat/matching | talks 1
@@ -30,4 +31,4 @@ handin | PASS | cap_recipes | Chef Marlo | final/marlo | talks 2
 handin | PASS | cap_paste_works | Chef Marlo | final/marlo | talks 2
 handin | PASS | cap_patrol_thinning | Kestrel | final/kestrel | talks 2
 handin | PASS | cap_untidy | Old Fern | final/fern | talks 2
-handin: 32 passed, 0 failed
+handin: 33 passed, 0 failed

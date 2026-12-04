@@ -1123,7 +1123,13 @@ func _postgame() -> void:
 		_grant_lab_boon()
 		Session.resolve_mini_dungeon(true)
 	await driver.seconds(2.0)
-	_step(Session.flag(PathologyLab.FLAG_RESCUER_FREED) and Session.quest_log.is_completed(QuestDefinitions.UNDER_THE_FOREST), "postgame: Elowen is freed and Under the Forest completes")
+	# Dec 4 (Part C8): the quest is handed in to Elowen outside the hatch, and she gives the Lab's rewards then
+	var forest_quest: QuestData = QuestCatalog.find(QuestDefinitions.UNDER_THE_FOREST)
+	_step(Session.flag(PathologyLab.FLAG_RESCUER_FREED) and Session.quest_log.is_ready_to_turn_in(forest_quest, Session.unlock_state()), "postgame: Elowen is freed and Under the Forest is ready to hand in to her")
+	_note("DEV HELP: postgame - the walk to Elowen outside the hatch skipped (her hand-in called directly)")
+	var handed: bool = Session.lab_hand_in()
+	Session.pending_popups.clear()
+	_step(handed and Session.quest_log.is_completed(QuestDefinitions.UNDER_THE_FOREST) and Session.profile.owned_equipment.has(Session.content.equipment_piece(PathologyLab.REWARD_EQUIPMENT_ID)), "postgame: Elowen takes the quest and gives Siphon's Lens")
 	# 3. The Shattered Gallery: the cracked mirror at the castle door
 	town = await _to_town()
 	if town == null:
