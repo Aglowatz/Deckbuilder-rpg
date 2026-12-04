@@ -1,0 +1,72 @@
+[
+	{
+		"id": "data/encounters/encounter_scripts.json::Escaped Specimen/0/text::0",
+		"file": "data/encounters/encounter_scripts.json",
+		"speaker": "(battle UI)",
+		"before": "At half health the Specimen sheds its skin: it heals 3.",
+		"after": "At half health the Specimen sheds its skin: it heals 8."
+	},
+	{
+		"id": "data/encounters/encounter_scripts.json::Escaped Specimen/0/banner::0",
+		"file": "data/encounters/encounter_scripts.json",
+		"speaker": "(battle UI)",
+		"before": "The Specimen heals 3.",
+		"after": "The Specimen heals 8."
+	},
+	{
+		"id": "data/dungeons/dungeon_content.json::dungeons/D-LAB/challenges/6/text::0",
+		"file": "data/dungeons/dungeon_content.json",
+		"speaker": "(narration)",
+		"before": "Four nozzles hiss in four colours. A sensor asks whether your deck can carry more than one Path at a time.",
+		"after": "Four nozzles hiss in four colours. A sensor picks one unit out of your deck and measures how much it can take: the sturdy are rinsed and patched up, the rest are scrubbed. So are you."
+	},
+	{
+		"id": "data/dungeons/dungeon_content.json::dungeons/D-LAB/events/9/body::0",
+		"file": "data/dungeons/dungeon_content.json",
+		"speaker": "(narration)",
+		"before": "A kettle, a row of lockers and a vending machine that hums to itself. Somebody has left a pot of night-shift coffee on the hot plate, and a note: DO NOT. The note doesn't say who it is for.",
+		"after": "A kettle, a row of lockers, a photocopier with a queue of one, and a vending machine that hums to itself. It has been out of everything for years. Somebody has left a pot of night-shift coffee on the hot plate, and a note: DO NOT. The note doesn't say who it is for."
+	},
+	{
+		"id": "data/dungeons/dungeon_content.json::dungeons/D-LAB/events/9/choices/0::0",
+		"file": "data/dungeons/dungeon_content.json",
+		"speaker": "(choice button)",
+		"before": "Feed the vending machine",
+		"after": "Run a card through the photocopier"
+	},
+	{
+		"id": "data/dungeons/dungeon_content.json::dungeons/D-LAB/events/9/choices/0::1",
+		"file": "data/dungeons/dungeon_content.json",
+		"speaker": "(narration)",
+		"before": "Eighty coins rattle down, and a hot meal in a tin slides out. It is better than it has any right to be.",
+		"after": "The photocopier thinks about it for a long time, then delivers a second one, still warm and only slightly crooked."
+	},
+	{
+		"id": "data/dungeons/dungeon_content.json::dungeons/D-LAB/events/9/choices/1::0",
+		"file": "data/dungeons/dungeon_content.json",
+		"speaker": "(choice button)",
+		"before": "Drink the night shift's coffee",
+		"after": "Leave your weakest card in a locker"
+	},
+	{
+		"id": "data/dungeons/dungeon_content.json::dungeons/D-LAB/events/9/choices/1::1",
+		"file": "data/dungeons/dungeon_content.json",
+		"speaker": "(narration)",
+		"before": "It is strong enough to stand a spoon in. You feel wonderful, and your hands won't stop shaking: in the next fight the first card you play each turn costs 1 more.",
+		"after": "Locker 9 is open and empty. You shut your weakest card inside, and your deck feels lighter. You can collect it on the way out."
+	},
+	{
+		"id": "data/dungeons/dungeon_content.json::dungeons/D-LAB/events/9/choices/2::0",
+		"file": "data/dungeons/dungeon_content.json",
+		"speaker": "(choice button)",
+		"before": "Leave the room as you found it",
+		"after": "Drink the night shift's coffee"
+	},
+	{
+		"id": "data/dungeons/dungeon_content.json::dungeons/D-LAB/events/9/choices/2::1",
+		"file": "data/dungeons/dungeon_content.json",
+		"speaker": "(narration)",
+		"before": "You touch nothing. The vending machine hums a little sadly as you go.",
+		"after": "It is strong enough to stand a spoon in. You have never been so awake: you start the next fight with an extra card in hand."
+	}
+]
