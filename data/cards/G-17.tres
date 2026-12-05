@@ -9,12 +9,12 @@ id = "G-17"
 display_name = "Sent Back to the Kitchen"
 type = 3
 color = 2
-generic_cost = 2
+generic_cost = 1
 colored_pips = Array[int]([2])
 defense = 0
-rules_text = "When an opposing unit attacks, send it back to its owner's hand."
+rules_text = "When an opposing unit attacks, send it back to its owner's hand and create an Ingredient."
 flavor_text = "We don't serve your kind. Or anyone, really."
 paths_all = Array[int]([2])
-script_text = "trap(attacks:opp) => send_back(trig)"
-rules_hash = "0d038e1b9a07"
+script_text = "trap(attacks:opp) => send_back(trig); create(ingredient)"
+rules_hash = "265b65b497d2"
 image_description = "A furious head chef flinging a swinging kitchen door open as an attacking creature is swept back out by a whirlwind of flying plates."

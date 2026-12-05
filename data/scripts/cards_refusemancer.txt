@@ -43,14 +43,14 @@ trap(unit_enters:opp) => set(n,def(trig)); destroy(trig); create(garbage,$n)
 == R-13 @dd85607d7bf4  # Reclaimed Land
 trap(infra_enters:opp) => search(infra,1,field)
 
-== R-14 @b611bcd7d0e0  # Rusty Spring Trap
-trap(attacks:opp) => damage(trig,2)
+== R-14 @d9fbac581ef0  # Rusty Spring Trap
+trap(attacks:opp) => damage(trig,4)
 
-== R-15 @8534eb759bb5  # Turf War
-trap(attacks:opp) => brawl(top_atk(unit.mine),trig)
+== R-15 @d38bd10bcfc3  # Turf War
+trap(attacks:opp) => pump(top_atk(unit.mine),1,1,eot); brawl(top_atk(unit.mine),trig)
 
-== R-16 @092f8035b952  # Recycling Day
-trap(plays:opp:tool|wonder) => destroy(trig); create(garbage)
+== R-16 @5cef1c158680  # Recycling Day
+trap(plays:opp:tool|wonder) => destroy(trig); create(garbage,2)
 
 == R-17 @40a6f0919c73  # Hayfork Harpoon
 attach
@@ -75,8 +75,8 @@ act t=unit | exhaust, eat, lose(1) => damage(t,2)
 kw flying
 act | exhaust, eat => add(any)
 
-== R-24 @b6d06f703fef  # Second-Hand Life
-trap(unit_dies:mine) => to_hand(trig); create(garbage)
+== R-24 @07f6e0c9cf9e  # Second-Hand Life
+trap(unit_dies:mine) => to_hand(trig); create(garbage,2)
 
 == R-25 @f28a2716d74b  # Manure Miracle
 play t=unit.mine => buff(t,3)

@@ -13,10 +13,10 @@ color2 = 4
 generic_cost = 1
 colored_pips = Array[int]([2, 4])
 defense = 0
-rules_text = "When an opposing unit with defense 2 or less enters, destroy it and create an Ingredient."
+rules_text = "When an opposing unit with defense 4 or less enters, destroy it and create an Ingredient."
 rarity = 1
 flavor_text = "Delivered cold. Delivered dead."
 paths_all = Array[int]([2, 4])
-script_text = "trap(unit_enters:opp:def<=2) => destroy(trig); create(ingredient)"
-rules_hash = "26c1c07dc8f1"
+script_text = "trap(unit_enters:opp:def<=4) => destroy(trig); create(ingredient)"
+rules_hash = "8e9fcb4f0ddb"
 image_description = "A ghostly delivery driver handing over a covered tray; under the lid, a tiny creature has turned to dust."

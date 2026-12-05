@@ -4588,6 +4588,21 @@ func resolve_deck_puzzle(context: BattleContext, encounter: ArenaEncounter) -> D
 	return result
 
 
+## Dec 5 (Part A6): the equipment of a Puzzle Table's prize for a save that won the table before the piece was in it (the Tea
+## Garden's Snapback Sneakers). Gives each such piece once and returns their names.
+func deck_puzzle_late_prizes() -> PackedStringArray:
+	var given: PackedStringArray = []
+	if profile == null or content == null:
+		return given
+	for id: String in DeckPuzzles.ids():
+		var piece: EquipmentData = content.equipment_piece(str((DeckPuzzles.row(id).get("reward", {}) as Dictionary).get("equipment", "")))
+		if piece != null and DeckPuzzles.is_won(id, flags) and grant_equipment(piece):
+			given.append(piece.source_name)
+	if not given.is_empty():
+		save_game()
+	return given
+
+
 func _grant_arena_reward(reward: Dictionary) -> void:
 	if reward.has("gold"):
 		add_gold(int(reward["gold"]))

@@ -99,7 +99,7 @@ func test_service_charge_fires_on_the_opponents_second_card_of_a_turn() -> void:
 	assert_eq(game.players[1].hp, hp, "the first card is free")
 	assert_eq(game.players[0].traps.size(), 1)
 	_play(game, "C-01", [] as Array[int], 1)
-	assert_eq(game.players[1].hp, hp - 2, "the second card costs 2 HP")
+	assert_eq(game.players[1].hp, hp - 3, "the second card costs 3 HP (Dec 5, the trap tuning pass: it was 2)")
 	assert_eq(_count(game, 0, KIND.RED_TAPE), 1, "and makes you a Red Tape")
 	assert_eq(game.players[0].traps.size(), 0, "the trap is spent")
 

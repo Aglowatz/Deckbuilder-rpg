@@ -10,13 +10,13 @@ display_name = "Today's Special"
 type = 3
 color = 2
 color2 = 3
-generic_cost = 2
+generic_cost = 1
 colored_pips = Array[int]([2, 3])
 defense = 0
-rules_text = "When an opposing unit attacks, Plate it and create a Garbage."
+rules_text = "When an opposing unit attacks, Plate it and create a Garbage and an Ingredient."
 rarity = 2
 flavor_text = "Tonight's special: whatever just attacked us."
 paths_all = Array[int]([2, 3])
-script_text = "trap(attacks:opp) => plate(trig); create(garbage)"
-rules_hash = "1036073a183c"
+script_text = "trap(attacks:opp) => plate(trig); create(garbage); create(ingredient)"
+rules_hash = "7edfe7fdde68"
 image_description = "A charging monster transformed into a fancy appetizer on a trash-can-lid platter, a chef and a raccoon bowing together."

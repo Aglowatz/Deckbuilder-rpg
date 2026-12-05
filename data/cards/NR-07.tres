@@ -10,13 +10,12 @@ display_name = "Littering Citation"
 type = 3
 color = 3
 color2 = 4
-generic_cost = 1
 colored_pips = Array[int]([4, 3])
 defense = 0
-rules_text = "When your opponent creates a token, they lose 1 HP and you create a Garbage."
+rules_text = "When your opponent creates a token, they lose 3 HP and you create two Garbage."
 rarity = 1
 flavor_text = "That'll be one HP. Per wrapper."
 paths_all = Array[int]([3, 4])
-script_text = "trap(creates_token:opp) => lose(opp,1); create(garbage)"
-rules_hash = "ed2ac7a9b351"
+script_text = "trap(creates_token:opp) => lose(opp,3); create(garbage,2)"
+rules_hash = "a815ae41e3ce"
 image_description = "A ghostly sanitation officer handing a glowing ticket to a shocked creature who just dropped a candy wrapper."

@@ -17,7 +17,8 @@
 			"reward": {
 				"gold": 150,
 				"xp": 120,
-				"pack": "general_1"
+				"pack": "general_1",
+				"equipment": "snapback_sneakers"
 			},
 			"after_primm": false,
 			"sim_decks": [

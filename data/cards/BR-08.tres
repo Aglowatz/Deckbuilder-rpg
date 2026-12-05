@@ -12,10 +12,10 @@ color = 1
 color2 = 3
 colored_pips = Array[int]([1, 3])
 defense = 0
-rules_text = "When a unit you control dies, put two buffs on target unit you control."
+rules_text = "When a unit you control dies, put three buffs on target unit you control."
 rarity = 1
 flavor_text = "Do it for Steve."
 paths_all = Array[int]([1, 3])
-script_text = "trap(unit_dies:mine) t=unit.mine => buff(t,2)"
-rules_hash = "f4744073c013"
+script_text = "trap(unit_dies:mine) t=unit.mine => buff(t,3)"
+rules_hash = "3156474f70a9"
 image_description = "A grieving Beefcake and a druid side by side, both swelling with glowing rage-muscle as they glare at an enemy."

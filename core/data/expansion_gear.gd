@@ -28,6 +28,8 @@ const SOURCES: Dictionary = {
 	"velvet_rope": "The Walk-In Freezer (first clear)", "sucker_punch_mitts": "Granny Gristle's Compost Grange, once the Dump is free; hidden chests (tier 2)",
 	"dog_eared_bookmark": "Mirepoix's Dessert & Deckery; hidden chests (tier 2)", "participation_trophy": "Quest: Meet the Merchants", "gotta_go_galoshes": "Main quest Raise the Bar (midpoint)",
 	"hall_pass_slippers": "Mirepoix's Dessert & Deckery (the Endless Buffet)",
+	"tripwire_treads": "Granny Gristle's Compost Grange (the Verdant Dump)",
+	"snapback_sneakers": "Octavia's Puzzle Tables: The Tea Garden Grows (first win)",
 }
 
 
@@ -48,6 +50,13 @@ static func add_all(result: Dictionary) -> void:
 	# 11 armours, 15 weapons and 19 relics). Tier 2 Uncommon, 500 gold on Madame Mirepoix's shelf from the first visit (a fair mid-game buy).
 	_add(result, "hall_pass_slippers", "Hall Pass Slippers", S.BOOTS, R.UNCOMMON, 2, "Outside battle, roaming troublemakers and hazards can't hurt you: no HP lost to bumps, rifts, pits, gravy or falls.", "",
 		"Paperwork says you're excused. The paperwork is laminated.", [_mod(K.WORLD_IMMUNITY, 1)])
+	# -- Dec 5 (Part A6): two trap boots (Boots is the thinnest slot). Battle-only, modest to medium. The Treads are on Granny
+	# Gristle's shelf in the Verdant Dump (the zone whose enemies and whose Path set the most traps); the Sneakers are the prize of
+	# Octavia's first Puzzle Table, The Tea Garden Grows (its answer is a trap for each sprout). Both are in the draft pool.
+	_add(result, "tripwire_treads", "Tripwire Treads", S.BOOTS, R.UNCOMMON, 2, "You can have one more trap set at a time. The first trap you set each duel costs 1 less.", "",
+		"Step where I step. No, not there. THERE. ...Never mind, I'll reset it.", [_mod(K.MAX_TRAPS, 1), _mod(K.FIRST_TRAP_COST_CHANGE, -1)])
+	_add(result, "snapback_sneakers", "Snapback Sneakers", S.BOOTS, R.UNCOMMON, 2, "Whenever one of your traps springs, draw a card.", "",
+		"Laced with the same elastic as the traps. They get as excited as you do.", [_eff(K.ON_TRAP_SPRUNG_EFFECT, O.DRAW, 1, G.CONTROLLER)])
 	# -- Four resource pieces (tier 2): generate Iron, Red Tape, Ingredients and Garbage (the starting-resource pieces already exist).
 	_add(result, "kettlebell_locket", "Kettlebell Locket", S.RELIC, R.UNCOMMON, 2, "Whenever you declare attackers, create 1 Iron.", "",
 		"Every rep counts. Mostly toward a sore neck.", [_eff_ab(K.ON_ATTACK_DECLARED_EFFECT, O.CREATE_RESOURCE, int(ResourceKind.Kind.IRON), 1, G.CONTROLLER)])
@@ -153,6 +162,7 @@ static func zone_vendor_stock(zone_id: String) -> EquipmentVendorData:
 		"refusemancer":
 			data.add("flip_flops", Economy.gear_price(R.COMMON, 2))
 			data.add("sucker_punch_mitts", Economy.gear_price(R.UNCOMMON, 3), freed)
+			data.add("tripwire_treads", Economy.gear_price(R.UNCOMMON, 2))  # Dec 5 (Part A6): from the first visit, like the Slippers at the Buffet
 	return data
 
 

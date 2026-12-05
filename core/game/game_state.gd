@@ -580,6 +580,8 @@ func generic_cost_for(player_index: int, data: CardData, card: CardInstance = nu
 		change += players[player_index].modifiers.sum(Modifier.Kind.FIRST_CARD_COST_CHANGE)
 	if not data.is_infrastructure() and not data.is_unit():
 		change += players[player_index].modifiers.sum(Modifier.Kind.NON_UNIT_COST_CHANGE)  # Fable Nov 21 castle: the appeal
+	if data.type == CardEnums.CardType.TRAP and players[player_index].traps_set_this_duel == 0:
+		change += players[player_index].modifiers.sum(Modifier.Kind.FIRST_TRAP_COST_CHANGE)  # Dec 5: the Tripwire Treads
 	var base: int = data.generic_cost
 	if card != null and card.any_path_cost:
 		base += data.colored_pips.size()  # a Mirrors copy: its Path pips are paid with energy of any Path
@@ -838,6 +840,7 @@ func play_card(
 		CardEnums.CardType.TRAP:
 			card.face_down = true
 			player.traps.append(card)
+			player.traps_set_this_duel += 1
 			emit_event(GameEvent.Type.TRAP_SET, player_index, uid, 0, 0, player.traps.size())
 			fire_game_event("plays", {"card": card, "player": player_index})
 			_echo_first_trap(player_index, card)
@@ -2257,6 +2260,9 @@ func _resolve_event_ability(card: CardInstance, ability: CardAbility, data: Dict
 		player.traps.erase(card)
 		card.face_down = false
 		emit_event(GameEvent.Type.TRAP_TRIGGERED, card.owner, card.uid, ctx.trigger.uid if ctx.trigger != null else 0)
+		_fire_modifier_effects(card.owner, Modifier.Kind.ON_TRAP_SPRUNG_EFFECT, card.uid)  # Dec 5: the Snapback Sneakers
+		if is_over():
+			return
 		if ask_trigger_target(ctx, card.uid):
 			# Overnight Nov 19: the player picks the sprung trap's target; the trap goes to the pile now, its effect waits.
 			_send_to_refuse_pile(card)

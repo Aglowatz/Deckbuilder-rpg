@@ -88,15 +88,20 @@ static func wheel(radius: float = 4.2, with_hamster: bool = false) -> Node3D:
 			_box(root, Vector3(0.36, axle_height * 1.05, 0.36), Vector3(lean * axle_height * 0.32, axle_height * 0.5, side), M.wood_dark(), Vector3(0, 0, lean * 17.0))
 		_box(root, Vector3(axle_height * 1.0, 0.3, 0.8), Vector3(0, 0.15, side), M.stone_dark())
 	if with_hamster:
-		var hamster: Node3D = Node3D.new()
-		hamster.position = Vector3(0, 0.9, 0)
-		root.add_child(hamster)
-		boulder(hamster, 0.42, Vector3(0, -0.2, 0), Color(1.0, 0.7, 0.35), 0.9)
-		boulder(hamster, 0.22, Vector3(0, 0.3, 0.3), Color(1.0, 0.82, 0.55), 0.95)
-		for ear: float in [-0.14, 0.14]:
-			boulder(hamster, 0.07, Vector3(ear, 0.55, 0.3), Color(1.0, 0.55, 0.6), 1.0)
-		root.set_meta("bobber", hamster)
+		# Dec 5 (Part D1): the runner was two boulders with ears (a ball). The wheel only marks the place now: the floor of the drum,
+		# under the axle. `GainlandsBuilder` stands one of the area's own enemies there as a painted sprite (the Quota Spotter, the
+		# Sprinting Energy Sprite) and runs it on the spot.
+		var spot: Node3D = Node3D.new()
+		spot.name = "RunnerSpot"
+		spot.position = Vector3(0.0, axle_height - drum_inner_radius(radius), 0.0)
+		root.add_child(spot)
+		root.set_meta("runner_spot", spot)
 	return root
+
+
+## The room inside a wheel of this outer radius: from the axle to the walking face of the slats.
+static func drum_inner_radius(radius: float) -> float:
+	return radius - 0.24
 
 
 ## A thick copper pipe segment between two points (for the energy lines).

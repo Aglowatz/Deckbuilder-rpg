@@ -670,6 +670,12 @@ func _puzzle_details() -> Control:
 	column.add_child(intro)
 	if result.has("deck_puzzle"):
 		column.add_child(_puzzle_outcome(result["deck_puzzle"] as Dictionary))
+	# Dec 5 (Part A6): a table won before its prize had a piece of equipment in it pays that piece now
+	var late: PackedStringArray = Session.deck_puzzle_late_prizes()
+	if not late.is_empty():
+		var owed: Label = DraftKit.text("A new prize for a table you had already won: %s. It is with your equipment." % ", ".join(late), 21, GlassTheme.GOOD)
+		owed.name = "LatePrize"
+		column.add_child(owed)
 	for id: String in DeckPuzzles.ids():
 		column.add_child(_puzzle_row(id))
 	return strip
@@ -727,6 +733,10 @@ func _puzzle_prize_words(reward: Dictionary, won: bool) -> String:
 	if won:
 		return "Prize collected"
 	var parts: PackedStringArray = []
+	# Dec 5 (Part A6): a table may pay a piece of equipment (the Tea Garden: the Snapback Sneakers); it is named first
+	var piece: EquipmentData = Session.content.equipment_piece(str(reward.get("equipment", ""))) if Session.content != null and reward.has("equipment") else null
+	if piece != null:
+		parts.append("%s (%s)" % [piece.source_name, EquipmentData.slot_name(piece.slot)])
 	if reward.has("gold"):
 		parts.append("%d gold" % int(reward["gold"]))
 	if reward.has("xp"):

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://core/data/modifier.gd" id="1_2w1ea"]
+[ext_resource type="Script" path="res://core/data/card_data.gd" id="2_31vai"]
+[ext_resource type="Script" path="res://core/data/equipment_data.gd" id="3_h70mn"]
+
+[sub_resource type="Resource" id="Resource_nv7n8"]
+script = ExtResource("1_2w1ea")
+kind = 8
+value = 1
+
+[sub_resource type="Resource" id="Resource_owokc"]
+script = ExtResource("1_2w1ea")
+kind = 73
+value = -1
+
+[resource]
+script = ExtResource("3_h70mn")
+id = "tripwire_treads"
+slot = 3
+description = "You can have one more trap set at a time. The first trap you set each duel costs 1 less."
+flavor_text = "Step where I step. No, not there. THERE. ...Never mind, I'll reset it."
+rarity = 1
+tier = 2
+source = "Granny Gristle's Compost Grange (the Verdant Dump)"
+source_name = "Tripwire Treads"
+modifiers = Array[ExtResource("1_2w1ea")]([SubResource("Resource_nv7n8"), SubResource("Resource_owokc")])

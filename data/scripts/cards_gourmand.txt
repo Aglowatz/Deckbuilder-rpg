@@ -48,8 +48,8 @@ sot => create(ingredient)
 == G-16 @5f2f768a48c5  # Dinner Is Served
 trap(attacks:opp:atk<=3) => plate(trig)
 
-== G-17 @0d038e1b9a07  # Sent Back to the Kitchen
-trap(attacks:opp) => send_back(trig)
+== G-17 @265b65b497d2  # Sent Back to the Kitchen
+trap(attacks:opp) => send_back(trig); create(ingredient)
 
 == G-18 @23ef72704ada  # Rolling Pin
 attach
@@ -71,8 +71,8 @@ enter t=unit => set(n,def(t)); destroy(t); create(ingredient,$n)
 kw sucker_punch
 block => create(ingredient)
 
-== G-24 @16150600a837  # Health Code Violation
-trap(unit_enters:opp) => send_back(trig); create(ingredient)
+== G-24 @c76889a511c8  # Health Code Violation
+trap(unit_enters:opp) => send_back(trig); create(ingredient,2)
 
 == G-25 @99f834bf2fca  # Stock The Pantry
 play => create(ingredient,3)

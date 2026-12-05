@@ -12,9 +12,9 @@ color = 3
 generic_cost = 1
 colored_pips = Array[int]([3])
 defense = 0
-rules_text = "When an opposing unit attacks, the unit you control with the highest attack brawls it."
+rules_text = "When an opposing unit attacks, the unit you control with the highest attack gets +1/+1 until the end of the enemy's turn, then brawls it."
 flavor_text = "This is OUR dumpster."
 paths_all = Array[int]([3])
-script_text = "trap(attacks:opp) => brawl(top_atk(unit.mine),trig)"
-rules_hash = "8534eb759bb5"
+script_text = "trap(attacks:opp) => pump(top_atk(unit.mine),1,1,eot); brawl(top_atk(unit.mine),trig)"
+rules_hash = "d38bd10bcfc3"
 image_description = "A gang of rats, goats, and a possum squaring off against a lone intruder in front of a glowing dumpster, sleeves rolled up and ready to brawl."

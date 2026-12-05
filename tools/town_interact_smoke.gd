@@ -168,7 +168,9 @@ func _check_item_vendor() -> void:
 		if tile != null:
 			await driver.click(driver.center_of_control(tile))
 		await driver.seconds(0.2)
-		await driver.click_button("Buy")
+		# Dec 5 (Part F): the "how many?" picker (Dec 4), one by default, in place of the old yes/no "Buy"
+		_check(vendor_screen.quantity_picker != null, "clicking an item asks how many")
+		await driver.click_button("Confirm")
 		await driver.seconds(0.3)
 		_check(Session.gold < gold_before, "buying an item spends gold")
 		_check(Session.profile.owns_item(item), "the bought item is actually in the inventory")

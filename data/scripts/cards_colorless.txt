@@ -44,14 +44,14 @@ play => draw(2)
 == C-15 @b3138549e937  # Desperate Measures
 play t=unit.atk>=4 => destroy(t)
 
-== C-16 @7d28ea86d202  # Tripwire
-trap(attacks:opp) => pump(trig,-2,0,eot)
+== C-16 @a69edce4dbb4  # Tripwire
+trap(attacks:opp) => pump(trig,-3,0,eot)
 
 == C-17 @cd538d7006ea  # Ambush Party
 trap(attacks:opp) => create(T-16,2)
 
-== C-18 @249fdbad2058  # Emergency Rations
-trap(hp_drops:mine:le=5) => gain(me,4)
+== C-18 @5eab13c32e27  # Emergency Rations
+trap(hp_drops:mine:le=5) => gain(me,5)
 
 == C-19 @a323ee451164  # Village Well
 sot => gain(me,1)
@@ -99,8 +99,8 @@ act | destroy_self => search(infra,1,field)
 == C-32 @51436caeb23d  # Mirrored Hall
 trap(attacks:opp) => copy_token(trig)
 
-== C-33 @65bb8f8d40fd  # Unstable Rift
-sot => damage(rand(unit),2)
+== C-33 @67bb5c9891fb  # Unstable Rift
+sot => damage(rand(unit),4)
 
 == C-34 @a5ba256d3c63  # The Harmony Engine
 enter => create(iron); create(redtape); create(ingredient); create(garbage)

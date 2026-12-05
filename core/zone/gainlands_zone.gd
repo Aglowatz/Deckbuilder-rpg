@@ -110,7 +110,7 @@ static func build_def() -> ZoneDef:
 		{"id": "minigame", "npc_id": "NPC-THUNDERABS", "model": "Rogue", "anchor": "minigame", "yaw": 180.0, "tint": Color(1.0, 0.45, 0.85), "scale": 1.1},
 		# Fixes Oct 25, Part 2: a Beefcake gym attendant at the hall's entrance with passing lines (story key `ambient.gym_attendant`, `.freed` once free)
 		{"id": "gym_attendant", "sprite": "GYM_ATTENDANT", "model": "Barbarian", "anchor": "gym_attendant", "yaw": 330.0, "tint": Color(1.0, 0.82, 0.72), "scale": 1.45, "anim": "Cheer", "lines": "ambient.gym_attendant"},
-		{"id": "gary", "sprite": "GARY", "model": "Barbarian", "anchor": "spot_me", "yaw": 200.0, "tint": Color(0.9, 1.0, 0.8), "scale": 1.4, "anim": "Lie_Idle"},
+		{"id": "gary", "sprite": "GARY", "model": "Barbarian", "anchor": "spot_me", "yaw": 200.0, "tint": Color(0.9, 1.0, 0.8), "scale": 1.4, "anim": "Lie_Idle", "still": true},  # Dec 5: stuck under his barbell, on his bench: he never turns
 	]
 	def.spots = [
 		_spot("brenda", "Old Man Mountain, Hermit of the Swole Station", "brenda", Vector3(0, 0, 1.5), 2.0, "Talk", "quest_npc", {"npc": "brenda", "npc_id": "NPC-MOUNTAIN", "npc_name": NPC_BRENDA, "speaker": "Old Man Mountain"}),

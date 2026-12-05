@@ -10,9 +10,9 @@ display_name = "Unstable Rift"
 type = 4
 generic_cost = 3
 defense = 0
-rules_text = "At the start of your turn, deal 2 damage to a random unit."
+rules_text = "At the start of your turn, deal 4 damage to a random unit."
 rarity = 2
 flavor_text = "The kingdom is coming apart at the seams. Literally."
-script_text = "sot => damage(rand(unit),2)"
-rules_hash = "65bb8f8d40fd"
+script_text = "sot => damage(rand(unit),4)"
+rules_hash = "67bb5c9891fb"
 image_description = "A jagged glowing tear in reality floating over a ruined street, crackling with chaotic magic and pulling debris into it."

@@ -9,12 +9,12 @@ id = "R-16"
 display_name = "Recycling Day"
 type = 3
 color = 3
-generic_cost = 2
+generic_cost = 1
 colored_pips = Array[int]([3])
 defense = 0
-rules_text = "When your opponent plays a Tool or Wonder, destroy it and create a Garbage."
+rules_text = "When your opponent plays a Tool or Wonder, destroy it and create two Garbage."
 flavor_text = "If it's not nailed down, it's recyclable. If it is, so are the nails."
 paths_all = Array[int]([3])
-script_text = "trap(plays:opp:tool|wonder) => destroy(trig); create(garbage)"
-rules_hash = "092f8035b952"
+script_text = "trap(plays:opp:tool|wonder) => destroy(trig); create(garbage,2)"
+rules_hash = "5cef1c158680"
 image_description = "A swarm of animals carrying off a fancy golden gadget piece by piece into color-coded bins while a druid conducts them like an orchestra."

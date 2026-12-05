@@ -743,7 +743,13 @@ func _make_npc(entry: Dictionary, pos: Vector3, anim_name: String) -> Node3D:
 			_strollers.append(stroller)
 			return stroller
 		var actor: SpriteActor = NpcSprites.make_actor(character, entry.get("sprite_tint", Color.WHITE) as Color)
+		# Dec 5 (Part D2): a "still" entry is drawn stuck to something (Gary on his bench, under his barbell): it shows its one front
+		# drawing whatever happens. It does not turn to the hero who walks up or talks to it, and it does not change drawing as the
+		# camera moves round it.
+		actor.still = bool(entry.get("still", false))
 		ModelKit.place(self, actor, pos, float(entry["yaw"]), TownPlayer.MODEL_SCALE)
+		if actor.still:
+			return actor
 		if npc_hp == null:
 			npc_hp = NpcHp.new()
 			npc_hp.target = player
@@ -1974,7 +1980,8 @@ func _face_npc(id: String) -> void:
 		player.face((npc as SpriteStroller).world_position())
 	elif npc != null:
 		var offset: Vector3 = player.position - npc.position
-		npc.rotation.y = atan2(offset.x, offset.z)
+		if not (npc is SpriteActor and (npc as SpriteActor).still):  # Dec 5 (Part D2): a figure stuck in place does not turn to the hero
+			npc.rotation.y = atan2(offset.x, offset.z)
 		player.face(npc.position)
 
 

@@ -28,6 +28,15 @@ var _screens: Array[MeshInstance3D] = []
 var _clouds: Array[Node3D] = []
 var _pulses: Array[Dictionary] = []
 var _hamsters: Array[Node3D] = []
+## Dec 5 (Part D1): the painted enemies running in the wheel works' two side wheels: [actor, its feet's height, true when it hops].
+var wheel_runners: Array[Array] = []
+## Which of the area's roaming enemies runs in which wheel (the wheel's variant): the jacked mountain goat (the Quota Spotter,
+## who has walk frames and runs) and the hamster (the Sprinting Energy Sprite, drawn standing only: it hops along).
+const WHEEL_RUNNERS: Dictionary = {1: "FOE_QUOTA_SPOTTER", 2: "FOE_SPRINTING_ENERGY_SPRITE"}
+## A runner is this tall as a share of the room inside its wheel (the drum's inner diameter).
+const WHEEL_RUNNER_FILL: float = 0.44
+## Walk cycles per second of a runner in a wheel turning at the idle speed (0.45); it runs faster with the wheel.
+const WHEEL_RUNNER_CYCLES: float = 1.5
 var _time: float = 0.0
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
@@ -904,8 +913,6 @@ func _place_feature(prop: GainlandsLayout.Prop, pos: Vector3) -> void:
 			spinner.set_meta("phase", float(prop.variant) * 1.3)
 			spinner.set_meta("direction", -1.0 if prop.variant == 1 else 1.0)
 			_spinners.append(spinner)
-			if node.has_meta("bobber"):
-				_hamsters.append(node.get_meta("bobber") as Node3D)
 		"bench_press":
 			node = GainlandsProps.bench_press()
 		"log_rack":
@@ -958,8 +965,36 @@ func _place_feature(prop: GainlandsLayout.Prop, pos: Vector3) -> void:
 		node.scale = Vector3.ONE * kind_scale
 	elif prop.kind == "wheel":
 		node.scale = Vector3.ONE * kind_scale
+		_add_wheel_runner(node, prop.variant)
 	else:
 		node.scale = Vector3.ONE * (kind_scale if kind_scale != 1.0 else 1.0)
+
+
+## Dec 5 (Part D1): stands the wheel's runner on the floor of its drum: a painted sprite of one of the Gainlands' own enemies,
+## sized to the wheel, facing the way the wheel's floor comes from (so it runs against the turn, as in any hamster wheel).
+func _add_wheel_runner(wheel: Node3D, variant: int) -> void:
+	var character: String = str(WHEEL_RUNNERS.get(variant, ""))
+	if not wheel.has_meta("runner_spot") or character.is_empty() or not SpriteLibrary.has_character(character):
+		return
+	var spot: Node3D = wheel.get_meta("runner_spot") as Node3D
+	var spinner: Node3D = wheel.get_meta("spinner") as Node3D
+	var actor: SpriteActor = NpcSprites.make_actor(character)
+	actor.name = "WheelRunner%d" % variant
+	actor.position = wheel.transform * spot.position
+	# a wheel turning with direction +1 carries its floor towards +x: the runner faces -x
+	var heading: Vector3 = wheel.transform.basis.orthonormalized() * Vector3(-float(spinner.get_meta("direction", 1.0)), 0.0, 0.0)
+	actor.rotation.y = atan2(heading.x, heading.z)
+	var room: float = 2.0 * GainlandsProps.drum_inner_radius(float(wheel.get_meta("radius", 4.2))) * wheel.scale.x
+	var natural: float = wheel_runner_natural_height(character)
+	actor.scale = Vector3.ONE * actor.natural_scale * (room * WHEEL_RUNNER_FILL / maxf(natural, 0.01))
+	root.add_child(actor)
+	var hops: bool = (SpriteLibrary.info(character).get("walk_dirs", []) as Array).is_empty()
+	wheel_runners.append([actor, actor.position.y, hops])
+
+
+## How tall the painted character stands at its natural size (metres).
+static func wheel_runner_natural_height(character: String) -> float:
+	return NpcSprites.rel_height(character, float(SpriteLibrary.info(character).get("rel_height", 1.0))) * WorldSprite.PLAYER_HEIGHT
 
 
 # ---- Lifting yards and power lines (Part D) -------------------------------------------------------------
@@ -1144,6 +1179,17 @@ func animate(delta: float) -> void:
 		spinner.rotation.z += wheel_speed * direction * delta
 	for hamster: Node3D in _hamsters:
 		hamster.position.y = 0.9 + absf(sin(_time * 9.0)) * 0.12
+	# Dec 5 (Part D1): the wheels' runners keep pace with the wheel: a runner with walk frames runs on the spot, one without hops along
+	var pace: float = wheel_speed / 0.45
+	for entry: Array in wheel_runners:
+		var runner: SpriteActor = entry[0] as SpriteActor
+		if runner == null or not is_instance_valid(runner) or runner.sprite == null:
+			continue
+		runner.sprite.footsteps = false
+		if bool(entry[2]):
+			runner.position.y = float(entry[1]) + absf(sin(_time * 4.5 * sqrt(pace))) * 0.16 * runner.scale.y / maxf(runner.natural_scale, 0.01)
+		else:
+			runner.sprite.run_cycles = clampf(WHEEL_RUNNER_CYCLES * sqrt(pace), 1.0, 4.0)
 	for fan: Node3D in _fans:
 		fan.rotate_object_local(Vector3.FORWARD, 0.7 * delta)
 	for bobber: Node3D in _bobbers:

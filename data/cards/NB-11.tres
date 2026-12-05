@@ -10,7 +10,6 @@ display_name = "Death Grip"
 type = 3
 color = 1
 color2 = 4
-generic_cost = 1
 colored_pips = Array[int]([4, 1])
 defense = 0
 rules_text = "When a unit you control dies, your opponent loses HP equal to its attack."

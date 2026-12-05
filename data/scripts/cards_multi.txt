@@ -1,7 +1,7 @@
 # Card scripts: three- and four-Path sections (GRB, GRN, GBN, NBR, 4 Color).
 
-== GRB-01 @c37387c2aa20  # Greased Pig
-trap(attacks:opp) => pump(trig,-3,0,eot); create(ingredient); create(garbage); create(iron)
+== GRB-01 @e489342c98d0  # Greased Pig
+trap(attacks:opp) => pump(trig,-4,0,eot); create(ingredient); create(garbage); create(iron)
 
 == GRB-02 @816b062362a7  # Blue Ribbon
 attach
@@ -33,8 +33,8 @@ when(resource_used:mine) => pump(self,1,1,eot)
 == GRN-01 @9a35ce0e8d49  # Mushroom Ring
 when(unit_dies:mine) => create(garbage); create(ingredient); gain(me,1)
 
-== GRN-02 @d1f21acd8865  # Death Cap
-trap(unit_enters:opp) => pump(trig,-2,-2,perm)
+== GRN-02 @0462a63ba3c1  # Death Cap
+trap(unit_enters:opp) => pump(trig,-4,-4,perm)
 
 == GRN-03 @29c7d1f46997  # Circle of Life Insurance
 playcost | destroy(unit.mine)
@@ -46,8 +46,8 @@ when(unit_dies:any:other) => create(T-22)
 == GRN-05 @251de866343f  # The Great Compost Cycle
 eot => bury(me,1); if(ge($buried_units,1),{create(garbage); create(ingredient); create(redtape)})
 
-== GRN-06 @aee0b1a98285  # Recycled Remains
-trap(unit_dies:mine) => delay_start_next_turn({reinstate(trig)}); create(ingredient)
+== GRN-06 @eb7024a7cce3  # Recycled Remains
+trap(unit_dies:mine) => delay_start_next_turn({reinstate(trig); buff(trig,2)}); create(ingredient)
 
 == GRN-07 @203f4995f02f  # Rot and Rebirth
 play => destroy(all(unit)); reinstate_destroyed(2)

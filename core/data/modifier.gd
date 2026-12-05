@@ -214,6 +214,12 @@ enum Kind {
 	## creates as it enters (one more Iron from a Powerhouse...). Once per duel; an Infrastructure that creates nothing gives nothing.
 	## See `GameState.play_infrastructure`. Added last so saved kinds keep their numbers.
 	FIRST_INFRASTRUCTURE_EXTRA_RESOURCE,
+	## Dec 5 (Part A6, the Tripwire Treads): value = change to the generic cost of the FIRST Trap the owner sets in a duel (min cost
+	## 0). Once per duel (`PlayerState.traps_set_this_duel`). Added last so saved kinds keep their numbers.
+	FIRST_TRAP_COST_CHANGE,
+	## Dec 5 (Part A6, the Snapback Sneakers): `effect` resolves for the owner every time one of THEIR set traps springs (as it
+	## is turned face up, before its own effect). A trap that is destroyed or discarded unsprung does not count. Added last.
+	ON_TRAP_SPRUNG_EFFECT,
 }
 
 ## `color` value meaning "matches every card".

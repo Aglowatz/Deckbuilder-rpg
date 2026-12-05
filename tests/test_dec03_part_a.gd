@@ -55,7 +55,7 @@ func test_a_trap_that_watches_my_own_units_still_springs_on_my_own_turn() -> voi
 
 
 func test_emergency_rations_and_back_from_the_heap_still_save_from_a_lethal_hit() -> void:
-	assert_eq(_run("C-18", {"setup": ["hp me 3"], "do": ["play", "endturn", "hit me 5", "= notover", "= hp me 2"]}), [] as Array[String], "Emergency Rations at 3 HP against 5 damage")
+	assert_eq(_run("C-18", {"setup": ["hp me 3"], "do": ["play", "endturn", "hit me 5", "= notover", "= hp me 3"]}), [] as Array[String], "Emergency Rations at 3 HP against 5 damage (it gains 5 since Dec 5)")
 	assert_eq(_run("R-32", {"setup": ["hp me 3"], "do": ["play", "endturn", "hit me 5", "= notover", "= hp me 3"]}), [] as Array[String], "Back From the Heap at 3 HP against 5 damage")
 
 
@@ -108,9 +108,9 @@ func test_final_meal_request_takes_any_token_and_no_resource() -> void:
 func test_littering_citation_hears_tokens_and_not_resources() -> void:
 	assert_eq(_run("NR-07", {"do": ["play", "endturn", "oppplay infra N", "= res opp redtape +1", "= hp opp +0", "= intrap SELF"]}), [] as Array[String],
 		"an Infrastructure's Red Tape is not a token")
-	assert_eq(_run("NR-07", {"do": ["play", "endturn", "oppplay card N-17 XU2", "= res opp contract +1", "= hp opp -1", "= res me garbage +1", "= self refuse me"]}),
+	assert_eq(_run("NR-07", {"do": ["play", "endturn", "oppplay card N-17 XU2", "= res opp contract +1", "= hp opp -3", "= res me garbage +2", "= self refuse me"]}),
 		[] as Array[String], "a Contract is")
-	assert_eq(_run("NR-07", {"do": ["play", "endturn", "oppplay card C-22 as OC", "= hp opp -1", "= self refuse me"]}), [] as Array[String], "a unit token is")
+	assert_eq(_run("NR-07", {"do": ["play", "endturn", "oppplay card C-22 as OC", "= hp opp -3", "= self refuse me"]}), [] as Array[String], "a unit token is (3 HP and two Garbage since Dec 5)")
 
 
 func test_something_out_of_nothing_copies_tokens_and_not_resources() -> void:

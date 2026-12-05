@@ -12,10 +12,10 @@ color = 3
 generic_cost = 1
 colored_pips = Array[int]([3])
 defense = 0
-rules_text = "When a unit you control dies, return it to your hand and create a Garbage."
+rules_text = "When a unit you control dies, return it to your hand and create two Garbage."
 rarity = 1
 flavor_text = "Pre-owned. Pre-loved. Pre-deceased."
 paths_all = Array[int]([3])
-script_text = "trap(unit_dies:mine) => to_hand(trig); create(garbage)"
-rules_hash = "b6d06f703fef"
+script_text = "trap(unit_dies:mine) => to_hand(trig); create(garbage,2)"
+rules_hash = "07f6e0c9cf9e"
 image_description = "The glowing spirit of a fallen rat being gently scooped from a compost heap by hands made of vines, a patched thrift-shop cloak draped over it."

@@ -20,6 +20,13 @@ var hold_talk: bool = false
 var turn_rate_degrees: float = 3000.0
 ## Colour multiplier of this copy (a crowd of identical citizens each wear a slightly different coat).
 var tint: Color = Color.WHITE
+## Dec 5 (Part D2): a figure drawn stuck to something (Gary on his bench): it always shows `STILL_FRAME`, never mirrored. Turning
+## this node, the camera moving round it and a conversation change nothing about its drawing.
+var still: bool = false
+const STILL_FRAME: String = "FRONT_IDLE"
+
+
+var _was_still: bool = false
 
 
 func _ready() -> void:
@@ -67,8 +74,14 @@ func step(delta: float) -> void:
 	var relative: float = 1.0 / maxf(natural_scale, 0.0001)
 	sprite.set_body_scale(Vector2(absf(s.x) * relative, absf(s.y) * relative))
 	sprite.roll_radians = rotation.x + rotation.z
-	sprite.talking = talking or hold_talk
-	sprite.look_toward(Vector3(sin(rotation.y), 0.0, cos(rotation.y)))
+	sprite.talking = (talking or hold_talk) and not still
+	if still:
+		sprite.forced_key = STILL_FRAME
+	elif _was_still:
+		sprite.forced_key = ""
+	_was_still = still
+	if not still:
+		sprite.look_toward(Vector3(sin(rotation.y), 0.0, cos(rotation.y)))
 	sprite.follow_parent(delta)
 	if absf(s.y) > 0.0001:
 		sprite.position.y /= s.y  # the walking bob is in world metres, the parent scales its children

@@ -12,10 +12,10 @@ color = 2
 color2 = 3
 colored_pips = Array[int]([2, 3])
 defense = 0
-rules_text = "When a unit you control dies, create a Garbage and an Ingredient."
+rules_text = "When a unit you control dies, create two Garbage and two Ingredients."
 rarity = 1
 flavor_text = "Waste not."
 paths_all = Array[int]([2, 3])
-script_text = "trap(unit_dies:mine) => create(garbage); create(ingredient)"
-rules_hash = "c8f904fb6459"
+script_text = "trap(unit_dies:mine) => create(garbage,2); create(ingredient,2)"
+rules_hash = "0b5c9c1935db"
 image_description = "A cozy container of leftovers glowing on a windowsill, a raccoon and a chef both reaching for it at the same time."

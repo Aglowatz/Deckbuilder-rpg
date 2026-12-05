@@ -13,10 +13,10 @@ color2 = 3
 generic_cost = 3
 colored_pips = Array[int]([1, 3])
 defense = 0
-rules_text = "When an opposing unit attacks, deal 4 damage to each attacking unit."
+rules_text = "When an opposing unit attacks, deal 6 damage to each attacking unit."
 rarity = 2
 flavor_text = "The mountain was load-bearing."
 paths_all = Array[int]([1, 3])
-script_text = "trap(attacks:opp) => damage(all(unit.attacking),4)"
-rules_hash = "3a3fee9c0e56"
+script_text = "trap(attacks:opp) => damage(all(unit.attacking),6)"
+rules_hash = "57934ef444cd"
 image_description = "A towering junk mountain collapsing onto a line of attackers as a Beefcake who just pulled out the bottom piece looks guilty."

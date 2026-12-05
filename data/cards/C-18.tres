@@ -10,8 +10,8 @@ display_name = "Emergency Rations"
 type = 3
 generic_cost = 1
 defense = 0
-rules_text = "When your HP drops to 5 or less, gain 4 HP."
+rules_text = "When your HP drops to 5 or less, gain 5 HP."
 flavor_text = "Hardtack: technically food. Technically."
-script_text = "trap(hp_drops:mine:le=5) => gain(me,4)"
-rules_hash = "249fdbad2058"
+script_text = "trap(hp_drops:mine:le=5) => gain(me,5)"
+rules_hash = "5eab13c32e27"
 image_description = "A battered adventurer cracking open a rock-hard ration biscuit with a hammer, a glowing aura of relief around them."

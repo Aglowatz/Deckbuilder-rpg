@@ -196,6 +196,11 @@ const SLOT_IDS: Dictionary = {
 static func equipment_id(piece: EquipmentData) -> String:
 	if EQUIPMENT_IDS.has(piece.id):
 		return str(EQUIPMENT_IDS[piece.id])
+	# Dec 5 (Part A6): the newer pieces' icons are named ICON-EQ-<NAME> (the art lists since Batch 15). One that has been imported
+	# is used with no change here; until then the stand-in of PLACEHOLDER_GEAR shows.
+	var newer: String = EQ_PREFIX + id_slug(piece.id)
+	if has(newer):
+		return newer
 	var own: String = gear_icon_id(piece.id)
 	if has(own):
 		return own
@@ -206,6 +211,7 @@ static func equipment_id(piece: EquipmentData) -> String:
 
 
 const GEAR_PREFIX: String = "ICON-GEAR-"
+const EQ_PREFIX: String = "ICON-EQ-"
 const ITEM_PREFIX: String = "ICON-ITEM-"
 const COSMETIC_PREFIX: String = "ICON-COS-"
 
@@ -291,6 +297,8 @@ const PLACEHOLDER_GEAR: Dictionary = {
 	"paper_plane_cape": "ICON-GEAR-SOLIDPLATE", "mystery_stain_bib": "ICON-GEAR-THORNEDLOINCLOTH", "velvet_rope": "ICON-GEAR-CHEATERSDICE",
 	"sucker_punch_mitts": "ICON-GEAR-WICKEDDAGGER", "dog_eared_bookmark": "ICON-GEAR-EXTRAPOCKET", "participation_trophy": "ICON-GEAR-CHEATERSDICE",
 	"gotta_go_galoshes": "ICON-GEAR-HOVERBOOTS",
+	# Dec 5 (Part A6): the two trap boots wear stand-ins until Batch 23's ICON-EQ-TRIPWIRETREADS and ICON-EQ-SNAPBACKSNEAKERS arrive
+	"tripwire_treads": "ICON-GEAR-TRAVELERSBOOTS", "snapback_sneakers": "ICON-EQ-MATCHING-PAIR",
 }
 
 

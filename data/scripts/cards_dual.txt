@@ -14,11 +14,11 @@ aura(unit.mine.golem) => kw(swat)
 == GR-04 @64bfd6700c42  # Food Fight
 trap(attacks:opp) => create(T-17)
 
-== GR-05 @d767101ee640  # Expired Goods
-trap(plays:opp:wonder) => destroy(trig); create(ingredient,2)
+== GR-05 @31da0075f289  # Expired Goods
+trap(plays:opp:tool|wonder) => destroy(trig); create(ingredient,2)
 
-== GR-06 @c8f904fb6459  # Leftovers
-trap(unit_dies:mine) => create(garbage); create(ingredient)
+== GR-06 @0b5c9c1935db  # Leftovers
+trap(unit_dies:mine) => create(garbage,2); create(ingredient,2)
 
 == GR-07 @efaf5711bc02  # Community Garden
 sot => choose({create(garbage)},{create(ingredient)})
@@ -44,8 +44,8 @@ when(resource_created:mine:garbage) => create(ingredient)
 == GR-13 @44b1458c0677  # The Verdant Vines
 sot => may({use(garbage)}); ifdid({create(ingredient,2)})
 
-== GR-14 @1036073a183c  # Today's Special
-trap(attacks:opp) => plate(trig); create(garbage)
+== GR-14 @7edfe7fdde68  # Today's Special
+trap(attacks:opp) => plate(trig); create(garbage); create(ingredient)
 
 == GR-15 @6cd769483f70  # Giant Heirloom Pumpkin
 kw swat
@@ -68,8 +68,8 @@ when(token_dies:mine) => create(ingredient)
 == GN-04 @c981432a509d  # Ghost Pepper
 act t=unit | destroy_self => pump(t,2,0,eot); kw_grant(t,flying,eot)
 
-== GN-05 @26c1c07dc8f1  # Dead on Arrival
-trap(unit_enters:opp:def<=2) => destroy(trig); create(ingredient)
+== GN-05 @8e9fcb4f0ddb  # Dead on Arrival
+trap(unit_enters:opp:def<=4) => destroy(trig); create(ingredient)
 
 == GN-06 @ed293a0a7810  # Soul Food Kitchen
 when(unit_dies:mine) => create(ingredient)
@@ -120,8 +120,8 @@ act once | use(ingredient) => buff(self,1)
 kw bulldoze
 when(resource_used:mine:ingredient) => pump(self,1,1,eot)
 
-== GB-04 @70223751cfad  # Carb Load
-trap(attacks:opp) => pump(all(unit.mine),1,2,eot); create(ingredient)
+== GB-04 @524b93b4d81a  # Carb Load
+trap(attacks:opp) => pump(all(unit.mine),2,2,eot); create(ingredient)
 
 == GB-05 @cbf4aada06c4  # Meal Prep
 sot => create(ingredient)
@@ -183,14 +183,14 @@ act | use(garbage,2) => create(redtape)
 attach
 host => kw(toxic,swat)
 
-== NR-06 @a5df31aa602f  # Rat Swarm
-trap(attacks:opp) => create(T-02,3)
+== NR-06 @3d3e4af39f0e  # Rat Swarm
+trap(attacks:opp) => create(T-02,4)
 
-== NR-07 @ed2ac7a9b351  # Littering Citation
-trap(creates_token:opp) => lose(opp,1); create(garbage)
+== NR-07 @a815ae41e3ce  # Littering Citation
+trap(creates_token:opp) => lose(opp,3); create(garbage,2)
 
-== NR-08 @464c413c362a  # Ghostly Garbage
-trap(unit_dies:opp) => create(T-02); create(garbage)
+== NR-08 @7697a5eaafcd  # Ghostly Garbage
+trap(unit_dies:opp) => create(T-02,2); create(garbage)
 
 == NR-09 @2e841d65cb2f  # Plague of Rats
 play => create(T-02,min(count(refuse.unit.mine),5))
@@ -281,8 +281,8 @@ sot => create(iron); create(redtape)
 when(resource_used:mine:iron) => create(redtape)
 when(resource_used:mine:redtape) => create(iron)
 
-== BR-01 @efb5c200474a  # Gym Rat
-act | exhaust, use(garbage) => create(iron)
+== BR-01 @6afa76b70760  # Gym Rat
+act | exhaust, eat => create(iron)
 
 == BR-02 @04faa04f096d  # Scrap Metal Lifter
 kw hustle
@@ -304,14 +304,14 @@ attach
 host => stat(1,1); kw(bulldoze)
 when(attached_dmg_opp) => create(garbage)
 
-== BR-07 @fbd2a061f742  # Wrestling Ring Ambush
-trap(attacks:opp) => pump(top_atk(unit.mine),2,0,eot); brawl(top_atk(unit.mine),trig)
+== BR-07 @4444d996d8e4  # Wrestling Ring Ambush
+trap(attacks:opp) => pump(top_atk(unit.mine),3,3,eot); brawl(top_atk(unit.mine),trig)
 
-== BR-08 @f4744073c013  # Swole Revenge
-trap(unit_dies:mine) t=unit.mine => buff(t,2)
+== BR-08 @3156474f70a9  # Swole Revenge
+trap(unit_dies:mine) t=unit.mine => buff(t,3)
 
-== BR-09 @56f1a924a6f0  # Trash Can Lid Slam
-trap(unit_enters:opp) => damage(trig,3)
+== BR-09 @71de45d2366c  # Trash Can Lid Slam
+trap(unit_enters:opp) => damage(trig,6)
 
 == BR-10 @7c9e98744958  # The Junkyard Gym
 when(resource_created:mine:garbage) t=unit.mine => buff(t,1)
@@ -331,8 +331,8 @@ attach
 host => stat(2,2)
 act t=unit once | use(garbage,2) => brawl(host,t)
 
-== BR-15 @3a3fee9c0e56  # Trash Avalanche
-trap(attacks:opp) => damage(all(unit.attacking),4)
+== BR-15 @57934ef444cd  # Trash Avalanche
+trap(attacks:opp) => damage(all(unit.attacking),6)
 
 == BR-16 @42cf0e7b2131  # Tuskeroni, Junkyard Champion
 kw hustle

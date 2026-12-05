@@ -10,13 +10,12 @@ display_name = "Expired Goods"
 type = 3
 color = 2
 color2 = 3
-generic_cost = 1
 colored_pips = Array[int]([2, 3])
 defense = 0
-rules_text = "When your opponent plays a Wonder, destroy it and create two Ingredients."
+rules_text = "When your opponent plays a Tool or Wonder, destroy it and create two Ingredients."
 rarity = 1
 flavor_text = "Best before: yesterday."
 paths_all = Array[int]([2, 3])
-script_text = "trap(plays:opp:wonder) => destroy(trig); create(ingredient,2)"
-rules_hash = "d767101ee640"
+script_text = "trap(plays:opp:tool|wonder) => destroy(trig); create(ingredient,2)"
+rules_hash = "31da0075f289"
 image_description = "A fancy pastry shop slowly wilting and crumbling as moss and mold creep over it, a sad baker holding a moldy loaf."

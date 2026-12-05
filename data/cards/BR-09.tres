@@ -13,10 +13,10 @@ color2 = 3
 generic_cost = 2
 colored_pips = Array[int]([1, 3])
 defense = 0
-rules_text = "When an opposing unit enters, deal 3 damage to it."
+rules_text = "When an opposing unit enters, deal 6 damage to it."
 rarity = 1
 flavor_text = "Welcome to the neighborhood."
 paths_all = Array[int]([1, 3])
-script_text = "trap(unit_enters:opp) => damage(trig,3)"
-rules_hash = "56f1a924a6f0"
+script_text = "trap(unit_enters:opp) => damage(trig,6)"
+rules_hash = "71de45d2366c"
 image_description = "A trash can bursting open as a muscular raccoon swings its lid like a cymbal into a surprised newcomer."

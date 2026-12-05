@@ -665,6 +665,7 @@ static func step(run: Run, text: String) -> void:
 				wearer.modifiers.add_source(worn)
 				wearer.non_infrastructure_play_cap = wearer.modifiers.cap(Modifier.Kind.MAX_NON_INFRASTRUCTURE_PLAYS_PER_TURN)
 				wearer.item_uses_per_battle = maxi(1, 1 + wearer.modifiers.sum(Modifier.Kind.ITEM_USES_PER_BATTLE))
+				wearer.max_traps = maxi(0, GameState.MAX_TRAPS + wearer.modifiers.sum(Modifier.Kind.MAX_TRAPS))  # Dec 5: as add_player sets it
 		"mod":
 			# "mod me FIRST_CARD_COST_CHANGE -1": a rule on that player for the rest of the fight (an encounter's or an ally's)
 			if not Modifier.Kind.has(words[2]):

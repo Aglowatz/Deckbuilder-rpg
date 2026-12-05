@@ -12,10 +12,10 @@ color2 = 3
 colored_pips = Array[int]([1, 3])
 attack = 1
 defense = 2
-rules_text = "Exhaust, use a Garbage: create an Iron."
+rules_text = "Exhaust, eat garbage: create an Iron."
 rarity = 1
 flavor_text = "Never leaves the gym. Lives in the gym. Literally."
 paths_all = Array[int]([1, 3])
-script_text = "act | exhaust, use(garbage) => create(iron)"
-rules_hash = "efb5c200474a"
+script_text = "act | exhaust, eat => create(iron)"
+rules_hash = "6afa76b70760"
 image_description = "A buff little rat in a sweatband and tiny tank top lifting a bottle-cap barbell inside an old shoebox gym."

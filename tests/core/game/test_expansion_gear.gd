@@ -21,7 +21,7 @@ func _equipped(piece_id: String) -> GameState:
 
 func test_there_are_25_new_pieces_with_every_field_filled() -> void:
 	var ids: Array[String] = ExpansionGear.ids()
-	assert_eq(ids.size(), 26, "the 25 of Oct 16 plus the Hall Pass Slippers (Fable pass Nov 10, Part 5)")
+	assert_eq(ids.size(), 28, "the 25 of Oct 16, the Hall Pass Slippers (Fable pass Nov 10, Part 5) and the two trap boots (Dec 5)")
 	var existing: Dictionary = ProgressionContent.equipment()
 	var names: Dictionary = {}
 	for id: String in ids:

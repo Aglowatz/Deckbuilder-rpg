@@ -476,8 +476,9 @@ func _shop_item(vendor: ItemVendorScreen) -> void:
 	if tile != null:
 		await driver.click(driver.center_of_control(tile))
 	await driver.seconds(0.4)
-	_check(driver.find_button("Buy") != null, "buying an item asks for confirmation")
-	await driver.click_button("Buy")
+	# Dec 5 (Part F): Tilly's shop asks "how many?" since Dec 4 (QuantityAsk: 1 is the default), not the old yes/no "Buy"
+	_check(vendor.quantity_picker != null and driver.find_button("Confirm") != null, "buying an item asks how many")
+	await driver.click_button("Confirm")
 	await driver.seconds(0.4)
 	_check(Session.profile.owns_item(item), "the bought item joins the inventory")
 	_check(Session.gold < before_gold, "the price is paid in gold")

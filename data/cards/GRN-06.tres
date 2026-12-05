@@ -10,13 +10,13 @@ display_name = "Recycled Remains"
 type = 3
 color = 2
 color2 = 3
-generic_cost = 2
+generic_cost = 1
 colored_pips = Array[int]([2, 3, 4])
 defense = 0
-rules_text = "When a unit you control dies, Reinstate it at the start of your next turn and create an Ingredient."
+rules_text = "When a unit you control dies, Reinstate it at the start of your next turn with two buffs, and create an Ingredient."
 rarity = 2
 flavor_text = "Gently used. Freshly returned."
 paths_all = Array[int]([2, 3, 4])
-script_text = "trap(unit_dies:mine) => delay_start_next_turn({reinstate(trig)}); create(ingredient)"
-rules_hash = "aee0b1a98285"
+script_text = "trap(unit_dies:mine) => delay_start_next_turn({reinstate(trig); buff(trig,2)}); create(ingredient)"
+rules_hash = "eb7024a7cce3"
 image_description = "A compost bin glowing green as a recently fallen creature climbs back out, covered in leaves and holding a carrot."

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://core/data/modifier.gd" id="1_x0glm"]
+[ext_resource type="Script" path="res://core/data/effect_data.gd" id="2_b2f0p"]
+[ext_resource type="Script" path="res://core/data/card_data.gd" id="3_x6kkw"]
+[ext_resource type="Script" path="res://core/data/equipment_data.gd" id="4_ey1vt"]
+
+[sub_resource type="Resource" id="Resource_sx02i"]
+script = ExtResource("2_b2f0p")
+target = 1
+op = 2
+amount = 1
+
+[sub_resource type="Resource" id="Resource_u7mfi"]
+script = ExtResource("1_x0glm")
+kind = 74
+effect = SubResource("Resource_sx02i")
+
+[resource]
+script = ExtResource("4_ey1vt")
+id = "snapback_sneakers"
+slot = 3
+description = "Whenever one of your traps springs, draw a card."
+flavor_text = "Laced with the same elastic as the traps. They get as excited as you do."
+rarity = 1
+tier = 2
+source = "Octavia's Puzzle Tables: The Tea Garden Grows (first win)"
+source_name = "Snapback Sneakers"
+modifiers = Array[ExtResource("1_x0glm")]([SubResource("Resource_u7mfi")])

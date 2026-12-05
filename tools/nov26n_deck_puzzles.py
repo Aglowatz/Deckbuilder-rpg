@@ -47,7 +47,7 @@ P.append({
     "hint": "Every great oak was a sprout once, darling. The trick is to weed the garden before it learns to bite.",
     "lesson": "You weeded early. A garden that grows every turn is only frightening if you let it get to turn five.",
     "weakness": "the snowball: kill the sprouts while they are small (cheap removal, Toxic blockers, bounce: a token sent back is gone)",
-    "reward": {"gold": 150, "xp": 120, "pack": "general_1"},
+    "reward": {"gold": 150, "xp": 120, "pack": "general_1", "equipment": "snapback_sneakers"},  # Dec 5 (Part A6): the trap boots
     "rules": [
         NOTE("Madame Darjeeling"),
         {"kind": "start_of_turn_buff", "atk": 2, "def": 2, "name": "Steeping", "icon": "delapouite/coffee-cup",

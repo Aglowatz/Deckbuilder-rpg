@@ -12,9 +12,9 @@ color = 4
 generic_cost = 1
 colored_pips = Array[int]([4])
 defense = 0
-rules_text = "When your opponent plays a card that costs 4 or more, they lose 2 HP."
+rules_text = "When your opponent plays a card that costs 4 or more, they lose 3 HP and you create a Red Tape."
 flavor_text = "Payment was due yesterday. In the afterlife, it's always yesterday."
 paths_all = Array[int]([4])
-script_text = "trap(plays:opp:cost>=4) => lose(opp,2)"
-rules_hash = "2102315dacea"
+script_text = "trap(plays:opp:cost>=4) => lose(opp,3); create(redtape)"
+rules_hash = "ded95cffb36d"
 image_description = "A ghostly envelope bursting open in front of a shocked creature, a spectral bill unrolling to the floor with an enormous total."

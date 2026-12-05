@@ -34,11 +34,11 @@ attach
 host => stat(0,1); kw(nourish)
 when(attached_attacks) => destroy(pick(resource.opp)); destroy(pick(resource.opp))
 
-== N-11 @2102315dacea  # Late Fee
-trap(plays:opp:cost>=4) => lose(opp,2)
+== N-11 @ded95cffb36d  # Late Fee
+trap(plays:opp:cost>=4) => lose(opp,3); create(redtape)
 
-== N-12 @658dbb0dd461  # Invisible Ink
-trap(unit_enters:opp) => exhaust(trig); no_refresh(trig)
+== N-12 @df000c6274ce  # Invisible Ink
+trap(unit_enters:opp) => exhaust(trig); no_refresh(trig); create(redtape)
 
 == N-13 @9cf3149fcf33  # Waiting Room
 static => flag(opp_units_enter_exhausted)
@@ -118,8 +118,8 @@ play t=unit => destroy(t); create(redtape)
 == N-35 @bd057bf785db  # Pending Approval
 play => processing(1,{create(T-10,2); create(redtape)})
 
-== N-36 @69fa6a5d4b42  # Service Charge
-trap(plays:opp) ? played(opp)==2 => lose(opp,2); create(redtape)
+== N-36 @6120633ce976  # Service Charge
+trap(plays:opp) ? played(opp)==2 => lose(opp,3); create(redtape)
 
 == N-37 @ca11d55a42e7  # Compliance Review
 play t=unit => if(on_path(t,B),{destroy(t)},{pump(t,-2,0,next)})

@@ -75,7 +75,7 @@ func test_unstable_rift_and_banner() -> void:
 	assert_eq(game.get_attack(unit), 2, "the bonus goes when the Wonder leaves")
 	_field(game, 0, "C-33")
 	_until_turn_of(game, 0)
-	assert_eq(unit.damage, 2, "Unstable Rift deals 2 damage to a random unit")
+	assert_eq(unit.damage, 4, "Unstable Rift deals 4 damage to a random unit (Dec 5, the owner: it was 2)")
 
 
 func test_snack_bar_heals_once_per_turn() -> void:
@@ -120,7 +120,7 @@ func test_a_trap_is_set_face_down_and_springs_once_on_the_opponents_turn() -> vo
 	assert_true(game.players[0].traps.has(trap))
 	var attacker: CardInstance = _unit(game, 1, 2, 5)
 	_opponent_attacks_with(game, attacker)
-	assert_eq(attacker.damage, 2, "Rusty Spring Trap: 2 damage to the attacker")
+	assert_eq(attacker.damage, 4, "Rusty Spring Trap: 4 damage to the attacker (Dec 5, the trap tuning pass: it was 2)")
 	assert_false(game.players[0].traps.has(trap))
 	assert_true(_refuse_ids(game, 0).has("R-14"), "a sprung Trap goes to the Refuse Pile")
 
@@ -205,7 +205,7 @@ func test_late_fee_and_mirrored_hall_and_tripwire() -> void:
 	var expensive: CardInstance = GameFactory.add_to_hand(game, 1, CardSet.card("C-09"))
 	var hp: int = game.players[1].hp
 	assert_true(game.play_card(1, expensive.uid))
-	assert_eq(game.players[1].hp, hp - 2, "Late Fee: the opponent played a card that costs 5")
+	assert_eq(game.players[1].hp, hp - 3, "Late Fee: the opponent played a card that costs 5 (3 HP since Dec 5; it was 2)")
 	var game2: GameState = _game()
 	_energy(game2)
 	_play(game2, "C-32")
@@ -225,7 +225,7 @@ func test_hp_threshold_traps() -> void:
 	_play(game, "C-18")
 	game.players[0].hp = 6
 	game.deal_damage_to_player(0, 0, 2)
-	assert_eq(game.players[0].hp, 8, "Emergency Rations: HP dropped to 4, gain 4")
+	assert_eq(game.players[0].hp, 9, "Emergency Rations: HP dropped to 4, gain 5 (Dec 5; it was 4)")
 	var game2: GameState = _game()
 	_energy(game2)
 	_bury(game2, 0, "N-01")
@@ -246,7 +246,7 @@ func test_second_hand_life_and_permission_to_die_denied() -> void:
 	var unit: CardInstance = _field(game, 0, "C-03")
 	game.destroy_unit(unit)
 	assert_true(game.players[0].hand.has(unit), "returned to your hand")
-	assert_eq(_count(game, 0, KIND.GARBAGE), 1)
+	assert_eq(_count(game, 0, KIND.GARBAGE), 2, "two Garbage since Dec 5 (it was one)")
 	var game2: GameState = _game()
 	_energy(game2)
 	_play(game2, "N-25")

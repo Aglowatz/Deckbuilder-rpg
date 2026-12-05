@@ -356,7 +356,7 @@ func board_value(state: GameState, player: PlayerState, artifact_scale: float = 
 	# Going wide is worth a little on its own (more blocks, more attackers, token payoffs).
 	total += personality.width_weight * float(maxi(0, units - 1))
 	for trap: CardInstance in player.traps:
-		total += TRAP_VALUE * trap_likelihood(state, player.index, trap)
+		total += trap_worth(trap.data) * trap_likelihood(state, player.index, trap)
 	return total
 
 
@@ -406,6 +406,23 @@ func spends(_state: GameState, player: PlayerState, kind: ResourceKind.Kind) -> 
 	return false
 
 
+## Dec 5 (Part A3): what a set trap is worth to its owner, before its odds. It was the same 3.0 for every trap, so the AI had no
+## reason to spend 4 energy on Trash Can Lid Slam when Tripwire scored the same for 1. A dearer trap does more and is worth more:
+## 0.75 of the old value at cost 1, the old value at cost 2, a quarter more for each energy above, at most double.
+static func trap_worth(data: CardData) -> float:
+	if data == null:
+		return TRAP_VALUE
+	return TRAP_VALUE * clampf(0.5 + 0.25 * float(data.energy_value()), 0.75, 2.0)
+
+
+## The "attack N or less" of a trap's condition ("atk<=4"), -1 when it has none. (The check was written for 3 only.)
+static func attack_limit(filters: Array[String]) -> int:
+	for filter: String in filters:
+		if filter.begins_with("atk<="):
+			return int(filter.trim_prefix("atk<="))
+	return -1
+
+
 ## How likely a set Trap's condition is to come up soon, from the board (0.2 - 1.0).
 func trap_likelihood(state: GameState, owner: int, trap: CardInstance) -> float:
 	var foe: PlayerState = state.players[1 - owner]
@@ -420,9 +437,10 @@ func trap_likelihood(state: GameState, owner: int, trap: CardInstance) -> float:
 	match event:
 		"attacks", "attacked":
 			var attackers: int = 0
+			var limit: int = attack_limit(filters)
 			for unit: CardInstance in foe.units():
 				var f: Fighter = fighter(state, unit)
-				if not f.wallflower and f.attack > 0 and (not filters.has("atk<=3") or f.attack <= 3):
+				if not f.wallflower and f.attack > 0 and (limit < 0 or f.attack <= limit):
 					attackers += 1
 			return 1.0 if attackers > 0 else 0.5
 		"unit_enters":

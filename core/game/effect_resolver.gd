@@ -32,6 +32,7 @@ static func fire_traps(state: GameState, owner_index: int, trigger: CardEnums.Tr
 		owner.traps.erase(trap)
 		trap.face_down = false
 		state.emit_event(GameEvent.Type.TRAP_TRIGGERED, owner_index, trap.uid, trigger_uid, int(trigger))
+		state._fire_modifier_effects(owner_index, Modifier.Kind.ON_TRAP_SPRUNG_EFFECT, trap.uid)  # Dec 5: the Snapback Sneakers
 		for effect: EffectData in trap.data.effects_for(trigger):
 			resolve(state, effect, EffectContext.make(trap.uid, owner_index, trigger_uid, 0))
 		trap.reset()

@@ -66,6 +66,8 @@ var first_infrastructure_exhaust_done: bool = false
 ## Dec 4 (Part B, Quota's Stopwatch): the duel's first Infrastructure has been played (its extra resource is given once a duel;
 ## `infrastructure_played` counts a turn, not a duel).
 var first_infrastructure_played: bool = false
+## Dec 5 (Part A6, the Tripwire Treads): how many Traps this player has set from their hand this duel (FIRST_TRAP_COST_CHANGE).
+var traps_set_this_duel: int = 0
 ## Nov 25 night (Part G, the wizard prisoner): the turn number on which this player's first Trap was copied (COPY_FIRST_TRAP); -1 = never.
 var trap_copied_turn: int = -1
 ## The Shattered Gallery's Perfect Form (MIRROR_FIRST_UNIT) already copied a unit for the opponent this turn.
@@ -187,6 +189,7 @@ func clone(deep_deck: bool = true, keep_traps: bool = true) -> PlayerState:
 	copy.draw_penalty_used = draw_penalty_used
 	copy.first_infrastructure_exhaust_done = first_infrastructure_exhaust_done
 	copy.first_infrastructure_played = first_infrastructure_played
+	copy.traps_set_this_duel = traps_set_this_duel
 	copy.trap_copied_turn = trap_copied_turn
 	copy.unit_mirrored_this_turn = unit_mirrored_this_turn
 	copy.first_play_done_this_turn = first_play_done_this_turn

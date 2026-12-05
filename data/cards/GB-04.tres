@@ -13,10 +13,10 @@ color2 = 2
 generic_cost = 1
 colored_pips = Array[int]([2, 1])
 defense = 0
-rules_text = "When an opposing unit attacks, units you control get +1/+2 until the end of the enemy's turn. Create an Ingredient."
+rules_text = "When an opposing unit attacks, units you control get +2/+2 until the end of the enemy's turn. Create an Ingredient."
 rarity = 1
 flavor_text = "Pasta: the original pre-workout."
 paths_all = Array[int]([1, 2])
-script_text = "trap(attacks:opp) => pump(all(unit.mine),1,2,eot); create(ingredient)"
-rules_hash = "70223751cfad"
+script_text = "trap(attacks:opp) => pump(all(unit.mine),2,2,eot); create(ingredient)"
+rules_hash = "524b93b4d81a"
 image_description = "A team of Beefcakes slurping enormous bowls of glowing spaghetti in unison, veins and auras swelling."

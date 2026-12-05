@@ -12,9 +12,9 @@ color = 3
 generic_cost = 1
 colored_pips = Array[int]([3])
 defense = 0
-rules_text = "When an opposing unit attacks, deal 2 damage to it."
+rules_text = "When an opposing unit attacks, deal 4 damage to it."
 flavor_text = "Tetanus shots sold separately."
 paths_all = Array[int]([3])
-script_text = "trap(attacks:opp) => damage(trig,2)"
-rules_hash = "b611bcd7d0e0"
+script_text = "trap(attacks:opp) => damage(trig,4)"
+rules_hash = "d9fbac581ef0"
 image_description = "A giant rusty jaw trap hidden under leaves and tin cans snapping shut, sparks and leaves flying everywhere."
