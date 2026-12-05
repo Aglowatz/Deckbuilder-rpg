@@ -53,8 +53,8 @@ def add(total, pair):
 
 def section(found, kind, keys, title, plain_words, trap_words, name=lambda key: key.capitalize()):
     out = ['**%s**' % title, '',
-           '| | %s (before) | %s (before) | %s (after) | %s (after) | Trap deck, before to after | Games each |' % (plain_words, trap_words, plain_words, trap_words),
-           '|---|---:|---:|---:|---:|---:|---:|']
+           '| | %s (before) | %s (before) | Gap before | %s (after) | %s (after) | Gap after | Games each |' % (plain_words, trap_words, plain_words, trap_words),
+           '|---|---:|---:|---:|---:|---:|---:|---:|']
     totals = {'before': [(0, 0), (0, 0)], 'after': [(0, 0), (0, 0)]}
     for key in keys:
         cells = []
@@ -70,12 +70,15 @@ def section(found, kind, keys, title, plain_words, trap_words, name=lambda key: 
             totals[tag][1] = add(totals[tag][1], row['b'])
         before = found.get((kind, key, 'before'))
         after = found.get((kind, key, 'after'))
-        change = '%+d' % round(rate(after['b']) - rate(before['b'])) if before and after else '-'
-        out.append('| %s | %s | %s | %s | %s | %s | %d |' % (name(key), cells[0], cells[1], cells[2], cells[3], change, games))
+        # the gap: what the traps did to the deck in that run (the trap deck's win rate minus its plain twin's, same seeds)
+        gap_before = '%+d' % round(rate(before['b']) - rate(before['a'])) if before else '-'
+        gap_after = '%+d' % round(rate(after['b']) - rate(after['a'])) if after else '-'
+        out.append('| %s | %s | %s | %s | %s | %s | %s | %d |' % (name(key), cells[0], cells[1], gap_before, cells[2], cells[3], gap_after, games))
     b, a = totals['before'], totals['after']
-    change = '%+d' % round(rate(a[1]) - rate(b[1])) if a[1][1] and b[1][1] else '-'
-    out.append('| **All** | **%s** | **%s** | **%s** | **%s** | **%s** | %d (about +/-%d points) |'
-               % (pct(b[0]), pct(b[1]), pct(a[0]), pct(a[1]), change, max(a[1][1], b[1][1]), margin(a[1] if a[1][1] else b[1])))
+    gap_before = '%+d' % round(rate(b[1]) - rate(b[0])) if b[1][1] else '-'
+    gap_after = '%+d' % round(rate(a[1]) - rate(a[0])) if a[1][1] else '-'
+    out.append('| **All** | **%s** | **%s** | **%s** | **%s** | **%s** | **%s** | %d (about +/-%d points on each rate) |'
+               % (pct(b[0]), pct(b[1]), gap_before, pct(a[0]), pct(a[1]), gap_after, max(a[1][1], b[1][1]), margin(a[1] if a[1][1] else b[1])))
     return '\n'.join(out), totals
 
 

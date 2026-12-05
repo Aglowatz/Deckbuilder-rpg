@@ -4,6 +4,58 @@ Leave instructions here for the overnight run (one per line). The run reads this
 
 Older open questions (Oct 17 overnight, the rebalance, the v0.4.0 playtest build) are in `docs/overnight/inbox_archive.md`.
 
+## Dec 5 - questions logged during the run (the safest choice was taken)
+
+Brief: `docs/prompts/fable_dec05_day.md` (tag `pre-dec05`). Report: top of `docs/overnight_report.md`. Shots: `docs/overnight_shots/dec05/`.
+
+**Traps (Part A)**
+
+1. **Which traps to tune, and how far.** Your rule of thumb was applied card by card against the spells of the same cost: 30 of the 42 traps were tuned up, 12 were left because they already beat a spell of their cost (Garbage Pit destroys any unit for 3; Permission to Die - Denied is a full Reinstate for 2; Counterweight already deals 5 for 3). Nothing was made weaker. The full list with a reason for each is `docs/design/trap_tuning_dec05.md`.
+2. **Dinner Is Served was left alone.** I had raised its limit to "attack 4 or less"; a test from Nov 24 records that you cut its cost that day and kept "attack 3 or less" on purpose. Your earlier decision stands; it is in the "left" list.
+3. **The Pathless traps moved the least** (Tripwire -2/-0 to -3/-0, Emergency Rations 4 HP to 5; Ambush Party, Underdog's Gambit and Mirrored Hall untouched). Every deck can run them, so a strong one becomes a must-play, which you asked to avoid.
+4. **Face damage was kept modest.** Late Fee and Service Charge went from 2 HP to 3 (Late Fee also makes a Red Tape now), Littering Citation from 1 to 3. No trap takes more than 3 HP by a fixed number (Death Grip takes the dead unit's attack, as before, for 1 less energy).
+5. **Recycled Remains comes back "with two buffs".** An Epic at 5 that Reinstated a turn late was weaker than the 2-cost Common that Reinstates at once. It costs 4 now and the unit returns with two buffs.
+6. **The AI and its own traps.** It valued every set trap the same, whatever it cost; it now values a dearer trap more. This changes which trap an enemy sets first when it holds two, nothing else.
+7. **The AI does not play around traps, and I left that.** It cannot see what is set (by design), and making it hold attackers back because a card lies face down would change the pace of every fight. See the report's decisions.
+8. **Enemy decks that hold tuned traps are a little stronger.** Thirteen of the twenty enemy archetypes carry one to six traps. I did not re-measure every fight; the four story bots play all of them and are in the check list.
+9. **The sims are small.** A game takes 3 to 6 seconds with one Godot at a time; two first attempts were too big for the 20-minute limit and were stopped by hand (logged in `_logs/dec05/trap_sims.log`). What ran: trap-heavy decks per Path in the main game, trap-heavy drafted decks per Path, and nine traps by themselves, each before and after. The draft's rivals were simulated at elite skill, not their own boss skill (five times slower), so the draft win rates are higher than a real draft's; the before/after comparison uses the same setting.
+
+**The boots (Part A6)**
+
+10. **Names and texts are mine:** Tripwire Treads ("You can have one more trap set at a time. The first trap you set each duel costs 1 less.") and Snapback Sneakers ("Whenever one of your traps springs, draw a card."). Both Uncommon.
+11. **The vendor is Granny Gristle** (the Verdant Dump). Counted: Refusemancer enemy decks hold 19 traps, Necrocrat 11, Beefcake 9, Gourmand 9; and Refusemancer has the most trap cards. 500 gold, on the shelf from the first visit.
+12. **The reward is Octavia's first Puzzle Table, The Tea Garden Grows.** It paid gold, XP and a pack, no equipment, and its answer is a trap for each sprout. A save that had already won it gets the Sneakers when the Puzzle Tables are next opened (one line on the screen says so).
+13. **"Draw a card" is for a trap that springs,** not one that is destroyed or still set at the end. With the Treads, the discount is for the first trap you set from your hand in a duel; a trap put down by a rule or a copy does not use it up.
+
+**Cards (Part B)**
+
+14. **"Eat garbage", not "eat a Garbage".** Every other card writes the cost as "eat garbage" (the Glossary: "Eat Garbage"), and the card's tooltip finds it under that spelling. Tell me if you want the article.
+15. **Gym Rat costs 1 energy more to use now.** That is what "eat" means in the game (1 energy and a Garbage; free with a Raccoon; counts for Trash Panda Powerlifter). You asked for the behaviour to match the word.
+16. **Nine other cards say "use" for Garbage; none was changed.** Only Farm-to-Table Chef is Gym Rat's twin. The list is in the tuning doc.
+
+**Hover (Part C)**
+
+17. **One grown card at a time.** A second card growing sends the first back. Before, the focus on one card and the pointer on another could hold two.
+18. **The draft deck's cards have no tooltip now** ("in the deck - click to leave it out"). It lay across the grown card. The line above the list says what a click does and a card left out says so on itself.
+19. **A grown card is kept inside the list that clips it**, so at the list's edge it grows inward and covers its neighbours instead of being cut. The other option (a fixed preview spot) would have changed how every one of these screens looks.
+20. **The Deck Station, the Collection Book and the shops use the large preview beside the list,** not the in-place zoom; it could stay up after its card was removed by a click, with no exit ever sent. It checks for itself now.
+
+**The world (Part D)**
+
+21. **Which enemy runs in which wheel.** The Quota Spotter (the jacked mountain goat) in the west wheel, the Sprinting Energy Sprite (the hamster) in the south-east one. The goat has walk frames and runs; the hamster is drawn standing only, so it hops along. Both keep pace with the wheels when the grid is powered. The big painted wheel you run yourself is unchanged.
+22. **Gary shows no talk pose either.** "Static at all times" was read strictly: one drawing, never mirrored, whatever the hero, the camera or a conversation does. His talk drawing exists; say if you want it back while he speaks.
+23. **Other seated or stuck NPCs: none.** I looked at all 80 painted NPC sets. Gary is the only one drawn lying or attached to furniture, and the only entry with a lying pose. Threadwell stands on her thread spool and the ninja crouches on a chest; both have side and back drawings with the prop and turn as before.
+
+**Art (Part E)**
+
+24. **The loading screen is `LOAD-GAINLANDS`.** Both hamsters have extra legs. The row asks for the same picture with only the hamsters redrawn; the current image and enlargements of both hamsters are in the references.
+25. **The boot icons are `ICON-EQ-TRIPWIRETREADS` and `ICON-EQ-SNAPBACKSNEAKERS`.** The game looks for an `ICON-EQ-<NAME>` icon first now, so they show as soon as they are imported.
+
+**Leftovers (Part F)**
+
+26. **Two of the three older smokes fail for older reasons.** `gamepad_smoke` passes (it never clicked the item shop's "Buy": the "Buy" it presses is Sable's card shop, which still asks yes or no). `town_interact_smoke` and `e2e_demo` click the "how many?" picker now, but both stop long before the shop: they were last kept up in early November, before the opening forest was rebuilt and the shops were tied to Maren's quests (17 and 1 failing steps). They are not part of the check list; the strict playthrough bot, the story bots and the soak cover what they did. See the report's decisions.
+27. **No spoken line was added or changed today,** so there is no `docs/dialogue/dec05_lines.csv`.
+
 ## Dec 4 - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec04_day.md` (tag `pre-dec04`). Report: top of `docs/overnight_report.md`. Shots: `docs/overnight_shots/dec04/`.
