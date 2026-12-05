@@ -5,6 +5,9 @@ extends Control
 var _card: CardView
 var _help: PanelContainer
 var _help_box: VBoxContainer
+## Dec 5 (Part C): the card this preview is shown for. When it is removed or hidden (a list rebuilt after a click) no
+## mouse_exited ever arrives, so the preview checks for itself and never stays up over a card that is gone.
+var _shown_for: Control = null
 
 
 func _ready() -> void:
@@ -31,6 +34,8 @@ func show_back_for(target: Control, card: CardData) -> void:
 
 
 func show_for(target: Control, card: CardData, extra: Array[Array] = [], back: bool = false) -> void:
+	_shown_for = target
+	set_process(true)
 	if _card != null:
 		_card.queue_free()
 	_card = CardView.create(card, CardView.Mode.BACK if back else CardView.Mode.FULL)
@@ -64,3 +69,12 @@ func show_for(target: Control, card: CardData, extra: Array[Array] = [], back: b
 
 func hide_preview() -> void:
 	visible = false
+	_shown_for = null
+	set_process(false)
+
+
+func _process(_delta: float) -> void:
+	if not visible:
+		set_process(false)
+	elif _shown_for == null or not is_instance_valid(_shown_for) or not _shown_for.is_visible_in_tree():
+		hide_preview()

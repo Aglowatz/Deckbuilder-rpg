@@ -456,7 +456,7 @@ func _show_summary() -> void:
 	var small: float = 0.66
 	_settling = true
 	for holder: Control in _holders:
-		CardHoverZoom.zoom_out(holder)
+		CardHoverZoom.snap_out(holder)  # at once: the summary's own tween starts from the card's real size
 		holder.focus_mode = Control.FOCUS_ALL  # the pad can step along the cards (each grows while focused)
 	get_tree().create_timer(0.5).timeout.connect(func() -> void: _settling = false)
 	var width: float = CardView.SIZE.x * CARD_SCALE * small

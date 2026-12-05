@@ -410,7 +410,8 @@ func _deck_card(draft: DraftState, index: int) -> Control:
 	tile.name = "DeckCard%d" % index
 	tile.flat = true
 	tile.custom_minimum_size = CardView.SIZE * GRID_SCALE
-	tile.tooltip_text = "%s: %s" % [card.display_name, "left out - click to bring it back" if benched else "in the deck - click to leave it out"]
+	# Dec 5 (Part C2): no tooltip here: it lay across the grown card (the line above the list says what a click does, and a card
+	# left out says so on itself)
 	var view: Control = CardView.wrapped(card, GRID_SCALE)
 	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tile.add_child(view)
