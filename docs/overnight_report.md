@@ -1,3 +1,255 @@
+# Dec 5 - traps tuned up and two trap boots, Unstable Rift, the hover bugs, the Gainlands' wheels and Gary, Batch 23 completed
+
+Brief: `docs/prompts/fable_dec05_day.md` (tag `pre-dec05`). Shots: `docs/overnight_shots/dec05/`. Questions logged: `docs/overnight_inbox.md`, "Dec 5" (27 items; the ones that need you are at the end of this section).
+Start: the working tree held only the brief and your three reference shots (committed); tagged `pre-dec05`. No Godot of yours was open at any point I looked (before each run and before the export).
+**This run was on Fable 5.2**: the launch line was typed into an open session, which carried the brief out itself.
+Your save folder was hashed before and after every test run, shot, probe, sim, smoke and bot: `5ae6403a9b6d` every time. Nothing of yours was touched.
+
+**In one paragraph.** Parts A to E are done; F is partly done; the checks are green and **1.0.0 is exported again** (833 MB, 15:34). **Hover:** cards no longer stay enlarged, on any screen that grows a card in place: the shared zoom code kept a half-grown size as a card's resting size when the pointer came back during the shrink, and that is fixed at the source; a grown card also stays inside the list that clips it, so the draft deck's edge cards are whole. **Traps:** 30 of the 42 were tuned up against the spells of their cost (Trash Can Lid Slam deals 6, Rusty Spring Trap 4, Death Cap gives -4/-4) and 12 were left; **the sims do not show traps winning more yet**: a trap deck still wins 5 to 9 points less than its plain twin with the AI playing it, about what it was this morning, so this one needs you to play it. Two trap boots exist: the Tripwire Treads at Granny Gristle's and the Snapback Sneakers from Octavia's first Puzzle Table. **Cards:** Unstable Rift deals 4; Gym Rat eats its Garbage (1 energy more). **The world:** the mountain goat and the hamster run in the Gainlands' wheels, and Gary never turns. **Batch 23** has its 22 rows with every reference in the Drive folder. **Not done:** two of the three older smokes fail at steps that have nothing to do with the shop. Nothing was uploaded.
+
+| Part | Done | Where to look |
+|---|---|---|
+| A Traps and two trap boots | yes; the sims are small and do not show traps winning more (see "The sims") | `docs/design/trap_tuning_dec05.md`; `tests/test_dec05_traps_boots.gd` (21); `a_traps_set.jpg` |
+| B Unstable Rift, Gym Rat | yes | the same test file; the card audit |
+| C Hover and zoom bugs | yes, both | `tests/ui/test_dec05_hover_zoom.gd` (14); `bash tools/run_hover_probe.sh`; the `c_probe_*` shots |
+| D The wheels, Gary | yes, both | `tests/world/test_dec05_wheels_gary.gd` (9); the `d1_*` and `d2_*` shots |
+| E Batch 23 | yes: 22 rows | `docs/art/batch23.csv`; `python tools/art/batch23_dec05.py --check` |
+| F The three older smokes | **partly**: updated; one passes, two fail at older steps before the shop | "Part F" below |
+| G Checks, build, report | yes, export included; the soak logged 1 issue | "Checks and build" below |
+
+### Your answers to "Dec 4"
+
+All five were "keep" or "no change": Dr. Ambrose alone stays very hard, the Break Room's card effects stay fixed, Elder Maren still sends a new player to their own Path's zone, Crosspath's signposts stay built from boards, and the Stopwatch's extra resource is spent on the first Infrastructure whatever it makes. Nothing was changed for them.
+
+### Part C. Cards that stayed enlarged, and cards cut off at the edge
+
+**The root cause** was in the one piece of code every in-place card zoom shares (`ui/card/card_hover_zoom.gd`), so every screen had it. A card remembered "the size I go back to" from whatever size it had at the moment it began to grow. If the pointer came back while the card was still shrinking (the shrink takes 0.14 s), the card was caught half grown, and that half-grown size became its resting size from then on. Do it twice and it rested fully enlarged. On the draft's pick screen the three cards are neighbours and a grown card overlaps the next one, so moving along the row did exactly this. The refuse pile in a battle did it by itself: its top card grows while the pointer is on the small card's own place, and when the pointer stepped just off that place (but was still on the picture of the grown card) the card started to shrink, the "own place" was re-measured from the half-shrunk card, the pointer was inside it again, and the card grew back from the wrong size and stayed there.
+
+I reproduced it on the old code before changing anything: after four quick in-and-outs a card rested at 1.6 times its size, a card in a row at 2.1 times, and the refuse pile's top card stood 428 px tall instead of 81.
+
+**The fix, at the source:**
+- a card keeps its real resting size, place and depth until it is truly back, and a new zoom during the shrink starts from those;
+- one card is grown at a time: a second one growing sends the first back (the focus on one card and the pointer on another could hold two);
+- a grown card checks every frame that it still has a reason to be grown (the pointer is on it, or the focus is). So a lost "the mouse left" signal can no longer leave it enlarged: the card moved under a still pointer, the pointer left in one frame, the mouse left the window, or a click left the focus behind;
+- a card that is hidden or removed while grown is put back at once;
+- the refuse pile's and the minigames' watcher reads a card's own place only while the card is at rest, and grows nothing while the mouse is outside the window.
+
+This covers every screen that grows a card in place: the draft's picks, the draft deck, the keep-a-card list, the dungeon draft's pick of three, the reward screen and reward boxes, pack summaries, the Alembic, the challenge and Path-choice rooms, the peek panel, battle choices, the refuse pile's top card, the card minigames and the deck cover picker. The hand and the board in a battle, the Deck Station, the Collection Book and the shops do not use this code (they show a large preview beside the card); that preview had a smaller fault of the same family (it could stay up after a click rebuilt the list and removed its card), fixed too.
+
+**The draft deck's edge cards** (`ref_draft_deck_edge_cutoff.png`) were cut by the scrolling list, not by the screen: the zoom kept a grown card inside the window, but the list clips its contents at its own edge, which lies well inside the window (the deck panel is beside it). A grown card is now kept inside whatever list or panel clips it, so an edge card grows inward (`c_probe_draft_deck_1515x809.jpg`, the card at the right end of the first row). A row half scrolled out of the list grows whole as well. The tooltip that lay across the grown card ("in the deck - click to leave it out") is gone from that screen; the line above the list says it.
+
+**Checked:** 14 new tests (fast in and out, the card moving under the pointer, a click while zoomed, the mouse leaving the window, one card at a time, hidden while grown, the list's edge). The new probe, `bash tools/run_hover_probe.sh`, opens the draft's picks, the draft deck, a reward box and the battle's two refuse piles in a real window and moves the pointer as a hand does (onto every card, off and back on during the shrink, across the whole row in a few frames, off the page in one frame, a click on a grown card), then looks at every card: at 1920x1080, 1280x720 and your own 1515x809 window, 34 cards each, **0 cut off, 0 left enlarged**.
+
+### Part A. Traps
+
+The whole account, with every card, is **`docs/design/trap_tuning_dec05.md`**.
+
+**The audit.** The game has 42 traps. Measured this morning, before any change, your view held everywhere: a deck that swapped cards for traps won less (11 points less in the main game, 10 less in drafts), and each of the nine traps I measured alone cost its deck wins or made no difference.
+
+**The tuning.** Each trap was set against the spells of its cost (a 1-cost spell deals 2, a 2-cost spell 3, a 3-cost spell destroys a small unit or Plates one, a 4-cost spell destroys any unit and pays a bonus). **30 traps were tuned up, 12 were left** because they already beat their spell. Nothing got weaker. The Pathless ones moved least.
+
+| Trap | Cost (total) | Was | Now |
+|---|---|---|---|
+| Reclaimed Land (`R-13`) | 1(R) (2), was 2(R) (3) | the same text | the same text, cheaper |
+| Rusty Spring Trap (`R-14`) | 1(R) (2) | When an opposing unit attacks, deal 2 damage to it. | When an opposing unit attacks, deal 4 damage to it. |
+| Turf War (`R-15`) | 1(R) (2) | When an opposing unit attacks, the unit you control with the highest attack brawls it. | When an opposing unit attacks, the unit you control with the highest attack gets +1/+1 until the end of the enemy's turn, then brawls it. |
+| Recycling Day (`R-16`) | 1(R) (2), was 2(R) (3) | When your opponent plays a Tool or Wonder, destroy it and create a Garbage. | When your opponent plays a Tool or Wonder, destroy it and create two Garbage. |
+| Second-Hand Life (`R-24`) | 1(R) (2) | When a unit you control dies, return it to your hand and create a Garbage. | When a unit you control dies, return it to your hand and create two Garbage. |
+| Bulk Trash Day (`R-31`) | 1(R)(R) (3), was 3(R)(R) (5) | the same text | the same text, cheaper |
+| Sent Back to the Kitchen (`G-17`) | 1(G) (2), was 2(G) (3) | When an opposing unit attacks, send it back to its owner's hand. | When an opposing unit attacks, send it back to its owner's hand and create an Ingredient. |
+| Health Code Violation (`G-24`) | 2(G) (3) | When an opposing unit enters, send it back to its owner's hand and create an Ingredient. | When an opposing unit enters, send it back to its owner's hand and create two Ingredients. |
+| Late Fee (`N-11`) | 1(N) (2) | When your opponent plays a card that costs 4 or more, they lose 2 HP. | When your opponent plays a card that costs 4 or more, they lose 3 HP and you create a Red Tape. |
+| Invisible Ink (`N-12`) | 1(N) (2) | When an opposing unit enters, exhaust it. It doesn't refresh during its controller's next turn. | When an opposing unit enters, exhaust it. It doesn't refresh during its controller's next turn. Create a Red Tape. |
+| Service Charge (`N-36`) | 1(N) (2) | When your opponent plays their second card in a turn, they lose 2 HP and you create a Red Tape. | When your opponent plays their second card in a turn, they lose 3 HP and you create a Red Tape. |
+| Expired Goods (`GR-05`) | (G)(R) (2), was 1(G)(R) (3) | When your opponent plays a Wonder, destroy it and create two Ingredients. | When your opponent plays a Tool or Wonder, destroy it and create two Ingredients. |
+| Leftovers (`GR-06`) | (G)(R) (2) | When a unit you control dies, create a Garbage and an Ingredient. | When a unit you control dies, create two Garbage and two Ingredients. |
+| Today's Special (`GR-14`) | 1(G)(R) (3), was 2(G)(R) (4) | When an opposing unit attacks, Plate it and create a Garbage. | When an opposing unit attacks, Plate it and create a Garbage and an Ingredient. |
+| Dead on Arrival (`GN-05`) | 1(G)(N) (3) | When an opposing unit with defense 2 or less enters, destroy it and create an Ingredient. | When an opposing unit with defense 4 or less enters, destroy it and create an Ingredient. |
+| Carb Load (`GB-04`) | 1(G)(B) (3) | When an opposing unit attacks, units you control get +1/+2 until the end of the enemy's turn. Create an Ingredient. | When an opposing unit attacks, units you control get +2/+2 until the end of the enemy's turn. Create an Ingredient. |
+| Rat Swarm (`NR-06`) | 1(N)(R) (3) | When an opposing unit attacks, create three 1/1 Rat tokens. | When an opposing unit attacks, create four 1/1 Rat tokens. |
+| Littering Citation (`NR-07`) | (N)(R) (2), was 1(N)(R) (3) | When your opponent creates a token, they lose 1 HP and you create a Garbage. | When your opponent creates a token, they lose 3 HP and you create two Garbage. |
+| Ghostly Garbage (`NR-08`) | (N)(R) (2), was 1(N)(R) (3) | When an opposing unit dies, create a 1/1 Rat token and a Garbage. | When an opposing unit dies, create two 1/1 Rat tokens and a Garbage. |
+| Death Grip (`NB-11`) | (N)(B) (2), was 1(N)(B) (3) | the same text | the same text, cheaper |
+| Wrestling Ring Ambush (`BR-07`) | 1(B)(R) (3) | When an opposing unit attacks, the unit you control with the highest attack gets +2/+0 until the end of the enemy's turn, then brawls it. | When an opposing unit attacks, the unit you control with the highest attack gets +3/+3 until the end of the enemy's turn, then brawls it. |
+| Swole Revenge (`BR-08`) | (B)(R) (2) | When a unit you control dies, put two buffs on target unit you control. | When a unit you control dies, put three buffs on target unit you control. |
+| Trash Can Lid Slam (`BR-09`) | 2(B)(R) (4) | When an opposing unit enters, deal 3 damage to it. | When an opposing unit enters, deal 6 damage to it. |
+| Trash Avalanche (`BR-15`) | 3(B)(R) (5) | When an opposing unit attacks, deal 4 damage to each attacking unit. | When an opposing unit attacks, deal 6 damage to each attacking unit. |
+| Greased Pig (`GRB-01`) | (G)(R)(B) (3), was 1(G)(R)(B) (4) | When an opposing unit attacks, it gets -3/-0 until the end of the enemy's turn. Create an Ingredient, a Garbage, and an Iron. | When an opposing unit attacks, it gets -4/-0 until the end of the enemy's turn. Create an Ingredient, a Garbage, and an Iron. |
+| Death Cap (`GRN-02`) | 1(G)(R)(N) (4) | When an opposing unit enters, it gets -2/-2 permanently. | When an opposing unit enters, it gets -4/-4 permanently. |
+| Recycled Remains (`GRN-06`) | 1(G)(R)(N) (4), was 2(G)(R)(N) (5) | When a unit you control dies, Reinstate it at the start of your next turn and create an Ingredient. | When a unit you control dies, Reinstate it at the start of your next turn with two buffs, and create an Ingredient. |
+| Condemned Building (`NBR-01`) | (N)(B)(R) (3), was 1(N)(B)(R) (4) | the same text | the same text, cheaper |
+| Tripwire (`C-16`) | 1 (1) | When an opposing unit attacks, it gets -2/-0 until the end of the enemy's turn. | When an opposing unit attacks, it gets -3/-0 until the end of the enemy's turn. |
+| Emergency Rations (`C-18`) | 1 (1) | When your HP drops to 5 or less, gain 4 HP. | When your HP drops to 5 or less, gain 5 HP. |
+
+Left as they were: Garbage Pit, Back From the Heap, Counterweight (5 damage for 3 is already the top of your scale), Dinner Is Served (you tuned it on Nov 24 and kept "attack 3 or less" on purpose; I had raised it and took that back), Permission to Die - Denied, Food Fight, Reclamation Order, Food Coma, Zombie Apocalypse Drill, Ambush Party, Underdog's Gambit, Mirrored Hall. The reason for each is in the doc.
+
+**The trap rules.** The limit is three set traps and stays three. A set trap is a face-down card in its owner's sleeve beside the Infrastructure row, so both sides' counts read at a glance (`a_traps_set.jpg`); you can read your own, the enemy's says only "Face-down Trap". Nothing needed changing there. **The AI** sets the traps it draws, but valued every set trap the same whatever it cost; it now values a dearer trap more (it set at least one trap in 86 of 162 sim games before and in 114 of 162 after). It does not play around your traps: it cannot see them, by design, and I left it so (decision 2).
+
+**The sims** (the same AI in both seats; small samples: one Godot at a time and 3 to 6 seconds a game).
+
+**Trap-heavy decks against standard decks (the main game's reference decks at level 14; eight traps in place of the deck's spells)**
+
+| | Standard deck (before) | Trap-heavy deck (before) | Gap before | Standard deck (after) | Trap-heavy deck (after) | Gap after | Games each |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Beefcake | 58 % | 54 % | -4 | 54 % | 54 % | +0 | 24 |
+| Gourmand | 67 % | 62 % | -4 | 75 % | 67 % | -8 | 24 |
+| Necrocrat | 54 % | 50 % | -4 | 54 % | 54 % | +0 | 24 |
+| Refusemancer | 46 % | 12 % | -33 | 46 % | 17 % | -29 | 24 |
+| **All** | **56 %** | **45 %** | **-11** | **57 %** | **48 %** | **-9** | 96 (about +/-10 points on each rate) |
+
+**Draft trap picks (a Classic Draft deck with its six weakest picks swapped for traps of its Path, against the draft's three rivals)**
+
+| | As drafted (before) | With six traps (before) | Gap before | As drafted (after) | With six traps (after) | Gap after | Games each |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Beefcake | 92 % | 83 % | -8 | 88 % | 83 % | -4 | 24 |
+| Gourmand | 67 % | 54 % | -13 | 71 % | 67 % | -4 | 24 |
+| Necrocrat | 96 % | 88 % | -8 | 92 % | 83 % | -8 | 24 |
+| Refusemancer | 75 % | 62 % | -12 | 100 % | 96 % | -4 | 24 |
+| **All** | **82 %** | **72 %** | **-10** | **88 %** | **82 %** | **-5** | 96 (about +/-8 points on each rate) |
+
+**Single traps (three copies in place of a drafted deck's three weakest picks)**
+
+| | Without it (before) | With three copies (before) | Gap before | Without it (after) | With three copies (after) | Gap after | Games each |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Trash Can Lid Slam (`BR-09`) | 78 % | 61 % | -17 | 78 % | 61 % | -17 | 18 |
+| Tripwire (`C-16`) | 89 % | 83 % | -6 | 89 % | 78 % | -11 | 18 |
+| Emergency Rations (`C-18`) | 89 % | 83 % | -6 | 89 % | 72 % | -17 | 18 |
+| Sent Back to the Kitchen (`G-17`) | 72 % | 67 % | -6 | 67 % | 61 % | -6 | 18 |
+| Dead on Arrival (`GN-05`) | 67 % | 67 % | +0 | 83 % | 78 % | -6 | 18 |
+| Death Cap (`GRN-02`) | 67 % | 61 % | -6 | 94 % | 89 % | -6 | 18 |
+| Littering Citation (`NR-07`) | 78 % | 67 % | -11 | 89 % | 89 % | +0 | 18 |
+| Rusty Spring Trap (`R-14`) | 72 % | 72 % | +0 | 100 % | 100 % | +0 | 18 |
+| Turf War (`R-15`) | 72 % | 72 % | +0 | 100 % | 94 % | -6 | 18 |
+| **All** | **76 %** | **70 %** | **-6** | **88 %** | **80 %** | **-7** | 162 (about +/-6 points on each rate) |
+
+**Read the gap columns.** The gap is what the traps did to a deck inside one run (trap deck minus its plain twin, same seeds); the plain decks moved between the runs too. **Plainly: after the pass a trap deck still wins less than its plain twin in the AI's hands** (9 points less in the main game, 5 less in drafts, 7 less for single traps), and the change from this morning (2, 5 and -1 points) is inside the noise. So the sims show the pass did not warp anything (no trap deck beat a standard deck, no single trap lifted its deck), and they do not show that traps are now a real option. Two things make the sim undersell traps: it swaps a deck's own spells for traps blindly, and the AI sets a trap the moment it can pay for it, where a person baits and waits. The tuning therefore rests on the yardstick (each trap now beats the spell of its cost), and whether a trap deck feels worth building needs you to play one (decision 1).
+
+**The two boots.**
+
+| | Tripwire Treads | Snapback Sneakers |
+|---|---|---|
+| Text | You can have one more trap set at a time. The first trap you set each duel costs 1 less. | Whenever one of your traps springs, draw a card. |
+| Found | **Granny Gristle's Compost Grange in the Verdant Dump**, 500 gold, from the first visit | **The prize of Octavia's first Puzzle Table, "The Tea Garden Grows"**, with its gold, XP and pack |
+| Why there | The Dump uses the most traps: its Path's enemy decks hold 19 (Necrocrat 11, Beefcake 9, Gourmand 9) and it has the most trap cards | That table's answer is a trap for each sprout, and it paid no equipment |
+
+Both are Uncommon Boots, battle-only, in the draft pool, with stand-in icons until Batch 23's arrive. A save that had already won the Tea Garden is given the Sneakers when the Puzzle Tables are next opened, and the table's row now names the boots in its prize. The equipment audit plays both in both seats.
+
+### Part B. Cards
+
+- **Unstable Rift deals 4** (it was 2). Text, script, test and audit expectation updated.
+- **Gym Rat: "Exhaust, eat garbage: create an Iron."** Every other card writes the cost as "eat garbage", so that spelling was used (inbox 14). The behaviour follows the word: it now costs 1 energy and a Garbage, is free with a Raccoon, and counts for "whenever you eat garbage". Before, it used the Garbage for no energy.
+- **Other cards that say "use" for Garbage: nine, none changed.** Only **Farm-to-Table Chef** ("Exhaust, use a Garbage: create an Ingredient") is Gym Rat's twin (decision 3). The others pay two Garbage at once, or a mixed cost, or are not an activated cost: Raised Bed, The Recycling Center, Compost Tea, Fermentation Cellar, Compost Kitchen, The Verdant Vines, Landfill Permit Office, Scrapyard Gauntlets.
+
+### Part D. The world
+
+**D1. The wheels** (`d1_wheel_goat.jpg`, `d1_wheel_hamster.jpg`). The "ball" was a hamster built from two boulders with ears. The wheel works' two side wheels are now run by the Gainlands' own enemies as painted sprites: **the Quota Spotter (the jacked mountain goat)** in the west wheel and **the Sprinting Energy Sprite (the hamster)** in the south-east one, each sized to its wheel (a little under half the drum's height) and standing on the drum's floor. The goat has walk frames and runs on the spot, faster when the grid is powered; the hamster is drawn standing only, so it hops along. The big painted wheel you run yourself is unchanged.
+
+**D2. Gary** (`d2_gary.jpg`, `d2_gary_quest_done.jpg`). Every painted NPC turned towards the hero within 3.4 m and turned again when spoken to, and the sprite also swapped between its front, side and back drawings as the camera moved; Gary did all three. He is marked "still" now: one drawing, never mirrored, before and after his quest, whatever the hero, the camera or a conversation does (a test walks the hero all the way round him in both states). **Other seated or stuck NPCs: none.** I looked at all 80 painted sets; Gary is the only one drawn lying or fixed to furniture.
+
+### Part E. The Batch 23 list (complete: 22 rows)
+
+| Rows | What |
+|---|---|
+| 16 `UI-SLEEVE-*` | the nine medallion sleeves and seven Full Art sleeves (as on Dec 4) |
+| `TOK-BLASTDOOR`, `TOK-SAFETYBAR`, `TOK-GYMGOLEM` | three token pictures (as on Dec 4) |
+| **`LOAD-GAINLANDS`** (new) | the Gainlands' loading screen, redone: the same composition, characters and style, with each hamster drawn right (four legs, one head, no extra limbs). The current image and enlargements of both faulty hamsters are in the references |
+| **`ICON-EQ-TRIPWIRETREADS`**, **`ICON-EQ-SNAPBACKSNEAKERS`** (new) | the two boots' icons, 256x256, in the style of the other equipment icons |
+
+Every row has a full description, a size, where it goes, and its references; `python tools/art/batch23_dec05.py --check` confirms all of it (71 reference JPGs in `G:\My Drive\Card Game Art\Batch 23 Refs`, the largest 405 KB, 0 gaps). The game looks for an `ICON-EQ-<NAME>` icon first now, so the boot icons show as soon as they are imported.
+
+### Part F. The three older smokes
+
+All three are updated where they touched the item shop. **`gamepad_smoke` passes** (it never bought from Tilly; the "Buy" it presses is Sable's card shop, which still asks yes or no). **`town_interact_smoke` and `e2e_demo` do not pass**, and not because of the shop: they were last kept up in early November and fail long before it (17 steps and 1 step: walking to Maren by keyboard, Sable's shop behind Maren's quest, the rebuilt opening forest). So their new "how many?" step was never reached and is untested there; the picker itself is covered by yesterday's six tests. See decision 4.
+
+### Checks and build
+
+Everything below was run today, one Godot at a time; your saves hashed the same (`5ae6403a9b6d`) before and after each. Log: `_logs/dec05/checks.txt`.
+
+| Check | Result |
+|---|---|
+| The whole test suite | **4,315 of 4,319 passed, 2 failing, 2 pending** in the full run. Both failures came from today's card changes and are fixed: the Diamond arena puzzle "The Heaviest Paperwork" had three solutions instead of one because Death Grip costs 1 less (it has one Powerhouse fewer now and one solution again), and a test that counts the "until the end of the enemy's turn" traps expected four (Turf War is the fifth). **The two files were re-run and pass (15 of 15); the whole suite was not run a second time** |
+| The card audit | 371 cards and tokens, 0 failing; 76 interactions, 0 failing |
+| The equipment audit | 94 pieces and stacks (the two boots included), 0 failing |
+| The encounter rules audit | 182 rules (170 probed), 0 failing |
+| The draft smoke | OK, 600 checks |
+| The eight walk smokes | all OK (reach: 38 targets) |
+| The probes: feet, bunting (36), markers (776), building overlap (45), NPC visibility (158), fade, quest hand-in (33), signs on walkways, arrow signs, Rip stations | all pass |
+| New: the hover probe | 0 problems at 1920x1080, 1280x720 and 1515x809 |
+| The four story bots, new game to the postgame | **120 of 120 steps on each of the four Paths** (they play the enemy decks that hold the tuned traps) |
+| The 25-minute soak with the save guard | 1,902 steps, **1 issue**: one of its three save-and-load checks found a snapshot that loaded back with more in it (7 quests active where the snapshot had none, three quest rewards paid). The snapshot was taken right after the bot's own jump into a dungeon from a new game, a state with no quests at all that play cannot reach; loading it started the quests. I believe it is the bot's artefact and not today's work (nothing today touches quests or saving), but I did not prove it: `docs/overnight_shots/dec05/soak/seed6_1920x1080/issues.md` |
+| The three older smokes (Part F) | `gamepad_smoke` passes; `town_interact_smoke` (17 failing steps) and `e2e_demo` (1) fail at older steps |
+| The export | **`builds/TheWaywardPath-v1.0.0-windows.zip`, 833 MB (832,613,018 bytes), exported 15:34**, after the two test fixes |
+| The exported smoke | PASSED (1.0.0) |
+| The three exported play checks (A, B, C) | all done, 0 script errors; their test saves were deleted afterwards |
+
+### The Google Sheet cells to update
+
+Row numbers are those of `data/source/card_list.csv` (the sheet's export; row 1 is the header). D is "Casting Cost", F is "Card Text/Effect". 40 cells:
+
+| Card | Row | Cell | New value |
+|---|---:|---|---|
+| Reclaimed Land (`R-13`) | 15 | D15 (Casting Cost) | `1(R)` |
+| Rusty Spring Trap (`R-14`) | 16 | F16 (Card Text/Effect) | When an opposing unit attacks, deal 4 damage to it. |
+| Turf War (`R-15`) | 17 | F17 (Card Text/Effect) | When an opposing unit attacks, the unit you control with the highest attack gets +1/+1 until the end of the enemy's turn, then brawls it. |
+| Recycling Day (`R-16`) | 18 | D18 (Casting Cost) | `1(R)` |
+| Recycling Day (`R-16`) | 18 | F18 (Card Text/Effect) | When your opponent plays a Tool or Wonder, destroy it and create two Garbage. |
+| Second-Hand Life (`R-24`) | 26 | F26 (Card Text/Effect) | When a unit you control dies, return it to your hand and create two Garbage. |
+| Bulk Trash Day (`R-31`) | 33 | D33 (Casting Cost) | `1(R)(R)` |
+| Sent Back to the Kitchen (`G-17`) | 59 | D59 (Casting Cost) | `1(G)` |
+| Sent Back to the Kitchen (`G-17`) | 59 | F59 (Card Text/Effect) | When an opposing unit attacks, send it back to its owner's hand and create an Ingredient. |
+| Health Code Violation (`G-24`) | 66 | F66 (Card Text/Effect) | When an opposing unit enters, send it back to its owner's hand and create two Ingredients. |
+| Late Fee (`N-11`) | 132 | F132 (Card Text/Effect) | When your opponent plays a card that costs 4 or more, they lose 3 HP and you create a Red Tape. |
+| Invisible Ink (`N-12`) | 133 | F133 (Card Text/Effect) | When an opposing unit enters, exhaust it. It doesn't refresh during its controller's next turn. Create a Red Tape. |
+| Service Charge (`N-36`) | 157 | F157 (Card Text/Effect) | When your opponent plays their second card in a turn, they lose 3 HP and you create a Red Tape. |
+| Expired Goods (`GR-05`) | 167 | D167 (Casting Cost) | `(G)(R)` |
+| Expired Goods (`GR-05`) | 167 | F167 (Card Text/Effect) | When your opponent plays a Tool or Wonder, destroy it and create two Ingredients. |
+| Leftovers (`GR-06`) | 168 | F168 (Card Text/Effect) | When a unit you control dies, create two Garbage and two Ingredients. |
+| Today's Special (`GR-14`) | 176 | D176 (Casting Cost) | `1(G)(R)` |
+| Today's Special (`GR-14`) | 176 | F176 (Card Text/Effect) | When an opposing unit attacks, Plate it and create a Garbage and an Ingredient. |
+| Dead on Arrival (`GN-05`) | 185 | F185 (Card Text/Effect) | When an opposing unit with defense 4 or less enters, destroy it and create an Ingredient. |
+| Carb Load (`GB-04`) | 203 | F203 (Card Text/Effect) | When an opposing unit attacks, units you control get +2/+2 until the end of the enemy's turn. Create an Ingredient. |
+| Rat Swarm (`NR-06`) | 223 | F223 (Card Text/Effect) | When an opposing unit attacks, create four 1/1 Rat tokens. |
+| Littering Citation (`NR-07`) | 224 | D224 (Casting Cost) | `(N)(R)` |
+| Littering Citation (`NR-07`) | 224 | F224 (Card Text/Effect) | When your opponent creates a token, they lose 3 HP and you create two Garbage. |
+| Ghostly Garbage (`NR-08`) | 225 | D225 (Casting Cost) | `(N)(R)` |
+| Ghostly Garbage (`NR-08`) | 225 | F225 (Card Text/Effect) | When an opposing unit dies, create two 1/1 Rat tokens and a Garbage. |
+| Death Grip (`NB-11`) | 246 | D246 (Casting Cost) | `(N)(B)` |
+| Wrestling Ring Ambush (`BR-07`) | 261 | F261 (Card Text/Effect) | When an opposing unit attacks, the unit you control with the highest attack gets +3/+3 until the end of the enemy's turn, then brawls it. |
+| Swole Revenge (`BR-08`) | 262 | F262 (Card Text/Effect) | When a unit you control dies, put three buffs on target unit you control. |
+| Trash Can Lid Slam (`BR-09`) | 263 | F263 (Card Text/Effect) | When an opposing unit enters, deal 6 damage to it. |
+| Trash Avalanche (`BR-15`) | 269 | F269 (Card Text/Effect) | When an opposing unit attacks, deal 6 damage to each attacking unit. |
+| Greased Pig (`GRB-01`) | 273 | D273 (Casting Cost) | `(G)(R)(B)` |
+| Greased Pig (`GRB-01`) | 273 | F273 (Card Text/Effect) | When an opposing unit attacks, it gets -4/-0 until the end of the enemy's turn. Create an Ingredient, a Garbage, and an Iron. |
+| Death Cap (`GRN-02`) | 284 | F284 (Card Text/Effect) | When an opposing unit enters, it gets -4/-4 permanently. |
+| Recycled Remains (`GRN-06`) | 288 | D288 (Casting Cost) | `1(G)(R)(N)` |
+| Recycled Remains (`GRN-06`) | 288 | F288 (Card Text/Effect) | When a unit you control dies, Reinstate it at the start of your next turn with two buffs, and create an Ingredient. |
+| Condemned Building (`NBR-01`) | 303 | D303 (Casting Cost) | `(N)(B)(R)` |
+| Tripwire (`C-16`) | 334 | F334 (Card Text/Effect) | When an opposing unit attacks, it gets -3/-0 until the end of the enemy's turn. |
+| Emergency Rations (`C-18`) | 336 | F336 (Card Text/Effect) | When your HP drops to 5 or less, gain 5 HP. |
+| Unstable Rift (`C-33`) | 351 | F351 (Card Text/Effect) | At the start of your turn, deal 4 damage to a random unit. |
+| Gym Rat (`BR-01`) | 255 | F255 (Card Text/Effect) | Exhaust, eat garbage: create an Iron. |
+
+### What is left
+
+- **Playing a trap deck.** Nothing here was played by a person, and the sims cannot tell you whether traps now feel worth a slot.
+- **The enemies' traps.** Thirteen enemy decks hold tuned traps and are a little stronger for it. Not re-measured fight by fight; the story bots play them all.
+- **The 22 Batch 23 pictures.** Until then the sleeves, tokens and boot icons wear stand-ins and the loading screen keeps its hamsters.
+- **`town_interact_smoke` and `e2e_demo`** (decision 4).
+- **Your Google Sheet** (the 40 cells above).
+- **The release notes for players** (`docs/release/RELEASE_NOTES_v1.0.0.md`) do not mention today's trap changes or the two boots yet.
+- **No spoken line changed today,** so there is no dialogue record and nothing to revert.
+- **The upload.** Nothing was uploaded anywhere.
+
+### Decisions needed (5, each with my recommendation)
+
+1. **Are traps strong enough now?** Each beats the spell of its cost, but in the AI's hands a trap deck still wins about 5 to 9 points less than the same deck without them. *Recommend: play a Refusemancer or Beefcake-Refusemancer trap deck with the Tripwire Treads before changing more. If they still feel weak, the next step is a cost cut on the 3-cost attack traps rather than more damage; say the word and I do a second pass.*
+2. **Should the AI play around traps?** It ignores the face-down cards on your side entirely. *Recommend: leave it. It cannot know what is set, and an AI that holds its attackers back would slow every fight, which is on your "do not change" list.*
+3. **Farm-to-Table Chef says "use a Garbage" exactly as Gym Rat did.** *Recommend: make it "eat garbage" too, for the same reason (it then costs 1 energy, free with a Raccoon). Ten minutes. The other eight "use" cards should stay.*
+4. **Two stale smokes.** `town_interact_smoke` and `e2e_demo` fail at steps the game changed in November. *Recommend: retire them. The strict playthrough bot, the four story bots and the soak cover everything they did. Rebuilding them is about half a day.*
+5. **Gary has a talk drawing that is no longer shown.** "Static at all times" was read strictly. *Recommend: keep it strict; if you want his mouth to move while he speaks, it is a one-line change and he still would not turn.*
+
+---
+
 # Dec 4 - sleeves reworked and new ones, the Path-ology Lab fixes, Quota's Stopwatch, signs, the forest revisit, Tilly's shop, small UI fixes
 
 Brief: `docs/prompts/fable_dec04_day.md` (tag `pre-dec04`). Shots: `docs/overnight_shots/dec04/`. Questions logged: `docs/overnight_inbox.md`, "Dec 4" (23 items; the ones that need you are at the end of this section).

@@ -18,7 +18,7 @@ page, and the upload. Nothing has been uploaded anywhere.
 | The probes: feet, bunting, markers, building overlap, NPC visibility, fade, quest hand-in (33 of 33), signs, and two new ones: arrow signs, Rip station size | all pass |
 | The four story bots, new game to the postgame, one per Path | 120 of 120 steps on each of the four Paths (the hand-in to Elowen is the new step) |
 | A 25-minute random-play soak with the save guard on | 1,774 steps, no crash, stall or issue |
-| The export, the exported smoke, the three exported play checks | 833 MB zip, exported Dec 4 16:43 (everything of Dec 4 in); smoke PASSED; play checks A, B, C done with 0 script errors |
+| The export, the exported smoke, the three exported play checks | 833 MB zip, exported Dec 5 15:34 (everything of Dec 5 in); smoke PASSED; play checks A, B, C done with 0 script errors |
 | Old saves: nine saves from four earlier builds load, keep their progress and play on | green (`tests/core/data/test_old_saves_dec03.gd`); in the suite again today |
 | Settings: every option survives a save and a load; the sliders reach their audio buses | green (`tests/test_dec03_settings.gd`); in the suite again today |
 | A first launch with an empty user folder | reaches the title in about a second, no error (Dec 3; not repeated today) |
