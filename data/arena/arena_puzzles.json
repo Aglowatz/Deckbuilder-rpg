@@ -275,7 +275,7 @@
 				"player": {
 					"hp": 4,
 					"infrastructure": {
-						"B": 5,
+						"B": 4,
 						"N": 3,
 						"G": 1
 					},
@@ -313,10 +313,10 @@
 			],
 			"synergy": "One unit's attack counted three times: GLP-100 (Gourmand-Beefcake) makes it 13, Flex on 'Em (Beefcake) needs it alive for 4, then Dead Weight (Necrocrat-Beefcake) sacrifices it for 13 and your own trap Death Grip (Necrocrat-Beefcake), set this turn, springs on that death for 13 more.",
 			"solution": [
-				"Overexert Millstone Pusher for (B)(B): 11 energy this turn.",
+				"Overexert Millstone Pusher for (B)(B): 10 energy this turn.",
 				"Play GLP-100 (3 energy) and destroy it on Un-Deadlifter: +10 attack, defense 1 (13/1).",
 				"Play Flex on 'Em (3 energy) NOW, while a unit with 5 or more attack stands: 4 damage (30 -> 26).",
-				"Set Death Grip (3 energy): 'When a unit you control dies, your opponent loses HP equal to its attack.'",
+				"Set Death Grip (2 energy): 'When a unit you control dies, your opponent loses HP equal to its attack.'",
 				"Play Dead Weight (2 energy) and destroy Un-Deadlifter for it: 13 damage to your opponent (26 -> 13), and Death Grip springs for 13 more (13 -> 0)."
 			],
 			"decoys": [

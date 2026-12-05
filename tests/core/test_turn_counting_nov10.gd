@@ -84,7 +84,7 @@ func test_no_card_says_a_bare_until_end_of_turn() -> void:
 				assert_true(text.contains("opposing unit attacks"), "%s: the enemy's turn only for a trap that fires on it" % str(id))
 	assert_eq(bare.size(), 0, "bare 'until end of turn' left on: " + ", ".join(bare))
 	assert_gt(your, 20, "the pumps say whose turn they last until")
-	assert_eq(enemy, 4, "the four attack traps")
+	assert_eq(enemy, 5, "the five attack traps (Turf War joined them on Dec 5)")
 
 
 func test_the_log_header_names_the_turn() -> void:
