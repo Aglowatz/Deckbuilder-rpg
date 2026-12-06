@@ -4,6 +4,16 @@ Leave instructions here for the overnight run (one per line). The run reads this
 
 Older open questions (Oct 17 overnight, the rebalance, the v0.4.0 playtest build) are in `docs/overnight/inbox_archive.md`.
 
+## Dec 5 night - questions logged during the run (the safest choice was taken)
+
+Brief: `docs/prompts/fable_dec05_night.md` (tag `pre-dec05-night`). Report: top of `docs/overnight_report.md`. Shots: `docs/overnight_shots/dec05n/`.
+
+**Your answers (Part A)**
+
+1. **Farm-to-Table Chef reads "Exhaust, eat garbage: create an Ingredient."**, not "eat a Garbage". Your note said "eat a Garbage, like Gym Rat", and Gym Rat's card says "eat garbage" (as every other eat card and the Glossary do, and the card's tooltip finds the keyword under that spelling). I kept the two twins identical. Tell me if you want the article on both.
+2. **The Chef costs 1 energy more to use now,** as Gym Rat does since this morning: that is what "eat" is (1 energy and a Garbage, free with a Raccoon, counts for "whenever you eat garbage").
+3. **The two retired smokes are deleted, not parked** (`tools/e2e_demo.gd`, `e2e_launcher.*`, `run_e2e.sh`, `town_interact_smoke.*`, `run_town_interact_smoke.sh`). Git keeps them (tag `pre-dec05-night`). The old day-by-day logs (`docs/progress.md`, `docs/backlog.md`, `docs/design/open_questions.md`) still name them as history; the README and the tool comments do not.
+
 ## Dec 5 - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec05_day.md` (tag `pre-dec05`). Report: top of `docs/overnight_report.md`. Shots: `docs/overnight_shots/dec05/`.

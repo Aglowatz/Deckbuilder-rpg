@@ -121,9 +121,8 @@ cheats (`docs/dev_menu.md`). It does not exist in a release export.
 
 ```
 tools/run_tests.sh                  # GUT unit tests (headless)
-tools/run_e2e.sh                    # plays the whole demo through the real UI with injected input (windowed, ~2 min)
 tools/run_battle_human_smoke.sh     # regression test: 6+ human battle turns via injected mouse only (windowed)
-tools/run_town_interact_smoke.sh    # regression test: NPC/vendor/station interaction via E/Space/Click (windowed)
+tools/run_gamepad_smoke.sh          # regression test: the controller through the title, the town, a shop and a battle (windowed)
 tools/shot.sh <scene> <name> [--k=v] # screenshot of a scene to _screenshots/<name>.png (git-ignored)
 Godot --path . res://tools/battle_smoke.tscn   # one battle through real mouse clicks
 Godot --headless --path . -s res://tools/run_dungeon_simulation.gd -- --runs=500  # tutorial-dungeon win rate -> docs/balance_report.md
@@ -134,7 +133,7 @@ tools/sync_assets.sh                # copy the audio files named in app/audio_ca
 `bash tools/export_windows.sh <version>` in the foreground (~4 min). It ends with `EXPORT OK` and the zip path; on any problem it
 prints `EXPORT STOPPED` and leaves the previous zip untouched. Details and how to check a zip: `docs/release/how_to_build.md`.
 
-The two `run_*_smoke.sh` scripts and `run_e2e.sh` open a real window for injected mouse/keyboard
+The `run_*_smoke.sh` scripts open a real window for injected mouse/keyboard
 input; run them one at a time, not alongside each other or the editor, on a memory-constrained
 machine.
 

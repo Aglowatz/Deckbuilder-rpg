@@ -1,6 +1,6 @@
 {
 	"_about": "Two-Path cards, second half: Gourmand-Refusemancer (GR), Necrocrat-Beefcake (NB), Necrocrat-Refusemancer (NR). Written from each card's text.",
-	"GR-01": {"kw": [], "cases": [{"do": ["play", "nextturn", "act 0", "= res me garbage -1", "= res me ingredient +1", "= exh SELF"]}]},
+	"GR-01": {"kw": [], "cases": [{"do": ["play", "nextturn", "act 0", "= res me garbage -1", "= res me ingredient +1", "= exhinfra me 1", "= exh SELF"]}, {"name": "no Garbage: it cannot", "setup": ["res me garbage 0"], "do": ["play", "nextturn", "noact 0"]}]},
 	"GR-02": {"kw": [], "cases": [{"do": ["play", "nextturn", "act 0", "= res me garbage -1", "= res me ingredient +1", "= hp me +2", "= exhinfra me 1", "= exh SELF"]}]},
 	"GR-03": {"kw": [], "cases": [{"setup": ["field me tok T-05 as GO"], "do": ["play", "= res me garbage +1", "= res me ingredient +1", "= kw GO +swat", "= kw M1 -swat"]}]},
 	"GR-04": {"kw": [], "cases": [{"do": ["play", "endturn", "oppattack E1", "= tok me T-17 +1", "= tokstat me T-17 3/3", "= self refuse me"]}]},

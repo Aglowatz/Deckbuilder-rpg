@@ -1,7 +1,7 @@
 extends Node
 ## Main scene for the hidden-tunnel skip smoke test: starts the StoryV2FinalSmoke driver on
 ## the root (so it survives the scene change from the starting area to town) and switches to the
-## starting area. Mirrors tools/e2e_launcher.gd's pattern exactly.
+## starting area.
 
 
 func _ready() -> void:

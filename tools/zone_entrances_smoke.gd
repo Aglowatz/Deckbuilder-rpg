@@ -117,7 +117,7 @@ func _wait_for_zone() -> Node:
 
 
 ## The same crude "no pathfinding, teleport the last bit if stuck" mover the existing town smoke
-## test uses (tools/town_interact_smoke.gd) - correctness here is about lock/unlock and scene
+## test used (retired Dec 5 2026) - correctness here is about lock/unlock and scene
 ## transitions, not pathfinding.
 func _walk_to(town: TownScene, spot_id: String, must_walk: bool = false) -> void:
 	var spot: TownScene.Spot = null

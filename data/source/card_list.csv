@@ -234,7 +234,7 @@ Use three Red Tape: Reinstate target unit from your Refuse Pile. Do this only on
 When this unit enters, your opponent loses 2 HP and you gain 2 HP.",2/3,Every soul is filed in triplicate. One copy is for you.,"A hooded skeletal clerk with a ledger and a lantern, drifting over a desk, a thin ribbon of light flowing from a startled adventurer into the ledger.",Nov 25 night (Part F: health for every Path); temporary art,,,,AI-new,N-39
 ,,,,,,,,,,,,,,
 Gourmand / Refusemancer:,,,,,,,,,,,,,,
-1,(U),Farm-to-Table Chef,(G)(R),Unit,"Exhaust, use a Garbage: create an Ingredient.",2/2,Locally sourced. Very locally.,A cheerful chef in a straw hat pulling glowing vegetables straight out of a compost-rich garden bed and tossing them into a pot.,,,,,AI-new,GR-01
+1,(U),Farm-to-Table Chef,(G)(R),Unit,"Exhaust, eat garbage: create an Ingredient.",2/2,Locally sourced. Very locally.,A cheerful chef in a straw hat pulling glowing vegetables straight out of a compost-rich garden bed and tossing them into a pot.,,,,,AI-new,GR-01
 2,(U),Freegan Forager,1(G)(R),Unit,"Exhaust, eat garbage: create an Ingredient and gain 2 HP.",2/3,Best-before dates are a social construct.,"A resourceful forager in a patched apron gleefully pulling a perfect-looking cake out of a dumpster, a raccoon nodding approvingly.",,,,,AI-new,GR-02
 3,(U),Dumpster Gourmet,2(G)(R),Unit,"When this unit enters, create a Garbage and an Ingredient.
 

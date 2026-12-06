@@ -6,7 +6,7 @@ extends Node
 ## (Part C) -> a real battle with an equipped item, checking its hover tooltip (Part B) -> win it
 ## -> a level-up popup fires again after the win (Part A, same screen as every other source).
 ## Screenshots every new/changed screen along the way to _screenshots/ (git-ignored).
-## Uses the same launcher pattern as tools/e2e_demo.gd/e2e_launcher.gd (added to get_tree().root
+## Uses a launcher (added to get_tree().root
 ## directly, so it survives the starting-area -> town scene change) - see
 ## tools/final_flow_launcher.gd. Run windowed (real viewport needed for injected input):
 ##   Godot --path . res://tools/final_flow_launcher.tscn
@@ -138,7 +138,7 @@ func _equip_a_test_item() -> ItemData:
 	return item
 
 
-## Also deliberate test setup (same spirit as tools/e2e_demo.gd's D58: "forces one battle's XP
+## Also deliberate test setup (D58: "forces one battle's XP
 ## high enough to cross ... a level"): sets the profile's XP right at the edge of the next level so
 ## the upcoming battle's real reward XP is what actually crosses it, not a bigger jump than a real
 ## fight could cause.

@@ -47,7 +47,27 @@ The story takes about 12 to 20 hours. There is a good deal to do after it.
   text size and UI scale; a colour-blind aid; reduce shake, motion and flashing; battle speed up to 4x; a Low-end graphics
   preset for laptops without a graphics card; a Glossary of every keyword and rule in the pause menu.
 
-## New in this build (Dec 4)
+## New in this build (Dec 5)
+
+- **Traps do more.** A trap can be played around, so each one now does noticeably more than a spell of its cost. 30 of the 42
+  traps were tuned up and none got weaker. A few examples: Rusty Spring Trap deals 4 (it dealt 2), Trash Can Lid Slam deals 6
+  (3), Trash Avalanche deals 6 to each attacker (4), Death Cap gives -4/-4 (-2/-2), Dead on Arrival destroys a unit with
+  defense 4 or less (2 or less), Rat Swarm makes four Rats (three), Tripwire gives -3/-0 (-2/-0), Emergency Rations restores
+  5 HP (4). Twelve traps cost 1 or 2 less, among them Reclaimed Land, Recycling Day, Bulk Trash Day, Sent Back to the Kitchen,
+  Today's Special, Death Grip and Condemned Building.
+- **Two pairs of boots for trap decks.** The **Tripwire Treads** (Granny Gristle's Compost Grange in the Verdant Dump, 500
+  gold): "You can have one more trap set at a time. The first trap you set each duel costs 1 less." The **Snapback
+  Sneakers** (the prize of Octavia's first Puzzle Table, The Tea Garden Grows): "Whenever one of your traps springs, draw a
+  card." If you had already won that table, the Sneakers are yours the next time you open the Puzzle Tables.
+- **Unstable Rift deals 4** to a random unit at the start of your turn (it dealt 2).
+- **Gym Rat and Farm-to-Table Chef eat their Garbage** ("Exhaust, eat garbage: ..."): like every eat, it costs 1 energy and a
+  Garbage, is free with a Raccoon, and counts for "whenever you eat garbage".
+- **Cards no longer stay enlarged** after the pointer leaves them (the draft's picks, reward boxes, the refuse pile and every
+  other place a card grows under the pointer), and a card at the edge of the draft deck's list is no longer cut off.
+- **The Gainlands' wheels** are run by the land's own creatures: the mountain goat in the west wheel and the hamster in the
+  south-east one.
+
+## Earlier (Dec 4)
 
 - **Card sleeves, 22 of them.** Each of the seven great characters has a Full Art sleeve beside the medallion one; Primm,
   Prismatic and a shimmering Path-ology sleeve are new. "Your Path's back" is gone: every deck simply wears a sleeve, and a

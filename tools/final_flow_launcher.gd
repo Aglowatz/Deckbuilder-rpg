@@ -1,7 +1,7 @@
 extends Node
 ## Main scene for the FINAL end-to-end flow: starts the FinalFlowSmoke driver on the root (so it
 ## survives every scene change - starting area -> town -> battle -> town) and switches to the
-## starting area. Mirrors tools/e2e_launcher.gd's pattern exactly.
+## starting area.
 
 
 func _ready() -> void:

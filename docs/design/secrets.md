@@ -54,7 +54,7 @@ nice head start, not a shortcut past the level-10 vendor unlock):
 | `uplands_ridge` | North Uplands, world (11, -3) | A quiet grass shelf above the main overlook path, north of the district's existing chest | **Traveler's Boots** (equipment, Boots) |
 | `harbor_dock_back` | Harbor Dock, world (16, 2) | Tucked in a stand of trees at the district's inland edge, a row over from the dock's main chest | **Solid Plate** (equipment, Armor) |
 
-Verified with a real windowed run (`tools/town_interact_smoke.gd`, extended alongside Part C's
+Verified at the time with a real windowed run (the town interaction smoke, retired on Dec 5 2026; extended alongside Part C's
 equipment-vendor coverage): walks to `uplands_ridge`, confirms no prompt from 4m, confirms the
 prompt appears up close, opens it and confirms `owned_equipment` actually gains the piece.
 

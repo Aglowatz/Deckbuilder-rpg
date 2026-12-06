@@ -26,7 +26,7 @@ func run() -> void:
 
 	# Not must_walk: Grave Hollow is a distant, indirect district this simple 4-direction bot
 	# (no obstacle-avoidance/pathfinding) may not reach in time - the same tolerance
-	# tools/town_interact_smoke.gd already gives its own distant spots, teleporting on stall
+	# the old town smoke (retired Dec 5 2026) gave its own distant spots, teleporting on stall
 	# instead. "The keyboard genuinely moves the hero" is already proven elsewhere (that same
 	# smoke test's first check, and corrupted_npc_smoke.gd's) - this test is about the battle
 	# flow, not re-proving basic movement.

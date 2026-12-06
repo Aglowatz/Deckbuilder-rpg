@@ -1,8 +1,8 @@
 # Card scripts: dual-Path sections (Gourmand/Refusemancer, Gourmand/Necrocrat, Gourmand/Beefcake, Necrocrat/Refusemancer,
 # Necrocrat/Beefcake, Beefcake/Refusemancer).
 
-== GR-01 @0e01a31ccfe2  # Farm-to-Table Chef
-act | exhaust, use(garbage) => create(ingredient)
+== GR-01 @47fb60715885  # Farm-to-Table Chef
+act | exhaust, eat => create(ingredient)
 
 == GR-02 @13bf1bebf2ca  # Freegan Forager
 act | exhaust, eat => create(ingredient); gain(me,2)

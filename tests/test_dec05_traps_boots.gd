@@ -110,7 +110,7 @@ func test_no_card_says_use_a_garbage_in_an_exhaust_cost_but_the_listed_ones() ->
 		if card != null and (card.rules_text.to_lower().contains("use a garbage") or card.rules_text.to_lower().contains("use two garbage")) and not still.has(card.id):
 			still.append(card.id)
 	still.sort()
-	assert_eq(still, ["BR-14", "GR-01", "GR-08", "GR-09", "GR-13", "NR-04", "R-11", "R-26", "R-38"] as Array[String])
+	assert_eq(still, ["BR-14", "GR-08", "GR-09", "GR-13", "NR-04", "R-11", "R-26", "R-38"] as Array[String])
 
 
 # ---- the two trap boots -------------------------------------------------------------------------------------------------------------
