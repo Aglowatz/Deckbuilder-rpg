@@ -214,6 +214,13 @@ func track(quest_id: String) -> bool:
 
 ## Index of the current step: the first objective not yet met (objectives are ordered). `objectives.size()` when every one is met.
 func current_index(quest: QuestData, state: UnlockState) -> int:
+	# Dec 5 night (Part D3, the first-hour runs): "Free the Four Zones" points at the hero's own Path zone first while it is not free (the
+	# Gourmand and Necrocrat runs found its arrow on the Gainlands while Elder Maren and the HUD sent them down their own road)
+	if quest.id == QuestDefinitions.FREE_ZONES and state != null and not state.first_zone.is_empty():
+		for index: int in range(quest.objectives.size()):
+			var objective: QuestObjective = quest.objectives[index]
+			if objective.target_kind == QuestObjective.TargetKind.ZONE_FLAG and objective.target_area == state.first_zone and not objective_met(quest, index, state):
+				return index
 	for index: int in range(quest.objectives.size()):
 		if not objective_met(quest, index, state):
 			return index

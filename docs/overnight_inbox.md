@@ -37,6 +37,44 @@ Brief: `docs/prompts/fable_dec05_night.md` (tag `pre-dec05-night`). Report: top 
 16. **A damaged save loads its newest good backup by itself and says so** (a line on the load screen's row beforehand, a notice after loading), instead of stopping to ask: the alternative for the player was "That save could not be loaded". The older backups stay under "Restore from backup".
 17. **Backups are files beside the save** (`slot_2.json.bak`, `.bak2`, `.bak3`); a campaign's Copy and Delete carry them. About 60 KB each, at most 18 files a campaign.
 
+**Performance and size (Part C)**
+
+18. **Measured in the exported content, not the .exe itself.** The release .exe refuses a script or a pack override, so the play-script
+    measurements run the exported pack with the stock Godot binary, with the build cache told to behave exactly as in a release
+    (`WAYWARD_AS_EXPORT=1`). Shaders, imports and compression are the export's own.
+19. **Nothing that draws was changed** (no light, shadow, particle, texture or quality setting): stutter while walking is already rare
+    (at most one frame in 600 over 33 ms), so the work went into loading. The loading screen now appears at once over the old picture
+    (it used to wait for a colour fade), and the next scene's files load on threads behind it.
+20. **The real remaining load cost is building each zone on the main thread** (1.5 to 3 s of builder work per zone). Moving that off the
+    main thread is a rewrite of every zone's build; not done two weeks before the beta (decision in the report).
+21. **The build size did not change:** 0.7 MB of unreferenced files in all, no source PNGs shipped, docs/tests/tools excluded, textures
+    already right-sized on Nov 3, the music untouched as you asked.
+22. **The "RAM" figure** (Windows' working set) read about 1 GB higher in the after-runs; Godot's own memory and video memory are
+    identical, and the same figure appears with the new loading switched off, so it is Windows trimming pages on the earlier runs.
+
+**Battle comforts (Part D4)**
+
+23. **The reasons come from the rules engine** (`GameState.why_not_playable`): the same checks that decide whether a card can be played,
+    so the reason is never a guess. The hover label sits just above the raised card and never takes the mouse; a click says the same.
+24. **"Hand full" is not one of the reasons**: a full hand never stops a card being played in this game (it limits drawing). "Just
+    Arrived" and "once per turn" are about cards already on the table: their hover box already lists Just Arrived; an ability used up
+    this turn simply isn't offered.
+25. **Auto-end turn already existed** (Oct 18, off by default, Settings > Battle). It now waits through a 3-second countdown with a Cancel
+    above the End Turn button; Cancel keeps the turn open until the next one. It never runs for a bot or during the guided first duels.
+26. **The hints' switch is the existing "Tutorial tips" in Settings** (it already turned off every first-time hint); no second switch was
+    added. The new hints are shown once each, the first time a card of yours uses the mechanic; the sleeve hint the first time the sleeve
+    picker opens.
+
+**The first hour (Part D3)**
+
+27. **Each Path ran 12 minutes of the strict bot** (real walking, real fights, no shortcuts), which covers about a new player's first hour
+    (the bot fights at speed and skips side content). Four hours of bot play would have used the night.
+28. **The quest arrow now points at your own Path's zone first.** "Free the Four Zones" pointed every new player at the Gainlands, while
+    Maren and the HUD sent three Paths in four down their own road. Nothing about which zones are open changed.
+29. **The HP left after each fight was not recorded** by the bot; it is now, for the next run.
+30. **House rule broken once:** the arrow fix was saved while the last bot run (Refusemancer) was still going. That run had loaded its
+    scripts already and is unaffected; the fix was tested afterwards.
+
 ## Dec 5 - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec05_day.md` (tag `pre-dec05`). Report: top of `docs/overnight_report.md`. Shots: `docs/overnight_shots/dec05/`.

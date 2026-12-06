@@ -24,3 +24,6 @@ var counters: Dictionary = {}
 var zones_completed: int = 0
 ## The postgame is unlocked (Primm defeated).
 var postgame: bool = false
+## Dec 5 night (Part D3): the Path zone Elder Maren sends this hero to first (PathDirection.zone_of the starting Path); "" for none.
+## "Free the Four Zones" points at that zone before the others, so its arrow agrees with Maren and the HUD's "Your Path" line.
+var first_zone: String = ""

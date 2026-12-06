@@ -637,6 +637,7 @@ func unlock_state() -> UnlockState:
 	state.counters = counters
 	state.zones_completed = ZoneCompletion.count(flags)
 	state.postgame = profile != null and profile.postgame_unlocked
+	state.first_zone = PathDirection.zone_of(profile.primary_affinity) if profile != null else ""  # Dec 5 night (Part D3)
 	if profile != null:
 		for card: CardData in profile.owned_cards:
 			state.owned_cards[card.id] = int(state.owned_cards.get(card.id, 0)) + 1

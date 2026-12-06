@@ -773,7 +773,9 @@ func _win(battle: BattleScreen, label: String) -> void:
 		"won":
 			_last_win = true
 			_fights["won"] = int(_fights["won"]) + 1
-			print("%s: fight won for real: %s (level %d)" % [TAG, label, level])
+			# Dec 5 night (Part D3): the HP left after the fight (the duel's own count; the run's in a dungeon)
+			var hp_left: int = battle.game.players[0].hp if is_instance_valid(battle) and battle.game != null else -1
+			print("%s: fight won for real: %s (level %d, %d HP left)" % [TAG, label, level, hp_left])
 		"lost":
 			_fights["lost"] = int(_fights["lost"]) + 1
 			_note("DEV HELP: the pilot LOST %s at level %d (turn %d) - decreed" % [label, level, battle.game.turn if battle.game != null else -1])
