@@ -1,0 +1,10 @@
+# Dec 6 (Part C): the opening forest only, three samples (standing, walking, standing), to settle a small gap between two executables.
+wait 4
+uncap
+dev newgame
+wait 12
+skip_dialogue
+loadtime forest_new_game
+frames 8 forest
+frames 8 forest_walk walk
+frames 8 forest_again

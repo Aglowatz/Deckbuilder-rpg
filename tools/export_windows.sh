@@ -32,6 +32,8 @@ swapping=0
 cleanup() {
 	# a stage or a half-written zip never survives a stopped run; the final folder and zip are only touched by the swap below
 	if [ "$swapping" = 0 ]; then rm -rf "$stage" "$zip_tmp"; fi
+	# the export preset as it is committed (the custom template's path is only written into it for the export itself)
+	if [ -f export_presets.cfg.template_backup ]; then mv -f export_presets.cfg.template_backup export_presets.cfg; fi
 }
 trap cleanup EXIT
 stop() {
@@ -110,8 +112,28 @@ fi
 # --- 3. export into the stage ---
 echo "--- exporting to $stage (windowed, with the shader baker; about 2.5 minutes) ---"
 mkdir -p "$stage"
+# Dec 6 (Part C): the smaller game executable. The custom release template (docs/build/custom_template.md; built by
+# tools/build_custom_template.sh, about 63 MB against the stock 109 MB) is used when the file is there AND it is the very file
+# that passed the checks (its SHA-256 is in tools/custom_template.sha256). Anything else exports with Godot's stock template,
+# as before. STOCK_TEMPLATE=1 forces the stock one. The preset file is put back as it was right after the export.
+template="${WAYWARD_TEMPLATE:-builds/templates/wayward_windows_release_x86_64.exe}"
+template_used="stock"
+if [ "${STOCK_TEMPLATE:-0}" != 1 ] && [ -f "$template" ] && [ -f tools/custom_template.sha256 ]; then
+	want_sha="$(grep -v '^#' tools/custom_template.sha256 | awk 'NF {print $1; exit}')"
+	have_sha="$(sha256sum "$template" | awk '{print $1}')"
+	if [ -n "$want_sha" ] && [ "$want_sha" = "$have_sha" ]; then
+		template_abs="$(cygpath -m "$(cd "$(dirname "$template")" && pwd)/$(basename "$template")")"
+		cp -f export_presets.cfg export_presets.cfg.template_backup
+		node -e "const fs=require('fs');let s=fs.readFileSync('export_presets.cfg','utf8');const i=s.indexOf('custom_template/release=\"\"');if(i<0)process.exit(1);s=s.slice(0,i)+'custom_template/release=\"'+process.argv[1]+'\"'+s.slice(i+'custom_template/release=\"\"'.length);fs.writeFileSync('export_presets.cfg',s);" "$template_abs" || stop "could not write the custom template into export_presets.cfg"
+		template_used="custom ($template, sha256 ${have_sha:0:12})"
+	else
+		echo "NOTE: $template is not the approved template (sha256 ${have_sha:0:12}, approved ${want_sha:0:12}): exporting with the stock template."
+	fi
+fi
+echo "template: $template_used"
 measure export --path . --export-release '"Windows Desktop"' "$stage/TheWaywardPath.exe"
 code=$?
+if [ -f export_presets.cfg.template_backup ]; then mv -f export_presets.cfg.template_backup export_presets.cfg; fi
 [ "$code" = 0 ] || stop "Godot exited with code $code - killed or failed (log: $logs/export.log)"
 # Any Godot ERROR line stops the build, except the at-exit resource note every run prints (a file named error_004.ogg is not an error).
 if sed 's/\x1b\[[0-9;]*m//g' "$logs/export.log" | grep -E "^(ERROR|SCRIPT ERROR):" | grep -v "resources still in use at exit"; then
@@ -123,7 +145,11 @@ echo "--- checking the build ---"
 exe="$stage/TheWaywardPath.exe"
 pck="$stage/TheWaywardPath.pck"
 [ -f "$exe" ] || stop "no exe in $stage"
-[ "$(bytes_of "$exe")" -gt 50000000 ] || stop "the exe is only $(bytes_of "$exe") bytes (expected ~100 MB)"
+[ "$(bytes_of "$exe")" -gt 50000000 ] || stop "the exe is only $(bytes_of "$exe") bytes (expected ~63 MB with the custom template, ~109 MB with the stock one)"
+if [ "$template_used" != "stock" ]; then
+	# the exported exe is the template with the icon and version stamped in: it must be the custom one, not a silent fallback
+	[ "$(bytes_of "$exe")" -lt 90000000 ] || stop "the custom template was asked for but the exe is $(bytes_of "$exe") bytes (the stock template's size)"
+fi
 [ -f "$pck" ] || stop "no .pck in $stage"
 min_pck=$(( est_mb * 9 / 10 ))
 [ "$min_pck" -lt 300 ] && min_pck=300
@@ -174,6 +200,7 @@ swapping=0
 zip_mb=$(mb_of "$zip_path")
 echo "--- exported ---"
 echo "zip: $zip_path = ${zip_mb} MB (checked: CRCs, contents, size); build folder: $final"
+echo "executable: $(( $(bytes_of "$final/TheWaywardPath.exe") / 1048576 )) MB, template: $template_used"
 echo "peak memory: import $(peak_of import) MB, export $(peak_of export) MB (Godot working set; logs in $logs/)"
 echo "--- size by category ---"
 node tools/build_audit.js | sed -n '1,/^### 30 largest/p' | head -30

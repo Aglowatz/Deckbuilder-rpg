@@ -13,6 +13,8 @@ const FIXED = [
 	"data/source/*.csv.csv", "*.psd", "*.blend", "*.xcf", "*.kra",
 	// Oct 23 export pass: the character look test's hd2d/painted heroes (scenes/dev only; the game's sprites are under world_test/).
 	"assets/art/characters/*",
+	// Dec 6 (Part C.3): two stray dev files were in the shipped pack (6 KB): the probe scratch folder and the test runner's config.
+	"_probe/*", ".gutconfig.json",
 ];
 
 const out = cp.execFileSync(process.execPath, [path.join(__dirname, "unused_assets.js"), "--dir", "assets", "--list"], { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
