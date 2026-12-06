@@ -47,7 +47,14 @@ The story takes about 12 to 20 hours. There is a good deal to do after it.
   text size and UI scale; a colour-blind aid; reduce shake, motion and flashing; battle speed up to 4x; a Low-end graphics
   preset for laptops without a graphics card; a Glossary of every keyword and rule in the pause menu.
 
-## New in this build (Dec 5)
+## New in this build (Dec 6)
+
+- **Studio 3 AM: Reps and the other card games:** a card no longer grows over the results message when the pointer rests on
+  it, so "Play again" and "Leave" are always in reach. The same holds for every message, picker and pop-up in the game: while
+  one is open, the cards under it stay still.
+- **The Gainlands:** the pale green shapes floating on the islands are gone (they were leftover decoration, not markers).
+
+## Earlier (Dec 5)
 
 - **Traps do more.** A trap can be played around, so each one now does noticeably more than a spell of its cost. 30 of the 42
   traps were tuned up and none got weaker. A few examples: Rusty Spring Trap deals 4 (it dealt 2), Trash Can Lid Slam deals 6
