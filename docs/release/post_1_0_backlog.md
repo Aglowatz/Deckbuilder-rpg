@@ -7,7 +7,7 @@ critic (`docs/review/critic_rc1/report.md`), the Nov 6-8 critics, `docs/release/
 
 | Step | How | Effort |
 |---|---|---|
-| Collect | itch.io page comments + the F8 report folders testers send (`%APPDATA%\Deckbuilder-RPG\feedback\<stamp>\`: `report.json`, `screenshot.png`, the save, `wayward.log`). Ask for the log on every "it froze". | - |
+| Collect | itch.io page comments + the F8 report zips testers send (since Dec 5: one `WaywardPath-bug-report_v<version>_<date>.zip` from `Documents\The Wayward Path\Bug Reports\`, holding `note.txt`, `report.json`, `system.txt`, `screenshot.png`, the save and `wayward.log`; `node tools/feedback_row.js <zip or folder of zips>` unpacks and logs them). Ask for the log on every "it froze". | - |
 | Triage | one row per report in `docs/playtest/feedback_log.md` (date, build, PC, what, severity, decision). Blockers (cannot progress, crash, save lost) first; then "stuck for 10 minutes" wayfinding; then polish. | S per batch |
 | Reproduce | `bash tools/play.sh` with a script that follows the report; `dev load` the tester's save copied into `user://dev_saves/` if they sent one. | S each |
 | Fix and ship | small-prompt template 1 in `docs/HANDOFF.md`; a hotfix build is `bash tools/export_windows.sh 1.0.1` + the itch upload (or `butler push`). Keep `CHANGELOG.md` current. | S-M |

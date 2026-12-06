@@ -16,7 +16,8 @@ shot() {  # scene, name, args...
 }
 BATTLE=res://scenes/battle.tscn
 # Part B: Batch 23
-if [ -z "$ONLY" ] || [[ "$ONLY" == b_tool* ]]; then
+# DEC05N_SHOTS=d1 TOOL_RES=1920x1080 bash tools/dec05n_shots.sh tool    (the tool's other parts: d1 the bug report, d4, d5)
+if [ -z "$ONLY" ] || [[ "$ONLY" == b_tool* ]] || [[ "$ONLY" == tool ]]; then
 	for res in ${TOOL_RES:-1920x1080 1280x720}; do
 		timeout 300 /c/Tools/Godot/Godot_v4.7.2-stable_win64.exe --path . --resolution "$res" -s res://tools/dec05n_shots.gd 2>&1 | grep -E "dec05n_shots|SCRIPT ERROR|ERROR"
 	done

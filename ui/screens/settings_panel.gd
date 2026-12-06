@@ -307,7 +307,7 @@ func _build_accessibility() -> void:
 	_body.add_child(_check("Reduce flashing effects", Settings.reduce_flashing, _on_reduce_flashing, "ReduceFlashingCheck"))
 	_body.add_child(_note("Reduce flashing turns full-screen flashes down to a faint glow and removes the red hit flash on cards."))
 	# Overnight Nov 8-9 (Part 4): the log for bug reports - open its folder or copy the latest log to paste into a report.
-	_body.add_child(_note("Found a bug? The game keeps a log of what happened. Open its folder, or copy it and paste it into your report (Report a Problem in the pause menu, or the game's itch.io page)."))
+	_body.add_child(_note("Found a bug? The game keeps a log of what happened. Open its folder, or copy it and paste it into your report (Report a Bug in the pause menu, or the game's itch.io page)."))
 	var log_row: HBoxContainer = UIKit.hbox(14)
 	log_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	var open_logs: FancyButton = FancyButton.make("Open log folder", &"GhostButton", Vector2(240, 48))

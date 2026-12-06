@@ -13,7 +13,7 @@ extends PlayScript
 
 const LOGGER_SCRIPT: String = "res://tools/soak_bot_logger.gd"
 ## Button texts the bot never presses (leaving the game, files on disk, the window itself, key capture).
-const DENY: Array[String] = ["copy", "restore", "rename", "start over", "quit", "exit game", "exit to desktop", "delete", "erase", "overwrite", "report a problem", "folder", "rebind", "reset all", "reset to default", "fullscreen", "windowed", "borderless", "resolution", "window", "monitor", "v-sync", "vsync", "send report", "copy log", "restore defaults", "safe mode", "new game"]
+const DENY: Array[String] = ["copy", "restore", "rename", "start over", "quit", "exit game", "exit to desktop", "delete", "erase", "overwrite", "report a problem", "report a bug", "save report", "folder", "rebind", "reset all", "reset to default", "fullscreen", "windowed", "borderless", "resolution", "window", "monitor", "v-sync", "vsync", "send report", "copy log", "restore defaults", "safe mode", "new game"]
 ## Words that close a screen (the bot presses these less often, so it goes deeper first).
 const CLOSE_WORDS: Array[String] = ["back", "close", "leave", "done", "cancel", "return", "exit", "not now", "no thanks", "later", "skip", "continue", "ok", "got it"]
 ## Town spots the bot never uses (dev shortcuts that rewrite the game state).

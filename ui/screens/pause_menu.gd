@@ -99,11 +99,11 @@ func _build_menu() -> void:
 	feats_button.pressed.connect(_show_feats)
 	column.add_child(feats_button)
 	# Overnight Nov 17 (critic 5 #9): the keyboard key only when no controller is plugged in
-	var feedback: FancyButton = FancyButton.make("Report a Problem (F8)" if Input.get_connected_joypads().is_empty() else "Report a Problem", &"", Vector2(0, 54))
+	var feedback: FancyButton = FancyButton.make("Report a Bug (F8)" if Input.get_connected_joypads().is_empty() else "Report a Bug", &"", Vector2(0, 54))
 	feedback.name = "FeedbackButton"
 	feedback.pressed.connect(SceneManager.open_feedback)
 	column.add_child(feedback)
-	var folder: FancyButton = FancyButton.make("Open feedback folder", &"", Vector2(0, 54))
+	var folder: FancyButton = FancyButton.make("Open bug report folder", &"", Vector2(0, 54))
 	folder.name = "OpenFeedbackFolderButton"
 	folder.pressed.connect(FeedbackReport.open_folder)
 	column.add_child(folder)
@@ -121,6 +121,11 @@ func _build_menu() -> void:
 	column.add_child(version)
 	UiInput.make_focusable(column)
 	PadFocus.focus_soon(_root)
+
+
+## The screen as it was just before the menu opened (null when it could not be read back). The bug report uses it.
+func snapshot() -> Image:
+	return _snapshot
 
 
 func toggle() -> void:

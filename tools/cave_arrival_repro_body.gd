@@ -363,7 +363,7 @@ func _f8_and_esc(town: TownScene) -> void:
 	await _tap_key(KEY_F8)
 	await _seconds(0.8)
 	var form: Node = get_tree().root.find_child("FeedbackForm", true, false)
-	_check(form != null, "F8 opens Report a Problem over %s" % what)
+	_check(form != null, "F8 opens Report a Bug over %s" % what)
 	if form != null:
 		await _tap_key(KEY_ESCAPE)
 		await _seconds(0.6)
@@ -411,7 +411,7 @@ func _load_keys() -> void:
 	_check(SceneManager.busy, "the town is still loading 1.5 s after the click")
 	await _tap_key(KEY_F8)
 	await _seconds(0.6)
-	_check(get_tree().root.get_node_or_null(^"FeedbackForm") != null, "F8 opens Report a Problem over the loading screen")
+	_check(get_tree().root.get_node_or_null(^"FeedbackForm") != null, "F8 opens Report a Bug over the loading screen")
 	await _tap_key(KEY_ESCAPE)
 	await _seconds(0.6)
 	_check(get_tree().root.get_node_or_null(^"FeedbackForm") == null, "Esc closes it again during the load")

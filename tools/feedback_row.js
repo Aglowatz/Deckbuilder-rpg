@@ -2,10 +2,23 @@
 // app/feedback_report.gd). Fills date, version, area / quest step and the notes; guesses category and severity from the notes (correct
 // them in the log). Skips a folder that is already logged. Usage:
 //   node tools/feedback_row.js <report folder> [--reporter=Name] [--category=bug|confusion|balance|praise] [--severity=blocker|high|medium|low] [--log=<md>] [--dry]
+// Dec 5 night: a report is one zip now (Documents/The Wayward Path/Bug Reports/WaywardPath-bug-report_*.zip). A .zip given here, or
+// every .zip in a folder given here, is unpacked beside itself first (Windows' own tar reads zips) and then read like a folder.
 // Loop cycle 4: a folder of report folders (an unzipped batch, or the game's feedback folder) logs every report not logged yet, oldest
 // first; with no folder at all the game's own feedback folder (%APPDATA%/Deckbuilder-RPG/feedback) is used.
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
+
+// Unpacks a report zip into a folder of the same name beside it (once) and returns that folder.
+function unpack(zip) {
+	const folder = zip.replace(/\.zip$/i, '');
+	if (!fs.existsSync(path.join(folder, 'report.json'))) {
+		fs.mkdirSync(folder, { recursive: true });
+		execFileSync('tar', ['-xf', zip, '-C', folder]);
+	}
+	return folder;
+}
 
 const CATEGORIES = ['bug', 'confusion', 'balance', 'praise'];
 const SEVERITIES = ['blocker', 'high', 'medium', 'low'];
@@ -61,13 +74,15 @@ function nextId(log) {
 function main() {
 	const options = parseArgs(process.argv.slice(2));
 	if (!options.folder) {
-		options.folder = path.join(process.env.APPDATA || '', 'Deckbuilder-RPG', 'feedback');
+		options.folder = path.join(process.env.USERPROFILE || '', 'Documents', 'The Wayward Path', 'Bug Reports');
 		console.log(`no folder given: reading ${options.folder}`);
 	}
 	if (!fs.existsSync(options.folder)) {
 		console.error(`no such folder: ${options.folder}`);
 		process.exit(1);
 	}
+	if (/\.zip$/i.test(options.folder)) options.folder = unpack(options.folder);
+	else for (const name of fs.readdirSync(options.folder)) if (/\.zip$/i.test(name)) unpack(path.join(options.folder, name));
 	if (fs.existsSync(path.join(options.folder, 'report.json'))) {
 		addRow(options, options.folder);
 		return;

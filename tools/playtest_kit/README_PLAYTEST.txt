@@ -31,15 +31,16 @@ The game also protects itself: if it did not start or load properly last time, t
 is in Safe Mode on its own, and the title screen says so.
 
 
-REPORTING A PROBLEM
--------------------
-Press F8 at any time in the game (it works on every screen, even during loading or dialogue).
-Write what happened, and press Send. This makes a report folder with a screenshot, your save and
-the game's logs. "Open feedback folder" shows where it went.
+REPORTING A BUG
+---------------
+Press F8 at any time in the game (it works on every screen, even during loading or dialogue), or
+choose "Report a Bug" in the pause menu or on the title screen. Write a short note if you like and
+press Save Report. This makes ONE zip file with your note, a screenshot of the moment you pressed F8,
+your current save, the game's logs and basic system info (Windows version, graphics card, screen
+size, settings; nothing personal). Nothing is sent over the internet: please send us that one file.
 
-Report folders are here:
-    %APPDATA%\Deckbuilder-RPG\feedback\
-(paste that into the address bar of a File Explorer window and press Enter)
+The game shows where the file is, and "Open folder" opens it. The reports are here:
+    Documents\The Wayward Path\Bug Reports\
 
 
 IF THE GAME FROZE OR CRASHED (F8 was not possible)

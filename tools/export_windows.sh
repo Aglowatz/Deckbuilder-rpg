@@ -74,6 +74,10 @@ if [ "${disk_mb:-0}" -lt "$NEED_DISK_MB" ]; then stop "only ${disk_mb} MB free o
 # or scanned during a build. The art tools read these folders with Image.load_from_file, which does not need an import.
 for d in _art_inbox _art_source _screenshots _logs _reference _tmp_tools builds; do [ -d "$d" ] && [ ! -f "$d/.gdignore" ] && : > "$d/.gdignore"; done
 
+# Dec 5 night (Part D1): the build stamp the bug report and its system info carry (app/feedback_report.gd, BUILD_INFO).
+mkdir -p data/build
+printf '[build]\ndate="%s"\nversion="%s"\ncommit="%s"\n' "$(date '+%Y-%m-%d %H:%M')" "$version" "$(git rev-parse --short HEAD 2>/dev/null)" > data/build/build_info.cfg
+
 # --- 1. excludes and import rules ---
 node tools/update_export_excludes.js || stop "update_export_excludes.js failed"
 node tools/apply_import_rules.js || stop "apply_import_rules.js failed"

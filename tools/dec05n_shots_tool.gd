@@ -22,10 +22,15 @@ func run(scene_tree: SceneTree) -> void:
 	Session.ensure_game(Affinity.Type.REFUSEMANCER)
 	Session.set_flag(&"tip_deck")
 	Session.toasts.visible = false
-	await _picker(tag)
-	await _tokens(tag)
-	await _loading(tag)
-	await _icons(tag)
+	# DEC05N_SHOTS picks the parts (a comma list: b, d1, d4, d5); all of Part B by default
+	var parts: PackedStringArray = OS.get_environment("DEC05N_SHOTS").split(",", false) if not OS.get_environment("DEC05N_SHOTS").is_empty() else PackedStringArray(["b"])
+	if parts.has("b"):
+		await _picker(tag)
+		await _tokens(tag)
+		await _loading(tag)
+		await _icons(tag)
+	if parts.has("d1"):
+		await _bug_report(tag)
 	print("dec05n_shots: done (%s)" % tag)
 
 
@@ -153,6 +158,30 @@ func _icons(tag: String) -> void:
 	_save("b_character_boots_%s" % tag)
 	screen.queue_free()
 	await _settle(4)
+
+
+## Part D1: the bug report form over the title screen, before and after "Save Report" (the report goes to a test folder).
+func _bug_report(tag: String) -> void:
+	FeedbackReport.base = "user://test_saves/shot_bug_reports"
+	Session.new_game()
+	var title: Node = (load("res://scenes/title.tscn") as PackedScene).instantiate()
+	root.add_child(title)
+	await tree.create_timer(2.0).timeout
+	_save("d1_title_report_a_bug_%s" % tag)
+	var form: FeedbackForm = FeedbackForm.open(title)
+	await _settle(20)
+	(form.find_child("Notes", true, false) as TextEdit).text = "The sign over Sable's shop is cut off at the top when the camera is low."
+	await _settle(6)
+	_save("d1_bug_report_form_%s" % tag)
+	var zip: String = form.submit()
+	await _settle(12)
+	_save("d1_bug_report_saved_%s" % tag)
+	print("dec05n_shots: the report: %s (%s)" % [zip.get_file(), ", ".join(FeedbackReport.entries(zip))])
+	form.close()
+	tree.paused = false
+	title.queue_free()
+	await _settle(4)
+	FeedbackReport.base = ""
 
 
 func _page(colour: Color) -> ColorRect:

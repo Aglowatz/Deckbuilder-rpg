@@ -8,6 +8,8 @@ const TMP: String = "user://test_feedback"
 func after_each() -> void:
 	var abs_root: String = ProjectSettings.globalize_path(TMP)
 	if DirAccess.dir_exists_absolute(abs_root):
+		for zip: String in DirAccess.get_files_at(abs_root):
+			DirAccess.remove_absolute("%s/%s" % [abs_root, zip])
 		for sub: String in DirAccess.get_directories_at(abs_root):
 			for file: String in DirAccess.get_files_at("%s/%s" % [abs_root, sub]):
 				DirAccess.remove_absolute("%s/%s/%s" % [abs_root, sub, file])
@@ -40,18 +42,21 @@ func test_release_build_has_no_dev_content() -> void:
 func test_report_is_written_with_rating_notes_and_state() -> void:
 	var image: Image = Image.create(8, 8, false, Image.FORMAT_RGB8)
 	var when: Dictionary = {"year": 2026, "month": 10, "day": 13, "hour": 9, "minute": 5, "second": 7}
-	var dir: String = FeedbackReport.write(4, "the vendor sign is blurry", image, TMP, when)
-	assert_false(dir.is_empty())
-	assert_true(FileAccess.file_exists("%s/report.json" % dir))
-	assert_true(FileAccess.file_exists("%s/screenshot.png" % dir))
-	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("%s/report.json" % dir))
+	# Dec 5 night (Part D1): a report is one zip; what were files of a folder are its entries
+	var zip: String = FeedbackReport.write(4, "the vendor sign is blurry", image, TMP, when)
+	assert_false(zip.is_empty())
+	assert_true(zip.ends_with(".zip") and FileAccess.file_exists(zip))
+	var entries: PackedStringArray = FeedbackReport.entries(zip)
+	assert_has(entries, "report.json")
+	assert_has(entries, "screenshot.png")
+	var data: Dictionary = JSON.parse_string(FeedbackReport.entry_text(zip, "report.json"))
 	assert_eq(int(data["rating"]), 4)
 	assert_eq(str(data["notes"]), "the vendor sign is blurry")
 	assert_eq(str((data["state"] as Dictionary)["version"]), FeedbackReport.version())
 	if FileAccess.file_exists(Settings.PATH):
-		assert_true(FileAccess.file_exists("%s/settings.cfg" % dir), "the player's settings go with the report")
+		assert_has(entries, "save/settings.cfg", "the player's settings go with the report")
 	var second: String = FeedbackReport.write(1, "", null, TMP, when)
-	assert_ne(second, dir, "two reports in the same second never overwrite each other")
+	assert_ne(second, zip, "two reports in the same second never overwrite each other")
 
 
 ## Daytime Oct 19: a report names the hero's Path, deck size, fights won and zones freed (what a balance report needs at a glance).

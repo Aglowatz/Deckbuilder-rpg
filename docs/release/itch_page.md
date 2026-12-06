@@ -71,9 +71,13 @@ welcome and never needed.**
 | Battle: next phase / end turn | Space | X |
 | Dungeon rules | R | Y |
 | Pause menu, settings, glossary | Escape | Start |
-| Report a problem | F8 | pause menu |
+| Report a bug | F8 (or "Report a Bug" in the pause menu and on the title screen) | pause menu |
 
 Every key can be changed in Settings > Controls.
+
+## Found a bug? (for the page, during the beta)
+
+Press **F8** in the game, or choose **Report a Bug** in the pause menu or on the title screen. Write a short note if you like and press Save Report. The game makes one zip file in `Documents\The Wayward Path\Bug Reports\` with your note, a screenshot, your save, the log and basic system info, and shows you where it is. Nothing is sent over the internet: please send that one file with your comment here.
 
 ## System requirements
 

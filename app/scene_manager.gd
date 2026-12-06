@@ -565,8 +565,10 @@ func _show_pause_page(opener: String) -> void:
 	_pause_menu.call(opener)
 
 
+## Dec 5 night (Part D1): from the pause menu the report's screenshot is the one read back before the menu opened.
 func open_feedback() -> void:
-	FeedbackForm.open(self)
+	var before: Image = _pause_menu.snapshot() if _pause_menu != null and _pause_menu.visible else null
+	FeedbackForm.open(self, before)
 
 
 func _close_pause() -> void:

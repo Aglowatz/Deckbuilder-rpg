@@ -36,3 +36,6 @@ docs/art/audit_nov9/sheets/*.jpg
 
 # Trailer capture (tools/make_trailer.sh): the movie writer AVI and the cut parts, never committed
 /_movie/
+
+# The export's build stamp (tools/export_windows.sh writes it; the bug report reads it)
+/data/build/

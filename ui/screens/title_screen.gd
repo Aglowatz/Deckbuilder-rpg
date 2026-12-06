@@ -126,6 +126,8 @@ func _build_menu() -> void:
 	version.name = "VersionLabel"
 	if _art == null:
 		_menu_column.add_child(version)
+	else:
+		version.free()  # over the key art the footer carries the version (the label was left an orphan at every title screen)
 	_menu_column.add_child(UIKit.spacer(40 if _art == null else 6))
 	Session.discard_incompatible_save()
 	# Overnight Oct 23, Part 6: three campaign slots; Continue picks up the newest.
@@ -140,6 +142,10 @@ func _build_menu() -> void:
 	_menu_column.add_child(_menu_button("Credits", &"", _on_credits))
 	if not CreditsPanel.support_url().is_empty():
 		_menu_column.add_child(_menu_button("Support the game", &"", func() -> void: OS.shell_open(CreditsPanel.support_url())))
+	# Dec 5 night (Part D1): the bug report can be made from the title screen too (F8 works here as everywhere)
+	var report: FancyButton = _menu_button("Report a Bug", &"", SceneManager.open_feedback)
+	report.name = "ReportBugButton"
+	_menu_column.add_child(report)
 	_menu_column.add_child(_menu_button("Quit", &"", SceneManager.quit_game))
 	if not Session.save_reset_message.is_empty():
 		var notice: Label = UIKit.label(Session.save_reset_message, &"MutedLabel", 20)
@@ -154,7 +160,7 @@ func _build_menu() -> void:
 	_menu_column.add_child(UIKit.filler())
 	var footer: Label = UIKit.label("", &"MutedLabel", 18)
 	var footer_prefix: String = "" if _art == null else "%s   " % version_text
-	PromptText.bind(footer, footer_prefix + "Press Esc in game for the pause menu, F8 to report a problem.", &"text", footer_prefix + "Press {pause} in game for the pause menu.")
+	PromptText.bind(footer, footer_prefix + "Press Esc in game for the pause menu, F8 to report a bug.", &"text", footer_prefix + "Press {pause} in game for the pause menu.")
 	footer.name = "FooterLabel"
 	if _art != null:
 		footer.add_theme_color_override("font_color", Color(1, 1, 1, 0.75))

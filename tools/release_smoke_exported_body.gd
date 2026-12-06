@@ -57,9 +57,15 @@ func _run() -> void:
 	if form != null:
 		(form.find_child("Notes", true, false) as TextEdit).text = "release smoke (exported) note"
 		var path: String = form.submit()
-		_check(not path.is_empty() and FileAccess.file_exists("%s/report.json" % path), "report.json written")
-		_check(FileAccess.file_exists("%s/screenshot.png" % path), "screenshot.png written")
-		_check(FileAccess.file_exists("%s/game.log" % path), "game.log copied (engine file log)")
+		# Dec 5 night: a report is one zip; its entries are the note, the report, the system info, the screenshot, the logs and the save
+		var entries: PackedStringArray = FeedbackReport.entries(path)
+		_check(path.ends_with(".zip") and FileAccess.file_exists(path), "the report is one zip (%s)" % path.get_file())
+		_check(entries.has("report.json") and entries.has("note.txt") and entries.has("system.txt"), "report.json, note.txt and system.txt are in it")
+		_check(FeedbackReport.entry_text(path, "note.txt").contains("release smoke"), "the note is in note.txt")
+		_check(entries.has("screenshot.png"), "screenshot.png is in it")
+		_check(entries.has("game.log"), "game.log is in it (engine file log)")
+		_check(form.find_child("Status", true, false) != null and (form.find_child("Status", true, false) as Label).text.contains(path), "the form shows where the file is")
+		_check(form.find_child("OpenFolderButton", true, false) != null, "and offers to open that folder")
 		form.close()
 		await _frames(5)
 		_check(not get_tree().paused, "closing the form resumes the game")
@@ -74,8 +80,8 @@ func _run() -> void:
 		pause = get_tree().root.find_child("VersionLabel", true, false) as Label
 	print("release_smoke_exported: pause menu after %d Esc tap(s)" % taps)
 	_check(pause != null and pause.is_visible_in_tree() and pause.text.contains(version), "pause menu shows the version")
-	_check(_find_button("Report a Problem (F8)") != null, "pause menu has Report a Problem")
-	_check(_find_button("Open feedback folder") != null, "pause menu has Open feedback folder")
+	_check(_find_button("Report a Bug (F8)") != null, "pause menu has Report a Bug")
+	_check(_find_button("Open bug report folder") != null, "pause menu has Open bug report folder")
 	await _tap_key(KEY_ESCAPE)
 	await _frames(30)
 	# Oct 20: no Dev Menu in a release build (F10 does nothing). The stock binary this smoke runs on is a debug build, so the check only

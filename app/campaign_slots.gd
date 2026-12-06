@@ -3,7 +3,7 @@ extends RefCounted
 ## Overnight Oct 23, Part 6: three separate campaigns, each in its own save folder with its own autosave (+ crash-safe backup) and its own
 ## manual save slots (`SaveSlots`). Campaign 1 is the folder the game always used (`user://saves/`), so an existing save simply IS
 ## campaign 1 - nothing is moved; campaigns 2 and 3 live in `user://saves/campaign_2/` and `campaign_3/`. Picking a campaign points
-## `SaveSlots.dir` at its folder, so every save, load, backup and the Report a Problem copy follow the active campaign.
+## `SaveSlots.dir` at its folder, so every save, load, backup and the bug report's copy follow the active campaign.
 
 const COUNT: int = 3
 

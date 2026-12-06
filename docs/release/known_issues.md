@@ -43,5 +43,7 @@ who had not heard the news, and the D.N.A.'s cheerful map.)
   "Start (Compatibility).bat".
 - It is slow: Settings > Display > Graphics quality > Low-end.
 - Text is too small: Settings > Text > Text size (Normal, Large, Larger). Since 1.0 the menus grow too.
-- You found a bug: press **F8** in the game, write what happened and press Send. It makes a folder with a screenshot, your save
-  and the logs: `%APPDATA%\Deckbuilder-RPG\feedback\`. Zip it and send it to the developer (see the game's page).
+- You found a bug: press **F8** in the game (or "Report a Bug" in the pause menu or on the title screen), write a short note
+  if you like and press Save Report. It makes **one zip file** with your note, a screenshot, your save, the logs and basic
+  system info in `Documents\The Wayward Path\Bug Reports\`, and shows you where it is. Nothing is sent over the internet:
+  send that one file to the developer (see the game's page).

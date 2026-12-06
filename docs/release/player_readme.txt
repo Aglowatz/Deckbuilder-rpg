@@ -85,13 +85,15 @@ on the first start).
 HOW TO REPORT A BUG
 -------------------
 Press F8 at any time in the game (it works on every screen, even during loading or dialogue).
-Write what happened and press Send. That makes a report folder with a screenshot, your save and the
-game's logs. "Open feedback folder" shows where it went:
+"Report a Bug" in the pause menu and on the title screen does the same. Write a short note if you like
+and press Save Report. That makes ONE zip file with your note, a screenshot of the moment you pressed
+F8, your current save, the game's logs and basic system info (Windows version, graphics card, screen
+size, settings; nothing personal). The game shows where the file is, and "Open folder" opens it:
 
-    %APPDATA%\Deckbuilder-RPG\feedback\
+    Documents\The Wayward Path\Bug Reports\
 
-Zip that report folder and send it through the game's page on itch.io (the comments, or the contact
-named there).
+Nothing is sent over the internet. Send that one zip through the game's page on itch.io (the comments,
+or the contact named there).
 
 If the game froze or crashed and F8 was not possible, send these files instead, copied right after the
 problem (each start of the game moves the old log along; the last five runs are kept):

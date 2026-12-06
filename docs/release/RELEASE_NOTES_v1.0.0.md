@@ -133,7 +133,11 @@ certificate. Saves from earlier test versions carry over.
 - **On stairs your feet can sit a few centimetres off the steps** in the Gainlands and the Verdant Dump.
 - **The download is large** (about 830 MB zipped): the music is kept at full quality.
 - If the game will not start or is slow, try "Start (Safe Mode).bat" beside the game, then Settings > Display > Graphics
-  quality > Low-end. If you find a bug, press **F8** in the game: it makes a report folder you can send.
+  quality > Low-end.
+- **If you find a bug, press F8** (or "Report a Bug" in the pause menu or on the title screen). Write a short note if you
+  like and press Save Report: the game makes one zip file in `Documents\The Wayward Path\Bug Reports\` with your note, a
+  screenshot, your save, the log and basic system info, and shows you where it is. Nothing is sent over the internet; send
+  that one file to the developer.
 
 ## About how it was made
 
