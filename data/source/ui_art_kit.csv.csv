@@ -117,3 +117,19 @@ UI-DRAFT-MODE-DUNGEON,Dungeon Draft (mode tile emblem),Screen pieces,"The Shuffl
 UI-DRAFT-MODE-MYSTERY,Mystery Mini (mode tile emblem),Screen pieces,"The Shuffle House menu, the Mystery Mini tile","768x512 PNG, transparent","See docs/art/batch21.csv (Batch 21, Nov 25).",,Approved
 UI-DRAFT-MODE-HIGH,High Rollers Draft (mode tile emblem),Screen pieces,"The Shuffle House menu, the High Rollers Draft tile","768x512 PNG, transparent","See docs/art/batch21.csv (Batch 21, Nov 25).",,Approved
 UI-DRAFT-BG-CLEAN,Draft pick table (baize, no card places),Screen pieces,"Behind the offered cards on the draft pick screen; each card draws its own place","1536x864 PNG","See docs/art/batch22.csv (Batch 22, Nov 29).",,Approved
+UI-SLEEVE-FLEX,Card sleeve: Grandmaster Flex,Card backs,A card sleeve: the back of the player's own cards.,1024x1536 PNG,"See docs/art/batch23.csv (Batch 23, Dec 5).",,Approved
+UI-SLEEVE-ESCOFFINA,Card sleeve: the Grand Chef,Card backs,A card sleeve: the back of the player's own cards.,1024x1536 PNG,"See docs/art/batch23.csv (Batch 23, Dec 5).",,Approved
+UI-SLEEVE-AGNES,Card sleeve: Agnes Overdue,Card backs,A card sleeve: the back of the player's own cards.,1024x1536 PNG,"See docs/art/batch23.csv (Batch 23, Dec 5).",,Approved
+UI-SLEEVE-COMPOSTELLA,Card sleeve: Archdruid Compostella,Card backs,A card sleeve: the back of the player's own cards.,1024x1536 PNG,"See docs/art/batch23.csv (Batch 23, Dec 5).",,Approved
+UI-SLEEVE-CLASHATORIUM,Card sleeve: Announcer Grand Bellows (the Grand Clashatorium),Card backs,A card sleeve: the back of the player's own cards.,1024x1536 PNG,"See docs/art/batch23.csv (Batch 23, Dec 5).",,Approved
+UI-SLEEVE-SHUFFLEHOUSE,Card sleeve: Octavia Eightfold (the Shuffle House),Card backs,A card sleeve: the back of the player's own cards.,1024x1536 PNG,"See docs/art/batch23.csv (Batch 23, Dec 5).",,Approved
+UI-SLEEVE-PRIMM,Card sleeve: Primm,Card backs,A card sleeve: the back of the player's own cards.,1024x1536 PNG,"See docs/art/batch23.csv (Batch 23, Dec 5).",,Approved
+UI-SLEEVE-PRISMATIC,Card sleeve: Prismatic,Card backs,A card sleeve: the back of the player's own cards.,1024x1536 PNG,"See docs/art/batch23.csv (Batch 23, Dec 5).",,Approved
+UI-SLEEVE-PATHOLOGY,Card sleeve: Path-ology,Card backs,A card sleeve: the back of the player's own cards.,1024x1536 PNG,"See docs/art/batch23.csv (Batch 23, Dec 5).",,Approved
+UI-SLEEVE-FLEX-FULL,Card sleeve (Full Art): Grandmaster Flex,Card backs,A card sleeve: the back of the player's own cards.,1024x1536 PNG,"See docs/art/batch23.csv (Batch 23, Dec 5).",,Approved
+UI-SLEEVE-ESCOFFINA-FULL,Card sleeve (Full Art): the Grand Chef,Card backs,A card sleeve: the back of the player's own cards.,1024x1536 PNG,"See docs/art/batch23.csv (Batch 23, Dec 5).",,Approved
+UI-SLEEVE-AGNES-FULL,Card sleeve (Full Art): Agnes Overdue,Card backs,A card sleeve: the back of the player's own cards.,1024x1536 PNG,"See docs/art/batch23.csv (Batch 23, Dec 5).",,Approved
+UI-SLEEVE-COMPOSTELLA-FULL,Card sleeve (Full Art): Archdruid Compostella,Card backs,A card sleeve: the back of the player's own cards.,1024x1536 PNG,"See docs/art/batch23.csv (Batch 23, Dec 5).",,Approved
+UI-SLEEVE-CLASHATORIUM-FULL,Card sleeve (Full Art): Announcer Grand Bellows,Card backs,A card sleeve: the back of the player's own cards.,1024x1536 PNG,"See docs/art/batch23.csv (Batch 23, Dec 5).",,Approved
+UI-SLEEVE-SHUFFLEHOUSE-FULL,Card sleeve (Full Art): Octavia Eightfold,Card backs,A card sleeve: the back of the player's own cards.,1024x1536 PNG,"See docs/art/batch23.csv (Batch 23, Dec 5).",,Approved
+UI-SLEEVE-PRIMM-FULL,Card sleeve (Full Art): Primm,Card backs,A card sleeve: the back of the player's own cards.,1024x1536 PNG,"See docs/art/batch23.csv (Batch 23, Dec 5).",,Approved

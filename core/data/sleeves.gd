@@ -31,7 +31,7 @@ const FLAG_PRIMM: String = "primm_defeated"
 const FLAG_LAB: String = "lab_cleared"
 ## The end of a Full Art sleeve's id ("flex" -> "flex_full").
 const FULL: String = "_full"
-## The file that lists the sleeves whose art is still the temporary one (tools/build_temp_sleeves.py).
+## The file that lists the sleeves whose art is still a temporary one (empty since Batch 23 was imported on Dec 5 2026).
 const TEMP_LIST: String = "res://data/sleeves/temp_sleeves.txt"
 ## The picker's columns: the rows below are written so that a medallion sleeve and its Full Art sit side by side.
 const PICKER_COLUMNS: int = 8

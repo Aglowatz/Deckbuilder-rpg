@@ -49,6 +49,7 @@ func _ready() -> void:
 	add_child(picture)
 	# A soft dark fade rising from the bottom edge so the tip reads on any art, even where the painting is brighter than its calm bottom fifth.
 	var fade: TextureRect = TextureRect.new()
+	fade.name = "TipBand"
 	var gradient: Gradient = Gradient.new()
 	gradient.colors = PackedColorArray([Color(0.03, 0.02, 0.06, 0.0), Color(0.03, 0.02, 0.06, 0.82)])
 	var fade_texture: GradientTexture2D = GradientTexture2D.new()

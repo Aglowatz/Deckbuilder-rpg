@@ -164,9 +164,8 @@ func test_the_arena_sleeve_is_its_walrus_host_and_the_shuffle_house_sleeve_is_oc
 	# the same unlocks as before
 	assert_eq(str(Sleeves.row("clashatorium")["unlock"]), Sleeves.ARENA)
 	assert_eq(str(Sleeves.row("shuffle_house")["unlock"]), Sleeves.HALLS)
-	var builder: String = FileAccess.get_file_as_string("res://tools/build_temp_sleeves.py")
-	assert_true(builder.contains("\"UI-SLEEVE-CLASHATORIUM\": (\"UI-CARDBACK-C\", 0.0, 0.25, 0.80, (\"portrait\", \"NPC-BELLOWS\")"), "the stand-in shows Bellows")
-	assert_true(builder.contains("(\"portrait\", \"NPC-OCTAVIA\")"), "the stand-in shows Octavia")
+	# Dec 5 night: the painted sleeves of Batch 23 show Bellows and Octavia; the stand-in builder is retired
+	assert_false(FileAccess.file_exists("res://tools/build_temp_sleeves.py"))
 
 
 # ---- A3: Full Art -------------------------------------------------------------------------------------------------------------
@@ -329,14 +328,14 @@ func test_the_picker_shows_every_sleeve_with_each_full_art_beside_its_medallion(
 	picker.close()
 
 
-func test_every_new_sleeve_has_a_stand_in_picture_and_a_batch_23_row() -> void:
+func test_every_new_sleeve_has_a_picture_and_a_batch_23_row() -> void:
 	var rows: PackedStringArray = FileAccess.get_file_as_string("res://docs/art/batch23.csv").split("\n")
 	var requested: Array[String] = []
 	for line: String in rows:
 		requested.append(line.split(",")[0])
 	for id: String in Sleeves.unlockable():
 		assert_true(UiArt.has(Sleeves.art_id(id)), "%s has a picture" % id)
-		assert_true(Sleeves.is_temporary_art(id), "%s is a stand-in until Batch 23" % id)
+		assert_false(Sleeves.is_temporary_art(id), "%s wears its painted picture since Batch 23 was imported (Dec 5 night)" % id)
 		assert_has(requested, Sleeves.art_id(id), "%s is asked for in Batch 23" % id)
 	for token: String in ["TOK-BLASTDOOR", "TOK-SAFETYBAR", "TOK-GYMGOLEM"]:
 		assert_has(requested, token)

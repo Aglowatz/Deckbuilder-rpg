@@ -1,18 +1,2 @@
-# Card sleeves whose art is still the temporary one built by tools/build_temp_sleeves.py (one id per line).
-# Remove a line when its painted image (docs/art/batch23.csv) has been imported.
-UI-SLEEVE-AGNES
-UI-SLEEVE-AGNES-FULL
-UI-SLEEVE-CLASHATORIUM
-UI-SLEEVE-CLASHATORIUM-FULL
-UI-SLEEVE-COMPOSTELLA
-UI-SLEEVE-COMPOSTELLA-FULL
-UI-SLEEVE-ESCOFFINA
-UI-SLEEVE-ESCOFFINA-FULL
-UI-SLEEVE-FLEX
-UI-SLEEVE-FLEX-FULL
-UI-SLEEVE-PATHOLOGY
-UI-SLEEVE-PRIMM
-UI-SLEEVE-PRIMM-FULL
-UI-SLEEVE-PRISMATIC
-UI-SLEEVE-SHUFFLEHOUSE
-UI-SLEEVE-SHUFFLEHOUSE-FULL
+# Card sleeves whose art is still a temporary one (one id per line). Empty since Batch 23 was imported (Dec 5 2026):
+# every sleeve wears its painted picture.

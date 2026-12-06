@@ -103,9 +103,10 @@ func test_each_leader_belongs_to_their_own_zone() -> void:
 		assert_true(found, "%s is an NPC of %s" % [leaders[id][1], leaders[id][0]])
 
 
-func test_the_temporary_pictures_are_marked_and_card_shaped() -> void:
+func test_the_pictures_are_painted_and_card_shaped() -> void:
+	# Dec 5 night: Batch 23 is imported, no sleeve wears a stand-in any more
 	for id: String in Sleeves.unlockable():
-		assert_true(Sleeves.is_temporary_art(id), "%s is a stand-in until Batch 23" % id)
+		assert_false(Sleeves.is_temporary_art(id), "%s wears its painted picture (Batch 23)" % id)
 		var picture: Texture2D = UiArt.texture(Sleeves.art_id(id))
 		assert_almost_eq(float(picture.get_width()) / float(picture.get_height()), 683.0 / 1024.0, 0.01, "%s has a card back's shape" % id)
 	assert_false(Sleeves.is_temporary_art("dex"))

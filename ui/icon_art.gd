@@ -180,6 +180,7 @@ const EQUIPMENT_IDS: Dictionary = {
 	"big_brain_beret": "ICON-GEAR-BIGBRAINBERET",
 	"hall_pass_slippers": "ICON-EQ-HALLPASSSLIPPERS",  # Batch 15 (Nov 13): its own icon
 	"dex_matching_pair": "ICON-EQ-MATCHING-PAIR",  # Fixes Nov 8: the Cardsharp's prize (art list row; the slot fallback until it is imported)
+	"tripwire_treads": "ICON-EQ-TRIPWIRETREADS", "snapback_sneakers": "ICON-EQ-SNAPBACKSNEAKERS",  # Batch 23 (Dec 5 night): the two trap boots' own icons
 }
 ## The empty-slot placeholders of the character screen (EquipmentData.Slot).
 const SLOT_IDS: Dictionary = {
@@ -297,8 +298,6 @@ const PLACEHOLDER_GEAR: Dictionary = {
 	"paper_plane_cape": "ICON-GEAR-SOLIDPLATE", "mystery_stain_bib": "ICON-GEAR-THORNEDLOINCLOTH", "velvet_rope": "ICON-GEAR-CHEATERSDICE",
 	"sucker_punch_mitts": "ICON-GEAR-WICKEDDAGGER", "dog_eared_bookmark": "ICON-GEAR-EXTRAPOCKET", "participation_trophy": "ICON-GEAR-CHEATERSDICE",
 	"gotta_go_galoshes": "ICON-GEAR-HOVERBOOTS",
-	# Dec 5 (Part A6): the two trap boots wear stand-ins until Batch 23's ICON-EQ-TRIPWIRETREADS and ICON-EQ-SNAPBACKSNEAKERS arrive
-	"tripwire_treads": "ICON-GEAR-TRAVELERSBOOTS", "snapback_sneakers": "ICON-EQ-MATCHING-PAIR",
 }
 
 

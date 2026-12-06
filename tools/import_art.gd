@@ -15,7 +15,8 @@ const FORBIDDEN_FOLDERS: Array[String] = ["pending review", "superseded"]
 ## (the Captured Trainee and the Spotless Statue of Primm's Castle).
 const EXTRA_ART: Dictionary = {"T-PC-TRAINEE": "Captured Trainee", "T-PC-STATUE": "Spotless Statue",
 	"TOK-VELVETROPE": "Velvet Rope (token)", "TOK-CONFETTI": "Confetti Critter", "TOK-HOUSESECURITY": "House Security",  # Batch 21: the Shuffled Halls' tokens
-	"TOK-TEASPROUT": "Tea Sprout", "TOK-PAINTEDPONY": "Painted Pony", "TOK-PITBOSS": "Pit Boss", "TOK-CROW": "Crow", "TOK-MUTANTBEE": "Mutant Bee"}  # Batch 22: the puzzle tables' and the Rotheart's tokens
+	"TOK-TEASPROUT": "Tea Sprout", "TOK-PAINTEDPONY": "Painted Pony", "TOK-PITBOSS": "Pit Boss", "TOK-CROW": "Crow", "TOK-MUTANTBEE": "Mutant Bee",
+	"TOK-BLASTDOOR": "Blast Door", "TOK-SAFETYBAR": "Safety Bar", "TOK-GYMGOLEM": "Gym Golem"}  # Batch 22: the puzzle tables' and the Rotheart's tokens; Batch 23: the Lab's doors and Swolympus' rack
 
 
 func _init() -> void:

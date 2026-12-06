@@ -143,7 +143,7 @@ func test_the_two_boots_exist_with_their_texts() -> void:
 	for piece: EquipmentData in [treads, sneakers]:
 		for modifier: Modifier in piece.modifiers:
 			assert_false([int(Modifier.Kind.OVERWORLD_SPEED_PERCENT), int(Modifier.Kind.XP_BONUS_PERCENT), int(Modifier.Kind.WORLD_IMMUNITY)].has(int(modifier.kind)), "battle-only")
-		assert_true(IconArt.PLACEHOLDER_GEAR.has(piece.id), "%s has a stand-in icon until its own arrives (Batch 23)" % piece.id)
+		assert_eq(IconArt.equipment_id(piece), IconArt.EQ_PREFIX + IconArt.id_slug(piece.id), "%s wears its own icon since Batch 23 was imported (Dec 5 night)" % piece.id)
 		assert_not_null(IconArt.equipment_texture(piece, 64.0), "%s: the icon loads" % piece.id)
 
 
