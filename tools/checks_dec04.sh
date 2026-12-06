@@ -7,7 +7,7 @@
 cd "$(dirname "$0")/.." || exit 1
 mkdir -p _logs/${CHECK_TAG:-dec04}
 export WAYWARD_TEST_SAVES=1
-names="${*:-gut card_audit draft_smoke buffet_walk_smoke dna_walk_smoke capital_walk_smoke crosspath_walk_smoke gainlands_walk_smoke heap_walk_smoke hub_walk_smoke reach_walk_smoke feet_probe bunting_probe marker_probe building_overlap_probe npc_visibility_probe fade_probe quest_handin_probe sign_walkway_probe arrow_sign_probe rift_station_probe story:beefcake story:gourmand story:necrocrat story:refusemancer soak}"
+names="${*:-gut card_audit draft_smoke buffet_walk_smoke dna_walk_smoke capital_walk_smoke crosspath_walk_smoke gainlands_walk_smoke heap_walk_smoke hub_walk_smoke reach_walk_smoke feet_probe bunting_probe marker_probe building_overlap_probe npc_visibility_probe fade_probe quest_handin_probe sign_walkway_probe arrow_sign_probe rift_station_probe debug_mesh_probe hover_probe story:beefcake story:gourmand story:necrocrat story:refusemancer soak}"
 before="$(bash tools/save_hash.sh)"
 for name in $names; do
 	[ -f STOP_OVERNIGHT ] && { echo "STOP_OVERNIGHT: stopped before $name" | tee -a _logs/${CHECK_TAG:-dec04}/checks.txt; exit 3; }

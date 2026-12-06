@@ -3,7 +3,7 @@ extends RefCounted
 ## Procedural props of the Gainlands, built from a handful of primitives and the shared palette
 ## (`GainlandsMaterials`): colossal hamster wheels, boulder-and-log gym equipment, the hot tub, the
 ## vendor stalls, the arch back to the road to town, the Leg Day gate, the studio stage, the flex
-## mirror, energy crystals. All dimensions are metres; every prop is built around its own origin on
+## mirror. All dimensions are metres; every prop is built around its own origin on
 ## the ground, facing +z. Animated parts register themselves in the returned node's meta
 ## ("spinner", "screen", "bobber") for `GainlandsBuilder.animate`.
 
@@ -115,25 +115,6 @@ static func pipe_segment(parent: Node3D, a: Vector3, b: Vector3, radius: float =
 	# A glowing band mid-way so the line reads as "energy".
 	var band: MeshInstance3D = _cylinder(parent, radius * 1.12, minf(0.35, length * 0.4), mid, M.glow(M.ENERGY, 1.4), Vector3.ZERO, 8)
 	band.basis = Basis(Quaternion(Vector3.UP, (b - a).normalized()))
-
-
-static func crystal() -> Node3D:
-	var root: Node3D = Node3D.new()
-	var upper: CylinderMesh = CylinderMesh.new()
-	upper.top_radius = 0.0
-	upper.bottom_radius = 0.4
-	upper.height = 1.1
-	upper.radial_segments = 5
-	upper.rings = 1
-	var glow_material: StandardMaterial3D = M.translucent(M.ENERGY, 0.85, 1.6)
-	var holder: Node3D = Node3D.new()
-	holder.position = Vector3(0, 1.4, 0)
-	root.add_child(holder)
-	_mesh(holder, upper, glow_material, Vector3(0, 0.55, 0))
-	_mesh(holder, upper, glow_material, Vector3(0, -0.55, 0), Vector3(180, 0, 0))
-	root.set_meta("bobber", holder)
-	root.set_meta("spinner_y", holder)
-	return root
 
 
 # ---- Gym equipment: boulders and logs -----------------------------------------------------------

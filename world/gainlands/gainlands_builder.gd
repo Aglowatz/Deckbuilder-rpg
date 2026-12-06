@@ -948,12 +948,6 @@ func _place_feature(prop: GainlandsLayout.Prop, pos: Vector3) -> void:
 			node = GainlandsProps.mirror()
 		"hut":
 			node = GainlandsProps.lecture_log()
-		"crystal":
-			node = GainlandsProps.crystal()
-			if node.has_meta("bobber"):
-				_bobbers.append(node.get_meta("bobber") as Node3D)
-			if node.has_meta("spinner_y"):
-				_y_spinners.append(node.get_meta("spinner_y") as Node3D)
 		"pylon":
 			return
 		_:

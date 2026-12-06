@@ -116,7 +116,7 @@ class Island:
 
 class Prop:
 	extends RefCounted
-	## "mill", "wheel", "bench_press", "log_rack", "dumbbell_rack", "boulder", "tree", "hut", "stage", "tub", "stall", "mirror", "pylon", "crystal", "cavern"
+	## "mill", "wheel", "bench_press", "log_rack", "dumbbell_rack", "boulder", "tree", "hut", "stage", "tub", "stall", "mirror", "pylon", "cavern"
 	var kind: String = ""
 	var pos: Vector3 = Vector3.ZERO
 	var yaw: float = 0.0
@@ -722,10 +722,10 @@ func _features() -> void:
 		_prop("crag_foot", blocker.x, blocker.y, 0.0, 1.0, blocker.z)
 	_yards()
 	_power()
-	# Island dressing: crystals, the mirror on Pec Perch.
-	for crystal: Array in [["pec", -2.0, 0.0], ["delt", 2.0, 1.0], ["glute", -1.0, -1.0], ["calf", 1.0, 1.0]]:
-		var at: Vector3 = _island_point(str(crystal[0]), float(crystal[1]), float(crystal[2]))
-		_prop("crystal", at.x, at.z, 0.0, 1.0, 0.5)
+	# Island dressing: the mirror on Pec Perch.
+	# Dec 6 (Part B): the four "energy crystals" (one on each island: pec, delt, glute, calf; a pale green double cone, bobbing and
+	# turning 1.4 m up) are gone. They were decoration from the first Gainlands build, marked nothing, and read as an editor
+	# gizmo left in the game. tools/debug_mesh_probe.gd fails if one comes back in any zone.
 	var mirror: Vector3 = _island_point("pec", -4.0, 3.3)
 	_prop("mirror", mirror.x, mirror.z, 0.0, 1.0, 0.7)
 
