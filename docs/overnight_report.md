@@ -1,3 +1,106 @@
+# Dec 6 - the Reps results fix, the Gainlands' floating cones, and size without visible loss
+
+Brief: `docs/prompts/fable_dec06_day.md` (tag `pre-dec06`). Shots: `docs/overnight_shots/dec06/`. Questions logged: `docs/overnight_inbox.md`, "Dec 6" (14 items; the decisions are at the end of this section).
+Start: the working tree held only the brief and your two screenshots; tagged `pre-dec06`. No Godot of yours was open at any point I looked. The five "Dec 5 night" decisions were not applied.
+Your save folder was hashed before and after every test run, shot, probe, smoke, bot and measurement: `e9bcb68269c4` every time (it was `8eb69edc45b9` last night: you played in between). Nothing of yours was touched.
+
+**In one paragraph.** **The Reps bug is fixed for every screen at once:** while a results message, pop-up or overlay is open, no card under it grows or shows a preview, and a card that was grown when the message opened goes back at once. **The floating cones are gone:** they were four leftover "energy crystal" decorations, one on each Gainlands island, marking nothing; a new probe finds no such shape in any zone. **Size:** a smaller game executable is built and checked (63 MB against 109 MB on disk, same results, same frame times) but is **not in today's build**, because two small things differ from the stock one and that was your stop rule; the music samples are on the Drive with the totals; nothing else worth taking was found. Every check is green and **1.0.0 is exported again** (833.7 MB, with the stock executable). Nothing was uploaded.
+
+| Part | Done | Where to look |
+|---|---|---|
+| A The Reps results (and every other screen) | yes | `a_*` shots; `tests/ui/test_dec06_cover.gd` (10); the hover probe |
+| B The Gainlands' floating cones | yes, all four; no other zone has one | `b_*` shots; `tests/world/test_dec06_no_debug_meshes.gd` (5); `bash tools/run_debug_mesh_probe.sh` |
+| C1 A smaller executable | built and checked; **not shipped** (your stop rule: two things differ) | `docs/perf/dec06.md`; `docs/build/custom_template.md`; decision 1 |
+| C2 Music samples | yes, nine files on the Drive; the game's music untouched | `G:\My Drive\Card Game Art\Music Review\Size test Dec 6\`; decision 2 |
+| C3 Anything else | measured: 4.5 MB of repeated textures (left), 6 KB of stray dev files (removed) | `docs/perf/dec06.md`, section 3 |
+| D Checks, build, report | yes, export included: suite 4,400 of 4,402 (0 failing), story bots 120/120 each, soak 0 issues | "Checks and build" below |
+
+### Part A. The Reps results message
+
+**What it was.** A card that grows under the pointer is drawn above everything else on its screen (depth 120); the results message of a card game sits at depth 60. The last rep is a click on "Higher" or "Lower", but a pointer resting on the shown card when the set ends left that card grown, on top of the message and over "Leave" (your `ref_reps_card_blocks_leave.png`).
+
+**The fix, in the shared code.** One rule, `UiCover` (`ui/ui_cover.gd`): a control is covered when a full-screen layer that stops the mouse is drawn over it. Every results panel, dialog, picker and pop-up in the game is built that way, so no screen needed code of its own. Everything that reacts to hovering a card asks the rule first:
+
+- **the card zoom** (`CardHoverZoom`, both kinds: the draft's picks and deck, rewards, pack summaries, the alchemist, the challenge and offer screens, the card games, the matching game, the Refuse Pile, the battle's choice and Peek panels): no card grows under an open message, by pointer or by controller focus, and a card that is grown when one opens **goes back at once** (no shrinking animation over the message);
+- **the floating card preview** of the Deck Station, the card shops, the Collection Book and the pack screens: hidden when a dialog opens over the card, and not shown under one;
+- **hover tips** and **the battle's hover box and raised hand card**: the same.
+
+The message's buttons were always clickable underneath (cards never took the click); they were hidden. They are in view now.
+
+**The other screens** (`a_match_result_pointer_on_card_*.jpg`): Order Up (the conveyor), Sort It Out, File in Order and the card quiz end on the same results panel as Reps and are covered by the same rule, as are the draft screens and the reward boxes. **The matching game** had the same fault in another shape: its stars and "Deal again" / "Leave" are part of the table, not a layer, so a turned card could grow over them. While its result is shown the turned cards now keep their size.
+
+**Checked.** `tests/ui/test_dec06_cover.gd` (10 tests): Reps played to the end with the pointer on the card (no card grows, the card stays under the message, a real mouse click on Leave reaches Leave); a card grown when the results open is back at once, and "Play again" brings the zoom back; "How to play" silences the table but not its own example cards; every card game's results; the matching game; what counts as a cover; the preview and the tips. **The hover probe** (`bash tools/run_hover_probe.sh`, a real window at 1920x1080, 1280x720 and your 1515x809) now ends every card game with the pointer on a card, looks for a grown card, asks the engine what is under a pointer on Leave, and clicks it: 0 problems at all three sizes, with the Dec 5 checks still at 0. Shot: `a_reps_results_pointer_on_card_1920x1061.jpg` (the arrow is drawn in to show where the pointer is).
+
+### Part B. The Gainlands' floating cones
+
+**What they were:** four "energy crystals" from the first Gainlands build: two five-sided cones tip to tip, pale green and see-through, bobbing and turning 1.4 m above the ground, one on each island (Pec Perch, Delt Deck, Glute Garden and Calf Cove). **Decoration only.** They marked no teleport, quest point, rift or interaction: Ripley's rip and Dmitri's throw on Delt Deck have their own NPCs and markers. So they are removed with nothing in their place, from the layout, the builder and the prop list. Before: your screenshot (`b_delt_deck_before_owner.png`). After, the same island: `b_delt_deck_after.jpg`.
+
+**Every other zone:** none has the shape. **The new probe** (`bash tools/run_debug_mesh_probe.sh`, headless, in the check list now) loads the opening forest, Crosspath, the four zones and the Capital, before and after they are freed (13 states), and looks at everything that draws: a floating double cone, a mesh with no material (the engine draws it plain white), a flat mesh in a pure debug colour, anything named or tagged as a debug aid, a 3D label with a debug note, and the engine's own debug drawing. **0 problems** in 13 states (between 134 and 1,137 things drawn in each). The tests rebuild the old crystal and check the rule finds it, and that a single cone (a quest chevron, the Gainlands' two traffic cones) is left alone.
+
+### Part C. Size
+
+The whole account, with every number: **`docs/perf/dec06.md`**.
+
+| What | Saves on disk | Saves in the download | State |
+|---|---:|---:|---|
+| A custom game executable | 46 MB (109 -> 63 MB) | 18 MB (38 -> 20 MB inside the zip) | built and checked, not used today (decision 1) |
+| Music at about 160 kbps | about 70 to 95 MB | the same | samples made (decision 2) |
+| Music at about 128 kbps | about 105 to 125 MB | the same | samples made |
+| Two textures stored several times | 4.5 MB | about 4 MB | measured, left |
+| Two stray dev files in the pack | 6 KB | 6 KB | removed from the export |
+
+**C1. The executable.** This PC had no compiler. A portable one, the Godot 4.7.2 source and the three driver libraries are in `C:\Tools\godot-build` now (3 GB, nothing installed; inbox 8 says how they got there). `bash tools/build_custom_template.sh` builds the engine without what the game never uses (VR, networking, navigation, the Jolt physics engine, video, run-time model loading, texture compressors, a dozen more: `docs/build/custom_template.md` lists each with the search that showed it unused) and with size-optimised settings, in about 20 minutes. **All three graphics drivers are kept** (Direct3D 12, Vulkan, OpenGL), and the screen-reader driver.
+
+It was then compared with the stock executable **as a player would run it**, which no check did before: release executables refuse the test arguments, so the "exported" checks have always run on the editor's binary. A new runner (`tools/run_on_template.sh`) starts a release executable with the test pack beside it. Both went through the exported smoke (Direct3D 12 and Vulkan: 20 of 20 each), the three play checks (all to the end, 0 script errors) and the measured flow twice. **Frame times are the same** in Crosspath, the Capital, a battle and everywhere else (table in the perf doc; for instance Crosspath walking 64.0 against 65.8 fps, the Capital walking 54.4 against 54.7, a battle 238.9 against 244.3, second sittings).
+
+**Why it is not in today's build.** Your rule: ship it only if everything passes exactly as with the stock template; if anything differs, stop and report. Two things differ: (1) closing the game from inside an area leaves four extra "leaked at exit" lines in the log (both executables end abnormally there; the stock one does it silently); (2) the engine names itself `custom_build` instead of `official` in the log and in bug reports. And it has only ever run on this PC. It is one command away: the file is in `builds/templates/`, and the export uses it as soon as `tools/custom_template.sha256` holds its hash (the perf doc gives the line); without that file the export uses the stock template, as it did today. Note the gain for a download is 18 MB (2 %), not 46: a zip already squeezes the stock executable to a third.
+
+**C2. The music.** Nine samples in `G:\My Drive\Card Game Art\Music Review\Size test Dec 6\` with a READ_ME: the Endless Buffet's zone theme (orchestral), the Gainlands' battle (rock) and the Shuffle House (techno), the same 30 seconds of each as `_1_current` (cut from the game file, not re-encoded), `_2_160kbps` and `_3_128kbps`, 416 to 773 KB each. Encoding all 126 tracks at each setting: **313 MB today, 220 MB at about 160 kbps, 186 MB at about 128 kbps** in the test; a fresh render from the scores would be a little larger, so expect to save **70 to 95 MB** or **105 to 125 MB**. The game's music was not changed (a test holds that).
+
+**C3. Anything else.** The pack's own checksums show two textures stored more than once (the hexagon kit's, four times; the rogue's, twice): 4.5 MB, left alone because sharing one copy means re-importing the hero and the town kit. Two stray dev files (6 KB) were being shipped and are excluded. The strongest zip setting saves 0.5 MB. The export's own settings hold nothing more.
+
+### Checks and build
+
+Everything below was run today, one Godot at a time; your saves hashed the same (`e9bcb68269c4`) before and after each. Log: `_logs/dec06/checks.txt`.
+
+| Check | Result |
+|---|---|
+| The whole test suite | **4,400 of 4,402 passed, 0 failing, 2 pending** (42 minutes, 55 groups of 10) |
+| The card audit | 371 cards and tokens, 0 failing; 76 interactions, 0 failing; 19 items, 0 failing |
+| The equipment audit | 94 pieces and stacks, 0 failing |
+| The encounter rules audit | 182 rules (170 probed), 0 failing |
+| The draft smoke | OK, 578 checks |
+| The eight walk smokes | all OK (reach: 38 targets) |
+| `gamepad_smoke` | OK |
+| The probes: feet, bunting (36), markers (776), building overlap (45), NPC visibility (158), fade, quest hand-in (33), signs on walkways, arrow signs, Rip stations | all pass |
+| **The new debug-mesh probe** | OK, 13 area states, 0 problems |
+| **The hover probe**, with the results-message checks | 0 problems at 1920x1080, 1280x720 and 1515x809 |
+| The four story bots, new game to the postgame | **120 of 120 steps on each of the four Paths** |
+| The 25-minute soak with the save guard | 1,945 steps, **0 issues** |
+| The export | **`builds/TheWaywardPath-v1.0.0-windows.zip`, 833.7 MB (833,689,132 bytes), exported 13:38 Dec 6** (build stamp 2026-12-06 13:30, commit 5e4a7d29), **with the stock executable** (109 MB). The two stray dev files are no longer in the pack |
+| The exported smoke | PASSED (1.0.0), 20 checks |
+| The three exported play checks (A, B, C) on a fresh test pack | all ran to the end, 0 script errors. C continued from the save the soak had left (level 14, in the Capital) instead of last night's level-1 town save, so a memory scene played after its fight and two of its buttons were not on screen (inbox 14) |
+| A test bug report from the exported build | one zip with `note.txt` (version 1.0.0, built 2026-12-06 13:30), `report.json`, `system.txt`, `screenshot.png`, the three logs and the settings; **no mention of the home folder anywhere in it** |
+| The stock and the custom executable side by side (Part C) | the same results in the smoke (Direct3D 12, Vulkan), the play checks and the measured flow: `docs/perf/dec06.md` |
+
+**The zip:** `builds/TheWaywardPath-v1.0.0-windows.zip`, 833.7 MB, unpacked 990 MB. The same size as last night's (12 KB smaller): nothing that changes the size was applied today.
+
+### What is left
+
+- **Decision 1** (the executable) and **decision 2** (the music, by ear).
+- **Closing the game from inside an area ends the process abnormally**, in the build you have been shipping as well (exit code 139 or 127; the game has saved and marked a clean exit first, so nothing is lost). Found while comparing the executables; not looked into today (decision 3).
+- **Two old smokes fail and failed before today** (`run_battle_human_smoke.sh`, `run_card_games_smoke.sh`); neither is in the check list (decision 4).
+- From last night, unchanged: the Google Sheet cells, the five "Dec 5 night" decisions, the itch.io page and the upload.
+
+### Decisions needed (4, each with my recommendation)
+
+1. **Use the smaller executable?** 46 MB less on disk, 18 MB less to download, same results and frame times on this PC; built with a different compiler from the same source and never run on other graphics chips. *Recommend: not for the beta's first build. Turn it on for a playtest build you and one tester on Intel or Nvidia graphics play first (one command, `docs/perf/dec06.md`); if both are fine, keep it on.*
+2. **The music:** listen to the nine samples. *Recommend: if you cannot tell `_2_160kbps` from `_1_current` on your own speakers, take about 160 kbps (70 to 95 MB off the download, far more than the executable gives); keep today's quality if you can.*
+3. **The abnormal exit when quitting from inside an area:** look for the cause? *Recommend: yes, after the beta build is out: it is harmless to saves, but a clean exit code is worth an hour, and it would also remove the one log difference between the two executables.*
+4. **The two old smokes that fail** (the battle human-turns smoke and the card games smoke): repair or retire? *Recommend: retire both, as with the two on Dec 5: the hover probe, the card-game tests and the story bots cover what they did.*
+
+---
+
 # Dec 5 night - Batch 23 in the game, your Dec 5 answers, faster loading, and beta readiness (Report a Bug, the story and quest check, the first hour per Path, battle comforts, save backups)
 
 Brief: `docs/prompts/fable_dec05_night.md` (tag `pre-dec05-night`). Shots: `docs/overnight_shots/dec05n/`. Questions logged: `docs/overnight_inbox.md`, "Dec 5 night" (30 items; the decisions are at the end of this section).

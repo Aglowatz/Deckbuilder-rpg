@@ -56,7 +56,7 @@ def main():
     waste_kind = collections.Counter()
     for (_md5, size), names in repeated.items():
         waste_kind[kind(names[0])] += size * (len(names) - 1)
-    mb = lambda value: value / 1048576.0
+    mb = lambda value: value / 1000000.0  # decimal MB, like the zip's size everywhere else
     lines = ['# Files stored more than once in the pack - Dec 6', '',
              '`%s`: %d entries, %.1f MB. **%d groups of identical files, %.2f MB of pure repetition** (the bytes a pack with one copy of each would not hold).' % (args[0], count, mb(total), len(repeated), mb(wasted)), '',
              '| Kind | Repeated bytes |', '|---|---:|']
@@ -66,7 +66,7 @@ def main():
     ranked = sorted(repeated.items(), key=lambda item: -item[0][1] * (len(item[1]) - 1))
     for (_md5, size), names in ranked[:top]:
         shown = ', '.join('`%s`' % n.replace('.godot/imported/', '') for n in names[:3]) + (' ... (+%d)' % (len(names) - 3) if len(names) > 3 else '')
-        lines.append('| %d | %.0f KB | %.0f KB | %s |' % (len(names), size / 1024.0, size * (len(names) - 1) / 1024.0, shown))
+        lines.append('| %d | %.0f KB | %.0f KB | %s |' % (len(names), size / 1000.0, size * (len(names) - 1) / 1000.0, shown))
     lines += ['', '## The pack by kind', '', '| Kind | Size |', '|---|---:|']
     for name, size in by_kind.most_common(14):
         lines.append('| %s | %.1f MB |' % (name, mb(size)))

@@ -7,16 +7,16 @@ its Radeon graphics, 7.4 GB RAM).
 
 | What | Saves on disk | Saves in the download | State |
 |---|---:|---:|---|
-| A custom game executable (the engine without what the game never uses) | **44 MB** (104 -> 60 MB) | **17 MB** (36 -> 19 MB inside the zip) | built, checked, **ready but not used in today's build** (your call: decision 1) |
-| Music at about 160 kbps (Vorbis q5) | about 65 to 90 MB | the same | samples made; nothing changed (decision 2) |
-| Music at about 128 kbps (Vorbis q4) | about 100 to 120 MB | the same | samples made; nothing changed |
-| Two textures stored several times | 4.3 MB | about 4 MB | measured, not changed |
+| A custom game executable (the engine without what the game never uses) | **46 MB** (109 -> 63 MB) | **18 MB** (38 -> 20 MB inside the zip) | built, checked, **ready but not used in today's build** (your call: decision 1) |
+| Music at about 160 kbps (Vorbis q5) | about 70 to 95 MB | the same | samples made; nothing changed (decision 2) |
+| Music at about 128 kbps (Vorbis q4) | about 105 to 125 MB | the same | samples made; nothing changed |
+| Two textures stored several times | 4.5 MB | about 4 MB | measured, not changed |
 | Two stray dev files in the pack | 6 KB | 6 KB | removed from the export |
 | The zip at its strongest standard setting | 0 | 0.5 MB | not worth the longer export |
 
-The brief expected 30 to 60 MB from the executable. That holds on disk (44 MB). The download shrinks by less, 17 MB (2 %),
-because the stock executable is the one part of the build a zip already squeezes well (104 MB down to 36 MB); the pack beside
-it (927 MB of music and pictures that are compressed already) barely shrinks at all.
+The brief expected 30 to 60 MB from the executable. That holds on disk (46 MB). The download shrinks by less, 18 MB (2 %),
+because the stock executable is the one part of the build a zip already squeezes well (109 MB down to 38 MB); the pack beside
+it (928 MB of music and pictures that are compressed already) barely shrinks at all.
 
 ## 1. The custom executable
 
@@ -26,10 +26,10 @@ nothing was installed).
 
 | Executable | Size | Inside a zip |
 |---|---:|---:|
-| Stock Godot 4.7.2 release template (today's game) | 109,268,480 bytes (104.2 MB) | 36.3 MB |
-| Custom, size-optimised (`wayward_windows_release_x86_64.exe`, SHA-256 `d0b79ebff333...`) | 62,899,712 bytes (60.0 MB) | 19.1 MB |
-| Custom, speed-optimised (the same trimming, the stock optimisation; a fallback, not needed) | 83,043,840 bytes (79.2 MB) | not measured |
-| Custom without Direct3D 12, ANGLE and the screen reader (the first proof build; cannot ship) | 44,299,776 bytes (42.2 MB) | |
+| Stock Godot 4.7.2 release template (today's game) | 109,268,480 bytes (109.3 MB) | 38.1 MB |
+| Custom, size-optimised (`wayward_windows_release_x86_64.exe`, SHA-256 `d0b79ebff333...`) | 62,899,712 bytes (62.9 MB) | 20.1 MB |
+| Custom, speed-optimised (the same trimming, the stock optimisation; a fallback, not needed) | 83,043,840 bytes (83.0 MB) | not measured |
+| Custom without Direct3D 12, ANGLE and the screen reader (the first proof build; cannot ship) | 44,299,776 bytes (44.3 MB) | |
 
 ### How it was checked
 
@@ -134,7 +134,7 @@ back. The build is in `builds/templates/` already.
 
 ## 2. The music (prepared only)
 
-Music is 298 MB of the 927 MB pack (126 tracks, 4.0 hours, Vorbis q6, 176 kbps on average). The game's files were not touched.
+Music is 313 MB of the 928 MB pack (126 tracks, 4.0 hours, Vorbis q6, 176 kbps on average). The game's files were not touched.
 
 **Samples:** `G:\My Drive\Card Game Art\Music Review\Size test Dec 6\` - three tracks, the same 30 seconds of each at three
 settings, named by what they are, with a `READ_ME.txt`:
@@ -150,9 +150,9 @@ settings, named by what they are, with a `READ_ME.txt`:
 
 | Setting | Music, total | Saved |
 |---|---:|---:|
-| Today (q6) | 298.1 MB | - |
-| About 160 kbps (q5) | 209.6 MB in this test | 88.5 MB in this test; **expect 65 to 90 MB** |
-| About 128 kbps (q4) | 176.9 MB in this test | 121.2 MB in this test; **expect 100 to 120 MB** |
+| Today (q6) | 312.6 MB | - |
+| About 160 kbps (q5) | 219.8 MB in this test | 92.8 MB in this test; **expect 70 to 95 MB** |
+| About 128 kbps (q4) | 185.5 MB in this test | 127.1 MB in this test; **expect 105 to 125 MB** |
 
 The test encodes the game's own files (there are no lossless masters on this PC), and a second encoding squeezes a little harder
 than a fresh render from the scores would; hence the ranges. The zip shrinks by the same amount as the pack (music does not zip).
@@ -161,7 +161,7 @@ The samples were made the same way, so a fresh render would sound the same or ve
 ## 3. Anything else
 
 - **Files stored more than once** (`python tools/pck_dupes.py builds/_export/TheWaywardPath.pck`, `docs/perf/dec06_pck_dupes.md`;
-  the pack's own checksums): two groups in 15,527 files, **4.33 MB**. The medieval hexagon kit's texture is in the pack four times
+  the pack's own checksums): three groups in 15,520 files, **4.55 MB** (the third is 10 KB of build-cache data). The medieval hexagon kit's texture is in the pack four times
   (1 MB each: its buildings, nature, props and tiles folders each import their own copy) and the hero's two rogue models carry
   the same 1.4 MB texture each. Removing the copies means re-pointing those models at one shared file and re-importing them.
   Identical on screen, but it touches the hero and the town's kit two weeks before the beta for half a percent: measured, not done.
@@ -170,7 +170,7 @@ The samples were made the same way, so a fresh render would sound the same or ve
 - **The zip's compression:** at the strongest standard setting the zip is 833,178,451 bytes against 833,700,964 (0.5 MB less) for
   a slower export. Not changed. A `.7z` would be smaller still, but Windows 10 cannot open one without extra software.
 - **The export's own settings:** scripts are already stored as compiled, compressed tokens; textures are already right-sized
-  (Dec 5 night); the baked Direct3D 12 shader caches (15 MB) and the baked zone build cache (28 MB) are what make the first visit
+  (Dec 5 night); the baked Direct3D 12 shader caches (16 MB) and the baked zone build cache (28 MB) are what make the first visit
   to each area fast. Nothing to take.
 - **Unused engine data:** that is the custom executable above; the pack holds none.
 

@@ -1,26 +1,26 @@
 # Release checklist - The Wayward Path 1.0 on itch.io
 
-## Where 1.0.0 stands (Dec 6 2026, after the Dec 5 night run)
+## Where 1.0.0 stands (Dec 6 2026, after the Dec 6 day run)
 
-Everything a script or a test can check is checked and green in tonight's build. What is left is yours: playing it, the Google Sheet,
-the itch.io page, and the upload. Nothing has been uploaded anywhere.
+Everything a script or a test can check is checked and green in today's build. What is left is yours: playing it, the Google Sheet,
+the decisions, the itch.io page, and the upload. Nothing has been uploaded anywhere.
 
-### Done (tonight's build, `builds/TheWaywardPath-v1.0.0-windows.zip`)
+### Done (today's build, `builds/TheWaywardPath-v1.0.0-windows.zip`)
 
-| Check | Result on Dec 5-6 night |
+| Check | Result on Dec 6 |
 |---|---|
-| The whole test suite | 4,375 of 4,380 in the full run; the 3 failures were icon counts made stale by the boots' new icons, updated and re-run green; 2 pending |
-| The card audit: every card and token against its text, both seats; interactions; items | 371 cards and tokens, 0 failing; 76 interactions, 0 failing; 19 items, 0 failing (Farm-to-Table Chef's eat included) |
+| The whole test suite | 4,400 of 4,402 passed, 0 failing, 2 pending |
+| The card audit: every card and token against its text, both seats; interactions; items | 371 cards and tokens, 0 failing; 76 interactions, 0 failing; 19 items, 0 failing |
 | The equipment audit | 94 pieces and stacks, 0 failing |
 | The encounter rules audit | 182 rules (170 probed), 0 failing |
-| The draft smoke | OK, 595 checks |
+| The draft smoke | OK, 578 checks |
 | The eight walk smokes | all OK (reach: 38 targets) |
-| `gamepad_smoke` (the two older smokes are retired, your Dec 5 answer) | OK |
-| The probes: feet, bunting (36), markers (776), building overlap (45), NPC visibility (158), fade, quest hand-in (33), signs, arrow signs, Rip stations, hover (0 problems at three sizes) | all pass |
+| `gamepad_smoke` | OK |
+| The probes: feet, bunting (36), markers (776), building overlap (45), NPC visibility (158), fade, quest hand-in (33), signs, arrow signs, Rip stations, **debug meshes (13 area states)**, hover (0 problems at three sizes, now with every card game's results message) | all pass |
 | The four story bots, new game to the postgame | 120 of 120 steps on each of the four Paths |
-| A 25-minute random-play soak with the save guard on | 1,896 steps, no crash, stall or issue |
-| The export, the exported smoke, the three exported play checks, a test bug report from the exported build | 833.7 MB zip, exported Dec 6 04:23; smoke PASSED; play checks A, B, C 0 script errors; the exported bug report zip opened and checked |
-| Performance and loading, before and after, in the exported content | `docs/perf/dec05n.md` |
+| A 25-minute random-play soak with the save guard on | 1,945 steps, no crash, stall or issue |
+| The export, the exported smoke, the three exported play checks, a test bug report from the exported build | 833.7 MB zip, exported Dec 6 13:38 with the stock executable; smoke PASSED; play checks A, B, C to the end with 0 script errors; the exported bug report zip opened and checked |
+| Size: a smaller executable, music samples, repeated files | `docs/perf/dec06.md` (the smaller executable is built and checked, not in this build: your decision) |
 | Your own saves | never touched: hashed before and after every run |
 
 ### New for playtesters (Dec 5 night)
@@ -35,7 +35,7 @@ the itch.io page, and the upload. Nothing has been uploaded anywhere.
 | # | What | Why only you |
 |---|---|---|
 | 1 | **Copy the card cells into your Google Sheet**: the one from tonight (Farm-to-Table Chef, F163) and the 40 from Dec 5 (the trap pass). | Your sheet |
-| 2 | **The five decisions** at the end of the "Dec 5 night" section of `docs/overnight_report.md`. | Your calls |
+| 2 | **The five decisions** at the end of the "Dec 5 night" section of `docs/overnight_report.md`, and **the four of "Dec 6"** (the smaller executable; the music, by ear, with the samples in `Music Review\Size test Dec 6` on the Drive). | Your calls |
 | 3 | **Play the new things**: the "why can't I play this" labels, the new first-time hints, a bug report, a restore from backup. | The tests say they work, not that they feel right |
 | 4 | **Play the real `.exe` for 20 minutes** from the unzipped zip in a fresh folder (step 16 below), then playtesters. | A person at the real game finds what bots do not |
 | 5 | **The itch.io page** (steps 17 to 24): the texts from `docs/release/itch_page.md` (now with a "Found a bug?" paragraph), the AI disclosure, the screenshots, your donation link. | Your account, your words |

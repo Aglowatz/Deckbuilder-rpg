@@ -102,7 +102,7 @@ def estimate():
         rows.append((name[:-4], duration, sizes))
         if index % 10 == 9:
             print('estimate: %d / %d tracks' % (index + 1, len(tracks)), flush=True)
-    mb = lambda value: value / 1048576.0
+    mb = lambda value: value / 1000000.0  # decimal MB, like the zip's size everywhere else
     lines = ['# Music size test - Dec 6 (Part C.2)', '',
              'Nothing in the game was changed. Every one of the game\'s %d music tracks (%.1f hours) was encoded at the two lower' % (len(tracks), seconds / 3600.0),
              'settings into a scratch folder and the sizes added up (`python tools/music/size_test_dec06.py estimate`).', '',
@@ -113,8 +113,8 @@ def estimate():
     lines += ['', 'The music is stored as it is in the pack and the zip (Ogg Vorbis does not compress further), so the zip shrinks by the same amount.', '',
               'These totals come from re-encoding the game files, which are already compressed once. Music rendered fresh from the',
               'scores at the same setting can come out somewhat larger (the Nov 3 set, re-encoded at q5 by the old pipeline, was 23 %',
-              'smaller than its q6 render, where this test shows 30 %). **Expect about 65 to 90 MB saved at q5 and about 100 to',
-              '120 MB at q4**; the exact figure is known once the tracks are re-rendered',
+              'smaller than its q6 render, where this test shows 30 %). **Expect about 70 to 95 MB saved at q5 and about 105 to',
+              '125 MB at q4**; the exact figure is known once the tracks are re-rendered',
               '(`WP_VORBIS_Q=5 bash tools/music/rerender_all.sh render`).', '',
               'The samples to listen to: `%s` (three tracks, 30 seconds each, at the three settings, with a READ_ME).' % OUT, '',
               '## The ten largest tracks', '', '| Track | Length | Today | q5 | q4 |', '|---|---:|---:|---:|---:|']

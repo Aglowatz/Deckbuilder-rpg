@@ -2,7 +2,7 @@
 
 The game's `TheWaywardPath.exe` is Godot's export template with the game's icon and version stamped in. The stock 4.7.2
 template is 109 MB because it carries every engine feature. This template is built from the same Godot 4.7.2 source with the
-features the game never uses left out and size-optimised compiler settings: **62.9 MB instead of 109.3 MB on disk (60.0 against 104.2 MiB), and 19 MB instead of 36 MB inside the zip**.
+features the game never uses left out and size-optimised compiler settings: **62.9 MB instead of 109.3 MB on disk, and 20 MB instead of 38 MB inside the zip**.
 
 The checks it went through, the frame-time comparison with the stock template and what differs are in `docs/perf/dec06.md`.
 **As of Dec 6 it is built and checked but not approved for use** (no `tools/custom_template.sha256`): the owner decides.
