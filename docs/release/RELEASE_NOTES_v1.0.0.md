@@ -64,6 +64,12 @@ The story takes about 12 to 20 hours. There is a good deal to do after it.
   Garbage, is free with a Raccoon, and counts for "whenever you eat garbage".
 - **Cards no longer stay enlarged** after the pointer leaves them (the draft's picks, reward boxes, the refuse pile and every
   other place a card grows under the pointer), and a card at the edge of the draft deck's list is no longer cut off.
+- **Three backups of every save.** Each save slot keeps its last three versions. On the Load Game screen a slot with
+  backups has "Restore from backup": it lists them with their dates and asks before it restores one (the save it replaces
+  becomes the newest backup, so nothing is lost). If a save file is ever damaged, the game loads its newest good backup
+  instead of failing, and tells you.
+- **Batch 23 is painted.** The sixteen character and Full Art sleeves, the Blast Door, the Safety Bar and the Gym Golem, the
+  two boots' icons, and the Gainlands' loading screen with its hamsters drawn right.
 - **The Gainlands' wheels** are run by the land's own creatures: the mountain goat in the west wheel and the hamster in the
   south-east one.
 

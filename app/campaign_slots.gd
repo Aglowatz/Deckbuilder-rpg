@@ -84,7 +84,8 @@ static func files_of(campaign: int) -> Array[String]:
 	if dir == null:
 		return result
 	for file: String in dir.get_files():
-		if file.ends_with(".json") or file.ends_with(".png") or file.ends_with(".bak") or file.ends_with(".tmp"):
+		# Dec 5 night (Part D5): the three rolling backups (.bak, .bak2, .bak3) belong to the campaign too
+		if file.ends_with(".json") or file.ends_with(".png") or file.contains(".json.bak") or file.ends_with(".tmp"):
 			result.append(file)
 	result.sort()
 	return result

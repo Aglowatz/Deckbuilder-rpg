@@ -31,6 +31,8 @@ func run(scene_tree: SceneTree) -> void:
 		await _icons(tag)
 	if parts.has("d1"):
 		await _bug_report(tag)
+	if parts.has("d5"):
+		await _backups(tag)
 	print("dec05n_shots: done (%s)" % tag)
 
 
@@ -182,6 +184,44 @@ func _bug_report(tag: String) -> void:
 	title.queue_free()
 	await _settle(4)
 	FeedbackReport.base = ""
+
+
+## Part D5: the load screen with "Restore from backup", the list of a slot's three backups, and the confirm box. The saves are
+## written to a test folder.
+func _backups(tag: String) -> void:
+	var old_dir: String = SaveSlots.dir
+	SaveSlots.dir = "user://test_saves/shot_backups/"
+	Session.new_game()
+	Session.ensure_game(Affinity.Type.GOURMAND)
+	Session.set_flag(&"trial_cleared")
+	var places: Array[String] = ["The Forgotten Cave", "Crosspath", "The Endless Buffet", "The Endless Buffet"]
+	for step: int in range(4):
+		Session.gold = 120 + step * 85
+		Session.profile.level = 2 + step
+		Session.playtime_seconds = 1500.0 + step * 1320.0
+		Session.last_location = places[step]
+		var data: Dictionary = Session.to_dict()
+		data["meta"] = Session.slot_meta("Before the Buffet")
+		(data["meta"] as Dictionary)["location"] = places[step]
+		(data["meta"] as Dictionary)["saved_at"] = int(Time.get_unix_time_from_system()) - (3 - step) * 1500
+		SaveSlots.write(2, data, null)
+	var page: ColorRect = _page(Color(0.05, 0.04, 0.08))
+	var screen: SaveSlotsScreen = SaveSlotsScreen.make(SaveSlotsScreen.Mode.LOAD, null)
+	root.add_child(screen)
+	await _settle(20)
+	_save("d5_load_screen_restore_button_%s" % tag)
+	screen._show_backups(2)
+	await _settle(20)
+	_save("d5_backups_list_%s" % tag)
+	screen._on_restore(2, SaveSlots.backups(2)[1])
+	await _settle(20)
+	_save("d5_restore_confirm_%s" % tag)
+	screen.queue_free()
+	page.queue_free()
+	for slot: int in range(0, SaveSlots.SLOT_COUNT + 1):
+		SaveSlots.delete(slot)
+	SaveSlots.dir = old_dir
+	await _settle(4)
 
 
 func _page(colour: Color) -> ColorRect:

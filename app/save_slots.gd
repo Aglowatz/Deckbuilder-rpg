@@ -40,20 +40,59 @@ static func info(slot: int) -> Dictionary:
 	var data: Dictionary = SaveSystem.read(path_for(slot))
 	if data.is_empty():
 		return {}
+	# Dec 5 night (Part D5): a slot whose own file is damaged shows its newest good backup, and says so
+	var damaged: bool = not SaveSystem.last_fallback.is_empty()
+	var found: Dictionary = describe(slot, data, SaveSystem.backup_path(path_for(slot), int(SaveSystem.last_fallback.get("backup", 1))) if damaged else path_for(slot))
+	found["damaged"] = damaged
+	if damaged:
+		found["saved_at"] = int(SaveSystem.last_fallback.get("saved_at", found["saved_at"]))
+	found["thumbnail"] = FileAccess.file_exists(thumb_path(slot))
+	return found
+
+
+## What a save says about itself (the slot list's fields), for the save in a slot or one of its backups.
+static func describe(slot: int, data: Dictionary, file: String) -> Dictionary:
 	var meta: Dictionary = data.get("meta", {}) as Dictionary
 	return {
 		"slot": slot,
 		"name": str(meta.get("name", "")) if not str(meta.get("name", "")).is_empty() else slot_label(slot),
-		"saved_at": int(meta.get("saved_at", FileAccess.get_modified_time(path_for(slot)))),
+		"saved_at": int(meta["saved_at"]) if meta.has("saved_at") else (int(FileAccess.get_modified_time(file)) if FileAccess.file_exists(file) else 0),
 		"playtime": float(meta.get("playtime", data.get("playtime", 0.0))),
 		"level": int(meta.get("level", data.get("level", 1))),
 		"location": str(meta.get("location", "Unknown")),
 		"scene": str(meta.get("scene", "town")),
 		"gold": int(meta.get("gold", data.get("gold", 0))),
 		"postgame": bool(data.get("postgame", false)),
-		"thumbnail": FileAccess.file_exists(thumb_path(slot)),
+		"thumbnail": false,
 		"compatible": int(data.get("save_format", 1)) == Session.SAVE_FORMAT,
 	}
+
+
+## Dec 5 night (Part D5): the good backups of a slot, newest first, each described like a slot (plus "backup": 1..3). A backup
+## from an older version of the game is listed too ("compatible" false) and cannot be restored.
+static func backups(slot: int) -> Array[Dictionary]:
+	var found: Array[Dictionary] = []
+	if not is_valid_slot(slot):
+		return found
+	for entry: Dictionary in SaveSystem.backups(path_for(slot)):
+		var row: Dictionary = describe(slot, entry["data"] as Dictionary, str(entry["path"]))
+		row["backup"] = int(entry["backup"])
+		found.append(row)
+	return found
+
+
+## Puts backup `number` (1 = the newest) back as the slot's save. The save it replaces becomes the newest backup. False when
+## that backup is missing, damaged or from an older version of the game.
+static func restore(slot: int, number: int) -> bool:
+	for row: Dictionary in backups(slot):
+		if int(row["backup"]) == number:
+			return bool(row["compatible"]) and SaveSystem.restore(path_for(slot), number)
+	return false
+
+
+## One backup in words, for the list and the confirm box: "2026-12-05 21:14  |  Playtime 3h 02m  |  Level 9  |  Crosspath  |  240 gold".
+static func backup_line(row: Dictionary) -> String:
+	return "%s  |  Playtime %s  |  Level %d  |  %s  |  %d gold" % [format_date(int(row["saved_at"])), format_playtime(float(row["playtime"])), int(row["level"]), str(row["location"]), int(row["gold"])]
 
 
 static func load_data(slot: int) -> Dictionary:

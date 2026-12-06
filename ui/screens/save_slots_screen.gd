@@ -2,6 +2,8 @@ class_name SaveSlotsScreen
 extends Control
 ## Brief 16, Group E: the save slot list (Save or Load). Six rows - the autosave and five manual slots - each with a screenshot thumbnail, the save's name and date,
 ## playtime, player level, location and gold. Saving over a slot and deleting one ask for confirmation. Used by the pause menu (Save and Load) and the title screen (Load).
+## Dec 5 night (Part D5): when loading, a slot with backups offers "Restore from backup": its up to three rolling backups with their dates, each restored after a
+## confirmation; a slot whose own file is damaged says so and loads its newest good backup.
 
 signal closed
 ## A slot was loaded (the campaign state is already replaced); the owner changes scene via `Session.resume_loaded_game()`.
@@ -15,6 +17,7 @@ var snapshot: Image
 var _list: VBoxContainer
 var _status: Label
 var _name_edits: Dictionary = {}
+var _backups_panel: Control
 
 
 static func make(screen_mode: Mode, thumbnail: Image = null) -> SaveSlotsScreen:
@@ -63,6 +66,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var key: InputEventKey = event as InputEventKey
 	if key != null and UiInput.is_back(event) and get_node_or_null("ConfirmDialog") == null:
 		get_viewport().set_input_as_handled()
+		if _backups_panel != null:
+			_close_backups()  # Back leaves the backup list first
+			return
 		closed.emit()
 
 
@@ -138,6 +144,10 @@ func _row(slot: int) -> Control:
 		text.add_child(UIKit.label(detail, &"", 21, UIStyle.PARCHMENT))
 		if not bool(info["compatible"]):
 			text.add_child(UIKit.label("From an older version of the game - it can no longer be loaded.", &"MutedLabel", 19, Color("ffcf7a")))
+		if bool(info.get("damaged", false)):
+			var damaged: Label = UIKit.label("This save file was damaged. What you see here, and what Load opens, is its newest good backup.", &"MutedLabel", 19, Color("ffcf7a"))
+			damaged.name = "DamagedNote"
+			text.add_child(damaged)
 	var buttons: VBoxContainer = UIKit.vbox(6)
 	row.add_child(buttons)
 	if mode == Mode.SAVE:
@@ -153,12 +163,99 @@ func _row(slot: int) -> Control:
 		load_button.disabled = info.is_empty() or not bool(info["compatible"])
 		load_button.pressed.connect(func() -> void: _on_load(slot))
 		buttons.add_child(load_button)
+		# Dec 5 night (Part D5): the slot's rolling backups
+		if not SaveSlots.backups(slot).is_empty():
+			var restore: FancyButton = FancyButton.make("Restore from backup", &"", Vector2(250, 40))
+			restore.name = "RestoreButton"
+			restore.pressed.connect(func() -> void: _show_backups(slot))
+			buttons.add_child(restore)
 	if not info.is_empty() and slot > 0:
 		var delete: FancyButton = FancyButton.make("Delete", &"DangerButton", Vector2(190, 40))
 		delete.name = "DeleteButton"
 		delete.pressed.connect(func() -> void: _on_delete(slot))
 		buttons.add_child(delete)
 	return row_panel
+
+
+## Dec 5 night (Part D5): the list of a slot's backups, newest first, with clear dates; each "Restore" asks first.
+func _show_backups(slot: int) -> void:
+	_close_backups()
+	var cover: Control = Control.new()
+	cover.name = "BackupsPanel"
+	UIKit.full_rect(cover)
+	cover.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(cover)
+	_backups_panel = cover
+	cover.add_child(UiSkin.menu_backdrop(Color(0.02, 0.01, 0.05, 0.8)))
+	var center: CenterContainer = CenterContainer.new()
+	UIKit.full_rect(center)
+	cover.add_child(center)
+	var panel: PanelContainer = UIKit.panel()
+	panel.custom_minimum_size = Vector2(1240, 0)
+	center.add_child(panel)
+	var column: VBoxContainer = UIKit.vbox(10)
+	panel.add_child(column)
+	column.add_child(UIKit.label("Restore %s from a backup" % SaveSlots.slot_label(slot), &"HeadingLabel", 34, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_CENTER))
+	var about: Label = UIKit.label("The game keeps the last three versions of this save. Restoring one puts it back as the save; the save you have now is kept as the newest backup, so nothing is lost.", &"MutedLabel", 20, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_CENTER)
+	about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	about.custom_minimum_size = Vector2(1160, 0)
+	column.add_child(about)
+	var rows: Array[Dictionary] = SaveSlots.backups(slot)
+	for index: int in rows.size():
+		var entry: Dictionary = rows[index]
+		var row_panel: PanelContainer = UIKit.panel(&"GlassRow" if GlassTheme.available() else &"DarkPanel")
+		row_panel.name = "Backup%d" % int(entry["backup"])
+		var row: HBoxContainer = UIKit.hbox(16)
+		row_panel.add_child(row)
+		var text: VBoxContainer = UIKit.vbox(2)
+		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(text)
+		var heading: Label = UIKit.label("Backup %d of %d%s" % [index + 1, rows.size(), "  (the newest)" if index == 0 else ("  (the oldest)" if index == rows.size() - 1 else "")], &"", 24, UIStyle.GOLD)
+		heading.add_theme_font_override("font", UIStyle.font_bold())
+		text.add_child(heading)
+		var line: Label = UIKit.label(SaveSlots.backup_line(entry), &"", 21, UIStyle.PARCHMENT)
+		line.name = "BackupLine"
+		text.add_child(line)
+		if not bool(entry["compatible"]):
+			text.add_child(UIKit.label("From an older version of the game - it cannot be restored.", &"MutedLabel", 19, Color("ffcf7a")))
+		var restore: FancyButton = FancyButton.make("Restore", &"", Vector2(190, 46))
+		restore.name = "RestoreBackupButton"
+		restore.disabled = not bool(entry["compatible"])
+		restore.pressed.connect(func() -> void: _on_restore(slot, entry))
+		row.add_child(restore)
+		column.add_child(row_panel)
+	var back: FancyButton = FancyButton.make("Back", &"", Vector2(220, 52))
+	back.name = "BackupsBack"
+	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	back.pressed.connect(_close_backups)
+	column.add_child(back)
+	UiInput.make_focusable(column)
+	PadFocus.focus_soon(cover)
+
+
+func _close_backups() -> void:
+	if _backups_panel != null:
+		_backups_panel.queue_free()
+		_backups_panel = null
+
+
+func _on_restore(slot: int, entry: Dictionary) -> void:
+	var when: String = SaveSlots.format_date(int(entry["saved_at"]))
+	var dialog: ConfirmDialog = ConfirmDialog.ask(self, "Restore this backup?", "%s goes back to how it was on %s (level %d, %s). The save it holds now is kept as its newest backup." % [SaveSlots.slot_label(slot), when, int(entry["level"]), str(entry["location"])], "Restore", "Cancel", true)
+	dialog.name = "ConfirmDialog"
+	dialog.confirmed.connect(func() -> void: _do_restore(slot, int(entry["backup"]), when))
+
+
+## Public for the tests: restores backup `number` of `slot` and says what happened.
+func _do_restore(slot: int, number: int, when: String) -> void:
+	if SaveSlots.restore(slot, number):
+		Audio.sfx(&"game_save")
+		_status.text = "%s is restored to its backup of %s. Press Load to play it." % [SaveSlots.slot_label(slot), when]
+	else:
+		_status.text = "That backup could not be restored."
+		Audio.sfx(&"ui_error")
+	_close_backups()
+	_rebuild()
 
 
 func _name_edit(slot: int, default_text: String) -> LineEdit:
@@ -213,6 +310,11 @@ func _do_load(slot: int) -> void:
 	if Session.load_from_slot(slot):
 		Audio.sfx(&"game_load")
 		loaded.emit()
+	elif not SaveSlots.backups(slot).is_empty():
+		# the save and its newest backup both failed to open: the older backups are still offered
+		_status.text = "That save could not be loaded. Its backups are listed under \"Restore from backup\"."
+		Audio.sfx(&"ui_error")
+		_rebuild()
 	else:
 		_status.text = "That save could not be loaded."
 		Audio.sfx(&"ui_error")

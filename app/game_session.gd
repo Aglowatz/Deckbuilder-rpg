@@ -2051,13 +2051,32 @@ func save_to_slot(slot: int, save_name: String, thumbnail: Image = null) -> bool
 ## Loads a slot (0 = the autosave). False for an empty, unreadable or older-format slot. The caller changes scene (`resume_scene_path`).
 func load_from_slot(slot: int) -> bool:
 	var data: Dictionary = SaveSlots.load_data(slot)
+	# Dec 5 night (Part D5): a slot whose file was damaged loads its newest good backup instead of failing, and the player is told
+	var fallback: Dictionary = SaveSystem.last_fallback.duplicate()
 	if data.is_empty() or not from_dict(data):
 		return false
 	active_slot = slot
+	loaded_from_backup = {}
+	if not fallback.is_empty():
+		loaded_from_backup = {"slot": slot, "backup": int(fallback.get("backup", 1)), "saved_at": int(fallback.get("saved_at", 0))}
+		GameLog.info("save", "%s was damaged: loaded its backup %d (%s)" % [SaveSlots.slot_label(slot), int(fallback.get("backup", 1)), SaveSlots.format_date(int(fallback.get("saved_at", 0)))])
+		if toasts != null:
+			toasts.show_toast(backup_notice(), Color("ffcf7a"), CardIcons.ui("fountain"))
 	var meta: Dictionary = data.get("meta", {}) as Dictionary
 	last_location = str(meta.get("location", last_location))
 	pending_resume_scene = str(meta.get("scene", "start" if not flag(&"trial_cleared") else "town"))
 	return true
+
+
+## Dec 5 night (Part D5): set by the last `load_from_slot` when it had to use a backup ({} otherwise): {slot, backup, saved_at}.
+var loaded_from_backup: Dictionary = {}
+
+
+## The line the player reads when a damaged save was replaced by its backup ("" when the last load was clean).
+func backup_notice() -> String:
+	if loaded_from_backup.is_empty():
+		return ""
+	return "That save file was damaged, so its newest backup was loaded instead: %s." % SaveSlots.format_date(int(loaded_from_backup.get("saved_at", 0)))
 
 
 ## "town", "start" or "zone:<id>" from the last `load_from_slot` (read once by `resume_loaded_game`).

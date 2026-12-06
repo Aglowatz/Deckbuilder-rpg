@@ -14,6 +14,29 @@ Brief: `docs/prompts/fable_dec05_night.md` (tag `pre-dec05-night`). Report: top 
 2. **The Chef costs 1 energy more to use now,** as Gym Rat does since this morning: that is what "eat" is (1 energy and a Garbage, free with a Raccoon, counts for "whenever you eat garbage").
 3. **The two retired smokes are deleted, not parked** (`tools/e2e_demo.gd`, `e2e_launcher.*`, `run_e2e.sh`, `town_interact_smoke.*`, `run_town_interact_smoke.sh`). Git keeps them (tag `pre-dec05-night`). The old day-by-day logs (`docs/progress.md`, `docs/backlog.md`, `docs/design/open_questions.md`) still name them as history; the README and the tool comments do not.
 
+**Batch 23 (Part B)**
+
+4. **The three token pictures and the loading screen came with a one-pixel border that is slightly see-through** (alpha 222 to 248 of 255). The game's copies are made fully opaque (`python tools/art/batch23_flatten.py`); the approved PNGs on the Drive are as you made them.
+5. **The token pictures went to `Approved/`, not "Approved_Cards".** The card importer reads `Approved/` (the list's "Approved_Cards" is that folder, as with Batch 22). The list's rows now name the real folder.
+6. **The old loading screen** (the hamsters with too many legs) was moved to `Superseded/Batch 23 replaced/LOAD-GAINLANDS.png` on the Drive, not deleted.
+7. **The two stand-in builders are deleted** (`tools/build_temp_sleeves.py`, `tools/art/build_temp_tokens.py`): with every picture painted, running them again would only have overwritten painted art. Git keeps them.
+
+**The bug report (Part D1)**
+
+8. **The button is called "Report a Bug"** (it was "Report a Problem"), in the pause menu and now on the title screen too; F8 as before. The 1 to 5 rating stays, optional like the note.
+9. **A report is one zip now, in `Documents\The Wayward Path\Bug Reports\`.** It was a folder under `%APPDATA%\Deckbuilder-RPG\feedback\` that the tester had to zip. If Windows gives no Documents folder, or it cannot be written (a locked-down PC), the zip goes to `%APPDATA%\Deckbuilder-RPG\bug_reports\` and the form shows that path instead.
+10. **The folder no longer opens by itself after saving.** A window popping over a full-screen game seemed worse than a line that says where the file is and a lit "Open folder" button. One line to change back.
+11. **"Nothing personal" was read strictly:** the system info has the Windows version, processor, memory, graphics card and driver, screen and window size and the settings; no user name and no computer name. The logs do contain paths, so the user's home folder is cut out of every text in the zip (`C:\Users\<name>` becomes `<home>`). The save copy is the game's own data.
+12. **The build date** comes from a small stamp the export writes (`data/build/build_info.cfg`, not in git). A run from the project says "not exported".
+13. **Old report folders** under `%APPDATA%\Deckbuilder-RPG\feedback\` are left where they are.
+
+**Save backups (Part D5)**
+
+14. **Manual slots roll on every save, the autosave does not.** The autosave is written every few moments, so three plain rolling backups of it would all be under a minute old and no use against a problem you notice ten minutes later. Its newest backup is always the save before this one (as it was); the second and third are kept at least ten minutes apart. So an autosave can go back about ten and about twenty minutes. Say if you want it literal (every autosave rolls): it is one number (`SaveSystem.autosave_spacing`).
+15. **Restoring is undoable.** The save a backup replaces becomes the newest backup, so a wrong restore can be put back the same way.
+16. **A damaged save loads its newest good backup by itself and says so** (a line on the load screen's row beforehand, a notice after loading), instead of stopping to ask: the alternative for the player was "That save could not be loaded". The older backups stay under "Restore from backup".
+17. **Backups are files beside the save** (`slot_2.json.bak`, `.bak2`, `.bak3`); a campaign's Copy and Delete carry them. About 60 KB each, at most 18 files a campaign.
+
 ## Dec 5 - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec05_day.md` (tag `pre-dec05`). Report: top of `docs/overnight_report.md`. Shots: `docs/overnight_shots/dec05/`.
