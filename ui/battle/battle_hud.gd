@@ -874,6 +874,65 @@ func refresh_preview_note(note: String) -> void:
 		why.text = note
 
 
+## Dec 5 night (Part D4): the reason a hovered hand card can't be played, in a small dark label just above the hand, centred on the
+## card. An empty text hides it. It never takes the mouse and sits on top of the board (the layout does not move).
+var _reason: PanelContainer
+var _reason_label: Label
+var _reason_view: Control
+
+
+func show_reason(text: String, view: Control) -> void:
+	if text.is_empty() or view == null:
+		hide_reason()
+		return
+	if _reason == null:
+		_reason = PanelContainer.new()
+		_reason.name = "WhyNotTip"
+		_reason.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_reason.z_index = 60
+		_reason.add_theme_stylebox_override("panel", UIStyle.box(Color(0.05, 0.03, 0.08, 0.92), UIStyle.GOLD_DIM, 2, 8))
+		_reason_label = UIKit.label("", &"", 21, UIStyle.PARCHMENT, HORIZONTAL_ALIGNMENT_CENTER)
+		_reason_label.name = "WhyNotText"
+		_reason_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_reason_label.custom_minimum_size = Vector2(380, 0)
+		_reason_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_reason.add_child(_reason_label)
+		add_child(_reason)
+	_reason_label.text = text
+	_reason_view = view
+	_reason.visible = true
+	_reason.reset_size()
+	_place_reason()
+
+
+## Above the card as it is drawn now (a hand card grows and rises on hover: its scaled, lifted rectangle, followed every frame).
+func _place_reason() -> void:
+	if _reason_view == null or not is_instance_valid(_reason_view) or not _reason_view.is_inside_tree():
+		hide_reason()
+		return
+	var xf: Transform2D = _reason_view.get_global_transform()
+	var a: Vector2 = xf * Vector2.ZERO
+	var b: Vector2 = xf * _reason_view.size
+	var card_rect: Rect2 = Rect2(Vector2(minf(a.x, b.x), minf(a.y, b.y)), (b - a).abs())
+	var host_rect: Rect2 = get_global_rect()
+	var size_now: Vector2 = _reason.get_combined_minimum_size()
+	var at: Vector2 = Vector2(card_rect.get_center().x - size_now.x / 2.0, card_rect.position.y - size_now.y - 10.0)
+	at.x = clampf(at.x, host_rect.position.x + 8.0, host_rect.end.x - size_now.x - 8.0)
+	at.y = maxf(at.y, host_rect.position.y + 8.0)
+	_reason.global_position = at
+
+
+func hide_reason() -> void:
+	_reason_view = null
+	if _reason != null:
+		_reason.visible = false
+
+
+## The reason shown now ("" when none), for tests.
+func reason_text() -> String:
+	return _reason_label.text if _reason != null and _reason.visible else ""
+
+
 func hide_preview() -> void:
 	_preview_root.visible = false
 	_tooltip.visible = false
@@ -917,6 +976,8 @@ func _anchor_tip(view: CardView) -> void:
 func _process(_delta: float) -> void:
 	if _tooltip != null and _tooltip.visible:
 		_place_tip()
+	if _reason != null and _reason.visible:
+		_place_reason()
 
 
 func _place_tip() -> void:

@@ -9,8 +9,8 @@ Locked names, spellings and rules on one page. Created Oct 19 2026. Detail, sour
 | What | Canon | Token |
 |---|---|---|
 | Game title | The Wayward Path | - |
-| Kingdom | Patchwork | `{kingdom}` |
-| Its throne | the Pathwork Throne (sheet name; "Pathwork" appears only here) | - |
+| Kingdom | Pathwork (the owner, Nov 21: "Pathwork, not Patchwork"; Primm is "the protector of Pathwork") | `{kingdom}` |
+| Its throne | the Pathwork Throne | - |
 | Royal house | Wayweaver | `{royal_house}` |
 | The player | the Wanderer, who is Prince Tessar Wayweaver (21) | `{wanderer}`, `{prince}`, `{prince_full}` |
 | Late king / queen | King Harmon Wayweaver / Queen Concordia Wayweaver | `{king}` / `{queen}` |
@@ -109,7 +109,6 @@ and `core/`, `world/`, `ui/`, `app/`.
 - Heartlift
 - Bev Pettigrew
 - Head Spotter
-- Grand Clashatorium
 - Brenda
 - Thimble's Hats & Hems
 - Wren Muckfoot
@@ -123,9 +122,13 @@ and `core/`, `world/`, `ui/`, `app/`.
 - `Heartlift` and `Dolcetta` survive only as internal keys (`freed_npc.heartlift`, `npc.dolcetta.*`, `NPC_DOLCETTA`); the test should check
   text values, not keys.
 
+**Back in use** (Dec 5 night): `Grand Clashatorium` is the arena's name again (the owner's Dec 3 and Dec 4 briefs, the Batch 23 sleeve,
+the release notes); it left the banned list.
+
+**Allowed as an ordinary word, never as the kingdom** (Dec 5 night): `Patchwork` - "the Patchwork Fields" sign in the Verdant Dump (a patchwork
+of plots) and the Patchwork Body token (N-04). The kingdom is Pathwork everywhere.
+
 **Allowed only in one fixed phrase** (a test should check the context, not ban the word):
-- `Pathwork`: only in "the Pathwork Throne". Wrong use today: `data/loading/loading_tips.txt:35` and `:46` ("Pathwork has four Paths...",
-  "Pathwork's four Paths...", meaning the kingdom).
 - `Concordia`: only in "Queen Concordia (Wayweaver)" (and the music cue "Concordia's lullaby").
 - `Gus`: only in "Foreman Gus" (the Capital's Gus became Rollo Spokes; id NPC-GUS is retired).
 - `The Usurper` / `THE USURPER`: the retired placeholder for Primm; one in-character use remains in the same Alchemist note

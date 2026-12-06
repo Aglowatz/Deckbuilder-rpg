@@ -458,6 +458,12 @@ var _painted_clip: Control = null
 var _painted_fog_key: int = -1
 
 
+## Dec 5 night (Part C2): the painted map of an area ("" for none), for the area's loader-thread warm-up (the first M press read the
+## 2 to 4 MB painting on the main thread: a 330 ms frame).
+static func painted_map_path(area_id: String) -> String:
+	return str((PAINTED_MAPS[area_id] as Dictionary)["path"]) if has_painted_map(area_id) else ""
+
+
 ## True when this area has a painted map (and the file is in the game).
 static func has_painted_map(area_id: String) -> bool:
 	return PAINTED_MAPS.has(area_id) and ResourceLoader.exists(str((PAINTED_MAPS[area_id] as Dictionary)["path"]))

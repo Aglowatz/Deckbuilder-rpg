@@ -70,12 +70,22 @@ static func add_thumb(button: Button, id: String, height: float) -> TextureRect:
 	return picture
 
 
+## Dec 5 night (Part D4): the first-time hint about sleeves (once, Settings > Tutorial tips).
+const SLEEVE_TIP_FLAG: StringName = &"tip_sleeves"
+const SLEEVE_TIP_TEXT: String = "A [b]sleeve[/b] is the back of your own cards in a duel: your draw pile, your face-down traps, the cards flying to and from your deck. Each saved deck wears its own. Locked sleeves say how to earn them; it changes nothing in the rules."
+
+
+func _show_sleeve_tip() -> void:
+	TipPanel.show_once(self, SLEEVE_TIP_FLAG, "Card sleeves", SLEEVE_TIP_TEXT, Vector2(560, 860))
+
+
 func _ready() -> void:
 	name = "SleevePicker"
 	UIKit.full_rect(self)
 	z_index = 220
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	set_meta(&"deck_layer", true)  # the Deck Station's Esc closes the topmost of these first
+	_show_sleeve_tip.call_deferred()  # Dec 5 night (Part D4): once ever
 	var shade: ColorRect = ColorRect.new()
 	shade.color = Color(0.02, 0.01, 0.05, 0.8)
 	UIKit.full_rect(shade)

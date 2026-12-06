@@ -47,7 +47,21 @@ const STEPS: Array[Dictionary] = [
 		"text": "The [b]icons under the enemy's portrait[/b] are this fight's rules. Hover one for what it does; click it for the full list. Red helps them, green helps you."},
 	{"id": "scripted", "title": "Scripted events", "info": true,
 		"text": "Bosses and elites have [b]scripted events[/b]: the [color=#ff9f43]amber icons[/color]. Each happens once, at half health or on a set turn. A timed one is announced the turn before."},
+	# Dec 5 night (Part D4): first-time hints for mechanics, each shown once, the first time a card of yours uses it (MECHANIC_WORDS).
+	{"id": "exhaust", "title": "Exhaust", "info": true,
+		"text": "[b]Exhaust[/b] means the card turns sideways and is spent until your next turn. A card with \"Exhaust:\" in its text pays that way to use its ability, so it can only do it once a turn."},
+	{"id": "eat_garbage", "title": "Eat garbage", "info": true,
+		"text": "[b]Eat garbage[/b] is a cost: 1 energy and one Garbage from your tray. A Raccoon makes the energy free. Delicious, apparently."},
+	{"id": "plate", "title": "Plate", "info": true,
+		"text": "To [b]Plate[/b] a unit is to turn it into a 1/1 Snack with no abilities, however big it was. Some cards only Plate small units: the card says so."},
+	{"id": "reinstate", "title": "Reinstate", "info": true,
+		"text": "[b]Reinstate[/b] brings a unit back from a Refuse Pile onto the field. The Refuse Pile is a waiting room, not a grave."},
+	{"id": "amount", "title": "How many?", "info": true,
+		"text": "A card that says [b]\"any number\"[/b] asks how many when you play it: a small pop-up shows what each amount does, and Cancel takes the card back."},
 ]
+## Dec 5 night (Part D4): the glossary word each mechanic hint is about (KeywordInfo.mentions on the rules text of a card in your hand
+## or on your side of the table).
+const MECHANIC_WORDS: Dictionary = {"exhaust": "Exhaust", "eat_garbage": "Eat Garbage", "plate": "Plate", "reinstate": "Reinstate", "amount": "Any number"}
 
 ## Info prompts go away by themselves after this long, so a player who ignores them is never stuck with one.
 const INFO_SECONDS: float = 12.0
@@ -421,6 +435,26 @@ func _keyword_cards() -> Array[int]:
 	return result
 
 
+## Dec 5 night (Part D4): your cards (hand, table, Infrastructure, Tools) whose text uses a mechanic's word.
+func mechanic_cards(id: String) -> Array[int]:
+	var result: Array[int] = []
+	var word: String = str(MECHANIC_WORDS.get(id, ""))
+	if word.is_empty():
+		return result
+	var me: PlayerState = screen.game.players[0]
+	for card: CardInstance in _hand_cards() + me.field + me.infrastructure:
+		var text: String = card.data.rules_text
+		if word == "Any number":
+			if text.to_lower().contains("any number"):
+				result.append(card.uid)
+		elif word == "Eat Garbage":
+			if text.to_lower().contains("eat garbage"):
+				result.append(card.uid)
+		elif KeywordInfo.mentions(text, word):
+			result.append(card.uid)
+	return result
+
+
 func _trap_cards() -> Array[int]:
 	return _hand_where(func(card: CardInstance) -> bool: return card.data.type == CardEnums.CardType.TRAP and screen.game.can_play_card(0, card.uid))
 
@@ -476,6 +510,8 @@ func _triggered(id: String) -> bool:
 			return main and (_done.has("unit") or screen.game.turn >= 4) and screen.hud.rule_row != null and is_instance_valid(screen.hud.rule_row)
 		"scripted":
 			return main and bool(_flags.get("scripted", false)) and screen.hud.rule_row != null and is_instance_valid(screen.hud.rule_row)
+		"exhaust", "eat_garbage", "plate", "reinstate", "amount":
+			return main and (_done.has("unit") or past_basics()) and not mechanic_cards(id).is_empty()
 	return false
 
 
@@ -508,7 +544,8 @@ func _still_relevant(id: String) -> bool:
 			return (mode == BattleScreen.Mode.MAIN and not _usable_resource_coins().is_empty()) or mode == BattleScreen.Mode.TARGETING
 		"resource_spend":
 			return (mode == BattleScreen.Mode.MAIN and not _spenders().is_empty()) or mode == BattleScreen.Mode.TARGETING
-		"infrastructure", "energy", "unit", "trap", "tool", "end_turn", "keywords", "refuse", "resource_made", "resource_why", "rules", "scripted":
+		"infrastructure", "energy", "unit", "trap", "tool", "end_turn", "keywords", "refuse", "resource_made", "resource_why", "rules", "scripted", \
+				"exhaust", "eat_garbage", "plate", "reinstate", "amount":
 			return mode == BattleScreen.Mode.MAIN or mode == BattleScreen.Mode.TARGETING
 		"enemy_traps_set":
 			return (mode == BattleScreen.Mode.MAIN or mode == BattleScreen.Mode.TARGETING) and _rect_of(_enemy_trap_uids()).has_area()
@@ -567,6 +604,8 @@ func _target_rect(id: String) -> Rect2:
 			return _union([int(_flags.get("token", 0))] as Array[int])
 		"rules", "scripted":
 			return screen.hud.rule_row.get_global_rect() if screen.hud.rule_row != null and is_instance_valid(screen.hud.rule_row) else Rect2()
+		"exhaust", "eat_garbage", "plate", "reinstate", "amount":
+			return _rect_of(mechanic_cards(id))
 	return Rect2()
 
 

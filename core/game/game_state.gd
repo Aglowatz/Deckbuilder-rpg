@@ -755,6 +755,72 @@ func can_play_card(player_index: int, uid: int, targets: Array[int] = [] as Arra
 	return true
 
 
+## Dec 5 night (Part D4): why the card `uid` in `player_index`'s hand cannot be played right now, in plain words ("" when it can).
+## The checks are the ones `can_play_infrastructure` / `can_play_card` make, in the same order, so the reason is always the real one.
+func why_not_playable(player_index: int, uid: int) -> String:
+	var player: PlayerState = players[player_index]
+	var card: CardInstance = player.find_hand(uid)
+	if card == null:
+		return ""
+	if card.data.is_infrastructure():
+		if can_play_infrastructure(player_index, uid):
+			return ""
+	elif can_play_card(player_index, uid):
+		return ""
+	if player_index != active:
+		return "Not your turn."
+	if not in_main_phase():
+		return "Cards are played in your main phase."
+	if card.data.is_infrastructure():
+		return "One Infrastructure a turn, and you have played yours."
+	if card.data.is_unit() and player.modifiers.has(Modifier.Kind.NO_UNIT_PLAYS):
+		return "A rule of this fight: you can't play units."
+	if is_type_banned(player_index, card.data):
+		return "A rule of this fight bans %s cards." % _type_word(card.data)
+	if player.non_infrastructure_play_cap >= 0 and player.non_infrastructure_plays_this_turn >= player.non_infrastructure_play_cap:
+		return "A rule of this fight: %d card%s a turn besides Infrastructure, and you have played %s." % [player.non_infrastructure_play_cap, "" if player.non_infrastructure_play_cap == 1 else "s", "it" if player.non_infrastructure_play_cap == 1 else "them"]
+	if type_played_this_turn(player_index, card.data):
+		return "Perfect Order: you have already played a %s this turn (one card of each type a turn)." % _type_word(card.data)
+	if card.data.type == CardEnums.CardType.TRAP and player.traps.size() >= player.max_traps:
+		return "Your trap row is full: %d set, the most you can have." % player.max_traps
+	var extra: Array[CardAbility.Cost] = play_costs_of(card.data)
+	var energy: Dictionary = AbilityRunner.energy_cost(extra)
+	var generic: int = generic_cost_for(player_index, card.data, card) + int(energy["generic"])
+	var pips: Array[Affinity.Type] = pips_for(player_index, card.data, card).duplicate()
+	pips.append_array(energy["pips"] as Array[Affinity.Type])
+	if not can_pay_energy(player_index, generic, pips):
+		var have: int = energy_available(player_index)
+		var need: int = generic + pips.size()
+		if have < need:
+			return "Not enough energy: it needs %d and you have %d (each ready Infrastructure gives 1 a turn)." % [need, have]
+		return "It needs %s energy, and your ready Infrastructure can't make it." % _pip_words(player_index, pips)
+	if not extra.is_empty() and not AbilityRunner.can_pay_costs(play_context(player_index, card), extra, [] as Array[int]):
+		return "You can't pay its extra cost right now (see its text)."
+	return "There is no legal target for it right now."
+
+
+func _type_word(data: CardData) -> String:
+	return str(CardEnums.CardType.keys()[int(data.type)]).to_lower()
+
+
+## The Paths whose energy a cost asks for and the ready Infrastructure cannot give: "Gourmand", "Beefcake and Necrocrat".
+func _pip_words(player_index: int, pips: Array[Affinity.Type]) -> String:
+	var missing: Array[String] = []
+	for pip: Affinity.Type in pips:
+		var only: Array[Affinity.Type] = [pip]
+		if not can_pay_energy(player_index, 0, only):
+			var word: String = Affinity.display_name(pip)
+			if not missing.has(word):
+				missing.append(word)
+	if missing.is_empty():
+		for pip: Affinity.Type in pips:
+			if not missing.has(Affinity.display_name(pip)):
+				missing.append(Affinity.display_name(pip))
+	if missing.size() == 1:
+		return missing[0]
+	return "%s and %s" % [", ".join(missing.slice(0, missing.size() - 1)), missing[missing.size() - 1]]
+
+
 ## Plays a card from hand. `target` is the first chosen target (a Targets ref); `extra_targets` are the rest, in declaration
 ## order (the last declaration may take several). `picks` choose the cards destroyed or used for additional costs, `x` the X of
 ## "use X Ingredients". `activate_uids` optionally names the exact infrastructure to exhaust; otherwise energy is paid automatically.

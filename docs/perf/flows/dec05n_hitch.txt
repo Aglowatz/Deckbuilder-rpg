@@ -1,0 +1,63 @@
+# Dec 5 night (Part C): what opening a screen costs the first time and the second time, in Crosspath and in a battle (the longest
+# frame in the 1.5 s after the key). Run by tools/perf_flow_exported.sh.
+wait 4
+uncap
+dev newgame
+wait 12
+skip_dialogue
+dev level 16
+dev flag trial_cleared
+dev flag elder_greeted
+dev flag maren_met
+dev gate gourmand
+dev travel town
+wait 26
+skip_dialogue 80
+button Continue
+wait 1
+skip_dialogue
+calm
+wait 4
+log first open
+hitch M 2
+key Escape
+wait 1
+hitch J 2
+key Escape
+wait 1
+hitch C 2
+key Escape
+wait 1
+hitch B 3
+key Escape
+wait 1
+hitch Escape 2
+key Escape
+wait 1
+log second open
+hitch M 2
+key Escape
+wait 1
+hitch J 2
+key Escape
+wait 1
+hitch C 2
+key Escape
+wait 1
+hitch B 3
+key Escape
+wait 1
+hitch Escape 2
+key Escape
+wait 1
+hitch F8 2
+key Escape
+wait 1
+dev encounter gourmand
+wait 9
+skip_dialogue 4
+button Got it
+wait 2
+frames 3 battle_start
+pilot 45
+frames 4 battle_after_45s

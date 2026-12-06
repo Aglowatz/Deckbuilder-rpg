@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon(TM) Graphics
+
+load_timing: title +319 ms  fade out  (319 ms in)
+load_timing: title +25 ms  loading screen up  (345 ms in)
+load_timing: title +175 ms  change_scene_to_file  (520 ms in)
+load_timing: title +6 ms  scene ready + frame 1  (526 ms in)
+load_timing: title +147 ms  frame 2  (672 ms in)
+load_timing: title +47 ms  settled (4 frames, worst 17 ms)  (719 ms in)
+load_timing: title +302 ms  fade in  (1021 ms in)
+play: > wait 3
+play: > uncap
+play: > frames 3 title
+load_timing: title 1026 ms (slowest step: fade out 319 ms); worst frame in the first 5 s after the fade-in: 77 ms (at 3.6 s)
+play:   frames label=title walk=no seconds=3.0 frames=775 avg_ms=3.87 avg_fps=258.3 p99_ms=4.93 low1_fps=202.7 worst_ms=28/16/16/13/10 over33=0 over50=0 over100=0 draw_calls=103 static_mb=202 vram_mb=126 ram_mb=739
+play: > loadtime title
+play:   loadtime title: load_timing: title 1026 ms (slowest step: fade out 319 ms)
+play: play: done
+ERROR: 3 RID allocations of type 'N10RendererRD14TextureStorage7TextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+WARNING: 1 RID of type "CanvasItem" was leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2733)
+ERROR: Parameter "RenderingServer::get_singleton()" is null.
+   at: ~ImageTexture (scene/resources/image_texture.cpp:245)
+WARNING: 4 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

@@ -224,6 +224,7 @@ func _start_files_warmup() -> void:
 	var banner: String = Areas.banner_id(Areas.TOWN)
 	if KeyArt.has(banner):
 		_files_warmup.add_path(KeyArt.path_for(banner))  # the zone title card shown at the fade-in
+	_files_warmup.add_path(FullMapScreen.painted_map_path("town"))  # Dec 5 night (Part C2): the map's painting, before the first M press
 	LoadTiming.mark("town: %d files asked for on loader threads" % _files_warmup.requested())
 
 

@@ -754,12 +754,10 @@ func _auto_pass_if_pointless() -> bool:
 			game.apply_action(GameAction.pass_phase(0))
 			return true
 		if should_auto_end_turn():
-			_fast_end_turn = true
-			auto_ended_turns += 1
-			Audio.sfx(&"turn_end")
-			_toast("Nothing left to play: turn ended")
-			game.apply_action(GameAction.pass_phase(0))
-			return true
+			# Dec 5 night (Part D4): never at once - a short visible countdown with a Cancel; the turn stays yours until it runs out
+			_start_auto_end_countdown()
+		else:
+			_stop_auto_end_countdown()
 		return false
 	if game.combat_step == GameState.CombatStep.DECLARE_ATTACKERS and game.active == 0:
 		if game.possible_attackers(0).is_empty() or _fast_end_turn:
@@ -783,6 +781,82 @@ func should_auto_end_turn() -> bool:
 		return false
 	var moves: Vector2i = _moves_left(true)
 	return moves.x + moves.y == 0
+
+
+## Dec 5 night (Part D4): the auto-end countdown. Shown above the End Turn button: "Nothing left to play - ending your turn in 3",
+## with Cancel. Anything that gives the player a move again stops it; Cancel keeps the turn open until the next turn.
+const AUTO_END_SECONDS: int = 3
+var _auto_end_panel: PanelContainer
+var _auto_end_label: Label
+var _auto_end_left: int = 0
+var _auto_end_running: bool = false
+## The turn the player cancelled the countdown on (no second countdown that turn).
+var _auto_end_cancelled_turn: int = -1
+
+
+func _start_auto_end_countdown() -> void:
+	if _auto_end_running or _auto_end_cancelled_turn == game.turn:
+		return
+	_auto_end_running = true
+	_auto_end_left = AUTO_END_SECONDS
+	if _auto_end_panel == null:
+		_auto_end_panel = PanelContainer.new()
+		_auto_end_panel.name = "AutoEndCountdown"
+		_auto_end_panel.add_theme_stylebox_override("panel", UIStyle.box(Color(0.05, 0.03, 0.08, 0.92), UIStyle.GOLD, 2, 10))
+		var row: HBoxContainer = UIKit.hbox(14)
+		_auto_end_panel.add_child(row)
+		_auto_end_label = UIKit.label("", &"", 22, UIStyle.PARCHMENT)
+		_auto_end_label.name = "AutoEndText"
+		row.add_child(_auto_end_label)
+		var cancel: FancyButton = FancyButton.make("Cancel", &"", Vector2(130, 44))
+		cancel.name = "AutoEndCancel"
+		cancel.pressed.connect(cancel_auto_end)
+		row.add_child(cancel)
+		_overlay_layer.add_child(_auto_end_panel)
+		_auto_end_panel.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+		_auto_end_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		_auto_end_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		_auto_end_panel.offset_right = -40
+		_auto_end_panel.offset_bottom = -170
+	_auto_end_panel.visible = true
+	_tick_auto_end()
+
+
+func _tick_auto_end() -> void:
+	while _auto_end_running and _auto_end_left > 0:
+		_auto_end_label.text = "Nothing left to play - ending your turn in %d" % _auto_end_left
+		await get_tree().create_timer(1.0, false).timeout
+		if not _auto_end_running:
+			return
+		_auto_end_left -= 1
+	if not _auto_end_running:
+		return
+	_stop_auto_end_countdown()
+	# the board may have changed meanwhile (an item, a hover that played nothing): end only if there is still nothing to do
+	if busy or not (mode == Mode.MAIN or mode == Mode.ATTACK) or not should_auto_end_turn():
+		return
+	_fast_end_turn = true
+	auto_ended_turns += 1
+	Audio.sfx(&"turn_end")
+	_clear_selection_state()
+	_submit(GameAction.pass_phase(0))
+
+
+func _stop_auto_end_countdown() -> void:
+	_auto_end_running = false
+	if _auto_end_panel != null:
+		_auto_end_panel.visible = false
+
+
+## The countdown's Cancel: the turn stays open, and no second countdown starts this turn.
+func cancel_auto_end() -> void:
+	_auto_end_cancelled_turn = game.turn
+	_stop_auto_end_countdown()
+
+
+## True while the countdown is showing (tests).
+func auto_end_counting() -> bool:
+	return _auto_end_running
 
 
 func _any_block_possible() -> bool:
@@ -1063,18 +1137,7 @@ func _hover_note(view: CardView) -> String:
 	var card: CardInstance = game.players[0].find_hand(view.instance_uid)
 	if card == null or mode == Mode.MULLIGAN or mode == Mode.TOSS or mode == Mode.OVER or mode == Mode.PEEK:
 		return ""
-	if game.active != 0:
-		return "Not your turn"
-	if not game.in_main_phase():
-		return "Wrong phase: play cards in a main phase"
-	if _is_playable(card):
-		return ""
-	if card.data.is_infrastructure():
-		return "One infrastructure per turn"
-	var pips: Array[Affinity.Type] = game.pips_for(0, card.data, card)
-	if not game.can_pay_energy(0, game.generic_cost_for(0, card.data, card), pips):
-		return "Not enough energy"
-	return "No legal target (or its extra cost can't be paid)"
+	return game.why_not_playable(0, card.uid)  # Dec 5 night (Part D4): every reason, from the rules engine itself
 
 
 ## Index of the first activated ability the player can use on this permanent, or -1.
@@ -1360,6 +1423,8 @@ func _on_card_hovered(view: CardView) -> void:
 	else:
 		hud.hide_preview()
 		Audio.sfx(&"card_hover", -3.0)
+		# Dec 5 night (Part D4): "Why can't I play this?" - a hand card that can't be played says why, just above the hand
+		hud.show_reason(_hover_note(view), view)
 
 
 ## Import Nov 8 (C4b F12): the card just played from under the cursor: no hover box for it until the cursor has left it once.
@@ -1372,6 +1437,7 @@ func _on_card_unhovered(view: CardView) -> void:
 	if _hovered_view == view:
 		_hovered_view = null
 		hud.hide_preview()
+		hud.hide_reason()
 
 
 func _on_card_input(view: CardView, event: InputEvent) -> void:
@@ -1552,14 +1618,11 @@ func _try_play(uid: int) -> void:
 	if card.data.is_infrastructure():
 		if game.can_play_infrastructure(0, uid):
 			_submit(GameAction.play_infrastructure(0, uid))
-		elif not game.in_main_phase() or game.active != 0:
-			_reject("You can only play cards in your main phase")
 		else:
-			# Fresh eyes Oct 30: the reason in full (a new player clicked a second Infrastructure and read the old toast as a bug).
-			_reject("One Infrastructure per turn: you already played yours. Play a unit or a spell, or end the turn.")
+			_reject(game.why_not_playable(0, uid))  # Dec 5 night (Part D4): the one reason text, shared with the hover
 		return
 	if not game.can_play_card(0, uid):
-		_reject(_why_not_castable(card))
+		_reject(game.why_not_playable(0, uid))
 		return
 	var steps: Array[Dictionary] = _play_steps(card)
 	if steps.is_empty():
@@ -1682,25 +1745,6 @@ func _cost_pick_step(ctx: AbilityContext, cost: CardAbility.Cost) -> Dictionary:
 	if cost.kind == "destroy" and cost.count > 1:
 		wording = "Choose %d units to destroy" % cost.count
 	return {"role": "pick", "kind": "multi" if cost.count > 1 else "ref", "options": options, "max": cost.count, "prompt": ("[b]%s[/b]\nThis is the cost, paid first. " % wording) + _how("Right-click to cancel.", "{back} cancels."), "picked": [] as Array[int]}
-
-
-func _why_not_castable(card: CardInstance) -> String:
-	if not game.in_main_phase() or game.active != 0:
-		return "You can only play cards in your main phase"
-	# Fable Nov 21 castle (Part 5.2): Perfect Order says which type is used up
-	if game.type_played_this_turn(0, card.data):
-		return "Perfect Order: you have already played a %s this turn (one card of each type per turn)." % str(CardEnums.CardType.keys()[int(card.data.type)]).to_lower()
-	var pips: Array[Affinity.Type] = game.pips_for(0, card.data, card)
-	var generic: int = game.generic_cost_for(0, card.data, card)
-	if not game.can_pay_energy(0, generic, pips):
-		# Fresh eyes Oct 30: the numbers ("Not enough energy" told a new player nothing about how energy works).
-		var player: PlayerState = game.players[0]
-		var have: int = game.energy_available(0)  # Fable pass Nov 10 (Part 2.4): the one count, shared with the end-turn question
-		var need: int = generic + pips.size()
-		if have < need:
-			return "Needs %d energy; you have %d (each ready Infrastructure gives 1 a turn)." % [need, have]
-		return "Needs %d energy of its Path's colour; your ready Infrastructure can't pay it." % pips.size()
-	return "There is no legal target, or you can't pay its extra cost"
 
 
 func _target_effect(data: CardData) -> EffectData:

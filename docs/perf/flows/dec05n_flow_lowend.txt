@@ -1,0 +1,109 @@
+# Dec 5 night (Part C): the exported game's load times and frame times in one sitting, as a player meets them:
+# the title, a new game (the forest), Crosspath, the Shuffle House's corner, the four zones, the Capital, a battle and a dungeon,
+# and leaving each. `loadtime` is the game's own timing of the last scene change (request to reveal); `frames` samples every frame
+# standing still and then walking a square. Run by tools/perf_flow_exported.sh (1920x1080).
+wait 4
+dev lowend on
+wait 3
+uncap
+frames 4 title
+loadtime title
+dev newgame
+wait 12
+skip_dialogue
+loadtime forest_new_game
+frames 5 forest
+dev level 16
+dev flag trial_cleared
+dev flag elder_greeted
+dev flag maren_met
+dev gate beefcake
+dev gate gourmand
+dev gate refusemancer
+dev gate necrocrat
+dev travel town
+wait 26
+skip_dialogue 80
+button Continue
+wait 1
+skip_dialogue
+calm
+wait 3
+loadtime crosspath_first
+frames 6 crosspath
+frames 12 crosspath_walk walk
+dev goto npc_shuffle_house
+wait 2
+frames 6 shuffle_house
+frames 8 shuffle_house_walk walk
+dev travel zone gourmand
+wait 24
+skip_dialogue
+calm
+wait 3
+loadtime buffet
+frames 6 buffet
+frames 12 buffet_walk walk
+dev travel zone beefcake
+wait 24
+skip_dialogue
+calm
+wait 3
+loadtime gainlands
+frames 5 gainlands
+dev travel zone necrocrat
+wait 24
+skip_dialogue
+calm
+wait 3
+loadtime dna
+frames 5 dna
+dev travel zone refusemancer
+wait 24
+skip_dialogue
+calm
+wait 3
+loadtime dump
+frames 5 dump
+dev travel capital
+wait 30
+skip_dialogue
+calm
+wait 3
+loadtime capital
+frames 6 capital
+frames 12 capital_walk walk
+dev travel town
+wait 24
+skip_dialogue 20
+calm
+wait 3
+loadtime crosspath_again
+frames 5 crosspath_again
+dev encounter gourmand
+wait 9
+skip_dialogue 4
+button Got it
+wait 2
+loadtime battle_enter
+frames 6 battle
+pilot 40
+frames 6 battle_mid
+dev win
+wait 8
+skip_dialogue 6
+button Continue
+wait 4
+loadtime battle_leave
+dev travel dungeon D-HOG
+wait 12
+skip_dialogue 6
+wait 2
+loadtime dungeon_enter
+frames 6 dungeon_map
+dev travel town
+wait 24
+skip_dialogue 20
+wait 2
+loadtime dungeon_leave
+perf

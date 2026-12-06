@@ -8,7 +8,9 @@ extends RefCounted
 ## - Development: results live in `user://build_cache/<hash>/` (an older hash folder is deleted when a new one is made).
 ##   `WAYWARD_BUILD_CACHE=off` builds everything live; `=rebuild` rebuilds and overwrites every result it meets (or delete the folder).
 ## - Export: `tools/bake_build_cache.sh` loads every area so the results land in `res://build_cache/` (with `manifest.json` holding the
-##   hash), and the exported game reads them from there; an area state that was not baked is simply built live, as before.
+##   hash), and the exported game reads them from there. Dec 5 night (Part C): an area state that was not baked (most story states: the
+##   key holds the quest spots, the freed state, the quality) is built live once and then kept in `user://build_cache/exported_<build>/`,
+##   so the next visit reads it; a new build starts a new folder and drops the old one.
 ##
 ## Stored values: an Image or ArrayMesh (saved as a binary resource), or plain data (arrays, packed arrays, dictionaries, numbers,
 ## strings, vectors, transforms; `store_var` without objects).
@@ -92,8 +94,8 @@ static func _own(node: Node, owner_node: Node) -> void:
 static func source_hash() -> String:
 	if not _hash.is_empty():
 		return _hash
-	if OS.has_feature("template"):
-		_hash = "exported"
+	if exported():
+		_hash = exported_tag()
 		return _hash
 	var files: PackedStringArray = []
 	for dir: String in SCRIPT_DIRS:
@@ -113,6 +115,26 @@ static func source_hash() -> String:
 			ctx.update(FileAccess.get_file_as_bytes(path))
 	_hash = ctx.finish().hex_encode().substr(0, 16)
 	return _hash
+
+
+## True in an exported game, or when WAYWARD_AS_EXPORT=1 asks a run of the project or a test pack to read and write its results as an
+## exported game does (Dec 5 night: how the exported game's loads are measured with the play-script tools).
+static func exported() -> bool:
+	return OS.has_feature("template") or OS.get_environment("WAYWARD_AS_EXPORT") == "1"
+
+
+## The exported build's own folder name: its version and the export's stamp (a new build never reads an older build's results).
+static func exported_tag() -> String:
+	var stamp: String = ""
+	if FileAccess.file_exists("res://data/build/build_info.cfg"):
+		var info: ConfigFile = ConfigFile.new()
+		if info.load("res://data/build/build_info.cfg") == OK:
+			stamp = "%s_%s" % [str(info.get_value("build", "date", "")), str(info.get_value("build", "commit", ""))]
+	if stamp.is_empty():
+		var manifest: String = BAKED_ROOT + "/manifest.json"
+		stamp = FileAccess.get_file_as_string(manifest).md5_text().substr(0, 10) if FileAccess.file_exists(manifest) else "nobake"
+	var version: String = str(ProjectSettings.get_setting("application/config/version", "0"))
+	return "exported_%s_%s" % [version, stamp.md5_text().substr(0, 10)]
 
 
 static func dev_dir() -> String:
@@ -159,9 +181,15 @@ static func _read_dirs() -> Array[String]:
 	var dirs: Array[String] = []
 	if _baked_usable():
 		dirs.append(BAKED_ROOT)
-	if not OS.has_feature("template"):
+	if user_cache_allowed():
 		dirs.append(dev_dir())
 	return dirs
+
+
+## Whether results may be read from and written to the user folder: always in a development run; in an exported game unless
+## WAYWARD_BUILD_CACHE=baked (the first-visit measurement) asks for the baked results only.
+static func user_cache_allowed() -> bool:
+	return not exported() or _mode != "baked"
 
 
 static func _baked_usable() -> bool:
@@ -174,11 +202,11 @@ static func _baked_usable() -> bool:
 				_baked_hash = str((parsed as Dictionary).get("hash", ""))
 	if _baked_hash.is_empty():
 		return false
-	return OS.has_feature("template") or _baked_hash == source_hash()
+	return exported() or _baked_hash == source_hash()
 
 
 static func _write(safe_key: String, value: Variant) -> void:
-	if OS.has_feature("template") and not baking:
+	if not baking and not user_cache_allowed():
 		return
 	var base: String = BAKED_ROOT if baking else dev_dir()
 	if not DirAccess.dir_exists_absolute(base):

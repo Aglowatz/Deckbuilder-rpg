@@ -1,0 +1,817 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon(TM) Graphics
+
+load_timing: title +319 ms  fade out  (319 ms in)
+load_timing: title +5 ms  loading screen up  (324 ms in)
+load_timing: title +176 ms  change_scene_to_file  (500 ms in)
+load_timing: title +9 ms  scene ready + frame 1  (509 ms in)
+load_timing: title +137 ms  frame 2  (647 ms in)
+load_timing: title +39 ms  settled (4 frames, worst 17 ms)  (686 ms in)
+load_timing: title +303 ms  fade in  (989 ms in)
+play: > wait 4
+play: > uncap
+play: > frames 4 title
+load_timing: title 1019 ms (slowest step: fade out 319 ms); worst frame in the first 5 s after the fade-in: 79 ms (at 4.6 s)
+play:   frames label=title walk=no seconds=4.0 frames=1010 avg_ms=3.96 avg_fps=252.3 p99_ms=4.87 low1_fps=205.3 worst_ms=44/26/17/16/13 over33=1 over50=0 over100=0 draw_calls=103 static_mb=202 vram_mb=126 ram_mb=737
+play: > loadtime title
+play:   loadtime title: load_timing: title 1019 ms (slowest step: fade out 319 ms)
+play: > dev newgame
+play:   dev: New game started (no slot touched, saving off)
+load_timing: starting_area +188 ms  fade out  (188 ms in)
+load_timing: starting_area +73 ms  loading screen up  (261 ms in)
+load_timing: starting_area +5 ms  change_scene_to_file  (266 ms in)
+load_timing:   . style: outline + ambience +681 ms
+load_timing:   . style: apply +9 ms
+load_timing:   . painted material layers 873 ms +918 ms
+load_timing:   . style: toon conversion +7 ms
+load_timing:   . style: ranges +3 ms
+load_timing:   . look: post +7 ms
+load_timing:   . look: ground light +4 ms
+load_timing:   . look: _build_sky +56 ms
+world_look: generic scenery at (3.95, 0.0, -8.2), scale 1.00
+load_timing:   . look: _build_scenery +45 ms
+load_timing:   . look: _build_foliage +4 ms
+load_timing:   . look: _build_ambient +15 ms
+load_timing:   . look: _build_haze +5 ms
+load_timing:   . painted: layers + params +1773 ms
+load_timing:   . painted: splat fingerprint +5 ms
+load_timing:   . painted: splat image +20 ms
+load_timing: starting_area +3554 ms  painted: base material  (3820 ms in)
+load_timing: starting_area +4 ms  painted: material  (3824 ms in)
+load_timing: starting_area +27 ms  painted: ground overlay  (3851 ms in)
+load_timing: starting_area +4 ms  painted: terrain swaps  (3855 ms in)
+load_timing: starting_area +3 ms  painted: swaps  (3858 ms in)
+load_timing: starting_area +6 ms  painted: decal placement  (3863 ms in)
+load_timing: starting_area +20 ms  painted: decal meshes  (3883 ms in)
+load_timing: starting_area +277 ms  scene ready + frame 1  (4160 ms in)
+play: > wait 12
+load_timing: starting_area +30 ms  frame 2  (4191 ms in)
+load_timing: starting_area +168 ms  settled (6 frames, worst 75 ms)  (4358 ms in)
+load_timing: starting_area +390 ms  fade in  (4748 ms in)
+load_timing: starting_area 4769 ms (slowest step: painted: base material 3554 ms); worst frame in the first 5 s after the fade-in: 45 ms (at 3.3 s)
+play: > skip_dialogue
+play:   skip_dialogue: 15 taps
+play: > loadtime forest_new_game
+play:   loadtime forest_new_game: load_timing: starting_area 4769 ms (slowest step: painted: base material 3554 ms)
+play: > frames 5 forest
+play:   frames label=forest walk=no seconds=5.0 frames=282 avg_ms=17.74 avg_fps=56.4 p99_ms=21.54 low1_fps=46.4 worst_ms=26/22/22/18/18 over33=0 over50=0 over100=0 draw_calls=548 static_mb=284 vram_mb=467 ram_mb=1106
+play: > dev level 16
+play:   dev: Level 16 (silent)
+play: > dev flag trial_cleared
+play:   dev: flag trial_cleared = true
+play: > dev flag elder_greeted
+play:   dev: flag elder_greeted = true
+play: > dev flag maren_met
+play:   dev: flag maren_met = true
+play: > dev gate beefcake
+play:   dev: The Gainlands gatekeeper: beaten
+play: > dev gate gourmand
+play:   dev: The Endless Buffet gatekeeper: beaten
+play: > dev gate refusemancer
+play:   dev: The Verdant Dump gatekeeper: beaten
+play: > dev gate necrocrat
+play:   dev: The D.N.A. gatekeeper: beaten
+play: > dev travel town
+load_timing: town +240 ms  fade out  (240 ms in)
+load_timing: town +56 ms  loading screen up  (297 ms in)
+load_timing: town +8 ms  change_scene_to_file  (304 ms in)
+load_timing: town +27 ms  town: scene loaded  (332 ms in)
+load_timing: town +4 ms  scene ready + frame 1  (336 ms in)
+load_timing: town +39 ms  town: session + music  (375 ms in)
+load_timing:   . town: _prepare_map +25 ms
+load_timing:   . town: _plan_connectors +3 ms
+load_timing:   . town: _build_water +2 ms
+load_timing:   . town: _build_props +997 ms
+load_timing:   . town: _build_zone_portals +26 ms
+load_timing:   . town: _build_tree_fields +13 ms
+load_timing: town +1067 ms  town: TownBuilder.build  (1443 ms in)
+load_timing: town +978 ms  town: TownSquare  (2420 ms in)
+load_timing: town +134 ms  town: outskirt dressing  (2554 ms in)
+load_timing: town +554 ms  town: actors  (3108 ms in)
+load_timing: town +272 ms  town: spots, enemies, obstacles  (3380 ms in)
+load_timing: town +81 ms  town: 303 files asked for on loader threads  (3461 ms in)
+load_timing:   . style: outline + ambience +21 ms
+load_timing:   . style: apply +7 ms
+load_timing:   . style: toon conversion +93 ms
+load_timing:   . style: ranges +9 ms
+load_timing: town +132 ms  town: StyleRig  (3593 ms in)
+load_timing:   . look: post +118 ms
+load_timing:   . look: ground light +3 ms
+load_timing: town +237 ms  look rig: sky  (3830 ms in)
+world_look: hid 1 pieces of the old hex wall / hills
+load_timing:   . hub land: _plan_roads +119 ms
+load_timing:   . hub land: _plan_lakes +3 ms
+load_timing:   . hub land: _build_ground +106 ms
+load_timing:   . hub land: _build_lakes +5 ms
+load_timing:   . hub land: _build_gorge +136 ms
+load_timing:   . hub land: boundary +233 ms
+load_timing:   . hub land: roads +25 ms
+load_timing:   . hub land: _dress_roads +74 ms
+load_timing:   . hub land: _outskirts +184 ms
+load_timing:   . hub land: _tree_belt +259 ms
+load_timing:   . hub land: _flush_trees +92 ms
+hub_land: 5 roads, 3 lakes (+ 0 town lake cells), 768 trees
+world_look: landmark gainlands toward (0.027934, 0.0, 0.99961) (178 deg from north), card 102 x 37 m
+world_look: landmark dna toward (-0.992334, 0.0, 0.123589) (-97 deg from north), card 92 x 34 m
+world_look: landmark buffet toward (0.980994, 0.0, -0.194037) (79 deg from north), card 82 x 42 m
+world_look: landmark dump toward (-0.980994, 0.0, -0.194037) (-79 deg from north), card 82 x 39 m
+world_look: landmark capital toward (-0.153235, 0.0, -0.98819) (-9 deg from north), card 92 x 40 m
+world_look: scenery built (0 water tiles, 0 shore foam cards)
+load_timing: town +1405 ms  look rig: scenery  (5234 ms in)
+world_look: foliage 658 cards
+load_timing: town +497 ms  look rig: foliage  (5731 ms in)
+load_timing: town +29 ms  look rig: ambient  (5760 ms in)
+load_timing: town +13 ms  look rig: haze  (5773 ms in)
+load_timing: town +21 ms  town: look rig  (5795 ms in)
+load_timing: town +181 ms  town: ZoneDressing  (5975 ms in)
+load_timing: town +50 ms  painted: context  (6025 ms in)
+load_timing:   . painted: layers + params +14 ms
+load_timing:   . painted: splat fingerprint +6 ms
+load_timing:   . painted: splat image +1598 ms
+load_timing: town +1623 ms  painted: base material  (7648 ms in)
+load_timing: town +3 ms  painted: material  (7651 ms in)
+load_timing: town +2116 ms  painted: ground overlay  (9767 ms in)
+load_timing: town +3 ms  painted: terrain swaps  (9770 ms in)
+load_timing: town +2 ms  painted: swaps  (9773 ms in)
+load_timing: town +9 ms  painted: decal placement  (9782 ms in)
+load_timing: town +12 ms  painted: decal meshes  (9794 ms in)
+load_timing: town +3 ms  town: PaintedWorld  (9796 ms in)
+load_timing: town +165 ms  town: UI  (9961 ms in)
+load_timing: town +174 ms  town: 303 files asked for in all  (10135 ms in)
+load_timing: town +2 ms  town: _ready end  (10138 ms in)
+load_timing: town +1448 ms  scene built  (11586 ms in)
+play:   dev: Travel: Crosspath
+load_timing: town +48 ms  frame 2  (11634 ms in)
+load_timing: town +119 ms  settled (4 frames, worst 40 ms)  (11752 ms in)
+play: > wait 26
+load_timing: town +408 ms  fade in  (12161 ms in)
+load_timing: town 12164 ms (slowest step: painted: ground overlay 2116 ms); worst frame in the first 5 s after the fade-in: 79 ms (at 4.3 s)
+play: > skip_dialogue 80
+play:   skip_dialogue: 0 taps
+play: > button Continue
+play:   button Continue: NOT FOUND
+play: > wait 1
+play: > skip_dialogue
+play:   skip_dialogue: 0 taps
+play: > calm
+play: > wait 3
+play: > loadtime crosspath_first
+play:   loadtime crosspath_first: load_timing: town 12164 ms (slowest step: painted: ground overlay 2116 ms)
+play: > frames 6 crosspath
+play:   frames label=crosspath walk=no seconds=6.0 frames=385 avg_ms=15.59 avg_fps=64.1 p99_ms=16.52 low1_fps=60.5 worst_ms=19/17/17/17/16 over33=0 over50=0 over100=0 draw_calls=903 static_mb=352 vram_mb=1059 ram_mb=1807
+play: > frames 12 crosspath_walk walk
+play:   frames label=crosspath_walk walk=yes seconds=12.0 frames=739 avg_ms=16.25 avg_fps=61.5 p99_ms=18.59 low1_fps=53.8 worst_ms=57/33/23/23/23 over33=1 over50=1 over100=0 draw_calls=1092 static_mb=353 vram_mb=1063 ram_mb=1819
+play: > dev goto npc_shuffle_house
+play:   dev: goto: no spot npc_shuffle_house here
+play: > wait 2
+play: > frames 6 shuffle_house
+play:   frames label=shuffle_house walk=no seconds=6.0 frames=380 avg_ms=15.82 avg_fps=63.2 p99_ms=16.86 low1_fps=59.3 worst_ms=20/19/17/17/17 over33=0 over50=0 over100=0 draw_calls=1089 static_mb=353 vram_mb=1062 ram_mb=1819
+play: > frames 8 shuffle_house_walk walk
+play:   frames label=shuffle_house_walk walk=yes seconds=8.0 frames=505 avg_ms=15.85 avg_fps=63.1 p99_ms=18.36 low1_fps=54.5 worst_ms=23/20/19/18/18 over33=0 over50=0 over100=0 draw_calls=1122 static_mb=353 vram_mb=1063 ram_mb=1819
+play: > dev travel zone gourmand
+load_timing: buffet_zone +180 ms  fade out  (180 ms in)
+load_timing: buffet_zone +114 ms  loading screen up  (294 ms in)
+load_timing: buffet_zone +718 ms  change_scene_to_file  (1012 ms in)
+load_timing: buffet_zone +82 ms  zone: map  (1094 ms in)
+load_timing: buffet_zone +3 ms  zone: environment  (1097 ms in)
+load_timing:   . buffet: layout.build +33 ms
+load_timing:   . buffet: _build_table_rim +4 ms
+load_timing:   . buffet: _build_terrain +423 ms
+load_timing:   . buffet: _build_soup +161 ms
+load_timing:   . buffet: _build_tablecloth +6 ms
+load_timing:   . buffet: _build_platforms +32 ms
+load_timing:   . buffet: _build_pads +18 ms
+load_timing:   . buffet: _build_props +362 ms
+load_timing:   . buffet: _build_gates +33 ms
+load_timing:   . buffet: _build_signs +20 ms
+load_timing:   . buffet: _build_chests +7 ms
+load_timing:   . buffet: _build_landmarks +434 ms
+load_timing:   . buffet: _build_bridge +21 ms
+load_timing:   . buffet: shore +97 ms
+load_timing:   . buffet: _build_landing_stages +50 ms
+load_timing:   . buffet: _index_obstacles +3 ms
+load_timing: buffet_zone +1706 ms  zone: builder  (2803 ms in)
+load_timing: buffet_zone +111 ms  zone: player, NPCs, spots  (2914 ms in)
+load_timing: buffet_zone +27 ms  zone: enemies  (2941 ms in)
+load_timing: buffet_zone +6 ms  zone: extras  (2946 ms in)
+load_timing:   . style: outline + ambience +75 ms
+load_timing:   . style: apply +7 ms
+load_timing:   . style: toon conversion +119 ms
+load_timing:   . style: ranges +7 ms
+load_timing:   . zone: StyleRig +2 ms
+load_timing:   . look: post +6 ms
+load_timing:   . look: ground light +2 ms
+load_timing:   . look: _build_sky +78 ms
+world_look: generic scenery at (50.0, 0.0, 49.0), scale 1.04
+load_timing:   . look: _build_scenery +120 ms
+world_look: area foliage 507 cards
+load_timing:   . look: _build_foliage +310 ms
+load_timing:   . look: _build_ambient +14 ms
+load_timing:   . look: _build_haze +2 ms
+load_timing:   . zone: look rig +3 ms
+load_timing:   . zone: dressing +86 ms
+load_timing:   . painted: layers + params +32 ms
+load_timing:   . painted: splat fingerprint +6 ms
+load_timing:   . painted: splat image +845 ms
+load_timing: buffet_zone +1718 ms  painted: base material  (4664 ms in)
+load_timing: buffet_zone +2 ms  painted: terrain swaps  (4667 ms in)
+load_timing: buffet_zone +2 ms  painted: swaps  (4669 ms in)
+load_timing: buffet_zone +19 ms  painted: decal placement  (4688 ms in)
+load_timing: buffet_zone +9 ms  painted: decal meshes  (4698 ms in)
+load_timing:   . zone: painted +3 ms
+load_timing: buffet_zone +116 ms  zone: camera, UI  (4813 ms in)
+load_timing: buffet_zone +130 ms  zone: object tops (482 boxes, 6 ms)  (4943 ms in)
+load_timing: buffet_zone +46 ms  scene ready + frame 1  (4989 ms in)
+load_timing: buffet_zone +53 ms  frame 2  (5042 ms in)
+load_timing: buffet_zone +495 ms  settled (6 frames, worst 275 ms)  (5538 ms in)
+load_timing: buffet_zone +409 ms  fade in  (5946 ms in)
+play:   dev: Travel: The Endless Buffet
+play: > wait 24
+load_timing: buffet_zone 5950 ms (slowest step: painted: base material 1718 ms); worst frame in the first 5 s after the fade-in: 61 ms (at 4.4 s)
+play: > skip_dialogue
+play:   skip_dialogue: 0 taps
+play: > calm
+play: > wait 3
+play: > loadtime buffet
+play:   loadtime buffet: load_timing: buffet_zone 5950 ms (slowest step: painted: base material 1718 ms)
+play: > frames 6 buffet
+play:   frames label=buffet walk=no seconds=6.0 frames=338 avg_ms=17.76 avg_fps=56.3 p99_ms=19.45 low1_fps=51.4 worst_ms=45/22/20/19/19 over33=1 over50=0 over100=0 draw_calls=765 static_mb=455 vram_mb=775 ram_mb=1753
+play: > frames 12 buffet_walk walk
+play:   frames label=buffet_walk walk=yes seconds=12.0 frames=646 avg_ms=18.59 avg_fps=53.8 p99_ms=19.81 low1_fps=50.5 worst_ms=46/37/26/22/20 over33=2 over50=0 over100=0 draw_calls=720 static_mb=456 vram_mb=777 ram_mb=1632
+play: > dev travel zone beefcake
+load_timing: gainlands_zone +177 ms  fade out  (177 ms in)
+load_timing: gainlands_zone +112 ms  loading screen up  (289 ms in)
+load_timing: gainlands_zone +167 ms  change_scene_to_file  (457 ms in)
+load_timing: gainlands_zone +61 ms  zone: map  (517 ms in)
+load_timing: gainlands_zone +2 ms  zone: environment  (520 ms in)
+load_timing:   . gainlands: layout.build +123 ms
+load_timing:   . gainlands: _build_land +461 ms
+load_timing:   . gainlands: _build_islands +10 ms
+load_timing:   . gainlands: _build_bridge +133 ms
+load_timing:   . gainlands: _build_plaza +60 ms
+load_timing:   . gainlands: _build_house_of_gains +68 ms
+load_timing:   . gainlands: _build_swolympus +75 ms
+load_timing:   . gainlands: _build_swolympus_gate +30 ms
+load_timing:   . gainlands: _build_region_landmarks +112 ms
+load_timing:   . gainlands: _build_clouds +2 ms
+load_timing:   . gainlands: _build_props +120 ms
+load_timing:   . gainlands: _build_yards +43 ms
+load_timing:   . gainlands: _build_power +76 ms
+load_timing:   . gainlands: _build_pipes +6 ms
+load_timing:   . gainlands: _build_signs +12 ms
+load_timing:   . gainlands: _build_chests +9 ms
+load_timing:   . gainlands: _index_obstacles +2 ms
+load_timing: gainlands_zone +1345 ms  zone: builder  (1864 ms in)
+load_timing: gainlands_zone +119 ms  zone: player, NPCs, spots  (1984 ms in)
+load_timing: gainlands_zone +12 ms  zone: enemies  (1996 ms in)
+load_timing: gainlands_zone +91 ms  zone: extras  (2087 ms in)
+load_timing:   . style: outline + ambience +48 ms
+load_timing:   . style: apply +7 ms
+load_timing:   . style: toon conversion +102 ms
+load_timing:   . style: ranges +8 ms
+load_timing:   . zone: StyleRig +2 ms
+load_timing:   . look: post +6 ms
+load_timing:   . look: ground light +2 ms
+load_timing:   . look: _build_sky +83 ms
+world_look: generic scenery at (54.5, 0.0, 44.0), scale 1.27
+load_timing:   . look: _build_scenery +189 ms
+world_look: area foliage 574 cards
+load_timing:   . look: _build_foliage +707 ms
+load_timing:   . look: _build_ambient +13 ms
+load_timing:   . look: _build_haze +2 ms
+load_timing:   . zone: look rig +2 ms
+load_timing:   . zone: dressing +52 ms
+load_timing:   . painted: layers + params +28 ms
+load_timing:   . painted: splat fingerprint +5 ms
+load_timing:   . painted: splat image +1136 ms
+load_timing: gainlands_zone +2420 ms  painted: base material  (4507 ms in)
+load_timing: gainlands_zone +2 ms  painted: terrain swaps  (4509 ms in)
+load_timing:   . painted: layers + params +12 ms
+load_timing: gainlands_zone +15 ms  painted: swaps  (4524 ms in)
+load_timing: gainlands_zone +11 ms  painted: decal placement  (4536 ms in)
+load_timing: gainlands_zone +6 ms  painted: decal meshes  (4542 ms in)
+load_timing:   . zone: painted +5 ms
+load_timing: gainlands_zone +210 ms  zone: camera, UI  (4752 ms in)
+load_timing: gainlands_zone +117 ms  zone: object tops (554 boxes, 4 ms)  (4868 ms in)
+load_timing: gainlands_zone +42 ms  scene ready + frame 1  (4910 ms in)
+load_timing: gainlands_zone +72 ms  frame 2  (4983 ms in)
+load_timing: gainlands_zone +585 ms  settled (6 frames, worst 391 ms)  (5567 ms in)
+load_timing: gainlands_zone +397 ms  fade in  (5964 ms in)
+play:   dev: Travel: The Gainlands
+play: > wait 24
+load_timing: gainlands_zone 5988 ms (slowest step: painted: base material 2420 ms); worst frame in the first 5 s after the fade-in: 48 ms (at 3.3 s)
+play: > skip_dialogue
+play:   skip_dialogue: 0 taps
+play: > calm
+play: > wait 3
+play: > loadtime gainlands
+play:   loadtime gainlands: load_timing: gainlands_zone 5988 ms (slowest step: painted: base material 2420 ms)
+play: > frames 5 gainlands
+play:   frames label=gainlands walk=no seconds=5.0 frames=284 avg_ms=17.63 avg_fps=56.7 p99_ms=20.33 low1_fps=49.2 worst_ms=57/24/20/19/19 over33=1 over50=1 over100=0 draw_calls=840 static_mb=470 vram_mb=890 ram_mb=1331
+play: > dev travel zone necrocrat
+load_timing: dna_zone +163 ms  fade out  (163 ms in)
+load_timing: dna_zone +107 ms  loading screen up  (270 ms in)
+load_timing: dna_zone +215 ms  change_scene_to_file  (484 ms in)
+load_timing: dna_zone +76 ms  zone: map  (560 ms in)
+load_timing: dna_zone +2 ms  zone: environment  (563 ms in)
+load_timing:   . dna: layout.build +109 ms
+load_timing:   . dna: _collect_cells +37 ms
+load_timing:   . dna: _collect_props +123 ms
+load_timing:   . dna: _collect_partitions +2 ms
+load_timing:   . dna: _flush +687 ms
+load_timing:   . dna: _build_signs +51 ms
+load_timing:   . dna: _build_set_pieces +17 ms
+load_timing:   . dna: _build_hall +132 ms
+load_timing:   . dna: _build_grand_hall +91 ms
+load_timing:   . dna: _build_entrance +40 ms
+load_timing:   . dna: _build_region_landmarks +229 ms
+load_timing:   . dna: street +120 ms
+load_timing:   . dna: _index_obstacles +4 ms
+load_timing: dna_zone +1644 ms  zone: builder  (2207 ms in)
+load_timing: dna_zone +94 ms  zone: player, NPCs, spots  (2301 ms in)
+load_timing: dna_zone +26 ms  zone: enemies  (2327 ms in)
+load_timing: dna_zone +32 ms  zone: extras  (2359 ms in)
+load_timing:   . style: outline + ambience +52 ms
+load_timing:   . style: apply +3 ms
+load_timing:   . style: toon conversion +54 ms
+load_timing:   . style: ranges +5 ms
+load_timing:   . zone: StyleRig +2 ms
+load_timing:   . look: post +6 ms
+load_timing:   . look: ground light +2 ms
+load_timing:   . look: _build_sky +69 ms
+world_look: generic scenery at (45.0, 0.0, 36.0), scale 1.00
+load_timing:   . look: _build_scenery +136 ms
+load_timing:   . look: _build_foliage +2 ms
+load_timing:   . look: _build_ambient +13 ms
+load_timing:   . look: _build_haze +14 ms
+load_timing:   . zone: look rig +4 ms
+load_timing:   . zone: dressing +1222 ms
+load_timing:   . painted: layers + params +55 ms
+load_timing: dna_zone +1642 ms  painted: base material  (4001 ms in)
+load_timing: dna_zone +2 ms  painted: terrain swaps  (4003 ms in)
+load_timing: dna_zone +2 ms  painted: swaps  (4005 ms in)
+load_timing: dna_zone +11 ms  painted: decal placement  (4016 ms in)
+load_timing: dna_zone +10 ms  painted: decal meshes  (4026 ms in)
+load_timing:   . zone: painted +2 ms
+load_timing: dna_zone +67 ms  zone: camera, UI  (4093 ms in)
+load_timing: dna_zone +120 ms  zone: object tops (300 boxes, 2 ms)  (4213 ms in)
+load_timing: dna_zone +46 ms  scene ready + frame 1  (4260 ms in)
+load_timing: dna_zone +53 ms  frame 2  (4313 ms in)
+load_timing: dna_zone +467 ms  settled (7 frames, worst 259 ms)  (4780 ms in)
+load_timing: dna_zone +396 ms  fade in  (5176 ms in)
+play:   dev: Travel: The D.N.A.
+play: > wait 24
+load_timing: dna_zone 5179 ms (slowest step: zone: builder 1644 ms); worst frame in the first 5 s after the fade-in: 42 ms (at 4.4 s)
+play: > skip_dialogue
+play:   skip_dialogue: 0 taps
+play: > calm
+play: > wait 3
+play: > loadtime dna
+play:   loadtime dna: load_timing: dna_zone 5179 ms (slowest step: zone: builder 1644 ms)
+play: > frames 5 dna
+play:   frames label=dna walk=no seconds=5.0 frames=284 avg_ms=17.61 avg_fps=56.8 p99_ms=18.44 low1_fps=54.2 worst_ms=22/19/18/18/18 over33=0 over50=0 over100=0 draw_calls=889 static_mb=472 vram_mb=838 ram_mb=840
+play: > dev travel zone refusemancer
+load_timing: heap_zone +169 ms  fade out  (169 ms in)
+load_timing: heap_zone +116 ms  loading screen up  (285 ms in)
+load_timing: heap_zone +239 ms  change_scene_to_file  (524 ms in)
+load_timing: heap_zone +64 ms  zone: map  (588 ms in)
+load_timing: heap_zone +3 ms  zone: environment  (591 ms in)
+load_timing:   . heap: layout.build +682 ms
+load_timing:   . heap: _build_terrain +1054 ms
+load_timing:   . heap: _build_water +130 ms
+load_timing:   . heap: _build_floor +2 ms
+load_timing:   . heap: _build_woods +10 ms
+load_timing:   . heap: _build_overflow +4 ms
+load_timing:   . heap: _build_lilies +6 ms
+load_timing:   . heap: _build_entrance +37 ms
+load_timing:   . heap: _build_landmarks +629 ms
+load_timing:   . heap: _build_pillars +19 ms
+load_timing:   . heap: _build_terraces +225 ms
+load_timing:   . heap: _build_bridges +152 ms
+load_timing:   . heap: _build_ladders +5 ms
+load_timing:   . heap: _build_chutes +4 ms
+load_timing:   . heap: _build_props +261 ms
+load_timing:   . heap: _build_barricades +5 ms
+load_timing:   . heap: _build_signs +59 ms
+load_timing:   . heap: _build_chests +8 ms
+load_timing:   . heap: _index_obstacles +2 ms
+load_timing: heap_zone +3298 ms  zone: builder  (3889 ms in)
+load_timing: heap_zone +132 ms  zone: player, NPCs, spots  (4021 ms in)
+load_timing: heap_zone +30 ms  zone: enemies  (4051 ms in)
+load_timing: heap_zone +31 ms  zone: extras  (4082 ms in)
+load_timing:   . style: outline + ambience +52 ms
+load_timing:   . style: apply +7 ms
+load_timing:   . style: toon conversion +170 ms
+load_timing:   . style: ranges +9 ms
+load_timing:   . zone: StyleRig +2 ms
+load_timing:   . look: post +6 ms
+load_timing:   . look: ground light +2 ms
+load_timing:   . look: _build_sky +112 ms
+world_look: generic scenery at (50.0, 0.0, 78.0), scale 1.15
+load_timing:   . look: _build_scenery +145 ms
+world_look: area foliage 1333 cards
+load_timing:   . look: _build_foliage +1973 ms
+load_timing:   . look: _build_ambient +13 ms
+load_timing:   . look: _build_haze +8 ms
+load_timing:   . zone: look rig +3 ms
+load_timing:   . zone: dressing +502 ms
+load_timing:   . painted: layers + params +28 ms
+load_timing:   . painted: splat fingerprint +6 ms
+load_timing:   . painted: splat image +2117 ms
+load_timing: heap_zone +5159 ms  painted: base material  (9240 ms in)
+load_timing: heap_zone +2 ms  painted: terrain swaps  (9242 ms in)
+load_timing: heap_zone +2 ms  painted: swaps  (9245 ms in)
+load_timing: heap_zone +131 ms  painted: decal placement  (9376 ms in)
+load_timing: heap_zone +28 ms  painted: decal meshes  (9404 ms in)
+load_timing:   . zone: painted +3 ms
+load_timing: heap_zone +259 ms  zone: camera, UI  (9663 ms in)
+load_timing: heap_zone +160 ms  zone: object tops (698 boxes, 13 ms)  (9823 ms in)
+load_timing: heap_zone +48 ms  scene ready + frame 1  (9871 ms in)
+load_timing: heap_zone +117 ms  frame 2  (9988 ms in)
+load_timing: heap_zone +627 ms  settled (7 frames, worst 339 ms)  (10615 ms in)
+load_timing: heap_zone +403 ms  fade in  (11018 ms in)
+play:   dev: Travel: The Verdant Dump
+play: > wait 24
+load_timing: heap_zone 11053 ms (slowest step: painted: base material 5159 ms); worst frame in the first 5 s after the fade-in: 63 ms (at 0.4 s)
+play: > skip_dialogue
+play:   skip_dialogue: 0 taps
+play: > calm
+play: > wait 3
+play: > loadtime dump
+play:   loadtime dump: load_timing: heap_zone 11053 ms (slowest step: painted: base material 5159 ms)
+play: > frames 5 dump
+play:   frames label=dump walk=no seconds=5.0 frames=278 avg_ms=18.03 avg_fps=55.5 p99_ms=20.71 low1_fps=48.3 worst_ms=23/22/21/20/20 over33=0 over50=0 over100=0 draw_calls=1028 static_mb=483 vram_mb=908 ram_mb=825
+play: > dev travel capital
+load_timing: capital_zone +185 ms  fade out  (185 ms in)
+load_timing: capital_zone +153 ms  loading screen up  (339 ms in)
+load_timing: capital_zone +339 ms  change_scene_to_file  (678 ms in)
+load_timing: capital_zone +55 ms  zone: map  (733 ms in)
+load_timing: capital_zone +2 ms  zone: environment  (735 ms in)
+load_timing:   . capital: layout.build +33 ms
+load_timing:   . capital: _build_ground +138 ms
+load_timing:   . capital: buildings (not houses) +967 ms
+load_timing:   . capital: houses +482 ms
+load_timing:   . capital: _build_buildings +5 ms
+load_timing:   . capital: walls +323 ms
+load_timing:   . capital: wall dressing +458 ms
+load_timing:   . capital: hole + towers +4 ms
+load_timing:   . capital: rim +1240 ms
+load_timing:   . capital: rim ruins +450 ms
+load_timing:   . capital: pines +27 ms
+load_timing:   . capital: rubble rows +6 ms
+load_timing:   . capital: the Crease's cavern +26 ms
+load_timing:   . capital: _build_boundaries +4 ms
+load_timing:   . capital: _build_skyline +938 ms
+load_timing:   . capital: _build_landmarks +476 ms
+load_timing:   . capital: _build_props +620 ms
+load_timing:   . capital: _build_signs +103 ms
+load_timing:   . capital: _build_rifts +183 ms
+load_timing:   . capital: _build_cracks +3 ms
+load_timing:   . capital: _build_chests +7 ms
+load_timing:   . capital: _finish_layers +5 ms
+load_timing:   . capital: _index_obstacles +4 ms
+load_timing:   . capital: KitBatch.merge_static +222 ms
+load_timing: capital_zone +6765 ms  zone: builder  (7500 ms in)
+load_timing: capital_zone +127 ms  zone: player, NPCs, spots  (7626 ms in)
+load_timing: capital_zone +39 ms  zone: enemies  (7665 ms in)
+load_timing: capital_zone +17 ms  zone: extras  (7682 ms in)
+load_timing:   . style: outline + ambience +78 ms
+load_timing:   . style: apply +8 ms
+load_timing:   . style: toon conversion +138 ms
+load_timing:   . style: ranges +9 ms
+load_timing:   . zone: StyleRig +3 ms
+load_timing:   . look: post +6 ms
+load_timing:   . look: ground light +2 ms
+load_timing:   . look: _build_sky +115 ms
+world_look: generic scenery at (56.0, 0.0, 78.5), scale 1.28
+load_timing:   . look: _build_scenery +151 ms
+load_timing:   . look: _build_foliage +2 ms
+load_timing:   . look: _build_ambient +13 ms
+load_timing:   . look: _build_haze +8 ms
+load_timing:   . zone: look rig +3 ms
+load_timing:   . zone: dressing +376 ms
+load_timing:   . painted: layers + params +54 ms
+load_timing:   . painted: splat fingerprint +4 ms
+load_timing:   . painted: splat image +499 ms
+load_timing: capital_zone +1471 ms  painted: base material  (9154 ms in)
+load_timing: capital_zone +2 ms  painted: terrain swaps  (9156 ms in)
+load_timing:   . painted: layers + params +3 ms
+load_timing:   . painted: layers + params +4 ms
+load_timing: capital_zone +11 ms  painted: swaps  (9167 ms in)
+load_timing: capital_zone +7 ms  painted: decal placement  (9174 ms in)
+load_timing: capital_zone +11 ms  painted: decal meshes  (9185 ms in)
+load_timing:   . zone: painted +3 ms
+load_timing: capital_zone +116 ms  zone: camera, UI  (9301 ms in)
+load_timing: capital_zone +139 ms  zone: object tops (637 boxes, 10 ms)  (9439 ms in)
+load_timing: capital_zone +51 ms  scene ready + frame 1  (9490 ms in)
+load_timing: capital_zone +100 ms  frame 2  (9590 ms in)
+load_timing: capital_zone +946 ms  settled (7 frames, worst 610 ms)  (10536 ms in)
+load_timing: capital_zone +403 ms  fade in  (10939 ms in)
+play:   dev: Travel: The Capital (inside the gate)
+play: > wait 30
+load_timing: capital_zone 10943 ms (slowest step: zone: builder 6765 ms); worst frame in the first 5 s after the fade-in: 57 ms (at 0.0 s)
+play: > skip_dialogue
+play:   skip_dialogue: 1 taps
+play: > calm
+play: > wait 3
+play: > loadtime capital
+play:   loadtime capital: load_timing: capital_zone 10943 ms (slowest step: zone: builder 6765 ms)
+play: > frames 6 capital
+play:   frames label=capital walk=no seconds=6.0 frames=329 avg_ms=18.28 avg_fps=54.7 p99_ms=24.24 low1_fps=41.3 worst_ms=51/29/25/24/22 over33=1 over50=1 over100=0 draw_calls=779 static_mb=533 vram_mb=1008 ram_mb=651
+play: > frames 12 capital_walk walk
+play:   frames label=capital_walk walk=yes seconds=12.0 frames=658 avg_ms=18.24 avg_fps=54.8 p99_ms=21.39 low1_fps=46.8 worst_ms=64/56/23/23/22 over33=2 over50=2 over100=0 draw_calls=778 static_mb=533 vram_mb=1015 ram_mb=622
+play: > dev travel town
+load_timing: town +182 ms  fade out  (182 ms in)
+load_timing: town +115 ms  loading screen up  (297 ms in)
+load_timing: town +9 ms  change_scene_to_file  (306 ms in)
+load_timing: town +61 ms  town: scene loaded  (367 ms in)
+load_timing: town +5 ms  scene ready + frame 1  (372 ms in)
+load_timing: town +16 ms  town: session + music  (388 ms in)
+load_timing:   . town: _prepare_map +54 ms
+load_timing:   . town: _plan_connectors +3 ms
+load_timing:   . town: _build_water +2 ms
+load_timing:   . town: _build_props +658 ms
+load_timing:   . town: _build_zone_portals +62 ms
+load_timing:   . town: _build_tree_fields +12 ms
+load_timing: town +793 ms  town: TownBuilder.build  (1181 ms in)
+load_timing: town +840 ms  town: TownSquare  (2021 ms in)
+load_timing: town +129 ms  town: outskirt dressing  (2151 ms in)
+load_timing: town +529 ms  town: actors  (2680 ms in)
+load_timing: town +177 ms  town: spots, enemies, obstacles  (2856 ms in)
+load_timing: town +40 ms  town: 246 files asked for on loader threads  (2897 ms in)
+load_timing:   . style: outline + ambience +19 ms
+load_timing:   . style: apply +7 ms
+load_timing:   . style: toon conversion +77 ms
+load_timing:   . style: ranges +7 ms
+load_timing: town +114 ms  town: StyleRig  (3010 ms in)
+load_timing:   . look: post +80 ms
+load_timing:   . look: ground light +3 ms
+load_timing: town +135 ms  look rig: sky  (3145 ms in)
+world_look: hid 1 pieces of the old hex wall / hills
+load_timing:   . hub land: _plan_roads +103 ms
+load_timing:   . hub land: _plan_lakes +5 ms
+load_timing:   . hub land: _build_ground +91 ms
+load_timing:   . hub land: _build_lakes +5 ms
+load_timing:   . hub land: _build_gorge +58 ms
+load_timing:   . hub land: boundary +209 ms
+load_timing:   . hub land: roads +12 ms
+load_timing:   . hub land: _dress_roads +56 ms
+load_timing:   . hub land: _outskirts +128 ms
+load_timing:   . hub land: _tree_belt +262 ms
+load_timing:   . hub land: _flush_trees +46 ms
+hub_land: 5 roads, 3 lakes (+ 0 town lake cells), 768 trees
+world_look: landmark gainlands toward (0.027934, 0.0, 0.99961) (178 deg from north), card 102 x 37 m
+world_look: landmark dna toward (-0.992334, 0.0, 0.123589) (-97 deg from north), card 92 x 34 m
+world_look: landmark buffet toward (0.980994, 0.0, -0.194037) (79 deg from north), card 82 x 42 m
+world_look: landmark dump toward (-0.980994, 0.0, -0.194037) (-79 deg from north), card 82 x 39 m
+world_look: landmark capital toward (-0.153235, 0.0, -0.98819) (-9 deg from north), card 92 x 40 m
+world_look: scenery built (0 water tiles, 0 shore foam cards)
+load_timing: town +1121 ms  look rig: scenery  (4266 ms in)
+world_look: foliage 658 cards
+load_timing: town +70 ms  look rig: foliage  (4336 ms in)
+load_timing: town +33 ms  look rig: ambient  (4369 ms in)
+load_timing: town +13 ms  look rig: haze  (4382 ms in)
+load_timing: town +20 ms  town: look rig  (4402 ms in)
+load_timing: town +178 ms  town: ZoneDressing  (4580 ms in)
+load_timing: town +48 ms  painted: context  (4628 ms in)
+load_timing:   . painted: layers + params +8 ms
+load_timing:   . painted: splat fingerprint +6 ms
+load_timing:   . painted: splat image +4 ms
+load_timing: town +21 ms  painted: base material  (4649 ms in)
+load_timing: town +3 ms  painted: material  (4651 ms in)
+load_timing: town +53 ms  painted: ground overlay  (4705 ms in)
+load_timing: town +2 ms  painted: terrain swaps  (4707 ms in)
+load_timing: town +2 ms  painted: swaps  (4709 ms in)
+load_timing: town +9 ms  painted: decal placement  (4718 ms in)
+load_timing: town +9 ms  painted: decal meshes  (4728 ms in)
+load_timing: town +3 ms  town: PaintedWorld  (4730 ms in)
+load_timing: town +111 ms  town: UI  (4842 ms in)
+load_timing: town +42 ms  town: 246 files asked for in all  (4883 ms in)
+load_timing: town +2 ms  town: _ready end  (4886 ms in)
+load_timing: town +35 ms  scene built  (4921 ms in)
+load_timing: town +421 ms  frame 2  (5341 ms in)
+load_timing: town +138 ms  settled (4 frames, worst 39 ms)  (5480 ms in)
+load_timing: town +396 ms  fade in  (5876 ms in)
+play:   dev: Travel: Crosspath
+play: > wait 24
+load_timing: town 5917 ms (slowest step: look rig: scenery 1121 ms); worst frame in the first 5 s after the fade-in: 58 ms (at 0.6 s)
+play: > skip_dialogue 20
+play:   skip_dialogue: 0 taps
+play: > calm
+play: > wait 3
+play: > loadtime crosspath_again
+play:   loadtime crosspath_again: load_timing: town 5917 ms (slowest step: look rig: scenery 1121 ms)
+play: > frames 5 crosspath_again
+play:   frames label=crosspath_again walk=no seconds=5.0 frames=276 avg_ms=18.17 avg_fps=55.0 p99_ms=19.40 low1_fps=51.5 worst_ms=23/21/19/19/19 over33=0 over50=0 over100=0 draw_calls=907 static_mb=542 vram_mb=1103 ram_mb=688
+play: > dev encounter gourmand
+load_timing: battle +169 ms  fade out  (169 ms in)
+load_timing: battle +3 ms  loading screen up  (172 ms in)
+load_timing: battle +10 ms  change_scene_to_file  (182 ms in)
+load_timing: battle +8 ms  scene ready + frame 1  (190 ms in)
+load_timing: battle +445 ms  frame 2  (635 ms in)
+load_timing: battle +22 ms  settled (4 frames, worst 6 ms)  (657 ms in)
+load_timing: battle +300 ms  fade in  (957 ms in)
+play:   dev: Battle: Chef Fennel Gravois
+play: > wait 9
+load_timing: battle 993 ms (slowest step: frame 2 445 ms); worst frame in the first 5 s after the fade-in: 103 ms (at 4.7 s)
+play: > skip_dialogue 4
+play:   skip_dialogue: 0 taps
+play: > button Got it
+play:   button Got it: NOT FOUND
+play: > wait 2
+play: > loadtime battle_enter
+play:   loadtime battle_enter: load_timing: battle 993 ms (slowest step: frame 2 445 ms)
+play: > frames 6 battle
+play:   frames label=battle walk=no seconds=6.0 frames=1299 avg_ms=4.62 avg_fps=216.4 p99_ms=5.76 low1_fps=173.7 worst_ms=25/17/16/11/9 over33=0 over50=0 over100=0 draw_calls=209 static_mb=506 vram_mb=831 ram_mb=687
+play: > pilot 40
+play:   pilot: 11 decisions, battle still running
+play: > frames 6 battle_mid
+play:   frames label=battle_mid walk=no seconds=6.0 frames=1128 avg_ms=5.32 avg_fps=187.9 p99_ms=6.38 low1_fps=156.7 worst_ms=26/17/17/11/10 over33=0 over50=0 over100=0 draw_calls=450 static_mb=512 vram_mb=862 ram_mb=653
+play: > dev win
+play:   dev: Battle: win now
+play: > wait 8
+play: > skip_dialogue 6
+play:   skip_dialogue: 0 taps
+play: > button Continue
+play:   button Continue: NOT FOUND
+play: > wait 4
+play: > loadtime battle_leave
+play:   loadtime battle_leave: load_timing: battle 993 ms (slowest step: frame 2 445 ms)
+play: > dev travel dungeon D-HOG
+load_timing: dungeon_map +257 ms  fade out  (257 ms in)
+load_timing: dungeon_map +105 ms  loading screen up  (362 ms in)
+load_timing: dungeon_map +439 ms  change_scene_to_file  (801 ms in)
+load_timing: dungeon_map +181 ms  scene ready + frame 1  (982 ms in)
+load_timing: dungeon_map +10 ms  frame 2  (993 ms in)
+load_timing: dungeon_map +21 ms  settled (4 frames, worst 6 ms)  (1013 ms in)
+load_timing: dungeon_map +672 ms  fade in  (1685 ms in)
+play:   dev: Travel: D-HOG
+play: > wait 12
+load_timing: dungeon_map 1715 ms (slowest step: fade in 672 ms); worst frame in the first 5 s after the fade-in: 43 ms (at 2.2 s)
+play: > skip_dialogue 6
+play:   skip_dialogue: 0 taps
+play: > wait 2
+play: > loadtime dungeon_enter
+play:   loadtime dungeon_enter: load_timing: dungeon_map 1715 ms (slowest step: fade in 672 ms)
+play: > frames 6 dungeon_map
+play:   frames label=dungeon_map walk=no seconds=6.0 frames=1514 avg_ms=3.96 avg_fps=252.2 p99_ms=5.02 low1_fps=199.3 worst_ms=39/17/17/12/8 over33=1 over50=0 over100=0 draw_calls=111 static_mb=500 vram_mb=524 ram_mb=625
+play: > dev travel town
+load_timing: town +163 ms  fade out  (164 ms in)
+load_timing: town +76 ms  loading screen up  (240 ms in)
+load_timing: town +5 ms  change_scene_to_file  (245 ms in)
+load_timing: town +5 ms  town: scene loaded  (250 ms in)
+load_timing: town +4 ms  scene ready + frame 1  (255 ms in)
+load_timing: town +13 ms  town: session + music  (268 ms in)
+load_timing:   . town: _prepare_map +40 ms
+load_timing:   . town: _plan_connectors +3 ms
+load_timing:   . town: _build_water +2 ms
+load_timing:   . town: _build_props +657 ms
+load_timing:   . town: _build_zone_portals +42 ms
+load_timing:   . town: _build_tree_fields +10 ms
+load_timing: town +757 ms  town: TownBuilder.build  (1025 ms in)
+load_timing: town +837 ms  town: TownSquare  (1862 ms in)
+load_timing: town +161 ms  town: outskirt dressing  (2023 ms in)
+load_timing: town +526 ms  town: actors  (2549 ms in)
+load_timing: town +140 ms  town: spots, enemies, obstacles  (2689 ms in)
+load_timing: town +40 ms  town: 244 files asked for on loader threads  (2729 ms in)
+load_timing:   . style: outline + ambience +19 ms
+load_timing:   . style: apply +7 ms
+load_timing:   . style: toon conversion +77 ms
+load_timing:   . style: ranges +7 ms
+load_timing: town +112 ms  town: StyleRig  (2841 ms in)
+load_timing:   . look: post +85 ms
+load_timing:   . look: ground light +3 ms
+load_timing: town +141 ms  look rig: sky  (2982 ms in)
+world_look: hid 1 pieces of the old hex wall / hills
+load_timing:   . hub land: _plan_roads +97 ms
+load_timing:   . hub land: _plan_lakes +4 ms
+load_timing:   . hub land: _build_ground +92 ms
+load_timing:   . hub land: _build_lakes +5 ms
+load_timing:   . hub land: _build_gorge +58 ms
+load_timing:   . hub land: boundary +209 ms
+load_timing:   . hub land: roads +13 ms
+load_timing:   . hub land: _dress_roads +56 ms
+load_timing:   . hub land: _outskirts +128 ms
+load_timing:   . hub land: _tree_belt +261 ms
+load_timing:   . hub land: _flush_trees +9 ms
+hub_land: 5 roads, 3 lakes (+ 0 town lake cells), 768 trees
+world_look: landmark gainlands toward (0.027934, 0.0, 0.99961) (178 deg from north), card 102 x 37 m
+world_look: landmark dna toward (-0.992334, 0.0, 0.123589) (-97 deg from north), card 92 x 34 m
+world_look: landmark buffet toward (0.980994, 0.0, -0.194037) (79 deg from north), card 82 x 42 m
+world_look: landmark dump toward (-0.980994, 0.0, -0.194037) (-79 deg from north), card 82 x 39 m
+world_look: landmark capital toward (-0.153235, 0.0, -0.98819) (-9 deg from north), card 92 x 40 m
+world_look: scenery built (0 water tiles, 0 shore foam cards)
+load_timing: town +1082 ms  look rig: scenery  (4064 ms in)
+world_look: foliage 658 cards
+load_timing: town +69 ms  look rig: foliage  (4133 ms in)
+load_timing: town +33 ms  look rig: ambient  (4167 ms in)
+load_timing: town +13 ms  look rig: haze  (4180 ms in)
+load_timing: town +21 ms  town: look rig  (4201 ms in)
+load_timing: town +177 ms  town: ZoneDressing  (4378 ms in)
+load_timing: town +47 ms  painted: context  (4425 ms in)
+load_timing:   . painted: layers + params +8 ms
+load_timing:   . painted: splat fingerprint +7 ms
+load_timing:   . painted: splat image +3 ms
+load_timing: town +20 ms  painted: base material  (4445 ms in)
+load_timing: town +2 ms  painted: material  (4447 ms in)
+load_timing: town +53 ms  painted: ground overlay  (4500 ms in)
+load_timing: town +3 ms  painted: terrain swaps  (4503 ms in)
+load_timing: town +2 ms  painted: swaps  (4505 ms in)
+load_timing: town +10 ms  painted: decal placement  (4515 ms in)
+load_timing: town +9 ms  painted: decal meshes  (4524 ms in)
+load_timing: town +3 ms  town: PaintedWorld  (4526 ms in)
+load_timing: town +112 ms  town: UI  (4638 ms in)
+load_timing: town +43 ms  town: 244 files asked for in all  (4682 ms in)
+load_timing: town +2 ms  town: _ready end  (4684 ms in)
+load_timing: town +35 ms  scene built  (4719 ms in)
+load_timing: town +414 ms  frame 2  (5133 ms in)
+load_timing: town +117 ms  settled (4 frames, worst 42 ms)  (5250 ms in)
+load_timing: town +389 ms  fade in  (5639 ms in)
+play:   dev: Travel: Crosspath
+play: > wait 24
+load_timing: town 5670 ms (slowest step: look rig: scenery 1082 ms); worst frame in the first 5 s after the fade-in: 38 ms (at 0.3 s)
+play: > skip_dialogue 20
+play:   skip_dialogue: 0 taps
+play: > wait 2
+play: > loadtime dungeon_leave
+play:   loadtime dungeon_leave: load_timing: town 5670 ms (slowest step: look rig: scenery 1082 ms)
+play: > perf
+play:   perf process_working_set 709,784 K
+play:   perf static_mb 551 peak_static_mb 568 video_mb 1142 fps 55 frame_ms 18.4 objects 13030 nodes 1861
+play: play: done
+WARNING: 6 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2735)
+ERROR: Pages in use exist at exit in PagedAllocator: N33RendererSceneRenderImplementation22RenderForwardClustered32GeometryInstanceSurfaceDataCacheE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N33RendererSceneRenderImplementation22RenderForwardClustered32GeometryInstanceForwardClusteredE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 5 shaders of type SceneForwardClusteredShaderRD were never freed
+   at: ~ShaderRD (servers/rendering/renderer_rd/shader_rd.cpp:1236)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+ERROR: 8 RID allocations of type 'N10RendererRD16ParticlesStorage9ParticlesE' were leaked at exit.
+ERROR: 3 RID allocations of type 'N10RendererRD11MeshStorage4MeshE' were leaked at exit.
+ERROR: 14 RID allocations of type 'N10RendererRD15MaterialStorage8MaterialE' were leaked at exit.
+ERROR: 5 RID allocations of type 'N10RendererRD15MaterialStorage6ShaderE' were leaked at exit.
+ERROR: 41 RID allocations of type 'N10RendererRD14TextureStorage7TextureE' were leaked at exit.
+ERROR: 11 RID allocations of type 'N17RendererSceneCull8InstanceE' were leaked at exit.
+ERROR: 57 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+ERROR: Parameter "RenderingServer::get_singleton()" is null.
+   at: ~ImageTexture (scene/resources/image_texture.cpp:245)
+WARNING: 16 RIDs of type "StorageBuffer" were leaked.
+   at: _free_rids (servers/rendering/rendering_device.cpp:8686)
+WARNING: 14 RIDs of type "UniformBuffer" were leaked.
+   at: _free_rids (servers/rendering/rendering_device.cpp:8686)
+WARNING: 24 RIDs of type "VertexBuffer" were leaked.
+   at: _free_rids (servers/rendering/rendering_device.cpp:8686)
+WARNING: 51 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 471 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 17 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

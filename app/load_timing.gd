@@ -18,6 +18,8 @@ static var _last_label: String = ""
 
 static func begin(what: String) -> void:
 	_what = what
+	_hits_at_begin = BuildCache.hits
+	_misses_at_begin = BuildCache.misses
 	_started_usec = Time.get_ticks_usec()
 	_last_usec = _started_usec
 	_steps.clear()
@@ -95,4 +97,8 @@ static func steps() -> Array[String]:
 
 
 static func summary_line() -> String:
-	return "load_timing: %s %.0f ms (slowest step: %s %.0f ms)" % [_what, _finished_ms if _finished_ms >= 0.0 else elapsed_ms(), _slowest_label, _slowest_ms]
+	return "load_timing: %s %.0f ms (slowest step: %s %.0f ms; build cache %d read, %d built)" % [_what, _finished_ms if _finished_ms >= 0.0 else elapsed_ms(), _slowest_label, _slowest_ms, BuildCache.hits - _hits_at_begin, BuildCache.misses - _misses_at_begin]
+
+
+static var _hits_at_begin: int = 0
+static var _misses_at_begin: int = 0

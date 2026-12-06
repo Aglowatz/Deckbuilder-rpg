@@ -274,7 +274,7 @@ func _build_text() -> void:
 	battle.name = "BattleSpeedOptions"
 	_body.add_child(_row("Battle speed (animations only)", battle))
 	_body.add_child(_check("Warn before ending a turn with energy and playable cards left", Settings.confirm_end_turn, _on_confirm_end_turn, "ConfirmEndTurnCheck"))
-	_body.add_child(_check("Auto-end the turn when nothing is playable", Settings.auto_end_turn, _on_auto_end_turn, "AutoEndTurnCheck"))
+	_body.add_child(_check("Auto-end the turn when nothing is playable (after a 3-second countdown you can cancel)", Settings.auto_end_turn, _on_auto_end_turn, "AutoEndTurnCheck"))
 	# Overnight Nov 19 (Part 1.3): how long an opponent's spell or sprung trap stays on the table.
 	var opponent: OptionButton = _options(Settings.OPPONENT_CARD_NAMES.duplicate(), Settings.opponent_cards, _on_opponent_cards)
 	opponent.name = "OpponentCardsOptions"

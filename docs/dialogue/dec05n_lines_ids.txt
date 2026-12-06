@@ -1,0 +1,17 @@
+data/cards/GR-01.tres::rules_text
+ui/battle/tutorial_layer.gd::STEPS/exhaust/title
+ui/battle/tutorial_layer.gd::STEPS/exhaust/text
+ui/battle/tutorial_layer.gd::STEPS/eat_garbage/title
+ui/battle/tutorial_layer.gd::STEPS/eat_garbage/text
+ui/battle/tutorial_layer.gd::STEPS/plate/title
+ui/battle/tutorial_layer.gd::STEPS/plate/text
+ui/battle/tutorial_layer.gd::STEPS/reinstate/title
+ui/battle/tutorial_layer.gd::STEPS/reinstate/text
+ui/battle/tutorial_layer.gd::STEPS/amount/title
+ui/battle/tutorial_layer.gd::STEPS/amount/text
+ui/widgets/sleeve_picker.gd::SLEEVE_TIP_TEXT
+ui/battle/battle_screen.gd::auto_end_countdown
+ui/screens/feedback_form.gd::title
+ui/screens/feedback_form.gd::about
+ui/screens/save_slots_screen.gd::restore
+ui/screens/save_slots_screen.gd::damaged

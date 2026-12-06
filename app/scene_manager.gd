@@ -202,11 +202,29 @@ func change_scene(path: String, fade_time: float = FADE_TIME) -> void:
 		Audio.sfx(&"zone_transition")
 	Audio.set_ambience("none", fade_time + 0.3)
 	_fade.color = fade_colour()  # Fable Nov 12 (Part 3): the fade wears the colour of the place being left (deep, never pure black)
-	var out: Tween = _track(create_tween())
-	out.tween_property(_fade, "modulate:a", 1.0, fade_time)
-	await out.finished
-	if id != _transition_id:
-		return
+	var shown_at: int = Time.get_ticks_msec()
+	# Dec 5 night (Part C3): the next scene's files start loading on loader threads at once, while the picture fades
+	var threaded: bool = not resume and loads_threaded(path)
+	if threaded:
+		ResourceLoader.load_threaded_request(path, "PackedScene", true)
+	if screen != null and not resume:
+		# Dec 5 night (Part C3): the loading screen fades in straight over the old picture (it used to wait for the colour fade first)
+		screen.modulate.a = 0.0
+		add_child(screen)
+		_set_phase("loading screen")
+		var appear: Tween = _track(create_tween().set_parallel(true))
+		appear.tween_property(screen, "modulate:a", 1.0, LoadingScreen.FADE_IN)
+		appear.tween_method(screen.set_progress, 0.0, 0.7, LoadingScreen.MIN_SECONDS)
+		await get_tree().create_timer(LoadingScreen.FADE_IN).timeout
+		if id != _transition_id:
+			return
+		_fade.modulate.a = 1.0  # under the screen, for the moment it fades out again
+	else:
+		var out: Tween = _track(create_tween())
+		out.tween_property(_fade, "modulate:a", 1.0, fade_time)
+		await out.finished
+		if id != _transition_id:
+			return
 	LoadTiming.mark("fade out")
 	pause_allowed = false
 	if resume:
@@ -214,16 +232,7 @@ func change_scene(path: String, fade_time: float = FADE_TIME) -> void:
 		return
 	if _parked != null:
 		_discard_parked()  # leaving the battle for somewhere else: the kept scene is not wanted
-	var shown_at: int = Time.get_ticks_msec()
 	if screen != null:
-		screen.modulate.a = 0.0
-		add_child(screen)
-		_set_phase("loading screen")
-		var appear: Tween = _track(create_tween().set_parallel(true))
-		appear.tween_property(screen, "modulate:a", 1.0, LoadingScreen.FADE_IN)
-		appear.tween_method(screen.set_progress, 0.0, 0.7, LoadingScreen.MIN_SECONDS)
-		await get_tree().process_frame
-		await get_tree().process_frame
 		await get_tree().process_frame
 		if id != _transition_id:
 			return
@@ -233,7 +242,22 @@ func change_scene(path: String, fade_time: float = FADE_TIME) -> void:
 	if park_next:
 		park_next = false
 		_park_current()
-	var error: Error = get_tree().change_scene_to_file(path)
+	var error: Error = FAILED
+	var packed: PackedScene = null
+	if threaded:
+		# the screen keeps turning while the loader threads finish
+		while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			await get_tree().process_frame
+			_progress_usec = Time.get_ticks_usec()
+			if id != _transition_id:
+				return
+		if ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_LOADED:
+			packed = ResourceLoader.load_threaded_get(path) as PackedScene
+		LoadTiming.mark("files loaded on threads")
+	if packed != null:
+		error = get_tree().change_scene_to_packed(packed)
+	else:
+		error = get_tree().change_scene_to_file(path)
 	LoadTiming.mark("change_scene_to_file")
 	if error != OK:
 		push_error("SceneManager: cannot load %s" % path)
@@ -288,6 +312,11 @@ func change_scene(path: String, fade_time: float = FADE_TIME) -> void:
 			return
 	LoadTiming.mark("fade in")
 	_end_transition()
+
+
+## Dec 5 night (Part C3): whether a scene's files are loaded on loader threads (not in Safe Mode, not with WAYWARD_NO_THREAD_LOADS).
+func loads_threaded(path: String) -> bool:
+	return SceneWarmup.threads_allowed() and ResourceLoader.exists(path) and not ResourceLoader.has_cached(path)
 
 
 ## True when the scene at `path` is parked (kept alive from a battle) and can be put back instead of built.

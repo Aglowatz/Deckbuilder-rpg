@@ -385,6 +385,12 @@ func _ready() -> void:
 	if not def.vendor_screen_id.is_empty() and def.id != CapitalZone.ID:
 		stages.append(def.vendor_screen_id)
 	add_child(UiArtWarmup.make(stages))
+	# Dec 5 night (Part C2): the zone's painted map is read on a loader thread while the zone builds (the first M press read it on the
+	# main thread: a 330 ms frame)
+	var map_warmup: SceneWarmup = SceneWarmup.new()
+	map_warmup.name = "MapWarmup"
+	add_child(map_warmup)
+	map_warmup.add_path(FullMapScreen.painted_map_path(_zone_id()))
 	ZoneStyles.use_preset(StylePresets.for_zone(def.id))
 	if def.id != CapitalZone.ID:
 		# A Path's zone: exploration, or the freed arrangement once its own completion flag is set (the Capital picks by district, `CapitalScene`).

@@ -1,0 +1,174 @@
+   1.6 > wait 4
+   5.6 > uncap
+   5.6 > frames 4 title
+   9.8   frames label=title walk=no seconds=4.0 frames=979 avg_ms=4.09 avg_fps=244.7 p99_ms=5.30 low1_fps=188.5 worst_ms=30/28/17/16/12 over33=0 over50=0 over100=0 draw_calls=103 static_mb=202 vram_mb=126 ram_mb=741
+   9.8 > loadtime title
+   9.8   loadtime title: load_timing: title 994 ms (slowest step: fade in 303 ms)
+   9.8 > dev newgame
+   9.8   dev: New game started (no slot touched, saving off)
+  13.1 > wait 12
+  25.1 > skip_dialogue
+  33.4   skip_dialogue: 15 taps
+  33.4 > loadtime forest_new_game
+  33.4   loadtime forest_new_game: load_timing: starting_area 3910 ms (slowest step: painted: base material 2717 ms)
+  33.4 > frames 5 forest
+  38.6   frames label=forest walk=no seconds=5.0 frames=294 avg_ms=17.05 avg_fps=58.6 p99_ms=20.38 low1_fps=49.1 worst_ms=23/22/20/19/18 over33=0 over50=0 over100=0 draw_calls=548 static_mb=284 vram_mb=456 ram_mb=1112
+  38.6 > dev level 16
+  38.6   dev: Level 16 (silent)
+  39.0 > dev flag trial_cleared
+  39.0   dev: flag trial_cleared = true
+  39.5 > dev flag elder_greeted
+  39.5   dev: flag elder_greeted = true
+  40.0 > dev flag maren_met
+  40.0   dev: flag maren_met = true
+  40.5 > dev gate beefcake
+  40.5   dev: The Gainlands gatekeeper: beaten
+  41.0 > dev gate gourmand
+  41.0   dev: The Endless Buffet gatekeeper: beaten
+  41.5 > dev gate refusemancer
+  41.5   dev: The Verdant Dump gatekeeper: beaten
+  42.0 > dev gate necrocrat
+  42.0   dev: The D.N.A. gatekeeper: beaten
+  42.5 > dev travel town
+  49.8   dev: Travel: Crosspath
+  50.3 > wait 26
+  76.3 > skip_dialogue 80
+  80.5   skip_dialogue: 4 taps
+  80.6 > button Continue
+  80.6   button Continue: clicked
+  80.6 > wait 1
+  81.6 > skip_dialogue
+  81.6   skip_dialogue: 0 taps
+  81.6 > calm
+  81.6 > wait 3
+  84.6 > loadtime crosspath_first
+  84.6   loadtime crosspath_first: load_timing: town 7736 ms (slowest step: scene built 1377 ms)
+  84.6 > frames 6 crosspath
+  90.8   frames label=crosspath walk=no seconds=6.0 frames=410 avg_ms=14.66 avg_fps=68.2 p99_ms=15.71 low1_fps=63.6 worst_ms=19/17/16/16/16 over33=0 over50=0 over100=0 draw_calls=903 static_mb=352 vram_mb=1059 ram_mb=1804
+  90.8 > frames 12 crosspath_walk walk
+ 102.9   frames label=crosspath_walk walk=yes seconds=12.0 frames=784 avg_ms=15.32 avg_fps=65.3 p99_ms=18.32 low1_fps=54.6 worst_ms=21/21/20/20/20 over33=0 over50=0 over100=0 draw_calls=1091 static_mb=353 vram_mb=1063 ram_mb=1816
+ 102.9 > dev goto npc_shuffle_house
+ 102.9   dev: goto: no spot npc_shuffle_house here
+ 103.3 > wait 2
+ 105.4 > frames 6 shuffle_house
+ 111.5   frames label=shuffle_house walk=no seconds=6.0 frames=400 avg_ms=15.03 avg_fps=66.6 p99_ms=16.30 low1_fps=61.4 worst_ms=20/19/17/16/16 over33=0 over50=0 over100=0 draw_calls=1086 static_mb=353 vram_mb=1063 ram_mb=1815
+ 111.6 > frames 8 shuffle_house_walk walk
+ 119.7   frames label=shuffle_house_walk walk=yes seconds=8.0 frames=532 avg_ms=15.06 avg_fps=66.4 p99_ms=17.46 low1_fps=57.3 worst_ms=22/19/18/18/18 over33=0 over50=0 over100=0 draw_calls=1130 static_mb=353 vram_mb=1063 ram_mb=1816
+ 119.8 > dev travel zone gourmand
+ 125.9   dev: Travel: The Endless Buffet
+ 126.4 > wait 24
+ 150.4 > skip_dialogue
+ 150.5   skip_dialogue: 0 taps
+ 150.5 > calm
+ 150.5 > wait 3
+ 153.4 > loadtime buffet
+ 153.5   loadtime buffet: load_timing: buffet_zone 4521 ms (slowest step: zone: builder 1569 ms)
+ 153.5 > frames 6 buffet
+ 159.6   frames label=buffet walk=no seconds=6.0 frames=327 avg_ms=18.38 avg_fps=54.4 p99_ms=19.49 low1_fps=51.3 worst_ms=23/20/20/19/19 over33=0 over50=0 over100=0 draw_calls=764 static_mb=455 vram_mb=783 ram_mb=1793
+ 159.7 > frames 12 buffet_walk walk
+ 171.8   frames label=buffet_walk walk=yes seconds=12.0 frames=659 avg_ms=18.23 avg_fps=54.9 p99_ms=22.60 low1_fps=44.2 worst_ms=38/28/26/26/26 over33=1 over50=0 over100=0 draw_calls=719 static_mb=456 vram_mb=776 ram_mb=1679
+ 171.9 > dev travel zone beefcake
+ 177.7   dev: Travel: The Gainlands
+ 178.2 > wait 24
+ 202.3 > skip_dialogue
+ 202.3   skip_dialogue: 0 taps
+ 202.3 > calm
+ 202.3 > wait 3
+ 205.3 > loadtime gainlands
+ 205.3   loadtime gainlands: load_timing: gainlands_zone 4230 ms (slowest step: zone: builder 1335 ms)
+ 205.3 > frames 5 gainlands
+ 210.4   frames label=gainlands walk=no seconds=5.0 frames=300 avg_ms=16.69 avg_fps=59.9 p99_ms=18.25 low1_fps=54.8 worst_ms=21/19/18/18/18 over33=0 over50=0 over100=0 draw_calls=840 static_mb=470 vram_mb=891 ram_mb=1149
+ 210.5 > dev travel zone necrocrat
+ 216.7   dev: Travel: The D.N.A.
+ 217.3 > wait 24
+ 241.3 > skip_dialogue
+ 241.3   skip_dialogue: 0 taps
+ 241.3 > calm
+ 241.3 > wait 3
+ 244.3 > loadtime dna
+ 244.3   loadtime dna: load_timing: dna_zone 4587 ms (slowest step: zone: builder 1686 ms)
+ 244.3 > frames 5 dna
+ 249.5   frames label=dna walk=no seconds=5.0 frames=298 avg_ms=16.81 avg_fps=59.5 p99_ms=17.64 low1_fps=56.7 worst_ms=22/18/18/18/18 over33=0 over50=0 over100=0 draw_calls=889 static_mb=472 vram_mb=838 ram_mb=883
+ 249.5 > dev travel zone refusemancer
+ 256.2   dev: Travel: The Verdant Dump
+ 256.7 > wait 24
+ 280.7 > skip_dialogue
+ 280.7   skip_dialogue: 0 taps
+ 280.7 > calm
+ 280.7 > wait 3
+ 283.7 > loadtime dump
+ 283.7   loadtime dump: load_timing: heap_zone 5111 ms (slowest step: zone: builder 1546 ms)
+ 283.8 > frames 5 dump
+ 288.9   frames label=dump walk=no seconds=5.0 frames=290 avg_ms=17.29 avg_fps=57.8 p99_ms=19.87 low1_fps=50.3 worst_ms=25/24/20/20/19 over33=0 over50=0 over100=0 draw_calls=1028 static_mb=483 vram_mb=909 ram_mb=867
+ 288.9 > dev travel capital
+ 297.0   dev: Travel: The Capital (inside the gate)
+ 297.5 > wait 30
+ 327.6 > skip_dialogue
+ 328.1   skip_dialogue: 1 taps
+ 328.1 > calm
+ 328.1 > wait 3
+ 331.1 > loadtime capital
+ 331.1   loadtime capital: load_timing: capital_zone 6608 ms (slowest step: zone: builder 3073 ms)
+ 331.1 > frames 6 capital
+ 337.3   frames label=capital walk=no seconds=6.0 frames=335 avg_ms=17.92 avg_fps=55.8 p99_ms=22.24 low1_fps=45.0 worst_ms=25/24/23/22/21 over33=0 over50=0 over100=0 draw_calls=779 static_mb=534 vram_mb=1016 ram_mb=769
+ 337.3 > frames 12 capital_walk walk
+ 349.5   frames label=capital_walk walk=yes seconds=12.0 frames=673 avg_ms=17.85 avg_fps=56.0 p99_ms=20.88 low1_fps=47.9 worst_ms=25/25/22/22/22 over33=0 over50=0 over100=0 draw_calls=791 static_mb=534 vram_mb=1022 ram_mb=761
+ 349.5 > dev travel town
+ 355.5   dev: Travel: Crosspath
+ 356.0 > wait 24
+ 380.0 > skip_dialogue 20
+ 380.0   skip_dialogue: 0 taps
+ 380.0 > calm
+ 380.0 > wait 3
+ 383.0 > loadtime crosspath_again
+ 383.0   loadtime crosspath_again: load_timing: town 5831 ms (slowest step: look rig: scenery 1102 ms)
+ 383.0 > frames 5 crosspath_again
+ 388.2   frames label=crosspath_again walk=no seconds=5.0 frames=273 avg_ms=18.38 avg_fps=54.4 p99_ms=19.28 low1_fps=51.9 worst_ms=24/19/19/19/19 over33=0 over50=0 over100=0 draw_calls=907 static_mb=542 vram_mb=1112 ram_mb=778
+ 388.2 > dev encounter gourmand
+ 391.4   dev: Battle: Chef Fennel Gravois
+ 391.9 > wait 9
+ 400.9 > skip_dialogue 4
+ 400.9   skip_dialogue: 0 taps
+ 400.9 > button Got it
+ 401.0   button Got it: NOT FOUND
+ 401.0 > wait 2
+ 402.9 > loadtime battle_enter
+ 402.9   loadtime battle_enter: load_timing: battle 1016 ms (slowest step: frame 2 417 ms)
+ 402.9 > frames 6 battle
+ 409.1   frames label=battle walk=no seconds=6.0 frames=1486 avg_ms=4.04 avg_fps=247.6 p99_ms=4.77 low1_fps=209.6 worst_ms=11/5/5/5/5 over33=0 over50=0 over100=0 draw_calls=188 static_mb=505 vram_mb=832 ram_mb=758
+ 409.1 > pilot 40
+ 449.3   pilot: 13 decisions, battle still running
+ 449.3 > frames 6 battle_mid
+ 455.4   frames label=battle_mid walk=no seconds=6.0 frames=1241 avg_ms=4.84 avg_fps=206.7 p99_ms=6.13 low1_fps=163.1 worst_ms=12/8/7/7/7 over33=0 over50=0 over100=0 draw_calls=450 static_mb=513 vram_mb=867 ram_mb=721
+ 455.4 > dev win
+ 455.4   dev: Battle: win now
+ 455.8 > wait 8
+ 463.8 > skip_dialogue 6
+ 463.9   skip_dialogue: 0 taps
+ 463.9 > button Continue
+ 463.9   button Continue: NOT FOUND
+ 463.9 > wait 4
+ 467.8 > loadtime battle_leave
+ 467.8   loadtime battle_leave: load_timing: battle 1016 ms (slowest step: frame 2 417 ms)
+ 467.8 > dev travel dungeon D-HOG
+ 471.3   dev: Travel: D-HOG
+ 471.8 > wait 12
+ 483.8 > skip_dialogue 6
+ 483.8   skip_dialogue: 0 taps
+ 483.8 > wait 2
+ 485.8 > loadtime dungeon_enter
+ 485.8   loadtime dungeon_enter: load_timing: dungeon_map 1741 ms (slowest step: fade in 684 ms)
+ 485.8 > frames 6 dungeon_map
+ 491.9   frames label=dungeon_map walk=no seconds=6.0 frames=1904 avg_ms=3.15 avg_fps=317.2 p99_ms=4.04 low1_fps=247.4 worst_ms=8/5/4/4/4 over33=0 over50=0 over100=0 draw_calls=111 static_mb=501 vram_mb=528 ram_mb=553
+ 492.0 > dev travel town
+ 497.9   dev: Travel: Crosspath
+ 498.5 > wait 24
+ 522.5 > skip_dialogue 20
+ 522.5   skip_dialogue: 0 taps
+ 522.5 > wait 2
+ 524.5 > loadtime dungeon_leave
+ 524.5   loadtime dungeon_leave: load_timing: town 5679 ms (slowest step: look rig: scenery 1096 ms)
+ 524.5 > perf
+ 524.6   perf process_working_set 630,416 K
+ 524.6   perf static_mb 551 peak_static_mb 569 video_mb 1154 fps 54 frame_ms 18.8 objects 13059 nodes 1861
+ 524.6 play: done

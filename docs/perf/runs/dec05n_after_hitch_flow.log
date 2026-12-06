@@ -1,0 +1,90 @@
+   1.5 > wait 4
+   5.6 > uncap
+   5.6 > dev newgame
+   5.7   dev: New game started (no slot touched, saving off)
+   8.9 > wait 12
+  20.9 > skip_dialogue
+  29.3   skip_dialogue: 15 taps
+  29.3 > dev level 16
+  29.3   dev: Level 16 (silent)
+  29.8 > dev flag trial_cleared
+  29.8   dev: flag trial_cleared = true
+  30.3 > dev flag elder_greeted
+  30.3   dev: flag elder_greeted = true
+  30.8 > dev flag maren_met
+  30.8   dev: flag maren_met = true
+  31.3 > dev gate gourmand
+  31.3   dev: The Endless Buffet gatekeeper: beaten
+  31.8 > dev travel town
+  39.2   dev: Travel: Crosspath
+  39.7 > wait 26
+  65.7 > skip_dialogue 80
+  66.8   skip_dialogue: 1 taps
+  66.8 > button Continue
+  66.8   button Continue: clicked
+  66.8 > wait 1
+  67.8 > skip_dialogue
+  67.8   skip_dialogue: 0 taps
+  67.8 > calm
+  67.8 > wait 4
+  71.8 > log first open
+  71.8 > hitch M 2
+  73.9   hitch M: worst frame 267 ms in 2.0 s
+  73.9 > key Escape
+  74.0 > wait 1
+  75.0 > hitch J 2
+  77.0   hitch J: worst frame 116 ms in 2.0 s
+  77.1 > key Escape
+  77.1 > wait 1
+  78.1 > hitch C 2
+  80.2   hitch C: worst frame 87 ms in 2.0 s
+  80.3 > key Escape
+  80.3 > wait 1
+  81.3 > hitch B 3
+  84.4   hitch B: worst frame 171 ms in 3.0 s
+  84.4 > key Escape
+  84.5 > wait 1
+  85.5 > hitch Escape 2
+  87.6   hitch Escape: worst frame 83 ms in 2.0 s
+  87.6 > key Escape
+  87.7 > wait 1
+  88.6 > log second open
+  88.7 > hitch M 2
+  90.7   hitch M: worst frame 96 ms in 2.0 s
+  90.7 > key Escape
+  90.8 > wait 1
+  91.8 > hitch J 2
+  93.9   hitch J: worst frame 81 ms in 2.0 s
+  93.9 > key Escape
+  94.0 > wait 1
+  95.0 > hitch C 2
+  97.0   hitch C: worst frame 89 ms in 2.0 s
+  97.1 > key Escape
+  97.1 > wait 1
+  98.1 > hitch B 3
+ 101.2   hitch B: worst frame 152 ms in 3.0 s
+ 101.2 > key Escape
+ 101.3 > wait 1
+ 102.3 > hitch Escape 2
+ 104.4   hitch Escape: worst frame 75 ms in 2.0 s
+ 104.4 > key Escape
+ 104.4 > wait 1
+ 105.4 > hitch F8 2
+ 107.5   hitch F8: worst frame 91 ms in 2.0 s
+ 107.5 > key Escape
+ 107.6 > wait 1
+ 108.6 > dev encounter gourmand
+ 111.9   dev: Battle: Chef Fennel Gravois
+ 112.4 > wait 9
+ 121.4 > skip_dialogue 4
+ 121.4   skip_dialogue: 0 taps
+ 121.4 > button Got it
+ 121.4   button Got it: NOT FOUND
+ 121.4 > wait 2
+ 123.4 > frames 3 battle_start
+ 126.5   frames label=battle_start walk=no seconds=3.0 frames=725 avg_ms=4.14 avg_fps=241.6 p99_ms=4.95 low1_fps=202.2 worst_ms=9/6/5/5/5 over33=0 over50=0 over100=0 draw_calls=196 static_mb=335 vram_mb=779 ram_mb=1854
+ 126.5 > pilot 45
+ 171.6   pilot: 28 decisions, battle still running
+ 171.6 > frames 4 battle_after_45s
+ 175.8   frames label=battle_after_45s walk=no seconds=4.0 frames=691 avg_ms=5.79 avg_fps=172.6 p99_ms=8.15 low1_fps=122.7 worst_ms=22/15/10/9/9 over33=0 over50=0 over100=0 draw_calls=585 static_mb=348 vram_mb=831 ram_mb=1857
+ 175.8 play: done

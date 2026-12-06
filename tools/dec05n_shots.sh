@@ -27,3 +27,6 @@ shot $BATTLE b_battle_octavia_full_art_sleeve --sleeve=shuffle_house_full --no_i
 shot $BATTLE b_battle_pathology_shimmer --sleeve=pathology --no_intro=true --fast=true --energy=1 "--traps=0:R-14;1:R-14" --wait=9
 shot $BATTLE b_battle_blast_doors --lab_fight=15 --no_intro=true --fast=true --energy=1 --wait=10
 shot $BATTLE b_battle_safety_bar "--enemy=Squat Rack Sentinel" --no_intro=true --fast=true --energy=1 --wait=10
+# Part D4: "why can't I play this?" over a hand card (turn 1, before any Infrastructure: the units cost too much)
+shot $BATTLE d4_why_not_hover_spell --no_intro=true --keep=true --no_tutorial=true --hover=hand:0 --wait=7
+shot $BATTLE d4_why_not_hover_unit --no_intro=true --keep=true --no_tutorial=true --hover=hand:2 --wait=7
