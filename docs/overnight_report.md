@@ -1,3 +1,169 @@
+# Dec 5 night - Batch 23 in the game, your Dec 5 answers, faster loading, and beta readiness (Report a Bug, the story and quest check, the first hour per Path, battle comforts, save backups)
+
+Brief: `docs/prompts/fable_dec05_night.md` (tag `pre-dec05-night`). Shots: `docs/overnight_shots/dec05n/`. Questions logged: `docs/overnight_inbox.md`, "Dec 5 night" (30 items; the decisions are at the end of this section).
+Start: the working tree held only the brief and your answers (committed with Part A); tagged `pre-dec05-night`. No Godot of yours was open at any point I looked.
+**This run started on Fable 5.2 and was finished on Opus 5.5** (the model was switched mid-run; the work carried on from where it stood).
+Your save folder was hashed before and after every test run, shot, probe, smoke, bot and measurement: `8eb69edc45b9` every time. Nothing of yours was touched.
+
+**In one paragraph.** Everything in the brief is done; the checks are green and **1.0.0 is exported again** (833.7 MB). **Batch 23 is in the game** (16 sleeves, three tokens, the Gainlands loading screen with four-legged hamsters, the two boot icons). **Report a Bug** (F8, the pause menu, the title screen) writes one zip to `Documents\The Wayward Path\Bug Reports\` and shows where it is. **Every save slot keeps three backups**, with "Restore from backup" on the Load screen and a damaged save falling back to its newest good backup. **Loading:** the loading screen now appears at once and the next scene loads on threads behind it; the build is the same size because there was nothing safe left to cut. **The story and quest check** found no typos and no old names in anything a player reads. **The first-hour runs** found one real wayfinding fault, fixed: three Paths in four were pointed at the Gainlands. **In battle:** hovering a card you can't play says why, the optional auto-end turn counts down with a Cancel, and six first-time hints are new. Nothing was uploaded.
+
+| Part | Done | Where to look |
+|---|---|---|
+| A Your Dec 5 answers | yes, all five, and the release notes | `tests/test_dec05n_part_a.gd`; "Part A" below |
+| B Batch 23 (22 pictures) | yes, all 22 | `b_*` shots; `tests/test_batch23_import.gd` (8) |
+| C Smoother, faster loading, smaller | done; loading gains are modest, size unchanged (nothing safe to cut) | `docs/perf/dec05n.md`; `tests/test_dec05n_loading.gd` (5) |
+| D1 Report a Bug | yes | `d1_*` shots; `tests/test_dec05n_bug_report.gd` (12) |
+| D2 The story and quest check | yes: 0 typos, 0 old names in player text | `docs/design/story_quest_check_dec05n.md`; `tests/core/quests/test_dec05n_quest_check.gd` (4) |
+| D3 The first hour per Path | yes (12 minutes of strict bot per Path); one fix | `docs/design/first_hour_dec05n.md`; `tests/core/quests/test_dec05n_first_zone_arrow.gd` (3) |
+| D4 Battle comforts | yes | `d4_*` shots; `tests/test_dec05n_battle_comforts.gd` (12) |
+| D5 Save backups | yes | `d5_*` shots; `tests/core/data/test_dec05n_save_backups.gd` (15) |
+| E Checks, build, report | yes, export included: suite green after three stale icon counts were updated, story bots 120/120 each, soak 0 issues | "Checks and build" below |
+
+### Part A. Your answers to "Dec 5"
+
+1. **Traps:** not touched.
+2. **The AI and your face-down traps:** left as it is.
+3. **Farm-to-Table Chef:** "Exhaust, eat garbage: create an Ingredient." It behaves as an eat (1 energy and a Garbage, free with a Raccoon, counts for "whenever you eat garbage"): the card audit plays it in both seats, with and without a Garbage. I wrote "eat garbage" like Gym Rat rather than "eat a Garbage" (every eat card and the Glossary spell it that way, and the card's tooltip finds it under that spelling: inbox 1). The sheet cell is below.
+4. **`town_interact_smoke` and `e2e_demo` are retired:** their scripts, scenes and runners are deleted (git keeps them) and the read-me and tool comments no longer name them; `gamepad_smoke` stays and passes.
+5. **Gary:** stays strictly static.
+
+The release notes (`docs/release/RELEASE_NOTES_v1.0.0.md`) now carry the trap pass, the two trap boots, Unstable Rift, the two eat cards, the hover fix and the wheels, plus tonight's bug report, backups and Batch 23.
+
+### Part B. Batch 23
+
+All 22 approved pictures were copied to their Approved folders on the Drive (the old loading screen went to `Superseded/Batch 23 replaced/`), converted and sized by the importers, and checked: the sleeves fill their whole canvas, the three tokens and the loading screen are opaque (they came with a slightly see-through one-pixel border, made opaque in the game's copies), and the two icons have real transparency at every size from 256 down to 24 px.
+
+- **Sleeves** (`b_picker_all_unlocked_*`, `b_picker_full_art_chosen_*`, `b_station_pathology_sleeve_*`): the nine medallion sleeves and seven Full Art sleeves replace their stand-ins in the picker, on the draw pile, on deck tiles and Sleeve buttons. The Path-ology sleeve keeps its moving shimmer (`b_battle_pathology_shimmer.jpg`). Before: `b_before_sleeves_stand_ins.jpg`.
+- **Tokens** (`b_tokens_*`, `b_battle_blast_doors.jpg`): the Blast Door, the Safety Bar and the Gym Golem wear their paintings in every rule that makes them, with thumbnails.
+- **The loading screen** (`b_loading_gainlands_*`): the redone painting, hamsters with four legs; the dark band under the tip is kept.
+- **The two boots** (`b_boot_icons_*`, `b_character_boots_*`): the Tripwire Treads and the Snapback Sneakers show their own icons wherever equipment icons are drawn (vendor, rewards, Character page, Collection Book, draft picks all ask the same function).
+- The list marks all 22 "In Game"; the two stand-in builders are deleted (running them again would only overwrite painted art).
+
+### Part C. Smoother, faster loading, smaller
+
+The whole account, with every number: **`docs/perf/dec05n.md`**. Measured in the exported content at 1920x1080, Medium and Low-end, before and after.
+
+| Load (ms, request to reveal; Medium) | Before | After (later sessions) |
+|---|---:|---:|
+| The title | 994 | 820 |
+| A new game (the forest) | 3,910 | 3,807 |
+| Crosspath, first visit | 7,736 | 7,337 |
+| The Endless Buffet | 4,521 | 4,563 |
+| The Gainlands | 4,230 | 3,942 |
+| The D.N.A. | 4,587 | 4,414 |
+| The Verdant Dump | 5,111 | 4,836 |
+| The Capital | 6,608 | 6,366 |
+| Crosspath again | 5,831 | 5,915 |
+| Into a battle | 1,016 | 978 |
+| Into a dungeon / back out | 1,741 / 5,679 | 1,417 / 5,754 |
+
+| Frame rate (Medium, avg / 1 % low fps) | Before | After |
+|---|---|---|
+| Crosspath (standing / walking) | 68 / 64; 65 / 55 | 68 / 52; 66 / 51 |
+| The Shuffle House's corner (walking) | 66 / 57 | 67 / 48 |
+| The Buffet (walking) | 55 / 44 | 56 / 49 |
+| The Capital (walking) | 56 / 48 | 56 / 47 |
+| A battle (start / after 40 s) | 248 / 210; 207 / 163 | 247 / 212; 209 / 179 |
+| A dungeon map | 317 / 247 | 316 / 255 |
+
+Low-end, before and after, and memory: in the report. Frame times moved within this laptop's run-to-run noise (5 to 10 %); Godot's memory
+and video memory are unchanged. **Size:** the zip is 833.7 MB (832.6 MB before; Batch 23's paintings), unpacked 990 MB. The very first launch
+on a fresh PC is slower (the shader compile: Crosspath 12.2 s, the Dump 11.1 s, the Capital 10.9 s the first time).
+
+**What changed:** the loading screen fades in at once over the old picture (it waited for a 0.2 to 0.3 s colour fade); the next scene's files load on threads from the start of the change, so the loading screen keeps turning; the exported game keeps the zone results it had to build live, per build; each area's painted map is read on a thread while the area loads (the map's first open went from 327 to 267 ms, the second from 135 to 96 ms). **What did not:** frame times (stutter while walking was already rare: at most one frame in 600 over 33 ms) and the size (0.7 MB of unused files in all, no source files shipped, textures already right-sized, the music untouched). **The real remaining load cost** is building each zone on the main thread (1.5 to 3 s a zone); moving that off the main thread is a rewrite I did not start two weeks before the beta (decision 2).
+
+### Part D1. Report a Bug
+
+- **Where:** F8 anywhere (as before), "Report a Bug (F8)" in the pause menu, and a new "Report a Bug" button on the title screen (`d1_title_report_a_bug_*`). The version shows on both (the pause menu's bottom line; the title's footer).
+- **What it does** (`d1_bug_report_form_*`, `d1_bug_report_saved_*`): a short optional note (and the optional 1-5 rating), then Save Report writes **one zip** to **`Documents\The Wayward Path\Bug Reports\`** named `WaywardPath-bug-report_v1.0.0_<date>_<time>.zip`, holding `note.txt` (the note, the version and build date), `report.json` (the game's state: area, quest, Path, level...), `system.txt` (Windows version, processor, memory, graphics card and driver, screen and window size, settings; no user name, no computer name), `screenshot.png` (taken before the menu or form covered the game), the logs (`game.log`, `wayward.log`, the run before, the boot stages) and `save/` (the current save slot and its newest backup, and the settings). The user's home folder is cut out of every path in the texts.
+- **Then** it shows the file's full path and lights an "Open folder" button. **Nothing is sent over the internet**; the code has no network calls, no node and no per-frame work until F8 is pressed.
+- The export now writes a build stamp (date, version, commit) that the report reads.
+- Told to testers in the release notes, the itch page text (a "Found a bug?" paragraph and the controls row), the player read-me, the playtest read-me and known issues. `node tools/feedback_row.js <zip or folder of zips>` unpacks and logs reports for triage.
+
+### Part D2. The story and quest check
+
+The whole account: **`docs/design/story_quest_check_dec05n.md`**. 27,061 player-facing strings searched (every dialogue line, card, item, piece of equipment, feat, tip, glossary entry and UI sentence) and the 56 quests read in full. **No typo, no old name in anything a player reads, no quest without a marker, an ending or a reward.** Two stale entries in the canon quick reference were corrected (it still called the kingdom Patchwork and banned "Grand Clashatorium"). **No line of the game was changed by this check**, so there is nothing to revert. "Patchwork" survives only as an ordinary word (the Dump's "Patchwork Fields" sign, the Patchwork Body token): decision 4.
+
+### Part D3. The first hour, one run per Path
+
+The whole account: **`docs/design/first_hour_dec05n.md`**. The strict bot (real walking and fights, no shortcuts) played each Path for 12 minutes, which covers about a new player's first hour.
+
+| | Beefcake | Gourmand | Necrocrat | Refusemancer |
+|---|---|---|---|---|
+| The forest and the cave (bot minutes) | 1.5, L3 | 1.7, L3 | 1.7, L3 | 1.9, L3 |
+| Crosspath's errands done | 3.0, L5, 609 gold | 2.7, L5, 584 gold | 2.6, L5, 584 gold | 2.8, L5, 584 gold |
+| First gatekeeper | won first try | won first try | won first try | won first try |
+| Then | the House of Gains freed at 6.0 min (L8, 1,314 gold, 7 gear) | side dungeon S-GOUR: third fight lost twice at L5-6 | side dungeon S-NECRO: lost twice at L5 | side dungeon S-REF: third fight lost once at L6 |
+| Fights won / lost | 11 / 1 | 10 / 2 | 9 / 2 | 10 / 1 |
+| Pointed the wrong way | no | yes (fixed) | yes (fixed) | yes (fixed) |
+
+**Fixed:** "Free the Four Zones" pointed every new player at the Gainlands; Gourmand, Necrocrat and Refusemancer players were sent down their own road by Maren and the HUD and up the Gainlands road by the arrow. It now points at your own Path's zone first. **Proposals (no numbers changed):** the side dungeons a non-Beefcake hero can walk into right after the gatekeeper beat a level 5-6 deck on their third fight (decision 3). The HP left after each fight was not recorded by the bot (it is now).
+
+### Part D4. Battle comforts
+
+- **"Why can't I play this?"** (`d4_why_not_hover_unit.jpg`, `d4_why_not_hover_spell.jpg`): hovering a hand card you can't play shows the reason just above the raised card - not enough energy (with the numbers), the missing Path's colour by name, one Infrastructure a turn, not your turn or not your main phase, your trap row full, a fight rule (no units, a banned type, a play limit, Perfect Order), an extra cost you can't pay, or no legal target. The reasons come from the rules engine's own checks, so they are never a guess; a click says the same. ("Hand full" never stops a play in this game; Just Arrived is already in a unit's hover box: inbox 24.)
+- **Auto-end turn** (Settings > Battle, off by default; it existed since Oct 18): it now shows "Nothing left to play - ending your turn in 3" above the End Turn button, counting down, with Cancel; Cancel keeps the turn open until the next one. It only ends the turn if there is still nothing to do when the count runs out.
+- **First-time hints, once each:** Exhaust, eat garbage, Plate, Reinstate and the "how many?" picker (the first time a card of yours uses them), and sleeves (the first time the sleeve picker opens), beside the existing ones for traps, Tools, tokens and the rest. Settings' existing "Tutorial tips" switch turns them all off.
+- No change to pacing or the board layout.
+
+### Part D5. Save backups
+
+- **Three backups per save slot** (`slot_2.json.bak`, `.bak2`, `.bak3` beside it), made on each save, the oldest dropped. The autosave, written every few moments, keeps its newest backup as the save before and its older two at least ten minutes apart, so it can go back about ten and twenty minutes (inbox 14).
+- **"Restore from backup"** on the Load Game screen for a slot that has backups (`d5_load_screen_restore_button_*`): a list with each backup's date, time, play time, level, place and gold (`d5_backups_list_*`) and a confirm (`d5_restore_confirm_*`). The save it replaces becomes the newest backup, so a restore can be undone.
+- **A save that fails to load loads its newest good backup instead**, and says so (a line on the slot beforehand, a notice after loading).
+- Tests use test folders only; the save guard's check of your real files is part of them.
+
+### Checks and build
+
+Everything below was run tonight, one Godot at a time; your saves hashed the same (`8eb69edc45b9`) before and after each. Log: `_logs/dec05n/checks.txt`.
+
+| Check | Result |
+|---|---|
+| The whole test suite | **4,375 of 4,380 passed, 3 failing, 2 pending** in the full run. The three failures were tests that count the named equipment icons, made stale by tonight's two boot icons (14 named pieces now, not 12); their expectations were updated and **the two files re-run and pass (21 of 21)**. The whole suite was not run a second time |
+| The card audit | 371 cards and tokens, 0 failing; 76 interactions, 0 failing; 19 items, 0 failing |
+| The equipment audit | 94 pieces and stacks, 0 failing |
+| The encounter rules audit | 182 rules (170 probed), 0 failing |
+| The draft smoke | OK, 595 checks |
+| The eight walk smokes | all OK (reach: 38 targets) |
+| `gamepad_smoke` | OK |
+| The probes: feet, bunting (36), markers (776), building overlap (45), NPC visibility (158), fade, quest hand-in (33), signs on walkways, arrow signs, Rip stations, hover (0 problems at three window sizes) | all pass |
+| The four story bots, new game to the postgame | **120 of 120 steps on each of the four Paths** |
+| The 25-minute soak with the save guard | 1,896 steps, **0 issues** |
+| The export | **`builds/TheWaywardPath-v1.0.0-windows.zip`, 833.7 MB (833,700,964 bytes), exported 04:23 Dec 6** (build stamp 2026-12-06 04:14, commit d531ba76) |
+| The exported smoke | PASSED (1.0.0), including the bug report as one zip with its note |
+| The three exported play checks (A, B, C) | all done, 0 script errors |
+| A test bug report from the exported build | one zip in the test folder with `note.txt` (version 1.0.0, built 2026-12-06 04:14), `report.json`, `system.txt` (Windows, Ryzen 5 4500U, Radeon, 1920x1080, the settings), `screenshot.png` (1600x900), the logs and the settings; **no mention of the home folder anywhere in it**. (Its save folder held only the settings: exported tool runs never save; in play the autosave goes in too.) |
+
+### The Google Sheet cell to update
+
+Row numbers are those of `data/source/card_list.csv` (row 1 is the header); F is "Card Text/Effect". **One cell** (the 40 trap-pass cells of Dec 5 are still to copy too, as you noted):
+
+| Card | Row | Cell | New value |
+|---|---:|---|---|
+| Farm-to-Table Chef (`GR-01`) | 163 | F163 (Card Text/Effect) | Exhaust, eat garbage: create an Ingredient. |
+
+### What is left before the beta
+
+- **The Google Sheet**: the one cell above and the 40 from Dec 5.
+- **Playing it**: the new hints, the hover reasons and the bug report in your own hands; a person at the keys for the first hour (the bot cannot judge pacing or confusion).
+- **The side dungeons' third fights** for a fresh deck (decision 3).
+- **Loading**: the remaining cost is zone building on the main thread (decision 2).
+- **The itch.io page and the upload**: yours. Nothing was uploaded.
+
+### New and changed lines
+
+No story line was rewritten. The new hints, the bug report form, the backup screen and Farm-to-Table Chef's text are listed in `docs/dialogue/dec05n_lines.csv` (17 rows, ids in `_ids.txt`).
+
+### Decisions needed (5, each with my recommendation)
+
+1. **"eat garbage" or "eat a Garbage"** on Gym Rat and Farm-to-Table Chef? *Recommend: keep "eat garbage", the spelling of every other eat card and the Glossary; say the word and both get the article.*
+2. **Move zone building off the main thread?** It is the only big loading cost left (1.5 to 3 s per zone, up to 6.8 s for the Capital on a first visit). *Recommend: after the beta: it touches every zone's build and every walk smoke; tonight's changes already keep the loading screen alive while it happens.*
+3. **The side dungeons right after a gatekeeper** (the Raw Deal, the Waiting Room, the landfill) beat a level 5-6 deck on their third fight in the bot runs. *Recommend: show the side dungeon's level on its door like the main dungeons' doors do (a hint, no number change); re-measure tomorrow with the arrow fix, which now sends new players to their main line first.*
+4. **"Patchwork" as an ordinary word:** the Dump's "THE PATCHWORK FIELDS" sign and the Patchwork Body token (N-04). *Recommend: keep both; neither names the kingdom.*
+5. **The autosave's backups:** ten minutes apart (now) or one per save like the manual slots? *Recommend: ten minutes apart; three backups of one minute's play protect nothing.*
+
+---
+
 # Dec 5 - traps tuned up and two trap boots, Unstable Rift, the hover bugs, the Gainlands' wheels and Gary, Batch 23 completed
 
 Brief: `docs/prompts/fable_dec05_day.md` (tag `pre-dec05`). Shots: `docs/overnight_shots/dec05/`. Questions logged: `docs/overnight_inbox.md`, "Dec 5" (27 items; the ones that need you are at the end of this section).

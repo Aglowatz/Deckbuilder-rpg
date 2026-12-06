@@ -1,0 +1,17 @@
+# Dec 5 night (Part E2): a bug report from the exported build - a new game, F8, a note, Save Report. The zip lands in
+# user://test_saves/bug_reports/ (the exported play runs are under the save guard), where the check opens it.
+wait 4
+dev newgame
+wait 12
+skip_dialogue
+wait 2
+key F8
+wait 2
+shot e2_bug_report_form
+node Notes
+wait 1
+button Save Report
+wait 3
+shot e2_bug_report_saved
+key Escape
+wait 2

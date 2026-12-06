@@ -9,7 +9,7 @@ the itch.io page, and the upload. Nothing has been uploaded anywhere.
 
 | Check | Result on Dec 5-6 night |
 |---|---|
-| The whole test suite | GUT_ROW |
+| The whole test suite | 4,375 of 4,380 in the full run; the 3 failures were icon counts made stale by the boots' new icons, updated and re-run green; 2 pending |
 | The card audit: every card and token against its text, both seats; interactions; items | 371 cards and tokens, 0 failing; 76 interactions, 0 failing; 19 items, 0 failing (Farm-to-Table Chef's eat included) |
 | The equipment audit | 94 pieces and stacks, 0 failing |
 | The encounter rules audit | 182 rules (170 probed), 0 failing |
@@ -17,9 +17,9 @@ the itch.io page, and the upload. Nothing has been uploaded anywhere.
 | The eight walk smokes | all OK (reach: 38 targets) |
 | `gamepad_smoke` (the two older smokes are retired, your Dec 5 answer) | OK |
 | The probes: feet, bunting (36), markers (776), building overlap (45), NPC visibility (158), fade, quest hand-in (33), signs, arrow signs, Rip stations, hover (0 problems at three sizes) | all pass |
-| The four story bots, new game to the postgame | STORY_ROW |
-| A 25-minute random-play soak with the save guard on | SOAK_ROW |
-| The export, the exported smoke, the three exported play checks, a test bug report from the exported build | EXPORT_ROW |
+| The four story bots, new game to the postgame | 120 of 120 steps on each of the four Paths |
+| A 25-minute random-play soak with the save guard on | 1,896 steps, no crash, stall or issue |
+| The export, the exported smoke, the three exported play checks, a test bug report from the exported build | 833.7 MB zip, exported Dec 6 04:23; smoke PASSED; play checks A, B, C 0 script errors; the exported bug report zip opened and checked |
 | Performance and loading, before and after, in the exported content | `docs/perf/dec05n.md` |
 | Your own saves | never touched: hashed before and after every run |
 

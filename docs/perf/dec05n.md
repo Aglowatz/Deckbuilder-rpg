@@ -101,8 +101,8 @@ risk to every walk smoke; it is listed for after the beta.
 
 | | Before (Dec 5 15:34) | After |
 |---|---:|---:|
-| The zip | 832.6 MB | (see the night's export in the report) |
-| Unpacked (`builds/_export`) | 989 MB (pack 926.8 MB, exe 109 MB) | (same) |
+| The zip | 832.6 MB | 833.7 MB (Batch 23's paintings) |
+| Unpacked (`builds/_export`) | 989 MB (pack 926.8 MB, exe 109 MB) | 990 MB (pack 927.9 MB) |
 | Pack contents | 15,492 entries, 882 MB | 16,413 entries in the test pack (it carries the bots too) |
 
 What is in the pack (`node tools/pck_list.js <pck>`, `python tools/pck_by_source.py <listing>`): music 304 MB (126 tracks, kept at your
