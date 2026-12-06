@@ -5,6 +5,7 @@ extends RefCounted
 ## looks at every card on the page:
 ## - a card under the pointer is grown, whole inside the window and inside the list that clips it (not cut off at an edge);
 ## - a card the pointer has left is exactly its own size again, at its own place and depth ("stuck" otherwise).
+## Dec 6 (Part A): also every card game's results message - no card grows over it, and Leave takes the click.
 ## One line per screen and "problems=N" at the end. Shots of a grown edge card go to docs/overnight_shots/dec05/.
 ## The pointer is the game's test pointer plus real mouse-motion events pushed into the window, so the owner's own mouse is left alone.
 ##   bash tools/run_hover_probe.sh
@@ -33,6 +34,7 @@ func run(tree: SceneTree) -> int:
 	await _draft_deck()
 	await _reward_box()
 	await _refuse_piles()
+	await _results_panels()
 	for note: String in _notes:
 		print("hover_probe: %s %s" % [_tag, note])
 	print("hover_probe: %s problems=%d" % [_tag, _problems])
@@ -293,4 +295,135 @@ func _refuse_piles() -> void:
 			_problem("refuse_piles", "the top card stays enlarged after the pointer stepped off it slowly (%s, at rest %s)" % [card.get_global_rect(), base])
 	await _probe("refuse_piles", holder)
 	holder.queue_free()
+	await _frames(4)
+
+
+# ---- Dec 6 (Part A): results messages --------------------------------------------------------------------------------------------
+
+const OUT_DEC06: String = "res://docs/overnight_shots/dec06/"
+
+
+## A drawn pointer for a shot (the test pointer is not a real cursor, so a shot would not show where it is).
+func _draw_pointer(at: Vector2) -> Node:
+	var layer: CanvasLayer = CanvasLayer.new()
+	layer.layer = 120
+	var arrow: Polygon2D = Polygon2D.new()
+	arrow.polygon = PackedVector2Array([Vector2(0, 0), Vector2(0, 30), Vector2(8, 23), Vector2(14, 36), Vector2(19, 34), Vector2(13, 21), Vector2(23, 21)])
+	arrow.color = Color.WHITE
+	arrow.position = at
+	var edge: Line2D = Line2D.new()
+	edge.points = arrow.polygon
+	edge.closed = true
+	edge.width = 2.0
+	edge.default_color = Color.BLACK
+	arrow.add_child(edge)
+	layer.add_child(arrow)
+	_root.add_child(layer)
+	return layer
+
+
+## The owner's Reps case and every other card game: with the results up and the pointer on a card of the table, no card grows,
+## the engine's own picking finds "Leave" under a pointer on Leave, and a real click on it closes the game.
+func _results_panels() -> void:
+	var games: Array = [["reps", RepsCardScreen, "beefcake"], ["order", OrderCardScreen, "gourmand"], ["sort", SortCardScreen, "refusemancer"], ["file", FileCardScreen, "necrocrat"], ["quiz", CardQuizScreen, "beefcake"]]
+	for entry: Array in games:
+		var what: String = "results_%s" % str(entry[0])
+		Session.zone_run = ZoneRun.enter(str(entry[2]), Session.profile, Session.deck)
+		var screen: CardGameScreen = (entry[1] as GDScript).new() as CardGameScreen
+		screen.zone_id = str(entry[2])
+		screen.seed_value = 41
+		screen.animate = false
+		_root.add_child(screen)
+		await _frames(20)
+		screen.hide_how()
+		await _frames(6)
+		var table: Array[Control] = _cards(screen)
+		var grew_in_play: bool = false
+		var spot: Vector2 = Vector2.ZERO
+		if not table.is_empty():
+			spot = _seen_part(table[0]).get_center()
+			_move(spot)
+			await _wait(0.35)
+			grew_in_play = CardHoverZoom.is_zoomed(table[0])
+		# the pointer stays where it is while the game ends
+		if screen is RepsCardScreen:
+			await (screen as RepsCardScreen).autoplay(8)
+		else:
+			screen.finish(true, 2, "Done!", "The pointer is still on a card of the table.")
+		await _frames(6)
+		var panel: Control = screen.result_panel()
+		if panel == null:
+			_problem(what, "no results panel")
+			screen.queue_free()
+			await _frames(4)
+			continue
+		var grown: int = 0
+		var cards: Array[Control] = _cards(screen)
+		if spot != Vector2.ZERO:
+			_move(spot + Vector2(2, 2))
+			await _wait(0.35)
+		for card: Control in cards:
+			if CardHoverZoom.is_away(card):
+				grown += 1
+				_problem(what, "%s is enlarged over the results with the pointer resting on it" % card.name)
+		if str(entry[0]) == "reps":
+			var pointer: Node = _draw_pointer(spot)
+			await _frames(3)
+			_root.get_texture().get_image().save_jpg(OUT_DEC06 + "a_reps_results_pointer_on_card_%s.jpg" % _tag, 0.9)
+			pointer.queue_free()
+		for card: Control in cards:
+			var part: Rect2 = _seen_part(card)
+			if part.size.x < 12.0 or part.size.y < 12.0:
+				continue
+			_move(part.get_center())
+			await _wait(0.3)
+			if CardHoverZoom.is_away(card):
+				grown += 1
+				_problem(what, "%s grew under the results" % card.name)
+		var leave: Button = panel.find_child("LeaveButton", true, false) as Button
+		var at: Vector2 = leave.get_global_rect().get_center()
+		_move(at)
+		await _frames(4)
+		var under: Control = _root.gui_get_hovered_control()
+		if under != leave:
+			_problem(what, "the pointer on Leave is on %s instead" % (str(under.get_path()) if under != null else "nothing"))
+		var closed: Array[bool] = [false]
+		screen.closed.connect(func() -> void: closed[0] = true)
+		await _click(at)
+		await _frames(6)
+		if not closed[0] and is_instance_valid(screen) and not screen.is_queued_for_deletion():
+			_problem(what, "a click on Leave did not close the game")
+		_notes.append("%s cards=%d grew_in_play=%s enlarged_over_results=%d leave_clicked=%s" % [what, cards.size(), grew_in_play, grown, closed[0] or not is_instance_valid(screen)])
+		if is_instance_valid(screen):
+			screen.queue_free()
+		Session.zone_run = null
+		await _frames(4)
+	# the matching game: its result and buttons are part of the table
+	var match_screen: CardMatchScreen = CardMatchScreen.new()
+	_root.add_child(match_screen)
+	await _frames(20)
+	for index: int in range(match_screen.game.slot_count()):
+		match_screen.game.matched[index] = true
+	match_screen._refresh()
+	await _frames(6)
+	var turned: Array[Control] = _cards(match_screen)
+	if turned.is_empty():
+		_problem("results_match", "no turned cards")
+	else:
+		_move(_seen_part(turned[turned.size() - 1]).get_center())
+		await _wait(0.35)
+		var grew: bool = CardHoverZoom.is_zoomed(turned[turned.size() - 1])
+		match_screen._finish()
+		await _frames(6)
+		var enlarged: int = 0
+		for card: Control in _cards(match_screen):
+			_move(_seen_part(card).get_center())
+			await _wait(0.2)
+			if CardHoverZoom.is_away(card):
+				enlarged += 1
+		if enlarged > 0:
+			_problem("results_match", "%d turned cards grow over the result's buttons" % enlarged)
+		_root.get_texture().get_image().save_jpg(OUT_DEC06 + "a_match_result_pointer_on_card_%s.jpg" % _tag, 0.9)
+		_notes.append("results_match cards=%d grew_in_play=%s enlarged_over_result=%d" % [turned.size(), grew, enlarged])
+	match_screen.queue_free()
 	await _frames(4)

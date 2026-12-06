@@ -4,6 +4,21 @@ Leave instructions here for the overnight run (one per line). The run reads this
 
 Older open questions (Oct 17 overnight, the rebalance, the v0.4.0 playtest build) are in `docs/overnight/inbox_archive.md`.
 
+## Dec 6 - questions logged during the run (the safest choice was taken)
+
+Brief: `docs/prompts/fable_dec06_day.md` (tag `pre-dec06`). Report: top of `docs/overnight_report.md`. Shots: `docs/overnight_shots/dec06/`. The five "Dec 5 night" decisions were not applied.
+
+**The Reps results (Part A)**
+
+1. **The fix is one shared rule, not one per screen:** `UiCover` asks "is a full-screen layer that stops the mouse drawn over this control?" (every results panel, dialog, picker and pop-up of the game is built that way). The card zoom (both kinds), the floating card preview of the Deck Station, shops, Collection Book and pack screens, the hover tips and the battle's hover box all ask it before showing anything, and a card that is already grown when a message opens goes back at once.
+2. **The matching game's result is not a layer** (its stars and "Deal again" / "Leave" are part of the table), so there the turned cards stop growing while the result is shown (marked by hand with `UiCover.mark`). You can still read them during play.
+3. **Two old smokes fail, and failed the same way before today's changes** (checked on the untouched code): `run_battle_human_smoke.sh` ("no progress", turn 3) and `run_card_games_smoke.sh` (three "no puzzle screen opens": the zones' puzzle spots changed in November). Neither is in the check list. I left them alone: say if you want them repaired or retired like the two on Dec 5.
+
+**The floating cones (Part B)**
+
+4. **They were decoration, not a marker:** four "energy crystals" from the first Gainlands build (two five-sided cones tip to tip, pale green and see-through, bobbing and turning 1.4 m above the ground), one on each island. They marked no teleport, quest or interaction (Ripley's rip and Dmitri's throw have their own NPCs and markers), so they are removed with nothing in their place. Each also blocked a half-metre circle of the island, which is free now.
+5. **No other zone has the shape.** The new probe (`bash tools/run_debug_mesh_probe.sh`) looks at everything that draws in the forest, Crosspath, the four zones and the Capital, before and after they are freed: 13 states, 0 problems. The single cones it counts are the quest chevrons and the Gainlands' two orange traffic cones.
+
 ## Dec 5 night - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec05_night.md` (tag `pre-dec05-night`). Report: top of `docs/overnight_report.md`. Shots: `docs/overnight_shots/dec05n/`.

@@ -43,6 +43,8 @@ static func _show(target: Control, title: String, body: String, accent: Color, i
 	# get_viewport_rect); no tip then.
 	if not is_instance_valid(target) or not target.is_inside_tree():
 		return null
+	if UiCover.is_covered(target):
+		return null  # Dec 6 (Part A): a dialog or pop-up is open over it
 	var panel: PanelContainer = PanelContainer.new()
 	panel.name = "HoverTip"
 	panel.theme_type_variation = &"DarkPanel"

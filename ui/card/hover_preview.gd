@@ -34,6 +34,8 @@ func show_back_for(target: Control, card: CardData) -> void:
 
 
 func show_for(target: Control, card: CardData, extra: Array[Array] = [], back: bool = false) -> void:
+	if UiCover.is_covered(target):
+		return  # Dec 6 (Part A): a dialog or pop-up is open over the card: nothing under it reacts to the pointer
 	_shown_for = target
 	set_process(true)
 	if _card != null:
@@ -76,5 +78,5 @@ func hide_preview() -> void:
 func _process(_delta: float) -> void:
 	if not visible:
 		set_process(false)
-	elif _shown_for == null or not is_instance_valid(_shown_for) or not _shown_for.is_visible_in_tree():
-		hide_preview()
+	elif _shown_for == null or not is_instance_valid(_shown_for) or not _shown_for.is_visible_in_tree() or UiCover.is_covered(_shown_for):
+		hide_preview()  # Dec 6: also when a dialog opens over the card while its preview is up

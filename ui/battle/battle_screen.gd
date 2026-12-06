@@ -1162,6 +1162,8 @@ func _update_arrows() -> void:
 
 func _process(_delta: float) -> void:
 	_update_hurry()
+	if _hovered_view != null and is_instance_valid(_hovered_view) and mode != Mode.TARGETING and UiCover.is_covered(_hovered_view):
+		board._on_unhover(_hovered_view)  # Dec 6 (Part A): a dialog opened over the hovered card: its hover box and raise go
 	if mode == Mode.TARGETING:
 		# The line runs from the card (or your plate, for items and resources) and snaps onto a legal target under the mouse.
 		var aim: Vector2 = get_global_mouse_position()
@@ -1412,6 +1414,8 @@ func _ref_name(ref: int) -> String:
 
 
 func _on_card_hovered(view: CardView) -> void:
+	if UiCover.is_covered(view):
+		return  # Dec 6 (Part A): a dialog or pop-up is open over the board: the cards under it stay quiet
 	_hovered_view = view
 	# Fix pass Nov 7 (item 12, C7 F2): a hand card is read on the raised card itself (shown whole on hover) - no second copy in the left
 	# preview (it covered the Battle log and the item slots at 720p). A right-click still opens it there.

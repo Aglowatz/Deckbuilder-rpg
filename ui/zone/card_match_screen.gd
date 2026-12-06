@@ -302,6 +302,9 @@ func _finish() -> void:
 	var row: HBoxContainer = UIKit.hbox(16)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	_result.add_child(row)
+	# Dec 6 (Part A): the result and its buttons are part of the table here, not a layer over it. While they are up the turned
+	# cards stay their own size (a card growing under the pointer covered "Deal again" and "Leave" the way it did in Reps).
+	UiCover.mark(row)
 	var again: FancyButton = FancyButton.make("Deal again", &"PrimaryButton", Vector2(240, 60))
 	again.pressed.connect(_new_game)
 	row.add_child(again)

@@ -20,6 +20,11 @@ extends RefCounted
 ##   click left the focus behind) cannot leave it enlarged;
 ## - a hidden or removed card is put back at once;
 ## - a grown card stays inside the list that clips it (`visible_area`), not just inside the screen.
+##
+## Dec 6 (Part A): a card grew on top of the message that had opened over it (the Reps game's results: the pointer was still on
+## the card of the last rep, the grown card hid "Leave"). A grown card is drawn above everything on its screen, so it has to ask
+## first: no card grows while a message, pop-up or overlay is open over it (`UiCover`), and a card that is grown when one opens
+## goes back at once, with no tween. Both kinds of zoom (the signals and the watcher) and the focus on a controller obey it.
 
 const TARGET_HEIGHT: float = 450.0
 const MAX_FACTOR: float = 2.4
@@ -84,6 +89,8 @@ static func zoom_in(target: Control, enabled: Callable = Callable(), held: int =
 		return
 	if enabled.is_valid() and not bool(enabled.call()):
 		return
+	if UiCover.is_covered(target):
+		return  # Dec 6: something is open on top of it
 	var factor: float = factor_for(target)
 	if factor <= 1.01:
 		return
@@ -318,11 +325,11 @@ class Guard:
 		if not CardHoverZoom.is_zoomed(target):
 			if not CardHoverZoom.is_away(target):
 				set_process(false)
-			elif not target.is_visible_in_tree():
-				CardHoverZoom.snap_out(target)
+			elif not target.is_visible_in_tree() or UiCover.is_covered(target):
+				CardHoverZoom.snap_out(target)  # Dec 6: on its way back under a message that opened: there at once
 			return
-		if not target.is_visible_in_tree():
-			CardHoverZoom.snap_out(target)
+		if not target.is_visible_in_tree() or UiCover.is_covered(target):
+			CardHoverZoom.snap_out(target)  # Dec 6: also when a message has opened over it
 			return
 		if target.has_node(^"HoverZoomWatcher"):
 			return  # a watched card: its watcher decides
@@ -389,6 +396,11 @@ class Watcher:
 			var top: Control = PadFocus.top_root(get_tree())
 			if top != null and top != target and not top.is_ancestor_of(target):
 				want = false
+			elif UiCover.is_covered(target):
+				want = false  # Dec 6: a message or pop-up is open over the card
+				if active == target:
+					active = null
+				CardHoverZoom.snap_out(target)  # at once: a shrinking card would still lie over the message for a moment
 		if want and (active == null or active == target or not is_instance_valid(active) or not CardHoverZoom.is_zoomed(active)):
 			active = target
 			CardHoverZoom.zoom_in(target, enabled)
