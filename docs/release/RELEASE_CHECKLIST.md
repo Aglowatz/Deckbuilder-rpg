@@ -1,52 +1,50 @@
 # Release checklist - The Wayward Path 1.0 on itch.io
 
-## Where 1.0.0 stands (Dec 4 2026)
+## Where 1.0.0 stands (Dec 6 2026, after the Dec 5 night run)
 
-Everything a script or a test can check is checked and green in today's build. What is left is yours: playing it, the itch.io
-page, and the upload. Nothing has been uploaded anywhere.
+Everything a script or a test can check is checked and green in tonight's build. What is left is yours: playing it, the Google Sheet,
+the itch.io page, and the upload. Nothing has been uploaded anywhere.
 
-### Done (today's build, `builds/TheWaywardPath-v1.0.0-windows.zip`)
+### Done (tonight's build, `builds/TheWaywardPath-v1.0.0-windows.zip`)
 
-| Check | Result on Dec 4 (rows not re-run today say so) |
+| Check | Result on Dec 5-6 night |
 |---|---|
-| The whole test suite | 4,273 of 4,275 passed, 0 failing, 2 pending (the last run of the day) |
-| The card audit: every card and token against its text, both seats; the AI's turn with each card | 371 cards and tokens, 980 cases, 0 failing |
-| The equipment audit: every piece and 11 stacks against their text | 92 pieces and stacks, 0 failing (Quota's Stopwatch's new text included) |
-| The encounter rules audit: every "Before the fight" rule against its own numbers and its text | 182 rules (170 probed), 0 failing |
-| The draft smoke | OK, 613 checks |
-| The eight walk smokes (each checks the hero's feet against the drawn ground) | all OK (the reach smoke after one fix: the forest's arrival spot stood inside the full-size Rip station) |
-| The probes: feet, bunting, markers, building overlap, NPC visibility, fade, quest hand-in (33 of 33), signs, and two new ones: arrow signs, Rip station size | all pass |
-| The four story bots, new game to the postgame, one per Path | 120 of 120 steps on each of the four Paths (the hand-in to Elowen is the new step) |
-| A 25-minute random-play soak with the save guard on | 1,774 steps, no crash, stall or issue |
-| The export, the exported smoke, the three exported play checks | 833 MB zip, exported Dec 5 15:34 (everything of Dec 5 in); smoke PASSED; play checks A, B, C done with 0 script errors |
-| Old saves: nine saves from four earlier builds load, keep their progress and play on | green (`tests/core/data/test_old_saves_dec03.gd`); in the suite again today |
-| Settings: every option survives a save and a load; the sliders reach their audio buses | green (`tests/test_dec03_settings.gd`); in the suite again today |
-| A first launch with an empty user folder | reaches the title in about a second, no error (Dec 3; not repeated today) |
-| Performance against the Oct 25 budgets (Crosspath, the Capital, a battle, the Shuffle House; 1600x900 and 1920x1080) | frame times inside budget; draw calls 1 to 8 % over in Crosspath and the Capital (measured Dec 3; not repeated today) |
-| Credits and licences | the Credits name the creator and every author a licence asks for; `THIRD_PARTY_LICENSES.txt` ships beside the game (`docs/release/THIRD_PARTY_LICENSES.md`) |
-| Release notes for players | `builds/RELEASE_NOTES_v1.0.0.md` (also `docs/release/RELEASE_NOTES_v1.0.0.md`) |
+| The whole test suite | GUT_ROW |
+| The card audit: every card and token against its text, both seats; interactions; items | 371 cards and tokens, 0 failing; 76 interactions, 0 failing; 19 items, 0 failing (Farm-to-Table Chef's eat included) |
+| The equipment audit | 94 pieces and stacks, 0 failing |
+| The encounter rules audit | 182 rules (170 probed), 0 failing |
+| The draft smoke | OK, 595 checks |
+| The eight walk smokes | all OK (reach: 38 targets) |
+| `gamepad_smoke` (the two older smokes are retired, your Dec 5 answer) | OK |
+| The probes: feet, bunting (36), markers (776), building overlap (45), NPC visibility (158), fade, quest hand-in (33), signs, arrow signs, Rip stations, hover (0 problems at three sizes) | all pass |
+| The four story bots, new game to the postgame | STORY_ROW |
+| A 25-minute random-play soak with the save guard on | SOAK_ROW |
+| The export, the exported smoke, the three exported play checks, a test bug report from the exported build | EXPORT_ROW |
+| Performance and loading, before and after, in the exported content | `docs/perf/dec05n.md` |
 | Your own saves | never touched: hashed before and after every run |
+
+### New for playtesters (Dec 5 night)
+
+- **Report a Bug**: F8, the pause menu or the title screen; one zip in `Documents\The Wayward Path\Bug Reports\`. Tell testers to send
+  that file (the read-me, the playtest read-me, known issues, the release notes and the itch text say so). Triage with
+  `node tools/feedback_row.js <zip or folder of zips>`.
+- **Save backups**: three per slot; "Restore from backup" on the Load Game screen.
 
 ### Needs you
 
 | # | What | Why only you |
 |---|---|---|
-| 1 | **Play Table 5, "All In"**, at the Puzzle Tables again, later (you said the retest can wait). | Its rule was reworked on Nov 29 (Hal destroys one of your cards a turn). |
-| 2 | **Try today's three new things by hand**: the Dr. Ambrose fight with Elowen (the "which Protocol?" pop-up each turn), Tilly's "how many?", and the menu in the forest on the way to the Lab. | New on Dec 4; the tests say they work, not that they feel right. |
-| 3 | **The five decisions** at the end of the Dec 4 section of `docs/overnight_report.md`. | Fight, room and sign calls. |
-| 4 | **Play the real `.exe` for 20 minutes** from the unzipped zip in a fresh folder (step 16 below), if you can also on a second PC; then playtesters. | A person at the real game finds what bots do not. |
-| 5 | **The itch.io page** (steps 17 to 24): the project, the texts from `docs/release/itch_page.md`, the AI disclosure, the screenshots, your donation link. | Your account, your words. |
-| 6 | **The upload, and going Public** (steps 23 to 30). | Nothing is ever uploaded for you. |
-
-### Done by you since Dec 3
-
-- **The postgame**: played (the Lab, the Gallery, Swolympus, the Warden): fine. Your notes from it are today's Lab changes.
-- **The "how many?" pop-up**: tried, works.
-- **Your Google Sheet's Card List** is synced with the game (Dec 4).
+| 1 | **Copy the card cells into your Google Sheet**: the one from tonight (Farm-to-Table Chef, F163) and the 40 from Dec 5 (the trap pass). | Your sheet |
+| 2 | **The five decisions** at the end of the "Dec 5 night" section of `docs/overnight_report.md`. | Your calls |
+| 3 | **Play the new things**: the "why can't I play this" labels, the new first-time hints, a bug report, a restore from backup. | The tests say they work, not that they feel right |
+| 4 | **Play the real `.exe` for 20 minutes** from the unzipped zip in a fresh folder (step 16 below), then playtesters. | A person at the real game finds what bots do not |
+| 5 | **The itch.io page** (steps 17 to 24): the texts from `docs/release/itch_page.md` (now with a "Found a bug?" paragraph), the AI disclosure, the screenshots, your donation link. | Your account, your words |
+| 6 | **The upload, and going Public** (steps 23 to 30). | Nothing is ever uploaded for you |
 
 ### Before the upload, re-read
 
-- `docs/release/known_issues.md` was brought up to today (Dec 4). `docs/release/RELEASE_NOTES_v1.0.0.md` is the list for players.
+- `docs/release/known_issues.md` and `docs/release/RELEASE_NOTES_v1.0.0.md` (both updated tonight: the bug report, the backups, Batch 23,
+  the Dec 5 card changes).
 - `docs/release/THIRD_PARTY_LICENSES.md`, "Flags": nothing blocks; the AI disclosure on the page is required.
 
 ---
@@ -113,8 +111,8 @@ field by field), `docs/release/itch_page.md` (the text to paste), `docs/release/
 
 | # | Step | Who |
 |---|---|---|
-| 25 | Visibility > **Restricted**. Send your playtesters the secret link (or download keys from Distribute > Download keys) with `known_issues.md` and how to report (F8 in the game). | **Owner** |
-| 26 | Collect their reports for a few days. Give the report folders (`%APPDATA%\Deckbuilder-RPG\feedback\`) to a Claude Code session to triage. | Owner, then Claude |
+| 25 | Visibility > **Restricted**. Send your playtesters the secret link (or download keys from Distribute > Download keys) with `known_issues.md` and how to report (F8 in the game: one zip in Documents\\The Wayward Path\\Bug Reports). | **Owner** |
+| 26 | Collect their reports for a few days. Give the report zips (from `Documents\The Wayward Path\Bug Reports\` on their PCs) to a Claude Code session to triage. | Owner, then Claude |
 | 27 | Fix what is a blocker, rebuild (steps 10 to 14), replace the upload (delete the old file from Uploads so players get one file). | Claude builds, **Owner** uploads |
 
 ## G. Release day
@@ -131,4 +129,4 @@ field by field), `docs/release/itch_page.md` (the text to paste), `docs/release/
 | # | Step | Who |
 |---|---|---|
 | 32 | Keep `builds/TheWaywardPath-v1.0.0-windows.zip` and the tag; they are the only copy of exactly what players have. | Owner |
-| 33 | Bug reports: a player sends the report folder F8 made; give it to a Claude Code session with one of the small prompts in `docs/HANDOFF.md`, section 6. Small fixes go out as 1.0.1 with butler (`itch_upload.md`, step 10), which uploads only what changed. | Owner + Claude |
+| 33 | Bug reports: a player sends the report zip F8 made; give it to a Claude Code session with one of the small prompts in `docs/HANDOFF.md`, section 6. Small fixes go out as 1.0.1 with butler (`itch_upload.md`, step 10), which uploads only what changed. | Owner + Claude |
