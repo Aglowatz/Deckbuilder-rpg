@@ -2,7 +2,7 @@ class_name ZoneOrderEase
 extends RefCounted
 ## Caught Unprepared (Dec 8, Part A; the numbers are those of Overnight Nov 4-5 and Nov 7-8, kept by the owner's rule). The story has no
 ## intended order of zones: every player starts with the zone of their choice. Until the player frees their FIRST zone, Primm's people are
-## not expecting anyone, so every zone's gatekeeper fight and main-dungeon fights are eased: less HP for the foe and, in three zones, less
+## not ready to be attacked (they are caught off guard), so every zone's gatekeeper fight and main-dungeon fights are eased: less HP for the foe and, in three zones, less
 ## attack on its units. The ease differs by zone (the Gainlands least, the Verdant Dump most) because the zones' foes differ in strength;
 ## that is what makes the first zone a natural difficulty curve whichever one it is. Once any zone is freed Primm is on alert and nothing
 ## is eased again. Roaming enemies and side dungeons are never eased. Foes keep their decks and rules. Pure rules.
@@ -74,9 +74,10 @@ static func apply(setup: PlayerSetup, factor: float) -> void:
 ## Fable Nov 15 (Part 4): the ease is a rule of the fight like any other, so it is shown (it was applied silently: foes with red attack
 ## numbers and nothing to say why). Null when the fight is not eased. A rule on the enemy's side that helps the player (green).
 ## Dec 8 (Part A): the owner's text, one thing per line; a line that does not apply is left out (no attack part in the Gainlands).
+## Dec 9 (Part A): the first line is "The enemies are caught off guard." (they were not expecting anything at all; the earlier first line implied an order of zones).
 const BADGE_NAME: String = "Caught Unprepared"
 const BADGE_ICON: String = "delapouite/temporary-shield"
-const BADGE_INTRO: String = "They weren't expecting you this soon."
+const BADGE_INTRO: String = "The enemies are caught off guard."
 const BADGE_ENDS: String = "Lasts until you free your first zone; then Primm is on alert."
 
 
@@ -91,7 +92,7 @@ static func badge(zone_id: String, zones_freed: int, zone_freed: bool = false) -
 	return RuleBadges.special(BADGE_NAME, badge_text(factor, attack), BADGE_ICON, covered, true)
 
 
-## "They weren't expecting you this soon. / Enemy HP: about 20% lower. Enemy units: -1 attack. / Lasts until ..."
+## "The enemies are caught off guard. / Enemy HP: about 20% lower. Enemy units: -1 attack. / Lasts until ..."
 static func badge_text(factor: float, attack: int) -> String:
 	var numbers: PackedStringArray = []
 	if factor < 1.0:

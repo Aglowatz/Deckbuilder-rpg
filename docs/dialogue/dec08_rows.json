@@ -5,7 +5,7 @@
   "(rule badge \"Caught Unprepared\")",
   "Gatekeeper and main-dungeon fights until the first zone is freed",
   "You reached this zone earlier than its foes expected: their units get -N attack and they have about NN% less HP. This fades as you free other zones.",
-  "They weren't expecting you this soon. / Enemy HP: about NN% lower. Enemy units: -N attack. / Lasts until you free your first zone; then Primm is on alert."
+  "The enemies are caught off guard. / Enemy HP: about NN% lower. Enemy units: -N attack. / Lasts until you free your first zone; then Primm is on alert."
  ],
  [
   "data/story/intro_story.tres::zone.primm_alert.title",

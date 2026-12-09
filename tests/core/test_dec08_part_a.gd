@@ -66,11 +66,11 @@ func test_it_stops_for_every_zone_once_any_zone_is_freed() -> void:
 func test_the_badge_text_is_the_owners_three_lines() -> void:
 	var dump: RuleBadges.Badge = ZoneOrderEase.badge("refusemancer", 0)
 	assert_eq(dump.name, "Caught Unprepared")
-	assert_eq(dump.text, "They weren't expecting you this soon.\nEnemy HP: about 35% lower. Enemy units: -2 attack.\nLasts until you free your first zone; then Primm is on alert.")
+	assert_eq(dump.text, "The enemies are caught off guard.\nEnemy HP: about 35% lower. Enemy units: -2 attack.\nLasts until you free your first zone; then Primm is on alert.")
 	var buffet: RuleBadges.Badge = ZoneOrderEase.badge("gourmand", 0)
-	assert_eq(buffet.text, "They weren't expecting you this soon.\nEnemy HP: about 20% lower. Enemy units: -1 attack.\nLasts until you free your first zone; then Primm is on alert.")
+	assert_eq(buffet.text, "The enemies are caught off guard.\nEnemy HP: about 20% lower. Enemy units: -1 attack.\nLasts until you free your first zone; then Primm is on alert.")
 	var gainlands: RuleBadges.Badge = ZoneOrderEase.badge("beefcake", 0)
-	assert_eq(gainlands.text, "They weren't expecting you this soon.\nEnemy HP: about 15% lower.\nLasts until you free your first zone; then Primm is on alert.", "no attack line when it is 0")
+	assert_eq(gainlands.text, "The enemies are caught off guard.\nEnemy HP: about 15% lower.\nLasts until you free your first zone; then Primm is on alert.", "no attack line when it is 0")
 	assert_true(gainlands.good)
 
 

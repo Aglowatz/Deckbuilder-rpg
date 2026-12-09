@@ -1,0 +1,2 @@
+﻿"ID","Zone/Area","Speaker","When it's heard","Current line","New line"
+"core/zone/zone_order_ease.gd::badge","Battle, rule badge; the ""Before the fight"" card","(rule badge ""Caught Unprepared"")","Gatekeeper and main-dungeon fights until the first zone is freed","They weren't expecting you this soon. / Enemy HP: about NN% lower. Enemy units: -N attack. / Lasts until you free your first zone; then Primm is on alert.","The enemies are caught off guard. / Enemy HP: about NN% lower. Enemy units: -N attack. / Lasts until you free your first zone; then Primm is on alert."
