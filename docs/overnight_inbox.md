@@ -4,6 +4,41 @@ Leave instructions here for the overnight run (one per line). The run reads this
 
 Older open questions (Oct 17 overnight, the rebalance, the v0.4.0 playtest build) are in `docs/overnight/inbox_archive.md`.
 
+## Dec 9 - questions logged during the run (the safest choice was taken)
+
+Brief: `docs/prompts/fable_dec09.md` (tag `pre-dec09`). Report: top of `docs/overnight_report.md` ("Dec 8 + Dec 9"). Shots: `docs/overnight_shots/dec09/`. The "Dec 6" decisions were not applied. The Dec 8 run wrote no inbox section before the shutdown; its choices are listed here too, from its commits.
+
+**After the shutdown**
+
+1. **What the shutdown left.** The working tree was clean apart from three untracked things: today's brief, `docs/design/sim/dec08/zone_runs.md` (two finished rows of the Dec 8 zone sim; the third batch was running at 01:24) and `docs/overnight_shots/dec08/soak/` (the log of the Dec 8 soak, which had finished with 0 issues). No half-written file, no lock file, `git fsck` clean. **Kept both** (the two rows agree with today's; the soak log is a finished record). Nothing was discarded.
+2. **Godot's import cache** was not damaged (two empty `.tmp` files in `.godot/imported` date from Oct 16, not from the shutdown), so no re-import was forced; the runners re-import on their own when a script is newer than the cache.
+3. **Your saves after the shutdown:** all 16 save files and backups parse as whole JSON (nothing cut off mid-write). Hash at the start today: `4f87d72691fe`.
+4. **You opened the editor and played campaign 3 from 13:54** while my check run was going (the test suite was on its last group). The suite's own guard then reported "REAL SAVES TOUCHED": the changed files are campaign 3's autosaves at 13:55 and 14:05, written by your game (started from your editor at 13:55), not by a test: the suite runs headless under the save guard and writes no screenshot, and `autosave.png` changed with them. **I stopped my checks at once (only my own processes) and waited for your Godot to close** before running anything else: one Godot at a time, and my windowed smokes would have opened over your game.
+
+**Part A (the wording)**
+
+5. **The Primm-on-alert broadcast was left as it is.** "...has asked every other zone to double its guard and to start expecting visitors" reads naturally after "The enemies are caught off guard." (off guard, then the guard doubled), so no line changed there. Say if you want "start expecting visitors" changed too.
+6. **Where the text shows:** one constant feeds the battle's rule badge, its tooltip and the "Before the fight" card. Caught Unprepared is not described in the Glossary, the help, the Collection Book or the dungeon map's rule list, so nothing else needed the new line.
+7. **The Dec 8 dialogue CSV's badge row** now shows today's wording as its "new line" (so nobody copies yesterday's); `dec09_lines.csv` has the one change by itself.
+
+**Part B (the win rates)**
+
+8. **The Dec 8 sim runner covered only the main dungeons.** The brief asks for gatekeepers, roamers and side dungeons too, as a first to fourth zone, so I wrote a wider tool on top of it (`tools/dec09_zone_fights_tool.gd`) and left the Dec 8 runner as it was.
+9. **Hero levels are my choice** (the brief says "sensible"): gatekeeper 5 / 9 / 12 / 15, roamers and side dungeon 6 / 10 / 13 / 16, main dungeon 8 / 11 / 14 / 17 as a first to fourth zone (the main dungeon's follow the Dec 8 runner).
+10. **Games per row:** 40 for a single fight, 32 runs for a dungeon (the Dec 8 runner used 60), to keep every batch inside 20 minutes. Two batches still ran over and were measured again with fewer games (Colonel Casserole as a first-zone roamer, 16; the Dump's side dungeon as a first zone, 12). Small samples: read those two as "much worse", not as exact numbers.
+11. **The Gainlands' side dungeon is taken to be the Iron Cave** (S-IRON, level 6), not Mount Swolympus (S-BEEF, level 23, the later one).
+12. **The Beefcake first-hour run did not free its zone in 12 minutes** (it had at 6 minutes on Dec 5; the House of Gains is eased exactly as before). I did not find a cause and changed nothing; see `docs/design/win_rates_dec09.md`.
+
+**Dec 8, from its commits (no questions were written down that night)**
+
+13. **Primm on alert:** a Plume broadcast was chosen over a Maren line (the brief allowed either).
+14. **The well key's chest** went to the east side of Crosspath, off the Buffet road, in plain view (about (54, 19.5)); no marker, no arrow.
+15. **The Forgotten Vault quest** is the existing follow-up quest ("Under the Old Well") renamed and given in Maren's words at the hand-in, not a second new quest, so the vault's chain is not doubled.
+16. **The hidden vault** pays from the starting Path's ordinary single-Path Epics; a Path with none would get the old reward (Protein Farts) as a fallback.
+17. **Bertram's schedule** is by zones freed (12 at the start, 5 after the first, 3 after the second) with the advanced rack still at level 13; pieces you already own are never hidden.
+18. **"The equipment that draws a card whenever you take damage"** was found to be the Bloodsand Boots.
+19. **The centre-first tip** got its own Settings switch (the brief allowed reusing "hints").
+
 ## Dec 6 - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec06_day.md` (tag `pre-dec06`). Report: top of `docs/overnight_report.md`. Shots: `docs/overnight_shots/dec06/`. The five "Dec 5 night" decisions were not applied.
