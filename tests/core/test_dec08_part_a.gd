@@ -148,3 +148,12 @@ func test_the_zone_scene_shows_the_alert_after_the_freed_announcement() -> void:
 	var source: String = FileAccess.get_file_as_string("res://world/zone/zone_scene.gd")
 	assert_string_contains(source, "_show_primm_alert())")
 	assert_string_contains(source, "Session.take_primm_alert()")
+
+
+func test_the_before_the_fight_card_shows_all_three_lines() -> void:
+	var badges: Array[RuleBadges.Badge] = [ZoneOrderEase.badge("refusemancer", 0)]
+	var text: String = RulesBrief.rule_text(badges[0], badges)
+	assert_string_contains(text, "Enemy HP: about 35% lower. Enemy units: -2 attack.")
+	assert_string_contains(text, "Lasts until you free your first zone; then Primm is on alert.")
+	assert_eq(text.split("\n").size(), 3)
+	assert_string_contains(badges[0].tooltip(), "Enemy units: -2 attack.", "and so does the badge's tooltip in the fight")
