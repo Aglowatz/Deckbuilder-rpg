@@ -3075,7 +3075,7 @@ func _pull_lever() -> void:
 	Session.set_flag(VAULT_LEVER_FLAG)
 	Audio.sfx(&"lever_clunk")
 	LeverKit.pull_animated(town.old_lever_node)  # Import Nov 8: the painted lever swaps to its open state
-	hud.toast("Something deep in the vault unlocks.", UIStyle.GOLD)
+	hud.toast(HiddenVault.LEVER_TEXT, UIStyle.GOLD)  # Dec 8 (Part D2): "The hidden vault unlocks." (it said "Something deep in the vault unlocks.")
 	Session.save_game()
 
 
@@ -3085,13 +3085,11 @@ func _open_vault() -> void:
 		hud.toast("Sealed. Somewhere in the town, an old lever might help.", Color("ffcf70"))
 		Audio.sfx(&"ui_error")
 		return
-	if Session.flag(&"vault_opened"):
+	if Session.flag(HiddenVault.FLAG_OPENED):
 		hud.toast("The vault stands open and empty.", UIStyle.MUTED)
 		return
-	Session.set_flag(&"vault_opened")
-	var reward: CardData = Session.content.card("B-27")
-	if reward != null:
-		Session.add_cards([reward] as Array[CardData])
+	# Dec 8 (Part D2): a random Epic of the hero's starting Path, once (it was always Protein Farts); the flag is saved with the card
+	var reward: CardData = Session.open_hidden_vault()
 	Audio.sfx(&"card_draw")
 	Audio.sfx(&"ui_confirm")
 	# Fable Nov 21 (Part 5.5): the card itself in the reward box (hover it to read it), which waits for a click

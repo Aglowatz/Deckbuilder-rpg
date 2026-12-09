@@ -642,6 +642,11 @@ var kit_lights: Array[OmniLight3D] = []
 ## Swindle's prank chest, which cost 50 gold and started his questline). The offset is from the well's anchor: the hatch is on the other side.
 ## Fable big pass Nov 23 (the owner): further from the well - at 2.6 m the chest and the well shared one "E" (the well's reach is 1.7 m); 3.9 m now.
 const WELL_KEY_CHEST_OFFSET: Vector3 = Vector3(2.2, 0.0, 3.2)
+## Dec 8 (Part D1, the owner): the chest is on the OTHER side of Crosspath now, and Maren does not know where it is - the player looks for
+## it. East of the square, on the open grass 2.4 m south of the Buffet road's paving and 31 m from the fountain (the well is 23 m west
+## of it): in plain view from the road, behind nothing, 3.6 m from the nearest obstacle (`tools/dec08_chest_probe.gd`). The offset above
+## is the old place, kept for the record.
+const WELL_KEY_CHEST_SPOT: Vector3 = Vector3(56.0, 0.0, 17.5)
 const WELL_KEY_CHEST_SCALE: float = ChestKit.SCALE * 1.25
 var well_key_chest_node: Node3D
 
@@ -649,7 +654,7 @@ var well_key_chest_node: Node3D
 func _build_well_key_chest() -> void:
 	if not anchors.has("well"):
 		return
-	var pos: Vector3 = (anchors["well"] as Vector3) + WELL_KEY_CHEST_OFFSET
+	var pos: Vector3 = WELL_KEY_CHEST_SPOT if hub_land else (anchors["well"] as Vector3) + WELL_KEY_CHEST_OFFSET
 	well_key_chest_node = ModelKit.dungeon_prop("chest_gold")
 	ModelKit.place(root, well_key_chest_node, pos, 200.0, WELL_KEY_CHEST_SCALE)
 	obstacles.append(Vector3(pos.x, pos.z, ChestKit.FOOTPRINT * 1.25))
@@ -807,6 +812,7 @@ func _near_special(pos: Vector3, radius: float) -> bool:
 			var cell: Vector2i = HIDDEN_CHEST_CELLS[id] as Vector2i
 			_special_points.append(cell_center(cell.x, cell.y) + (HIDDEN_CHEST_OFFSETS[id] as Vector3))
 		_special_points.append(cell_center(GIANT_CHEST_CELL.x, GIANT_CHEST_CELL.y))
+		_special_points.append(WELL_KEY_CHEST_SPOT)  # Dec 8: no tree on the well key's chest
 		_special_points.append(cell_center(LEVER_CELL.x, LEVER_CELL.y))
 		_special_points.append(cell_center(FOUR_SEAL_CELL.x, FOUR_SEAL_CELL.y))
 		_special_points.append(cell_center(GRAVEYARD_CENTER_CELL.x, GRAVEYARD_CENTER_CELL.y))

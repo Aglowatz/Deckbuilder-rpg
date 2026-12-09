@@ -66,8 +66,9 @@ func _build() -> void:
 		if piece == null:
 			continue
 		_pieces[piece.id] = piece
-		_locked[piece.id] = not Condition.met(entry.unlock, state)
-		var tile: Control = _make_tile(piece, Session.effective_price(entry.price), bool(_locked[piece.id]), stock.teaser_for(piece.id))
+		# Dec 8 (Part D3): a piece the player owns is never shown as locked (an old save that bought it before the schedule)
+		_locked[piece.id] = not Condition.met(entry.unlock, state) and not Session.profile.owned_equipment.has(piece)
+		var tile: Control = _make_tile(piece, Session.effective_price(entry.price), bool(_locked[piece.id]), stock.teaser_for(piece.id), ArmoryStock.when_text(entry.unlock))
 		if stage != null:
 			(_slot_rows[int(piece.slot)] as HBoxContainer).add_child(tile)
 		else:
@@ -93,10 +94,12 @@ static func locked_note(locked: Dictionary) -> String:
 			count += 1
 	if count == 0:
 		return ""
-	return " The %s grayed-out piece%s %s advanced gear, unlocked by a level-up reward." % [str(count) if count > 1 else "one", "s" if count > 1 else "", "are" if count > 1 else "is"]
+	return " The %s \"Coming soon\" piece%s not for sale yet: each says when it comes." % [str(count) if count > 1 else "one", "s are" if count > 1 else " is"]
 
 
-func _make_tile(piece: EquipmentData, price: int, locked: bool, teaser: String) -> Control:
+## Dec 8 (Part D3): a locked tile is a "Coming soon" entry that says when the piece comes (`when`: "After you free your first zone",
+## "At level 13") - it was "???" and "A mysterious piece of gear.", with the condition only in the tooltip.
+func _make_tile(piece: EquipmentData, price: int, locked: bool, teaser: String, when: String = "") -> Control:
 	var holder: PanelContainer = UIKit.panel(&"DarkPanel")
 	holder.custom_minimum_size = TILE_SIZE
 	holder.set_meta("equipment_id", piece.id)
@@ -115,11 +118,14 @@ func _make_tile(piece: EquipmentData, price: int, locked: bool, teaser: String) 
 	if locked and IconArt.has("ICON-PADLOCK"):
 		icon = IconArt.rect("ICON-PADLOCK", 64.0)
 	icon_row.add_child(icon)
-	var title: Label = UIKit.label("???" if locked else piece.source_name, &"", 20, UIStyle.PARCHMENT if not locked else UIStyle.MUTED, HORIZONTAL_ALIGNMENT_CENTER)
+	var title: Label = UIKit.label(ArmoryStock.COMING_SOON if locked else piece.source_name, &"", 20, UIStyle.PARCHMENT if not locked else UIStyle.MUTED, HORIZONTAL_ALIGNMENT_CENTER)
+	title.name = "TileTitle"
 	title.custom_minimum_size = Vector2(TILE_SIZE.x - 20, 0)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD
 	column.add_child(title)
-	var desc: Label = UIKit.label("A mysterious piece of gear." if locked else _effect_text(piece), &"MutedLabel", 14, UIStyle.MUTED if locked else UIStyle.PARCHMENT.darkened(0.15), HORIZONTAL_ALIGNMENT_CENTER)
+	var locked_text: String = when if not when.is_empty() else (teaser if not teaser.is_empty() else "Not for sale yet.")
+	var desc: Label = UIKit.label(locked_text if locked else _effect_text(piece), &"MutedLabel", 16 if locked else 14, Color("ffcf70") if locked else UIStyle.PARCHMENT.darkened(0.15), HORIZONTAL_ALIGNMENT_CENTER)
+	desc.name = "TileText"
 	desc.custom_minimum_size = Vector2(TILE_SIZE.x - 20, 0)
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD
 	column.add_child(desc)
@@ -177,7 +183,7 @@ func _refresh() -> void:
 		var piece: EquipmentData = _pieces[id] as EquipmentData
 		var price_label: Label = _price_labels[id] as Label
 		if bool(_locked.get(id, false)):
-			IconArt.set_price_text(price_label, "???")
+			IconArt.set_price_text(price_label, "")
 			price_label.add_theme_color_override("font_color", UIStyle.MUTED)
 			continue
 		var price: int = Session.effective_price(stock.price_for(piece.id))
@@ -218,26 +224,24 @@ func _say(text: String, color: Color = UIStyle.PARCHMENT) -> void:
 	tween.tween_property(_toast, "modulate:a", 0.0, 0.4)
 
 
-## The one equipment vendor in the game: 5 basic pieces always for sale, the 5 advanced pieces
-## locked behind the same level-10 reward Part D's level-up popup announces (docs/design/
-## progression.md).
+## The one equipment vendor in the game. Dec 8 (Part D3): the basics come on `ArmoryStock`'s schedule (12 from the start, 5 more after
+## the first freed zone, 3 more after the second); the advanced rack stays behind its level (`EQUIPMENT_VENDOR_UNLOCK_LEVEL`).
 static func default_stock() -> EquipmentVendorData:
 	var data: EquipmentVendorData = EquipmentVendorData.new()
-	var always: Condition = null
 	var advanced: Condition = Condition.player_level(ProgressionTable.EQUIPMENT_VENDOR_UNLOCK_LEVEL)
 	# Overnight Oct 29: prices from the curve (Economy.gear_price, docs/design/economy.md): basics tier 1, the advanced rack tier 3.
 	var common: EquipmentData.Rarity = EquipmentData.Rarity.COMMON
 	var uncommon: EquipmentData.Rarity = EquipmentData.Rarity.UNCOMMON
 	var epic: EquipmentData.Rarity = EquipmentData.Rarity.RARE
-	data.add("wicked_dagger", Economy.gear_price(uncommon, 1), always)
-	data.add("extra_pocket", Economy.gear_price(common, 1), always)
-	data.add("travelers_boots", Economy.gear_price(common, 1), always)
-	data.add("solid_plate", Economy.gear_price(uncommon, 1), always)
-	data.add("xray_goggles", Economy.gear_price(uncommon, 1), always)
-	for draft_piece: Variant in DraftGear.VENDOR_PIECES.keys():  # Draft mode, Phase 1: the two weak draft pieces, from the start
-		data.add(str(draft_piece), int(DraftGear.VENDOR_PIECES[draft_piece]), always)
-	data.add("cardboard_cuirass", Economy.gear_price(common, 1), always)  # Oct 16: two cheap early pieces
-	data.add("saucepan_helmet", Economy.gear_price(common, 1), always)
+	data.add("wicked_dagger", Economy.gear_price(uncommon, 1), ArmoryStock.unlock_for("wicked_dagger"))
+	data.add("extra_pocket", Economy.gear_price(common, 1), ArmoryStock.unlock_for("extra_pocket"))
+	data.add("travelers_boots", Economy.gear_price(common, 1), ArmoryStock.unlock_for("travelers_boots"))
+	data.add("solid_plate", Economy.gear_price(uncommon, 1), ArmoryStock.unlock_for("solid_plate"))
+	data.add("xray_goggles", Economy.gear_price(uncommon, 1), ArmoryStock.unlock_for("xray_goggles"))
+	for draft_piece: Variant in DraftGear.VENDOR_PIECES.keys():  # Draft mode, Phase 1: the weak draft pieces
+		data.add(str(draft_piece), int(DraftGear.VENDOR_PIECES[draft_piece]), ArmoryStock.unlock_for(str(draft_piece)))
+	data.add("cardboard_cuirass", Economy.gear_price(common, 1), ArmoryStock.unlock_for("cardboard_cuirass"))  # Oct 16: two cheap early pieces
+	data.add("saucepan_helmet", Economy.gear_price(common, 1), ArmoryStock.unlock_for("saucepan_helmet"))
 	data.add("flamethrower", Economy.gear_price(epic, 3), advanced)
 	data.add("earned_blade", Economy.gear_price(epic, 3), advanced)  # Oct 29: the old Wicked Dagger's +1 attack to every unit, where a board-wide buff belongs
 	data.add("cheaters_dice", Economy.gear_price(uncommon, 3), advanced)

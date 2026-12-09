@@ -413,6 +413,23 @@ func complete_zone(zone_id: String) -> bool:
 	return true
 
 
+## Dec 8 (Part D2): opens Crosspath's hidden vault - one random Epic card of the hero's starting Path joins the collection (`HiddenVault`).
+## Once: null when it was opened before (an old save that took the old reward is not paid again). The caller shows the reward box.
+func open_hidden_vault() -> CardData:
+	if flag(HiddenVault.FLAG_OPENED) or profile == null or content == null:
+		return null
+	var owned: Dictionary = {}
+	for card: CardData in HiddenVault.epic_pool(content, profile.primary_affinity):
+		owned[card.id] = owned_count(card.id)
+	var reward: CardData = HiddenVault.pick(content, profile.primary_affinity, rng, owned)
+	set_flag(HiddenVault.FLAG_OPENED)
+	if reward != null:
+		add_cards([reward] as Array[CardData])
+		flags["vault_card_" + reward.id] = true  # which card it was (bug reports, tests)
+	save_game()
+	return reward
+
+
 ## Dec 8 (Part A): freeing the FIRST zone puts Primm on alert (Caught Unprepared ends, `ZoneOrderEase`). True once, right after that
 ## freeing, for the notice the zone shows; a save that already had a zone free never gets it (nothing changes for it at that moment).
 const PRIMM_ALERT_FLAG: StringName = &"primm_alert_shown"

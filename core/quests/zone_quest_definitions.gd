@@ -59,8 +59,9 @@ const TARGETS: Dictionary = {
 		[QuestObjective.TargetKind.SPOT, "necrocrat", "mini_dungeon", "Down the lit elevator in the Elevator Bank"]],
 	"side_s_ref": [[QuestObjective.TargetKind.BATTLE, "refusemancer", "", "Scavengers prowl the junk heaps"]],
 	"side_s_cap": [[QuestObjective.TargetKind.SPOT, "final", "manhole", "The manhole near the gate: knock three times"]],
-	# Fable Nov 21 (Part 1.5): the key has a small chest of its own beside the Old Well (Nov 20 had it in Shiro Swindle's prank chest)
-	"side_s_town": [[QuestObjective.TargetKind.SPOT, "town", WELL_KEY_SPOT, "The small chest beside the Old Well, west of the market square: on the other side of the well from the iron hatch"]],
+	# Dec 8 (Part D1, the owner): the key's chest is NOT marked - no spot, so no chevron, arrow or map dot (as the Buffet's hidden stashes);
+	# Maren does not know where it is and the player looks for it (it was "the small chest beside the Old Well", with a marker)
+	"side_s_town": [[QuestObjective.TargetKind.SPOT, "town", "", "Nobody knows: Elder Maren only says it never left Crosspath. A small chest, somewhere off the roads"]],
 	"cracks_in_the_glass": [[QuestObjective.TargetKind.SPOT, "final", "gallery_mirror", "The cracked mirror at the top of Grave Row"]],
 }
 ## Quest id -> {"equipment": [ids]} paid on top of the quest's own rewards (Block 2's pieces).
@@ -124,8 +125,6 @@ static func _add_parts(quest: QuestData) -> void:
 			quest.objectives[0].part(kind_battle, HeapZone.ID, QuestMarkers.SPOT_ROAMERS, "Scavengers (any)")
 		SIDE_GOUR:
 			quest.objectives[0].part(kind_spot, BuffetZone.ID, QuestMarkers.SPOT_CHESTS, "A hidden stash (any)")
-		SIDE_TOWN:
-			quest.objectives[0].part(kind_spot, "town", WELL_KEY_SPOT, "The small chest beside the Old Well")
 		CapitalZone.QUEST_WHEELS:
 			for number: int in range(1, 4):
 				quest.objectives[0].part(kind_spot, CapitalZone.ID, "wheel_%d" % number, "Energy Wheel %d" % number, Condition.secret_found(CapitalZone.secret_id("wheel", str(number))))
@@ -591,10 +590,10 @@ static func side_quests() -> Array[QuestData]:
 			[QuestObjective.make("Drive off scavengers in the Dump", Condition.counter(HeapZone.COUNTER_ENEMIES, 2))]),
 		_side(SIDE_CAP, "S-CAP", 360, "The Older Way", CapitalZone.NPC_KESTREL, "Kestrel only shows her older way into the city to friends of Wren's. Get through the gate, knock at the manhole and ask Wren in the Crease about the old tunnels.",
 			[QuestObjective.make("Reach the Crease: knock at the manhole by the gate", Condition.flag(str(CapitalZone.FLAG_HUB_KNOWN)))]),
-		_side(SIDE_TOWN, "S-TOWN", 90, "The Door Under the Well", "Elder Maren", "Elder Maren says the door under the Old Well has been locked since before she was born. Its key is in the small chest beside the well itself. Open the chest, then bring her the key.",
-			# Oct 20: after the armory quest. Fable Nov 21 (Part 1.5): the key lies in a small chest of its own beside the well; Shiro Swindle's
-			# giant chest is only his again (a save that had the quest active and his chest open simply opens the small chest too).
-			[QuestObjective.make("Open the small chest beside the Old Well", Condition.secret_found(WELL_KEY_SECRET))], QuestDefinitions.story_gate()),
+		_side(SIDE_TOWN, "S-TOWN", 90, "The Door Under the Well", "Elder Maren", "Elder Maren says the door under the Old Well has been locked since before she was born. Its key was lost long ago, and she is sure it never left Crosspath. Find the key, then bring it to her.",
+			# Oct 20: after the armory quest. Fable Nov 21 (Part 1.5): the key lies in a small chest of its own; Shiro Swindle's
+			# giant chest is only his again. Dec 8 (Part D1): that chest is across town (`TownBuilder.WELL_KEY_CHEST_SPOT`), unmarked.
+			[QuestObjective.make("Find the key to the door under the well", Condition.secret_found(WELL_KEY_SECRET))], QuestDefinitions.story_gate()),
 		_gallery_quest(),
 		_gallery_line(),
 	] as Array[QuestData] + way_in_quests()
@@ -629,8 +628,9 @@ static func sealed_message(dungeon_id: String) -> String:
 ## starts by itself at that moment, with the entrance on the tracker, the map and in the world: [title, summary, step, area, spot, where].
 ## (The Waiting Room, the Paste Works and the Shattered Gallery already carry their own "clear it" steps.)
 const WAY_IN: Dictionary = {
-	"S-TOWN": ["Under the Old Well", "Elder Maren has the old key and the iron hatch beside the Old Well is open. Whatever is under it belonged to the Old Kingdom.",
-		"Go down the iron hatch beside the Old Well and clear what is under it", "town", "well_door", "The iron hatch beside the Old Well, west of the market square"],
+	# Dec 8 (Part D1): Maren gives this one by name when the key is handed in ("The Forgotten Vault"; it was "Under the Old Well")
+	"S-TOWN": ["The Forgotten Vault", "Elder Maren has the old key, and the iron hatch beside the Old Well is open. She calls what lies under it the Forgotten Vault: it belonged to the Old Kingdom, and she has asked you to go down and see what it kept.",
+		"Go down the iron hatch beside the Old Well and clear the Forgotten Vault", "town", "well_door", "The iron hatch beside the Old Well, west of the market square"],
 	"S-REF": ["Little Paw Prints", "The trail of paw prints and crumbs of compost ends at the landfill, and its way down is open now.",
 		"Climb into the landfill and find who ate the compost", "refusemancer", "mini_dungeon", "The landfill's mouth in the Verdant Dump (marked on the map)"],
 	"S-GOUR": ["Seating: 1", "The golden reservation card opens the Raw Deal, the sushi spot you enter through a walk-in freezer. Seating: 1. Courses: 3. Survival: optional.",

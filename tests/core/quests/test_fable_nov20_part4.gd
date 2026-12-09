@@ -29,24 +29,23 @@ func before_each() -> void:
 # ---- 4.1 The Door Under the Well -------------------------------------------------------------------------------------------------
 
 
-# Fable Nov 21 (Part 1.5): the key moved to a small chest of its own beside the well; Shiro Swindle's chest is only his again.
-func test_the_wells_chest_step_is_said_in_words_and_marked() -> void:
+# Fable Nov 21 (Part 1.5): the key moved to a small chest of its own; Shiro Swindle's chest is only his again. Dec 8 (Part D1, the
+# owner): that chest is across town, unmarked, and Maren does not know where it is (tests/test_dec08_part_d.gd has the rest).
+func test_the_wells_key_step_is_a_search_with_no_marker() -> void:
 	var quest: QuestData = QuestCatalog.find(ZoneQuestDefinitions.SIDE_TOWN)
 	assert_not_null(quest)
 	var step: QuestObjective = quest.objectives[0]
-	assert_string_contains(step.text, "small chest beside the Old Well")
-	assert_true(step.has_marker(), "the chest step has a marker")
+	assert_eq(step.text, "Find the key to the door under the well")
+	assert_false(step.has_marker(), "the chest is not marked")
 	assert_eq(step.target_area, "town")
-	assert_eq(step.target_id, ZoneQuestDefinitions.WELL_KEY_SPOT, "the marker is the small chest itself")
-	assert_string_contains(step.hint, "iron hatch")
-	assert_string_contains(quest.summary, "small chest beside the well")
+	assert_eq(step.target_id, "")
+	assert_string_contains(step.hint, "Crosspath", "the hint still says the key is in the town")
 	assert_false(quest.summary.contains("spit of land"), "not Shiro Swindle's chest any more")
 	var offer: Array[String] = DungeonCatalog.text_lines("quest.side_s_town.offer")
 	var active: Array[String] = DungeonCatalog.text_lines("quest.side_s_town.active")
-	assert_string_contains(" ".join(offer), "little chest beside the well", "Maren says where, when she gives the quest")
-	assert_string_contains(" ".join(active), "little chest beside the Old Well", "and when asked again")
-	assert_string_contains(" ".join(active), "map")
-	assert_false((" ".join(offer) + " ".join(active)).contains("Rift Express"), "no line still sends the player east")
+	assert_string_contains(" ".join(offer), "I couldn't tell you where it got to", "Maren does not know where it is")
+	assert_string_contains(" ".join(active), "somewhere in Crosspath", "and still does not when asked again")
+	assert_false((" ".join(offer) + " ".join(active)).contains("Rift Express"), "no line sends the player to a named place")
 
 
 func test_the_wells_chest_can_be_walked_to_from_maren() -> void:
@@ -54,8 +53,7 @@ func test_the_wells_chest_can_be_walked_to_from_maren() -> void:
 	var well: Vector3 = _town.anchors["well"] as Vector3
 	var maren: Vector3 = _town.anchors["npc_elder"] as Vector3
 	var walkable: Callable = func(at: Vector3) -> bool: return _town.is_walkable(at)
-	assert_lt(chest.distance_to(well), 4.0, "the small chest is beside the well")
-	assert_gt(chest.distance_to(well), 3.4, "Fable big pass Nov 23: far enough that the well and the chest never share a prompt (1.7 m + the chest's reach)")
+	assert_gt(chest.distance_to(well), 45.0, "Dec 8 (Part D1): the small chest is on the other side of Crosspath from the well")
 	assert_gt(chest.distance_to(well + Vector3(-2.2, 0.0, 0.6)), 2.5, "and not on the iron hatch")
 	assert_false(_town.is_walkable(chest), "the chest itself is solid")
 	var route: PackedVector3Array = WalkPlanner.route(walkable, _town.map_bounds(), maren, chest, 0.5, ChestKit.REACH - 0.3)

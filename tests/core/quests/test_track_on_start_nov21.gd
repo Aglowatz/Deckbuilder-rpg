@@ -24,7 +24,7 @@ func test_under_the_old_well_is_tracked_when_it_starts_by_itself() -> void:
 	var way_in: String = ZoneQuestDefinitions.way_in_id("S-TOWN")
 	assert_true(Session.quest_log.is_active(way_in), "the follow-up started by itself")
 	assert_eq(Session.quest_log.tracked_id(), way_in, "and it is the tracked quest now")
-	assert_has(notices, "Now tracking: Under the Old Well", "with a short toast")
+	assert_has(notices, "Now tracking: The Forgotten Vault", "with a short toast")
 
 
 func test_a_batch_of_new_quests_keeps_the_old_rule() -> void:

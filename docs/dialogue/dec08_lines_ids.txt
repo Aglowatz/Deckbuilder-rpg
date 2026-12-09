@@ -9,3 +9,14 @@ data/dungeons/dungeon_content.json::cave_mouth.maren_path/1
 data/story/intro_story.tres::quest.armory.done/4
 app/game_session.gd::complete_quest/armory unlock line
 data/story/refusemancer_story.tres::npc.marigold.intro/1
+core/quests/zone_quest_definitions.gd::side_s_town/summary
+core/quests/zone_quest_definitions.gd::side_s_town/step
+core/quests/zone_quest_definitions.gd::side_s_town/where
+core/quests/zone_quest_definitions.gd::way_in_s_town/title
+core/quests/zone_quest_definitions.gd::way_in_s_town/summary
+core/quests/zone_quest_definitions.gd::way_in_s_town/step
+data/dungeons/dungeon_content.json::quest.side_s_town.offer/2
+data/dungeons/dungeon_content.json::quest.side_s_town.active/1
+data/dungeons/dungeon_content.json::quest.side_s_town.ready/1
+data/dungeons/dungeon_content.json::quest.side_s_town.done/1
+world/town_scene.gd::_pull_lever/toast

@@ -206,7 +206,7 @@ func test_every_draft_piece_also_exists_in_the_main_game() -> void:
 		quest_pieces[quest.reward_equipment_ids[0]] = true
 	var stall: Array[String] = []
 	for entry: EquipmentVendorEntry in EquipmentVendorScreen.default_stock().entries:
-		if entry.unlock == null:
+		if entry.unlock == null or ArmoryStock.ZONES_NEEDED.has(entry.equipment_id):  # Dec 8 (Part D3): some come after a freed zone or two
 			stall.append(entry.equipment_id)
 	assert_eq(DraftGear.ids().size(), 19, "the eight of Phase 1 and the eleven modest pieces of Nov 23")
 	for id: String in DraftGear.ids():
@@ -220,7 +220,7 @@ func test_every_draft_piece_also_exists_in_the_main_game() -> void:
 		assert_true(in_pool, "%s can be drafted" % id)
 	for id: Variant in DraftGear.VENDOR_PIECES.keys():
 		assert_lte(int(Session.content.equipment_piece(str(id)).rarity), int(EquipmentData.Rarity.UNCOMMON), "the weak pieces are the early ones")
-		assert_true(stall.has(str(id)), "%s is on the stall from the start" % id)
+		assert_true(stall.has(str(id)), "%s is on the stall (from the start, or after a freed zone or two)" % id)
 
 
 func test_the_bomb_rare_and_the_fedora_do_what_they_say() -> void:

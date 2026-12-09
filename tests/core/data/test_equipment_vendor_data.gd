@@ -53,12 +53,12 @@ func test_default_stock_has_five_basic_and_five_advanced() -> void:
 	var closed: UnlockState = UnlockState.new()
 	var available: Array[String] = vendor.available_equipment_ids(closed)
 	var locked: Array[String] = vendor.locked_equipment_ids(closed)
-	assert_eq(available.size(), 7 + DraftGear.VENDOR_PIECES.size(), "+ the modest draft pieces. 7 basic pieces from the start (5 + Cardboard Cuirass and Saucepan Helmet)")
-	assert_eq(locked.size(), 6, "6 advanced pieces still locked (Oct 29: the Blade)")
+	assert_eq(available.size(), 12, "Dec 8 (Part D3): 12 pieces from the start (2 helms, 3 weapons, 2 armors, 2 boots, 3 relics)")
+	assert_eq(locked.size(), 6 + 8, "6 advanced pieces (Oct 29: the Blade) and the 8 basics that wait for the first and second freed zone")
 	for id: String in available:
 		assert_false((content.equipment_piece(id) as EquipmentData).advanced, "%s should be basic" % id)
 	for id: String in locked:
-		assert_true((content.equipment_piece(id) as EquipmentData).advanced, "%s should be advanced" % id)
+		assert_true((content.equipment_piece(id) as EquipmentData).advanced or ArmoryStock.zones_needed(id) > 0, "%s should be advanced, or a basic that waits for a freed zone" % id)
 	var opened: UnlockState = UnlockState.new()
 	opened.player_level = ProgressionTable.EQUIPMENT_VENDOR_UNLOCK_LEVEL
-	assert_eq(vendor.available_equipment_ids(opened).size(), 13 + DraftGear.VENDOR_PIECES.size(), "levelling up unlocks the rest")
+	assert_eq(vendor.available_equipment_ids(opened).size(), 12 + 6, "levelling up unlocks the advanced rack (the other basics wait for freed zones: Dec 8, Part D3)")

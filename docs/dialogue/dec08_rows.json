@@ -86,5 +86,93 @@
   "His first meeting with the hero (outdoors)",
   "Oh! Welcome to the Compost Grange. I'm Brother Bramble, Warden of the Stream, and would you mind closing the door behind you, and locking it, and perhaps checking the window? The vines keep trying the latch.",
   "Oh! Welcome to the Compost Grange. I'm Brother Bramble, Warden of the Stream, and would you mind standing a little nearer the greenhouse, and not with your back to the hedge, and perhaps keeping an eye on your bootlaces? The vines have started trying people's ankles."
+ ],
+ [
+  "core/quests/zone_quest_definitions.gd::side_s_town/summary",
+  "Crosspath",
+  "(quest log: The Door Under the Well)",
+  "While the quest is active",
+  "Elder Maren says the door under the Old Well has been locked since before she was born. Its key is in the small chest beside the well itself. Open the chest, then bring her the key.",
+  "Elder Maren says the door under the Old Well has been locked since before she was born. Its key was lost long ago, and she is sure it never left Crosspath. Find the key, then bring it to her."
+ ],
+ [
+  "core/quests/zone_quest_definitions.gd::side_s_town/step",
+  "Crosspath",
+  "(quest step)",
+  "While the quest is active",
+  "Open the small chest beside the Old Well",
+  "Find the key to the door under the well"
+ ],
+ [
+  "core/quests/zone_quest_definitions.gd::side_s_town/where",
+  "Crosspath",
+  "(quest step, \"Where\")",
+  "While the quest is active",
+  "The small chest beside the Old Well, west of the market square: on the other side of the well from the iron hatch",
+  "Nobody knows: Elder Maren only says it never left Crosspath. A small chest, somewhere off the roads"
+ ],
+ [
+  "core/quests/zone_quest_definitions.gd::way_in_s_town/title",
+  "Crosspath",
+  "(quest title)",
+  "Given by Maren when the key is handed in",
+  "Under the Old Well",
+  "The Forgotten Vault"
+ ],
+ [
+  "core/quests/zone_quest_definitions.gd::way_in_s_town/summary",
+  "Crosspath",
+  "(quest log)",
+  "After the key is handed in",
+  "Elder Maren has the old key and the iron hatch beside the Old Well is open. Whatever is under it belonged to the Old Kingdom.",
+  "Elder Maren has the old key, and the iron hatch beside the Old Well is open. She calls what lies under it the Forgotten Vault: it belonged to the Old Kingdom, and she has asked you to go down and see what it kept."
+ ],
+ [
+  "core/quests/zone_quest_definitions.gd::way_in_s_town/step",
+  "Crosspath",
+  "(quest step)",
+  "After the key is handed in",
+  "Go down the iron hatch beside the Old Well and clear what is under it",
+  "Go down the iron hatch beside the Old Well and clear the Forgotten Vault"
+ ],
+ [
+  "data/dungeons/dungeon_content.json::quest.side_s_town.offer/2",
+  "Crosspath",
+  "Elder Maren",
+  "Offering \"The Door Under the Well\"",
+  "I always thought the key was lost, but it never went far. It's in the little chest beside the well itself, dearie, and I've walked past it for forty years. My knees don't bend that far now. Fetch it and we'll see what that door is for.",
+  "The key went missing long before my time, and I couldn't tell you where it got to, dearie. I only know it never left Crosspath, because my grandmother swore to that, and she was never wrong about anything she could be smug about. Have a look round for me, would you? My eyes are no use for it. Find it and we'll see what that door is for."
+ ],
+ [
+  "data/dungeons/dungeon_content.json::quest.side_s_town.active/1",
+  "Crosspath",
+  "Elder Maren",
+  "Talking to her while the key is not found",
+  "The key's in the little chest beside the Old Well, dearie, on the other side from the iron hatch. It's marked on your map, so even I could find it.",
+  "No, I still can't tell you where that key is, dearie; if I knew, I'd have sent you straight to it. It's somewhere in Crosspath, and it'll be off the roads, because anything left on a road in this town gets picked up and sold by lunchtime."
+ ],
+ [
+  "data/dungeons/dungeon_content.json::quest.side_s_town.ready/1",
+  "Crosspath",
+  "Elder Maren",
+  "Handing her the key",
+  "You found it! Look at the bow, with the four little carvings in a ring. Hm. Well, never mind that now. I'm far too old for stairs, dearie, and you're not, so it had better be you.",
+  "You found it! Here, let me feel the bow... four little carvings in a ring. Hm. Well, never mind that now. I'm far too old for stairs, dearie, and you're not, so it had better be you."
+ ],
+ [
+  "data/dungeons/dungeon_content.json::quest.side_s_town.done/1",
+  "Crosspath",
+  "Elder Maren",
+  "After the hand-in: she gives \"The Forgotten Vault\"",
+  "The door's the iron hatch beside the well, so go on down when you're ready. Whatever's under it belonged to the Old Kingdom and not to me, dearie, so mind the stairs and mind your manners.",
+  "The door's the iron hatch beside the well. My grandmother called what's under it the Forgotten Vault, and it belonged to the Old Kingdom and not to me. So I'm asking you properly, dearie: go down when you're ready and see what it's been keeping all this time. I've put it in your quest log. Mind the stairs, and mind your manners."
+ ],
+ [
+  "world/town_scene.gd::_pull_lever/toast",
+  "Crosspath, the old lever",
+  "(notice)",
+  "Pulling the old lever",
+  "Something deep in the vault unlocks.",
+  "The hidden vault unlocks."
  ]
 ]

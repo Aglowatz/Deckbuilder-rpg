@@ -2532,16 +2532,16 @@
 		],
 		"quest.side_s_town.offer": [
 			"There's a door under the old well, dearie, that has been locked since before I was born, and I'll have you know that is a very long time for a door to sulk.",
-			"I always thought the key was lost, but it never went far. It's in the little chest beside the well itself, dearie, and I've walked past it for forty years. My knees don't bend that far now. Fetch it and we'll see what that door is for."
+			"The key went missing long before my time, and I couldn't tell you where it got to, dearie. I only know it never left Crosspath, because my grandmother swore to that, and she was never wrong about anything she could be smug about. Have a look round for me, would you? My eyes are no use for it. Find it and we'll see what that door is for."
 		],
 		"quest.side_s_town.active": [
-			"The key's in the little chest beside the Old Well, dearie, on the other side from the iron hatch. It's marked on your map, so even I could find it."
+			"No, I still can't tell you where that key is, dearie; if I knew, I'd have sent you straight to it. It's somewhere in Crosspath, and it'll be off the roads, because anything left on a road in this town gets picked up and sold by lunchtime."
 		],
 		"quest.side_s_town.ready": [
-			"You found it! Look at the bow, with the four little carvings in a ring. Hm. Well, never mind that now. I'm far too old for stairs, dearie, and you're not, so it had better be you."
+			"You found it! Here, let me feel the bow... four little carvings in a ring. Hm. Well, never mind that now. I'm far too old for stairs, dearie, and you're not, so it had better be you."
 		],
 		"quest.side_s_town.done": [
-			"The door's the iron hatch beside the well, so go on down when you're ready. Whatever's under it belonged to the Old Kingdom and not to me, dearie, so mind the stairs and mind your manners."
+			"The door's the iron hatch beside the well. My grandmother called what's under it the Forgotten Vault, and it belonged to the Old Kingdom and not to me. So I'm asking you properly, dearie: go down when you're ready and see what it's been keeping all this time. I've put it in your quest log. Mind the stairs, and mind your manners."
 		],
 		"quest.side_s_beef.offer": [
 			"Only the worthy reach the top, they say, and I've been saying it longest. What they leave out is that the worthy also bring water, if they've any sense, which I never had at your age.",
