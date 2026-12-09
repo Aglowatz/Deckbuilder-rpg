@@ -50,10 +50,17 @@ func run() -> bool:
 				steps.append(by_id["%s:%d" % [dungeon, int(step)]])
 	var fights: Array[EncounterSpec] = []
 	var foe_hp: int = int(args.get("foe_hp", 100))
+	# Dec 8 (Part A): `--foe_attack=-1` puts an attack ease on every foe's units (the old zone-order ease, to measure "before"), and
+	# `--level=11` plays the heroes at that level instead of the boss's model level (a zone met as the second, third or fourth)
+	var foe_attack: int = int(args.get("foe_attack", 0))
 	for step: Variant in steps:
 		if step is EncounterSpec:
 			if foe_hp != 100:
 				(step as EncounterSpec).enemy_hp = maxi(1, int(round(float((step as EncounterSpec).enemy_hp) * float(foe_hp) / 100.0)))
+			if foe_attack != 0:
+				var ease: Modifier = CardBuilder.modifier(Modifier.Kind.STAT_CHANGE, foe_attack, Modifier.ANY_COLOR, 0)
+				ease.label = ZoneOrderEase.LABEL
+				(step as EncounterSpec).enemy_sources.append(CardBuilder.modifier_source(ZoneOrderEase.LABEL, ModifierSource.SourceKind.ZONE, [ease] as Array[Modifier]))
 			fights.append(step as EncounterSpec)
 	if fights.is_empty():
 		printerr("no fights for %s %s" % [dungeon, route_name])
@@ -64,7 +71,11 @@ func run() -> bool:
 	var cleared: int = 0
 	var hp_sum: int = 0
 	var fights_won_sum: int = 0
-	var players: Array[PlayerSpec] = _players(fights[fights.size() - 1], decks, seed_value)
+	var hero_basis: EncounterSpec = fights[fights.size() - 1]
+	if args.has("level"):
+		hero_basis = EncounterSpec.new()
+		hero_basis.expected_level = int(args["level"])
+	var players: Array[PlayerSpec] = _players(hero_basis, decks, seed_value)
 	BalanceSim.full_opponent_hands = str(args.get("hands", "on")) != "off"
 	var extra_hp: int = int(args.get("extra_hp", 0))
 	for player: PlayerSpec in players:
@@ -119,6 +130,10 @@ func run() -> bool:
 		label += " (+%d HP)" % extra_hp
 	if foe_hp != 100:
 		label += " (foes at %d%% HP)" % foe_hp
+	if foe_attack != 0:
+		label += " (foe units %d attack)" % foe_attack
+	if args.has("level"):
+		label += " (heroes L%d)" % int(args["level"])
 	var row: String = "| %s | %s | %s | %s | %d | **%s** | %.1f of %d | %s | %s | %d s |" % [dungeon, route_name, decks, label, total,
 		BalanceSim.percent(float(cleared) / float(maxi(1, total))), float(fights_won_sum) / float(maxi(1, total)), fights.size(), ("%.1f" % (float(hp_sum) / float(cleared))) if cleared > 0 else "-",
 		"; ".join(per_fight), int((Time.get_ticks_msec() - started) / 1000.0)]

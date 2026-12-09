@@ -214,7 +214,8 @@ static func reveal(badges: Array[Badge], ref: String, trigger: EncounterScripts.
 
 
 ## Fable Nov 15 (Part 4): the badges that belong to this one fight (its encounter rules, scripted events, a rift's empowering), as
-## opposed to the standing rules of the zone, the run and the Capital, and the early-zone ease (true of every fight of the visit).
+## opposed to the standing rules of the zone, the run and the Capital, and Caught Unprepared (true of every gatekeeper and main-dungeon
+## fight until the first zone is freed).
 static func fight_specific(badges: Array[Badge]) -> Array[Badge]:
 	var result: Array[Badge] = []
 	for badge: Badge in badges:

@@ -2483,7 +2483,7 @@ func create_token(player_index: int, data: CardData, as_copy: bool = false) -> C
 
 
 ## Fable Nov 12c (A5): a token whose numbers a rule or a boss event states to the player ("a 1/1 Snack joins his side") enters with
-## those numbers. The zone-order ease (`ZoneOrderEase`: -1 attack on a foe's units when its zone is met early) is given back to it - Chef
+## those numbers. Caught Unprepared (`ZoneOrderEase`: less attack on a foe's units until the first zone is freed) is given back to it - Chef
 ## Fennel Gravois's Snack stood on the board as a 0/1 under text that said 1/1.
 func create_stated_token(player_index: int, data: CardData) -> CardInstance:
 	var token: CardInstance = create_token(player_index, data)

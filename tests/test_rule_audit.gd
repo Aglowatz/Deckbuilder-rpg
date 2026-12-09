@@ -114,13 +114,13 @@ func test_the_early_zone_ease_is_a_shown_rule() -> void:
 	Session.save_enabled = false
 	Session.new_game()
 	Session.ensure_game(Affinity.Type.BEEFCAKE)
-	# the Dump as a first zone: three places early
+	# the Dump before any zone is freed: Caught Unprepared at its strongest
 	var badge: RuleBadges.Badge = ZoneOrderEase.badge("refusemancer", 0)
 	assert_not_null(badge)
 	assert_true(badge.good, "it helps the player: a green badge")
 	assert_eq(badge.color(), Color("6fbf73"))
 	assert_string_contains(badge.text, "-2 attack")
-	assert_string_contains(badge.text, "less HP")
-	assert_null(ZoneOrderEase.badge("beefcake", 3), "none once the zone is on time")
+	assert_string_contains(badge.text, "Enemy HP: about 35% lower.")
+	assert_null(ZoneOrderEase.badge("beefcake", 3), "none once a zone is freed")
 	assert_null(ZoneOrderEase.badge("refusemancer", 0, true), "none in a freed zone")
-	assert_true(RuleBadges.fight_specific([badge] as Array[RuleBadges.Badge]).is_empty(), "true of every fight of the visit: it never pops the card by itself")
+	assert_true(RuleBadges.fight_specific([badge] as Array[RuleBadges.Badge]).is_empty(), "true of every gatekeeper and main-dungeon fight until the first zone is freed: it never pops the card by itself")

@@ -413,6 +413,18 @@ func complete_zone(zone_id: String) -> bool:
 	return true
 
 
+## Dec 8 (Part A): freeing the FIRST zone puts Primm on alert (Caught Unprepared ends, `ZoneOrderEase`). True once, right after that
+## freeing, for the notice the zone shows; a save that already had a zone free never gets it (nothing changes for it at that moment).
+const PRIMM_ALERT_FLAG: StringName = &"primm_alert_shown"
+
+
+func take_primm_alert() -> bool:
+	if flag(PRIMM_ALERT_FLAG) or completed_zone_count() != 1 or flag(&"primm_defeated"):
+		return false
+	set_flag(PRIMM_ALERT_FLAG)
+	return true
+
+
 ## Makes every zone story agree with the completion flags (after a load, a new game or a completion).
 func _sync_freed_stories() -> void:
 	for zone_id: String in ZoneDefs.all_ids():
@@ -2273,9 +2285,11 @@ func make_dungeon_battle(node: DungeonMap.MapNode) -> BattleContext:
 			enemy.starting_hp = maxi(1, int(round(float(enemy.starting_hp) * float(percent) / 100.0)))
 			if enemy.profile != null:
 				enemy.profile.max_hp = maxi(enemy.starting_hp, 1)
-	# Overnight Nov 4-5, Part 3: a Path zone played earlier than its designed place in the order has easier foes (ZoneOrderEase)
-	if not effect_zone.is_empty():
-		ZoneOrderEase.ease_seat(enemy, effect_zone, completed_zone_count(), is_zone_completed(effect_zone))
+	# Dec 8 (Part A): Caught Unprepared - a zone's MAIN dungeon is eased until the player frees their first zone (ZoneOrderEase); a side
+	# dungeon never is
+	var eased_zone: String = effect_zone if (main_dungeon_active and not mini_active) else ""
+	if not eased_zone.is_empty():
+		ZoneOrderEase.ease_seat(enemy, eased_zone, completed_zone_count(), is_zone_completed(eased_zone))
 	if capital:
 		var rules: ModifierSource = CapitalDebuffs.enemy_source(flags, content)
 		if rules != null:
@@ -2346,11 +2360,11 @@ func make_dungeon_battle(node: DungeonMap.MapNode) -> BattleContext:
 			var plan: RuleBadges.Badge = RuleBadges.special(PrimmBoss.PLAN_RULE_NAME, PrimmBoss.plan_text(CastleAllies.earned(run)), "delapouite/checklist", PrimmBoss.plan_source(CastleAllies.earned(run)).modifiers if PrimmBoss.plan_source(CastleAllies.earned(run)) != null else [] as Array[Modifier])
 			plan.side = RuleBadges.SIDE_ENEMY
 			context.rule_badges.append(plan)
-	# Fable Nov 15 (Part 4): the rules applied in code are shown too - Primm's phase rules and the early-zone ease
+	# Fable Nov 15 (Part 4): the rules applied in code are shown too - Primm's phase rules and Caught Unprepared
 	if phase != null and PrimmBoss.phase_badge(phase.index) != null:
 		context.rule_badges.append(PrimmBoss.phase_badge(phase.index))
-	if not effect_zone.is_empty():
-		_append_badge(context, ZoneOrderEase.badge(effect_zone, completed_zone_count(), is_zone_completed(effect_zone)))
+	if not eased_zone.is_empty():
+		_append_badge(context, ZoneOrderEase.badge(eased_zone, completed_zone_count(), is_zone_completed(eased_zone)))
 	context.ai = AIPlayer.for_foe(ZoneDecks.personality(content, node.ai_name) if (mini_active or main_dungeon_active) else TrialOfTheHollow.personality(content, node.ai_name), _skill_for_node(node), node.enemy_name)
 	context.enemy_name = node.enemy_name if phase == null else "%s - %s" % [Villain.display_name(), phase.title()]
 	context.enemy_icon = MainDungeons.enemy_icon(dungeon_key, node.enemy_name) if (main_dungeon_active or mini_active) else str(ENEMY_ICONS.get(node.enemy_name, "lorc/imp"))
@@ -2456,7 +2470,7 @@ func make_npc_challenge_battle(id: String) -> BattleContext:
 		player_side.append(EncounterModifiers.player_source(npc_key))
 	game.add_player(PlayerSetup.create(deck, profile, player_side, "You"))
 	var gatekeeper: PlayerSetup = CorruptedNpcs.enemy_setup(content, id)
-	ZoneOrderEase.ease_seat(gatekeeper, id, completed_zone_count())  # Overnight Nov 4-5, Part 3: a gatekeeper met early is eased too
+	ZoneOrderEase.ease_seat(gatekeeper, id, completed_zone_count())  # Dec 8 (Part A): Caught Unprepared until the first zone is freed
 	game.add_player(gatekeeper)
 	game.start()
 	var context: BattleContext = BattleContext.new()
@@ -3496,7 +3510,7 @@ func make_zone_battle(enemy_type: String, enemy_instance_id: String) -> BattleCo
 		player.starting_hp = zone_run.hp
 	game.add_player(player)
 	var zone_enemy: PlayerSetup = ZoneEnemies.enemy_setup(content, zone_id, enemy_type, is_zone_completed(zone_id))  # Oct 23: freed zones spar with two Paths
-	ZoneOrderEase.ease_seat(zone_enemy, zone_id, completed_zone_count(), is_zone_completed(zone_id))  # Overnight Nov 4-5, Part 3
+	# Dec 8 (Part A): a roaming enemy always fights at full strength (Caught Unprepared is for gatekeepers and main dungeons only)
 	if zone_source != null:
 		zone_enemy.modifiers.add_source(zone_source)
 	var empowered: bool = zone_id == CapitalZone.ID and zone_empower_next
@@ -3525,11 +3539,10 @@ func make_zone_battle(enemy_type: String, enemy_instance_id: String) -> BattleCo
 		# a freed zone's friendly rematch: a two-Path deck and more HP (it had only the zone's toast)
 		var rematch: RuleBadges.Badge = RuleBadges.special("Friendly Rematch", "The zone is free and this is sparring: your opponent plays a two-Path deck and has %d more HP." % ZoneEnemies.FREED_HP_BONUS, "lorc/crossed-swords", [] as Array[Modifier])
 		context.rule_badges.append(rematch)
-	# Fable Nov 15 (Part 4): the rules applied in code are shown too - a rift's empowering and the early-zone ease
+	# Fable Nov 15 (Part 4): the rules applied in code are shown too - a rift's empowering
 	if empowered:
 		context.rule_badges.append(CapitalRifts.empower_badge())
 		context.rift_empowered = true
-	_append_badge(context, ZoneOrderEase.badge(zone_id, completed_zone_count(), is_zone_completed(zone_id)))
 	context.gold_reward = data.gold_reward
 	context.xp_reward = data.xp_reward
 	return context

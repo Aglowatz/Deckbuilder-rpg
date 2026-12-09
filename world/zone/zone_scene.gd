@@ -2556,7 +2556,28 @@ func _show_zone_freed(result: Dictionary) -> void:
 	screen.sting = MusicDirector.zone_freed_sting(def.id)
 	_locked = true
 	_overlay_layer.add_child(screen)
-	screen.finished.connect(func() -> void: _locked = false)
+	screen.finished.connect(func() -> void:
+		_locked = false
+		_show_primm_alert())
+
+
+## Dec 8 (Part A): after the first zone is freed, a broadcast in Percival Plume's voice: Primm has heard, and no zone is Caught Unprepared
+## any more. Once per save (`GameSession.take_primm_alert`).
+var primm_alert_screen: AnnouncementScreen = null
+
+
+func _show_primm_alert() -> void:
+	if not Session.take_primm_alert():
+		return
+	var story_text: StoryText = StoryText.shared()
+	primm_alert_screen = AnnouncementScreen.make(story_text.text("zone.primm_alert.title"), story_text.text("zone.primm_alert.body"), [story_text.text("zone.primm_alert.line")] as Array[String], Color("e06a5a"))
+	primm_alert_screen.sting = "none"
+	_locked = true
+	_overlay_layer.add_child(primm_alert_screen)
+	primm_alert_screen.finished.connect(func() -> void:
+		primm_alert_screen.queue_free()
+		_locked = false)
+	Session.save_game()
 
 # ---- Minimap ---------------------------------------------------------------------------------
 

@@ -75,9 +75,9 @@ func test_the_snack_is_a_one_one() -> void:
 	assert_eq(snack.defense, 1)
 
 
-func test_gravois_snack_enters_as_a_one_one_even_when_his_zone_is_met_early() -> void:
+func test_gravois_snack_enters_as_a_one_one_even_when_he_is_caught_unprepared() -> void:
 	Session.ensure_game(Affinity.Type.BEEFCAKE)
-	assert_eq(Session.completed_zone_count(), 0, "no zone freed: the Buffet is two places early, so his units hit 1 softer")
+	assert_eq(Session.completed_zone_count(), 0, "no zone freed: the gatekeeper is Caught Unprepared, so his units hit 1 softer")
 	var context: BattleContext = Session.make_npc_challenge_battle("gourmand")
 	var game: GameState = context.game
 	var eased: bool = false

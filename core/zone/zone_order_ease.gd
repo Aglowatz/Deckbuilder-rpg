@@ -1,56 +1,58 @@
 class_name ZoneOrderEase
 extends RefCounted
-## Overnight Nov 4-5, Part 3 (docs/balance/early_game_nov5.md): Maren sends every player to their OWN Path's zone first (PathDirection), but
-## the four zones are tuned for one order - the Gainlands (1), the D.N.A. (2), the Endless Buffet (3), the Verdant Dump (4). A Refusemancer
-## reached the Rotheart at level 9 against foes made for level 17 and cleared it 1 time in 10. This eases a zone's foes (its main dungeon, its
-## side dungeon and its roamers) by how many places EARLIER than designed the player arrives, and a little more for the very first zone
-## (the starter deck plus a couple of buys). Foes keep their decks and rules; only their HP shrinks. Pure rules.
+## Caught Unprepared (Dec 8, Part A; the numbers are those of Overnight Nov 4-5 and Nov 7-8, kept by the owner's rule). The story has no
+## intended order of zones: every player starts with the zone of their choice. Until the player frees their FIRST zone, Primm's people are
+## not expecting anyone, so every zone's gatekeeper fight and main-dungeon fights are eased: less HP for the foe and, in three zones, less
+## attack on its units. The ease differs by zone (the Gainlands least, the Verdant Dump most) because the zones' foes differ in strength;
+## that is what makes the first zone a natural difficulty curve whichever one it is. Once any zone is freed Primm is on alert and nothing
+## is eased again. Roaming enemies and side dungeons are never eased. Foes keep their decks and rules. Pure rules.
 
-## Zone -> its designed place in the order (1-4).
-const DESIGNED_PLACE: Dictionary = {"beefcake": 1, "necrocrat": 2, "gourmand": 3, "refusemancer": 4}
-## HP factor by how many places early the zone is entered (0, 1, 2, 3).
-## Overnight Nov 7-8, Part 4 (approved): the Gourmand's Buffet (2 early) eased to about 0.8 with the first-zone factor (was 0.72), and a floor
-## (HP_FLOOR) so no boss evaporates (the Dump was 0.36); the attack ease carries more of the load instead (ATTACK_EASE_BY_PLACES).
+## Zone -> its ease step (0-3): how much its foes are eased while the player is Caught-Unprepared-eligible (the index into the tables below).
+const EASE_STEP: Dictionary = {"beefcake": 0, "necrocrat": 1, "gourmand": 2, "refusemancer": 3}
+## HP factor by ease step (0, 1, 2, 3).
+## Overnight Nov 7-8, Part 4 (approved): the Gourmand's Buffet (step 2) eased to about 0.8 with the first-zone factor (was 0.72), and a floor
+## (HP_FLOOR) so no boss evaporates (the Dump was 0.36); the attack ease carries more of the load instead (ATTACK_EASE_BY_STEP).
 const EARLY_HP_FACTOR: Array[float] = [1.0, 0.95, 0.94, 0.76]
 const HP_FLOOR: float = 0.65
-## Extra factor while no zone is freed yet (the player's first zone).
+## The factor every zone gets while no zone is freed yet.
 const FIRST_ZONE_FACTOR: float = 0.85
 
 
-## How many places earlier than designed the zone is being played (0 when on time or late).
-static func places_early(zone_id: String, zones_freed: int) -> int:
-	if not DESIGNED_PLACE.has(zone_id):
-		return 0
-	return maxi(0, int(DESIGNED_PLACE[zone_id]) - (zones_freed + 1))
+## True while the ease applies to the zone's gatekeeper and main dungeon: a Path zone, and no zone freed yet.
+static func applies(zone_id: String, zones_freed: int) -> bool:
+	return EASE_STEP.has(zone_id) and zones_freed <= 0
 
 
-## The HP factor for the zone's foes right now (1.0 = as designed). A freed zone is never eased (its fights are the post-freeing ones).
+## The zone's ease step (0 for anything that is not a Path zone).
+static func ease_step(zone_id: String) -> int:
+	return int(EASE_STEP.get(zone_id, 0))
+
+
+## The HP factor for the zone's gatekeeper and main-dungeon foes right now (1.0 = full strength: any zone freed, or not a Path zone).
 static func hp_factor(zone_id: String, zones_freed: int, zone_freed: bool = false) -> float:
-	if zone_freed or not DESIGNED_PLACE.has(zone_id):
+	if zone_freed or not applies(zone_id, zones_freed):
 		return 1.0
-	var factor: float = EARLY_HP_FACTOR[clampi(places_early(zone_id, zones_freed), 0, EARLY_HP_FACTOR.size() - 1)]
-	if zones_freed == 0:
-		factor *= FIRST_ZONE_FACTOR
+	var factor: float = EARLY_HP_FACTOR[clampi(ease_step(zone_id), 0, EARLY_HP_FACTOR.size() - 1)] * FIRST_ZONE_FACTOR
 	return maxf(HP_FLOOR, factor)
 
 
-## Units of a zone entered at least one place early hit 1 softer (HP alone left its bosses winning half the time against a starter deck).
-const EARLY_ATTACK_EASE: int = -1
-## Overnight Nov 7-8, Part 4 (approved): the attack ease grows with places early - -1 at one or two places, -2 at three.
-const ATTACK_EASE_BY_PLACES: Array[int] = [0, -1, -1, -2]
+## Overnight Nov 7-8, Part 4 (approved): the attack ease by ease step - none in the Gainlands, -1 in the D.N.A. and the Buffet, -2 in the
+## Dump (HP alone left their bosses winning half the time against a starter deck).
+const ATTACK_EASE_BY_STEP: Array[int] = [0, -1, -1, -2]
 
 
 ## The attack ease for the zone right now (0 = none).
 static func attack_ease(zone_id: String, zones_freed: int, zone_freed: bool = false) -> int:
-	if zone_freed:
+	if zone_freed or not applies(zone_id, zones_freed):
 		return 0
-	return ATTACK_EASE_BY_PLACES[clampi(places_early(zone_id, zones_freed), 0, ATTACK_EASE_BY_PLACES.size() - 1)]
+	return ATTACK_EASE_BY_STEP[clampi(ease_step(zone_id), 0, ATTACK_EASE_BY_STEP.size() - 1)]
 
 
 const LABEL: String = "Zone order ease"
 
 
-## Eases an enemy seat in the zone: HP times hp_factor and, when the zone is early, the attack ease on its units.
+## Eases an enemy seat (a gatekeeper or a main-dungeon foe; the callers never pass a roamer or a side-dungeon foe): HP times hp_factor
+## and the zone's attack ease on its units. Nothing once a zone is freed.
 static func ease_seat(setup: PlayerSetup, zone_id: String, zones_freed: int, zone_freed: bool = false) -> void:
 	apply(setup, hp_factor(zone_id, zones_freed, zone_freed))
 	var attack: int = attack_ease(zone_id, zones_freed, zone_freed)
@@ -70,9 +72,12 @@ static func apply(setup: PlayerSetup, factor: float) -> void:
 
 
 ## Fable Nov 15 (Part 4): the ease is a rule of the fight like any other, so it is shown (it was applied silently: foes with red attack
-## numbers and nothing to say why). Null when the zone is not eased right now. A rule on the enemy's side that helps the player (green).
+## numbers and nothing to say why). Null when the fight is not eased. A rule on the enemy's side that helps the player (green).
+## Dec 8 (Part A): the owner's text, one thing per line; a line that does not apply is left out (no attack part in the Gainlands).
 const BADGE_NAME: String = "Caught Unprepared"
 const BADGE_ICON: String = "delapouite/temporary-shield"
+const BADGE_INTRO: String = "They weren't expecting you this soon."
+const BADGE_ENDS: String = "Lasts until you free your first zone; then Primm is on alert."
 
 
 static func badge(zone_id: String, zones_freed: int, zone_freed: bool = false) -> RuleBadges.Badge:
@@ -80,13 +85,21 @@ static func badge(zone_id: String, zones_freed: int, zone_freed: bool = false) -
 	var attack: int = attack_ease(zone_id, zones_freed, zone_freed)
 	if is_equal_approx(factor, 1.0) and attack == 0:
 		return null
-	var parts: PackedStringArray = []
-	if attack != 0:
-		parts.append("their units get %d attack" % attack)
-	if factor < 1.0:
-		parts.append("they have about %d%% less HP" % roundi((1.0 - factor) * 100.0))
-	var text: String = "You reached this zone earlier than its foes expected: %s. This fades as you free other zones." % " and ".join(parts)
 	var covered: Array[Modifier] = []
 	if attack != 0:
 		covered.append(CardBuilder.modifier(Modifier.Kind.STAT_CHANGE, attack, Modifier.ANY_COLOR, 0))
-	return RuleBadges.special(BADGE_NAME, text, BADGE_ICON, covered, true)
+	return RuleBadges.special(BADGE_NAME, badge_text(factor, attack), BADGE_ICON, covered, true)
+
+
+## "They weren't expecting you this soon. / Enemy HP: about 20% lower. Enemy units: -1 attack. / Lasts until ..."
+static func badge_text(factor: float, attack: int) -> String:
+	var numbers: PackedStringArray = []
+	if factor < 1.0:
+		numbers.append("Enemy HP: about %d%% lower." % roundi((1.0 - factor) * 100.0))
+	if attack != 0:
+		numbers.append("Enemy units: %d attack." % attack)
+	var lines: PackedStringArray = [BADGE_INTRO]
+	if not numbers.is_empty():
+		lines.append(" ".join(numbers))
+	lines.append(BADGE_ENDS)
+	return "\n".join(lines)
