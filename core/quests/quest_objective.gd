@@ -26,6 +26,9 @@ enum TargetKind { NONE, NPC, SPOT, ITEM_COUNT, BATTLE, DUNGEON, ZONE_FLAG }
 @export var parts: Array[Dictionary] = []
 ## A step done in a menu (open a pack, equip a piece): it has no place in the world, so it needs no marker (the quest audit accepts it).
 @export var menu_step: bool = false
+## Dec 8 (Part D1): a step whose thing the player has to FIND (the key to the door under the well): no marker on purpose - the quest
+## audit accepts it, as it does a menu step.
+@export var search_step: bool = false
 
 
 static func make(label: String, cond: Condition) -> QuestObjective:
@@ -94,6 +97,11 @@ func way_open(state: UnlockState) -> bool:
 
 
 ## Marks a menu step (no world marker by design).
+func to_find() -> QuestObjective:
+	search_step = true
+	return self
+
+
 func in_menu() -> QuestObjective:
 	menu_step = true
 	return self

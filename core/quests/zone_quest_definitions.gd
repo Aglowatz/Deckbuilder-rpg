@@ -125,6 +125,8 @@ static func _add_parts(quest: QuestData) -> void:
 			quest.objectives[0].part(kind_battle, HeapZone.ID, QuestMarkers.SPOT_ROAMERS, "Scavengers (any)")
 		SIDE_GOUR:
 			quest.objectives[0].part(kind_spot, BuffetZone.ID, QuestMarkers.SPOT_CHESTS, "A hidden stash (any)")
+		SIDE_TOWN:
+			quest.objectives[0].to_find()  # Dec 8 (Part D1): the key's chest is found, not pointed at
 		CapitalZone.QUEST_WHEELS:
 			for number: int in range(1, 4):
 				quest.objectives[0].part(kind_spot, CapitalZone.ID, "wheel_%d" % number, "Energy Wheel %d" % number, Condition.secret_found(CapitalZone.secret_id("wheel", str(number))))

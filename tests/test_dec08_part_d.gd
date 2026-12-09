@@ -29,6 +29,7 @@ func test_the_key_step_has_no_marker_and_reads_as_a_search() -> void:
 	assert_true(Session.quest_log.is_active(ZoneQuestDefinitions.SIDE_TOWN))
 	assert_eq(quest.objectives[0].target_id, "", "the step names no spot")
 	assert_true(quest.objectives[0].parts.is_empty(), "and has no marked parts")
+	assert_true(quest.objectives[0].search_step, "on purpose: the quest audit knows it is a thing to find")
 	assert_true(QuestMarkers.targets_for(quest, "town", Session.quest_log, Session.unlock_state()).is_empty(), "no chevron, arrow or map dot for it")
 	for target: Dictionary in QuestMarkers.all_targets("town", Session.quest_log, Session.unlock_state()):
 		assert_ne(str(target.get("spot", "")), ZoneQuestDefinitions.WELL_KEY_SPOT, "no map dot on the chest from any quest")

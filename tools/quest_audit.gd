@@ -202,7 +202,7 @@ func _check_quest(quest: QuestData) -> void:
 		if not objective.target_id.is_empty() and objective.target_id != QuestDefinitions.OUTSKIRTS_SPOT and not _spot_declared(objective.target_id):
 			errors.append("%s: target spot '%s' is declared by no world script or zone" % [step_where, objective.target_id])
 		# Fable pass Nov 10 (Part 1.1): every step marks something (a person, an item, a place, an enemy), unless it is a menu step by design.
-		if not objective.has_marker() and not objective.menu_step:
+		if not objective.has_marker() and not objective.menu_step and not objective.search_step:
 			errors.append("%s: no marker target (give it .at(...) or .part(...) - a person, an item, a place or an enemy; a menu step says .in_menu())" % step_where)
 		for part: Dictionary in objective.parts:
 			var part_area: String = str(part.get("area", ""))
