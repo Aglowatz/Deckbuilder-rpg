@@ -74,6 +74,9 @@ var auto_end_turn: bool = false
 ## Fresh eyes round 2 (Oct 31): the first-time tips (the duel's coach bubbles, the screens' "Tip:" panels). Off = none are shown; turning it
 ## back on shows the ones not yet seen (each is still once-ever).
 var tutorial_tips: bool = true
+## Dec 8 (Part C2): a tip the player can click shows first in the centre of the screen, then moves down to its usual spot. Off = it
+## appears at its usual spot at once.
+var tips_centre_first: bool = true
 ## Adds a Path symbol wherever a Path is shown only by its colour. Overnight Nov 9, Part 4: ON by default (the four Path colours collide for
 ## red-green colour blindness, and the symbols help everyone tell the Paths apart); flip DEFAULT_COLORBLIND_SYMBOLS to change the default.
 const DEFAULT_COLORBLIND_SYMBOLS: bool = true
@@ -466,6 +469,7 @@ func save_settings(path: String = PATH) -> void:
 	config.set_value("battle", "confirm_end_turn", confirm_end_turn)
 	config.set_value("battle", "auto_end_turn", auto_end_turn)
 	config.set_value("battle", "tutorial_tips", tutorial_tips)
+	config.set_value("battle", "tips_centre_first", tips_centre_first)
 	config.set_value("battle", "opponent_cards", opponent_cards)
 	config.set_value("hud", "goal_pointer", goal_pointer)
 	config.set_value("input", "always_sprint", always_sprint)
@@ -545,6 +549,7 @@ func load_settings(path: String = PATH) -> void:
 	confirm_end_turn = bool(config.get_value("battle", "confirm_end_turn", confirm_end_turn))
 	auto_end_turn = bool(config.get_value("battle", "auto_end_turn", auto_end_turn))
 	tutorial_tips = bool(config.get_value("battle", "tutorial_tips", tutorial_tips))
+	tips_centre_first = bool(config.get_value("battle", "tips_centre_first", tips_centre_first))
 	goal_pointer = bool(config.get_value("hud", "goal_pointer", goal_pointer))
 	always_sprint = bool(config.get_value("input", "always_sprint", always_sprint))
 	colorblind_symbols = bool(config.get_value("access", "colorblind_symbols", colorblind_symbols))
@@ -664,6 +669,7 @@ func reset_to_defaults() -> void:
 	confirm_end_turn = true
 	auto_end_turn = false
 	tutorial_tips = true
+	tips_centre_first = true
 	opponent_cards = 0
 	goal_pointer = true
 	always_sprint = false

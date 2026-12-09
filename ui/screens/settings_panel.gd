@@ -281,6 +281,8 @@ func _build_text() -> void:
 	_body.add_child(_row("Opponent spells and traps", opponent))
 	# Fresh eyes round 2 (Oct 31): the once-ever first-time tips can be switched off (and back on) here.
 	_body.add_child(_check("Tutorial tips (first-time hints in duels and on new screens)", Settings.tutorial_tips, _on_tutorial_tips, "TutorialTipsCheck"))
+	# Dec 8 (Part C2)
+	_body.add_child(_check("Show a new tip in the centre of the screen first", Settings.tips_centre_first, _on_tips_centre_first, "TipsCentreCheck"))
 	_sample = UIKit.label("", &"", 27, UIStyle.PARCHMENT)
 	_sample.name = "DialogueSample"
 	MenuText.skip(_sample)  # the sample shows the dialogue size, not the menu size
@@ -710,6 +712,11 @@ func _on_confirm_end_turn(pressed: bool) -> void:
 
 func _on_auto_end_turn(pressed: bool) -> void:
 	Settings.auto_end_turn = pressed
+	_saved()
+
+
+func _on_tips_centre_first(pressed: bool) -> void:
+	Settings.tips_centre_first = pressed
 	_saved()
 
 

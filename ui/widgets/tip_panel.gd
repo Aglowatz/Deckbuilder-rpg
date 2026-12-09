@@ -34,8 +34,12 @@ static func show_once(parent: Control, flag: StringName, title: String, text: St
 	var body: RichTextLabel = UIKit.rich(text, 22)
 	body.custom_minimum_size = Vector2(760, 0)
 	column.add_child(body)
-	UIKit.pop_in(tip)
-	Audio.sfx(&"ui_open", -8.0)
+	tip._home = position
+	if Settings.tips_centre_first:
+		tip._begin_centre()  # Dec 8 (Part C2): in the centre first, then down to its usual spot
+	if tip._phase != Phase.WAITING:
+		UIKit.pop_in(tip)
+		Audio.sfx(&"ui_open", -8.0)
 	tip._keep_on_screen.call_deferred()
 	# Import Nov 8 (C1b F11): the body's height is only known a frame or two later - the box re-fits whenever it grows, so its last line
 	# never spills below the frame or off the screen.
@@ -48,9 +52,129 @@ func _keep_on_screen() -> void:
 	var parent_control: Control = get_parent() as Control
 	if parent_control == null or parent_control.size.x < 100.0:
 		return
+	if _phase == Phase.CENTRE or _phase == Phase.WAITING:
+		_place_centre()
+		return
+	if _phase == Phase.MOVING:
+		return  # the glide ends on the usual spot (`_arrive`)
+	position = _fitted(position)
+
+
+## `at` moved back inside the parent (12 px from every edge).
+func _fitted(at: Vector2) -> Vector2:
+	var parent_control: Control = get_parent() as Control
+	if parent_control == null or parent_control.size.x < 100.0:
+		return at
 	var room: Vector2 = parent_control.size
-	position.x = clampf(position.x, 12.0, maxf(12.0, room.x - size.x - 12.0))
-	position.y = clampf(position.y, 12.0, maxf(12.0, room.y - size.y - 12.0))
+	return Vector2(clampf(at.x, 12.0, maxf(12.0, room.x - size.x - 12.0)), clampf(at.y, 12.0, maxf(12.0, room.y - size.y - 12.0)))
+
+
+# ---- Dec 8 (Part C2): centre first ------------------------------------------------------------------------------------------------
+## A tip appears in the centre of the screen, a little larger, for CENTRE_SECONDS or until the player clicks, presses a key or moves the
+## stick; then it glides down to its usual spot (GLIDE_SECONDS, eased), where it stays. It is clickable the whole time ("Got it", E).
+## Never in the centre over a battle or a conversation: the tip waits unseen (WAITING) until they are over, then shows in the centre.
+## Settings > Text > "Show a new tip in the centre of the screen first" turns it off (the tip then appears at its usual spot at once).
+enum Phase { HOME, WAITING, CENTRE, MOVING }
+
+const CENTRE_SECONDS: float = 2.6
+const GLIDE_SECONDS: float = 0.55
+const CENTRE_SCALE: float = 1.18
+
+var _phase: Phase = Phase.HOME
+var _home: Vector2 = Vector2.ZERO
+var _centre_age: float = 0.0
+var _glide: Tween = null
+## Tests: a fixed answer instead of the scene's (`busy_now`).
+static var busy_override: Callable = Callable()
+
+
+func phase() -> Phase:
+	return _phase
+
+
+func home() -> Vector2:
+	return _fitted(_home)
+
+
+## True while a battle or a conversation is on screen: the scene is the battle, or its dialogue box is talking.
+static func busy_now(from: Node) -> bool:
+	if busy_override.is_valid():
+		return bool(busy_override.call())
+	var tree: SceneTree = from.get_tree() if from != null and from.is_inside_tree() else null
+	var scene: Node = tree.current_scene if tree != null else null
+	if scene == null:
+		return false
+	if scene is BattleScreen:
+		return true
+	var box: DialogueBox = scene.get("dialogue") as DialogueBox
+	return box != null and box.active
+
+
+func _begin_centre() -> void:
+	if busy_now(self):
+		_phase = Phase.WAITING
+		visible = false
+		return
+	_phase = Phase.CENTRE
+	_centre_age = 0.0
+	visible = true
+	scale = Vector2.ONE * CENTRE_SCALE
+	_place_centre()
+
+
+func _place_centre() -> void:
+	var parent_control: Control = get_parent() as Control
+	if parent_control == null:
+		return
+	pivot_offset = size * 0.5
+	position = ((parent_control.size - size) * 0.5).round()
+
+
+## Starts the glide to the usual spot (the time ran out, or the player clicked, pressed a key or moved).
+func settle() -> void:
+	if _phase != Phase.CENTRE:
+		return
+	_phase = Phase.MOVING
+	var target: Vector2 = home()
+	if Settings.reduce_motion or not is_inside_tree():
+		_arrive()
+		return
+	_glide = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	_glide.tween_property(self, "position", target, GLIDE_SECONDS)
+	_glide.tween_property(self, "scale", Vector2.ONE, GLIDE_SECONDS)
+	_glide.chain().tween_callback(_arrive)
+
+
+func _arrive() -> void:
+	if _glide != null and _glide.is_valid():
+		_glide.kill()
+	_glide = null
+	_phase = Phase.HOME
+	scale = Vector2.ONE
+	position = home()
+
+
+func _centre_tick(delta: float) -> void:
+	if _phase == Phase.WAITING:
+		if not busy_now(self):
+			_begin_centre()
+			if _phase == Phase.CENTRE:
+				UIKit.pop_in(self)
+				Audio.sfx(&"ui_open", -8.0)
+				_age = 0.0
+	elif _phase == Phase.CENTRE:
+		_place_centre()
+		_centre_age += delta
+		if _centre_age >= CENTRE_SECONDS:
+			settle()
+
+
+## A click, a key or a pad press, or a push of the stick: the player is getting on with it, so the tip goes to its spot.
+static func is_player_action(event: InputEvent) -> bool:
+	if event is InputEventMouseButton or event is InputEventKey or event is InputEventJoypadButton:
+		return event.is_pressed() and not event.is_echo()
+	var stick: InputEventJoypadMotion = event as InputEventJoypadMotion
+	return stick != null and absf(stick.axis_value) > 0.5
 
 
 ## Import Nov 8 (C7 F12, C3 F6): a tip never sits over the screen while the player uses it. A click anywhere outside it folds it into a small
@@ -95,7 +219,12 @@ func expand() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if _dismissed or _age < GUARD_TIME or not is_visible_in_tree() or is_collapsed():
+	if _phase == Phase.CENTRE and not _dismissed and _age >= GUARD_TIME and is_player_action(event):
+		var click: InputEventMouseButton = event as InputEventMouseButton
+		if click == null or not get_global_rect().has_point(click.global_position):
+			settle()  # Dec 8 (Part C2): the first click or key sends it to its spot (it does not fold into its pill)
+			return
+	if _dismissed or _age < GUARD_TIME or not is_visible_in_tree() or is_collapsed() or _phase != Phase.HOME:
 		return
 	var press: InputEventMouseButton = event as InputEventMouseButton
 	if press != null and press.pressed and not get_global_rect().has_point(press.global_position):
@@ -121,6 +250,7 @@ var _dismissed: bool = false
 
 func _process(delta: float) -> void:
 	_age += delta
+	_centre_tick(delta)
 
 
 func _unhandled_input(event: InputEvent) -> void:

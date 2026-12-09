@@ -261,6 +261,7 @@ func _build_ui() -> void:
 			tracker.position = Vector2(24, 24)
 			host.add_child(tracker)
 		_postgame_markers = QuestMarkerLayer.install(self, Areas.START, _camera, _resolve_postgame_spot, host)
+		_postgame_markers.hush = func() -> bool: return _locked or (dialogue != null and dialogue.active)  # Dec 8 (Part C1)
 		if not _screenshot_args.has("plain"):
 			_show_pending_popups.call_deferred()  # Dec 4: back from the Lab, its reward boxes open here
 	if not _screenshot_args.is_empty():
@@ -430,6 +431,7 @@ func _show_cave_beacon() -> void:
 	var gate: Vector3 = area.anchors.get("gate", Vector3.ZERO) as Vector3
 	_beacon = QuestMarkerLayer.install(self, Areas.START, _camera, func(_spot_id: String) -> Dictionary: return {}, _hud_host)
 	_beacon.set_fixed_objective({"pos": gate, "top": 1.9})
+	_beacon.hush = func() -> bool: return _locked or (dialogue != null and dialogue.active)  # Dec 8 (Part C1): the cave beacon and its arrow too
 
 
 ## Walking into the treeline (outside the nooks and the tunnel, which are secrets on purpose) makes the Wanderer talk themselves back to the cave. No exploring yet.

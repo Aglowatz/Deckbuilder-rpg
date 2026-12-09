@@ -1242,6 +1242,7 @@ func _build_ui() -> void:
 	minimap.setup(def.id, builder, player, _collect_pois)
 	minimap.full_map_requested.connect(_open_full_map)
 	quest_markers = QuestMarkerLayer.install(self, def.id, _camera, _resolve_marker_spot, host)
+	quest_markers.hush = func() -> bool: return _locked or (dialogue != null and dialogue.active)  # Dec 8 (Part C1): no arrows over a conversation
 	# Fable pass Nov 10 (Part 1.6): the goal arrows follow a walkable route over this zone's ground, and the map's goal rows name their area
 	quest_markers.set_routing(_route_walkable, _route_through_gates, builder.map_bounds(), _route_grid(), _route_budget_usec())
 	quest_markers.area_namer = func(at: Vector3) -> String:

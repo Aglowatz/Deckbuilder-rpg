@@ -86,6 +86,25 @@ static func install(parent: Node, area_id: String, cam: Camera3D, resolver: Call
 	return layer
 
 
+## Dec 8 (Part C1): while a conversation or a cutscene is open nothing of the layer shows - the goal chevrons and rings, the marks over
+## heads and the three edge arrows (the quest arrow kept pointing across an open dialogue). The scene gives `hush` (true while its
+## dialogue box is talking or the scene is locked by a story scene, a notice, a hand-in or a shop greeting); everything is back the
+## frame it turns false. `hushed` is the state now (tests, probes).
+var hush: Callable
+var hushed: bool = false
+
+
+func apply_hush() -> void:
+	var now: bool = hush.is_valid() and bool(hush.call())
+	if now == hushed:
+		return
+	hushed = now
+	visible = not now
+	for arrow: QuestEdgePointer in [pointer, side_pointer, where_pointer]:
+		if arrow != null:
+			arrow.visible = not now
+
+
 func _exit_tree() -> void:
 	OcclusionFader.focus_points = [] as Array[Vector3]
 
@@ -98,6 +117,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
+	apply_hush()
 	for guide: RouteGuide in _guides:
 		guide.work()
 	_steer()
