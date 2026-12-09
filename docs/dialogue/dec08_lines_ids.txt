@@ -1,0 +1,11 @@
+core/zone/zone_order_ease.gd::badge
+data/story/intro_story.tres::zone.primm_alert.title
+data/story/intro_story.tres::zone.primm_alert.body
+data/story/intro_story.tres::zone.primm_alert.line
+ui/battle/tutorial_layer.gd::STEPS/eat_garbage/text
+ui/card/keyword_info.gd::Eat Garbage
+data/story/intro_story.tres::cave_mouth.maren/2
+data/dungeons/dungeon_content.json::cave_mouth.maren_path/1
+data/story/intro_story.tres::quest.armory.done/4
+app/game_session.gd::complete_quest/armory unlock line
+data/story/refusemancer_story.tres::npc.marigold.intro/1

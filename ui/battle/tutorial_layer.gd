@@ -51,7 +51,7 @@ const STEPS: Array[Dictionary] = [
 	{"id": "exhaust", "title": "Exhaust", "info": true,
 		"text": "[b]Exhaust[/b] means the card turns sideways and is spent until your next turn. A card with \"Exhaust:\" in its text pays that way to use its ability, so it can only do it once a turn."},
 	{"id": "eat_garbage", "title": "Eat garbage", "info": true,
-		"text": "[b]Eat garbage[/b] is a cost: 1 energy and one Garbage from your tray. A Raccoon makes the energy free. Delicious, apparently."},
+		"text": "[b]Eat garbage[/b] is a cost: 1 energy and one Garbage from your tray. Delicious, apparently."},
 	{"id": "plate", "title": "Plate", "info": true,
 		"text": "To [b]Plate[/b] a unit is to turn it into a 1/1 Snack with no abilities, however big it was. Some cards only Plate small units: the card says so."},
 	{"id": "reinstate", "title": "Reinstate", "info": true,

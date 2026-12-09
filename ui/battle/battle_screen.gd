@@ -2915,7 +2915,11 @@ func _show_result() -> void:
 		# Oct 31 - Nov 1 (late-game critic #15): "the dungeon" only when there is one (a fight outside a run said it too).
 		# Fix pass Nov 7 (owner decisions D1, D2): no penalty; a dungeon starts over.
 		# Fable pass Nov 10 (Part 4.1): plain words - a dungeon starts over from its first room; what was won stays won. No "losing costs nothing".
-		var where: String = "You are carried out to the respawn point at full HP. The dungeon starts over from its first room." if Session.run != null else "You come to, a little bruised."
+		var where: String = "You come to, a little bruised."
+		if Session.run != null:
+			# Dec 8 (Part B4): the place by name ("the respawn point" before)
+			var wake_place: String = Session.loss_wake_place()
+			where = "You are carried out to %s at full HP. The dungeon starts over from its first room." % (wake_place if not wake_place.is_empty() else "the Shuffle House")
 		var kept: String = "The cards and gold you already won are kept."
 		if Session.can_retry_primm(context):
 			where = primm_defeat_text()  # Fable Nov 12c (A9): two choices, in plain words

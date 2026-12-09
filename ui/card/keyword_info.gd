@@ -42,7 +42,7 @@ const GLOSSARY: Dictionary = {
 	"Any number": "You choose how many, from none to all you have: a pop-up asks when the card is played, and shows what each amount does. \"Use X\" works the same and needs at least one. A card that says \"use all your...\" takes every one, with no choice.",
 	"Buff": "+1/+1 permanently.",
 	"Overexert": "Exhaust, and this unit does not refresh next turn.",
-	"Eat Garbage": "A cost: pay 1 energy and use a Garbage. (The Raccoon makes the energy free.) Some cards also say \"lose N HP\" - that is a separate, written cost.",
+	"Eat Garbage": "A cost: pay 1 energy and use a Garbage. Some cards also say \"lose N HP\" - that is a separate, written cost.",
 }
 
 

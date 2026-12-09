@@ -3129,8 +3129,7 @@ func complete_quest(quest_id: String) -> bool:
 		if flag_name.begins_with("capital_insight_"):
 			summary.unlocks.append("Insight into %s" % Villain.display_name())
 	if quest_id == QuestDefinitions.ARMORY:
-		_open_the_armory()
-		summary.unlocks.append("All five equipment slots")
+		_open_the_armory()  # Dec 8 (Part B3): no "All five equipment slots" line on the quest pop-up any more (the owner's cut)
 	if quest.reward_xp > 0:
 		summary.xp = quest.reward_xp
 		var gained: Array[LevelData] = add_xp(quest.reward_xp)
@@ -5326,8 +5325,14 @@ func complete_battle(context: BattleContext) -> void:
 		# Fix pass Nov 7 (owner decisions D1, D2): this replaces the Nov 4-5 retry in place - a loss in the cave sends the hero back to the
 		# forest clearing at full HP and the cave starts over (cards and gold won are kept; nothing else is lost).
 		keep_cave_cards_in_deck()
-		abandon_run(CAVE_LOSS_NOTICE)
-		toasts.show_toast(CAVE_LOSS_NOTICE, UIStyle.GOLD, CardIcons.ui("fountain"))
+		# Dec 8 (Part B4): the notice names the place the hero really wakes in (it said "the forest clearing" after every lost dungeon,
+		# Crosspath's and the zones' too). Worked out before the run is put away.
+		var loss_notice: String = loss_wake_notice()
+		if wakes_in_town_square():
+			has_town_return_position = false  # the square itself, never a spot kept from an earlier fight
+		abandon_run(loss_notice)
+		if not loss_notice.is_empty():
+			toasts.show_toast(loss_notice, UIStyle.GOLD, CardIcons.ui("fountain"))
 		return
 	if context.boss_phase >= 0 and context.boss_phase < PrimmBoss.PHASES - 1:
 		boss_phase = context.boss_phase + 1
@@ -5641,6 +5646,39 @@ func keep_cave_cards_in_deck() -> void:
 
 
 const CAVE_LOSS_NOTICE: String = "You come round in the forest clearing at full HP. The cave starts over; the cards and gold you won are kept."
+
+
+## Dec 8 (Part B4): where a lost dungeon run wakes the hero, as the notice says it: the forest clearing (the first cave before the town is
+## reached, the Path-ology Lab), Crosspath's town square (the cave later, and the dungeons entered from the town), or the zone's hub (a
+## zone's main and side dungeons; the zone's own wake scene then says the rest). "" for a draft dungeon: it ends at the Shuffle House with
+## its own results.
+func loss_wake_place() -> String:
+	if draft_dungeon_active:
+		return ""
+	if mini_active and dungeon_key == PathologyLab.DUNGEON_ID:
+		return "the forest clearing"
+	if (main_dungeon_active or mini_active) and not town_side_active and zone_run != null and ZoneDefs.has_def(zone_run.zone_id):
+		var name: String = ZoneDefs.get_def(zone_run.zone_id).display_name
+		return "the hub of %s" % (("the " + name.substr(4)) if name.begins_with("The ") else name)
+	if flag(&"trial_cleared"):
+		return "Crosspath's town square"
+	return "the forest clearing"
+
+
+## True when a loss right now puts the hero in Crosspath's town square.
+func wakes_in_town_square() -> bool:
+	return loss_wake_place() == "Crosspath's town square"
+
+
+## The notice for a lost dungeon run ("" when there is none). The first cave keeps its exact wording (`CAVE_LOSS_NOTICE`).
+func loss_wake_notice() -> String:
+	var place: String = loss_wake_place()
+	if place.is_empty():
+		return ""
+	var cave: bool = not main_dungeon_active and not mini_active
+	if cave and place == "the forest clearing":
+		return CAVE_LOSS_NOTICE
+	return "You come round in %s at full HP. The %s starts over; the cards and gold you won are kept." % [place, "cave" if cave else "dungeon"]
 
 
 func abandon_run(notice: String = "") -> void:
