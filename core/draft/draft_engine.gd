@@ -166,7 +166,8 @@ static func make_offer(content: ContentSet, state: DraftState) -> void:
 			state.offer = {"kind": KIND_CARD, "pick": int(step["pick"]), "high": high, "options": card_offer(content, state, high)}
 		KIND_EQUIPMENT:
 			var slot: int = _next_slot(content, state)
-			var pieces: Array[String] = equipment_offer(content, state, slot)
+			# Dec 8 (Part E2): a piece only for some kinds of table is never offered at the others (the Bloodsand Boots: High Rollers only)
+			var pieces: Array[String] = equipment_offer(content, state, slot, 99, DraftRules.equipment_excluded(DraftArena.kind_of(state.challenge_id)))
 			state.offer = {"kind": KIND_EQUIPMENT, "pick": int(step["pick"]), "slot": slot, "options": pieces}
 			for piece_id: String in pieces:
 				if not state.offered_equipment.has(piece_id):
@@ -307,7 +308,7 @@ static func _next_slot(content: ContentSet, state: DraftState) -> int:
 			used[int(piece.slot)] = true
 	var free: Array[int] = []
 	for slot: int in range(EquipmentData.Slot.size()):
-		if not used.has(slot) and equipment_pool(content, slot, state.paths).size() > 0:
+		if not used.has(slot) and equipment_pool(content, slot, state.paths, 99, DraftRules.equipment_excluded(DraftArena.kind_of(state.challenge_id))).size() > 0:
 			free.append(slot)
 	if free.is_empty():
 		for slot: int in range(EquipmentData.Slot.size()):

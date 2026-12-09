@@ -59,6 +59,12 @@
 		],
 		"dealers_visor": []
 	},
+	"equipment_only_at": {
+		"bloodsand_boots": [
+			"high"
+		]
+	},
+	"_equipment_only_at": "Pieces ANYONE (the player's own picks and the opponents') may draft only at the kinds of challenge listed. The owner, Dec 8: the Bloodsand Boots (whenever you are dealt damage, draw a card) are too strong for normal drafts - High Rollers table only (high).",
 	"_rival_equipment_only_at": "Pieces an OPPONENT may draft only at the kinds of challenge listed (the player's own offers are not touched). The owner, Nov 25: Hover Boots only for opponents at the High Rollers table (high) - never in a zone draft, Classic, the Draft of the Day, a Dungeon Draft, Mystery Mini or the Shuffled Halls.",
 	"banned_items": [],
 	"banned_cards": [],

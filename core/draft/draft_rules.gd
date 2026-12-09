@@ -182,10 +182,23 @@ static func dungeon_rewards() -> Dictionary:
 	return found as Dictionary if found is Dictionary else {}
 
 
-## The pieces an opponent may NOT draft in a challenge of `kind` (id -> true): those the rules allow opponents only at other
-## kinds ("rival_equipment_only_at"; Nov 25: Hover Boots only at the High Rollers table).
-static func rival_equipment_excluded(kind: String) -> Dictionary:
+## Dec 8 (Part E2): the pieces NOBODY may draft in a challenge of `kind` (id -> true) - not the player, not an opponent: those the
+## rules allow only at other kinds ("equipment_only_at": the Bloodsand Boots only at the High Rollers table).
+static func equipment_excluded(kind: String) -> Dictionary:
 	var result: Dictionary = {}
+	var table: Variant = data().get("equipment_only_at", {})
+	if table is Dictionary:
+		for id: Variant in (table as Dictionary).keys():
+			var kinds: Variant = (table as Dictionary)[id]
+			if kinds is Array and not (kinds as Array).has(kind):
+				result[str(id)] = true
+	return result
+
+
+## The pieces an opponent may NOT draft in a challenge of `kind` (id -> true): those the rules allow opponents only at other
+## kinds ("rival_equipment_only_at"; Nov 25: Hover Boots only at the High Rollers table), and those nobody may (`equipment_excluded`).
+static func rival_equipment_excluded(kind: String) -> Dictionary:
+	var result: Dictionary = equipment_excluded(kind)
 	var table: Variant = data().get("rival_equipment_only_at", {})
 	if table is Dictionary:
 		for id: Variant in (table as Dictionary).keys():

@@ -36,7 +36,7 @@ func test_trey_stands_by_the_entrance_and_dex_by_the_trivia_corner() -> void:
 				dex = entry
 		assert_eq(str(trey.get("anchor", "")), "spawn")
 		assert_ne(str(trey.get("anchor", "")), str(dex.get("anchor", "")), "%s: not at Dex's table" % zone_id)
-	assert_lt(DraftHost.offset_for("refusemancer").x, 0.0, "the Verdant Dump: on the left of the entrance")
+	assert_gt(DraftHost.offset_for("refusemancer").x, 0.0, "the Verdant Dump: on the right of the entrance (Dec 8: the left was 3 m from the Rift station)")
 	assert_eq(DraftHost.anchor_for("no_such_zone"), DraftHost.FALLBACK_ANCHOR)
 
 

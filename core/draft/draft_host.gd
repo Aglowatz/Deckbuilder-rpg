@@ -20,14 +20,16 @@ const FINALE_QUEST: String = "draft_last_pick"
 ## Where he stands in each zone. Fable big pass Nov 23 (the owner): near where the hero arrives, not at Dex's elbow by the trivia
 ## corner (he stood 36 to 57 m from the entrance, beside the other card table). `ZONE_SPOTS`: an offset from the zone's arrival
 ## point ("spawn"), found with `tools/trey_spot_scan.gd` (open ground, 1.3 m clear all round, 3.2 m from anyone else). The Verdant
-## Dump: the first tier past the entrance bridge, on the left. A zone without a row keeps the old place by the trivia corner.
+## Dump: the first tier past the entrance bridge, on the RIGHT (Dec 8, Part E1, the owner: on the left he stood 3 m from Rip's Rift
+## station at (42, 130); he is 16 m from it now, at (58, 133), the same 13.6 m from the arrival point and in view from the bridge).
+## A zone without a row keeps the old place by the trivia corner.
 const ANCHOR: String = "spawn"
 const FALLBACK_ANCHOR: String = "quiz"
 const OFFSET: Vector3 = Vector3(2.6, 0.0, 2.4)
 const ZONE_SPOTS: Dictionary = {
 	"beefcake": Vector3(5.0, 0.0, -15.5),
 	"gourmand": Vector3(-5.5, 0.0, -13.5),
-	"refusemancer": Vector3(-8.0, 0.0, -11.0),
+	"refusemancer": Vector3(8.0, 0.0, -11.0),
 	"necrocrat": Vector3(4.0, 0.0, -8.0),
 }
 ## His line while the Shuffle House is still closed and at least one zone draft is won: where it is and what opens it.
