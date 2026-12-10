@@ -707,7 +707,7 @@ func _fill_done(draft: DraftState) -> void:
 		none.name = "KeepNone"
 		body.add_child(none)
 	elif draft.full_win() and draft.kept_card.is_empty() and not bool(pay.get("no_prize", false)):
-		body.add_child(DraftKit.text("Keep one card of your drafted deck. It goes into your collection." if _all_keepable(draft) else "Keep one card of your drafted deck. It goes into your collection. Darker cards are not unlocked yet.", 34, DraftKit.CREAM))
+		body.add_child(DraftKit.text("Keep one card of your drafted deck. It goes into your collection." if _all_keepable(draft) else "Keep one card of your drafted deck. It goes into your collection. Darker cards can't be kept yet: point at one or press it to see why.", 34, DraftKit.CREAM))
 		var scroll: ScrollContainer = ScrollContainer.new()
 		scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -753,9 +753,13 @@ func _fill_done(draft: DraftState) -> void:
 				tile.name = "Locked_%s" % id
 				tile.set_meta("keep_locked", true)
 				view.modulate = Color(0.42, 0.42, 0.5, 1.0)
-				tile.tooltip_text = Session.KEEP_LOCKED_HINT
+				tile.tooltip_text = Session.draft_keep_block(id)  # Dec 10 (Part D2): why - not unlocked yet (reward-locked), or sealed until Primm
+				var source: String = CardAvailability.hint(card) if CardAvailability.is_reward_locked(card) and tile.tooltip_text == Session.KEEP_LOCKED_HINT else ""
+				if not source.is_empty():
+					tile.tooltip_text += "
+" + source
 				tile.mouse_default_cursor_shape = Control.CURSOR_FORBIDDEN
-				var tag: Label = UIKit.label("Not unlocked yet", &"", 17, Color(1.0, 0.86, 0.5), HORIZONTAL_ALIGNMENT_CENTER)
+				var tag: Label = UIKit.label(Session.draft_keep_tag(id), &"", 18, Color(1.0, 0.86, 0.5), HORIZONTAL_ALIGNMENT_CENTER)
 				tag.name = "LockedTag"
 				tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 				tag.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
@@ -763,9 +767,10 @@ func _fill_done(draft: DraftState) -> void:
 				tag.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
 				tag.add_theme_constant_override("outline_size", 6)
 				tile.add_child(tag)
+				var why: String = tile.tooltip_text
 				tile.pressed.connect(func() -> void:
 					Audio.sfx(&"ui_error")
-					_toast_locked())
+					_toast_locked(why))
 			grid.add_child(tile)
 		return
 	if not draft.kept_card.is_empty():
@@ -783,14 +788,14 @@ func _all_keepable(draft: DraftState) -> bool:
 
 
 ## Dec 9 night (Part B3): pressing a locked card (a controller has no hover) says why nothing happened.
-func _toast_locked() -> void:
+func _toast_locked(why: String = Session.KEEP_LOCKED_HINT) -> void:
 	var old: Node = find_child("KeepLockedNote", true, false)
 	if old != null:
 		old.free()
 	var note: PanelContainer = UIKit.panel(&"DarkPanel")
 	note.name = "KeepLockedNote"
 	note.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	note.add_child(UIKit.label(Session.KEEP_LOCKED_HINT, &"", 24, Color(1.0, 0.86, 0.5), HORIZONTAL_ALIGNMENT_CENTER))
+	note.add_child(UIKit.label(why, &"", 24, Color(1.0, 0.86, 0.5), HORIZONTAL_ALIGNMENT_CENTER))
 	add_child(note)
 	note.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	note.offset_top -= 90

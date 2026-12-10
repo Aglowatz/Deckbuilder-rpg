@@ -4767,20 +4767,39 @@ func draft_fee(challenge_id: String) -> int:
 ## encounters) are Mystery Mini's.
 func draft_dungeon_keys() -> Array[String]:
 	var keys: Array[String] = []
-	for zone_id: String in DraftChallenges.ZONES:
-		if MainDungeons.has_def(zone_id) and is_zone_completed(zone_id):
-			keys.append(zone_id)
-	if MainDungeons.has_def(CapitalZone.ID) and is_zone_completed(CapitalZone.ID):
-		keys.append(CapitalZone.ID)
+	for slot: Dictionary in draft_dungeon_slots():
+		if bool(slot["unlocked"]):
+			keys.append(str(slot["key"]))
+	return keys
+
+
+## Dec 10 (Part D1): every dungeon the Dungeon Draft can ever list, in the list's order, unlocked or not:
+## [{"key", "name", "unlocked": bool, "how": what opens it ("Clear the Test Kitchen once")}]. The four zones' main dungeons,
+## the Capital's, every large side and postgame dungeon, then the Shuffled Halls.
+func draft_dungeon_slots() -> Array[Dictionary]:
+	var slots: Array[Dictionary] = []
+	var zone_ids: Array[String] = []
+	zone_ids.assign(DraftChallenges.ZONES)
+	zone_ids.append(CapitalZone.ID)
+	for zone_id: String in zone_ids:
+		if MainDungeons.has_def(zone_id):
+			slots.append(_draft_dungeon_slot(zone_id, is_zone_completed(zone_id)))
 	var extra: Array = DraftRules.dungeon().get("large_extra", []) as Array
 	for plan: DungeonCatalog.Blueprint in DungeonCatalog.all():
-		if not (plan.is_side() or plan.is_postgame()) or not flag(side_cleared_flag(plan)):
+		if not (plan.is_side() or plan.is_postgame()):
 			continue
 		if not DraftArena.is_mini(plan) or extra.has(plan.id):
-			keys.append(plan.id)
-	if flag(StringName(DraftChallenges.won_flag(DraftArena.HALLS_ID))):
-		keys.append(DraftArena.HALLS_DUNGEON)
-	return keys
+			slots.append(_draft_dungeon_slot(plan.id, flag(side_cleared_flag(plan))))
+	slots.append(_draft_dungeon_slot(DraftArena.HALLS_DUNGEON, flag(StringName(DraftChallenges.won_flag(DraftArena.HALLS_ID)))))
+	return slots
+
+
+func _draft_dungeon_slot(key: String, unlocked: bool) -> Dictionary:
+	var plan: DungeonCatalog.Blueprint = MainDungeons.blueprint(key)
+	var dungeon_name: String = plan.dungeon_name if plan != null else key
+	var in_words: String = "the " + dungeon_name.substr(4) if dungeon_name.begins_with("The ") else dungeon_name
+	var how: String = "Clear %s once" % in_words
+	return {"key": key, "name": dungeon_name, "unlocked": unlocked, "how": how}
 
 
 ## A random dungeon of the Dungeon Draft's list ("" when the list is empty): the menu's Random option.
@@ -5051,14 +5070,44 @@ func draft_keep(card_id: String) -> bool:
 	return true
 
 
-## Dec 9 night (Part B3): a draft still offers cards the player does not own, but the kept card must be one they have unlocked
-## (they own at least one copy). True when `card_id` may be the kept card.
+## Dec 9 night (Part B3): a draft still offers cards the player has not unlocked, but the kept card must be one they have.
+## Dec 10 (Part D2, the owner: the first rule locked far too much): only a REWARD-LOCKED card (`CardAvailability`: a zone boss,
+## a mini dungeon's signature card, Trey, the Wanderer, Bellows, the four-Path legendary and the like, earned from a quest, a
+## dungeon or a boss) is "Not unlocked yet", until the player has earned its first copy. A card that packs or Auntie Alembic
+## can give may be kept whether the player owns one or not: that is how a multi-Path collection grows. A card of three or four
+## Paths stays sealed until Primm is defeated (`MultiPathLock`), and a foe's own card is never kept.
 const KEEP_LOCKED_HINT: String = "Not unlocked yet: earn your first copy to keep it."
-const KEEP_NONE_LINE: String = "None of these cards is unlocked yet, so there is no card to keep this time."
+const KEEP_SEALED_HINT: String = "Sealed: cards of three or four Paths are sealed until {villain} is defeated."
+const KEEP_ENEMY_HINT: String = "A foe's own card: it can't be kept."
+const KEEP_NONE_LINE: String = "None of these cards can be kept yet, so there is no card to keep this time."
 
 
 func draft_can_keep(card_id: String) -> bool:
-	return owned_count(card_id) > 0
+	return draft_keep_block(card_id).is_empty()
+
+
+## Why `card_id` cannot be the kept card ("" when it can): see above.
+func draft_keep_block(card_id: String) -> String:
+	var card: CardData = card_by_id(card_id)
+	if card == null:
+		return KEEP_LOCKED_HINT
+	if MultiPathLock.blocks(card, earned_cards_map()):
+		return Villain.fill(KEEP_SEALED_HINT)
+	if CardAvailability.is_enemy_only(card):
+		return KEEP_ENEMY_HINT
+	if CardAvailability.is_reward_locked(card) and not earned_cards_map().has(card.id):
+		return KEEP_LOCKED_HINT
+	return ""
+
+
+## The few words on a card that cannot be kept ("Not unlocked yet", "Sealed", "A foe's card").
+func draft_keep_tag(card_id: String) -> String:
+	var block: String = draft_keep_block(card_id)
+	if block.is_empty():
+		return ""
+	if block == KEEP_ENEMY_HINT:
+		return "A foe's card"
+	return "Not unlocked yet" if block == KEEP_LOCKED_HINT else "Sealed"
 
 
 ## True when the draft deck holds at least one card that may be kept.

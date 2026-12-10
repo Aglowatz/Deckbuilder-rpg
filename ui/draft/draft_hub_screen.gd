@@ -929,10 +929,9 @@ func _dungeon_choice() -> Control:
 	var box: VBoxContainer = UIKit.vbox(4)
 	box.name = "DungeonChoice"
 	if keys.is_empty():
-		var none: Label = DraftKit.text("No large dungeon cleared yet. Clear one with your own deck first: every zone's main dungeon counts, and the big ones beyond (Primm's Castle, the Path-ology Lab, the Shattered Gallery).", 23, GlassTheme.CAUTION)
+		var none: Label = DraftKit.text("No large dungeon cleared yet. Clear one with your own deck first and it opens here.", 23, GlassTheme.CAUTION)
 		none.name = "NoDungeons"
 		box.add_child(none)
-		return box
 	if _dungeon.is_empty() or (_dungeon != RANDOM and not keys.has(_dungeon)):
 		_dungeon = RANDOM
 	var flow: HFlowContainer = HFlowContainer.new()
@@ -940,11 +939,54 @@ func _dungeon_choice() -> Control:
 	flow.add_theme_constant_override("h_separation", 8)
 	flow.add_theme_constant_override("v_separation", 6)
 	box.add_child(flow)
-	flow.add_child(_dungeon_button(RANDOM, "Random dungeon"))
-	for key: String in keys:
-		var plan: DungeonCatalog.Blueprint = MainDungeons.blueprint(key)
-		flow.add_child(_dungeon_button(key, plan.dungeon_name if plan != null else key))
+	if not keys.is_empty():
+		flow.add_child(_dungeon_button(RANDOM, "Random dungeon"))
+	# Dec 10 (Part D1): every dungeon slot is shown. One not cleared yet is darker, wears a padlock, says what opens it and
+	# cannot be chosen; Random draws only from the open ones (`Session.draft_random_dungeon`).
+	for slot: Dictionary in Session.draft_dungeon_slots():
+		if bool(slot["unlocked"]):
+			flow.add_child(_dungeon_button(str(slot["key"]), str(slot["name"])))
+		else:
+			flow.add_child(_locked_dungeon(slot))
 	return box
+
+
+## A dungeon the player has not cleared yet: a dark tile with a padlock, its name and what opens it. Pressing it (a controller
+## has no hover) says the same in the notice line and chooses nothing.
+func _locked_dungeon(slot: Dictionary) -> Button:
+	var tile: Button = Button.new()
+	tile.name = "LockedDungeon_%s" % str(slot["key"]).replace(":", "_")
+	tile.set_meta("locked", true)
+	tile.custom_minimum_size = Vector2(0, 62)
+	tile.tooltip_text = "Locked. %s with your own deck to draft it here." % str(slot["how"])
+	tile.mouse_default_cursor_shape = Control.CURSOR_FORBIDDEN
+	for state: String in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
+		var plate: StyleBoxFlat = UIStyle.box(Color(0.07, 0.06, 0.1, 0.94), Color.WHITE if state == "focus" else Color(0.38, 0.37, 0.44), 3 if state == "focus" else 2, 20)
+		plate.set_content_margin_all(8.0)
+		tile.add_theme_stylebox_override(state, plate)
+	var row: HBoxContainer = UIKit.hbox(8)
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 8)
+	tile.add_child(row)
+	var lock: TextureRect = IconArt.rect("ICON-PADLOCK", 36.0) if IconArt.has("ICON-PADLOCK") else CardIcons.glyph(CardIcons.ui("lock"), Color(1, 1, 1, 0.8), Vector2(36, 36))
+	lock.name = "Lock"
+	lock.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(lock)
+	var words: VBoxContainer = UIKit.vbox(-3)
+	words.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_child(words)
+	var title: Label = UIKit.label(str(slot["name"]), &"", 21, Color("9d98ad"))
+	title.name = "DungeonName"
+	words.add_child(title)
+	var how: Label = UIKit.label(str(slot["how"]), &"", 18, Color("d9b36a"))
+	how.name = "HowToUnlock"
+	words.add_child(how)
+	ignore_mouse(tile)
+	tile.ready.connect(func() -> void: tile.custom_minimum_size.x = row.get_combined_minimum_size().x + 24.0)
+	tile.pressed.connect(func() -> void:
+		Audio.sfx(&"ui_error")
+		_notice = "%s is locked. %s with your own deck to draft it here." % [str(slot["name"]), str(slot["how"])]
+		_refresh())
+	return tile
 
 
 func _dungeon_button(key: String, words: String) -> Button:
