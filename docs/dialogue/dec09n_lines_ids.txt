@@ -1,3 +1,10 @@
 core/zone/zone_order_ease.gd::kitchen_badge
 core/sim/level_hints.gd::LATER_NOTE
 data/story/intro_story.tres::zone.primm_alert.line
+ui/screens/pause_menu.gd::CONCEDE
+ui/battle/battle_screen.gd::ConcededNote
+data/cards/C-16::rules_text
+ui/battle/battle_screen.gd::fog_banner
+app/game_session.gd::KEEP_LOCKED_HINT
+app/game_session.gd::KEEP_NONE_LINE
+ui/draft/draft_screen.gd::keep_line

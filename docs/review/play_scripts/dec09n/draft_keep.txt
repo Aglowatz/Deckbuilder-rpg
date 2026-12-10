@@ -1,0 +1,16 @@
+# Dec 9 night (Part B3): a won zone draft's keep screen. Cards the hero has not unlocked are darker and cannot be kept.
+wait 1.5
+dev travel town
+wait 6
+skip_dialogue 10
+wait 1
+dev draft start zone:beefcake
+dev draft autopick
+dev draft lock
+dev draft won
+dev draft won
+dev draft won
+dev draft open
+wait 2
+shot keep_screen
+dump

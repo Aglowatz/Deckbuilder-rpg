@@ -141,6 +141,10 @@ func _zone(zone_id: String) -> void:
 	check(real.equipment.size() == worn, "%s: the main loadout is untouched" % zone_id)
 	if draft.full_win():
 		check(Session.flag(StringName(DraftChallenges.won_flag(id))), "%s: the win is recorded" % zone_id)
+		# Dec 9 night (Part B3): only an unlocked card can be kept; a locked one is refused
+		if not Session.draft_can_keep(draft.cards[0]):
+			check(not Session.draft_keep(draft.cards[0]), "%s: a card that is not unlocked cannot be kept" % zone_id)
+			Session.add_cards([Session.card_by_id(draft.cards[0])] as Array[CardData])
 		check(Session.draft_keep(draft.cards[0]), "%s: one card is kept" % zone_id)
 	else:
 		check(not Session.draft_keep(draft.cards[0]), "%s: no card without a full win" % zone_id)
@@ -386,6 +390,9 @@ func _dungeon_run(label: String, challenge: String, paths: Array[int], attempts:
 		check(not pay.is_empty(), "%s: the run is paid" % label)
 		if cleared:
 			check(Session.draft.full_win(), "%s: a clear is a full win" % label)
+			if not Session.draft_can_keep(Session.draft.cards[0]):
+				check(not Session.draft_keep(Session.draft.cards[0]), "%s: a card that is not unlocked cannot be kept" % label)
+				Session.add_cards([Session.card_by_id(Session.draft.cards[0])] as Array[CardData])
 			check(Session.draft_keep(Session.draft.cards[0]), "%s: one card kept" % label)
 		Session.close_draft()
 		if cleared:

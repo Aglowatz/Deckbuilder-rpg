@@ -454,6 +454,7 @@ func test_clearing_the_halls_pays_more_and_the_first_clear_a_draft_piece() -> vo
 	assert_gt(Session.gold - gold, 300)
 	assert_true(Session.flag(StringName(DraftChallenges.won_flag(DraftArena.HALLS_ID))))
 	assert_true(Session.draft.full_win())
+	Session.add_cards([Session.card_by_id(Session.draft.cards[0])] as Array[CardData])  # Dec 9 night (B3): only an unlocked card can be kept
 	assert_true(Session.draft_keep(Session.draft.cards[0]), "and one card of the draft deck is kept")
 	Session.close_draft()
 	# a later clear: no second piece, still the extra pack

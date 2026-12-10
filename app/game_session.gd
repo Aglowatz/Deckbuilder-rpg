@@ -4996,13 +4996,33 @@ func open_shuffle_house_if_due() -> bool:
 
 ## After a full win (three wins at a table, or a dungeon cleared): keeps one drafted card in the collection (once per draft).
 func draft_keep(card_id: String) -> bool:
-	if draft == null or not DraftRun.keep(draft, card_id):
+	if draft == null or not draft_can_keep(card_id) or not DraftRun.keep(draft, card_id):
 		return false
 	var card: CardData = card_by_id(card_id)
 	if card != null:
 		add_cards([card] as Array[CardData])
 	save_game()
 	return true
+
+
+## Dec 9 night (Part B3): a draft still offers cards the player does not own, but the kept card must be one they have unlocked
+## (they own at least one copy). True when `card_id` may be the kept card.
+const KEEP_LOCKED_HINT: String = "Not unlocked yet: earn your first copy to keep it."
+const KEEP_NONE_LINE: String = "None of these cards is unlocked yet, so there is no card to keep this time."
+
+
+func draft_can_keep(card_id: String) -> bool:
+	return owned_count(card_id) > 0
+
+
+## True when the draft deck holds at least one card that may be kept.
+func draft_has_keepable() -> bool:
+	if draft == null:
+		return false
+	for id: String in draft.cards:
+		if draft_can_keep(id):
+			return true
+	return false
 
 
 ## Puts the finished draft away (or gives up one in progress).

@@ -1263,7 +1263,7 @@ static func shows(draft: DraftState) -> bool:
 
 ## A full win whose card to keep is not chosen yet (the draft table shows the picks to choose from).
 static func needs_keep(draft: DraftState) -> bool:
-	return draft != null and draft.phase == DraftState.PHASE_DONE and draft.full_win() and draft.kept_card.is_empty() and not draft.cards.is_empty() and not bool(draft.result.get("no_prize", false))
+	return draft != null and draft.phase == DraftState.PHASE_DONE and draft.full_win() and draft.kept_card.is_empty() and not draft.cards.is_empty() and not bool(draft.result.get("no_prize", false)) and Session.draft == draft and Session.draft_has_keepable()
 
 
 ## What the finished draft paid, as the game's standard reward box: the result in words, gold and XP, the packs and the piece

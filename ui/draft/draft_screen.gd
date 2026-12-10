@@ -701,8 +701,13 @@ func _fill_done(draft: DraftState) -> void:
 	var reward: Label = DraftKit.text(line, 34, GlassTheme.GOOD)
 	reward.name = "RewardLine"
 	body.add_child(reward)
-	if draft.full_win() and draft.kept_card.is_empty():
-		body.add_child(DraftKit.text("Keep one card of your drafted deck. It goes into your collection.", 34, DraftKit.CREAM))
+	if draft.full_win() and draft.kept_card.is_empty() and not bool(pay.get("no_prize", false)) and not Session.draft_has_keepable():
+		# Dec 9 night (Part B3): nothing in the deck is unlocked yet - say so (the run is still paid)
+		var none: Label = DraftKit.text(Session.KEEP_NONE_LINE, 30, DraftKit.CREAM)
+		none.name = "KeepNone"
+		body.add_child(none)
+	elif draft.full_win() and draft.kept_card.is_empty() and not bool(pay.get("no_prize", false)):
+		body.add_child(DraftKit.text("Keep one card of your drafted deck. It goes into your collection." if _all_keepable(draft) else "Keep one card of your drafted deck. It goes into your collection. Darker cards are not unlocked yet.", 34, DraftKit.CREAM))
 		var scroll: ScrollContainer = ScrollContainer.new()
 		scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -719,7 +724,15 @@ func _fill_done(draft: DraftState) -> void:
 		grid.add_theme_constant_override("v_separation", 10)
 		scroll.add_child(grid)
 		var seen: Dictionary = {}
+		# Dec 9 night (Part B3): the cards that can be kept come first (a controller's focus starts on one of them)
+		var order: Array[String] = []
 		for id: String in draft.cards:
+			if Session.draft_can_keep(id):
+				order.append(id)
+		for id: String in draft.cards:
+			if not Session.draft_can_keep(id):
+				order.append(id)
+		for id: String in order:
 			if seen.has(id):
 				continue
 			seen[id] = true
@@ -733,7 +746,26 @@ func _fill_done(draft: DraftState) -> void:
 			view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			tile.add_child(view)
 			CardHoverZoom.attach(tile)
-			tile.pressed.connect(func() -> void: _keep(id))
+			if Session.draft_can_keep(id):
+				tile.pressed.connect(func() -> void: _keep(id))
+			else:
+				# Dec 9 night (Part B3): a card the player has not unlocked is shown darker, says why on hover and cannot be kept
+				tile.name = "Locked_%s" % id
+				tile.set_meta("keep_locked", true)
+				view.modulate = Color(0.42, 0.42, 0.5, 1.0)
+				tile.tooltip_text = Session.KEEP_LOCKED_HINT
+				tile.mouse_default_cursor_shape = Control.CURSOR_FORBIDDEN
+				var tag: Label = UIKit.label("Not unlocked yet", &"", 17, Color(1.0, 0.86, 0.5), HORIZONTAL_ALIGNMENT_CENTER)
+				tag.name = "LockedTag"
+				tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				tag.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+				tag.offset_top = -30
+				tag.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+				tag.add_theme_constant_override("outline_size", 6)
+				tile.add_child(tag)
+				tile.pressed.connect(func() -> void:
+					Audio.sfx(&"ui_error")
+					_toast_locked())
 			grid.add_child(tile)
 		return
 	if not draft.kept_card.is_empty():
@@ -741,6 +773,32 @@ func _fill_done(draft: DraftState) -> void:
 		body.add_child(DraftKit.text("You kept %s." % (kept.display_name if kept != null else draft.kept_card), 34, DraftKit.CREAM))
 	body.add_child(UIKit.filler())
 	body.add_child(DraftKit.button("Finish", "Finish", _finish, Vector2(340, 70), &"PrimaryButton"))
+
+
+func _all_keepable(draft: DraftState) -> bool:
+	for id: String in draft.cards:
+		if not Session.draft_can_keep(id):
+			return false
+	return true
+
+
+## Dec 9 night (Part B3): pressing a locked card (a controller has no hover) says why nothing happened.
+func _toast_locked() -> void:
+	var old: Node = find_child("KeepLockedNote", true, false)
+	if old != null:
+		old.free()
+	var note: PanelContainer = UIKit.panel(&"DarkPanel")
+	note.name = "KeepLockedNote"
+	note.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	note.add_child(UIKit.label(Session.KEEP_LOCKED_HINT, &"", 24, Color(1.0, 0.86, 0.5), HORIZONTAL_ALIGNMENT_CENTER))
+	add_child(note)
+	note.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	note.offset_top -= 90
+	note.offset_bottom -= 90
+	var fade: Tween = note.create_tween()
+	fade.tween_interval(2.2)
+	fade.tween_property(note, "modulate:a", 0.0, 0.4)
+	fade.tween_callback(note.queue_free)
 
 
 func _keep(card_id: String) -> void:
