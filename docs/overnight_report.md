@@ -1,3 +1,138 @@
+# Dec 9 night - your decisions applied, Concede, the fog trap, reward pictures, game feel, the controller and Steam Deck pass, the polish audit
+
+Brief: `docs/prompts/fable_dec09_night.md` (tag `pre-dec09-night`). Shots: `docs/overnight_shots/dec09n/`. Questions logged: `docs/overnight_inbox.md`, "Dec 9 night" (25 items; the decisions are at the end of this section). **Nothing was uploaded anywhere.**
+
+Your save folder was hashed before and after every run: `0cd0b49039a7` all night, unchanged.
+
+**In one paragraph.** Your Dec 9 decisions are in the game: roamers are Caught Unprepared until the first zone is free, side dungeons say they are meant for later, the Test Kitchen's units have -1 attack until two zones are free (38% to 72% as a second zone), and the game closes cleanly (the cause was stray nodes in three places). A duel can be conceded from the pause menu. Tripwire is now the fog trap. A draft win only lets you keep a card you have unlocked. The First-Pick Fedora no longer copies the Thinking Cap. Every result that named rewards in words shows their pictures. The Dump has five beans for four spots. Fenwick's stall no longer looks unfinished. Most of the game-feel list was already there; I added the four pieces that were missing and rebalanced 23 sound levels. The controller smoke now walks twelve more screens and concedes a duel, at 1600x900 and at 1280x800, and found one real gap (fixed). There is a UI style guide, and the audit against it took "???" off every shop shelf. CHECKS_SUMMARY
+
+| Part | Done | Where to look |
+|---|---|---|
+| A. Your decisions (1 to 10) | yes; A3's further changes are proposals only, as asked | "Part A" below; `docs/design/win_rates_dec09n.md` |
+| B. Nine features and fixes | yes, all nine | "Part B" below; `b3_` to `b9_` shots |
+| C. Game feel | yes; four additions, the rest was already in the game | "Part C" below; `feel/` shots |
+| D. Controller and Steam Deck | yes on this PC; **nothing was tried on a real Deck, and no Linux build was made** | "Part D" below; `docs/release/STEAM_DECK_CHECKLIST.md`; `deck/` shots |
+| E. Polish audit | partly: 26 screens checked and fixed; the minigames, draft tables, dungeon maps, Lab, title and ending were not audited | "Part E" below; `docs/design/ui_style_guide.md`; `polish/` shots |
+| F. Checks, both builds, report | CHECKS_ROW | "Checks and builds" below |
+
+### Part A: your decisions
+
+1. **Roamers** in a zone are Caught Unprepared until you free your first zone, like its gatekeeper and main dungeon (same numbers per zone). Test: `tests/core/test_dec09n_part_a.gd`.
+2. **Side dungeons** stay at full strength and say so at the door until the first zone is free: an amber line under "Travellers here are usually around level N." The quest steps that say "go in and clear it" now wait for your first freed zone (inbox 3).
+3. **The Test Kitchen:** enemy units -1 attack until two zones are free, under its own badge, "Half-Built Arsenal" (inbox 1; say if you want another name). **Measured:** as a second zone 38% to **72%**; as a third zone it is at full strength, 41%. All rows for every zone as second and third: `docs/design/win_rates_dec09n.md`. **Proposals, not applied and not yet simulated:** (a) Compostella's HP -10% (2 of 16 and 4 of 17 heroes who reach her win; every other boss is beaten by a third or more); (b) the Dump's side dungeon door names a level ("best at level 15 or more") instead of changing His Majesty the Raccoon (2 of 26); (c) the Kitchen's rule for the Hall of Final Audits too (Mortimer 6 of 15 as a second zone); (d) nothing for the Kitchen's drop back to 41% as third zone unless testers feel it.
+4. **Plume's line** is unchanged; the rule line under it now reads "Nobody is Caught Unprepared from now on: gatekeepers, roaming enemies and main dungeons are ready for you." (inbox 2).
+5. The Beefcake first hour: no change, as you said.
+6. **The Capital walk smoke** failed on its first run because of the smoke's own starting point behind Rollo's crates; fixed in the smoke, the Capital was not touched (inbox 5).
+7. **Both builds:** see "Checks and builds".
+8. Music: unchanged.
+9. **The abnormal exit:** the cause was stray nodes, made in three places (Crosspath's stone lever, the item and equipment stalls' locked tiles, three ambience particle kinds). Fixed where they were made; Quit Game and the window's close button free the area first. `bash tools/run_quit_check.sh` quits from the title, Crosspath, each zone and the Capital. Left: the Capital keeps 3 empty stray nodes whose source I did not find; they hold nothing and do not cause the message (inbox 6).
+10. **The two old smokes** are deleted.
+
+### Part B
+
+| # | What | Result |
+|---|---|---|
+| 1 | **Concede** | Pause menu, "Concede", then "Concede this duel? It counts as a loss." It is an ordinary loss. Not offered in the tutorial's scripted first fight. The defeat panel adds "You conceded this duel." (`tests/ui/test_dec09n_concede.gd`, 6) |
+| 2 | **The fog trap** | **Tripwire, reworked:** "When an opposing unit attacks, prevent all combat damage this turn." Same name, cost, rarity and art. A banner and a log line say "No combat damage this turn". Nothing in the game gets through it (inbox 9). (8 tests; card audit green) |
+| 3 | **Draft keep** | Only a card you have unlocked can be kept. Locked cards are shown darker with a tag and say why when pressed; with nothing unlocked the result says so and pays everything else. Shot `b3_draft_keep_screen.png`. |
+| 4 | **Fedora vs Thinking Cap** | **Gear changed: the First-Pick Fedora** now reads "The first card you play each duel costs 2 less." The Thinking Cap is untouched (inbox 11). |
+| 5 | **Minigame reward icons** | A small picture beside each reward in all four zone card games and the card quiz. Shots `b5_*`. |
+| 6 | **Dex's result pop-up** | Won or lost, the pairs, the prize on the final table, Continue. Shots `b6_*`. |
+| 7 | **Arena reward pictures** | Each bout's row, the podium, the banner, the Victory and Tier complete pop-ups. Shots `b7_*`. |
+| 8 | **Dump beans** | Five beans for four growth spots; `bash tools/run_bean_probe.sh` counts them and checks each can be reached. |
+| 9 | **Fenwick's shop: the cause** | Every tile was a fixed box sized for a stocked pack, so a locked pack left an empty slab; locked packs said "???" in small grey; the Prismatic Pack sat under a flat code-drawn cover. A new player sees five locked tiles, so the whole stall looked unfinished. Fixed in code; before and after at two sizes, `b9_*`. |
+
+### Part C: game feel
+
+**Already in the game before tonight** (checked in the code, left alone): the hand's arc and the lift on hover, the lift before a card flies, the playable glow, hit-stop scaled by damage, screen shake, the hit flash, floating damage and heal numbers, death bursts in the Path's colour with a dissolve, the HP bar's flash, hover and press on every FancyButton, sounds on every button, 0.3 s screen fades, the reward box's one-by-one reveal.
+
+**Added tonight** (`tests/ui/test_dec09n_feel.gd`, 6; shots `feel/feel_before.jpg`, `feel/feel_after_1_hit.jpg` to `_3_settled.jpg`):
+
+- **A card you cannot play, attack or block with shakes its head** and turns red for a moment. Before, only a toast said so.
+- **The HP bar keeps the part just lost** as a pale segment for a third of a second, then drains it, so the size of a hit reads at a glance.
+- **A resource counter pops** in its resource's colour when its number changes.
+- **Every plain button dips under the press** (FancyButtons always did).
+- **Settings: "Reduce motion and screen shake"** (the old "Reduce motion", renamed). It stops all four of the above except the colour changes. "Reduce screen shake" stays as its own row (inbox 18).
+
+**Sound audit.** Every sound id the code asks for exists in the bank (85 ids). The mix tool moved 23 event levels toward their targets: hits, deaths, big spells and the Wonder gong up 2 to 4 dB; 131 of 145 events are now within 2 dB of their role's target (121 before). I put back two it wanted louder (the sprint whoosh, the goal pointer tick: constant sounds, quiet on purpose).
+
+**Frame time, a duel on Low:** 2.8 ms average, 4.2 ms 1% low, 165 draw calls; inside the budget. No turn flow or timing was changed.
+
+### Part D: controller and Steam Deck
+
+All of it is in `docs/release/STEAM_DECK_CHECKLIST.md`. In short:
+
+- **Controller only: passed** at 1600x900 and at 1280x800 (`bash tools/run_gamepad_smoke.sh`, which fails if one key or mouse event reaches the game). New tonight: twelve more town screens opened, walked with the D-pad and closed with B; and Concede by pad.
+- **Found and fixed:** at Fenwick's, with every pack locked, the D-pad had nowhere to go but the close button. Locked tiles take the focus now.
+- **Prompts switch by themselves** between keyboard words and pad buttons (already there; the smoke checks it).
+- **1280x800:** 26 screens shot (`deck/`, three sheets). Nothing is cut off. Caption text (15 to 17 on the canvas) comes out 10 to 11 pixels tall: small on a 7-inch screen (decision 4).
+- **Not walked by the pad smoke tonight:** the minigames, draft tables, puzzles, dungeon maps, Lab, ending.
+- **Linux build: not made.** No preset, no Linux templates on this PC, nothing to start it on. A Deck would run the Windows build through Proton. Nothing was tested on a real Deck.
+
+### Part E: the polish audit
+
+`docs/design/ui_style_guide.md` is new: the two UI families and where each is used, colours, type sizes, buttons, tiles, pictures, states, pop-ups, motion, sound, controller, and a ten-line checklist for a new screen. Checked against it: 26 screens at 1920x1080 (`polish/`, `_contact_sheet_1.jpg` to `_3.jpg`) and tonight's Part B screens.
+
+**Fixed** (`tests/ui/test_dec09n_polish.gd`; before and after in `polish/`):
+
+- **"???" as the name of goods on a shelf** at Tilly's, Threadwell's, Bertram's, the card stalls and the travel map. They say "Not in stock yet" (or "No station yet", "Locked") and the tile itself now says when the thing arrives; at Tilly's that was only in the hover. "???" stays where a thing is undiscovered (the Collection Book, hidden feats, unvisited dungeons).
+- **The travel map's rule line** was in faint caption grey at the bottom; it is body text now.
+- Fenwick's stall (Part B9) and the locked tiles' controller focus (Part D) are the same kind of fix.
+
+**Seen, not changed** (each needs a layout pass, not a one-line fix): Tilly's "high shelf" is a pale slab far larger than its locked tiles; a notice can sit over the pause menu as a thin outlined bar; caption text under 18 is used on many tiles; Bertram says "Coming soon" where the others say "Not in stock yet" (your Dec 8 wording; decision 5).
+
+### Card and gear text changes (for your Google Sheet)
+
+`docs/design/card_text_changes_dec09n.md`:
+
+| What | Old | New |
+|---|---|---|
+| Tripwire (`C-16`), Card Text/Effect | When an opposing unit attacks, it gets -3/-0 until the end of the enemy's turn. | When an opposing unit attacks, prevent all combat damage this turn. |
+| First-Pick Fedora (gear) | Your opening hand has 1 more card. | The first card you play each duel costs 2 less. |
+
+All new and changed lines (22): `docs/dialogue/dec09n_lines.csv`.
+
+### Batch 24
+
+`docs/art/batch24.csv`, one row so far; its reference picture is in `G:\My Drive\Card Game Art\Batch 24 Refs`.
+
+| Id | What | Why |
+|---|---|---|
+| UI-PACK-LOCKED-P | A locked parcel for the Prismatic Pack | The other four packs have a painted locked parcel; this one is the pack itself, dimmed, under the padlock |
+
+If you choose a new name and art for the fog trap (inbox 9), that is a second row.
+
+### Checks and builds
+
+CHECKS_TABLE
+
+### What is left for Steam
+
+**Needs a Steamworks account (yours):**
+
+1. The Steamworks partner account and the app fee; the app id.
+2. The store page: capsule images in Steam's sizes (header 920x430, small 462x174, main 1232x706, vertical 748x896, library 600x900 and 3840x1240, the logo), five or more screenshots, a trailer, the short and long descriptions, tags, the mature-content survey, **the AI content disclosure** (required; the text is in `docs/release/itch_page.md`).
+3. Steamworks SDK in the build: the game starts without it today. To add: the GodotSteam extension (or its export templates), `steam_appid.txt`, the overlay check, **achievements** (the game's Feats map onto them one to one), **Steam Cloud** for the save folder (three slots and their backups; Auto-Cloud needs no code), rich presence if wanted.
+4. Depots and a build upload with SteamPipe; a default launch option; the Windows depot.
+5. **Steam Deck:** the review is requested in Steamworks once a build is up. `docs/release/STEAM_DECK_CHECKLIST.md` is what to check on a device first. Steam Input: a default controller layout (the game's own bindings work as "gamepad"), and the camera zoom moved off the Share button, which a Deck does not have.
+6. Pricing, the release date, the "coming soon" page (two weeks at least before release), wishlists.
+
+**Does not need the account:**
+
+7. A native Linux build, if you want one beside Proton (templates, a preset, a machine to try it on).
+8. The polish items under "Seen, not changed", and the screens the audit did not reach.
+9. The win-rate proposals of Part A3, if you want any.
+10. A real person on a real Deck and on an Intel or Nvidia PC with the slim build (below).
+
+### Decisions for you
+
+1. **Compostella's HP -10%** (and the other A3 proposals). Recommendation: yes to Compostella, after one sim run to confirm about 30% of heroes who reach her as a second zone; leave the rest until testers report.
+2. **The fog trap's name.** It is still Tripwire. Recommendation: keep it for 1.0 (its art still fits a charge that comes to nothing); a new name and art is one Batch 24 row.
+3. **The Fedora:** "first card each duel costs 2 less" (now), or "When a duel starts, Peek 2". Recommendation: keep the cost one; it needs no new rule step.
+4. **Start at UI scale 1.25 on a Steam Deck.** Recommendation: yes, but only after someone has looked at the game on a Deck at 1.0 and 1.25.
+5. **One word for a locked shelf item:** "Not in stock yet" everywhere, or keep Bertram's "Coming soon". Recommendation: "Not in stock yet" everywhere.
+6. **Which build to ship:** BUILD_DECISION
+
 # Dec 8 + Dec 9 - Caught Unprepared reworked and reworded, its win rates, Crosspath's early game (the well key, the Forgotten Vault, Bertram's shelf), tips and text fixes; finished after the shutdown
 
 Briefs: `docs/prompts/fable_dec08.md` (tag `pre-dec08`) and `docs/prompts/fable_dec09.md` (tag `pre-dec09`). Shots: `docs/overnight_shots/dec08/` and `docs/overnight_shots/dec09/`. Questions logged: `docs/overnight_inbox.md`, "Dec 9" (23 items, the Dec 8 choices among them; the decisions are at the end of this section). **The "Dec 6" decisions were not applied.**

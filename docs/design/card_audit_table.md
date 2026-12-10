@@ -520,7 +520,7 @@ Every piece worn in a short scripted fight and checked against the expectation w
 | Champion's Laurels | Helm | At the start of the duel, gain 4 HP and draw a card. | pass |  |
 | Dealer's Visor | Helm | You can see the top card of your deck. | **fixed (code)** | Dec 3 sleeves (the owner's answer): a new effect, 'You can see the top card of your deck.', in place of its HP. Before that it said 'Max hand size +2. Start every duel with 2 extra HP.' (the hand size half did nothing). |
 | Draft Champion's Laurels | Helm | Your opening hand has 1 more card, and you draw an extra card each turn. Max HP -5. | pass |  |
-| First-Pick Fedora | Helm | Your opening hand has 1 more card. | pass |  |
+| First-Pick Fedora | Helm | The first card you play each duel costs 2 less. | pass |  |
 | Head Chef's Toque | Helm | Whenever you gain HP, gain 1 extra HP. | pass |  |
 | Crown of Mild Hubris | Helm | You always go first, draw an extra card on your first turn, and your units get +1 attack. Max HP -10. | pass |  |
 | Side-Hustle Headband | Helm | Your Beefcake units have Hustle. | pass |  |
@@ -572,7 +572,7 @@ Every piece worn in a short scripted fight and checked against the expectation w
 | The Bomb Rare | Weapon | Your units get +1/+1. Your opening hand has 1 fewer card. | pass |  |
 | Tinker's Wrench | Weapon | Your units get +0/+1. | pass |  |
 | Wicked Dagger | Weapon | Your Pathless units get +1 attack. | pass |  |
-| Together: first pick fedora, cheaters dice, travelers boots |  | always first with an extra opening card and an extra first-turn card | pass |  |
+| Together: first pick fedora, cheaters dice, travelers boots |  | always first with a cheaper first card and an extra first-turn card | pass |  |
 | Together: earned blade, solid plate, hubris crown |  | Earned Blade (+1 attack), Solid Plate (Pathless +0/+1) and the Crown (+1 attack) add up | pass |  |
 | Together: rolling pin, pocket hourglass |  | Rolling Pin (Gourmand -1) with the Hourglass (first card -1): 2 off the first Gourmand card, never under zero | pass |  |
 | Together: dumpster gloves, flip flops, booster wrapper cape |  | one death pays every 'when one of your units dies' piece | pass |  |
