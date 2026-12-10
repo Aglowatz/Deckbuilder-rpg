@@ -121,11 +121,33 @@ func _rewards(session: Node) -> void:
 	await _wait(0.3)
 
 
-func _fenwick(_session: Node) -> void:
-	var shop: Node = _new("res://ui/town/pack_shop_screen.gd")
+func _fenwick(session: Node) -> void:
+	# the stall as a new player sees it (everything locked), then with two zones freed (two Path Packs stocked) and a few packs owned
+	var shop_script: GDScript = load("res://ui/town/pack_shop_screen.gd") as GDScript
+	await _wait(7.0)  # the new game's own notices fade first
+	var shop: Node = shop_script.call("make", "pack_vendor", "town.pack_vendor") as Node
 	root.add_child(shop)
-	await _wait(2.0)
-	await _shot("b9_fenwick_shop")
+	await _wait(2.5)
+	await _shot("b9_fenwick_shop_new_player")
+	shop.queue_free()
+	await _wait(0.3)
+	var flags: Dictionary = session.get("flags") as Dictionary
+	var completion: GDScript = load("res://core/zone/zone_completion.gd") as GDScript
+	for zone_id: String in ["beefcake", "gourmand"]:
+		flags[str(completion.call("flag_name", zone_id))] = true
+		session.call("set_flag", StringName("dungeon_cleared_%s" % zone_id))
+	await _wait(9.0)
+	shop = shop_script.call("make", "pack_vendor", "town.pack_vendor") as Node
+	root.add_child(shop)
+	await _wait(2.5)
+	await _shot("b9_fenwick_shop_two_zones")
+	# a controller's focus on the first button
+	var event: InputEventJoypadButton = InputEventJoypadButton.new()
+	event.button_index = JOY_BUTTON_DPAD_RIGHT
+	event.pressed = true
+	Input.parse_input_event(event)
+	await _wait(0.5)
+	await _shot("b9_fenwick_shop_pad")
 	shop.queue_free()
 	await _wait(0.3)
 	var packs: Node = _new("res://ui/town/packs_screen.gd")

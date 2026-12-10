@@ -6,10 +6,13 @@ extends OverlayScreen
 
 const ART_SCALE: float = 0.62
 ## With a vendor stage the row sits on the right: smaller tiles.
-const STAGED_ART_SCALE: float = 0.56
+## Dec 9 night (Part B9): 0.64 (it was 0.56): the pack fills its tile's width, and the row fills more of the panel's height.
+const STAGED_ART_SCALE: float = 0.64
 ## Fable Nov 15 (Part 4b): 236 wide for real (the name wraps and the two buttons stack), so four packs fit beside the vendor at the
 ## default text size; taller for the second button.
-const STAGED_TILE: Vector2 = Vector2(236, 560)
+const STAGED_TILE: Vector2 = Vector2(236, 620)
+## Dec 9 night (Part B9): what a pack that is not stocked yet says under its picture (it said "???" in small grey letters).
+const LOCKED_TITLE: String = "Not in stock yet"
 ## Vendor Screen ID per pack vendor.
 const VENDOR_SCREENS: Dictionary = {PackData.VENDOR_PACK: "VS-FENWICK", PackData.VENDOR_CARD: "VS-SABLE", PackData.VENDOR_BLACK_MARKET: "VS-FIGSLY"}
 
@@ -116,6 +119,11 @@ func _make_tile(pack: PackData, stocked: bool) -> Control:
 	tile.custom_minimum_size = _tile_size
 	var column: VBoxContainer = UIKit.vbox(8)
 	tile.add_child(column)
+	if not stocked:
+		# Dec 9 night (Part B9): a locked pack's picture, title and hint sit in the middle of the tile. They were packed against the
+		# top of a tile sized for a stocked pack (price, count, two buttons), which left the lower half an empty slab.
+		tile.name = "LockedTile_%s" % pack.id
+		column.add_child(UIKit.filler())
 	var art_holder: Control = Control.new()
 	art_holder.custom_minimum_size = PackArt.SIZE * _art_scale
 	art_holder.size_flags_horizontal = Control.SIZE_SHRINK_CENTER  # Nov 2 pass, Part 7: the pack centred in its tile, not left of it
@@ -135,13 +143,10 @@ func _make_tile(pack: PackData, stocked: bool) -> Control:
 		art_holder.add_child(art)
 	if parcel != null:
 		pass
-	elif not stocked and vendor_screen_id == "VS-FENWICK":
-		# The sheet: locked Path Packs are covered pedestals with a hint.
-		var cover: VendorFx.VelvetCover = VendorFx.velvet_cover(UIStyle.affinity_color(pack.path).darkened(0.45) if pack.kind == PackData.Kind.PATH else Color(0.4, 0.12, 0.2))
-		cover.position = Vector2(-4.0, 6.0)
-		cover.size = PackArt.SIZE * _art_scale + Vector2(8.0, 0.0)
-		art_holder.add_child(cover)
 	elif not stocked:
+		# Dec 9 night (Part B9): a locked pack with no painted parcel (the Prismatic Pack) is the pack itself, dimmed, under the
+		# painted padlock, at every vendor. Fenwick's stall drew a flat code-made "velvet cover" over it instead (a maroon arch
+		# with a yellow dot), which looked unfinished beside the four painted parcels.
 		var lock: TextureRect = IconArt.glyph_or("ICON-PADLOCK", CardIcons.ui("lock"), Color(1, 1, 1, 0.85), 64.0)
 		lock.position = (PackArt.SIZE * _art_scale - Vector2(64, 64)) * 0.5 + Vector2(0, 40)
 		lock.size = Vector2(64, 64)
@@ -149,13 +154,16 @@ func _make_tile(pack: PackData, stocked: bool) -> Control:
 	var art_center: CenterContainer = CenterContainer.new()
 	art_center.add_child(art_holder)
 	column.add_child(art_center)
-	var name_label: Label = UIKit.label(pack.display_name if stocked else "???", &"HeadingLabel", 26 if stage == null else 21, UIStyle.GOLD if stocked else UIStyle.MUTED, HORIZONTAL_ALIGNMENT_CENTER)
+	var name_label: Label = UIKit.label(pack.display_name if stocked else LOCKED_TITLE, &"HeadingLabel", 26 if stage == null else 21, UIStyle.GOLD if stocked else UIStyle.GOLD.darkened(0.08), HORIZONTAL_ALIGNMENT_CENTER)
+	name_label.name = "PackName"
 	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	name_label.custom_minimum_size = Vector2(_tile_size.x - 40.0, 0)
 	column.add_child(name_label)
-	var description: Label = UIKit.label(PackShop.describe(pack) if stocked else story.text("pack.hint.%s" % pack.id), &"", 19, UIStyle.PARCHMENT if stocked else UIStyle.MUTED, HORIZONTAL_ALIGNMENT_CENTER)
+	# the hint in the same readable parchment as a stocked pack's description (it was muted grey on a dark tile)
+	var description: Label = UIKit.label(PackShop.describe(pack) if stocked else story.text("pack.hint.%s" % pack.id), &"", 19, UIStyle.PARCHMENT if stocked else UIStyle.PARCHMENT.darkened(0.12), HORIZONTAL_ALIGNMENT_CENTER)
+	description.name = "PackText"
 	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	description.custom_minimum_size = Vector2(_tile_size.x - 40.0, 84)
+	description.custom_minimum_size = Vector2(_tile_size.x - 40.0, 84)  # three lines for every tile, so the pictures line up along the row
 	column.add_child(description)
 	column.add_child(UIKit.filler())
 	if not stocked:
