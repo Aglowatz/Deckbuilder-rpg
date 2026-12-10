@@ -149,6 +149,30 @@ func dev_end(won: bool) -> void:
 		_drive()
 
 
+## Dec 9 night (Part B1): Concede, from the pause menu (Esc in a duel). True while this duel can be given up: it is running, and it is
+## not the tutorial's scripted first fight (its teaching steps wait for plays that a concede would skip, so there it is not offered).
+func can_concede() -> bool:
+	return game != null and not game.is_over() and context != null and not context.tutorial
+
+
+## Gives the duel up: the opponent wins it, and everything after that is the ordinary lost fight (the defeat banner, the run's end
+## in a dungeon or a draft, the walk back), because it goes through the same result as a loss on the board.
+func concede() -> void:
+	if not can_concede():
+		return
+	GameLog.info("battle", "conceded against %s" % context.enemy_name)
+	conceded = true
+	if _mulligan_panel != null:
+		_mulligan_choice(true)
+	game.end_by_script(1)
+	if not busy:
+		_drive()
+
+
+## True once the player conceded this duel (the log and the tests read it; the result is an ordinary loss).
+var conceded: bool = false
+
+
 ## Oct 20 Dev Menu: redraws the board, hand, piles and HUD after the menu changed the game state (cards drawn, energy, resources...).
 func dev_refresh() -> void:
 	if game == null:
@@ -2901,6 +2925,11 @@ func _show_result() -> void:
 		else:
 			detail = arena_story.text("arena.won.first" if won and not Session.is_arena_cleared(context.arena_id) else ("arena.won.replay" if won else "arena.lost"))
 	column.add_child(UIKit.label(detail, &"", 24, UIStyle.PARCHMENT, HORIZONTAL_ALIGNMENT_CENTER))
+	if conceded and not won:
+		# Dec 9 night (Part B1): the defeat panel says it was a concede (everything else on it is the ordinary loss)
+		var gave_up: Label = UIKit.label("You conceded this duel.", &"MutedLabel", 20, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_CENTER)
+		gave_up.name = "ConcededNote"
+		column.add_child(gave_up)
 	# Fable Nov 20 (Part 7): a solved puzzle says what the player just did (the synergy, in a sentence or two)
 	if won and not context.arena_id.is_empty() and ArenaDefs.find(context.arena_id) != null and not ArenaDefs.find(context.arena_id).lesson.is_empty():
 		var lesson: Label = UIKit.label("What you just did: %s" % ArenaDefs.find(context.arena_id).lesson, &"", 21, UIStyle.GOLD, HORIZONTAL_ALIGNMENT_CENTER)

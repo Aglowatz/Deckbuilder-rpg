@@ -69,6 +69,12 @@ func _build_menu() -> void:
 	var resume: FancyButton = FancyButton.make("Resume", &"PrimaryButton", Vector2(0, 54))
 	resume.pressed.connect(toggle)
 	column.add_child(resume)
+	# Dec 9 night (Part B1): in a duel the menu offers Concede (it asks first; it counts exactly like losing the fight)
+	if _battle() != null and _battle().can_concede():
+		var concede: FancyButton = FancyButton.make("Concede", &"DangerButton", Vector2(0, 54))
+		concede.name = "ConcedeButton"
+		concede.pressed.connect(_ask_concede)
+		column.add_child(concede)
 	if Session.has_profile():
 		var save: FancyButton = FancyButton.make("Save Game", &"", Vector2(0, 54))
 		save.name = "SaveButton"
@@ -229,6 +235,31 @@ func _ask_quit() -> void:
 	dialog.confirmed.connect(func() -> void:
 		Session.save_game()
 		SceneManager.quit_game())
+
+
+const CONCEDE_TITLE: String = "Concede this duel?"
+const CONCEDE_TEXT: String = "It counts as a loss."
+
+
+## The duel on screen, or null (the pause menu belongs to the whole game). `battle_for_test` stands in for it in a test.
+var battle_for_test: BattleScreen = null
+
+
+func _battle() -> BattleScreen:
+	if battle_for_test != null and is_instance_valid(battle_for_test):
+		return battle_for_test
+	return get_tree().current_scene as BattleScreen if is_inside_tree() else null
+
+
+func _ask_concede() -> void:
+	var dialog: ConfirmDialog = ConfirmDialog.ask(_root, CONCEDE_TITLE, CONCEDE_TEXT, "Concede", "Keep playing", true)
+	dialog.name = "ConcedeConfirm"
+	dialog.confirmed.connect(func() -> void:
+		var battle: BattleScreen = _battle()
+		if visible:
+			toggle()
+		if battle != null:
+			battle.concede())
 
 
 func _to_title() -> void:
