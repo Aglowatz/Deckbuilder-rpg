@@ -24,6 +24,7 @@ const EXEMPT: Dictionary = {
 	"res://ui/card/card_view.gd": "the card itself (the factory)",
 	"res://ui/card/card_gallery.gd": "a developer scene (card frames side by side), not in the game",
 	"res://ui/ui_art_warmup.gd": "the loading warm-up: cards drawn off screen once",
+	"res://ui/widgets/reward_chips.gd": "Dec 9 night: a card's small picture beside its name in a result line or pop-up, where no card grows (the UiCover rule); the card is read in the Collection Book",
 }
 
 

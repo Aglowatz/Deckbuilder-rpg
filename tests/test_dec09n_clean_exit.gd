@@ -31,11 +31,12 @@ func test_the_zone_presets_leave_no_stray_emitters() -> void:
 	for zone_id: String in ["refusemancer", CapitalZone.ID, "gourmand"]:
 		var ambience: StyleAmbience = StyleAmbience.new()
 		add_child(ambience)
-		var before: int = _orphans()
+		# by id, not by count: in a full shard, strays of earlier scripts may be freed while this waits
+		var before: Array = Node.get_orphan_node_ids()
 		ambience.configure(StylePresets.get_preset(StylePresets.for_zone(zone_id)), 2)
 		ambience.configure(StylePresets.get_preset(StylePresets.for_zone(zone_id)), 0)
 		await wait_frames(2)
-		assert_eq(_orphans(), before, "%s: configuring the ambience twice leaves no stray node" % zone_id)
+		assert_eq(", ".join(_new_orphans(before)), "", "%s: configuring the ambience twice leaves no stray node" % zone_id)
 		ambience.free()
 
 

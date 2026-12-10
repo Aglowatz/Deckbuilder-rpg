@@ -23,7 +23,8 @@ OK   | ui/town/deckbuilder_screen.gd | grows in place (a card that ignores the m
 OK   | ui/town/packs_screen.gd | the large preview beside it (HoverPreview)
 OK   | ui/town/vendor_screen.gd | the large preview beside it (HoverPreview)
 OK   | ui/ui_art_warmup.gd | exempt: the loading warm-up: cards drawn off screen once
+OK   | ui/widgets/reward_chips.gd | exempt: Dec 9 night: a card's small picture beside its name in a result line or pop-up, where no card grows (the UiCover rule); the card is read in the Collection Book
 OK   | ui/zone/card_games/card_game_screen.gd | grows in place (a card that ignores the mouse)
 OK   | ui/zone/card_match_screen.gd | grows in place (a card that ignores the mouse)
 
-24 scripts, 0 without a hover zoom
+25 scripts, 0 without a hover zoom
