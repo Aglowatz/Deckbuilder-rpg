@@ -1,0 +1,10 @@
+data/story/gainlands_story.tres::event.hg_rescue.body
+data/story/gainlands_story.tres::event.hg_rescue.result.0
+data/story/gainlands_story.tres::dungeon.hg_boss.after_alone
+data/story/gainlands_story.tres::cutscene.rescue.2
+data/story/gainlands_story.tres::cutscene.flex.1
+data/story/intro_story.tres::still.flex
+data/story/intro_story.tres::still.flex
+data/npcs/npcs.json::NPC-FLEX personality
+data/tokens/T-15.tres::T-15 image description
+data/dungeons/dungeons.json::D-HOG story

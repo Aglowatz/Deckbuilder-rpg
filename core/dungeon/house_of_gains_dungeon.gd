@@ -1,7 +1,7 @@
 class_name HouseOfGainsDungeon
 extends RefCounted
 ## THE HOUSE OF GAINS (Beefcakes): the regime's stronghold. A major section is the IRON-LESS PRISON:
-## the player descends, rescues the original leader (Grandmaster Flex: emaciated and decrepit), who then joins as a
+## the player descends, rescues the original leader (Grandmaster Flex: worn out and tired, in bulky robes), who then joins as a
 ## dungeon-wide boon for the rest of the run, and continues through the House. At the final
 ## confrontation a short scene (cutscene "flex"): he throws off his outer clothing, still incredibly
 ## muscular, and explains that true strength comes from the heart and the mind. Boss: Chancellor Clench.

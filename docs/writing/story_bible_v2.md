@@ -77,7 +77,7 @@ the same boy seen from four sides, and Elowen gathers two of them up at the cave
 ### The Gainlands: "Raise the Bar" (strength)
 - **The mini story.** A proud, worn-out people keep the kingdom's lights on by running wheels at a hundred and ten percent. Their teacher,
   Grandmaster Flex, has been ten years in a cell with no weights. His best pupil, Clench, rules in his place and guards the last bench press
-  like a throne. The hero frees Flex, who walks into the hall thin as wire and is stronger than everyone in it.
+  like a throne. The hero frees Flex, who walks into the hall worn out and tired, in bulky robes, and is stronger than everyone in it.
 - **Its emotional beat.** A teacher who will not stop loving the student who jailed him. Flex offers Clench his hand. Clench "does not take
   it yet, but he does not pull away."
 - **What it adds.** The lesson: strength lives in the heart and the mind, and nobody can lock those in a cell. For the hero, who has just

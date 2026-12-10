@@ -1,7 +1,7 @@
 class_name CutsceneDefs
 extends RefCounted
 ## The short story scenes of the zone dungeons (Part E): the Test Kitchen's REVEAL (the leader is a
-## doppelganger), the House of Gains' RESCUE (the emaciated leader joins you) and FLEX (he throws off his
+## doppelganger), the House of Gains' RESCUE (the worn-out, tired leader in his bulky robes joins you) and FLEX (he throws off his
 ## outer clothes: still incredibly muscular - true strength comes from the heart and the mind), and the
 ## Rotheart's SEVER (the Archdruid cut free). Each scene is a list of beats; the text of beat N is the story
 ## key `cutscene.<id>.<N>` with its speaker in `cutscene.<id>.<N>.speaker`. `fx` names a visual effect the

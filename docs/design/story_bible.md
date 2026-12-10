@@ -440,7 +440,7 @@ Sauna of Truth (deck challenge); **Throne of Gains** (boss). Rules: Pump Iron (y
 (nodes 8-9) Iron cannot be used. Reward: The Big Unit (B-32), a Gilded Beefcake Pack; frees the Gainlands. Hook: "The old champion isn't
 dead. He's under the House."
 
-**The rescue.** Flex looks frail and ancient, meditating. He trained ten years with nothing: calisthenics, yoga, breath. "They took the
+**The rescue.** Flex looks worn out and tired, bundled in bulky robes, meditating. He trained ten years with nothing: calisthenics, yoga, breath. "They took the
 plates, the protein, the pump. I had nothing. So I had everything." The Wanderer is shaken without knowing why.
 
 **Boss: Chancellor Clench.** Flex's star pupil, the strongest lifter he ever trained, who never believed he was strong without the iron.

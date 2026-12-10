@@ -106,7 +106,7 @@ Each zone's story mirrors part of his own wound, so the four lessons are what he
 1. **Brick Bronson (town gate).** A courier barking "only iron matters." Freed, he's sheepish and has quietly taken up stretching, because of rumors about the old man in the prison who never broke.
 2. **The zone.** Regime posters, wheels that never stop, Old Man Mountain wheezing about how it used to be. The comedy is gym-bro; underneath, people are exhausted.
 3. **The House of Gains**, the regime's stronghold. The node where the leader is held is called **The Iron-less Prison** (an optional branch deep below).
-4. **The Iron-less Prison.** Flex looks frail and ancient, sitting in meditation. He has spent ten years training with nothing: calisthenics, yoga, breath, discipline. The Wanderer is shaken: ten years, a cell, people trying to break him. He doesn't know why it feels familiar.
+4. **The Iron-less Prison.** Flex looks worn out and tired, bundled in bulky robes, sitting in meditation. He has spent ten years training with nothing: calisthenics, yoga, breath, discipline. The Wanderer is shaken: ten years, a cell, people trying to break him. He doesn't know why it feels familiar.
 5. **Throne of Gains.** Clench sneers at the old man. Flex throws off his robes and reveals he is still enormously muscular. "They took my weights. They forgot to take me."
 6. **After.** Flex to the Wanderer: "Whatever they took from you, son, it wasn't the part that matters."
 

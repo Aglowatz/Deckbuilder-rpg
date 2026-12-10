@@ -273,7 +273,7 @@ Mountain's welcome (`npc.brenda.intro`); the three favours (`quest.gain_*`); the
 `dungeon.hg_boss.*`); Flex's closing line; the freed zone (`*.freed`, `zone.complete.beefcake.*`).
 
 Weak / missing:
-- `still.flex` "Ten years of prison food had taken his meals. They had not taken his muscles." - contradicts the lesson (he is frail; the
+- `still.flex` "Ten years of prison food had taken his meals. They had not taken his muscles." - contradicts the lesson (he is worn out and tired, in bulky robes; the
   strength is heart and mind). Rewrite to stillness and breath.
 - `quest.gain_power.offer` "A protein shake from Tony's stand" - stale name (Benchley).
 - `quest.gain_power.done` "Gus would hug you, but Gus is allergic to humility" - Gus speaking of himself in third person; reads like another speaker.

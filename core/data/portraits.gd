@@ -153,7 +153,7 @@ static func source_dir() -> String:
 
 
 ## Batch 12 (Nov 6): portraits that change for good once a zone is cleared. A line with no [expression] tag shows this expression
-## (Grandmaster Flex: the frail prisoner until the House of Gains falls, his revealed lion self, NPC-FLEX_REVEAL, after it).
+## (Grandmaster Flex: the worn-out, tired prisoner in bulky robes until the House of Gains falls, his revealed lion self, NPC-FLEX_REVEAL, after it).
 const AFTER_ZONE_EXPRESSIONS: Dictionary = {"NPC-FLEX": {"zone": "beefcake", "expression": "reveal"}}
 
 
