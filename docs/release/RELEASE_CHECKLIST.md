@@ -9,7 +9,7 @@ Google Sheet, the decisions, the store pages, and any upload. Nothing has been u
 
 | Check | Result on Dec 10 |
 |---|---|
-| The whole test suite | 4,525 of 4,532 in the full run; the 5 failing were old expectations about tonight's changes, fixed and re-run (67 of 67); 2 pending. The full suite was not run again after the fixes |
+| The whole test suite | 4,525 of 4,532 in the full run; the 5 failing were old expectations about tonight's changes, fixed and re-run (67 of 67); 2 pending. A second full run reached shard 41 of 57 (3,622 of 3,623, 0 failing) before the owner's editor opened; shards 42 to 57 not re-run |
 | The card audit; equipment; encounter rules | 371 cards and tokens, 94 pieces and stacks, 182 rules: 0 failing |
 | The draft smoke | OK, 575 checks |
 | The eight walk smokes | all OK, the Capital walk on its first run |

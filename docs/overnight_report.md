@@ -106,7 +106,7 @@ If you choose a new name and art for the fog trap (inbox 9), that is a second ro
 
 | Check | Result |
 |---|---|
-| The whole test suite (561 scripts, 57 shards, 46 minutes) | 4,525 of 4,532 passed, **5 failing**, 2 pending. All five were expectations out of step with tonight's deliberate changes (four attack traps not five; the Fedora's new kind at the end of the list; a draft test that kept a locked card; the reward chips in the hover-zoom list; my own stray-node test counting instead of comparing ids). Fixed, and those five scripts re-run: 67 of 67. **The whole suite was not run a second time after the fixes.** |
+| The whole test suite (561 scripts, 57 shards, 46 minutes) | 4,525 of 4,532 passed, **5 failing**, 2 pending. All five were expectations out of step with tonight's deliberate changes (four attack traps not five; the Fedora's new kind at the end of the list; a draft test that kept a locked card; the reward chips in the hover-zoom list; my own stray-node test counting instead of comparing ids). Fixed, and those five scripts re-run: 67 of 67. **A second full run got through 41 of the 57 shards (3,622 of 3,623 passed, 0 failing, 1 pending; all five fixed scripts are in those 41) and then I stopped it:** your own Godot editor opened at 06:37 and free memory fell under the runner's floor. Shards 42 to 57 (about 900 tests) have not run since the fixes; they all passed in the first run and none of the five fixes touches them. `bash tools/run_tests.sh` with your editor closed finishes the job. |
 | Card audit; equipment; encounter rules | 371 cards and tokens, 0 failing; 94 pieces and stacks, 0 failing; 182 rules (170 probed), 0 failing |
 | Draft smoke | OK, 575 checks |
 | The eight walk smokes | all OK; **the Capital walk passed on its first run** (228 s); reach: 38 targets |
@@ -116,7 +116,7 @@ If you choose a new name and art for the fog trap (inbox 9), that is a second ro
 | The first-hour bots, 12 minutes per Path | all four gatekeepers won on the first try. Gourmand, Necrocrat, Refusemancer: as on Dec 9 (8 to 10 fights won, 1 or 2 lost). **Beefcake lost the store room ghosts on its only try** (turn 17, level 4; it won them on Dec 9), so it went on at level 4 with no gear and lost 5 of 9 House of Gains fights. One run is not a rate; play that fight yourself (it is in your Beefcake first hour anyway). |
 | 25-minute soak, save guard on | 1,905 steps, 0 issues |
 | Frame time, a duel on Low | 2.8 ms average, 4.2 ms 1% low |
-| Your saves | `0cd0b49039a7` before and after every run |
+| Your saves | `0cd0b49039a7` before and after every run up to 06:03. At 06:58 the hash reads `b636e371b474`: campaign 3's autosave was written at 06:38, 06:48 and 06:58, which is your own game (started from your editor at 06:38:21) autosaving every ten minutes. My last test shard ended at 06:38 and nothing of mine ran after it; every run of mine had the save guard on. If campaign 3 looks wrong to you, its backups from before are in `saves/campaign_3/` (`.bak3` is the 06:38 one) and in the save backup folder. |
 
 **The two builds** (both in `builds/`, exported Dec 10, same game content, nothing uploaded):
 
