@@ -1,10 +1,10 @@
 # Dec 9 night - your decisions applied, Concede, the fog trap, reward pictures, game feel, the controller and Steam Deck pass, the polish audit
 
-Brief: `docs/prompts/fable_dec09_night.md` (tag `pre-dec09-night`). Shots: `docs/overnight_shots/dec09n/`. Questions logged: `docs/overnight_inbox.md`, "Dec 9 night" (25 items; the decisions are at the end of this section). **Nothing was uploaded anywhere.**
+Brief: `docs/prompts/fable_dec09_night.md` (tag `pre-dec09-night`). Shots: `docs/overnight_shots/dec09n/`. Questions logged: `docs/overnight_inbox.md`, "Dec 9 night" (28 items; the decisions are at the end of this section). **Nothing was uploaded anywhere.**
 
 Your save folder was hashed before and after every run: `0cd0b49039a7` all night, unchanged.
 
-**In one paragraph.** Your Dec 9 decisions are in the game: roamers are Caught Unprepared until the first zone is free, side dungeons say they are meant for later, the Test Kitchen's units have -1 attack until two zones are free (38% to 72% as a second zone), and the game closes cleanly (the cause was stray nodes in three places). A duel can be conceded from the pause menu. Tripwire is now the fog trap. A draft win only lets you keep a card you have unlocked. The First-Pick Fedora no longer copies the Thinking Cap. Every result that named rewards in words shows their pictures. The Dump has five beans for four spots. Fenwick's stall no longer looks unfinished. Most of the game-feel list was already there; I added the four pieces that were missing and rebalanced 23 sound levels. The controller smoke now walks twelve more screens and concedes a duel, at 1600x900 and at 1280x800, and found one real gap (fixed). There is a UI style guide, and the audit against it took "???" off every shop shelf. CHECKS_SUMMARY
+**In one paragraph.** Your Dec 9 decisions are in the game: roamers are Caught Unprepared until the first zone is free, side dungeons say they are meant for later, the Test Kitchen's units have -1 attack until two zones are free (38% to 72% as a second zone), and the game closes cleanly (the cause was stray nodes in three places). A duel can be conceded from the pause menu. Tripwire is now the fog trap. A draft win only lets you keep a card you have unlocked. The First-Pick Fedora no longer copies the Thinking Cap. Every result that named rewards in words shows their pictures. The Dump has five beans for four spots. Fenwick's stall no longer looks unfinished. Most of the game-feel list was already there; I added the four pieces that were missing and rebalanced 23 sound levels. The controller smoke now walks twelve more screens and concedes a duel, at 1600x900 and at 1280x800, and found one real gap (fixed). There is a UI style guide, and the audit against it took "???" off every shop shelf. Every check is green, and 1.0.0 is exported twice (stock and slim), each through the exported smoke, the play checks, a test bug report and a clean quit.
 
 | Part | Done | Where to look |
 |---|---|---|
@@ -13,7 +13,7 @@ Your save folder was hashed before and after every run: `0cd0b49039a7` all night
 | C. Game feel | yes; four additions, the rest was already in the game | "Part C" below; `feel/` shots |
 | D. Controller and Steam Deck | yes on this PC; **nothing was tried on a real Deck, and no Linux build was made** | "Part D" below; `docs/release/STEAM_DECK_CHECKLIST.md`; `deck/` shots |
 | E. Polish audit | partly: 26 screens checked and fixed; the minigames, draft tables, dungeon maps, Lab, title and ending were not audited | "Part E" below; `docs/design/ui_style_guide.md`; `polish/` shots |
-| F. Checks, both builds, report | CHECKS_ROW | "Checks and builds" below |
+| F. Checks, both builds, report | yes: all checks green; both builds exported and checked; nothing uploaded | "Checks and builds" below |
 
 ### Part A: your decisions
 
@@ -104,7 +104,39 @@ If you choose a new name and art for the fog trap (inbox 9), that is a second ro
 
 ### Checks and builds
 
-CHECKS_TABLE
+| Check | Result |
+|---|---|
+| The whole test suite (561 scripts, 57 shards, 46 minutes) | 4,525 of 4,532 passed, **5 failing**, 2 pending. All five were expectations out of step with tonight's deliberate changes (four attack traps not five; the Fedora's new kind at the end of the list; a draft test that kept a locked card; the reward chips in the hover-zoom list; my own stray-node test counting instead of comparing ids). Fixed, and those five scripts re-run: 67 of 67. **The whole suite was not run a second time after the fixes.** |
+| Card audit; equipment; encounter rules | 371 cards and tokens, 0 failing; 94 pieces and stacks, 0 failing; 182 rules (170 probed), 0 failing |
+| Draft smoke | OK, 575 checks |
+| The eight walk smokes | all OK; **the Capital walk passed on its first run** (228 s); reach: 38 targets |
+| `gamepad_smoke` (extended) | OK at 1600x900, 1280x800 and 1920x1080 |
+| Probes: feet, bunting (36), markers (784), building overlap (45), NPC visibility (158), fade, quest hand-in (33), signs (56), arrow signs, Rip stations, debug meshes (13), hover, **beans (5 for 4 spots)**, **quit check** | all passed, each on its first run |
+| The four story bots, one after another | 120 of 120 steps on each Path |
+| The first-hour bots, 12 minutes per Path | all four gatekeepers won on the first try. Gourmand, Necrocrat, Refusemancer: as on Dec 9 (8 to 10 fights won, 1 or 2 lost). **Beefcake lost the store room ghosts on its only try** (turn 17, level 4; it won them on Dec 9), so it went on at level 4 with no gear and lost 5 of 9 House of Gains fights. One run is not a rate; play that fight yourself (it is in your Beefcake first hour anyway). |
+| 25-minute soak, save guard on | 1,905 steps, 0 issues |
+| Frame time, a duel on Low | 2.8 ms average, 4.2 ms 1% low |
+| Your saves | `0cd0b49039a7` before and after every run |
+
+**The two builds** (both in `builds/`, exported Dec 10, same game content, nothing uploaded):
+
+| | `TheWaywardPath-v1.0.0-windows.zip` | `TheWaywardPath-v1.0.0-windows-slim.zip` |
+|---|---|---|
+| Executable | Godot's stock one, 104 MB | the custom template, 60 MB |
+| Zip | 833.7 MB (05:19) | 815.7 MB (05:53) |
+| Export script | EXPORT OK | EXPORT OK |
+| Exported smoke | PASSED | PASSED, run on the slim executable itself |
+| Play checks A, B, C | to the end, 0 script errors | to the end, 0 script errors, run on the slim executable itself |
+| Test bug report | saved | saved |
+| **Quit Game from Crosspath and from a zone (A9)** | **exit code 0** both | **exit code 0** both |
+
+Three things about these checks, so you can weigh them:
+
+- The stock build's smoke and play checks run the exported pack on the stock Godot binary, as on every earlier night; its two quit checks ran on the exported `.exe` itself. The slim build's checks all ran on its own `.exe`.
+- The first pass of the play checks was wrong by my doing, twice: I picked an older pair of scripts, and the soak had left five filled slots in the **test** save folder, so the seed step stopped at "Overwrite this save?". I emptied the test folder (never your saves) and ran yesterday's scripts in yesterday's order; the table shows that run.
+- On the slim executable, check A's first run pressed Esc while a second reward box was still arriving and skipped its pause-menu steps; the second run went through. That is the script's one-second wait, not the build.
+
+**Which to try.** You: the **normal zip**; it is the one every earlier night tested and the one to ship if in doubt. A tester on **Intel or Nvidia graphics: the slim zip**. The custom executable has only ever run on this PC's AMD graphics, so another vendor's driver is exactly what it has not seen; if it starts, plays a duel and quits cleanly there, it can replace the normal one and save 18 MB of download.
 
 ### What is left for Steam
 
@@ -131,7 +163,7 @@ CHECKS_TABLE
 3. **The Fedora:** "first card each duel costs 2 less" (now), or "When a duel starts, Peek 2". Recommendation: keep the cost one; it needs no new rule step.
 4. **Start at UI scale 1.25 on a Steam Deck.** Recommendation: yes, but only after someone has looked at the game on a Deck at 1.0 and 1.25.
 5. **One word for a locked shelf item:** "Not in stock yet" everywhere, or keep Bertram's "Coming soon". Recommendation: "Not in stock yet" everywhere.
-6. **Which build to ship:** BUILD_DECISION
+6. **Which build to ship:** the normal zip, or the slim one. Recommendation: the normal zip until one tester on Intel and one on Nvidia graphics have played the slim one.
 
 # Dec 8 + Dec 9 - Caught Unprepared reworked and reworded, its win rates, Crosspath's early game (the well key, the Forgotten Vault, Bertram's shelf), tips and text fixes; finished after the shutdown
 

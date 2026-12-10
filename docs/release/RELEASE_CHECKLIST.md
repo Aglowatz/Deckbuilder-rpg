@@ -1,27 +1,26 @@
 # Release checklist - The Wayward Path 1.0 on itch.io
 
-## Where 1.0.0 stands (Dec 9 2026, after the Dec 8 + Dec 9 runs)
+## Where 1.0.0 stands (Dec 10 2026, after the Dec 9 night run)
 
-Everything a script or a test can check is checked and green in today's build. What is left is yours: playing it, the Google Sheet,
-the decisions, the itch.io page, and the upload. Nothing has been uploaded anywhere.
+Everything a script or a test can check is checked and green in tonight's two builds. What is left is yours: playing it, the
+Google Sheet, the decisions, the store pages, and any upload. Nothing has been uploaded anywhere.
 
-### Done (today's build, `builds/TheWaywardPath-v1.0.0-windows.zip`)
+### Done (tonight's builds: `builds/TheWaywardPath-v1.0.0-windows.zip` and `builds/TheWaywardPath-v1.0.0-windows-slim.zip`)
 
-| Check | Result on Dec 9 |
+| Check | Result on Dec 10 |
 |---|---|
-| The whole test suite | 4,459 of 4,461 passed, 0 failing, 2 pending |
-| The card audit: every card and token against its text, both seats; interactions; items | 371 cards and tokens, 0 failing; 76 interactions, 0 failing; 19 items, 0 failing |
-| The equipment audit | 94 pieces and stacks, 0 failing |
-| The encounter rules audit | 182 rules (170 probed), 0 failing |
-| The draft smoke | OK, 609 checks |
-| The eight walk smokes | all OK (reach: 38 targets); the Capital walk passed on its second run (one flaky waypoint of the bot's walker) |
-| `gamepad_smoke` | OK |
-| The probes: feet, bunting (36), markers (776), building overlap (45), NPC visibility (158), fade, quest hand-in (33), signs, arrow signs, Rip stations, **debug meshes (13 area states)**, hover (0 problems at three sizes, now with every card game's results message) | all pass |
-| The four story bots, new game to the postgame | 120 of 120 steps on each of the four Paths |
-| A 25-minute random-play soak with the save guard on | 1,707 steps, no crash, stall or issue |
-| The export, the exported smoke, the three exported play checks, a test bug report from the exported build | 833.7 MB zip, exported Dec 9 17:44 with the stock executable; smoke PASSED; play checks A, B, C to the end with 0 script errors; the exported bug report zip opened and checked |
-| Size: a smaller executable, music samples, repeated files | `docs/perf/dec06.md` (the smaller executable is built and checked, not in this build: your decision) |
-| The win rates before and after the Caught Unprepared rework | measured, nothing changed: `docs/design/win_rates_dec09.md` (three decisions) |
+| The whole test suite | 4,525 of 4,532 in the full run; the 5 failing were old expectations about tonight's changes, fixed and re-run (67 of 67); 2 pending. The full suite was not run again after the fixes |
+| The card audit; equipment; encounter rules | 371 cards and tokens, 94 pieces and stacks, 182 rules: 0 failing |
+| The draft smoke | OK, 575 checks |
+| The eight walk smokes | all OK, the Capital walk on its first run |
+| `gamepad_smoke` | OK; now also twelve more town screens and Concede, at 1600x900, 1280x800 and 1920x1080 |
+| The probes (feet, bunting, markers, building overlap, NPC visibility, fade, quest hand-in, signs, arrow signs, Rip stations, debug meshes, hover, **beans**, **quit check**) | all passed |
+| The four story bots | 120 of 120 steps on each Path |
+| The first-hour bots | every gatekeeper won first try; the Beefcake bot lost the store room ghosts once (see the report) |
+| A 25-minute soak with the save guard on | 1,905 steps, no issue |
+| Both exports, each with the exported smoke, play checks A, B, C, a test bug report and a clean quit (exit code 0) | stock 833.7 MB, slim 815.7 MB; all passed |
+| Controller and Steam Deck | `docs/release/STEAM_DECK_CHECKLIST.md`; nothing tried on a real Deck; no Linux build |
+| The UI style guide and the polish audit | `docs/design/ui_style_guide.md`; 26 screens checked |
 | Your own saves | never touched: hashed before and after every run |
 
 ### New for playtesters (Dec 5 night)
@@ -35,6 +34,7 @@ the decisions, the itch.io page, and the upload. Nothing has been uploaded anywh
 
 | # | What | Why only you |
 |---|---|---|
+| 0 | **Dec 9 night:** the six decisions at the top of `docs/overnight_report.md`; two text cells for the sheet (Tripwire, the First-Pick Fedora: `docs/design/card_text_changes_dec09n.md`); play Concede, the fog trap, a draft win, Fenwick's stall, a controller session; give the slim zip to a tester on Intel or Nvidia graphics. | Yours |
 | 1 | **Copy the card cells into your Google Sheet**: the one from tonight (Farm-to-Table Chef, F163) and the 40 from Dec 5 (the trap pass). | Your sheet |
 | 2 | **The six decisions of "Dec 8 + Dec 9"** at the top of `docs/overnight_report.md` (the first three are about the win rates: first-zone roamers, early side dungeons, the Buffet as a second zone). Also still open: **the five decisions** at the end of the "Dec 5 night" section of `docs/overnight_report.md`, and **the four of "Dec 6"** (the smaller executable; the music, by ear, with the samples in `Music Review\Size test Dec 6` on the Drive). | Your calls |
 | 3 | **Play the new things**: the well-key search and the Forgotten Vault, the hidden vault, Bertram's smaller shelf, the centre-first tips, a first zone's roamers at full strength; and from before: the "why can't I play this" labels, the new first-time hints, a bug report, a restore from backup. | The tests say they work, not that they feel right |

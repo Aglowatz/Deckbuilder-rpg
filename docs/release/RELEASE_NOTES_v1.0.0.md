@@ -47,7 +47,26 @@ The story takes about 12 to 20 hours. There is a good deal to do after it.
   text size and UI scale; a colour-blind aid; reduce shake, motion and flashing; battle speed up to 4x; a Low-end graphics
   preset for laptops without a graphics card; a Glossary of every keyword and rule in the pause menu.
 
-## New in this build (Dec 9)
+## New in this build (Dec 10)
+
+- **Concede.** In a duel, the pause menu has Concede. It asks first and counts as a loss.
+- **Tripwire is a fog trap now:** "When an opposing unit attacks, prevent all combat damage this turn."
+- **A fairer start in every zone.** Roaming enemies are Caught Unprepared until you free your first zone. Side dungeons stay at
+  full strength and say at the door that they are meant for later. The Test Kitchen's machines are not finished: enemy units
+  have -1 attack there until two zones are free.
+- **Draft wins:** the card you keep must be one you have unlocked. Locked ones are shown and say why.
+- **The First-Pick Fedora** reads "The first card you play each duel costs 2 less." (it copied the Thinking Cap).
+- **Rewards with pictures** in every card game's result, Dex's new result pop-up, and the Arena.
+- **The Verdant Dump** has five beans for its four growth spots.
+- **Shops:** goods not for sale yet say "Not in stock yet" and when they arrive, instead of "???". Fenwick's stall is tidy.
+- **Feel:** a card you cannot play shakes its head; the HP bar shows what a hit took before it drains; resource counters pop;
+  every button gives under the press. Settings, Accessibility, "Reduce motion and screen shake" stills all of it.
+- **Sound:** hits, deaths and big spells are a little louder against the rest.
+- **Controller:** Fenwick's stall can be walked with the D-pad when every pack is locked.
+- **Closing the game** no longer ends with an error in the log.
+- Two downloads with the same game: the normal one, and a "slim" one with a smaller executable for testing.
+
+## Earlier (Dec 9)
 
 - **Caught Unprepared, made clear.** Until you free your first zone, every zone's gatekeeper and main dungeon are caught off
   guard: the badge says so, with what is lower ("Enemy HP: about 20% lower. Enemy units: -1 attack.") and when it ends. Roaming
