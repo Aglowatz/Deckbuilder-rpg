@@ -9,3 +9,4 @@
 "app/game_session.gd::KEEP_LOCKED_HINT","Draft, the card to keep","(hover and notice)","A won draft; a card the player owns no copy of","","Not unlocked yet: earn your first copy to keep it. / Not unlocked yet"
 "app/game_session.gd::KEEP_NONE_LINE","Draft, the result","(notice)","A won draft with no unlocked card in the deck","","None of these cards is unlocked yet, so there is no card to keep this time."
 "ui/draft/draft_screen.gd::keep_line","Draft, the card to keep","(notice)","A won draft with locked cards","Keep one card of your drafted deck. It goes into your collection.","Keep one card of your drafted deck. It goes into your collection. Darker cards are not unlocked yet."
+"core/draft/draft_gear.gd::first_pick_fedora","Equipment","First-Pick Fedora","Equipment text","Your opening hand has 1 more card.","The first card you play each duel costs 2 less."

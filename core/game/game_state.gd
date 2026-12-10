@@ -584,6 +584,8 @@ func generic_cost_for(player_index: int, data: CardData, card: CardInstance = nu
 		change += players[player_index].modifiers.sum(Modifier.Kind.NON_UNIT_COST_CHANGE)  # Fable Nov 21 castle: the appeal
 	if data.type == CardEnums.CardType.TRAP and players[player_index].traps_set_this_duel == 0:
 		change += players[player_index].modifiers.sum(Modifier.Kind.FIRST_TRAP_COST_CHANGE)  # Dec 5: the Tripwire Treads
+	if not data.is_infrastructure() and players[player_index].non_infrastructure_plays_this_duel == 0:
+		change += players[player_index].modifiers.sum(Modifier.Kind.FIRST_CARD_OF_DUEL_COST_CHANGE)  # Dec 9 night: the First-Pick Fedora
 	var base: int = data.generic_cost
 	if card != null and card.any_path_cost:
 		base += data.colored_pips.size()  # a Mirrors copy: its Path pips are paid with energy of any Path
@@ -886,6 +888,7 @@ func play_card(
 		AbilityRunner.pay_costs(seed_ctx, extra, picks)
 	player.hand.erase(card)
 	player.non_infrastructure_plays_this_turn += 1
+	player.non_infrastructure_plays_this_duel += 1
 	if not player.types_played_this_turn.has(int(card.data.type)):
 		player.types_played_this_turn.append(int(card.data.type))
 	player.cards_played_this_turn += 1

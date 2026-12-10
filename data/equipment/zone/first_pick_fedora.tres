@@ -6,14 +6,14 @@
 
 [sub_resource type="Resource" id="Resource_ri6xr"]
 script = ExtResource("1_jdypi")
-kind = 3
-value = 1
+kind = 75
+value = -2
 
 [resource]
 script = ExtResource("3_r13u7")
 id = "first_pick_fedora"
 slot = 0
-description = "Your opening hand has 1 more card."
+description = "The first card you play each duel costs 2 less."
 flavor_text = "Tip it at the table before you sit down. Nobody takes the card you wanted from a hat like that."
 rarity = 1
 tier = 2

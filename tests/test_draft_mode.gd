@@ -122,7 +122,13 @@ func test_three_wins_pay_the_first_win_prize_once_and_let_you_keep_one_card() ->
 	assert_false(Session.pending_draft_result.is_empty(), "the scene reopens the table on the result")
 	# keep one card
 	var card_id: String = Session.draft.cards[2]
+	if Session.owned_count(card_id) == 0:
+		Session.add_cards([Session.card_by_id(card_id)] as Array[CardData])
 	var owned: int = Session.profile.collection_count(card_id) if Session.profile.has_method("collection_count") else -1
+	# Dec 9 night (Part B3): only an unlocked card can be kept
+	for unlock: int in [2, 3]:
+		if Session.owned_count(Session.draft.cards[unlock]) == 0:
+			Session.add_cards([Session.card_by_id(Session.draft.cards[unlock])] as Array[CardData])
 	assert_true(Session.draft_keep(card_id))
 	assert_false(Session.draft_keep(Session.draft.cards[3]), "one card only")
 	if owned >= 0:
@@ -234,9 +240,13 @@ func test_the_bomb_rare_and_the_fedora_do_what_they_say() -> void:
 	game.add_player(PlayerSetup.create(GameFactory.make_deck(), profile, [] as Array[ModifierSource], "Hat"))
 	game.add_player(PlayerSetup.create(GameFactory.make_deck(), null, [] as Array[ModifierSource], "Bare"))
 	game.start()
-	assert_eq(game.players[0].hand.size(), game.players[1].hand.size() + 1, "the Fedora's owner opens with one card more")
-	assert_eq(fedora.modifiers[0].kind, Modifier.Kind.OPENING_HAND_SIZE)
-	assert_eq(fedora.modifiers[0].value, 1)
+	# Dec 9 night (Part B4): the Fedora no longer adds a card to the opening hand; its owner's first card costs 2 less
+	assert_eq(game.players[0].hand.size(), game.players[1].hand.size(), "the Fedora's owner opens with the same hand")
+	var probe: CardData = GameFactory.vanilla(2, 2, 3, Affinity.Type.NEUTRAL)
+	assert_eq(game.generic_cost_for(0, probe), 1, "the first card of the duel costs 2 less")
+	assert_eq(game.generic_cost_for(1, probe), 3)
+	assert_eq(fedora.modifiers[0].kind, Modifier.Kind.FIRST_CARD_OF_DUEL_COST_CHANGE)  # Dec 9 night (B4)
+	assert_eq(fedora.modifiers[0].value, -2)
 	assert_eq(bomb.modifiers[0].kind, Modifier.Kind.STAT_CHANGE)
 	assert_eq(bomb.modifiers[1].value, -1, "one card fewer in the opening hand")
 	assert_false(bomb.drawback.is_empty())

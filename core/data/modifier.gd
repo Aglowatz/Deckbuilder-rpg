@@ -220,6 +220,10 @@ enum Kind {
 	## Dec 5 (Part A6, the Snapback Sneakers): `effect` resolves for the owner every time one of THEIR set traps springs (as it
 	## is turned face up, before its own effect). A trap that is destroyed or discarded unsprung does not count. Added last.
 	ON_TRAP_SPRUNG_EFFECT,
+	## Dec 9 night (Part B4, the First-Pick Fedora): value = change to the generic cost of the FIRST card that is not
+	## Infrastructure the owner plays in a duel (min cost 0). Once per duel (`PlayerState.non_infrastructure_plays_this_duel`).
+	## Added last so saved kinds keep their numbers.
+	FIRST_CARD_OF_DUEL_COST_CHANGE,
 }
 
 ## `color` value meaning "matches every card".

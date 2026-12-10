@@ -66,8 +66,8 @@ static func add_all(result: Dictionary) -> void:
 	_add(result, "card_sleeve_gauntlets", "Card-Sleeve Gauntlets", S.WEAPON, R.COMMON, 1, "When a duel starts, deal 2 damage to the opponent.", "",
 		"Double-sleeved, for protection. Yours, not theirs.", [_eff(K.START_OF_DUEL_EFFECT, O.DEAL_DAMAGE, 2, G.OPPONENT)])
 	# -- The introduction's prize (tier 2, Uncommon).
-	_add(result, "first_pick_fedora", "First-Pick Fedora", S.HELM, R.UNCOMMON, 2, "Your opening hand has 1 more card.", "",
-		"Tip it at the table before you sit down. Nobody takes the card you wanted from a hat like that.", [_mod(K.OPENING_HAND_SIZE, 1)])
+	_add(result, "first_pick_fedora", "First-Pick Fedora", S.HELM, R.UNCOMMON, 2, "The first card you play each duel costs 2 less.", "",
+		"Tip it at the table before you sit down. Nobody takes the card you wanted from a hat like that.", [_mod(K.FIRST_CARD_OF_DUEL_COST_CHANGE, -2)])  # Dec 9 night (B4): was +1 opening hand, too close to the Thinking Cap
 	# -- The four zone drafts' prizes (tier 3, Epic): strong, each with a price or a narrow use.
 	_add(result, "curve_topper_boots", "Curve-Topper Boots", S.BOOTS, R.RARE, 3, "Your units get +1 attack. You draw an extra card on your first turn.", "Max HP -3.",
 		"Every deck needs something big at the top. These are for getting there first.", [_mod(K.STAT_CHANGE, 1, Modifier.ANY_COLOR, 0), _mod(K.FIRST_TURN_EXTRA_DRAW, 1), _mod(K.MAX_HP, -3)])

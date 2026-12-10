@@ -7,7 +7,7 @@
 	"bin_lid": {"cases": [{"name": "an Infrastructure's Garbage", "do": ["myplay infra R", "= res me garbage +2", "= res me iron +0"]},
 		{"name": "other resources and the opponent's Garbage get no extra", "do": ["myplay infra B", "= res me iron +1", "endturn", "oppplay infra R", "= res opp garbage +1"]}]},
 	"champions_laurels": {"start": ["heal 4", "drawn1 +1", "opening +0"]},
-	"first_pick_fedora": {"start": ["opening +1", "drawn1 +0", "drawn2 +0"]},
+	"first_pick_fedora": {"start": ["opening +0", "drawn1 +0", "drawn2 +0"], "cases": [{"name": "the first card of the duel costs 2 less, and only that one", "do": ["= costfor me spell 0", "= costfor me unit 0", "myplay card C-14 as S1", "= costfor me spell 1", "= costfor me unit 1"]}]},
 	"head_chef_toque": {"cases": [{"name": "a Healing Salve heals 4 + 1", "do": ["item healing_salve", "= hp me +5"]},
 		{"name": "the opponent's healing is its own", "do": ["endturn", "item healing_salve", "= hp opp +4"]}]},
 	"hustle_headband": {"cases": [{"do": ["myplay unit 2/2 c1 B as U", "= kw U +hustle", "= canattack U", "myplay unit 2/2 c1 N as V", "= kw V -hustle", "= cantattack V"]},
@@ -113,5 +113,5 @@
 	"_stack_garbage_bonus": {"about": "the Bin Lid's extra Garbage applies to the Gloves' two", "gear": ["bin_lid", "dumpster_gloves"], "cases": [{"do": ["kill M1", "= res me garbage +3"]}]},
 	"_stack_keywords": {"about": "keywords from two pieces", "gear": ["sucker_punch_mitts", "hover_boots"], "cases": [{"do": ["myplay unit 2/2 c1 as U", "= kw U +sucker_punch +flying"]}]},
 	"_stack_starting_resources": {"about": "starting resources from three pieces add up", "gear": ["iron_knuckles", "pathwork_waistcoat", "four_seal_signet"], "start": ["res iron 4", "res redtape 2", "res ingredient 2", "res garbage 2"]},
-	"_stack_always_first_and_draws": {"about": "always first with an extra opening card and an extra first-turn card", "gear": ["first_pick_fedora", "cheaters_dice", "travelers_boots"], "start": ["first", "opening +1", "drawn1 +1"]}
+	"_stack_always_first_and_draws": {"about": "always first with a cheaper first card and an extra first-turn card", "gear": ["first_pick_fedora", "cheaters_dice", "travelers_boots"], "start": ["first", "opening +0", "drawn1 +1"]}
 }

@@ -132,6 +132,8 @@ static func modifier_text(modifier: Modifier, enemy: bool = false) -> String:
 			return "" if modifier.value <= 0 else ("you skip your first card draw" if modifier.value == 1 else "you draw %d cards fewer on your first draws" % modifier.value)
 		Modifier.Kind.FIRST_CARD_COST_CHANGE:
 			return "" if modifier.value == 0 else "the first card you play each turn costs %d %s" % [absi(modifier.value), "more" if modifier.value > 0 else "less"]
+		Modifier.Kind.FIRST_CARD_OF_DUEL_COST_CHANGE:
+			return "" if modifier.value == 0 else "the first card you play each duel costs %d %s" % [absi(modifier.value), "more" if modifier.value > 0 else "less"]
 		Modifier.Kind.FIRST_INFRASTRUCTURE_ENTER_EXHAUSTED:
 			return "your first Infrastructure enters exhausted"
 		Modifier.Kind.ENTER_EXHAUSTED:

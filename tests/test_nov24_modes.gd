@@ -624,6 +624,9 @@ func test_the_result_of_a_draft_is_a_standard_pop_up() -> void:
 	assert_false(DraftHubScreen.shows(draft))
 	assert_true(DraftHubScreen.for_state("", {}) is DraftScreen, "the draft table shows the picks to choose from")
 	var kept_id: String = draft.cards[0]
+	if Session.owned_count(kept_id) == 0:  # Dec 9 night (B3): only an unlocked card can be kept
+		Session.add_cards([Session.card_by_id(kept_id)] as Array[CardData])
+		assert_true(DraftHubScreen.needs_keep(draft))
 	assert_true(Session.draft_keep(kept_id))
 	assert_true(DraftHubScreen.shows(draft), "then the result")
 	var screen: OverlayScreen = DraftHubScreen.for_state("", {})
