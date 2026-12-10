@@ -226,7 +226,7 @@ static func rule_text(badge: RuleBadges.Badge, rule_badges: Array[RuleBadges.Bad
 		if other.name != badge.name:
 			continue
 		var first: String = other.text.split("\n")[0].strip_edges()
-		if other.name == ZoneOrderEase.BADGE_NAME:
+		if ZoneOrderEase.is_ease_badge(other.name):
 			first = other.text.strip_edges()  # Dec 8 (Part A): all three lines - what is reduced and when it ends are the point of it
 		if not first.is_empty() and not texts.has(first):
 			texts.append(first)

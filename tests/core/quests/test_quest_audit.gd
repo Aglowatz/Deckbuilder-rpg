@@ -48,6 +48,7 @@ func test_once_ever_pickups_taken_before_the_quest_still_count() -> void:
 	assert_true(qlog.objective_met(audit_quest, 1, state), "a stash opened before the audit still counts")
 	# a repeatable counter still counts from acceptance
 	state.counters["zone_enemies_defeated"] = 9
+	state.zones_completed = 1  # Dec 9 night (Part A2): Take a Number is offered once a zone is free
 	var gerald: QuestData = QuestCatalog.find("side_s_necro")
 	assert_true(qlog.start(gerald, state))
 	assert_false(qlog.objective_met(gerald, 0, state), "roaming fights before the quest do not count")

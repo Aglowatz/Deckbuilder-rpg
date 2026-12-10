@@ -1,0 +1,3 @@
+core/zone/zone_order_ease.gd::kitchen_badge
+core/sim/level_hints.gd::LATER_NOTE
+data/story/intro_story.tres::zone.primm_alert.line

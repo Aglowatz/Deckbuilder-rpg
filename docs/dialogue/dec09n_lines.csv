@@ -1,0 +1,4 @@
+﻿"ID","Zone/Area","Speaker","When it's heard","Current line","New line"
+"core/zone/zone_order_ease.gd::kitchen_badge","Battle, rule badge; the ""Before the fight"" card","(rule badge ""Half-Built Arsenal"")","Test Kitchen fights while exactly one zone is free","","The Test Kitchen's war machines are not finished yet. / Enemy units: -1 attack. / Lasts until you free two zones."
+"core/sim/level_hints.gd::LATER_NOTE","A zone's side dungeon door (the entry question)","(notice)","Until the first zone is freed","","This place is meant for later: its foes are at full strength."
+"data/story/intro_story.tres::zone.primm_alert.line","Any zone","(notice)","Once, right after the first zone is freed","Nobody is Caught Unprepared from now on: every gatekeeper and main dungeon fights at full strength.","Nobody is Caught Unprepared from now on: gatekeepers, roaming enemies and main dungeons are ready for you."

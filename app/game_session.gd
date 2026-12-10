@@ -2307,6 +2307,8 @@ func make_dungeon_battle(node: DungeonMap.MapNode) -> BattleContext:
 	var eased_zone: String = effect_zone if (main_dungeon_active and not mini_active) else ""
 	if not eased_zone.is_empty():
 		ZoneOrderEase.ease_seat(enemy, eased_zone, completed_zone_count(), is_zone_completed(eased_zone))
+		# Dec 9 night (Part A3): the Test Kitchen keeps -1 attack until two zones are freed
+		ZoneOrderEase.ease_kitchen_seat(enemy, eased_zone, completed_zone_count(), is_zone_completed(eased_zone))
 	if capital:
 		var rules: ModifierSource = CapitalDebuffs.enemy_source(flags, content)
 		if rules != null:
@@ -2382,6 +2384,7 @@ func make_dungeon_battle(node: DungeonMap.MapNode) -> BattleContext:
 		context.rule_badges.append(PrimmBoss.phase_badge(phase.index))
 	if not eased_zone.is_empty():
 		_append_badge(context, ZoneOrderEase.badge(eased_zone, completed_zone_count(), is_zone_completed(eased_zone)))
+		_append_badge(context, ZoneOrderEase.kitchen_badge(eased_zone, completed_zone_count(), is_zone_completed(eased_zone)))
 	context.ai = AIPlayer.for_foe(ZoneDecks.personality(content, node.ai_name) if (mini_active or main_dungeon_active) else TrialOfTheHollow.personality(content, node.ai_name), _skill_for_node(node), node.enemy_name)
 	context.enemy_name = node.enemy_name if phase == null else "%s - %s" % [Villain.display_name(), phase.title()]
 	context.enemy_icon = MainDungeons.enemy_icon(dungeon_key, node.enemy_name) if (main_dungeon_active or mini_active) else str(ENEMY_ICONS.get(node.enemy_name, "lorc/imp"))
@@ -3526,7 +3529,8 @@ func make_zone_battle(enemy_type: String, enemy_instance_id: String) -> BattleCo
 		player.starting_hp = zone_run.hp
 	game.add_player(player)
 	var zone_enemy: PlayerSetup = ZoneEnemies.enemy_setup(content, zone_id, enemy_type, is_zone_completed(zone_id))  # Oct 23: freed zones spar with two Paths
-	# Dec 8 (Part A): a roaming enemy always fights at full strength (Caught Unprepared is for gatekeepers and main dungeons only)
+	# Dec 9 night (Part A1): a zone's roaming enemies are Caught Unprepared too, until the first zone is freed (Dec 8 had them at full strength)
+	ZoneOrderEase.ease_seat(zone_enemy, zone_id, completed_zone_count(), is_zone_completed(zone_id))
 	if zone_source != null:
 		zone_enemy.modifiers.add_source(zone_source)
 	var empowered: bool = zone_id == CapitalZone.ID and zone_empower_next
@@ -3551,6 +3555,7 @@ func make_zone_battle(enemy_type: String, enemy_instance_id: String) -> BattleCo
 	if zone_id == CapitalZone.ID:
 		context.rule_badges.append_array(RuleBadges.for_capital(flags))
 	context.rule_badges.append_array(RuleBadges.for_encounter(context.encounter_rules))
+	_append_badge(context, ZoneOrderEase.badge(zone_id, completed_zone_count(), is_zone_completed(zone_id)))  # Dec 9 night (Part A1)
 	if is_zone_completed(zone_id) and not ZoneEnemies.freed_recipe(zone_id, enemy_type).is_empty():
 		# a freed zone's friendly rematch: a two-Path deck and more HP (it had only the zone's toast)
 		var rematch: RuleBadges.Badge = RuleBadges.special("Friendly Rematch", "The zone is free and this is sparring: your opponent plays a two-Path deck and has %d more HP." % ZoneEnemies.FREED_HP_BONUS, "lorc/crossed-swords", [] as Array[Modifier])

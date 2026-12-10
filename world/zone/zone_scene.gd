@@ -2104,6 +2104,7 @@ func _ask_mini_dungeon(spot: ZoneSpot) -> void:
 	# Overnight Nov 4-5, Part 1: at the entrance the popup uses the real name - the prompt over the door already says it ("Enter the Iron Cave"), so
 	# "???" there only contradicted it. Maps and lists still say "???" before the first visit (Nov 3-4, Part B8).
 	var dialog: ConfirmDialog = ConfirmDialog.ask(_overlay_layer, def.mini.dungeon_name, body, "Enter", "Not yet").with_level_hint(plan.id)  # Day pass Nov 9: the usual traveller level
+	dialog.add_note(LevelHints.later_note(def.id, Session.completed_zone_count()), LevelHints.AMBER)  # Dec 9 night (Part A2)
 	dialog.confirmed.connect(func() -> void:
 		DeckPicker.guard(_overlay_layer, func() -> void:
 			var run: ZoneRun = Session.zone_run

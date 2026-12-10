@@ -9,6 +9,7 @@ func before_each() -> void:
 	Session.new_game()
 	Session.choose_starting_path(Affinity.Type.NECROCRAT)
 	Session.set_flag(&"trial_cleared")
+	Session.flags[str(ZoneCompletion.flag_name("beefcake"))] = true  # Dec 9 night (Part A2): Gerald offers it once a zone is free
 
 
 func test_the_quest_has_two_tracked_steps_with_markers() -> void:

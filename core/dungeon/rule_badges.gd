@@ -219,7 +219,7 @@ static func reveal(badges: Array[Badge], ref: String, trigger: EncounterScripts.
 static func fight_specific(badges: Array[Badge]) -> Array[Badge]:
 	var result: Array[Badge] = []
 	for badge: Badge in badges:
-		if (badge.kind == "encounter" or badge.kind == "scripted") and badge.name != ZoneOrderEase.BADGE_NAME:
+		if (badge.kind == "encounter" or badge.kind == "scripted") and not ZoneOrderEase.is_ease_badge(badge.name):
 			result.append(badge)
 	return result
 

@@ -1,6 +1,6 @@
 extends GutTest
 ## Dec 8 (Part A): Caught Unprepared reworked. Only a zone's gatekeeper fight and its main-dungeon fights are eased, and only until the
-## player frees their first zone; then Primm is on alert and nothing is eased. Roamers and side dungeons always fight at full strength.
+## player frees their first zone; then Primm is on alert. Side dungeons always fight at full strength. (Dec 9 night: roamers are eased again.)
 ## The numbers are the old ones (the owner's rule).
 
 const ZONES: Array[String] = ["beefcake", "necrocrat", "gourmand", "refusemancer"]
@@ -101,7 +101,7 @@ func test_every_main_dungeon_is_eased_until_the_first_zone_is_freed() -> void:
 	for zone_id: String in ["beefcake", "gourmand", "refusemancer"]:
 		var context: BattleContext = _dungeon_boss(zone_id, zone_id, false)
 		assert_null(_badge(context), "%s: not eased once a zone is free" % zone_id)
-		assert_eq(_eased_attack(context), 0)
+		assert_eq(_eased_attack(context), ZoneOrderEase.kitchen_attack_ease(zone_id, 1), "only the Test Kitchen keeps -1, until two zones are free (Dec 9 night)")
 
 
 func test_a_side_dungeon_is_never_eased() -> void:
@@ -114,12 +114,13 @@ func test_a_side_dungeon_is_never_eased() -> void:
 		assert_eq(context.game.players[1].hp, boss.enemy_hp, "%s: the side dungeon's boss has its full HP" % zone_id)
 
 
-func test_a_roamer_is_never_eased() -> void:
+func test_a_roamer_is_eased_again_until_the_first_zone_is_freed() -> void:
+	# Dec 9 night (Part A1): the owner gave roamers Caught Unprepared back (Dec 8 had them at full strength)
 	Session.begin_zone_visit(BuffetZone.ID)
 	var context: BattleContext = Session.make_zone_battle("casserole", BuffetGates.INSTANCE_BATTLE)
-	assert_null(_badge(context), "no badge on a roamer, even with no zone freed")
-	assert_eq(_eased_attack(context), 0)
-	assert_eq(context.game.players[1].hp, ZoneEnemies.info(BuffetZone.ID, "casserole").hp, "full HP")
+	assert_not_null(_badge(context), "the badge shows on a roamer while no zone is freed")
+	assert_eq(_eased_attack(context), -1)
+	assert_lt(context.game.players[1].hp, ZoneEnemies.info(BuffetZone.ID, "casserole").hp, "less HP")
 	assert_eq(Session.completed_zone_count(), 0)
 
 
@@ -134,7 +135,7 @@ func test_primm_goes_on_alert_once_after_the_first_zone() -> void:
 	assert_eq(story.text("zone.primm_alert.title"), "PRIMM IS ON ALERT")
 	assert_string_contains(story.text("zone.primm_alert.body"), "Deputy Minister of Good News")
 	assert_false(story.text("zone.primm_alert.body").contains("{"), "the villain's title is filled in")
-	assert_string_contains(story.text("zone.primm_alert.line"), "full strength")
+	assert_string_contains(story.text("zone.primm_alert.line"), "Nobody is Caught Unprepared from now on")
 
 
 func test_an_old_save_with_zones_already_free_gets_no_alert() -> void:

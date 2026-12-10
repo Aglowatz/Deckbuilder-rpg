@@ -38,3 +38,13 @@ static func is_under(dungeon_id: String, player_level: int) -> bool:
 
 static func colour(dungeon_id: String, player_level: int) -> Color:
 	return AMBER if is_under(dungeon_id, player_level) else MUTED
+
+
+## Dec 9 night (Part A2, the owner's decision): a zone's side dungeon is at full strength from the start (Caught Unprepared never covers
+## it), so until the first zone is freed its door says so.
+const LATER_NOTE: String = "This place is meant for later: its foes are at full strength."
+
+
+## The door's "meant for later" line for a side dungeon of Path zone `zone_id` while `zones_freed` is 0; "" otherwise.
+static func later_note(zone_id: String, zones_freed: int) -> String:
+	return LATER_NOTE if (ZoneOrderEase.EASE_STEP.has(zone_id) and zones_freed <= 0) else ""

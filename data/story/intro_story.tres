@@ -151,7 +151,7 @@ texts = {
 "zone.complete.count": ["%d of 4 zones free"],
 "zone.primm_alert.title": ["PRIMM IS ON ALERT"],
 "zone.primm_alert.body": ["Every speaker in the kingdom crackles at once. \"Great news, citizens! Absolutely nothing has happened, in a zone we need not name, to a ruler who is perfectly well. Purely to celebrate, {villain_title} has asked every other zone to double its guard and to start expecting visitors. This has been your Deputy Minister of Good News!\""],
-"zone.primm_alert.line": ["Nobody is Caught Unprepared from now on: every gatekeeper and main dungeon fights at full strength."],
+"zone.primm_alert.line": ["Nobody is Caught Unprepared from now on: gatekeepers, roaming enemies and main dungeons are ready for you."],
 "town.objective": ["{villain} rules the four Paths through his rulers. Beat each road's gatekeeper, then free its zone by beating the boss of its main dungeon.","The imperial road to the Capital is open from the start, but its broken services will flatten you. Free the zones first. Gatekeeper Brannoch can explain."],
 "town.objective.free": ["All four Paths are free. Buy cards, test yourself in the Undercroft, and brew something dangerous at the Alchemist's."],
 "town.elder.postgame": ["{villain} is gone, and the Paths are out in the street shouting at one another again. I have never in my life been so glad to be annoyed.", "The Capital is open to everyone now, and your decks may mix any Paths you like. Go and see what you can make of it all, dearie. Then come home and eat."],

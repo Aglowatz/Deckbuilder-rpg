@@ -217,6 +217,7 @@ func test_the_way_in_quest_starts_when_the_side_quest_is_handed_in() -> void:
 	Session.set_flag(&"trial_cleared")
 	var quest: QuestData = QuestCatalog.find(ZoneQuestDefinitions.SIDE_REF)
 	var way_id: String = ZoneQuestDefinitions.way_in_id("S-REF")
+	Session.flags[str(ZoneCompletion.flag_name("beefcake"))] = true  # Dec 9 night (Part A2): the landfill's way-in step waits for a freed zone
 	Session.offer_auto_quests()
 	assert_false(Session.quest_log.is_active(way_id), "not before the side quest")
 	DevActions.set_quest_step(quest.id, quest.objectives.size())

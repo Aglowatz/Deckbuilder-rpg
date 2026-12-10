@@ -659,6 +659,9 @@ static func way_in_quests() -> Array[QuestData]:
 		quest.summary = str(row[1])
 		quest.auto_give = true
 		quest.prerequisite = Condition.quest_completed(str(SIDE_QUESTS[dungeon_id]))
+		if EARLY_WALLS.has(dungeon_id):
+			# Dec 9 night (Part A2): no quest step points a new player at a zone's side dungeon before their first zone is free
+			quest.prerequisite = Condition.all_of([quest.prerequisite, Condition.zones_completed(1)] as Array[Condition])
 		quest.objectives = [
 			QuestObjective.make(str(row[2]), Condition.flag(str(SignatureCards.cleared_flag(dungeon_id))))
 				.at(QuestObjective.TargetKind.DUNGEON, str(row[3]), str(row[4]), str(row[5])),
@@ -671,6 +674,10 @@ static func way_in_quests() -> Array[QuestData]:
 
 
 const WAY_IN_ORDER: int = 372
+## Dec 9 night (Part A2): the zone side dungeons that fight at full strength from the start and read as shut for a level-6 deck (0 to 6%
+## cleared in one go, `docs/design/win_rates_dec09.md`). Their "go in and clear it" quest steps wait for the first freed zone; their
+## doors stay open and say "meant for later" (`LevelHints.later_note`).
+const EARLY_WALLS: Array[String] = ["S-REF", "S-GOUR", "S-NECRO"]
 
 
 ## Fix pass Nov 7 (item 14, C5 F4): the Shattered Gallery's own line in the postgame - given at once, with a pin at every step: find Wren in
@@ -726,6 +733,7 @@ static func _take_a_number() -> QuestData:
 		"Gerald is Number 4,000,212 and they are on 3. The Waiting Room of Eternity is down the lit elevator in the Elevator Bank: find it, then fight your way to the front of the line.",
 		[QuestObjective.make("Find the Waiting Room of Eternity (the lit elevator in the Elevator Bank)", Condition.flag(str(DnaZone.FLAG_WAITING_ROOM_FOUND))),
 			QuestObjective.make("Clear the Waiting Room of Eternity", Condition.flag(str(DnaZone.FLAG_MINI_DUNGEON_CLEARED)))] as Array[QuestObjective])
+	quest.prerequisite = Condition.zones_completed(1)  # Dec 9 night (Part A2): its second step is "clear the Waiting Room"; Gerald keeps his other quest for a first zone
 	quest.reward_gold = TAKE_A_NUMBER_GOLD
 	quest.reward_xp = TAKE_A_NUMBER_XP
 	return quest
