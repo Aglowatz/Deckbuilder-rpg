@@ -30,6 +30,8 @@ var deck: Deck:
 		_sync_active_deck()
 ## Brief 16: the saved decks (names + card ids). See DeckBox.
 var deck_box: DeckBox = DeckBox.new()
+## Dec 10 (Part F): the Character page's saved sets of equipment (up to five; a save from before has five empty ones).
+var gear_loadouts: GearLoadouts = GearLoadouts.new()
 ## Dec 3 sleeves: the unlockable sleeves this save has already been told about (a notice is shown once per sleeve), and the sleeve the
 ## player chose last, on any deck (a new draft deck starts with it).
 var sleeves_known: Array[String] = []
@@ -167,6 +169,7 @@ func new_game() -> void:
 	profile = null
 	_steps_seen = {}
 	deck_box = DeckBox.new()
+	gear_loadouts = GearLoadouts.new()
 	sleeves_known = []
 	last_sleeve = ""
 	_sleeve_notice_queue = []
@@ -1309,6 +1312,43 @@ func equip_item(item: EquipmentData) -> bool:
 	return true
 
 
+# ---- Gear Loadouts (Dec 10, Part F) -----------------------------------------------------------------------------------------------
+
+## Saves what is worn now into set `index` (overwriting it).
+func save_gear_loadout(index: int) -> bool:
+	if profile == null or not gear_unlocked() or not gear_loadouts.save_current(index, profile):
+		return false
+	save_game()
+	return true
+
+
+## Puts set `index` on: every saved piece still owned is worn, a slot saved empty is emptied, and a saved piece that is gone
+## is left out (`Outcome.missing` names it; that slot keeps what it wears).
+func equip_gear_loadout(index: int) -> GearLoadouts.Outcome:
+	if profile == null or not gear_unlocked():
+		return GearLoadouts.Outcome.new()
+	var outcome: GearLoadouts.Outcome = gear_loadouts.apply(index, profile, func(id: String) -> EquipmentData: return content.equipment_piece(id))
+	if outcome.ok:
+		for piece: EquipmentData in outcome.equipped:
+			note_equipment_equipped(piece)
+		save_game()
+	return outcome
+
+
+func rename_gear_loadout(index: int, new_name: String) -> bool:
+	if not gear_loadouts.rename(index, new_name):
+		return false
+	save_game()
+	return true
+
+
+func clear_gear_loadout(index: int) -> bool:
+	if not gear_loadouts.clear(index):
+		return false
+	save_game()
+	return true
+
+
 func unequip_slot(slot: EquipmentData.Slot) -> void:
 	if profile == null or profile.unequip(slot) == null:
 		return
@@ -1404,6 +1444,7 @@ func to_dict() -> Dictionary:
 		"owned": owned,
 		"deck": deck_ids,
 		"decks": deck_box.to_array(),
+		"gear_loadouts": gear_loadouts.to_array(),
 		"active_deck": deck_box.active,
 		"sleeves": {"known": sleeves_known.duplicate(), "last": last_sleeve},
 		"flags": flags,
@@ -1497,6 +1538,7 @@ func from_dict(data: Dictionary) -> bool:
 		var card: CardData = card_by_id(str(id))
 		if card != null:
 			deck.cards.append(card)
+	gear_loadouts = GearLoadouts.from_array(data.get("gear_loadouts", []) as Array)
 	if data.has("decks"):
 		deck_box = DeckBox.from_array(data["decks"] as Array, int(data.get("active_deck", 0)))
 	else:

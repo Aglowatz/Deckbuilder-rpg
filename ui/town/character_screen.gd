@@ -34,6 +34,9 @@ const SLOT_KEYS: Dictionary = {
 	EquipmentData.Slot.BOOTS: "boots", EquipmentData.Slot.RELIC: "relic",
 }
 const PILL_RECT: Rect2 = Rect2(56, 926, 556, 66)  # centred under the silhouette (x 334); Import Nov 8: two lines high - the quest line was clipped at the right
+## Dec 10 (Part F): the Gear Loadouts box, under the silhouette (where the "Equipment unlocks..." pill sits until gear opens).
+const LOADOUT_RECT: Rect2 = Rect2(10, 922, 652, 104)
+const LOADOUT_FONT: int = 20
 const LEVEL_RECT: Rect2 = Rect2(672, 95, 412, 420)
 const PACKS_RECT: Rect2 = Rect2(672, 530, 412, 485)
 const ITEMS_RECT: Rect2 = Rect2(1112, 95, 775, 920)
@@ -85,6 +88,11 @@ var _equipment_page: Control
 var _equipment_slot: EquipmentData.Slot = EquipmentData.Slot.HELM
 var _selected_piece: EquipmentData
 var _toast: Label
+var _loadouts_panel: Panel
+var _loadout_chips: Array[Button] = []
+var _loadout_equips: Array[Button] = []
+var _loadout_selected: int = 0
+var _loadout_prompt: Control
 var _highlights: Array[Control] = []
 var _highlight_time: float = 0.0
 
@@ -114,6 +122,7 @@ func _build() -> void:
 	title.add_theme_constant_override("outline_size", 10)
 	_page.add_child(title)
 	_build_equipment()
+	_build_loadouts()
 	_build_level_panel()
 	_build_packs_panel()
 	_build_items_panel()
@@ -213,6 +222,203 @@ func _build_equipment() -> void:
 	pill_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_unlock_pill.add_child(pill_text)
 	_page.add_child(_unlock_pill)
+
+
+# ---- Gear Loadouts (Dec 10, Part F) -----------------------------------------------------------------------------------------------
+
+## Five saved sets of equipment. Top row: the box's name and what can be done with the chosen set (Save current gear, Rename,
+## Clear). Under it one column per set: its name (press to choose it) and its own Equip button (one click puts the set on).
+func _build_loadouts() -> void:
+	_loadouts_panel = _make_panel("GearLoadouts", LOADOUT_RECT, false)
+	var title: Label = _text("GEAR LOADOUTS", LOADOUT_FONT, UIStyle.GOLD, Vector2(14, 4), 190)
+	title.name = "LoadoutsTitle"
+	title.add_theme_font_override("font", UIStyle.font_bold())
+	_loadouts_panel.add_child(title)
+	var x: float = LOADOUT_RECT.size.x - 8.0
+	for row: Array in [["LoadoutClear", "Clear", 84.0, _on_loadout_clear], ["LoadoutRename", "Rename", 100.0, _on_loadout_rename], ["LoadoutSave", "Save current gear", 200.0, _on_loadout_save]]:
+		x -= float(row[2])
+		var action: Button = _loadout_button(str(row[0]), str(row[1]), Rect2(x, 4, float(row[2]), 30))
+		action.pressed.connect(row[3] as Callable)
+		x -= 6.0
+	for index: int in range(GearLoadouts.MAX):
+		var chosen: int = index
+		var chip: Button = _loadout_button("Loadout_%d" % index, "", Rect2(8.0 + 128.0 * index, 37, 124, 30))
+		chip.clip_text = true
+		chip.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		chip.pressed.connect(func() -> void:
+			Audio.sfx(&"ui_select")
+			_loadout_selected = chosen
+			_refresh_loadouts())
+		_loadout_chips.append(chip)
+		var equip: Button = _loadout_button("LoadoutEquip_%d" % index, "Equip", Rect2(8.0 + 128.0 * index, 70, 124, 30))
+		equip.pressed.connect(func() -> void: equip_loadout(chosen))
+		_loadout_equips.append(equip)
+
+
+func _loadout_button(node_name: String, words: String, rect: Rect2) -> Button:
+	var button: Button = Button.new()
+	button.name = node_name
+	button.text = words
+	button.focus_mode = Control.FOCUS_ALL
+	button.add_theme_font_size_override("font_size", LOADOUT_FONT)
+	_loadout_style(button, false, false)  # the slim box first: the theme's own button is taller than a row here
+	button.position = rect.position
+	button.custom_minimum_size = rect.size
+	button.size = rect.size
+	# a button never shrinks by itself once something made it grow (the theme's box, a text-size change): keep it in its cell
+	var fit: Callable = func() -> void:
+		if button.size != button.custom_minimum_size:
+			button.set_deferred("size", button.custom_minimum_size)
+	button.resized.connect(fit)
+	button.minimum_size_changed.connect(fit)
+	button.add_theme_stylebox_override("focus", UIStyle.focus_ring())
+	button.mouse_entered.connect(func() -> void: Audio.sfx(&"ui_hover", -10.0))
+	_loadouts_panel.add_child(button)
+	return button
+
+
+func _loadout_style(button: Button, lit: bool, dim: bool) -> void:
+	var fill: Color = Color(0.2, 0.14, 0.3, 0.96) if lit else SLOT_FILL
+	var rim: Color = ACCENT if lit else UIStyle.GOLD_DIM
+	for state: String in ["normal", "pressed", "disabled", "hover"]:
+		var box: StyleBoxFlat = UIStyle.box(fill.lightened(0.1) if state == "hover" else fill, UIStyle.GOLD if state == "hover" else rim, 3 if lit else 2, 8)
+		box.set_content_margin_all(2.0)
+		button.add_theme_stylebox_override(state, box)
+	var ink: Color = Color(0.72, 0.68, 0.78) if dim else UIStyle.PARCHMENT
+	for colour: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		button.add_theme_color_override(colour, ink)
+
+
+func _refresh_loadouts() -> void:
+	if _loadouts_panel == null:
+		return
+	_loadouts_panel.visible = Session.profile != null and Session.gear_unlocked()
+	var sets: GearLoadouts = Session.gear_loadouts
+	_loadout_selected = clampi(_loadout_selected, 0, GearLoadouts.MAX - 1)
+	for index: int in range(GearLoadouts.MAX):
+		var filled: bool = sets.is_filled(index)
+		var chip: Button = _loadout_chips[index]
+		chip.text = sets.name_of(index)
+		_loadout_style(chip, index == _loadout_selected, not filled)
+		var pieces: PackedStringArray = sets.describe(index, func(id: String) -> EquipmentData: return Session.content.equipment_piece(id))
+		chip.tooltip_text = "%s\n%s" % [sets.name_of(index), "\n".join(pieces)] if filled else "%s is empty. Choose it, then press Save current gear." % sets.name_of(index)
+		var equip: Button = _loadout_equips[index]
+		_loadout_style(equip, false, not filled)
+		equip.tooltip_text = "Put on \"%s\"." % sets.name_of(index) if filled else "No gear is saved in \"%s\" yet." % sets.name_of(index)
+	for node_name: String in ["LoadoutSave", "LoadoutRename", "LoadoutClear"]:
+		_loadout_style(_loadouts_panel.get_node(node_name) as Button, false, false)
+	var chosen_name: String = sets.name_of(_loadout_selected)
+	(_loadouts_panel.get_node("LoadoutSave") as Button).tooltip_text = "Save the gear you are wearing now as \"%s\"." % chosen_name
+	(_loadouts_panel.get_node("LoadoutRename") as Button).tooltip_text = "Give \"%s\" a new name." % chosen_name
+	(_loadouts_panel.get_node("LoadoutClear") as Button).tooltip_text = "Empty \"%s\"." % chosen_name
+
+
+## One click: puts the set on. A piece that is gone is left out and named.
+func equip_loadout(index: int) -> void:
+	_loadout_selected = index
+	var set_name: String = Session.gear_loadouts.name_of(index)
+	if not Session.gear_loadouts.is_filled(index):
+		Audio.sfx(&"ui_error", -6.0)
+		_say("No gear is saved in \"%s\" yet: choose it and press Save current gear." % set_name, Color("ff8a85"))
+		_refresh_loadouts()
+		return
+	var outcome: GearLoadouts.Outcome = Session.equip_gear_loadout(index)
+	Audio.sfx(&"tool_equip" if outcome.missing.is_empty() else &"ui_select")
+	_say(outcome.line(set_name), UIStyle.PARCHMENT if outcome.missing.is_empty() else Color("ffd27a"))
+	_refresh()
+
+
+func _on_loadout_save() -> void:
+	var index: int = _loadout_selected
+	var set_name: String = Session.gear_loadouts.name_of(index)
+	if not Session.gear_loadouts.is_filled(index):
+		save_loadout(index)
+		return
+	var dialog: ConfirmDialog = ConfirmDialog.ask(self, "Replace this loadout?", "Replace the gear saved in \"%s\" with what you are wearing now?" % set_name, "Replace", "Cancel")
+	dialog.name = "LoadoutConfirm"
+	dialog.confirmed.connect(func() -> void: save_loadout(index))
+
+
+func save_loadout(index: int) -> void:
+	if Session.save_gear_loadout(index):
+		Audio.sfx(&"ui_select")
+		_say("Saved the gear you are wearing as \"%s\"." % Session.gear_loadouts.name_of(index), UIStyle.PARCHMENT)
+	_refresh_loadouts()
+
+
+func _on_loadout_clear() -> void:
+	var index: int = _loadout_selected
+	var set_name: String = Session.gear_loadouts.name_of(index)
+	if not Session.gear_loadouts.is_filled(index) and set_name == GearLoadouts.default_name(index):
+		_say("\"%s\" is already empty." % set_name, UIStyle.PARCHMENT)
+		return
+	var dialog: ConfirmDialog = ConfirmDialog.ask(self, "Clear this loadout?", "Empty \"%s\"? The gear itself stays yours." % set_name, "Clear", "Cancel", true)
+	dialog.name = "LoadoutConfirm"
+	dialog.confirmed.connect(func() -> void:
+		Session.clear_gear_loadout(index)
+		_say("Cleared \"%s\"." % set_name, UIStyle.PARCHMENT)
+		_refresh_loadouts())
+
+
+## A small box to type the set's name in (Enter or OK keeps it, Esc or Cancel leaves it).
+func _on_loadout_rename() -> void:
+	close_loadout_prompt()
+	var index: int = _loadout_selected
+	_loadout_prompt = Control.new()
+	_loadout_prompt.name = "LoadoutRenamePrompt"
+	_loadout_prompt.size = Vector2(1920, 1080)
+	_loadout_prompt.mouse_filter = Control.MOUSE_FILTER_STOP
+	_page.add_child(_loadout_prompt)
+	var dim: ColorRect = ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.6)
+	dim.size = _loadout_prompt.size
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_loadout_prompt.add_child(dim)
+	var box: Panel = Panel.new()
+	box.position = Vector2(680, 400)
+	box.size = Vector2(560, 250)
+	box.add_theme_stylebox_override("panel", UIStyle.box(Color(0.07, 0.05, 0.12, 0.98), UIStyle.GOLD, 3, 14))
+	_loadout_prompt.add_child(box)
+	var heading: Label = _text("Name this loadout", 34, UIStyle.GOLD, Vector2(0, 18), 560, HORIZONTAL_ALIGNMENT_CENTER)
+	heading.add_theme_font_override("font", UIStyle.font_title())
+	box.add_child(heading)
+	var edit: LineEdit = LineEdit.new()
+	edit.name = "NameEdit"
+	edit.text = Session.gear_loadouts.name_of(index)
+	edit.max_length = GearLoadouts.MAX_NAME_LENGTH
+	edit.position = Vector2(60, 86)
+	edit.size = Vector2(440, 54)
+	edit.add_theme_font_size_override("font_size", 28)
+	box.add_child(edit)
+	var accept: FancyButton = FancyButton.make("OK", &"PrimaryButton", Vector2(200, 56))
+	accept.name = "RenameOk"
+	accept.position = Vector2(70, 168)
+	box.add_child(accept)
+	var cancel: FancyButton = FancyButton.make("Cancel", &"", Vector2(200, 56))
+	cancel.name = "RenameCancel"
+	cancel.position = Vector2(290, 168)
+	box.add_child(cancel)
+	accept.pressed.connect(func() -> void: rename_loadout(index, edit.text))
+	cancel.pressed.connect(close_loadout_prompt)
+	edit.text_submitted.connect(func(typed: String) -> void: rename_loadout(index, typed))
+	edit.grab_focus()
+	edit.select_all()
+
+
+func rename_loadout(index: int, typed: String) -> void:
+	Session.rename_gear_loadout(index, typed)
+	close_loadout_prompt()
+	Audio.sfx(&"ui_select")
+	_say("Renamed to \"%s\"." % Session.gear_loadouts.name_of(index), UIStyle.PARCHMENT)
+	_refresh_loadouts()
+	if index < _loadout_chips.size():
+		_loadout_chips[index].grab_focus()
+
+
+func close_loadout_prompt() -> void:
+	if _loadout_prompt != null and is_instance_valid(_loadout_prompt):
+		_loadout_prompt.queue_free()
+	_loadout_prompt = null
 
 
 ## "Equipment unlocks after <the armory quest's real title>" (spec 2).
@@ -466,6 +672,7 @@ func _refresh_equipment() -> void:
 			icon.modulate = Color(1, 1, 1, 0.8)
 			button.tooltip_text = "Empty %s slot - click to choose." % EquipmentData.slot_name(slot)
 	_unlock_pill.visible = not any_open
+	_refresh_loadouts()
 
 
 func _equip_slot_style(state: String, border: Color, width: int) -> StyleBox:
@@ -1091,6 +1298,11 @@ func _process(delta: float) -> void:
 
 ## Esc on the Equipment selection page goes back to the page, not out of the whole screen.
 func _unhandled_input(event: InputEvent) -> void:
+	if _loadout_prompt != null and event.is_action_pressed(&"ui_cancel") and is_visible_in_tree():
+		get_viewport().set_input_as_handled()
+		Audio.sfx(&"ui_back", -4.0)
+		close_loadout_prompt()
+		return
 	if _equipment_page != null and event.is_action_pressed(&"ui_cancel") and is_visible_in_tree():
 		get_viewport().set_input_as_handled()
 		Audio.sfx(&"ui_back", -4.0)
