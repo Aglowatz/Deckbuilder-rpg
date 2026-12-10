@@ -532,8 +532,72 @@ func _layout_resources(owner_index: int) -> void:
 	for slot_index: int in range(kinds.size()):
 		var count: int = int(counts.get(int(kinds[slot_index]), 0))
 		var label: Label = tray.get_node("Count%d" % slot_index) as Label
-		label.text = "x%d" % count
+		var text: String = "x%d" % count
+		if label.text != text and label.has_meta(&"shown"):
+			_pop_count(label, ResourceKind.COLORS[kinds[slot_index]] as Color)
+		label.set_meta(&"shown", true)
+		label.text = text
 		(tray.get_node("Icon%d" % slot_index) as TextureRect).modulate.a = 0.55 if count == 0 else 0.0
+
+
+## Dec 9 night (Part C): a resource counter whose number changes pops (a quick grow and settle) in its resource's colour. With Reduce
+## motion only the colour flashes.
+var count_pops: int = 0
+
+
+func _pop_count(label: Label, color: Color) -> void:
+	count_pops += 1
+	var previous: Variant = label.get_meta(&"pop") if label.has_meta(&"pop") else null
+	if previous is Tween and (previous as Tween).is_valid():
+		(previous as Tween).kill()
+	label.pivot_offset = label.size * 0.5
+	var tween: Tween = label.create_tween().set_parallel(true)
+	label.modulate = color.lightened(0.45)
+	tween.tween_property(label, "modulate", Color.WHITE, 0.35)
+	if not Settings.reduce_motion:
+		label.scale = Vector2.ONE * 1.6
+		tween.tween_property(label, "scale", Vector2.ONE, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	else:
+		label.scale = Vector2.ONE
+	label.set_meta(&"pop", tween)
+
+
+## Dec 9 night (Part C): a card that cannot be played or used shakes its head (a short sideways shake and a red tint), so the refusal is
+## seen on the card and not only read in the toast. With Reduce motion only the tint shows.
+var refused_uid: int = -1
+var refuse_count: int = 0
+
+
+func refuse_shake(uid: int) -> void:
+	var view: CardView = view_for(uid)
+	if view == null:
+		return
+	refused_uid = uid
+	refuse_count += 1
+	var old: Node = view.get_node_or_null("RefuseTint")
+	if old != null:
+		old.free()
+	var tint: Panel = Panel.new()
+	tint.name = "RefuseTint"
+	tint.position = Vector2(3, 3)
+	tint.size = CardView.SIZE - Vector2(6, 6)
+	tint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tint.add_theme_stylebox_override("panel", UIStyle.box(Color(0.95, 0.18, 0.14, 0.42), Color(1.0, 0.35, 0.3, 0.9), 4, 14))
+	view.add_child(tint)
+	var fade: Tween = tint.create_tween()
+	fade.tween_interval(0.12)
+	fade.tween_property(tint, "modulate:a", 0.0, 0.25)
+	fade.tween_callback(tint.queue_free)
+	if Settings.reduce_motion or not _targets.has(uid):
+		return
+	var previous: Variant = view.get_meta("tween") if view.has_meta("tween") else null
+	if previous is Tween and (previous as Tween).is_valid():
+		(previous as Tween).kill()
+	var rest: float = ((_targets[uid] as Dictionary)["pos"] as Vector2).x - CardView.SIZE.x * 0.5
+	var tween: Tween = create_tween()
+	for offset: float in [12.0, -10.0, 7.0, -4.0, 0.0]:
+		tween.tween_property(view, "position:x", rest + offset, 0.045)
+	view.set_meta("tween", tween)
 
 
 func _art_resources() -> bool:

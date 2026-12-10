@@ -1650,9 +1650,11 @@ func _try_play(uid: int) -> void:
 		if game.can_play_infrastructure(0, uid):
 			_submit(GameAction.play_infrastructure(0, uid))
 		else:
+			board.refuse_shake(uid)
 			_reject(game.why_not_playable(0, uid))  # Dec 5 night (Part D4): the one reason text, shared with the hover
 		return
 	if not game.can_play_card(0, uid):
+		board.refuse_shake(uid)
 		_reject(game.why_not_playable(0, uid))
 		return
 	var steps: Array[Dictionary] = _play_steps(card)
@@ -2512,6 +2514,7 @@ func _toggle_attacker(uid: int) -> void:
 	if PlayerState.find_in(available, uid) == null:
 		var unit: CardInstance = game.find_permanent(uid)
 		var fresh: bool = unit != null and unit.just_arrived and not unit.exhausted and not unit.has_keyword(CardEnums.Keyword.HUSTLE)
+		board.refuse_shake(uid)
 		_reject(KeywordInfo.JUST_ARRIVED_REMINDER if fresh else "That unit cannot attack")
 		return
 	if _selected_attackers.has(uid):
@@ -2531,6 +2534,7 @@ func _block_click(uid: int, mine: bool) -> void:
 	if mine:
 		var blocker: CardInstance = game.players[0].find_field(uid)
 		if blocker == null or blocker.exhausted:
+			board.refuse_shake(uid)
 			_reject("That unit cannot block")
 			return
 		# Clicking an assigned blocker removes its block.

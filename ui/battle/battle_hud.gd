@@ -1252,9 +1252,39 @@ class Portrait:
 			return
 		if _tween != null and _tween.is_valid():
 			_tween.kill()
+		var hurt: bool = float(value) < _shown_hp
 		_tween = create_tween()
-		_tween.tween_method(_apply_hp, _shown_hp, float(value), 0.5)
-		_flash_bar(float(value) < _shown_hp)
+		_tween.tween_method(_apply_hp, _shown_hp, float(value), HURT_DROP_SECONDS if hurt and _bar is ArtBar else 0.5)
+		if hurt:
+			_start_trail(float(value))
+		else:
+			_set_trail(-1.0)
+		_flash_bar(hurt)
+
+	## Dec 9 night (Part C): the HP bar drops at once and the part just lost stays pale for a moment, then drains after it, so the size
+	## of a hit reads at a glance. A second hit during the hold keeps the older, longer segment.
+	const HURT_DROP_SECONDS: float = 0.12
+	const TRAIL_HOLD_SECONDS: float = 0.35
+	const TRAIL_DRAIN_SECONDS: float = 0.4
+	var trail_from: float = -1.0
+	var _trail_tween: Tween
+
+	func _start_trail(to_value: float) -> void:
+		if not (_bar is ArtBar):
+			return
+		var bar: ArtBar = _bar as ArtBar
+		trail_from = maxf(_shown_hp, bar.trail_value)
+		bar.trail_value = trail_from
+		if _trail_tween != null and _trail_tween.is_valid():
+			_trail_tween.kill()
+		_trail_tween = create_tween()
+		_trail_tween.tween_interval(TRAIL_HOLD_SECONDS)
+		_trail_tween.tween_method(_set_trail, trail_from, to_value, TRAIL_DRAIN_SECONDS)
+		_trail_tween.tween_callback(_set_trail.bind(-1.0))
+
+	func _set_trail(value: float) -> void:
+		if _bar is ArtBar:
+			(_bar as ArtBar).trail_value = value
 
 	## Battle feel, Part C: a red flash on the HP bar when hit, a green shimmer when healed (softer with Reduce flashing).
 	func _flash_bar(hurt: bool) -> void:

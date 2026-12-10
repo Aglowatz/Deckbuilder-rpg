@@ -44,6 +44,9 @@ func _on_node_added(node: Node) -> void:
 		var button: BaseButton = node as BaseButton
 		button.mouse_entered.connect(_on_hover.bind(button))
 		button.pressed.connect(_on_pressed.bind(button))
+		if wants_press_dip(button):
+			button.button_down.connect(_on_dip.bind(button, true))
+			button.button_up.connect(_on_dip.bind(button, false))
 		# Fable Nov 21 review (polish): choosing a line of a drop-down list was silent (the press that opens the list tapped, the choice
 		# did not); it ticks like a slider notch now. A list set by its screen as it opens makes no sound: only the player's own choice.
 		if node is OptionButton:
@@ -55,6 +58,31 @@ func _on_node_added(node: Node) -> void:
 	elif node is Slider:
 		var slider: Slider = node as Slider
 		slider.value_changed.connect(func(_value: float) -> void: _on_slider(slider))
+
+
+## Dec 9 night (Part C): every plain button gives a little under the press (it dips to 0.97 and springs back), as FancyButton always did.
+## Left alone: a FancyButton (its own feel), a button some screen scales itself, the meta `no_press_dip`, and Reduce motion.
+const PRESS_DIP: float = 0.97
+var press_dips: int = 0
+
+
+static func wants_press_dip(button: BaseButton) -> bool:
+	return button is Button and not (button is FancyButton) and not (button is OptionButton) and not (button is CheckBox) 			and not (button is CheckButton) and not button.has_meta(&"no_press_dip")
+
+
+func _on_dip(button: BaseButton, down: bool) -> void:
+	if not is_instance_valid(button) or button.has_meta(&"no_press_dip"):
+		return
+	if down:
+		if Settings.reduce_motion or button.disabled or not button.scale.is_equal_approx(Vector2.ONE):
+			return
+		button.pivot_offset = button.size * 0.5
+		button.set_meta(&"press_dip", true)
+		press_dips += 1
+		button.create_tween().tween_property(button, "scale", Vector2.ONE * PRESS_DIP, 0.05)
+	elif button.has_meta(&"press_dip"):
+		button.remove_meta(&"press_dip")
+		button.create_tween().tween_property(button, "scale", Vector2.ONE, 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func _on_hover(button: BaseButton) -> void:

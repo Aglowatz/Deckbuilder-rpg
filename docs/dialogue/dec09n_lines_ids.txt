@@ -12,3 +12,5 @@ core/draft/draft_gear.gd::first_pick_fedora
 ui/zone/card_match_screen.gd::result_popup
 ui/widgets/reward_chips.gd::essence_each
 ui/town/pack_shop_screen.gd::LOCKED_TITLE
+ui/screens/settings_panel.gd::ReduceMotionCheck
+ui/screens/settings_panel.gd::ReduceMotionNote

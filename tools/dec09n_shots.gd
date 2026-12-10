@@ -49,6 +49,8 @@ func _run() -> void:
 			await _rewards(session)
 		"fenwick":
 			await _fenwick(session)
+		"feel":
+			await _feel()
 	quit(0)
 
 
@@ -156,3 +158,45 @@ func _fenwick(session: Node) -> void:
 	await _shot("b9_packs_screen")
 	packs.queue_free()
 	await _wait(0.3)
+
+
+## Part C (game feel): a duel's opening, then the same three moments without and with tonight's effects: a card that cannot be played
+## (before: only the toast; after: the card shakes and turns red), a hit on the hero (before: the bar just shrinks; after: the lost part
+## stays pale and drains), a resource counter that changes (before: the number changes; after: it pops in its colour).
+func _feel() -> void:
+	var battle: Node = (load("res://scenes/battle.tscn") as PackedScene).instantiate()
+	battle.call("screenshot_prepare", {"no_tutorial": "true", "no_intro": "true", "fast": "true"})
+	root.add_child(battle)
+	await _wait(9.0)
+	var board: Node = battle.get("board")
+	var hud: Node = battle.get("hud")
+	var game: Object = battle.get("game")
+	var hand: Array = (game.get("players") as Array)[0].get("hand")
+	var uid: int = int(hand[0].get("uid"))
+	for card: Variant in hand:
+		if not bool(card.get("data").call("is_infrastructure")):
+			uid = int(card.get("uid"))
+			break
+	var plate: Node = (hud.get("_portraits") as Array)[0]
+	var hp: int = int(plate.get("hp"))
+	var label: Label = (board.call("_tray", 0) as Node).get_node("Count0") as Label
+	# before: what the same three moments looked like (the toast, a bar that only shrinks, a number that only changes)
+	battle.call("_reject", "You need 2 more energy")
+	plate.call("set_hp", hp - 4, false)
+	label.text = "x2"
+	await _wait(0.2)
+	await _shot("feel_before")
+	plate.call("set_hp", hp, false)
+	await _wait(2.6)
+	# after
+	battle.call("_try_play", uid)
+	plate.call("set_hp", hp - 4, true)
+	label.text = "x1"
+	board.call("_pop_count", label, Color("d9a441"))
+	label.text = "x2"
+	await _wait(0.07)
+	await _shot("feel_after_1_hit")
+	await _wait(0.45)
+	await _shot("feel_after_2_draining")
+	await _wait(1.0)
+	await _shot("feel_after_3_settled")

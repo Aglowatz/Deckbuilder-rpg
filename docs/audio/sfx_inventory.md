@@ -130,7 +130,7 @@ Bus, level (dB), layers (set x variants, delay), 3D range when it plays in the w
 
 | Event | Bus | Level | Layers | 3D |
 |---|---|---|---|---|
-| `arena_cheer` | UI | 1 | amb/cheer x2 |  |
+| `arena_cheer` | UI | 5 | amb/cheer x2 |  |
 | `attack` | World | 2 | swing/whoosh x4 + swing/cloth x4 |  |
 | `attack_declare` | Battle | 8.5 | swing/cloth x4 + card/snap x4 @30ms |  |
 | `attack_lunge` | Battle | 2 | swing/whoosh x4 + swing/cloth x4 |  |
@@ -146,23 +146,23 @@ Bus, level (dB), layers (set x variants, delay), 3D range when it plays in the w
 | `card_play` | Battle | -0.5 | card/snap x4 + card/thud x4 @12ms + card/dust x3 @40ms |  |
 | `card_play_cheap` | Battle | 1 | card/snap x4 + card/dust x3 @30ms |  |
 | `card_play_heavy` | Battle | 0 | card/snap x4 + card/thud_heavy x4 @14ms + card/dust x3 @50ms |  |
-| `card_return` | Battle | 2.5 | card/slide x6 + air/breath x3 |  |
+| `card_return` | Battle | 1.5 | card/slide x6 + air/breath x3 |  |
 | `card_shred` | Battle | -1 | death/tear x4 |  |
 | `card_shuffle` | Battle | -1 | card/shuffle x4 |  |
-| `chest_giant` | World | -1.5 | world/giant_creak x1 + world/boing x3 @700ms + world/poof x2 @1100ms |  |
+| `chest_giant` | World | 0 | world/giant_creak x1 + world/boing x3 @700ms + world/poof x2 @1100ms |  |
 | `chest_iron` | World | 1 | world/chest_iron x4 + glass/tap x5 @260ms |  |
 | `chest_open` | World | -0.5 | world/chest_wood x3 + trap/latch x3 + glass/tap x5 @260ms |  |
 | `coin_flip` | Battle | 6 | ui/coins x3 + glass/tap x5 @200ms |  |
 | `coins` | UI | 2.5 | ui/coins x3 |  |
 | `contract_gain` | Battle | 3 | necro/quill x5 + card/snap x4 |  |
 | `contract_spend` | Battle | 4 | necro/quill x5 |  |
-| `craft_brew` | UI | 1.5 | amb/gravy_bubble x3 + air/breath x3 @300ms + glass/tap x5 @650ms + glass/tap x5 @760ms |  |
+| `craft_brew` | UI | 4.5 | amb/gravy_bubble x3 + air/breath x3 @300ms + glass/tap x5 @650ms + glass/tap x5 @760ms |  |
 | `death` | World | 1 | death/tear x4 + card/dust x3 @60ms |  |
-| `death_beefcake` | Battle | -1 | death/tear x4 + beef/metal x3 @80ms + card/dust x3 @60ms |  |
-| `death_gourmand` | Battle | -1 | death/tear x4 + gour/sizzle x5 @60ms + card/dust x3 @60ms |  |
-| `death_necrocrat` | Battle | -1 | death/tear x4 + necro/ghost x3 @80ms + card/dust x3 @60ms |  |
-| `death_neutral` | Battle | -1 | death/tear x4 + card/dust x3 @60ms + glass/tap x5 @120ms |  |
-| `death_refusemancer` | Battle | -1 | death/tear x4 + ref/cans x5 @60ms + card/dust x3 @60ms |  |
+| `death_beefcake` | Battle | 1.5 | death/tear x4 + beef/metal x3 @80ms + card/dust x3 @60ms |  |
+| `death_gourmand` | Battle | 2 | death/tear x4 + gour/sizzle x5 @60ms + card/dust x3 @60ms |  |
+| `death_necrocrat` | Battle | 2 | death/tear x4 + necro/ghost x3 @80ms + card/dust x3 @60ms |  |
+| `death_neutral` | Battle | 1.5 | death/tear x4 + card/dust x3 @60ms + glass/tap x5 @120ms |  |
+| `death_refusemancer` | Battle | 1.5 | death/tear x4 + ref/cans x5 @60ms + card/dust x3 @60ms |  |
 | `debuff` | Battle | -0.5 | glass/tap x5 + glass/tap x5 @85ms + air/breath x3 |  |
 | `deck_add` | UI | 0 | card/snap x4 + ui/tap x5 |  |
 | `deck_remove` | UI | 4 | card/shove x4 + ui/tap x5 |  |
@@ -170,7 +170,7 @@ Bus, level (dB), layers (set x variants, delay), 3D range when it plays in the w
 | `defeat_layer` | Battle | -7 | hit/boom x3 + card/shove x4 @60ms + swing/cloth x4 @80ms |  |
 | `dialogue` | Voice | -1 | voice/tok x4 |  |
 | `dialogue_airy` | Voice | -1 | voice/airy x3 |  |
-| `ding` | UI | 3.5 | glass/tap x5 + glass/tap x5 @70ms |  |
+| `ding` | UI | 6.5 | glass/tap x5 + glass/tap x5 @70ms |  |
 | `door` | World | 1 | world/door_open x4 |  |
 | `door_close` | World | 1.5 | world/door_close x4 |  |
 | `dungeon_enter` | World | -1 | world/stone_slide x2 + world/whoosh_big x4 @350ms |  |
@@ -181,17 +181,17 @@ Bus, level (dB), layers (set x variants, delay), 3D range when it plays in the w
 | `game_load` | UI | 2 | ui/book_open x3 + ui/page x3 @200ms |  |
 | `game_save` | UI | 3 | necro/quill x5 + ui/book_close x3 @260ms |  |
 | `garbage_gain` | Battle | -1.5 | ref/cans x5 + ref/tin x5 |  |
-| `garbage_spend` | Battle | 4 | ref/tin x5 |  |
-| `gate_big` | World | -4.5 | world/gate_big x1 + hit/boom x3 @2600ms |  |
+| `garbage_spend` | Battle | 3 | ref/tin x5 |  |
+| `gate_big` | World | -1.5 | world/gate_big x1 + hit/boom x3 @2600ms |  |
 | `gate_cross` | World | 1 | world/gate_iron x2 |  |
 | `goal_update` | UI | 3.5 | ui/paper_tick x4 + glass/tap x5 |  |
 | `heal` | Battle | 2 | glass/tap x5 + glass/tap x5 @90ms + air/breath x3 |  |
 | `hero_hurt` | World | -1 | hit/soft x5 + hit/heavy x5 + swing/cloth x4 |  |
-| `hit_heavy` | Battle | -2 | hit/heavy x5 + hit/boom x3 + card/dust x3 @30ms |  |
+| `hit_heavy` | Battle | 0 | hit/heavy x5 + hit/boom x3 + card/dust x3 @30ms |  |
 | `hit_light` | Battle | -0.5 | hit/light x5 + hit/soft x5 |  |
-| `hit_medium` | Battle | 2 | hit/heavy x5 + hit/soft x5 |  |
-| `hit_metal` | Battle | -3.5 | hit/metal x4 |  |
-| `hit_player` | Battle | -0.5 | hit/soft x5 + hit/heavy x5 + hit/boom x3 |  |
+| `hit_medium` | Battle | 3.5 | hit/heavy x5 + hit/soft x5 |  |
+| `hit_metal` | Battle | -0.5 | hit/metal x4 |  |
+| `hit_player` | Battle | 0.5 | hit/soft x5 + hit/heavy x5 + hit/boom x3 |  |
 | `ingredient_gain` | Battle | -1 | gour/sizzle x5 + gour/pan x3 |  |
 | `ingredient_spend` | Battle | 2 | gour/sizzle x5 |  |
 | `iron_gain` | Battle | -1 | beef/iron x5 |  |
@@ -205,7 +205,7 @@ Bus, level (dB), layers (set x variants, delay), 3D range when it plays in the w
 | `pack_flip` | UI | 0 | card/snap x4 + card/slide x6 |  |
 | `pack_reveal_legend` | UI | -3.5 | wonder/gong x2 + glass/tap x5 @120ms + glass/tap x5 @220ms + glass/tap x5 @330ms + air/breath x3 |  |
 | `pack_reveal_rare` | UI | 3.5 | glass/tap x5 + glass/tap x5 @80ms + hit/bell x3 @40ms + air/breath x3 |  |
-| `pack_reveal_uncommon` | UI | 3.5 | glass/tap x5 + glass/tap x5 @90ms |  |
+| `pack_reveal_uncommon` | UI | 6 | glass/tap x5 + glass/tap x5 @90ms |  |
 | `pack_tear` | UI | 0 | pack/open x2 + necro/rip x3 @40ms |  |
 | `pack_whoosh` | UI | 3.5 | swing/whoosh x4 + card/fan x5 @40ms |  |
 | `pickup` | World | 5 | glass/tap x5 + glass/tap x5 @70ms + tool/leather x4 |  |
@@ -224,8 +224,8 @@ Bus, level (dB), layers (set x variants, delay), 3D range when it plays in the w
 | `sign_read` | World | 4 | trap/creak x3 + ui/page x3 |  |
 | `smoke_bomb` | World | 1 | world/poof x2 + glass/tap x5 @160ms |  |
 | `spell` | World | 2 | card/whoosh x3 + glass/tap x5 @120ms + air/breath x3 @60ms |  |
-| `spell_cast` | Battle | 0.5 | card/whoosh x3 + glass/tap x5 @120ms + air/breath x3 @60ms |  |
-| `spell_cast_big` | Battle | -0.5 | card/whoosh x3 + glass/tap x5 @100ms + glass/tap x5 @220ms + air/breath x3 @40ms |  |
+| `spell_cast` | Battle | 2 | card/whoosh x3 + glass/tap x5 @120ms + air/breath x3 @60ms |  |
+| `spell_cast_big` | Battle | 4 | card/whoosh x3 + glass/tap x5 @100ms + glass/tap x5 @220ms + air/breath x3 @40ms |  |
 | `splash` | World | 1.5 | world/splash x2 |  |
 | `sprint_start` | World | -2 | swing/whoosh x4 |  |
 | `step_ash` | World | 0 | step/ash x5 | 16 m |
@@ -254,12 +254,12 @@ Bus, level (dB), layers (set x variants, delay), 3D range when it plays in the w
 | `tool_equip` | UI | -0.5 | tool/leather x4 + tool/clink x4 @60ms |  |
 | `tool_unequip` | UI | 3.5 | tool/leather x4 |  |
 | `trap_set` | Battle | 0 | trap/latch x3 + trap/creak x3 @60ms |  |
-| `trap_spring` | Battle | -3.5 | trap/snap x3 + hit/block x4 @20ms + swing/whoosh x4 + hit/boom x3 @20ms |  |
+| `trap_spring` | Battle | -2.5 | trap/snap x3 + hit/block x4 @20ms + swing/whoosh x4 + hit/boom x3 @20ms |  |
 | `turn_end` | Battle | -3 | turn/knock x3 + turn/knock x3 @70ms + card/snap x4 |  |
 | `turn_start` | Battle | -2 | hit/bell x3 |  |
 | `turn_start_enemy` | Battle | 7.5 | hit/bell x3 |  |
 | `turn_start_player` | Battle | 3.5 | hit/bell x3 + turn/knock x3 |  |
-| `ui_back` | UI | 1.5 | ui/slide_away x3 + ui/tap x5 |  |
+| `ui_back` | UI | -1.5 | ui/slide_away x3 + ui/tap x5 |  |
 | `ui_click` | UI | -1 | ui/tap x5 + ui/paper_tick x4 |  |
 | `ui_close` | UI | 1 | ui/book_close x3 + ui/slide_away x3 |  |
 | `ui_confirm` | UI | -1 | ui/tap x5 + ui/tap x5 @70ms + ui/paper_tick x4 |  |
@@ -272,8 +272,8 @@ Bus, level (dB), layers (set x variants, delay), 3D range when it plays in the w
 | `ui_tick` | UI | 4 | ui/paper_tick x4 + ui/tap x5 |  |
 | `ui_toggle` | UI | -1 | ui/switch x3 + ui/tap x5 |  |
 | `vault_grind` | World | -1 | world/stone_slide x2 + hit/boom x3 @900ms |  |
-| `victory_layer` | Battle | 3 | card/fan x5 + glass/tap x5 @100ms + glass/tap x5 @230ms + air/breath x3 |  |
-| `wonder_play` | Battle | -1.5 | wonder/gong x2 + glass/tap x5 @150ms + air/breath x3 |  |
+| `victory_layer` | Battle | 5 | card/fan x5 + glass/tap x5 @100ms + glass/tap x5 @230ms + air/breath x3 |  |
+| `wonder_play` | Battle | 0.5 | wonder/gong x2 + glass/tap x5 @150ms + air/breath x3 |  |
 | `zone_transition` | World | -8 | world/whoosh_big x4 |  |
 
 ## Ambience profiles

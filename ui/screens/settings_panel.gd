@@ -304,8 +304,8 @@ func _build_accessibility() -> void:
 			symbols.add_child(symbol)
 	_body.add_child(symbols)
 	_body.add_child(_check("Reduce screen shake", Settings.reduce_shake, _on_reduce_shake, "ReduceShakeCheck"))
-	_body.add_child(_check("Reduce motion", Settings.reduce_motion, _on_reduce_motion, "ReduceMotionCheck"))
-	_body.add_child(_note("Reduce motion removes screen shake, hit pauses and slow motion, and makes lunges, bursts and banners smaller and calmer."))
+	_body.add_child(_check("Reduce motion and screen shake", Settings.reduce_motion, _on_reduce_motion, "ReduceMotionCheck"))
+	_body.add_child(_note("Reduce motion and screen shake removes screen shake, hit pauses, slow motion and the shake of a card you cannot play, and makes lunges, bursts, pops and banners smaller and calmer."))
 	_body.add_child(_check("Reduce flashing effects", Settings.reduce_flashing, _on_reduce_flashing, "ReduceFlashingCheck"))
 	_body.add_child(_note("Reduce flashing turns full-screen flashes down to a faint glow and removes the red hit flash on cards."))
 	# Overnight Nov 8-9 (Part 4): the log for bug reports - open its folder or copy the latest log to paste into a report.
