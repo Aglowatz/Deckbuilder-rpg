@@ -4,6 +4,18 @@ Leave instructions here for the overnight run (one per line). The run reads this
 
 Older open questions (Oct 17 overnight, the rebalance, the v0.4.0 playtest build) are in `docs/overnight/inbox_archive.md`.
 
+## Dec 9 night - questions logged during the run (the safest choice was taken)
+
+Brief: `docs/prompts/fable_dec09_night.md` (tag `pre-dec09-night`). Report: top of `docs/overnight_report.md` ("Dec 9 night"). Shots: `docs/overnight_shots/dec09n/`.
+
+**Part A (your decisions)**
+
+1. **The Test Kitchen's -1 attack needed its own badge name**, because Plume's broadcast says nobody is Caught Unprepared once a zone is free. I called it **"Half-Built Arsenal"** ("The Test Kitchen's war machines are not finished yet. / Enemy units: -1 attack. / Lasts until you free two zones."). It shows only with exactly one zone free (with none free, Caught Unprepared already takes the 1), and never in a freed Buffet. Say if you want another name.
+2. **The rule line under Plume's broadcast** said "every gatekeeper and main dungeon fights at full strength", which the Test Kitchen now contradicts. It reads "Nobody is Caught Unprepared from now on: gatekeepers, roaming enemies and main dungeons are ready for you." Plume's own words are untouched ("start expecting visitors" stays).
+3. **"No early quest step points a new player at a side dungeon": what I held back.** The doors stay open and carry the new line. The steps that say "go in and clear it" now wait for your first freed zone: the two auto-given follow-ups ("Little Paw Prints" for the landfill, "Seating: 1" for the Raw Deal) and Gerald's "Take a Number" (its second step is "Clear the Waiting Room of Eternity"). The quests before them ("Who Ate the Compost?", "The Golden Reservation") are unchanged: they send nobody into a dungeon, and they still count as the zone's favour. Gerald keeps his other quest for a first zone. The Iron Cave has no quest and reads 47% at level 6, so it only gets the door line. If you would rather keep "Take a Number" on offer from the start, it is one line (`ZoneQuestDefinitions._take_a_number`).
+4. **The door line shows on all four zone side dungeons** (the Iron Cave included) until the first zone is freed, in amber under the usual "Travellers here are usually around level N." The Forgotten Vault, the Old Service Tunnels and the postgame doors never show it.
+5. **The Capital walk smoke: the cause was the smoke's own starting point.** For Rollo it put the hero at (111.1, 63), behind Rollo's crate stack at (109.5, 63.5), and walked him straight at it; he got round it or not by the timing of the walker's half-second sidesteps, which is slower on a cold first run. The smoke now starts from a point with a clear straight line to the spot. The Capital was not touched.
+
 ## Dec 9 - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec09.md` (tag `pre-dec09`). Report: top of `docs/overnight_report.md` ("Dec 8 + Dec 9"). Shots: `docs/overnight_shots/dec09/`. The "Dec 6" decisions were not applied. The Dec 8 run wrote no inbox section before the shutdown; its choices are listed here too, from its commits.

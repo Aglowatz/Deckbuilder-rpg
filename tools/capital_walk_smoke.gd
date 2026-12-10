@@ -293,11 +293,14 @@ func _use_spot(zone: CapitalScene, id: String, shot_name: String) -> void:
 		var near: Vector3 = spot.position + dir * maxf(spot.radius - 0.3, 0.8)
 		if zone.builder.is_walkable(near):
 			stand = near
-			start = near + dir * 3.5
-			if not zone.builder.is_walkable(start):
-				start = near + dir * 1.5
-			if not zone.builder.is_walkable(start):
-				start = near
+			# Dec 9 night (Part A6): the start is a point the hero can walk from in a STRAIGHT line. It was only checked for standing room, so
+			# for Rollo (stand (107.6, 63)) the start (111.1, 63) lay behind his crate stack at (109.5, 63.5): the walker ran into it and got
+			# round or not by the timing of its half-second sidesteps, which is why a cold first run failed 3.4 m short and a second passed.
+			start = near
+			for back: float in [3.5, 2.5, 1.5]:
+				if _clear_line(zone, near + dir * back, near):
+					start = near + dir * back
+					break
 			break
 	_teleport(zone, start)
 	await _walk_to(zone, stand, 0.9, 8.0)
@@ -322,6 +325,15 @@ func _use_spot(zone: CapitalScene, id: String, shot_name: String) -> void:
 	await _shot(shot_name)
 	await _close_everything(zone)
 	_check(not zone._locked and zone._overlay == null and not zone.dialogue.active, "%s: the hero is given back" % id)
+
+
+## True when the hero can stand at `from` and at every 0.25 m of the straight line to `to` (the layout's cells and its obstacles).
+func _clear_line(zone: CapitalScene, from: Vector3, to: Vector3) -> bool:
+	var steps: int = maxi(1, ceili(from.distance_to(to) / 0.25))
+	for i: int in steps + 1:
+		if not zone.builder.is_walkable(from.lerp(to, float(i) / float(steps))):
+			return false
+	return true
 
 
 func _close_everything(zone: CapitalScene) -> void:
