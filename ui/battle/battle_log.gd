@@ -149,6 +149,8 @@ func describe(event: GameEvent) -> String:
 			return "%s got a %s" % [_who(event.player), _card(event.card)]
 		GameEvent.Type.ABILITY_ACTIVATED:
 			return "%s used an ability" % _card(event.card)
+		GameEvent.Type.COMBAT_FOGGED:
+			return "%s: all combat damage is prevented this turn" % _card(event.card)
 		GameEvent.Type.AMOUNT_CHOSEN:
 			# Dec 3 (Part A2): the amount chosen for "use any number of ..." / "use X ..."
 			var kind: ResourceKind.Kind = event.value as ResourceKind.Kind

@@ -44,8 +44,8 @@ play => draw(2)
 == C-15 @b3138549e937  # Desperate Measures
 play t=unit.atk>=4 => destroy(t)
 
-== C-16 @a69edce4dbb4  # Tripwire
-trap(attacks:opp) => pump(trig,-3,0,eot)
+== C-16 @1bb004cd1fc0  # Tripwire
+trap(attacks:opp) => fog()
 
 == C-17 @cd538d7006ea  # Ambush Party
 trap(attacks:opp) => create(T-16,2)

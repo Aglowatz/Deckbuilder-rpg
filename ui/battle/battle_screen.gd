@@ -730,6 +730,9 @@ func _play_new_events() -> void:
 			await _show_script_event(event)
 		elif event.type == GameEvent.Type.SCRIPT_WARNING and script_banner != null:
 			script_banner.warn(event.detail)
+		if event.type == GameEvent.Type.COMBAT_FOGGED:
+			# Dec 9 night (Part B2): said on the banner, so nobody wonders why the attack did nothing
+			hud.show_banner("No combat damage this turn", UIStyle.PARCHMENT, 0.9)
 		if event.type == GameEvent.Type.HAND_REVEALED and event.player == 0:
 			# Fable Nov 24 (Part 5, Signal Reader): the opponent's hand as the actual cards, enlarged over the middle of the screen,
 			# closed with a click (it was a list of names on the banner; the battle log still keeps the names)

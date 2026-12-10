@@ -1,4 +1,4 @@
-Card Path,Rarity,Card Name,Casting Cost,Card Type,Card Text/Effect,Power/Toughness (if relevant),Flavor Text,Image description,Notes,,,,Source,Card ID
+﻿Card Path,Rarity,Card Name,Casting Cost,Card Type,Card Text/Effect,Power/Toughness (if relevant),Flavor Text,Image description,Notes,,,,Source,Card ID
 Refusemancers:,,,,,,,,,"Green coded - Ramp, big creatures, graveyard matters (as a resource)
 Rat tokens.",Unit,,,,
 1,(C),Mulch Mole,(R),Unit,"Exhaust: add (R).
@@ -515,7 +515,7 @@ When this unit enters, Peek 1.",1/1,No message too small. Or too smelly.,"A plum
 13,(C),Rally the Village,3,Spell,Units you control get +1/+1 until the end of your turn.,,Grab your pitchforks. And your frying pans. And Grandma.,"A whole village charging out of their houses together, a grandmother leading the way with a rolling pin raised high.",,,,,AI-new,C-13
 14,(C),Second Wind,3,Spell,Draw two cards.,,Just one more try.,A tired adventurer catching their breath as a fresh gust of glowing wind lifts their cloak and two cards spiral up into their hands.,,,,,AI-new,C-14
 15,(C),Desperate Measures,4,Spell,Destroy target unit with attack 4 or more.,,"Big problems call for... honestly, any solution.","A tiny adventurer pulling a rope that drops a gigantic boulder onto a hulking monster, eyes squeezed shut.",,,,,AI-new,C-15
-16,(C),Tripwire,1,Trap,"When an opposing unit attacks, it gets -3/-0 until the end of the enemy's turn.",,Simple. Effective. Embarrassing.,"A charging warrior tripping face-first over a nearly invisible string tied between two trees, helmet flying off.",,,,,AI-new,C-16
+16,(C),Tripwire,1,Trap,"When an opposing unit attacks, prevent all combat damage this turn.",,Simple. Effective. Embarrassing.,"A charging warrior tripping face-first over a nearly invisible string tied between two trees, helmet flying off.",,,,,AI-new,C-16
 17,(C),Ambush Party,2,Trap,"When an opposing unit attacks, create two 1/1 Militia tokens.",,Surprise! (The party was a trap.),"Two villagers leaping out of a giant party cake and a hay bale with pitchforks raised, streamers flying.",,,,,AI-new,C-17
 18,(C),Emergency Rations,1,Trap,"When your HP drops to 5 or less, gain 5 HP.",,Hardtack: technically food. Technically.,"A battered adventurer cracking open a rock-hard ration biscuit with a hammer, a glowing aura of relief around them.",,,,,AI-new,C-18
 19,(C),Village Well,2,Wonder,"At the start of your turn, gain 1 HP.",,Wish for health. Get exactly one health.,"A charming old stone well with a wooden roof and a bucket, coins glittering at the bottom, a wish-sparkle rising from it.",,,,,AI-new,C-19

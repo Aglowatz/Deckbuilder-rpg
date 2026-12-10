@@ -152,6 +152,11 @@ static func resolve_damage(state: GameState) -> void:
 
 
 static func _damage_step(state: GameState, first_strike_step: bool) -> void:
+	# Dec 9 night (Part B2): a fog (Tripwire) prevents all combat damage this turn. Nothing is dealt, so nothing that reads "damage
+	# dealt" happens either: no Bulldoze excess, no Toxic, no Nourish.
+	if state.is_fogged():
+		state.combat_hits.clear()
+		return
 	var plan: Array[Dictionary] = []
 	var defender: int = 1 - state.active
 	for attacker_uid: int in state.attackers.duplicate():

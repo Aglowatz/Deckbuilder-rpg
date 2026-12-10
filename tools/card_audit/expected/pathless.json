@@ -16,7 +16,7 @@
 	"C-13": {"kw": [], "cases": [{"do": ["play", "= stat M1 3/3", "= stat M2 4/4", "= stat M3 6/6", "= stat E1 2/2", "endturn", "= stat M1 2/2"]}]},
 	"C-14": {"kw": [], "cases": [{"do": ["play", "= deck me -2", "= hand me +2"]}]},
 	"C-15": {"kw": [], "cases": [{"do": ["= targets 0 M3 E3", "play E3", "= dead E3"]}]},
-	"C-16": {"kw": [], "cases": [{"do": ["play", "endturn", "oppattack E3", "= hp me -1", "= stat E3 1/6", "= self refuse me", "endturn", "= stat E3 4/6"]}]},
+	"C-16": {"kw": [], "cases": [{"name": "all combat damage is prevented that turn", "do": ["play", "endturn", "oppattack E3", "= hp me +0", "= stat E3 4/6", "= self refuse me"]}]},
 	"C-17": {"kw": [], "cases": [{"do": ["play", "endturn", "oppattack E1", "= tok me T-16 +2", "= tokstat me T-16 1/1", "= self refuse me"]}]},
 	"C-18": {"kw": [], "cases": [{"setup": ["hp me 8"], "do": ["play", "endturn", "hit me 3", "= hp me 10", "= self refuse me"]}, {"name": "6 HP does not spring it", "setup": ["hp me 8"], "do": ["play", "endturn", "hit me 2", "= hp me 6", "= self trap me"]}]},
 	"C-19": {"kw": [], "cases": [{"do": ["play", "= hp me +0", "nextturn", "= hp me +1", "nextturn", "= hp me +2"]}]},

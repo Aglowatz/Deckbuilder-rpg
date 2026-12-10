@@ -68,6 +68,8 @@ enum Type {
 	## Dec 3 (Part A2): an amount was chosen for "use any number of ..." or "use X ..." (card = the source, amount = how many,
 	## value = the ResourceKind, detail = what it does: "Deal 6 damage").
 	AMOUNT_CHOSEN,
+	## Dec 9 night (Part B2): all combat damage is prevented for the rest of this turn (player = whose card did it, card = the source).
+	COMBAT_FOGGED,
 }
 
 var sequence: int = 0

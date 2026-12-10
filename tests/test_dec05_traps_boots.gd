@@ -15,7 +15,7 @@ const TRAPS: Dictionary = {
 	"GN-05": [3, "defense 4 or less"], "GB-04": [3, "+2/+2"], "NR-06": [3, "four 1/1 Rat tokens"], "NR-07": [2, "they lose 3 HP and you create two Garbage"],
 	"NR-08": [2, "two 1/1 Rat tokens and a Garbage"], "NB-11": [2, "loses HP equal to its attack"], "BR-07": [3, "+3/+3"], "BR-08": [2, "three buffs"],
 	"BR-09": [4, "deal 6 damage to it"], "BR-15": [5, "deal 6 damage to each attacking unit"], "GRB-01": [3, "-4/-0"], "GRN-02": [4, "-4/-4 permanently"],
-	"GRN-06": [4, "with two buffs"], "NBR-01": [3, "destroy it"], "C-16": [1, "-3/-0"], "C-18": [1, "gain 5 HP"],
+	"GRN-06": [4, "with two buffs"], "NBR-01": [3, "destroy it"], "C-16": [1, "prevent all combat damage"], "C-18": [1, "gain 5 HP"],
 }
 ## The traps looked at and left as they were: id -> [total cost, a piece of the text].
 const KEPT: Dictionary = {

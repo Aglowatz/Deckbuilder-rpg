@@ -14,7 +14,7 @@ const OP_NAMES: Array[String] = [
 	"copy_token", "copy_all_tokens", "morph_tokens", "shuffle_into", "shuffle_refuse_into_deck", "pump", "pump_kill", "buff", "kw_grant",
 	"set_def", "set_atk", "cant_block", "protect", "exhaust", "no_refresh", "attach", "add", "gain", "lose", "draw", "peek", "bury", "search",
 	"put_field", "use", "use_any", "use_all", "set", "if", "may", "ifdid", "flip", "choose", "processing", "delay_start_next_turn",
-	"stat", "kw", "flag", "selfstat", "cost_set", "cost_plus", "wheel", "reveal_hand",
+	"stat", "kw", "flag", "selfstat", "cost_set", "cost_plus", "wheel", "reveal_hand", "fog",
 ]
 
 
@@ -189,6 +189,11 @@ static func execute(fx: CardAbility.Fx, ctx: AbilityContext) -> bool:
 				card.protected_until_turn = state.turn + 2
 				protected_any = true
 			return protected_any
+		"fog":
+			# Dec 9 night (Part B2): all combat damage is prevented for the rest of this turn (both ways, players and units)
+			state.fog_turn = state.turn
+			state.emit_event(GameEvent.Type.COMBAT_FOGGED, ctx.controller, ctx.source_uid())
+			return true
 		"exhaust":
 			var exhausted_any: bool = false
 			for card: CardInstance in _cards(fx.args[0], ctx):
@@ -766,6 +771,8 @@ static func _fx_label(effect: CardAbility.Fx) -> String:
 			return "Draw a card" if str(effect.args[0]) == "1" else "Draw %s cards" % str(effect.args[0])
 		"no_refresh":
 			return "it does not refresh next turn"
+		"fog":
+			return "Prevent all combat damage this turn"
 		"buff":
 			return "Put a buff on it" if effect.args.size() < 2 or str(effect.args[1]) == "1" else "Put %s buffs on it" % str(effect.args[1])
 	return effect.name.capitalize()

@@ -38,6 +38,8 @@ var events: Array[GameEvent] = []
 var stage: Stage = Stage.SETUP
 var phase: Phase = Phase.START
 var combat_step: CombatStep = CombatStep.NONE
+## Dec 9 night (Part B2): the turn on which all combat damage is prevented (the "fog" op), or -1.
+var fog_turn: int = -1
 ## Total turns taken so far (both players); the first turn is 1.
 var turn: int = 0
 var active: int = 0
@@ -3204,6 +3206,11 @@ static func _collect_combinations(
 
 ## Deep copy for look-ahead. `deep_library` = false shares (read-only) deck cards.
 ## `hide_traps_of` removes that player's set traps so the AI cannot "see" them.
+## True while combat damage is prevented this turn.
+func is_fogged() -> bool:
+	return fog_turn == turn
+
+
 func clone(deep_deck: bool = true, hide_traps_of: int = -1) -> GameState:
 	var copy: GameState = GameState.new(options.clone())
 	copy.options.record_events = false
@@ -3214,6 +3221,7 @@ func clone(deep_deck: bool = true, hide_traps_of: int = -1) -> GameState:
 	copy.stage = stage
 	copy.phase = phase
 	copy.combat_step = combat_step
+	copy.fog_turn = fog_turn
 	copy.turn = turn
 	copy.active = active
 	copy.first_player = first_player

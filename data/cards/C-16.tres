@@ -10,8 +10,8 @@ display_name = "Tripwire"
 type = 3
 generic_cost = 1
 defense = 0
-rules_text = "When an opposing unit attacks, it gets -3/-0 until the end of the enemy's turn."
+rules_text = "When an opposing unit attacks, prevent all combat damage this turn."
 flavor_text = "Simple. Effective. Embarrassing."
-script_text = "trap(attacks:opp) => pump(trig,-3,0,eot)"
-rules_hash = "a69edce4dbb4"
+script_text = "trap(attacks:opp) => fog()"
+rules_hash = "1bb004cd1fc0"
 image_description = "A charging warrior tripping face-first over a nearly invisible string tied between two trees, helmet flying off."
