@@ -8,3 +8,9 @@ data/story/intro_story.tres::still.flex
 data/npcs/npcs.json::NPC-FLEX personality
 data/tokens/T-15.tres::T-15 image description
 data/dungeons/dungeons.json::D-HOG story
+core/draft/draft_arena_quests.gd::arena_lost_in_the_halls.step.1
+ui/draft/draft_hub_screen.gd::LockedDungeon.how
+app/game_session.gd::KEEP_SEALED_HINT
+app/game_session.gd::KEEP_ENEMY_HINT
+app/game_session.gd::KEEP_NONE_LINE
+ui/draft/draft_screen.gd::keep.intro

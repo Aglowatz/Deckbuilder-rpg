@@ -95,6 +95,7 @@ var dressing: BuffetDressing
 
 
 func _dress_zone() -> void:
+	refresh_quest_signs()
 	dressing = BuffetDressing.build(self, buf, Settings.graphics_quality)
 	# the few real lights of the zone: the Pavilion's paper lanterns and the bridge gate's lanterns (the oven glows are emissive only)
 	var pavilion: Node3D = buf.landmarks.get("BUFF-HERO-OMAKASE-PAVILION") as Node3D
@@ -348,6 +349,15 @@ func _use_cookie(spot: ZoneSpot) -> void:
 	Session.save_game()
 
 
+## Dec 10 (Part E2): the quest icon built into Old Meatloaf's model shows only until he is mended.
+func refresh_quest_signs() -> void:
+	if not is_inside_tree():
+		return
+	for node: Node in get_tree().get_nodes_in_group(BuffetProps.QUEST_SIGN_GROUP):
+		if node is Node3D:
+			(node as Node3D).visible = not Session.flag(BuffetZone.FLAG_MENDED)
+
+
 func _use_old_meatloaf(spot: ZoneSpot) -> void:
 	player.face(spot.position)
 	if Session.flag(BuffetZone.FLAG_MENDED):
@@ -359,6 +369,7 @@ func _use_old_meatloaf(spot: ZoneSpot) -> void:
 		return
 	_say("Old Meatloaf", story.get_lines("npc.old_meatloaf.fix"), func() -> void:
 		BuffetInteractables.mend()
+		refresh_quest_signs()
 		Audio.sfx(&"level_up", -4.0)
 		hud.toast(story.text("fx.mend_done"), UIStyle.GOLD)
 		Session.save_game())
@@ -432,6 +443,7 @@ func _open_gate(gate: BuffetGates.Gate) -> void:
 ## Fix pass Nov 4 (Part 1.6): a gate whose flag is set while the scene is alive (the Colonel beaten - by a normal or a dev win - and the
 ## parked scene back) opens now: the golem steps aside.
 func sync_world_flags() -> void:
+	refresh_quest_signs()
 	for gate: BuffetGates.Gate in BuffetGates.gates():
 		if not Session.flag(gate.flag) or buf.is_gate_open(gate.id):
 			continue

@@ -452,6 +452,9 @@ static func dispenser(_story: ZoneStoryText) -> Node3D:
 	return root
 
 
+const QUEST_SIGN_GROUP: StringName = &"old_meatloaf_quest_sign"
+
+
 ## The broken golem: a slumped meatloaf with a detached arm, crossed-out eyes and a few sparks.
 static func broken_golem(_story: ZoneStoryText) -> Node3D:
 	var root: Node3D = Node3D.new()
@@ -467,7 +470,11 @@ static func broken_golem(_story: ZoneStoryText) -> Node3D:
 	BuffetModels.put_food(root, "sausage", Vector3(1.8, 0.2, 0.9), 30.0, 3.0)
 	BuffetModels.put_food(root, "sausage", Vector3(-1.6, 0.18, 1.2), -20.0, 2.6)
 	BuffetModels.put_food(root, "egg", Vector3(0.6, 0.2, 1.7), 0.0, 3.0)
-	IconSign.attach(root, "ICON-MAP-QUEST", Vector3(0, 2.2, 0.9), 0.7)
+	# Dec 10 (Part E2): this quest icon is part of the model, so it stayed up for good after Old Meatloaf was mended (the owner's
+	# playtest). It is now a named node in a group, hidden once the mending is done (`BuffetScene.refresh_quest_signs`).
+	var quest_sign: MeshInstance3D = IconSign.attach(root, "ICON-MAP-QUEST", Vector3(0, 2.2, 0.9), 0.7)
+	quest_sign.name = "QuestSign"
+	quest_sign.add_to_group(QUEST_SIGN_GROUP)
 	var sparks: CPUParticles3D = CPUParticles3D.new()
 	sparks.amount = 8
 	sparks.lifetime = 0.9

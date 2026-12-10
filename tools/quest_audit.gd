@@ -163,6 +163,34 @@ func _check() -> void:
 	for quest: QuestData in QuestCatalog.all():
 		_check_quest(quest)
 	_check_cycles()
+	_check_leftover_marks()
+
+
+## Dec 10 (Part E2, the owner: Old Meatloaf kept a quest mark after his quest was done). Two checks:
+## 1. With every quest completed, no area shows a giver mark ("!" / "?") or a quest target.
+## 2. No model carries a quest icon of its own that nothing takes down: an `IconSign.attach` of a quest icon must be kept in a
+##    variable named `quest_sign` (the scene hides it when the quest is done). Sign boards (`SIGN_ICONS`) are fixed signs, not marks.
+func _check_leftover_marks() -> void:
+	var done: QuestLog = QuestLog.new()
+	for quest: QuestData in QuestCatalog.all():
+		done.completed.append(quest.id)
+	var state: UnlockState = UnlockState.new()
+	var areas: Array[String] = ["town", "forest"]
+	for area: Variant in _areas.keys():
+		if not areas.has(str(area)):
+			areas.append(str(area))
+	for area: String in areas:
+		var marks: Dictionary = QuestMarkers.giver_marks(area, done, QuestCatalog.all(), state)
+		for spot: Variant in marks.keys():
+			errors.append("leftover mark: with every quest done, %s in %s still shows \"%s\"" % [str(spot), area, str(marks[spot])])
+		for target: Dictionary in QuestMarkers.all_targets(area, done, state):
+			errors.append("leftover mark: with every quest done, %s in %s is still a quest target" % [str(target.get("spot", "?")), area])
+	for path: String in _sources.keys():
+		var lines: PackedStringArray = _sources[path]
+		for index: int in range(lines.size()):
+			var line: String = lines[index]
+			if line.contains("IconSign.attach(") and (line.contains("ICON-MAP-QUEST") or line.contains("ICON-MAP-TURNIN")) and not line.contains("quest_sign"):
+				errors.append("leftover mark: %s:%d builds a quest icon into a model that nothing hides once the quest is done" % [path, index + 1])
 
 
 func _check_quest(quest: QuestData) -> void:
