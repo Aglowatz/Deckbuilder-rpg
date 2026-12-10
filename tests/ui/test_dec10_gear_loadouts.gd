@@ -219,3 +219,55 @@ func test_the_box_waits_for_the_armory() -> void:
 	assert_false((screen.find_child("GearLoadouts", true, false) as Panel).visible, "the 'Equipment unlocks' pill stands there until gear opens")
 	assert_true((screen.find_child("UnlockPill", true, false) as Control).visible)
 	assert_false(Session.save_gear_loadout(0))
+
+
+func _walk(screen: CharacterScreen, from: Control, direction: Vector2, steps: int) -> Array[String]:
+	var names: Array[String] = []
+	var at: Control = from
+	for _step: int in range(steps):
+		at = PadFocus.neighbor(at, direction, screen)
+		if at == null:
+			break
+		names.append(str(at.name))
+	return names
+
+
+func test_a_controller_reaches_the_box_and_every_button_in_it() -> void:
+	var screen: CharacterScreen = await _screen()
+	var box: Panel = screen.find_child("GearLoadouts", true, false) as Panel
+	var boots: Button = screen.find_child("EquipSlot_boots", true, false) as Button
+	var down: Array[String] = _walk(screen, boots, Vector2.DOWN, 3)
+	assert_gte(down.size(), 2, "down from the Boots: into the box (%s)" % str(down))
+	assert_true(box.is_ancestor_of(PadFocus.neighbor(boots, Vector2.DOWN, screen)), "the box is the next stop under the Boots")
+	# from the first item slot, left and down lands in the box within a few steps
+	var slot: Control = screen.find_child("ItemSlot_0", true, false) as Control
+	var at: Control = slot
+	var reached: bool = false
+	for _step: int in range(12):
+		var next: Control = PadFocus.neighbor(at, Vector2.DOWN, screen)
+		if next == null:
+			break
+		at = next
+	for _step: int in range(12):
+		if box.is_ancestor_of(at):
+			reached = true
+			break
+		var next: Control = PadFocus.neighbor(at, Vector2.LEFT, screen)
+		if next == null:
+			break
+		at = next
+	assert_true(reached or box.is_ancestor_of(at), "down, then left from the Items panel reaches the box (stopped on %s)" % str(at.name))
+	# inside: every button can be reached from the first chip
+	var seen: Dictionary = {}
+	var queue: Array[Control] = [box.get_node("Loadout_0") as Control]
+	while not queue.is_empty():
+		var here: Control = queue.pop_back()
+		if seen.has(here.name) or not box.is_ancestor_of(here):
+			continue
+		seen[here.name] = true
+		for direction: Vector2 in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
+			var next: Control = PadFocus.neighbor(here, direction, screen)
+			if next != null:
+				queue.append(next)
+	assert_eq(seen.size(), 13, "all thirteen buttons: %s" % str(seen.keys()))
+	assert_eq(str(PadFocus.neighbor(box.get_node("Loadout_2") as Control, Vector2.DOWN, screen).name), "LoadoutEquip_2", "a set's Equip button is right under its name")

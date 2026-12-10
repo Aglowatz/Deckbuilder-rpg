@@ -303,6 +303,23 @@ func run() -> void:
 	await pad.flick(Vector2(0.0, 1.0))
 	await pad.seconds(0.2)
 	_check(get_viewport().gui_get_focus_owner() != null and town._overlay != null and town._overlay.is_ancestor_of(get_viewport().gui_get_focus_owner()), "the Character screen holds the focus")
+	# Dec 10 (Part F): the Gear Loadouts box by pad - down to the box, Save current gear, then a set's own Equip button.
+	var loadouts: Control = town._overlay.find_child("GearLoadouts", true, false) as Control if town._overlay != null else null
+	_check(loadouts != null and loadouts.visible, "the Gear Loadouts box is on the Character screen")
+	if loadouts != null:
+		var in_box: Callable = func(at: Control) -> bool: return loadouts.is_ancestor_of(at)
+		if not await pad.focus_until(in_box, JOY_BUTTON_DPAD_DOWN, 12):
+			await pad.focus_until(in_box, JOY_BUTTON_DPAD_LEFT, 12)
+		_check(loadouts.is_ancestor_of(get_viewport().gui_get_focus_owner()), "the D-pad reaches the Gear Loadouts box (on %s)" % str(get_viewport().gui_get_focus_owner().name))
+		await pad.focus_until(func(at: Control) -> bool: return ["LoadoutSave", "LoadoutRename", "LoadoutClear"].has(str(at.name)), JOY_BUTTON_DPAD_UP, 4)
+		await pad.focus_until(func(at: Control) -> bool: return str(at.name) == "LoadoutSave", JOY_BUTTON_DPAD_LEFT, 4)
+		_check(str(get_viewport().gui_get_focus_owner().name) == "LoadoutSave", "the D-pad reaches Save current gear (on %s)" % str(get_viewport().gui_get_focus_owner().name))
+		await pad.tap(JOY_BUTTON_A)
+		await pad.seconds(0.4)
+		_check(Session.gear_loadouts.is_filled(0), "A on Save current gear saves the worn gear as Loadout 1")
+		await pad.focus_until(func(at: Control) -> bool: return str(at.name).begins_with("LoadoutEquip_"), JOY_BUTTON_DPAD_DOWN, 4)
+		_check(str(get_viewport().gui_get_focus_owner().name).begins_with("LoadoutEquip_"), "the D-pad reaches a set's Equip button (on %s)" % str(get_viewport().gui_get_focus_owner().name))
+		await _shot("07b_gear_loadouts")
 	await _close_overlays(town)
 	await pad.tap(JOY_BUTTON_DPAD_LEFT)
 	await pad.seconds(0.8)
