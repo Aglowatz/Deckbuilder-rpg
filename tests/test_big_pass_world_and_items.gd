@@ -23,7 +23,8 @@ func test_trey_stands_by_the_entrance_and_dex_by_the_trivia_corner() -> void:
 		assert_true(DraftHost.ZONE_SPOTS.has(zone_id), "%s has a spot of its own for Trey" % zone_id)
 		assert_eq(DraftHost.anchor_for(zone_id), "spawn", "measured from where the hero arrives")
 		var offset: Vector3 = DraftHost.offset_for(zone_id)
-		assert_lt(offset.length(), 20.0, "%s: within twenty metres of the entrance" % zone_id)
+		# Dec 10 (Part C): in the D.N.A. he stands in the Breakroom beside the lobby (24 m), clear of the Rift station
+		assert_lt(offset.length(), 26.0 if zone_id == "necrocrat" else 20.0, "%s: within twenty metres of the entrance" % zone_id)
 		assert_gt(absf(offset.x), 3.0, "%s: off the entrance's own line, so he blocks nobody" % zone_id)
 		assert_lt(offset.z, 0.0, "%s: inside the zone, not behind the hero" % zone_id)
 		var def: ZoneDef = ZoneDefs.get_def(zone_id)

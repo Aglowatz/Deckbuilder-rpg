@@ -76,6 +76,7 @@ func _area(area: String) -> void:
 	_clear_roamers(scene)
 	var player: TownPlayer = scene.get("player") as TownPlayer
 	var camera: Camera3D = scene.get("_camera") as Camera3D
+	_station_clearance(scene, area)
 	for npc: Dictionary in _npcs(scene, area):
 		for setup: Dictionary in CAMERAS:
 			Settings.camera_angle = int(setup["angle"])
@@ -104,6 +105,26 @@ func _area(area: String) -> void:
 				await _shot("%s_%s_%s" % [area, str(npc["id"]), setup["name"]])
 	Settings.camera_angle = int(_settings_before["angle"])
 	Settings.city_camera = int(_settings_before["city"])
+
+
+## Dec 10 (Part C): nobody stands on a Rift station. Every NPC with a talk prompt is at least STATION_CLEARANCE metres from every
+## `FastTravelStation` of the area (Trey Pickett stood 1.3 m from the D.N.A.'s). The station's own operator (Rip) is left out.
+const STATION_CLEARANCE: float = 2.5
+
+
+func _station_clearance(scene: Node, area: String) -> void:
+	var stations: Array[Node3D] = []
+	for node: Node in scene.find_children("*", "Node3D", true, false):
+		if node is FastTravelStation:
+			stations.append(node as Node3D)
+	for npc: Dictionary in _npcs(scene, area):
+		if str(npc["id"]).contains("rift"):
+			continue
+		var body: Vector3 = npc["body"] as Vector3
+		for station: Node3D in stations:
+			var gap: float = Vector2(body.x - station.global_position.x, body.z - station.global_position.z).length()
+			_rows.append("| %s | %s (%.1f, %.1f) | station | %.1f m from the Rift station | - | - | - | - | %s |" % [area, npc["name"], body.x, body.z, gap, "ok" if gap >= STATION_CLEARANCE else "**FAIL**"])
+			_check(gap >= STATION_CLEARANCE, "%s: %s stands %.1f m from the Rift station (at least %.1f)" % [area, npc["name"], gap, STATION_CLEARANCE])
 
 
 static func _mark(hidden: bool) -> String:
