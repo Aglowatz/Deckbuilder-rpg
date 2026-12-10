@@ -41,6 +41,11 @@ static func car(model: String) -> Node3D:
 ## An animated Cube Pets animal ("animal-pig", "animal-deer"...). Idle/walk/run/eat loop.
 static func pet(model: String) -> Node3D:
 	var node: Node3D = _make(PETS, model)
+	# Dec 9: an animated animal never goes see-through. The roaming boar is about 2 m across, right on the fader's line between a small
+	# prop and a tall occluder, and its animation moved it from one to the other (the fade probe failed on some runs and not others).
+	node.set_meta(&"fade_type", String(OcclusionFader.SMALL_PROP))
+	for piece: Node in node.find_children("*", "MeshInstance3D", true, false):  # a tail or a wing sits deeper than the fader looks up
+		piece.set_meta(&"fade_type", String(OcclusionFader.SMALL_PROP))
 	var player: AnimationPlayer = ModelKit.animation_player(node)
 	if player != null:
 		for anim_name: StringName in player.get_animation_list():

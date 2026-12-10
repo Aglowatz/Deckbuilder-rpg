@@ -104,187 +104,183 @@ fadecat | @Node3D@2766 (10) | low_blocker | (3.5, 2.9, 1.8) | pieces 0
 fadecat | @Node3D@2777 (10) | low_blocker | (3.5, 2.9, 1.8) | pieces 0
 fadecat | @Node3D@2800 (22) | tall_occluder | (6.0, 3.6, 0.4) | pieces 2
 fadecat | TowerMill1 (2) | tall_occluder | (7.9, 14.0, 7.9) | pieces 2
-fadecat | Sails/SailsBody | tall_occluder | (11.4, 11.8, 5.1) | pieces 1
+fadecat | Sails/SailsBody | tall_occluder | (11.7, 12.0, 5.2) | pieces 1
 fadecat | TowerMill2 (2) | tall_occluder | (7.9, 13.9, 7.9) | pieces 2
-fadecat | Sails/SailsBody | tall_occluder | (11.4, 11.8, 5.1) | pieces 1
+fadecat | Sails/SailsBody | tall_occluder | (11.7, 12.0, 5.2) | pieces 1
 fadecat | TowerMill3 (2) | tall_occluder | (8.5, 13.9, 8.5) | pieces 2
-fadecat | Sails/SailsBody | tall_occluder | (10.8, 11.8, 6.8) | pieces 1
+fadecat | Sails/SailsBody | tall_occluder | (11.0, 12.0, 7.0) | pieces 1
 fadecat | @Node3D@2807 (6) | low_blocker | (4.2, 1.3, 2.5) | pieces 0
-fadecat | @Node3D@2808 (34) | tall_occluder | (9.900001, 9.900001, 2.6) | pieces 8
+fadecat | @Node3D@2808 (34) | tall_occluder | (10.0, 10.0, 2.6) | pieces 8
 fadecat | @Node3D@2850 (41) | tall_occluder | (4.8, 4.8, 3.8) | pieces 12
-fadecat | @Node3D@2851 (34) | tall_occluder | (8.400001, 8.400001, 2.2) | pieces 6
+fadecat | @Node3D@2851 (34) | tall_occluder | (8.5, 8.5, 2.2) | pieces 6
 fadecat | @Node3D@2893 (41) | tall_occluder | (4.1, 4.1, 3.2) | pieces 10
-fadecat | @Node3D@2896 (34) | tall_occluder | (7.4, 7.4, 2.0) | pieces 6
+fadecat | @Node3D@2896 (34) | tall_occluder | (7.5, 7.5, 2.0) | pieces 6
 fadecat | @Node3D@2938 (41) | tall_occluder | (3.6, 3.6, 2.8) | pieces 10
-fadecat | @Node3D@2941 (2) | low_blocker | (1.1, 2.2, 1.1) | pieces 0
-fadecat | @Node3D@2945 (2) | low_blocker | (1.1, 2.2, 1.1) | pieces 0
-fadecat | @Node3D@2949 (2) | low_blocker | (1.1, 2.2, 1.1) | pieces 0
-fadecat | @Node3D@2953 (2) | low_blocker | (1.1, 2.2, 1.1) | pieces 0
-fadecat | @Node3D@2962 (5) | tall_occluder | (2.0, 3.0, 0.2) | pieces 2
-fadecat | @Node3D@2999 (5) | low_blocker | (1.1, 1.9, 0.3) | pieces 0
-fadecat | @Node3D@3004 (5) | low_blocker | (0.8, 1.1, 0.2) | pieces 0
-fadecat | @Node3D@3009 (5) | low_blocker | (0.8, 1.1, 0.1) | pieces 0
-fadecat | @Node3D@3014 (5) | low_blocker | (0.8, 1.1, 0.2) | pieces 0
-fadecat | @Node3D@3019 (5) | low_blocker | (0.8, 1.1, 0.2) | pieces 0
-fadecat | @Node3D@3024 (5) | low_blocker | (0.8, 1.1, 0.1) | pieces 0
-fadecat | @Node3D@3029 (5) | low_blocker | (1.3, 2.1, 0.1) | pieces 0
-fadecat | @Node3D@3034 (5) | small_prop | (1.2, 2.0, 0.3) | pieces 0
-fadecat | @Node3D@3039 (5) | low_blocker | (0.8, 1.1, 0.1) | pieces 0
-fadecat | GainlandsZone/@MeshInstance3D@3113 | tall_occluder | (1.2, 4.0, 1.2) | pieces 1
-fadecat | GainlandsZone/@MeshInstance3D@3116 | tall_occluder | (1.2, 5.0, 1.2) | pieces 1
-fadecat | GainlandsZone/@MeshInstance3D@3119 | tall_occluder | (1.2, 5.0, 1.2) | pieces 1
-fadecat | @Node3D@3172 (24) | tall_occluder | (2.3, 2.5, 0.0) | pieces 1
-fadecat | GainlandsZone/@MeshInstance3D@3198 | tall_occluder | (1.2, 6.0, 1.2) | pieces 1
+fadecat | @Node3D@2946 (5) | tall_occluder | (2.0, 3.0, 0.2) | pieces 2
+fadecat | @Node3D@2983 (5) | low_blocker | (1.1, 1.9, 0.3) | pieces 0
+fadecat | @Node3D@2988 (5) | low_blocker | (0.8, 1.1, 0.2) | pieces 0
+fadecat | @Node3D@2993 (5) | low_blocker | (0.8, 1.1, 0.1) | pieces 0
+fadecat | @Node3D@2998 (5) | low_blocker | (0.8, 1.1, 0.2) | pieces 0
+fadecat | @Node3D@3003 (5) | low_blocker | (0.8, 1.1, 0.2) | pieces 0
+fadecat | @Node3D@3008 (5) | low_blocker | (0.8, 1.1, 0.1) | pieces 0
+fadecat | @Node3D@3013 (5) | low_blocker | (1.3, 2.1, 0.1) | pieces 0
+fadecat | @Node3D@3018 (5) | small_prop | (1.2, 2.0, 0.3) | pieces 0
+fadecat | @Node3D@3023 (5) | low_blocker | (0.8, 1.1, 0.1) | pieces 0
+fadecat | GainlandsZone/@MeshInstance3D@3097 | tall_occluder | (1.2, 4.0, 1.2) | pieces 1
+fadecat | GainlandsZone/@MeshInstance3D@3100 | tall_occluder | (1.2, 5.0, 1.2) | pieces 1
+fadecat | GainlandsZone/@MeshInstance3D@3103 | tall_occluder | (1.2, 5.0, 1.2) | pieces 1
+fadecat | @Node3D@3156 (24) | tall_occluder | (2.3, 2.5, 0.0) | pieces 1
+fadecat | GainlandsZone/@MeshInstance3D@3182 | tall_occluder | (1.2, 6.0, 1.2) | pieces 1
 fadecat | LanternPost/Body | small_prop | (0.5, 4.1, 1.1) | pieces 0
-fadecat | @Node3D@3265/Body | tall_occluder | (1.2, 4.1, 0.7) | pieces 1
-fadecat | @Node3D@3266/Body | tall_occluder | (1.2, 4.1, 0.8) | pieces 1
-fadecat | @Node3D@3268/Body | tall_occluder | (1.2, 4.1, 1.1) | pieces 1
-fadecat | @Node3D@3269/Body | tall_occluder | (0.7, 4.1, 1.2) | pieces 1
-fadecat | @Node3D@3271/Body | tall_occluder | (1.2, 4.1, 1.0) | pieces 1
-fadecat | @Node3D@3272/Body | tall_occluder | (1.2, 4.1, 0.7) | pieces 1
-fadecat | @Node3D@3274/Body | tall_occluder | (1.1, 4.1, 1.2) | pieces 1
-fadecat | @Node3D@3275/Body | tall_occluder | (0.8, 4.1, 1.2) | pieces 1
-fadecat | @Node3D@3277/Body | tall_occluder | (0.7, 4.1, 1.2) | pieces 1
-fadecat | @Node3D@3278/Body | tall_occluder | (1.2, 4.1, 0.7) | pieces 1
+fadecat | @Node3D@3249/Body | tall_occluder | (1.2, 4.1, 0.7) | pieces 1
+fadecat | @Node3D@3250/Body | tall_occluder | (1.2, 4.1, 0.8) | pieces 1
+fadecat | @Node3D@3252/Body | tall_occluder | (1.2, 4.1, 1.1) | pieces 1
+fadecat | @Node3D@3253/Body | tall_occluder | (0.7, 4.1, 1.2) | pieces 1
+fadecat | @Node3D@3255/Body | tall_occluder | (1.2, 4.1, 1.0) | pieces 1
+fadecat | @Node3D@3256/Body | tall_occluder | (1.2, 4.1, 0.7) | pieces 1
+fadecat | @Node3D@3258/Body | tall_occluder | (1.1, 4.1, 1.2) | pieces 1
+fadecat | @Node3D@3259/Body | tall_occluder | (0.8, 4.1, 1.2) | pieces 1
+fadecat | @Node3D@3261/Body | tall_occluder | (0.7, 4.1, 1.2) | pieces 1
+fadecat | @Node3D@3262/Body | tall_occluder | (1.2, 4.1, 0.7) | pieces 1
 fadecat | RulerStatue (3) | tall_occluder | (1.7, 3.3, 0.0) | pieces 1
 fadecat | RulerBanner (8) | small_prop | (1.5, 5.0, 0.2) | pieces 0
-fadecat | @Node3D@3288 (8) | small_prop | (1.5, 5.0, 0.2) | pieces 0
+fadecat | @Node3D@3272 (8) | small_prop | (1.5, 5.0, 0.2) | pieces 0
 > fadescan scan_gainlands 0
 fadescan scan_gainlands: 29 things can fade { "tall_occluder": 29 }
 fadescan row | @Node3D@2808 (34) | tall_occluder | (11.0, 11.0, 0.3) | 720 cells | cams [0, 3]
 fadescan row | @Node3D@2850 (41) | tall_occluder | (11.0, 11.0, 0.3) | 492 cells | cams [0, 3]
-fadescan row | @Node3D@2851 (34) | tall_occluder | (9.3, 9.3, 0.3) | 312 cells | cams [0, 3]
-fadescan row | @Node3D@2896 (34) | tall_occluder | (8.2, 8.2, 0.2) | 256 cells | cams [0, 3]
+fadescan row | @Node3D@2851 (34) | tall_occluder | (9.400001, 9.400001, 0.3) | 312 cells | cams [0, 3]
+fadescan row | @Node3D@2896 (34) | tall_occluder | (8.3, 8.3, 0.2) | 256 cells | cams [0, 3]
 fadescan row | TowerMill3 (2) | tall_occluder | (8.5, 13.9, 8.5) | 226 cells | cams [0, 3]
-fadescan row | @Node3D@2893 (41) | tall_occluder | (9.3, 9.3, 0.3) | 224 cells | cams [0, 3]
-fadescan row | Sails/SailsBody | tall_occluder | (12.7, 14.0, 7.9) | 186 cells | cams [0, 3]
+fadescan row | @Node3D@2893 (41) | tall_occluder | (9.400001, 9.400001, 0.3) | 224 cells | cams [0, 3]
+fadescan row | Sails/SailsBody | tall_occluder | (12.7, 14.0, 8.0) | 186 cells | cams [0, 3]
 fadescan row | TowerMill1 (2) | tall_occluder | (7.9, 14.0, 7.9) | 170 cells | cams [0, 3]
-fadescan row | @Node3D@2938 (41) | tall_occluder | (8.2, 8.2, 0.2) | 152 cells | cams [0, 3]
+fadescan row | @Node3D@2938 (41) | tall_occluder | (8.3, 8.3, 0.2) | 152 cells | cams [0, 3]
 fadescan row | TowerMill2 (2) | tall_occluder | (7.9, 13.9, 7.9) | 126 cells | cams [0, 3]
 fadescan row | StoneGateway/Body | tall_occluder | (15.0, 5.8, 1.7) | 115 cells | cams [0, 3]
 fadescan row | ChampionsArch/Body | tall_occluder | (12.0, 7.0, 2.3) | 98 cells | cams [0, 3]
 fadescan row | Gainlands/IronCrag | tall_occluder | (9.0, 8.0, 9.6) | 84 cells | cams [0, 3]
 fadescan row | GymHall/Body | tall_occluder | (14.4, 8.900001, 10.3) | 78 cells | cams [0, 3]
 fadescan row | @Node3D@2800 (22) | tall_occluder | (6.0, 3.6, 0.3) | 58 cells | cams [0, 3]
-fadescan row | GainlandsZone/@MeshInstance3D@3198 | tall_occluder | (1.2, 6.0, 1.2) | 14 cells | cams [0, 3]
-fadescan row | @Node3D@3268/Body | tall_occluder | (1.2, 4.1, 1.1) | 13 cells | cams [0, 3]
-fadescan row | @Node3D@3272/Body | tall_occluder | (1.2, 4.1, 0.7) | 12 cells | cams [0, 3]
-fadescan row | @Node3D@2962 (5) | tall_occluder | (2.0, 3.0, 0.2) | 12 cells | cams [0, 3]
-fadescan row | GainlandsZone/@MeshInstance3D@3113 | tall_occluder | (1.2, 4.0, 1.2) | 11 cells | cams [0, 3]
-fadescan row | @Node3D@3265/Body | tall_occluder | (1.2, 4.1, 0.7) | 11 cells | cams [0, 3]
-fadescan row | @Node3D@3275/Body | tall_occluder | (0.8, 4.1, 1.2) | 11 cells | cams [0, 3]
-fadescan row | @Node3D@3266/Body | tall_occluder | (1.2, 4.1, 0.8) | 10 cells | cams [0, 3]
-fadescan row | @Node3D@3269/Body | tall_occluder | (0.7, 4.1, 1.2) | 9 cells | cams [0, 3]
-fadescan row | @Node3D@3278/Body | tall_occluder | (1.2, 4.1, 0.7) | 8 cells | cams [0, 3]
+fadescan row | GainlandsZone/@MeshInstance3D@3182 | tall_occluder | (1.2, 6.0, 1.2) | 14 cells | cams [0, 3]
+fadescan row | @Node3D@3252/Body | tall_occluder | (1.2, 4.1, 1.1) | 13 cells | cams [0, 3]
+fadescan row | @Node3D@3256/Body | tall_occluder | (1.2, 4.1, 0.7) | 12 cells | cams [0, 3]
+fadescan row | @Node3D@2946 (5) | tall_occluder | (2.0, 3.0, 0.2) | 12 cells | cams [0, 3]
+fadescan row | GainlandsZone/@MeshInstance3D@3097 | tall_occluder | (1.2, 4.0, 1.2) | 11 cells | cams [0, 3]
+fadescan row | @Node3D@3249/Body | tall_occluder | (1.2, 4.1, 0.7) | 11 cells | cams [0, 3]
+fadescan row | @Node3D@3259/Body | tall_occluder | (0.8, 4.1, 1.2) | 11 cells | cams [0, 3]
+fadescan row | @Node3D@3250/Body | tall_occluder | (1.2, 4.1, 0.8) | 10 cells | cams [0, 3]
+fadescan row | @Node3D@3253/Body | tall_occluder | (0.7, 4.1, 1.2) | 9 cells | cams [0, 3]
+fadescan row | @Node3D@3262/Body | tall_occluder | (1.2, 4.1, 0.7) | 8 cells | cams [0, 3]
 fadescan row | PumpShrine/Body | tall_occluder | (2.4, 3.2, 2.4) | 7 cells | cams [0, 3]
-fadescan row | GainlandsZone/@MeshInstance3D@3119 | tall_occluder | (1.2, 5.0, 1.2) | 4 cells | cams [0, 3]
-fadescan row | @Node3D@3172 (24) | tall_occluder | (2.3, 2.5, 0.0) | 4 cells | cams [0, 3]
-fadescan row | GainlandsZone/@MeshInstance3D@3116 | tall_occluder | (1.2, 5.0, 1.2) | 2 cells | cams [3]
+fadescan row | GainlandsZone/@MeshInstance3D@3103 | tall_occluder | (1.2, 5.0, 1.2) | 4 cells | cams [0, 3]
+fadescan row | @Node3D@3156 (24) | tall_occluder | (2.3, 2.5, 0.0) | 4 cells | cams [0, 3]
+fadescan row | GainlandsZone/@MeshInstance3D@3100 | tall_occluder | (1.2, 5.0, 1.2) | 2 cells | cams [3]
 > fadecat
-fadecat | @Node3D@3734 (15) | small_prop | (1.0, 2.7, 1.0) | pieces 0
+fadecat | @Node3D@3718 (15) | small_prop | (1.0, 2.7, 1.0) | pieces 0
 fadecat | kitchentable_A_large2/kitchentable_A_large | low_blocker | (2.7, 1.4, 4.1) | pieces 0
 fadecat | oven2 (2) | tall_occluder | (3.0, 3.0, 3.5) | pieces 1
 fadecat | oven/oven_door | small_prop | (1.9, 1.8, 0.6) | pieces 0
-fadecat | @Node3D@3745 (4) | low_blocker | (0.8, 1.2, 0.8) | pieces 0
-fadecat | @Node3D@3758 (14) | tall_occluder | (2.0, 1.6, 2.0) | pieces 1
+fadecat | @Node3D@3729 (4) | low_blocker | (0.8, 1.2, 0.8) | pieces 0
+fadecat | @Node3D@3742 (14) | tall_occluder | (2.0, 1.6, 2.0) | pieces 1
 fadecat | loaf2/loaf | tall_occluder | (2.3, 1.7, 1.8) | pieces 1
 fadecat | HallWing/Body | tall_occluder | (10.0, 11.3, 5.3) | pieces 1
-fadecat | @Node3D@3769/Body | tall_occluder | (12.6, 11.3, 8.0) | pieces 1
-fadecat | @Node3D@3782 (12) | tall_occluder | (5.5, 2.1, 5.6) | pieces 2
-fadecat | @Node3D@3789 (6) | tall_occluder | (5.9, 1.9, 5.6) | pieces 1
+fadecat | @Node3D@3753/Body | tall_occluder | (12.6, 11.3, 8.0) | pieces 1
+fadecat | @Node3D@3766 (12) | tall_occluder | (5.5, 2.1, 5.6) | pieces 2
+fadecat | @Node3D@3773 (6) | tall_occluder | (5.9, 1.9, 5.6) | pieces 1
 fadecat | wall_orderwindow_decorated2/wall_orderwindow_decorated | tall_occluder | (4.4, 4.4, 1.0) | pieces 1
 fadecat | kitchencounter_straight_A2/kitchencounter_straight_A | low_blocker | (2.6, 1.3, 2.7) | pieces 0
-fadecat | @Node3D@3790/kitchencounter_straight_A | low_blocker | (2.6, 1.3, 2.7) | pieces 0
-fadecat | @Node3D@3799 (14) | sign | (1.1, 1.1, 0.0) | pieces 0
+fadecat | @Node3D@3774/kitchencounter_straight_A | low_blocker | (2.6, 1.3, 2.7) | pieces 0
+fadecat | @Node3D@3783 (14) | sign | (1.1, 1.1, 0.0) | pieces 0
 fadecat | table_round_A_small2/table_round_A_small | low_blocker | (1.5, 1.0, 1.5) | pieces 0
-fadecat | @Node3D@3836 (25) | tall_occluder | (2.2, 2.3, 2.2) | pieces 1
+fadecat | @Node3D@3820 (25) | tall_occluder | (2.2, 2.3, 2.2) | pieces 1
 fadecat | shaker-pepper2/shaker-pepper | tall_occluder | (1.6, 2.5, 1.6) | pieces 1
 fadecat | buffet_cottage (2) | tall_occluder | (7.7, 5.5, 6.5) | pieces 1
 fadecat | buffet_kitchen (2) | tall_occluder | (7.6, 6.7, 8.900001) | pieces 1
 fadecat | cheese (12) | tall_occluder | (5.9, 1.7, 5.9) | pieces 12
 fadecat | cheese (12) | tall_occluder | (5.4, 1.6, 5.4) | pieces 12
 fadecat | cheese (12) | low_blocker | (4.5, 1.2, 4.5) | pieces 0
-fadecat | @Node3D@3867 (6) | tall_occluder | (2.1, 2.6, 2.1) | pieces 1
-fadecat | @Node3D@3884 (5) | low_blocker | (0.9, 1.1, 0.0) | pieces 0
-fadecat | @Node3D@3902 (6) | low_blocker | (1.1, 1.1, 0.0) | pieces 0
+fadecat | @Node3D@3851 (6) | tall_occluder | (2.1, 2.6, 2.1) | pieces 1
+fadecat | @Node3D@3868 (5) | low_blocker | (0.9, 1.1, 0.0) | pieces 0
+fadecat | @Node3D@3886 (6) | low_blocker | (1.1, 1.1, 0.0) | pieces 0
 fadecat | Buffet/RawDealSignPost | sign | (0.1, 3.2, 0.1) | pieces 0
 fadecat | CakeCathedral/Body | tall_occluder | (14.8, 20.9, 14.3) | pieces 1
 fadecat | BroccoliGiant (5) | tall_occluder | (19.2, 19.6, 18.9) | pieces 1
-fadecat | BuffetZone/@MeshInstance3D@4028 | tall_occluder | (1.2, 4.0, 1.2) | pieces 1
-fadecat | BuffetZone/@MeshInstance3D@4031 | tall_occluder | (1.2, 5.0, 1.2) | pieces 1
-fadecat | BuffetZone/@MeshInstance3D@4034 | tall_occluder | (1.2, 5.0, 1.2) | pieces 1
+fadecat | BuffetZone/@MeshInstance3D@4012 | tall_occluder | (1.2, 4.0, 1.2) | pieces 1
+fadecat | BuffetZone/@MeshInstance3D@4015 | tall_occluder | (1.2, 5.0, 1.2) | pieces 1
+fadecat | BuffetZone/@MeshInstance3D@4018 | tall_occluder | (1.2, 5.0, 1.2) | pieces 1
 fadecat | shaker-salt2/shaker-salt | low_blocker | (0.7, 1.4, 0.7) | pieces 0
 fadecat | paprika2/paprika | low_blocker | (1.1, 1.2, 1.1) | pieces 0
 fadecat | honey2/honey | low_blocker | (1.2, 1.1, 1.2) | pieces 0
-fadecat | @Node3D@4091 (24) | tall_occluder | (2.3, 2.5, 0.0) | pieces 1
-fadecat | BuffetZone/@MeshInstance3D@4117 | tall_occluder | (1.2, 6.0, 1.2) | pieces 1
+fadecat | @Node3D@4075 (24) | tall_occluder | (2.3, 2.5, 0.0) | pieces 1
+fadecat | BuffetZone/@MeshInstance3D@4101 | tall_occluder | (1.2, 6.0, 1.2) | pieces 1
 fadecat | RulerStatue (3) | tall_occluder | (1.5, 3.3, 0.0) | pieces 1
 fadecat | RulerBanner (8) | small_prop | (1.5, 5.0, 0.2) | pieces 0
-fadecat | @Node3D@4195 (8) | small_prop | (1.5, 5.0, 0.2) | pieces 0
+fadecat | @Node3D@4179 (8) | small_prop | (1.5, 5.0, 0.2) | pieces 0
 > fadescan scan_buffet 0
 fadescan scan_buffet: 22 things can fade { "tall_occluder": 22 }
 fadescan row | cheese (12) | tall_occluder | (2.7, 1.6, 2.0) | 240 cells | cams [0, 3]
 fadescan row | BroccoliGiant (5) | tall_occluder | (19.2, 19.6, 18.9) | 237 cells | cams [0, 3]
-fadescan row | @Node3D@3769/Body | tall_occluder | (12.6, 11.3, 8.0) | 121 cells | cams [0, 3]
+fadescan row | @Node3D@3753/Body | tall_occluder | (12.6, 11.3, 8.0) | 121 cells | cams [0, 3]
 fadescan row | CakeCathedral/Body | tall_occluder | (14.8, 20.9, 14.3) | 104 cells | cams [0, 3]
 fadescan row | HallWing/Body | tall_occluder | (10.0, 11.3, 5.3) | 95 cells | cams [0, 3]
-fadescan row | @Node3D@3782 (12) | tall_occluder | (5.5, 2.1, 5.6) | 82 cells | cams [0, 3]
+fadescan row | @Node3D@3766 (12) | tall_occluder | (5.5, 2.1, 5.6) | 82 cells | cams [0, 3]
 fadescan row | buffet_cottage (2) | tall_occluder | (7.7, 5.5, 6.5) | 70 cells | cams [0, 3]
-fadescan row | @Node3D@3789 (6) | tall_occluder | (5.9, 1.9, 5.6) | 30 cells | cams [0, 3]
+fadescan row | @Node3D@3773 (6) | tall_occluder | (5.9, 1.9, 5.6) | 30 cells | cams [0, 3]
 fadescan row | wall_orderwindow_decorated2/wall_orderwindow_decorated | tall_occluder | (4.4, 4.4, 1.0) | 28 cells | cams [0, 3]
 fadescan row | buffet_kitchen (2) | tall_occluder | (7.6, 6.7, 8.900001) | 20 cells | cams [0, 3]
-fadescan row | BuffetZone/@MeshInstance3D@4117 | tall_occluder | (1.2, 6.0, 1.2) | 13 cells | cams [0, 3]
+fadescan row | BuffetZone/@MeshInstance3D@4101 | tall_occluder | (1.2, 6.0, 1.2) | 13 cells | cams [0, 3]
 fadescan row | oven2 (2) | tall_occluder | (3.0, 3.0, 3.5) | 12 cells | cams [0, 3]
-fadescan row | BuffetZone/@MeshInstance3D@4028 | tall_occluder | (1.2, 4.0, 1.2) | 11 cells | cams [0, 3]
-fadescan row | BuffetZone/@MeshInstance3D@4034 | tall_occluder | (1.2, 5.0, 1.2) | 8 cells | cams [0, 3]
+fadescan row | BuffetZone/@MeshInstance3D@4012 | tall_occluder | (1.2, 4.0, 1.2) | 11 cells | cams [0, 3]
+fadescan row | BuffetZone/@MeshInstance3D@4018 | tall_occluder | (1.2, 5.0, 1.2) | 8 cells | cams [0, 3]
 fadescan row | shaker-pepper2/shaker-pepper | tall_occluder | (1.6, 2.5, 1.6) | 8 cells | cams [0, 3]
 fadescan row | RulerStatue (3) | tall_occluder | (1.5, 3.3, 0.0) | 8 cells | cams [0, 3]
-fadescan row | @Node3D@3758 (14) | tall_occluder | (2.0, 1.6, 2.0) | 7 cells | cams [0, 3]
-fadescan row | @Node3D@3867 (6) | tall_occluder | (2.1, 2.6, 2.1) | 5 cells | cams [0, 3]
-fadescan row | @Node3D@4091 (24) | tall_occluder | (2.3, 2.5, 0.0) | 4 cells | cams [0, 3]
-fadescan row | BuffetZone/@MeshInstance3D@4031 | tall_occluder | (1.2, 5.0, 1.2) | 4 cells | cams [0, 3]
+fadescan row | @Node3D@3742 (14) | tall_occluder | (2.0, 1.6, 2.0) | 7 cells | cams [0, 3]
+fadescan row | @Node3D@3851 (6) | tall_occluder | (2.1, 2.6, 2.1) | 5 cells | cams [0, 3]
+fadescan row | @Node3D@4075 (24) | tall_occluder | (2.3, 2.5, 0.0) | 4 cells | cams [0, 3]
+fadescan row | BuffetZone/@MeshInstance3D@4015 | tall_occluder | (1.2, 5.0, 1.2) | 4 cells | cams [0, 3]
 fadescan row | loaf2/loaf | tall_occluder | (2.3, 1.7, 1.8) | 1 cells | cams [3]
-fadescan row | @Node3D@3836 (25) | tall_occluder | (2.2, 2.3, 2.2) | 1 cells | cams [3]
+fadescan row | @Node3D@3820 (25) | tall_occluder | (2.2, 2.3, 2.2) | 1 cells | cams [3]
 > fadecat
 fadecat | RootGate (2) | tall_occluder | (16.0, 8.900001, 8.5) | pieces 1
-fadecat | Landmark_DUMP-HERO-WINDMILL (2) | tall_occluder | (16.3, 17.3, 6.8) | pieces 2
+fadecat | Landmark_DUMP-HERO-WINDMILL (2) | tall_occluder | (16.4, 17.3, 6.8) | pieces 2
 fadecat | Landmark_DUMP-HERO-COMMONS-GREENHOUSE (3) | tall_occluder | (11.7, 7.9, 8.400001) | pieces 3
-fadecat | @Node3D@4486 (4) | tall_occluder | (4.8, 2.2, 2.8) | pieces 3
-fadecat | @Node3D@4491 (3) | tall_occluder | (5.1, 2.2, 2.2) | pieces 3
-fadecat | @Node3D@4495 (4) | tall_occluder | (4.9, 2.2, 1.7) | pieces 3
-fadecat | @Node3D@4500 (4) | tall_occluder | (4.6, 2.7, 5.4) | pieces 3
-fadecat | @Node3D@4505 (3) | tall_occluder | (2.7, 2.7, 6.7) | pieces 3
-fadecat | @Node3D@4509 (4) | tall_occluder | (3.7, 2.7, 7.9) | pieces 3
-fadecat | @Node3D@4514 (3) | tall_occluder | (4.2, 2.7, 9.8) | pieces 3
+fadecat | @Node3D@4470 (4) | tall_occluder | (4.8, 2.2, 2.8) | pieces 3
+fadecat | @Node3D@4475 (3) | tall_occluder | (5.1, 2.2, 2.2) | pieces 3
+fadecat | @Node3D@4479 (4) | tall_occluder | (4.9, 2.2, 1.7) | pieces 3
+fadecat | @Node3D@4484 (4) | tall_occluder | (4.6, 2.7, 5.4) | pieces 3
+fadecat | @Node3D@4489 (3) | tall_occluder | (2.7, 2.7, 6.7) | pieces 3
+fadecat | @Node3D@4493 (4) | tall_occluder | (3.7, 2.7, 7.9) | pieces 3
+fadecat | @Node3D@4498 (3) | tall_occluder | (4.2, 2.7, 9.8) | pieces 3
 fadecat | Shack_37_108 (2) | tall_occluder | (10.1, 5.1, 8.6) | pieces 1
-fadecat | @Node3D@4527 (26) | low_blocker | (2.0, 1.3, 3.8) | pieces 0
+fadecat | @Node3D@4511 (26) | low_blocker | (2.0, 1.3, 3.8) | pieces 0
 fadecat | crop_carrot2/crop_carrot | low_blocker | (1.1, 1.5, 1.1) | pieces 0
 fadecat | SwapStall (2) | tall_occluder | (5.4, 3.6, 3.7) | pieces 1
 fadecat | stone_tallA2/stone_tallA | tall_occluder | (2.6, 2.6, 1.8) | pieces 1
 fadecat | rock_tallB2/rock_tallB | tall_occluder | (2.7, 2.3, 2.7) | pieces 1
-fadecat | @Node3D@4530/stone_tallA | tall_occluder | (2.8, 2.6, 3.1) | pieces 1
-fadecat | @Node3D@4531/rock_tallB | tall_occluder | (2.0, 2.3, 2.0) | pieces 1
-fadecat | @Node3D@4532/stone_tallA | tall_occluder | (2.8, 2.6, 3.1) | pieces 1
-fadecat | @Node3D@4533/rock_tallB | tall_occluder | (2.7, 2.3, 2.7) | pieces 1
-fadecat | @Node3D@4557 (16) | tall_occluder | (4.2, 2.9, 3.2) | pieces 2
-fadecat | root (5) | tall_occluder | (2.2, 2.1, 2.3) | pieces 1
+fadecat | @Node3D@4514/stone_tallA | tall_occluder | (2.8, 2.6, 3.1) | pieces 1
+fadecat | @Node3D@4515/rock_tallB | tall_occluder | (2.0, 2.3, 2.0) | pieces 1
+fadecat | @Node3D@4516/stone_tallA | tall_occluder | (2.8, 2.6, 3.1) | pieces 1
+fadecat | @Node3D@4517/rock_tallB | tall_occluder | (2.7, 2.3, 2.7) | pieces 1
+fadecat | @Node3D@4541 (16) | tall_occluder | (4.2, 2.9, 3.2) | pieces 1
+fadecat | root (5) | small_prop | (2.2, 2.1, 2.3) | pieces 0
 fadecat | LanternPost/Body | small_prop | (1.2, 4.1, 0.5) | pieces 0
-fadecat | @Node3D@4558/Body | tall_occluder | (1.2, 4.1, 0.5) | pieces 1
+fadecat | @Node3D@4542/Body | tall_occluder | (1.2, 4.1, 0.5) | pieces 1
 fadecat | ApplianceGrove (6) | tall_occluder | (8.0, 2.3, 8.1) | pieces 1
-fadecat | @Node3D@4619 (6) | small_prop | (1.1, 2.6, 0.7) | pieces 0
-fadecat | @Node3D@4634 (18) | tall_occluder | (3.3, 1.7, 4.2) | pieces 7
+fadecat | @Node3D@4603 (6) | small_prop | (1.1, 2.6, 0.7) | pieces 0
+fadecat | @Node3D@4618 (18) | tall_occluder | (3.3, 1.7, 4.2) | pieces 7
 fadecat | debris-tire2/debris-tire | tall_occluder | (2.7, 2.4, 2.3) | pieces 1
 fadecat | debris-door2/debris-door | tall_occluder | (3.7, 1.9, 3.8) | pieces 1
 fadecat | debris-plate-a2/debris-plate-a | low_blocker | (4.2, 1.2, 4.2) | pieces 0
-fadecat | @Node3D@4620/debris-tire | tall_occluder | (2.4, 2.6, 1.8) | pieces 1
-fadecat | @Node3D@4621/debris-door | tall_occluder | (3.6, 3.8, 1.3) | pieces 1
-fadecat | @Node3D@4622/debris-plate-a | tall_occluder | (4.2, 4.2, 1.3) | pieces 1
-fadecat | @Node3D@4623/debris-tire | tall_occluder | (3.0, 2.0, 3.0) | pieces 1
-fadecat | @Node3D@4645 (16) | tall_occluder | (3.2, 2.9, 4.2) | pieces 2
-fadecat | root (5) | tall_occluder | (2.3, 2.1, 2.2) | pieces 1
-fadecat | @Node3D@4650 (4) | small_prop | (1.4, 1.6, 1.8) | pieces 0
-fadecat | @Node3D@4660 (12) | tall_occluder | (5.6, 4.3, 2.7) | pieces 2
-fadecat | @Node3D@4691 (19) | small_prop | (1.7, 3.1, 2.0) | pieces 0
+fadecat | @Node3D@4604/debris-tire | tall_occluder | (2.4, 2.6, 1.8) | pieces 1
+fadecat | @Node3D@4605/debris-door | tall_occluder | (3.6, 3.8, 1.3) | pieces 1
+fadecat | @Node3D@4606/debris-plate-a | tall_occluder | (4.2, 4.2, 1.3) | pieces 1
+fadecat | @Node3D@4607/debris-tire | tall_occluder | (3.0, 2.0, 3.0) | pieces 1
+fadecat | @Node3D@4629 (16) | tall_occluder | (3.2, 2.9, 4.2) | pieces 1
+fadecat | root (5) | small_prop | (2.3, 2.1, 2.2) | pieces 0
+fadecat | @Node3D@4634 (4) | small_prop | (1.4, 1.6, 1.8) | pieces 0
+fadecat | @Node3D@4644 (12) | tall_occluder | (5.6, 4.3, 2.7) | pieces 2
+fadecat | @Node3D@4675 (19) | small_prop | (1.7, 3.1, 2.0) | pieces 0
 fadecat | van (5) | tall_occluder | (4.5, 2.3, 5.9) | pieces 1
 fadecat | Shack_74_13 (2) | tall_occluder | (7.7, 4.6, 5.5) | pieces 1
 fadecat | truck (5) | tall_occluder | (4.6, 2.2, 6.2) | pieces 1
@@ -292,102 +288,99 @@ fadecat | Barricade_gate (24) | low_blocker | (4.2, 1.2, 1.4) | pieces 0
 fadecat | debris-tire2/debris-tire | tall_occluder | (2.8, 2.6, 2.2) | pieces 1
 fadecat | debris-door2/debris-door | tall_occluder | (1.9, 4.4, 4.3) | pieces 1
 fadecat | debris-plate-b2/debris-plate-b | tall_occluder | (3.1, 4.1, 3.8) | pieces 1
-fadecat | @Node3D@4767/debris-tire | tall_occluder | (2.5, 2.9, 2.8) | pieces 1
-fadecat | @Node3D@4768/debris-door | tall_occluder | (1.0, 3.6, 3.8) | pieces 1
-fadecat | @Node3D@4769/debris-plate-b | tall_occluder | (4.4, 2.8, 4.6) | pieces 1
-fadecat | @Node3D@4770/debris-tire | tall_occluder | (2.5, 3.3, 3.2) | pieces 1
-fadecat | @Node3D@4771/debris-door | tall_occluder | (4.3, 3.1, 3.9) | pieces 1
-fadecat | @Node3D@4772/debris-plate-b | tall_occluder | (2.3, 3.6, 3.6) | pieces 1
+fadecat | @Node3D@4751/debris-tire | tall_occluder | (2.5, 2.9, 2.8) | pieces 1
+fadecat | @Node3D@4752/debris-door | tall_occluder | (1.0, 3.6, 3.8) | pieces 1
+fadecat | @Node3D@4753/debris-plate-b | tall_occluder | (4.4, 2.8, 4.6) | pieces 1
+fadecat | @Node3D@4754/debris-tire | tall_occluder | (2.5, 3.3, 3.2) | pieces 1
+fadecat | @Node3D@4755/debris-door | tall_occluder | (4.3, 3.1, 3.9) | pieces 1
+fadecat | @Node3D@4756/debris-plate-b | tall_occluder | (2.3, 3.6, 3.6) | pieces 1
 fadecat | ScrapBoard (2) | small_prop | (0.9, 1.7, 0.1) | pieces 0
+fadecat | @Node3D@4770 (2) | small_prop | (0.8, 1.5, 0.2) | pieces 0
+fadecat | @Node3D@4771 (2) | small_prop | (0.7, 1.5, 0.1) | pieces 0
+fadecat | @Node3D@4772 (2) | small_prop | (0.7, 1.5, 0.1) | pieces 0
+fadecat | @Node3D@4773 (2) | small_prop | (0.8, 1.5, 0.3) | pieces 0
+fadecat | @Node3D@4774 (2) | small_prop | (0.8, 1.5, 0.3) | pieces 0
+fadecat | @Node3D@4775 (2) | small_prop | (0.8, 1.5, 0.2) | pieces 0
+fadecat | @Node3D@4776 (2) | low_blocker | (0.7, 1.5, 0.2) | pieces 0
+fadecat | @Node3D@4777 (2) | small_prop | (0.8, 1.5, 0.3) | pieces 0
+fadecat | @Node3D@4778 (2) | small_prop | (0.8, 1.6, 0.3) | pieces 0
+fadecat | @Node3D@4779 (2) | low_blocker | (0.7, 1.5, 0.1) | pieces 0
+fadecat | @Node3D@4780 (2) | small_prop | (0.7, 1.5, 0.1) | pieces 0
+fadecat | @Node3D@4781 (2) | small_prop | (0.7, 1.5, 0.1) | pieces 0
+fadecat | @Node3D@4782 (2) | small_prop | (0.7, 1.5, 0.1) | pieces 0
+fadecat | @Node3D@4783 (2) | small_prop | (0.8, 1.5, 0.3) | pieces 0
+fadecat | @Node3D@4784 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
+fadecat | @Node3D@4785 (2) | small_prop | (0.8, 1.6, 0.2) | pieces 0
 fadecat | @Node3D@4786 (2) | small_prop | (0.8, 1.5, 0.2) | pieces 0
-fadecat | @Node3D@4787 (2) | small_prop | (0.7, 1.5, 0.1) | pieces 0
-fadecat | @Node3D@4788 (2) | small_prop | (0.7, 1.5, 0.1) | pieces 0
-fadecat | @Node3D@4789 (2) | small_prop | (0.8, 1.5, 0.3) | pieces 0
-fadecat | @Node3D@4790 (2) | small_prop | (0.8, 1.5, 0.3) | pieces 0
-fadecat | @Node3D@4791 (2) | small_prop | (0.8, 1.5, 0.2) | pieces 0
-fadecat | @Node3D@4792 (2) | low_blocker | (0.7, 1.5, 0.2) | pieces 0
-fadecat | @Node3D@4793 (2) | small_prop | (0.8, 1.5, 0.3) | pieces 0
-fadecat | @Node3D@4794 (2) | small_prop | (0.8, 1.6, 0.3) | pieces 0
-fadecat | @Node3D@4795 (2) | low_blocker | (0.7, 1.5, 0.1) | pieces 0
-fadecat | @Node3D@4796 (2) | small_prop | (0.7, 1.5, 0.1) | pieces 0
-fadecat | @Node3D@4797 (2) | small_prop | (0.7, 1.5, 0.1) | pieces 0
-fadecat | @Node3D@4798 (2) | small_prop | (0.7, 1.5, 0.1) | pieces 0
-fadecat | @Node3D@4799 (2) | small_prop | (0.8, 1.5, 0.3) | pieces 0
-fadecat | @Node3D@4800 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
-fadecat | @Node3D@4801 (2) | small_prop | (0.8, 1.6, 0.2) | pieces 0
-fadecat | @Node3D@4802 (2) | small_prop | (0.8, 1.5, 0.2) | pieces 0
-fadecat | @Node3D@4803 (2) | small_prop | (0.8, 1.6, 0.2) | pieces 0
-fadecat | @Node3D@4804 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
-fadecat | @Node3D@4805 (2) | small_prop | (1.1, 1.9, 0.1) | pieces 0
-fadecat | @Node3D@4806 (2) | small_prop | (0.8, 1.5, 0.2) | pieces 0
-fadecat | @Node3D@4807 (2) | small_prop | (0.8, 1.6, 0.2) | pieces 0
-fadecat | HeapZone/@MeshInstance3D@4875 | tall_occluder | (1.2, 4.0, 1.2) | pieces 1
-fadecat | HeapZone/@MeshInstance3D@4878 | tall_occluder | (1.2, 5.0, 1.2) | pieces 1
-fadecat | HeapZone/@MeshInstance3D@4881 | tall_occluder | (1.2, 5.0, 1.2) | pieces 1
-fadecat | root (5) | tall_occluder | (2.4, 2.2, 1.8) | pieces 1
-fadecat | root (7) | tall_occluder | (2.1, 1.8, 1.9) | pieces 1
-fadecat | body (2) | low_blocker | (0.7, 1.1, 0.5) | pieces 0
-fadecat | @Node3D@4989 (24) | tall_occluder | (2.3, 2.5, 0.0) | pieces 1
-fadecat | HeapZone/@MeshInstance3D@5015 | tall_occluder | (1.2, 6.0, 1.2) | pieces 1
-fadecat | root (7) | low_blocker | (1.4, 1.2, 1.5) | pieces 0
-fadecat | root (5) | low_blocker | (1.0, 1.0, 1.1) | pieces 0
-fadecat | root (7) | low_blocker | (1.6, 1.3, 1.5) | pieces 0
-fadecat | root (6) | low_blocker | (1.4, 1.1, 1.4) | pieces 0
+fadecat | @Node3D@4787 (2) | small_prop | (0.8, 1.6, 0.2) | pieces 0
+fadecat | @Node3D@4788 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
+fadecat | @Node3D@4789 (2) | small_prop | (1.1, 1.9, 0.1) | pieces 0
+fadecat | @Node3D@4790 (2) | small_prop | (0.8, 1.5, 0.2) | pieces 0
+fadecat | @Node3D@4791 (2) | small_prop | (0.8, 1.6, 0.2) | pieces 0
+fadecat | HeapZone/@MeshInstance3D@4859 | tall_occluder | (1.2, 4.0, 1.2) | pieces 1
+fadecat | HeapZone/@MeshInstance3D@4862 | tall_occluder | (1.2, 5.0, 1.2) | pieces 1
+fadecat | HeapZone/@MeshInstance3D@4865 | tall_occluder | (1.2, 5.0, 1.2) | pieces 1
+fadecat | root (5) | small_prop | (2.3, 2.2, 1.8) | pieces 0
+fadecat | root (7) | small_prop | (2.1, 1.7, 1.9) | pieces 0
+fadecat | body (2) | small_prop | (0.6, 1.0, 0.5) | pieces 0
+fadecat | @Node3D@4973 (24) | tall_occluder | (2.3, 2.5, 0.0) | pieces 1
+fadecat | HeapZone/@MeshInstance3D@4999 | tall_occluder | (1.2, 6.0, 1.2) | pieces 1
+fadecat | root (7) | small_prop | (1.4, 1.1, 1.4) | pieces 0
+fadecat | root (7) | small_prop | (1.7, 1.4, 1.6) | pieces 0
+fadecat | root (6) | small_prop | (1.4, 1.1, 1.4) | pieces 0
 fadecat | RulerStatue (3) | tall_occluder | (1.7, 3.3, 0.0) | pieces 1
 fadecat | RulerBanner (8) | small_prop | (1.5, 5.0, 0.2) | pieces 0
-fadecat | @Node3D@5189 (8) | small_prop | (1.5, 5.0, 0.2) | pieces 0
+fadecat | @Node3D@5173 (8) | small_prop | (1.5, 5.0, 0.2) | pieces 0
 > fadescan scan_dump 0
-fadescan scan_dump: 47 things can fade { "tall_occluder": 47 }
+fadescan scan_dump: 45 things can fade { "tall_occluder": 45 }
 fadescan row | Landmark_DUMP-HERO-COMMONS-GREENHOUSE (3) | tall_occluder | (11.7, 6.9, 8.3) | 402 cells | cams [0, 3]
 fadescan row | Landmark_DUMP-HERO-WINDMILL (2) | tall_occluder | (7.2, 12.2, 6.8) | 282 cells | cams [0, 3]
 fadescan row | Shack_37_108 (2) | tall_occluder | (10.1, 5.1, 8.6) | 90 cells | cams [0, 3]
-fadescan row | @Node3D@4514 (3) | tall_occluder | (4.1, 2.3, 9.7) | 84 cells | cams [0, 3]
-fadescan row | @Node3D@4500 (4) | tall_occluder | (4.5, 2.3, 5.2) | 81 cells | cams [0, 3]
-fadescan row | @Node3D@4491 (3) | tall_occluder | (5.0, 1.9, 2.1) | 81 cells | cams [0, 3]
-fadescan row | @Node3D@4495 (4) | tall_occluder | (4.8, 1.9, 1.6) | 72 cells | cams [0, 3]
-fadescan row | @Node3D@4505 (3) | tall_occluder | (2.6, 2.3, 6.6) | 72 cells | cams [0, 3]
-fadescan row | @Node3D@4660 (12) | tall_occluder | (5.1, 2.6, 0.1) | 64 cells | cams [0, 3]
-fadescan row | @Node3D@4486 (4) | tall_occluder | (4.7, 1.9, 2.6) | 60 cells | cams [0, 3]
+fadescan row | @Node3D@4498 (3) | tall_occluder | (4.1, 2.3, 9.7) | 84 cells | cams [0, 3]
+fadescan row | @Node3D@4484 (4) | tall_occluder | (4.5, 2.3, 5.2) | 81 cells | cams [0, 3]
+fadescan row | @Node3D@4475 (3) | tall_occluder | (5.0, 1.9, 2.1) | 81 cells | cams [0, 3]
+fadescan row | @Node3D@4489 (3) | tall_occluder | (2.6, 2.3, 6.6) | 72 cells | cams [0, 3]
+fadescan row | @Node3D@4479 (4) | tall_occluder | (4.8, 1.9, 1.6) | 72 cells | cams [0, 3]
+fadescan row | @Node3D@4644 (12) | tall_occluder | (5.1, 2.6, 0.1) | 64 cells | cams [0, 3]
+fadescan row | @Node3D@4470 (4) | tall_occluder | (4.7, 1.9, 2.6) | 60 cells | cams [0, 3]
 fadescan row | SwapStall (2) | tall_occluder | (5.4, 3.6, 3.7) | 50 cells | cams [0, 3]
 fadescan row | ApplianceGrove (6) | tall_occluder | (8.0, 2.3, 8.1) | 44 cells | cams [0, 3]
-fadescan row | @Node3D@4509 (4) | tall_occluder | (3.6, 2.3, 7.7) | 36 cells | cams [0, 3]
-fadescan row | @Node3D@4557 (16) | tall_occluder | (4.2, 2.9, 3.2) | 28 cells | cams [0, 3]
+fadescan row | @Node3D@4493 (4) | tall_occluder | (3.6, 2.3, 7.7) | 36 cells | cams [0, 3]
 fadescan row | RootGate (2) | tall_occluder | (16.0, 8.900001, 8.5) | 28 cells | cams [0, 3]
-fadescan row | @Node3D@4645 (16) | tall_occluder | (3.2, 2.9, 4.2) | 26 cells | cams [0, 3]
 fadescan row | Shack_74_13 (2) | tall_occluder | (7.7, 4.6, 5.5) | 24 cells | cams [0, 3]
-fadescan row | @Node3D@4634 (18) | tall_occluder | (3.3, 1.7, 4.2) | 21 cells | cams [0, 3]
-fadescan row | @Node3D@4621/debris-door | tall_occluder | (3.6, 3.8, 1.3) | 17 cells | cams [0, 3]
-fadescan row | root (5) | tall_occluder | (2.3, 2.0, 2.1) | 16 cells | cams [0, 3]
+fadescan row | @Node3D@4618 (18) | tall_occluder | (3.3, 1.7, 4.2) | 21 cells | cams [0, 3]
+fadescan row | @Node3D@4605/debris-door | tall_occluder | (3.6, 3.8, 1.3) | 17 cells | cams [0, 3]
 fadescan row | van (5) | tall_occluder | (4.5, 2.3, 5.9) | 16 cells | cams [0, 3]
-fadescan row | @Node3D@4532/stone_tallA | tall_occluder | (2.8, 2.6, 3.1) | 14 cells | cams [0, 3]
-fadescan row | HeapZone/@MeshInstance3D@5015 | tall_occluder | (1.2, 6.0, 1.2) | 13 cells | cams [0, 3]
-fadescan row | root (7) | tall_occluder | (2.2, 1.8, 1.9) | 13 cells | cams [0, 3]
+fadescan row | @Node3D@4541 (16) | tall_occluder | (4.2, 2.9, 3.2) | 14 cells | cams [0, 3]
+fadescan row | @Node3D@4516/stone_tallA | tall_occluder | (2.8, 2.6, 3.1) | 14 cells | cams [0, 3]
+fadescan row | HeapZone/@MeshInstance3D@4999 | tall_occluder | (1.2, 6.0, 1.2) | 13 cells | cams [0, 3]
+fadescan row | @Node3D@4629 (16) | tall_occluder | (3.2, 2.9, 4.2) | 13 cells | cams [0, 3]
 fadescan row | debris-door2/debris-door | tall_occluder | (3.7, 1.9, 3.8) | 13 cells | cams [0, 3]
-fadescan row | @Node3D@4771/debris-door | tall_occluder | (4.3, 3.1, 3.9) | 12 cells | cams [0, 3]
-fadescan row | @Node3D@4530/stone_tallA | tall_occluder | (2.8, 2.6, 3.1) | 12 cells | cams [0, 3]
+fadescan row | @Node3D@4514/stone_tallA | tall_occluder | (2.8, 2.6, 3.1) | 12 cells | cams [0, 3]
+fadescan row | @Node3D@4755/debris-door | tall_occluder | (4.3, 3.1, 3.9) | 12 cells | cams [0, 3]
 fadescan row | stone_tallA2/stone_tallA | tall_occluder | (2.6, 2.6, 1.8) | 11 cells | cams [0, 3]
-fadescan row | HeapZone/@MeshInstance3D@4875 | tall_occluder | (1.2, 4.0, 1.2) | 11 cells | cams [0, 3]
-fadescan row | @Node3D@4622/debris-plate-a | tall_occluder | (4.2, 4.2, 1.3) | 10 cells | cams [0, 3]
-fadescan row | @Node3D@4558/Body | tall_occluder | (1.2, 4.1, 0.5) | 9 cells | cams [0, 3]
+fadescan row | HeapZone/@MeshInstance3D@4859 | tall_occluder | (1.2, 4.0, 1.2) | 11 cells | cams [0, 3]
+fadescan row | @Node3D@4606/debris-plate-a | tall_occluder | (4.2, 4.2, 1.3) | 10 cells | cams [0, 3]
+fadescan row | @Node3D@4542/Body | tall_occluder | (1.2, 4.1, 0.5) | 9 cells | cams [0, 3]
 fadescan row | debris-plate-b2/debris-plate-b | tall_occluder | (3.1, 4.1, 3.8) | 8 cells | cams [0, 3]
-fadescan row | @Node3D@4767/debris-tire | tall_occluder | (2.5, 2.9, 2.8) | 7 cells | cams [0, 3]
-fadescan row | @Node3D@4769/debris-plate-b | tall_occluder | (4.4, 2.8, 4.6) | 7 cells | cams [0, 3]
+fadescan row | @Node3D@4751/debris-tire | tall_occluder | (2.5, 2.9, 2.8) | 7 cells | cams [0, 3]
+fadescan row | @Node3D@4753/debris-plate-b | tall_occluder | (4.4, 2.8, 4.6) | 7 cells | cams [0, 3]
 fadescan row | RulerStatue (3) | tall_occluder | (1.7, 3.3, 0.0) | 7 cells | cams [0, 3]
-fadescan row | HeapZone/@MeshInstance3D@4881 | tall_occluder | (1.2, 5.0, 1.2) | 6 cells | cams [0, 3]
-fadescan row | @Node3D@4533/rock_tallB | tall_occluder | (2.7, 2.3, 2.7) | 5 cells | cams [0, 3]
+fadescan row | HeapZone/@MeshInstance3D@4865 | tall_occluder | (1.2, 5.0, 1.2) | 6 cells | cams [0, 3]
+fadescan row | @Node3D@4517/rock_tallB | tall_occluder | (2.7, 2.3, 2.7) | 5 cells | cams [0, 3]
 fadescan row | rock_tallB2/rock_tallB | tall_occluder | (2.7, 2.3, 2.7) | 5 cells | cams [0, 3]
 fadescan row | debris-tire2/debris-tire | tall_occluder | (2.8, 2.6, 2.2) | 4 cells | cams [0, 3]
-fadescan row | @Node3D@4768/debris-door | tall_occluder | (1.0, 3.6, 3.8) | 4 cells | cams [0, 3]
-fadescan row | HeapZone/@MeshInstance3D@4878 | tall_occluder | (1.2, 5.0, 1.2) | 4 cells | cams [0, 3]
-fadescan row | @Node3D@4772/debris-plate-b | tall_occluder | (2.3, 3.6, 3.6) | 3 cells | cams [0, 3]
-fadescan row | @Node3D@4531/rock_tallB | tall_occluder | (2.0, 2.3, 2.0) | 3 cells | cams [0, 3]
-fadescan row | @Node3D@4989 (24) | tall_occluder | (2.3, 2.5, 0.0) | 3 cells | cams [0, 3]
-fadescan row | @Node3D@4623/debris-tire | tall_occluder | (3.0, 2.0, 3.0) | 3 cells | cams [0, 3]
-fadescan row | @Node3D@4770/debris-tire | tall_occluder | (2.5, 3.3, 3.2) | 2 cells | cams [0, 3]
-fadescan row | @Node3D@4620/debris-tire | tall_occluder | (2.4, 2.6, 1.8) | 1 cells | cams [3]
+fadescan row | @Node3D@4752/debris-door | tall_occluder | (1.0, 3.6, 3.8) | 4 cells | cams [0, 3]
+fadescan row | HeapZone/@MeshInstance3D@4862 | tall_occluder | (1.2, 5.0, 1.2) | 4 cells | cams [0, 3]
+fadescan row | @Node3D@4756/debris-plate-b | tall_occluder | (2.3, 3.6, 3.6) | 3 cells | cams [0, 3]
+fadescan row | @Node3D@4973 (24) | tall_occluder | (2.3, 2.5, 0.0) | 3 cells | cams [0, 3]
+fadescan row | @Node3D@4515/rock_tallB | tall_occluder | (2.0, 2.3, 2.0) | 3 cells | cams [0, 3]
+fadescan row | @Node3D@4607/debris-tire | tall_occluder | (3.0, 2.0, 3.0) | 3 cells | cams [0, 3]
+fadescan row | @Node3D@4754/debris-tire | tall_occluder | (2.5, 3.3, 3.2) | 2 cells | cams [0, 3]
+fadescan row | @Node3D@4604/debris-tire | tall_occluder | (2.4, 2.6, 1.8) | 1 cells | cams [3]
 > fadecat
 fadecat | Counter/Body | low_blocker | (7.2, 1.1, 0.9) | pieces 0
-fadecat | @Node3D@5563/SignIcon | sign | (1.1, 1.1, 0.0) | pieces 0
+fadecat | @Node3D@5547/SignIcon | sign | (1.1, 1.1, 0.0) | pieces 0
 fadecat | WaterCooler/Body | low_blocker | (0.5, 1.2, 0.5) | pieces 0
 fadecat | Television/Body | small_prop | (0.5, 1.6, 0.7) | pieces 0
 fadecat | Counter/Body | low_blocker | (7.2, 1.1, 0.9) | pieces 0
@@ -403,27 +396,27 @@ fadecat | StreetRow_0/Body | tall_occluder | (7.6, 23.4, 20.3) | pieces 1
 fadecat | StreetRow_1/Body | tall_occluder | (8.6, 21.2, 23.3) | pieces 1
 fadecat | StreetRow_4/Body | tall_occluder | (31.3, 24.6, 8.7) | pieces 1
 fadecat | StreetRow_5/Body | tall_occluder | (34.3, 21.8, 7.5) | pieces 1
-fadecat | DnaZone/@MeshInstance3D@5635 | tall_occluder | (1.2, 4.0, 1.2) | pieces 1
-fadecat | DnaZone/@MeshInstance3D@5642 | tall_occluder | (1.2, 5.0, 1.2) | pieces 1
-fadecat | DnaZone/@MeshInstance3D@5645 | tall_occluder | (1.2, 5.0, 1.2) | pieces 1
-fadecat | @Node3D@5664 (24) | tall_occluder | (2.3, 2.5, 0.0) | pieces 1
-fadecat | DnaZone/@MeshInstance3D@5690 | tall_occluder | (1.2, 6.0, 1.2) | pieces 1
+fadecat | DnaZone/@MeshInstance3D@5619 | tall_occluder | (1.2, 4.0, 1.2) | pieces 1
+fadecat | DnaZone/@MeshInstance3D@5626 | tall_occluder | (1.2, 5.0, 1.2) | pieces 1
+fadecat | DnaZone/@MeshInstance3D@5629 | tall_occluder | (1.2, 5.0, 1.2) | pieces 1
+fadecat | @Node3D@5648 (24) | tall_occluder | (2.3, 2.5, 0.0) | pieces 1
+fadecat | DnaZone/@MeshInstance3D@5674 | tall_occluder | (1.2, 6.0, 1.2) | pieces 1
 fadecat | RulerStatue (3) | tall_occluder | (1.2, 3.3, 0.0) | pieces 1
 fadecat | RulerBanner (8) | small_prop | (1.5, 5.0, 0.2) | pieces 0
-fadecat | @Node3D@5798 (8) | small_prop | (1.5, 5.0, 0.2) | pieces 0
+fadecat | @Node3D@5782 (8) | small_prop | (1.5, 5.0, 0.2) | pieces 0
 > fadescan scan_dna 0
 fadescan scan_dna: 6 things can fade { "tall_occluder": 6 }
 fadescan row | EntranceGate/Body | tall_occluder | (7.2, 5.9, 3.2) | 55 cells | cams [0, 3]
-fadescan row | DnaZone/@MeshInstance3D@5642 | tall_occluder | (1.2, 5.0, 1.2) | 11 cells | cams [0, 3]
-fadescan row | DnaZone/@MeshInstance3D@5690 | tall_occluder | (1.2, 6.0, 1.2) | 11 cells | cams [0, 3]
+fadescan row | DnaZone/@MeshInstance3D@5626 | tall_occluder | (1.2, 5.0, 1.2) | 11 cells | cams [0, 3]
+fadescan row | DnaZone/@MeshInstance3D@5674 | tall_occluder | (1.2, 6.0, 1.2) | 11 cells | cams [0, 3]
 fadescan row | RulerStatue (3) | tall_occluder | (1.2, 3.3, 0.0) | 7 cells | cams [0, 3]
 fadescan row | StampShrine/Body | tall_occluder | (2.2, 3.0, 2.2) | 5 cells | cams [0, 3]
-fadescan row | @Node3D@5664 (24) | tall_occluder | (2.3, 2.5, 0.0) | 3 cells | cams [0, 3]
+fadescan row | @Node3D@5648 (24) | tall_occluder | (2.3, 2.5, 0.0) | 3 cells | cams [0, 3]
 > fadecat
-fadecat | @Node3D@6039/Body | tall_occluder | (48.0, 9.0, 4.0) | pieces 1
-fadecat | @Node3D@6040/Body | tall_occluder | (48.0, 9.0, 4.0) | pieces 1
-fadecat | @Node3D@6042/Body | tall_occluder | (6.1, 21.0, 6.1) | pieces 1
-fadecat | @Node3D@6043/Body | tall_occluder | (6.1, 21.0, 6.1) | pieces 1
+fadecat | @Node3D@6023/Body | tall_occluder | (48.0, 9.0, 4.0) | pieces 1
+fadecat | @Node3D@6024/Body | tall_occluder | (48.0, 9.0, 4.0) | pieces 1
+fadecat | @Node3D@6026/Body | tall_occluder | (6.1, 21.0, 6.1) | pieces 1
+fadecat | @Node3D@6027/Body | tall_occluder | (6.1, 21.0, 6.1) | pieces 1
 fadecat | DistrictHouse_refusemancer (2) | tall_occluder | (8.2, 13.9, 5.4) | pieces 2
 fadecat | DistrictHouse_refusemancer (2) | tall_occluder | (4.5, 11.2, 5.4) | pieces 2
 fadecat | DistrictHouse_refusemancer (2) | tall_occluder | (7.1, 13.9, 5.4) | pieces 2
@@ -442,11 +435,11 @@ fadecat | Townhouse_8 (2) | tall_occluder | (4.2, 13.9, 4.9) | pieces 2
 fadecat | Townhouse_9 (2) | tall_occluder | (4.2, 13.6, 4.9) | pieces 2
 fadecat | Townhouse_10 (2) | tall_occluder | (4.6, 14.0, 5.1) | pieces 2
 fadecat | Townhouse_11 (2) | tall_occluder | (4.2, 13.9, 4.9) | pieces 2
-fadecat | @Node3D@6061/Body | tall_occluder | (47.2, 12.2, 4.3) | pieces 1
-fadecat | @Node3D@6063/Body | tall_occluder | (46.1, 12.2, 4.3) | pieces 1
-fadecat | @Node3D@6068/Body | tall_occluder | (1.8, 9.0, 72.0) | pieces 1
+fadecat | @Node3D@6045/Body | tall_occluder | (47.2, 12.2, 4.3) | pieces 1
+fadecat | @Node3D@6047/Body | tall_occluder | (46.1, 12.2, 4.3) | pieces 1
+fadecat | @Node3D@6052/Body | tall_occluder | (1.8, 9.0, 72.0) | pieces 1
 fadecat | CornerTower/Body | tall_occluder | (4.7, 16.5, 4.7) | pieces 1
-fadecat | @Node3D@6069/Body | tall_occluder | (4.7, 16.5, 4.7) | pieces 1
+fadecat | @Node3D@6053/Body | tall_occluder | (4.7, 16.5, 4.7) | pieces 1
 fadecat | Watchtower (5) | tall_occluder | (10.3, 14.9, 7.4) | pieces 1
 fadecat | GateArch/Body | tall_occluder | (10.4, 14.8, 4.7) | pieces 1
 fadecat | booth_(71_0, 0_0, 63_0)/Body | tall_occluder | (1.7, 3.5, 1.9) | pieces 1
@@ -539,39 +532,39 @@ fadecat | shaft_hatch_(19_0, 0_0, 153_0) (4) | low_blocker | (0.1, 1.0, 0.1) | p
 fadecat | shaft_hatch_(24_0, 0_0, 153_0) (4) | low_blocker | (0.1, 1.0, 0.1) | pieces 0
 fadecat | shaft_hatch_(29_0, 0_0, 153_0) (4) | low_blocker | (0.1, 1.0, 0.1) | pieces 0
 fadecat | shaft_hatch_(34_0, 0_0, 153_0) (4) | low_blocker | (0.1, 1.0, 0.1) | pieces 0
-fadecat | @Node3D@6260 (2) | small_prop | (1.0, 1.9, 0.1) | pieces 0
-fadecat | @Node3D@6277 (2) | tall_occluder | (1.1, 2.6, 0.1) | pieces 1
-fadecat | @Node3D@6278 (2) | tall_occluder | (1.1, 2.6, 0.1) | pieces 1
-fadecat | @Node3D@6279 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
+fadecat | @Node3D@6244 (2) | small_prop | (1.0, 1.9, 0.1) | pieces 0
+fadecat | @Node3D@6261 (2) | tall_occluder | (1.1, 2.6, 0.1) | pieces 1
+fadecat | @Node3D@6262 (2) | tall_occluder | (1.1, 2.6, 0.1) | pieces 1
+fadecat | @Node3D@6263 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
+fadecat | @Node3D@6264 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
+fadecat | @Node3D@6265 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
+fadecat | @Node3D@6266 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
+fadecat | @Node3D@6267 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
+fadecat | @Node3D@6268 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
+fadecat | @Node3D@6269 (2) | low_blocker | (0.6, 1.5, 0.1) | pieces 0
+fadecat | @Node3D@6270 (3) | small_prop | (1.0, 2.0, 0.1) | pieces 0
+fadecat | @Node3D@6272 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
+fadecat | @Node3D@6273 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
+fadecat | @Node3D@6274 (2) | low_blocker | (0.6, 1.5, 0.1) | pieces 0
+fadecat | @Node3D@6276 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
+fadecat | @Node3D@6277 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
+fadecat | @Node3D@6278 (2) | low_blocker | (0.6, 1.5, 0.1) | pieces 0
+fadecat | @Node3D@6279 (2) | small_prop | (0.8, 1.7, 0.1) | pieces 0
 fadecat | @Node3D@6280 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
 fadecat | @Node3D@6281 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
-fadecat | @Node3D@6282 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
-fadecat | @Node3D@6283 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
+fadecat | @Node3D@6282 (2) | low_blocker | (0.6, 1.5, 0.1) | pieces 0
+fadecat | @Node3D@6283 (2) | small_prop | (1.0, 2.0, 0.1) | pieces 0
 fadecat | @Node3D@6284 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
-fadecat | @Node3D@6285 (2) | low_blocker | (0.6, 1.5, 0.1) | pieces 0
-fadecat | @Node3D@6286 (3) | small_prop | (1.0, 2.0, 0.1) | pieces 0
+fadecat | @Node3D@6285 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
+fadecat | @Node3D@6286 (2) | low_blocker | (0.6, 1.5, 0.1) | pieces 0
 fadecat | @Node3D@6288 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
-fadecat | @Node3D@6289 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
-fadecat | @Node3D@6290 (2) | low_blocker | (0.6, 1.5, 0.1) | pieces 0
-fadecat | @Node3D@6292 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
-fadecat | @Node3D@6293 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
-fadecat | @Node3D@6294 (2) | low_blocker | (0.6, 1.5, 0.1) | pieces 0
-fadecat | @Node3D@6295 (2) | small_prop | (0.8, 1.7, 0.1) | pieces 0
-fadecat | @Node3D@6296 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
-fadecat | @Node3D@6297 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
-fadecat | @Node3D@6298 (2) | low_blocker | (0.6, 1.5, 0.1) | pieces 0
-fadecat | @Node3D@6299 (2) | small_prop | (1.0, 2.0, 0.1) | pieces 0
-fadecat | @Node3D@6300 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
-fadecat | @Node3D@6301 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
-fadecat | @Node3D@6302 (2) | low_blocker | (0.6, 1.5, 0.1) | pieces 0
-fadecat | @Node3D@6304 (2) | small_prop | (0.7, 1.6, 0.1) | pieces 0
-fadecat | @Node3D@6305 (2) | tall_occluder | (1.0, 2.5, 0.1) | pieces 1
-fadecat | @Node3D@6355 (2) | tall_occluder | (1.1, 2.6, 0.1) | pieces 1
-fadecat | @Node3D@6356 (3) | small_prop | (0.8, 1.6, 0.1) | pieces 0
+fadecat | @Node3D@6289 (2) | tall_occluder | (1.0, 2.5, 0.1) | pieces 1
+fadecat | @Node3D@6339 (2) | tall_occluder | (1.1, 2.6, 0.1) | pieces 1
+fadecat | @Node3D@6340 (3) | small_prop | (0.8, 1.6, 0.1) | pieces 0
 fadecat | Rift_out_a (5) | tall_occluder | (8.7, 1.9, 9.2) | pieces 3
 fadecat | Orbit/Shards | tall_occluder | (4.5, 3.9, 4.5) | pieces 1
 fadecat | Rift_out_b (5) | tall_occluder | (8.8, 1.6, 9.0) | pieces 3
-fadecat | Orbit/Shards | tall_occluder | (3.2, 3.0, 3.9) | pieces 1
+fadecat | Orbit/Shards | tall_occluder | (3.3, 3.0, 3.9) | pieces 1
 fadecat | Rift_reek (5) | tall_occluder | (8.6, 1.7, 8.8) | pieces 3
 fadecat | Orbit/Shards | tall_occluder | (4.2, 3.6, 4.3) | pieces 1
 fadecat | Rift_grave (5) | low_blocker | (7.6, 1.3, 7.3) | pieces 0
@@ -581,40 +574,40 @@ fadecat | Orbit/Shards | tall_occluder | (6.4, 5.5, 6.9) | pieces 1
 fadecat | Rift_hungry (5) | tall_occluder | (8.7, 1.7, 8.7) | pieces 3
 fadecat | Orbit/Shards | tall_occluder | (3.6, 3.3, 3.7) | pieces 1
 fadecat | Rift_approach_w (5) | tall_occluder | (12.2, 2.0, 11.4) | pieces 3
-fadecat | Orbit/Shards | tall_occluder | (4.6, 3.7, 5.1) | pieces 1
+fadecat | Orbit/Shards | tall_occluder | (4.7, 3.7, 5.1) | pieces 1
 fadecat | Rift_approach_e (5) | tall_occluder | (7.5, 1.8, 8.0) | pieces 3
 fadecat | Orbit/Shards | tall_occluder | (4.2, 2.9, 4.2) | pieces 1
 fadecat | Rift_ward (5) | tall_occluder | (8.6, 1.7, 8.400001) | pieces 3
 fadecat | Orbit/Shards | tall_occluder | (4.7, 3.4, 4.7) | pieces 1
-fadecat | CapitalZone/@MeshInstance3D@6472 | tall_occluder | (1.2, 4.0, 1.2) | pieces 1
-fadecat | CapitalZone/@MeshInstance3D@6477 | tall_occluder | (1.2, 5.0, 1.2) | pieces 1
-fadecat | CapitalZone/@MeshInstance3D@6606 | tall_occluder | (1.2, 5.0, 1.2) | pieces 1
-fadecat | @Node3D@6609 (24) | tall_occluder | (2.3, 2.5, 0.0) | pieces 1
-fadecat | @Node3D@6639 (3) | small_prop | (1.6, 1.6, 1.6) | pieces 0
-fadecat | @Node3D@6651 (3) | small_prop | (1.6, 1.6, 1.6) | pieces 0
-fadecat | @Node3D@6675 (3) | small_prop | (1.6, 1.6, 1.6) | pieces 0
-fadecat | @Node3D@6687 (3) | small_prop | (1.6, 1.6, 1.6) | pieces 0
-fadecat | @Node3D@6711 (3) | small_prop | (1.6, 1.6, 1.6) | pieces 0
+fadecat | CapitalZone/@MeshInstance3D@6456 | tall_occluder | (1.2, 4.0, 1.2) | pieces 1
+fadecat | CapitalZone/@MeshInstance3D@6461 | tall_occluder | (1.2, 5.0, 1.2) | pieces 1
+fadecat | CapitalZone/@MeshInstance3D@6590 | tall_occluder | (1.2, 5.0, 1.2) | pieces 1
+fadecat | @Node3D@6593 (24) | tall_occluder | (2.3, 2.5, 0.0) | pieces 1
+fadecat | @Node3D@6623 (3) | small_prop | (1.6, 1.6, 1.6) | pieces 0
+fadecat | @Node3D@6635 (3) | small_prop | (1.6, 1.6, 1.6) | pieces 0
+fadecat | @Node3D@6659 (3) | small_prop | (1.6, 1.6, 1.6) | pieces 0
+fadecat | @Node3D@6671 (3) | small_prop | (1.6, 1.6, 1.6) | pieces 0
+fadecat | @Node3D@6695 (3) | small_prop | (1.6, 1.6, 1.6) | pieces 0
+fadecat | @Node3D@6699 (3) | small_prop | (1.6, 1.6, 1.6) | pieces 0
 fadecat | @Node3D@6715 (3) | small_prop | (1.6, 1.6, 1.6) | pieces 0
 fadecat | @Node3D@6731 (3) | small_prop | (1.6, 1.6, 1.6) | pieces 0
-fadecat | @Node3D@6747 (3) | small_prop | (1.6, 1.6, 1.6) | pieces 0
-fadecat | @Node3D@6987/Body | tall_occluder | (2.6, 1.8, 4.5) | pieces 1
-fadecat | @Node3D@6988/Body | tall_occluder | (3.8, 2.4, 2.5) | pieces 1
-fadecat | @Node3D@6992/Body | tall_occluder | (5.0, 2.1, 2.9) | pieces 1
-fadecat | @Node3D@6997/Body | tall_occluder | (2.7, 2.7, 5.2) | pieces 1
-fadecat | @Node3D@7004/Body | tall_occluder | (4.6, 1.6, 2.5) | pieces 1
-fadecat | @Node3D@7008/Body | tall_occluder | (4.4, 2.5, 2.4) | pieces 1
-fadecat | @Node3D@7013/Body | tall_occluder | (4.4, 1.6, 2.5) | pieces 1
-fadecat | @Node3D@7018/Body | tall_occluder | (2.2, 2.2, 4.3) | pieces 1
-fadecat | @Node3D@7023/Body | tall_occluder | (3.5, 1.8, 2.4) | pieces 1
-fadecat | @Node3D@7028/Body | tall_occluder | (3.6, 1.8, 2.7) | pieces 1
-fadecat | @Node3D@7033/Body | tall_occluder | (5.4, 1.5, 2.8) | pieces 1
+fadecat | @Node3D@6971/Body | tall_occluder | (2.6, 1.8, 4.5) | pieces 1
+fadecat | @Node3D@6972/Body | tall_occluder | (3.8, 2.4, 2.5) | pieces 1
+fadecat | @Node3D@6976/Body | tall_occluder | (5.0, 2.1, 2.9) | pieces 1
+fadecat | @Node3D@6981/Body | tall_occluder | (2.7, 2.7, 5.2) | pieces 1
+fadecat | @Node3D@6988/Body | tall_occluder | (4.6, 1.6, 2.5) | pieces 1
+fadecat | @Node3D@6992/Body | tall_occluder | (4.4, 2.5, 2.4) | pieces 1
+fadecat | @Node3D@6997/Body | tall_occluder | (4.4, 1.6, 2.5) | pieces 1
+fadecat | @Node3D@7002/Body | tall_occluder | (2.2, 2.2, 4.3) | pieces 1
+fadecat | @Node3D@7007/Body | tall_occluder | (3.5, 1.8, 2.4) | pieces 1
+fadecat | @Node3D@7012/Body | tall_occluder | (3.6, 1.8, 2.7) | pieces 1
+fadecat | @Node3D@7017/Body | tall_occluder | (5.4, 1.5, 2.8) | pieces 1
 > fadescan scan_capital 0
 fadescan scan_capital: 76 things can fade { "tall_occluder": 76 }
 fadescan row | DistrictHouse_refusemancer (2) | tall_occluder | (8.1, 12.9, 4.3) | 418 cells | cams [0, 3]
-fadescan row | @Node3D@6039/Body | tall_occluder | (48.0, 9.0, 4.0) | 379 cells | cams [0, 3]
-fadescan row | @Node3D@6040/Body | tall_occluder | (48.0, 9.0, 4.0) | 352 cells | cams [0, 3]
-fadescan row | Orbit/Shards | tall_occluder | (4.2, 3.6, 4.2) | 232 cells | cams [0, 3]
+fadescan row | @Node3D@6023/Body | tall_occluder | (48.0, 9.0, 4.0) | 379 cells | cams [0, 3]
+fadescan row | @Node3D@6024/Body | tall_occluder | (48.0, 9.0, 4.0) | 352 cells | cams [0, 3]
+fadescan row | Orbit/Shards | tall_occluder | (4.2, 3.6, 4.1) | 232 cells | cams [0, 3]
 fadescan row | TramShed/Body | tall_occluder | (11.4, 8.900001, 5.5) | 219 cells | cams [0, 3]
 fadescan row | Rift_approach_w (5) | tall_occluder | (12.2, 2.0, 11.4) | 174 cells | cams [0, 3]
 fadescan row | Rift_transit (5) | tall_occluder | (10.0, 2.6, 9.900001) | 171 cells | cams [0, 3]
@@ -628,17 +621,17 @@ fadescan row | Rift_reek (5) | tall_occluder | (8.6, 1.7, 8.8) | 108 cells | cam
 fadescan row | GateArch/Body | tall_occluder | (10.4, 14.8, 4.7) | 101 cells | cams [0, 3]
 fadescan row | Ward_south_w/Body | tall_occluder | (12.0, 11.1, 3.0) | 88 cells | cams [0, 3]
 fadescan row | Ward_south_e/Body | tall_occluder | (12.0, 11.1, 3.0) | 84 cells | cams [0, 3]
-fadescan row | @Node3D@6043/Body | tall_occluder | (6.1, 21.0, 6.1) | 76 cells | cams [0, 3]
+fadescan row | @Node3D@6027/Body | tall_occluder | (6.1, 21.0, 6.1) | 76 cells | cams [0, 3]
 fadescan row | Townhouse_10 (2) | tall_occluder | (4.4, 12.8, 5.0) | 64 cells | cams [0, 3]
 fadescan row | Townhouse_9 (2) | tall_occluder | (4.1, 12.5, 4.8) | 56 cells | cams [0, 3]
 fadescan row | Townhouse_6 (2) | tall_occluder | (4.4, 12.8, 5.0) | 56 cells | cams [0, 3]
 fadescan row | Ward_north/Body | tall_occluder | (28.2, 18.2, 6.3) | 54 cells | cams [0, 3]
-fadescan row | @Node3D@6042/Body | tall_occluder | (6.1, 21.0, 6.1) | 50 cells | cams [0, 3]
-fadescan row | @Node3D@6063/Body | tall_occluder | (46.1, 12.2, 4.3) | 44 cells | cams [0, 3]
+fadescan row | @Node3D@6026/Body | tall_occluder | (6.1, 21.0, 6.1) | 50 cells | cams [0, 3]
+fadescan row | @Node3D@6047/Body | tall_occluder | (46.1, 12.2, 4.3) | 44 cells | cams [0, 3]
 fadescan row | Townhouse_8 (2) | tall_occluder | (4.1, 12.9, 4.8) | 44 cells | cams [0, 3]
-fadescan row | Spin/Wheel | tall_occluder | (4.0, 4.0, 0.4) | 44 cells | cams [0, 3]
+fadescan row | Spin/Wheel | tall_occluder | (4.1, 4.1, 0.4) | 44 cells | cams [0, 3]
 fadescan row | Townhouse_11 (2) | tall_occluder | (4.1, 12.9, 4.8) | 42 cells | cams [0, 3]
-fadescan row | @Node3D@6061/Body | tall_occluder | (47.2, 12.2, 4.3) | 38 cells | cams [0, 3]
+fadescan row | @Node3D@6045/Body | tall_occluder | (47.2, 12.2, 4.3) | 38 cells | cams [0, 3]
 fadescan row | Townhouse_5 (2) | tall_occluder | (4.1, 12.5, 4.8) | 32 cells | cams [0, 3]
 fadescan row | CornerTower/Body | tall_occluder | (4.7, 16.5, 4.7) | 29 cells | cams [0, 3]
 fadescan row | Townhouse_7 (2) | tall_occluder | (4.1, 12.9, 4.8) | 28 cells | cams [0, 3]
@@ -647,43 +640,43 @@ fadescan row | energy_wheel_(88_0, 0_0, 67_0) (3) | tall_occluder | (3.4, 2.0, 1
 fadescan row | rift_crystals_(21_0, 0_0, 99_0)/Body | tall_occluder | (4.3, 4.2, 4.2) | 24 cells | cams [0, 3]
 fadescan row | energy_wheel_(112_0, 0_0, 67_0) (3) | tall_occluder | (3.4, 2.0, 1.2) | 24 cells | cams [0, 3]
 fadescan row | rift_crystals_(40_0, 0_0, 89_5)/Body | tall_occluder | (4.3, 4.2, 4.2) | 19 cells | cams [0, 3]
-fadescan row | @Node3D@6997/Body | tall_occluder | (2.7, 2.7, 5.2) | 18 cells | cams [0, 3]
+fadescan row | @Node3D@6981/Body | tall_occluder | (2.7, 2.7, 5.2) | 18 cells | cams [0, 3]
 fadescan row | permit_office_(8_0, 0_0, 23_1) (2) | tall_occluder | (3.3, 3.5, 2.8) | 18 cells | cams [0, 3]
 fadescan row | parlor_(32_0, 0_0, 25_0) (2) | tall_occluder | (3.0, 3.6, 3.6) | 18 cells | cams [0, 3]
 fadescan row | energy_wheel_(100_0, 0_0, 67_0) (3) | tall_occluder | (3.4, 2.0, 1.2) | 16 cells | cams [0, 3]
 fadescan row | pylon_(84_0, 0_0, 66_0)/Body | tall_occluder | (2.4, 5.5, 0.2) | 15 cells | cams [0, 3]
-fadescan row | @Node3D@6992/Body | tall_occluder | (5.0, 2.1, 2.9) | 14 cells | cams [0, 3]
+fadescan row | @Node3D@6976/Body | tall_occluder | (5.0, 2.1, 2.9) | 14 cells | cams [0, 3]
 fadescan row | pylon_(108_4, 0_0, 66_0)/Body | tall_occluder | (2.4, 5.5, 0.2) | 12 cells | cams [0, 3]
 fadescan row | toppled_statue_(5_0, 0_0, 93_0)/Body | tall_occluder | (2.9, 2.2, 4.7) | 12 cells | cams [0, 3]
 fadescan row | booth_(15_5, 0_0, 95_0)/Body | tall_occluder | (2.3, 3.2, 2.2) | 12 cells | cams [0, 3]
 fadescan row | junk_pile_(32_5, 0_0, 48_5)/Body | tall_occluder | (3.8, 1.8, 3.5) | 12 cells | cams [0, 3]
-fadescan row | CapitalZone/@MeshInstance3D@6472 | tall_occluder | (1.2, 4.0, 1.2) | 11 cells | cams [0, 3]
+fadescan row | CapitalZone/@MeshInstance3D@6456 | tall_occluder | (1.2, 4.0, 1.2) | 11 cells | cams [0, 3]
 fadescan row | window_booth_(103_0, 0_0, 12_2)/Body | tall_occluder | (1.9, 3.5, 1.7) | 10 cells | cams [0, 3]
-fadescan row | @Node3D@7008/Body | tall_occluder | (4.4, 2.5, 2.4) | 10 cells | cams [0, 3]
+fadescan row | @Node3D@6992/Body | tall_occluder | (4.4, 2.5, 2.4) | 10 cells | cams [0, 3]
 fadescan row | portrait_(54_6, 0_0, 21_5) (4) | tall_occluder | (0.0, 3.3, 1.8) | 10 cells | cams [0, 3]
-fadescan row | @Node3D@6988/Body | tall_occluder | (3.8, 2.4, 2.5) | 9 cells | cams [0, 3]
+fadescan row | @Node3D@6972/Body | tall_occluder | (3.8, 2.4, 2.5) | 9 cells | cams [0, 3]
 fadescan row | stall_shack_(49_6, 0_0, 16_4) (2) | tall_occluder | (2.1, 3.0, 2.9) | 8 cells | cams [0, 3]
 fadescan row | booth_(71_0, 0_0, 63_0)/Body | tall_occluder | (1.7, 3.5, 1.9) | 8 cells | cams [0, 3]
 fadescan row | booth_(97_0, 0_0, 112_5)/Body | tall_occluder | (2.2, 3.2, 2.3) | 8 cells | cams [0, 3]
-fadescan row | @Node3D@7018/Body | tall_occluder | (2.2, 2.2, 4.3) | 8 cells | cams [0, 3]
+fadescan row | @Node3D@7002/Body | tall_occluder | (2.2, 2.2, 4.3) | 8 cells | cams [0, 3]
 fadescan row | notary_booth_(3_8, 0_0, 13_0)/Body | tall_occluder | (1.7, 3.5, 1.9) | 8 cells | cams [0, 3]
 fadescan row | portrait_(54_6, 0_0, 35_5) (4) | tall_occluder | (0.2, 3.3, 1.8) | 7 cells | cams [0, 3]
 fadescan row | stall_shack_(30_5, 0_0, 44_5) (2) | tall_occluder | (2.1, 3.0, 2.9) | 7 cells | cams [0, 3]
-fadescan row | @Node3D@6069/Body | tall_occluder | (4.7, 16.5, 4.7) | 6 cells | cams [0, 3]
+fadescan row | @Node3D@6053/Body | tall_occluder | (4.7, 16.5, 4.7) | 6 cells | cams [0, 3]
 fadescan row | loudspeaker_(54_6, 0_0, 28_5)/Body | tall_occluder | (0.8, 3.4, 1.6) | 6 cells | cams [0, 3]
 fadescan row | portrait_(45_0, 0_0, 10_5) (4) | tall_occluder | (1.8, 3.3, 0.0) | 6 cells | cams [0, 3]
 fadescan row | portrait_(75_0, 0_0, 11_0) (4) | tall_occluder | (1.8, 3.3, 0.0) | 6 cells | cams [0, 3]
-fadescan row | @Node3D@7023/Body | tall_occluder | (3.5, 1.8, 2.4) | 6 cells | cams [0, 3]
-fadescan row | @Node3D@6987/Body | tall_occluder | (2.6, 1.8, 4.5) | 6 cells | cams [0, 3]
-fadescan row | @Node3D@6277 (2) | tall_occluder | (1.1, 2.6, 0.1) | 5 cells | cams [0, 3]
+fadescan row | @Node3D@7007/Body | tall_occluder | (3.5, 1.8, 2.4) | 6 cells | cams [0, 3]
+fadescan row | @Node3D@6971/Body | tall_occluder | (2.6, 1.8, 4.5) | 6 cells | cams [0, 3]
+fadescan row | @Node3D@6261 (2) | tall_occluder | (1.1, 2.6, 0.1) | 5 cells | cams [0, 3]
 fadescan row | portrait_(54_6, 0_0, 42_0) (4) | tall_occluder | (0.0, 3.3, 1.8) | 5 cells | cams [0, 3]
 fadescan row | loudspeaker_(96_0, 0_0, 5_5)/Body | tall_occluder | (1.6, 3.4, 0.8) | 4 cells | cams [0, 3]
-fadescan row | @Node3D@6278 (2) | tall_occluder | (1.1, 2.6, 0.1) | 4 cells | cams [0, 3]
-fadescan row | @Node3D@7004/Body | tall_occluder | (4.6, 1.6, 2.5) | 4 cells | cams [0, 3]
+fadescan row | @Node3D@6262 (2) | tall_occluder | (1.1, 2.6, 0.1) | 4 cells | cams [0, 3]
+fadescan row | @Node3D@6988/Body | tall_occluder | (4.6, 1.6, 2.5) | 4 cells | cams [0, 3]
 fadescan row | junk_pile_(25_0, 0_0, 40_5)/Body | tall_occluder | (2.7, 1.8, 3.5) | 3 cells | cams [0, 3]
-fadescan row | @Node3D@6609 (24) | tall_occluder | (2.3, 2.5, 0.0) | 3 cells | cams [0, 3]
+fadescan row | @Node3D@6593 (24) | tall_occluder | (2.3, 2.5, 0.0) | 3 cells | cams [0, 3]
 fadescan row | Ward_side_w/Body | tall_occluder | (1.2, 5.7, 11.3) | 2 cells | cams [0, 3]
-fadescan row | @Node3D@6355 (2) | tall_occluder | (1.1, 2.6, 0.1) | 2 cells | cams [0, 3]
-fadescan row | CapitalZone/@MeshInstance3D@6606 | tall_occluder | (1.2, 5.0, 1.2) | 2 cells | cams [0, 3]
-fadescan row | CapitalZone/@MeshInstance3D@6477 | tall_occluder | (1.2, 5.0, 1.2) | 2 cells | cams [3]
-fadescan row | @Node3D@7028/Body | tall_occluder | (3.6, 1.8, 2.7) | 1 cells | cams [3]
+fadescan row | @Node3D@6339 (2) | tall_occluder | (1.1, 2.6, 0.1) | 2 cells | cams [0, 3]
+fadescan row | CapitalZone/@MeshInstance3D@6590 | tall_occluder | (1.2, 5.0, 1.2) | 2 cells | cams [0, 3]
+fadescan row | CapitalZone/@MeshInstance3D@6461 | tall_occluder | (1.2, 5.0, 1.2) | 2 cells | cams [3]
+fadescan row | @Node3D@7012/Body | tall_occluder | (3.6, 1.8, 2.7) | 1 cells | cams [3]
