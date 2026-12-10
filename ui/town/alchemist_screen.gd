@@ -392,7 +392,7 @@ func _refresh_steps() -> void:
 		_pool_title.text = "" if not ready else "What this brew can make (hover a card to read it; a card you have never seen is face down)"
 
 
-## The price in the dark strip: the gold, then six essence of each chosen Path (two grey gems while nothing is chosen).
+## The price in the dark strip: the gold, then the essence of each chosen Path (5 since Dec 10) (two grey gems while nothing is chosen).
 func _refresh_cost_pill() -> void:
 	for child: Node in _cost_pill.get_children():
 		_cost_pill.remove_child(child)

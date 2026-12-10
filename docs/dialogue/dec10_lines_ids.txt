@@ -14,3 +14,8 @@ app/game_session.gd::KEEP_SEALED_HINT
 app/game_session.gd::KEEP_ENEMY_HINT
 app/game_session.gd::KEEP_NONE_LINE
 ui/draft/draft_screen.gd::keep.intro
+data/story/intro_story.tres::town.alchemist.intro.2
+data/story/intro_story.tres::town.alchemist.intro.3
+data/story/intro_story.tres::town.alchemist.return.0
+data/story/intro_story.tres::town.alchemist.quest_gift.0
+core/quests/quest_definitions.gd::alchemist quest summary

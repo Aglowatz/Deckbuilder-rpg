@@ -763,7 +763,7 @@ func add_cards(cards: Array[CardData]) -> Array[String]:
 		if gold_amount > 0:
 			add_gold(gold_amount)
 		var text: String = Essence.message(card, conversion)
-		# Overnight Nov 19 (Part 3.5): a full jar (18) keeps nothing more - the note says so.
+		# Overnight Nov 19 (Part 3.5): a full jar (35 since Dec 10) keeps nothing more - the note says so.
 		if not full_paths.is_empty():
 			text = Essence.full_message(card, full_paths)
 		notices.append(text)
@@ -1661,7 +1661,7 @@ func from_dict(data: Dictionary) -> bool:
 ## most any of its saved decks holds, whichever is more, up to the card's cap at the player's level (`enforce_copy_caps` then trims decks
 ## and converts owned copies past the cap as usual). The starting decks hold basic Infrastructure only, so they need nothing. Idempotent:
 ## after it ran, every deck holds no more than is owned. Returns a short town notice ("" when nothing changed).
-## Overnight Nov 19 (Part 3.5): a Path holds at most Alchemy.ESSENCE_CAP_PER_PATH (18); an older save's jars above it are clamped.
+## Overnight Nov 19 (Part 3.5): a Path holds at most Alchemy.ESSENCE_CAP_PER_PATH (35 since Dec 10; 18 before); an older save's jars above it are clamped.
 ## Returns how much essence was trimmed in all.
 func migrate_essence_cap() -> int:
 	if profile == null:

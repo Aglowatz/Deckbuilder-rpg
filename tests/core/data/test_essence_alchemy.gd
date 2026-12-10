@@ -179,14 +179,14 @@ func test_a_craft_spends_only_what_it_needs() -> void:
 	profile.set_essence(A, 18)
 	profile.set_essence(D, 18)
 	Session.gold = 500
-	assert_eq(Alchemy.MIN_ESSENCE_PER_PATH, 6, "Overnight Nov 19: 6 of each Path again")
+	assert_eq(Alchemy.MIN_ESSENCE_PER_PATH, 5, "Dec 10 (Part G): 5 of each Path (6 since Nov 19)")
 	assert_eq(Alchemy.GOLD_COST, 40, "crafting costs 40 gold")
 	var result: Alchemy.Result = Session.craft_dual_card(A, D)
 	assert_true(result.ok, result.reason)
-	assert_eq(profile.essence_of(A), 12)
-	assert_eq(profile.essence_of(D), 12)
+	assert_eq(profile.essence_of(A), 13)
+	assert_eq(profile.essence_of(D), 13)
 	assert_eq(Session.gold, 460)
-	assert_eq(int(result.essence_spent[A]), 6)
+	assert_eq(int(result.essence_spent[A]), 5)
 
 
 ## Fixes Nov 8: the cauldron favours multi-Path cards you do not own yet, so finishing a set takes one brew per card.
@@ -208,10 +208,10 @@ func test_the_cauldron_brews_missing_cards_first() -> void:
 
 
 func test_essence_is_capped_per_path() -> void:
-	# Overnight Nov 19: the cap is 18 again (three brews' worth).
+	# Dec 10 (Part G): the cap is 35, seven brews' worth (18 since Nov 19).
 	var profile: PlayerProfile = Session.profile
 	var cap: int = Alchemy.ESSENCE_CAP_PER_PATH
-	assert_eq(cap, 18)
+	assert_eq(cap, 35)
 	profile.set_essence(A, 0)
 	profile.add_essence(A, cap + 30)
 	assert_eq(profile.essence_of(A), cap, "a Path holds at most the cap")

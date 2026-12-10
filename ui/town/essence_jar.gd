@@ -1,6 +1,6 @@
 class_name EssenceJar
 extends Control
-## Fable Nov 21 castle (Part 8): one glass essence jar of Auntie Alembic's shelf. It fills to `capacity` (18) with essence in its
+## Fable Nov 21 castle (Part 8): one glass essence jar of Auntie Alembic's shelf. It fills to `capacity` (Alchemy.ESSENCE_CAP_PER_PATH, 35 since Dec 10) with essence in its
 ## Path's colour, shows the number on the glass, and lights up when it is chosen for the brew. Drawn here (a cork, the glass, the
 ## liquid with a bright surface line, a few bubbles and a shine) until Batch 19 paints an empty jar (`JAR_ART`), which then lies over the
 ## liquid: the game still fills and tints it.
@@ -15,7 +15,7 @@ const ART_HOLE: Rect2 = Rect2(0.109, 0.281, 0.801, 0.648)
 
 var path: Affinity.Type = Affinity.Type.BEEFCAKE
 var amount: int = 0
-var capacity: int = 18
+var capacity: int = Alchemy.ESSENCE_CAP_PER_PATH
 var chosen: bool = false
 var _time: float = 0.0
 var _shown_level: float = 0.0

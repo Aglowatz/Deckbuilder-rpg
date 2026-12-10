@@ -53,15 +53,16 @@ func test_the_brewed_card_is_large_centred_and_its_line_sits_under_it() -> void:
 
 
 func test_the_chosen_essences_stay_chosen_and_the_next_brew_is_one_click() -> void:
-	var screen: AlchemistScreen = await _brewed_screen(18, 1000)
+	var start: int = 3 * Alchemy.MIN_ESSENCE_PER_PATH  # three brews' worth (Dec 10: a brew is 5, so 15)
+	var screen: AlchemistScreen = await _brewed_screen(start, 1000)
 	var craft: FancyButton = screen.find_child("CraftButton", true, false) as FancyButton
-	assert_eq(Session.profile.essence_of(A), 18 - Alchemy.MIN_ESSENCE_PER_PATH)
+	assert_eq(Session.profile.essence_of(A), start - Alchemy.MIN_ESSENCE_PER_PATH)
 	assert_true(bool(((screen.find_child("EssenceRow%d" % int(A), true, false)) as Button).get_meta("chosen")), "Beefcake is still chosen")
 	assert_true(bool(((screen.find_child("EssenceRow%d" % int(D), true, false)) as Button).get_meta("chosen")), "Necrocrat is still chosen")
 	assert_false(craft.disabled, "enough essence and gold: Craft stays enabled")
 	craft.pressed.emit()
 	await wait_seconds(2.4)
-	assert_eq(Session.profile.essence_of(A), 18 - 2 * Alchemy.MIN_ESSENCE_PER_PATH, "a second brew at once")
+	assert_eq(Session.profile.essence_of(A), start - 2 * Alchemy.MIN_ESSENCE_PER_PATH, "a second brew at once")
 	assert_eq(screen.find_children("CraftResult", "", true, false).size(), 1, "one result at a time")
 	craft.pressed.emit()
 	await wait_seconds(2.4)

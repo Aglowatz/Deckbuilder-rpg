@@ -24,15 +24,15 @@ func _jar(screen: AlchemistScreen, path: Affinity.Type) -> EssenceJar:
 
 
 func test_four_glass_jars_stand_on_a_shelf_and_show_their_fill() -> void:
-	var screen: AlchemistScreen = await _screen(18, 9)
+	var screen: AlchemistScreen = await _screen(35, 14)
 	var shelf: HBoxContainer = screen.find_child("JarShelf", true, false) as HBoxContainer
 	assert_not_null(shelf, "Fable big pass Nov 23: the four jars stand in one row along the bottom (mock-up B)")
 	assert_eq(shelf.get_child_count(), 4, "one jar per Path")
 	var full: EssenceJar = _jar(screen, A)
 	var half: EssenceJar = _jar(screen, D)
-	assert_eq([full.amount, full.capacity], [18, Alchemy.ESSENCE_CAP_PER_PATH])
-	assert_almost_eq(full.level(), 1.0, 0.001, "18 of 18 is a full jar")
-	assert_almost_eq(half.level(), 0.5, 0.001, "9 of 18 is half a jar")
+	assert_eq([full.amount, full.capacity], [35, Alchemy.ESSENCE_CAP_PER_PATH])
+	assert_almost_eq(full.level(), 1.0, 0.001, "35 of 35 is a full jar (Dec 10)")
+	assert_almost_eq(half.level(), 0.4, 0.001, "14 of 35 is two fifths of a jar")
 	assert_eq(_jar(screen, Affinity.Type.GOURMAND).amount, 0)
 	assert_null(screen.find_child("*ProgressBar*", true, false), "the cramped list's bars are gone")
 

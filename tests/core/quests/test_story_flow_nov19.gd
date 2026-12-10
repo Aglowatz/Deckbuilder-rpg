@@ -67,30 +67,35 @@ func test_the_intro_quest_is_main_and_given_when_maren_sends_you() -> void:
 # ---- Part 3.3-3.6: essence -------------------------------------------------------------------------------------------------
 
 
-func test_the_gift_adds_six_of_every_path_capped_at_eighteen() -> void:
+## Dec 10 (Part G): five of every Path, and a jar holds 35 (six and 18 before).
+func test_the_gift_adds_five_of_every_path_capped_at_thirty_five() -> void:
 	Session.quest_log.active.append(QuestDefinitions.ALEMBIC)
 	Session.profile.set_essence(Affinity.Type.BEEFCAKE, 4)
-	Session.profile.set_essence(Affinity.Type.GOURMAND, 15)
+	Session.profile.set_essence(Affinity.Type.GOURMAND, 33)
 	Session.profile.set_essence(Affinity.Type.NECROCRAT, 0)
 	assert_true(Session.visit_alchemist())
-	assert_eq(Session.profile.essence_of(Affinity.Type.BEEFCAKE), 10, "added, never replaced")
-	assert_eq(Session.profile.essence_of(Affinity.Type.GOURMAND), 18, "up to the cap")
-	assert_eq(Session.profile.essence_of(Affinity.Type.NECROCRAT), 6)
+	assert_eq(Session.profile.essence_of(Affinity.Type.BEEFCAKE), 9, "added, never replaced")
+	assert_eq(Session.profile.essence_of(Affinity.Type.GOURMAND), 35, "up to the cap")
+	assert_eq(Session.profile.essence_of(Affinity.Type.NECROCRAT), 5)
 
 
-func test_a_brew_costs_six_of_each_path() -> void:
-	assert_eq(Alchemy.MIN_ESSENCE_PER_PATH, 6)
-	assert_eq(Alchemy.ESSENCE_CAP_PER_PATH, 18)
+func test_a_brew_costs_five_of_each_path() -> void:
+	assert_eq(Alchemy.MIN_ESSENCE_PER_PATH, 5)
+	assert_eq(Alchemy.ESSENCE_CAP_PER_PATH, 35)
+	Session.profile.set_essence(Affinity.Type.BEEFCAKE, 4)
+	Session.profile.set_essence(Affinity.Type.GOURMAND, 5)
+	assert_ne(Alchemy.problem(Session.profile, 999, Affinity.Type.BEEFCAKE, Affinity.Type.GOURMAND), "", "4 is one short")
 	Session.profile.set_essence(Affinity.Type.BEEFCAKE, 5)
-	Session.profile.set_essence(Affinity.Type.GOURMAND, 6)
-	assert_ne(Alchemy.problem(Session.profile, 999, Affinity.Type.BEEFCAKE, Affinity.Type.GOURMAND), "", "5 is one short")
-	Session.profile.set_essence(Affinity.Type.BEEFCAKE, 6)
 	assert_eq(Alchemy.problem(Session.profile, 999, Affinity.Type.BEEFCAKE, Affinity.Type.GOURMAND), "")
 
 
-func test_old_saves_are_clamped_to_eighteen() -> void:
+func test_old_saves_are_clamped_to_the_cap() -> void:
 	Session.profile.essence[int(Affinity.Type.REFUSEMANCER)] = 44
-	assert_eq(Session.migrate_essence_cap(), 26)
+	assert_eq(Session.migrate_essence_cap(), 9)
+	assert_eq(Session.profile.essence_of(Affinity.Type.REFUSEMANCER), 35)
+	# a save from before Dec 10 held at most 18: nothing is lost
+	Session.profile.essence[int(Affinity.Type.REFUSEMANCER)] = 18
+	assert_eq(Session.migrate_essence_cap(), 0)
 	assert_eq(Session.profile.essence_of(Affinity.Type.REFUSEMANCER), 18)
 
 
@@ -101,19 +106,19 @@ func test_a_full_jar_says_so() -> void:
 			card = each
 			break
 	assert_not_null(card)
-	Session.profile.set_essence(Affinity.Type.BEEFCAKE, 18)
+	Session.profile.set_essence(Affinity.Type.BEEFCAKE, 35)
 	var cards: Array[CardData] = [card, card, card, card]
 	var notices: Array[String] = Session.add_cards(cards)
 	assert_false(notices.is_empty())
-	assert_string_contains(notices.back(), "full")
-	assert_eq(Session.profile.essence_of(Affinity.Type.BEEFCAKE), 18)
+	assert_string_contains(notices.back(), "full (35)")
+	assert_eq(Session.profile.essence_of(Affinity.Type.BEEFCAKE), 35)
 
 
 func test_the_instructions_name_the_third_copy_the_cost_and_the_cap() -> void:
 	var text: String = AlchemistScreen.instructions()
 	assert_string_contains(text, "beyond your third")
-	assert_string_contains(text, "6 essence")
-	assert_string_contains(text, "18")
+	assert_string_contains(text, "5 essence")
+	assert_string_contains(text, "at most 35 essence")
 
 
 # ---- Part 2.8: unlock notes name the vendor, the map marks it ---------------------------------------------------------------

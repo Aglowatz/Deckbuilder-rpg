@@ -48,7 +48,7 @@ rack (L13) and the late zones, **4** = the Capital and the postgame.
 | Two zones freed: Tattered Cloak 350, Crown of Leaves 400 | |
 | After Primm: Royal Mantle 1,000 | |
 
-Other sinks: the Alchemist 150 gold + essence (min 6 of each of two Paths); zone fees unchanged (15-20: a loss already costs time).
+Other sinks: the Alchemist 150 gold + essence (min 6 of each of two Paths; Dec 10: 40 gold and 5 of each, and a jar holds 35); zone fees unchanged (15-20: a loss already costs time).
 The vendor discount of the level track (10 % at L11, 20 % at L21) still applies to everything.
 
 ## Payouts
@@ -64,7 +64,7 @@ The vendor discount of the level track (10 % at L11, 20 % at L21) still applies 
 | Side dungeon repeat | 30 + a pack | 40 + a pack | |
 | Arena replay | 15 | 25 | one roamer's worth |
 | Level track gold | L2-5 180, L6-10 320, L11-20 1,020, L21-30 1,550 | L2-5 240, L6-10 520, L11-20 1,230, L21-30 1,100 | front-loaded to the levels where the armory and the first zone pinch; the postgame band paid during the main game under the current XP curve |
-| Essence per duplicate | 1 / 2 / 4 / 8 | 2 / 4 / 8 / 16 | packs pay essence worth having; the Alchemist (min 6 per Path) is reachable from the second zone |
+| Essence per duplicate | 1 / 2 / 4 / 8 | 2 / 4 / 8 / 16 | packs pay essence worth having; the Alchemist (min 6 per Path; 5 since Dec 10) is reachable from the second zone |
 | Gold per Pathless duplicate | 15 / 30 / 60 / 120 | 15 / 30 / 75 / 150 | half the shelf price |
 | Quests, chests, feats, gatekeepers, graveyard, minigames | unchanged | | quests are frozen with the dialogue; chests and feats are already tiered |
 

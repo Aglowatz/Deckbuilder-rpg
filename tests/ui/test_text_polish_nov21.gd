@@ -70,8 +70,8 @@ func test_the_glossary_names_every_rule_added_since_nov_17() -> void:
 	assert_true(essence.contains("at most %d essence" % Alchemy.ESSENCE_CAP_PER_PATH), "a Path's cap")
 	assert_true(essence.contains("%d gold" % Alchemy.GOLD_COST), "a brew's price in gold")
 	assert_true(essence.contains("notice"), "the copy notice is named")
-	assert_eq(Alchemy.MIN_ESSENCE_PER_PATH, 6)
-	assert_eq(Alchemy.ESSENCE_CAP_PER_PATH, 18)
+	assert_eq(Alchemy.MIN_ESSENCE_PER_PATH, 5)  # Dec 10 (Part G)
+	assert_eq(Alchemy.ESSENCE_CAP_PER_PATH, 35)
 	# the heal rooms
 	var resting: String = str(terms.get("Resting places", ""))
 	assert_true(resting.contains("heal 5 HP for a price"), "the heal rooms' rule")

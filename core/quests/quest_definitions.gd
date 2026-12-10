@@ -170,7 +170,7 @@ static func _alembic() -> QuestData:
 	quest.category = QuestData.Category.MAIN
 	quest.order = 36
 	quest.title = "A Pinch of Everything"
-	quest.summary = "Elder Maren sent you to Auntie Alembic. Her cauldron brews cards of two Paths at once out of essence, and she has a starter jar for you: six essence of every Path."
+	quest.summary = "Elder Maren sent you to Auntie Alembic. Her cauldron brews cards of two Paths at once out of essence, and she has a starter jar for you: five essence of every Path."
 	quest.auto_give = true
 	quest.prerequisite = Condition.any_of([Condition.flag(FLAG_SENT_TO_ALEMBIC), Condition.zones_completed(2)] as Array[Condition])
 	quest.giver_npc = "Auntie Alembic"

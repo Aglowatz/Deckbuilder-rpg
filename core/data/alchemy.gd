@@ -9,11 +9,13 @@ extends RefCounted
 
 ## Overnight Nov 19 (Part 3.4): a brew costs 6 essence of each of its Paths again (2 since Fixes Nov 8; Alembic's lines and the
 ## instructions always said 6). The gold price is unchanged.
-const MIN_ESSENCE_PER_PATH: int = 6
+## Dec 10 (Part G, the owner): 5 of each Path (was 6).
+const MIN_ESSENCE_PER_PATH: int = 5
 const GOLD_COST: int = Economy.ALCHEMY_GOLD  # Fix pass Nov 4 (B): 100 (was 150, Overnight Oct 29)
 ## The most essence one Path can hold: three crafts' worth (Fix pass Nov 4 (B)); more is lost.
 ## Overnight Nov 19 (Part 3.5): 18 - three brews' worth (60 since Fixes Nov 8). Saves are clamped on load (`GameSession.migrate_essence_cap`).
-const ESSENCE_CAP_PER_PATH: int = 18
+## Dec 10 (Part G, the owner): 35 - seven brews' worth (was 18). A save's jars are untouched (nothing held more than 18).
+const ESSENCE_CAP_PER_PATH: int = 35
 ## Odds (weights) for Common, Uncommon, Epic, Legendary at the minimum trade (the dual-Path cards are Uncommon, Epic and Legendary).
 const BASE_WEIGHTS: Array[int] = [8, 6, 3, 1]
 ## Every this-many essence beyond the two minimums shifts one weight point from Common to Epic and
