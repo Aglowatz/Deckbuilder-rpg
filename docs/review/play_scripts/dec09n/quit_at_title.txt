@@ -1,0 +1,5 @@
+# Dec 9 night (Part A9): quit from the title screen (the baseline: this exit was always clean).
+wait 2.5
+button Quit
+wait 8
+log the game did not close

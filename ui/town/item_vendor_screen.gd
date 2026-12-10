@@ -112,9 +112,9 @@ func _make_tile(item: ItemData, price: int, locked: bool, teaser: String) -> Con
 	holder.add_child(column)
 	var icon_row: CenterContainer = CenterContainer.new()
 	column.add_child(icon_row)
-	var icon: TextureRect = IconArt.item_glyph(item, Color(0.4, 0.4, 0.46) if locked else UIStyle.PARCHMENT, 64.0)
-	if locked and IconArt.has("ICON-PADLOCK"):
-		icon = IconArt.rect("ICON-PADLOCK", 64.0)
+	# Dec 9 night (Part A9): one icon is built, not two (the item's glyph was built first and dropped for the padlock without being
+	# freed: five stray TextureRects for the five locked items, alive until the game closed)
+	var icon: TextureRect = IconArt.rect("ICON-PADLOCK", 64.0) if (locked and IconArt.has("ICON-PADLOCK")) else IconArt.item_glyph(item, Color(0.4, 0.4, 0.46) if locked else UIStyle.PARCHMENT, 64.0)
 	icon_row.add_child(icon)
 	var title: Label = UIKit.label("???" if locked else item.display_name, &"", 20, UIStyle.PARCHMENT if not locked else UIStyle.MUTED, HORIZONTAL_ALIGNMENT_CENTER)
 	title.custom_minimum_size = Vector2(TILE_SIZE.x - 20, 0)

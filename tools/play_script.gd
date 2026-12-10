@@ -15,6 +15,7 @@ extends Node
 ##   shot <name>                    save a screenshot
 ##   dump                           print every visible label and button (text + screenshot position) to the log
 ##   scene                          print the current scene and the hero's state (level, gold, hp)
+##   orphans                        print how many nodes belong to no scene, and each one (Dec 9 night)
 ##   pilot <seconds>                let a simple built-in player play the current battle for up to that long (mulligan, plays, attacks, blocks)
 ##   skip_dialogue [max]            tap E until no dialogue box / story still / popup is open (max taps, default 40)
 ##   dev <action> ...               debug shortcuts: lowend on|off | textsize 0|1|2 | level N | gold N | hp N | autowin on|off | win | lose | heal | primm 1|2|3 | travel town|forest|capital|arena |
@@ -210,6 +211,17 @@ func _run_line(line: String) -> void:
 			_dump()
 		"scene":
 			_scene_info()
+		"orphans":
+			# Dec 9 night (Part A9): the nodes that belong to no scene (a stray one is never freed and ends the process abnormally)
+			_say("  orphans: %d" % int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT)))
+			Node.print_orphan_nodes()
+			for orphan_id: int in Node.get_orphan_node_ids():
+				var orphan: Node = instance_from_id(orphan_id) as Node
+				if orphan != null:
+					var kids: PackedStringArray = []
+					for kid: Node in orphan.get_children():
+						kids.append("%s:%s" % [kid.name, kid.get_class()])
+					_say("  orphan %s '%s' at %s, %d children: %s" % [orphan.get_class(), orphan.name, str((orphan as Node3D).position) if orphan is Node3D else "-", orphan.get_child_count(), ", ".join(kids).left(300) + " meta " + str(orphan.get_meta_list()) + " groups " + str(orphan.get_groups())])
 		"perf":
 			_perf_info()
 		"hitch":

@@ -99,6 +99,7 @@ static func fade_colour() -> Color:
 
 func _ready() -> void:
 	layer = 100
+	get_tree().set_auto_accept_quit(false)  # Dec 9 night (Part A9): the close button goes through quit_game (a clean exit)
 	UiSkin.apply()
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_fade = ColorRect.new()
@@ -605,10 +606,24 @@ func _close_pause() -> void:
 		_pause_menu.toggle()
 
 
+## Dec 9 night (Part A9): the game lets go of its scenes and caches before the engine shuts down (`ExitCleanup` says why: quitting
+## from inside an area ended the process abnormally). The window's close button takes the same way out (`_notification`).
 func quit_game() -> void:
+	if ExitCleanup.running:
+		return
 	Settings.save_settings()
 	GameLog.clean_exit()
-	get_tree().quit()
+	get_tree().paused = false
+	ExitCleanup.run(get_tree())
+
+
+func discard_parked_for_exit() -> void:
+	_discard_parked()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		quit_game()
 
 
 func go_to_title() -> void:

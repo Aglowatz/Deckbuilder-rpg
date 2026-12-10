@@ -1,0 +1,13 @@
+# Dec 9 night (Part A9): New Game -> a zone -> pause menu -> Quit Game -> Quit (the game's own way out).
+wait 1.5
+dev travel zone ZONE
+wait 8
+skip_dialogue 10
+wait 1
+key Escape
+wait 0.8
+node QuitGameButton
+wait 0.8
+click 718 488
+wait 8
+log the game did not close

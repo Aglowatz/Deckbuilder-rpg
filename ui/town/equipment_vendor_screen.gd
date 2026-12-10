@@ -114,9 +114,8 @@ func _make_tile(piece: EquipmentData, price: int, locked: bool, teaser: String, 
 		holder.add_theme_stylebox_override("panel", UIStyle.box(Color(0.08, 0.07, 0.1, 0.9), Color(CardView.RARITY_COLORS[rarity], 0.7), 2, 10))
 	var icon_row: CenterContainer = CenterContainer.new()
 	column.add_child(icon_row)
-	var icon: TextureRect = IconArt.equipment_glyph(piece, Color(0.4, 0.4, 0.46) if locked else UIStyle.PARCHMENT, 64.0)
-	if locked and IconArt.has("ICON-PADLOCK"):
-		icon = IconArt.rect("ICON-PADLOCK", 64.0)
+	# Dec 9 night (Part A9): one icon is built, not two (the dropped glyph of a locked piece was never freed)
+	var icon: TextureRect = IconArt.rect("ICON-PADLOCK", 64.0) if (locked and IconArt.has("ICON-PADLOCK")) else IconArt.equipment_glyph(piece, Color(0.4, 0.4, 0.46) if locked else UIStyle.PARCHMENT, 64.0)
 	icon_row.add_child(icon)
 	var title: Label = UIKit.label(ArmoryStock.COMING_SOON if locked else piece.source_name, &"", 20, UIStyle.PARCHMENT if not locked else UIStyle.MUTED, HORIZONTAL_ALIGNMENT_CENTER)
 	title.name = "TileTitle"

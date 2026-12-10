@@ -352,10 +352,15 @@ func _build_props() -> void:
 	var lever_pos: Vector3 = cell_center(LEVER_CELL.x, LEVER_CELL.y) + Vector3(0.3, 0, 0.2)
 	# Crosspath pass, Part B: a lever in a stone block (the old KayKit ladder stood in for it).
 	# Import Nov 8 (Batch 13): the painted lever (LEVER-LOCKED / -OPEN, a brass badge: no Path) when imported.
-	var lever_model: Node3D = HubRelics.lever() if hub_land else ModelKit.prop("ladder")
+	# Dec 9 night (Part A9): one model is built, not two. The stone lever was built first and then dropped for the painted one without
+	# being freed: a stray 3D model (mesh, four materials) alive until the game closed, which is what ended the process abnormally
+	# when quitting from Crosspath.
+	var lever_model: Node3D = null
 	if hub_land and LeverKit.has_art():
 		lever_model = LeverKit.build(LeverKit.NEUTRAL_BADGE)
 		LeverKit.set_pulled(lever_model, Session.flag(&"vault_lever_pulled"))
+	else:
+		lever_model = HubRelics.lever() if hub_land else ModelKit.prop("ladder")
 	old_lever_node = ModelKit.place(root, lever_model, lever_pos, 0.0 if LeverKit.is_painted(lever_model) else 90.0, 1.0)
 	obstacles.append(Vector3(lever_pos.x, lever_pos.z, 0.2))
 	anchors["lever"] = lever_pos + Vector3(0.4, 0, 0.2)

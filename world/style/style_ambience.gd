@@ -161,6 +161,10 @@ func _make_emitter(kind: String, color: Color, count: int) -> GPUParticles3D:
 			additive = false
 			process.emission_box_extents = Vector3(18.0, 5.0, 18.0)
 		_:
+			# Dec 9 night (Part A9): a kind this function does not draw ("flies", "spores", "rift" in three presets) left its
+			# half-made emitter behind, never freed: four stray emitters in the Verdant Dump and four in the Capital, alive until
+			# the game closed (the abnormal exit when quitting from those areas)
+			particles.free()
 			return null
 	process.scale_min = 0.6
 	process.scale_max = 1.3

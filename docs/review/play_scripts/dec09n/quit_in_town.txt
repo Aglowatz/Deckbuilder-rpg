@@ -1,0 +1,14 @@
+# Dec 9 night (Part A9): New Game -> jump to Crosspath -> pause menu -> Quit Game -> Quit. The process must end with exit code 0.
+wait 1.5
+dev travel town
+wait 6
+skip_dialogue 10
+wait 1
+shot in_town
+key Escape
+wait 0.8
+node QuitGameButton
+wait 0.8
+click 718 488
+wait 8
+log the game did not close
