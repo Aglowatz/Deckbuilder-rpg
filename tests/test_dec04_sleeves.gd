@@ -82,6 +82,8 @@ func test_a_deck_saved_into_a_new_slot_gets_its_main_paths_sleeve_and_an_old_one
 	var edited: Deck = Deck.new()
 	for id: String in _ids_on(Affinity.Type.BEEFCAKE, 10):
 		edited.cards.append(Session.card_by_id(id))
+	while edited.size() < 45:  # Dec 10 (Part A): a deck under 45 cards is not saved
+		edited.cards.append(Session.card_by_id("BAS-B"))
 	var slot: int = Session.deck_box.free_slot(DeckSlots.SLOT_COUNT)
 	var index: int = Session.save_deck_to_slot(slot, edited, "Beef")
 	assert_true(index >= 0)

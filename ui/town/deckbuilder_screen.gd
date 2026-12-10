@@ -32,6 +32,10 @@ var _list_box: VBoxContainer
 var _rules_box: VBoxContainer
 var _count_label: Label
 var _save_button: FancyButton
+## Dec 10 (Part A): the count against the 45-card rule, the line that says why Save is off, and the other save button.
+var _need_label: Label
+var _save_block_label: Label
+var _save_new_button: FancyButton
 var _preview: HoverPreview
 var _toast: Label
 var _dirty: bool = false
@@ -262,6 +266,11 @@ func _build_deck_panel() -> Control:
 	_count_label = UIKit.label("", &"", 15, UIStyle.MUTED)
 	_count_label.visible = false
 	column.add_child(_count_label)
+	# Dec 10 (Part A): the count against the rule, always in view ("45 cards needed: 38 / 45")
+	_need_label = UIKit.label("", &"", 20 if not _compact else 18, UIStyle.PARCHMENT)
+	_need_label.name = "CardsNeeded"
+	_need_label.add_theme_font_override("font", UIStyle.font_bold())
+	column.add_child(_need_label)
 	var rules_row: HBoxContainer = UIKit.hbox(8)
 	rules_row.name = "RulesRow"
 	column.add_child(rules_row)
@@ -310,12 +319,21 @@ func _build_deck_panel() -> Control:
 	buttons.add_theme_constant_override("h_separation", 6)
 	buttons.add_theme_constant_override("v_separation", 5)
 	column.add_child(buttons)
+	# Dec 10 (Part A): why Save is off, in words above the buttons (a controller has no hover for the button's tooltip)
+	_save_block_label = UIKit.label("", &"", 18 if not _compact else 16, Color("ff9d98"))
+	_save_block_label.name = "SaveBlocked"
+	_save_block_label.visible = false
+	_wrap(_save_block_label)
+	column.add_child(_save_block_label)
+	column.move_child(_save_block_label, buttons.get_index())
 	_save_button = _foot_button("Save Deck", &"PrimaryButton", "", _save)
+	_save_button.name = "SaveDeck"
 	buttons.add_child(_save_button)
 	# Fix pass Nov 7 (item 3, C2 F2): Save Deck saves the deck's own slot at once; picking another slot is its own button.
 	if _uses_deck_box():
 		var save_new: FancyButton = _foot_button("Save as new slot", &"", "Keep this deck in another slot (the racks light up; Esc cancels).", open_save_picker)
 		save_new.name = "SaveAsNewSlot"
+		_save_new_button = save_new
 		buttons.add_child(save_new)
 	buttons.add_child(_foot_button("Reset", &"", "Go back to the saved deck.", _reset))
 	buttons.add_child(_foot_button("Fill Infrastructure", &"", "Adds basic infrastructure of your deck's Paths until the deck reaches the minimum size.", _autofill))
@@ -500,6 +518,11 @@ func _refresh_deck_bar() -> void:
 	_editing_label.tooltip_text = "Slot %d: %s%s" % [_editing_slot() + 1, saved.name if saved != null else "a new deck (not saved yet)", "  (in use)" if saved != null and _editing == Session.deck_box.active else ""]
 	_use_button.disabled = saved == null or _editing == Session.deck_box.active
 	_use_button.text = "In use" if saved != null and _editing == Session.deck_box.active else "Use"
+	_use_button.tooltip_text = "Make this the deck battles and dungeons use."
+	if saved != null and Session.deck_needs_cards(_editing):
+		_use_button.disabled = true  # Dec 10 (Part A)
+		_use_button.tooltip_text = "%s before it can be your battle deck." % DeckValidator.needs_label()
+		_editing_label.text += "  (%s)" % DeckValidator.needs_label()
 	if _sleeve_button != null:
 		_sleeve_button.text = "Sleeve: %s" % Sleeves.display_name(editing_sleeve())
 		_sleeve_thumb.texture = SleevePicker.texture_of(editing_sleeve())
@@ -541,6 +564,10 @@ func _on_rename_deck() -> void:
 func _on_use_deck() -> void:
 	if _dirty:
 		_say("Save this deck first.", Color("ffcf70"))
+		return
+	if Session.deck_needs_cards(_editing):
+		Audio.sfx(&"ui_error")
+		_say("%s before it can be your battle deck: it has %d." % [DeckValidator.needs_label(), editor.deck.size()], Color("ff8a85"))
 		return
 	if Session.use_deck(_editing):
 		Audio.sfx(&"ui_confirm")
@@ -720,6 +747,10 @@ func _box_cover() -> void:
 ## Saving asks which slot: the racks light up ("Save here"), the deck's own slot is highlighted, and a slot holding another deck asks
 ## before overwriting it. Esc leaves save mode.
 func open_save_picker() -> void:
+	if not save_block().is_empty():
+		Audio.sfx(&"ui_error")
+		_say(save_block(), Color("ff8a85"))
+		return
 	_save_mode = true
 	_refresh_rack()
 	_say("Save to which slot? Click a slot in the racks above or below (Esc cancels).", Color("ffcf70"))
@@ -755,6 +786,11 @@ var _fresh_decks: Array[int] = []
 
 ## Saves the edited deck into `slot` (tests and smokes call this directly).
 func save_to_slot(slot: int) -> bool:
+	if not save_block().is_empty():
+		_save_mode = false
+		_say(save_block(), Color("ff8a85"))
+		_refresh_rack()
+		return false
 	var saved: DeckBox.SavedDeck = _editing_deck()
 	var deck_name: String = saved.name if saved != null else "New Deck %d" % (slot + 1)
 	var cover: String = saved.cover_id if saved != null else ""
@@ -1052,6 +1088,20 @@ func _refresh() -> void:
 	var first_save: bool = not Session.flag(&"deck_edited")
 	_save_button.text = "Save Deck" if _dirty or first_save else "Saved"
 	_save_button.disabled = not (_dirty or first_save)
+	# Dec 10 (Part A): a deck under the minimum cannot be saved; the count, the button and a line above it say so
+	var blocked: String = save_block()
+	var minimum: int = DeckValidator.min_deck_size(_active_modifiers())
+	_need_label.text = DeckValidator.count_line(size, _active_modifiers()) if not blocked.is_empty() else "%d cards (%d needed)" % [size, minimum]
+	_need_label.add_theme_color_override("font_color", Color("ff9d98") if not blocked.is_empty() else UIStyle.GOOD)
+	_save_block_label.text = blocked
+	_save_block_label.visible = not blocked.is_empty()
+	_save_button.tooltip_text = blocked
+	if not blocked.is_empty():
+		_save_button.text = "Save Deck"
+		_save_button.disabled = true
+	if _save_new_button != null:
+		_save_new_button.disabled = not blocked.is_empty()
+		_save_new_button.tooltip_text = blocked if not blocked.is_empty() else "Keep this deck in another slot (the racks light up; Esc cancels)."
 	_refresh_deck_bar()
 	_refresh_rack()
 
@@ -1405,6 +1455,11 @@ func apply_suggestion(paths: Array[Affinity.Type]) -> void:
 	_refresh()
 
 
+## Dec 10 (Part A): why the deck being edited cannot be saved ("" when it can): it has fewer cards than a deck needs.
+func save_block() -> String:
+	return DeckValidator.save_block(editor.deck.size(), _active_modifiers())
+
+
 func _reset() -> void:
 	var infrastructure: Array[CardData] = editor.infrastructure
 	editor = DeckEditor.from(Session.profile, _source_deck(), infrastructure, _active_modifiers())
@@ -1413,6 +1468,10 @@ func _reset() -> void:
 
 
 func _save() -> void:
+	if not save_block().is_empty():
+		Audio.sfx(&"ui_error")
+		_say(save_block(), Color("ff8a85"))
+		return
 	# Fix pass Nov 7 (item 3, C2 F2): the deck's own slot is saved at once (the slot-pick mode was a trap); "Save as new slot" picks another.
 	if _uses_deck_box():
 		var slot: int = _editing_slot()
@@ -1473,6 +1532,10 @@ func request_close() -> void:
 
 ## Saves the edited deck where it belongs and closes the station (the Save choice of the unsaved-changes question).
 func save_and_close() -> void:
+	if not save_block().is_empty():
+		Audio.sfx(&"ui_error")
+		_say(save_block(), Color("ff8a85"))
+		return
 	if _uses_deck_box():
 		if not save_to_slot(_editing_slot()):
 			_say("That slot is not open; the deck was not saved.", Color("ff8a85"))

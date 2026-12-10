@@ -45,15 +45,16 @@ func test_locked_slots_refuse_saves() -> void:
 
 func test_saving_to_an_occupied_slot_overwrites_it() -> void:
 	var edited: Deck = Deck.new()
-	edited.cards.append(_content.infrastructure[int(Affinity.Type.BEEFCAKE)] as CardData)
+	for i: int in range(45):  # Dec 10 (Part A): a deck under 45 cards is not saved
+		edited.cards.append(_content.infrastructure[int(Affinity.Type.BEEFCAKE)] as CardData)
 	var index: int = Session.save_deck_to_slot(2, edited, "Tiny")
 	assert_eq(Session.deck_box.size(), 2)
 	var bigger: Deck = Deck.new()
-	for i: int in range(3):
+	for i: int in range(47):
 		bigger.cards.append(_content.infrastructure[int(Affinity.Type.BEEFCAKE)] as CardData)
 	assert_eq(Session.save_deck_to_slot(2, bigger, "Tiny"), index, "same slot, same deck")
 	assert_eq(Session.deck_box.size(), 2, "no new deck")
-	assert_eq(Session.deck_box.decks[index].card_count(), 3)
+	assert_eq(Session.deck_box.decks[index].card_count(), 47)
 
 
 func test_saving_the_active_slot_updates_the_battle_deck() -> void:

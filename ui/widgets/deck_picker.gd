@@ -90,7 +90,12 @@ func _row(index: int) -> Control:
 		paths.append(UIStyle.affinity_name(path))
 	text.add_child(UIKit.label("%d cards  |  %s" % [deck.size(), ", ".join(paths) if not paths.is_empty() else "no Paths yet"], &"", 21, UIStyle.PARCHMENT))
 	var ready: bool = issues.is_empty()
-	if not ready:
+	if Session.deck_needs_cards(index):
+		# Dec 10 (Part A): the mark of a deck under the minimum
+		var needs: Label = UIKit.label("%s (it has %d)" % [DeckValidator.needs_label(), deck.size()], &"", 19, Color("ff9d98"))
+		needs.name = "NeedsCards"
+		text.add_child(needs)
+	elif not ready:
 		text.add_child(UIKit.label("Not ready: %s" % issues[0].message, &"", 19, Color("ff9d98")))
 	elif not warnings.is_empty():
 		text.add_child(UIKit.label("Warning: %s" % " ".join(warnings), &"", 19, Color("ffb066")))
@@ -99,7 +104,7 @@ func _row(index: int) -> Control:
 	var use: FancyButton = FancyButton.make("Use this deck", &"PrimaryButton", Vector2(200, 52))
 	use.name = "UseButton%d" % index
 	use.disabled = not ready
-	use.tooltip_text = "" if ready else "This deck is not legal yet. Fix it in the Deck Station (B)."
+	use.tooltip_text = "" if ready else ("%s. Fix it in the Deck Station (B)." % DeckValidator.needs_label() if Session.deck_needs_cards(index) else "This deck is not legal yet. Fix it in the Deck Station (B).")
 	use.pressed.connect(func() -> void:
 		if Session.use_deck(index):
 			chosen.emit(index))

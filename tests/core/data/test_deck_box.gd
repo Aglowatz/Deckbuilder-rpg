@@ -46,7 +46,7 @@ func test_the_box_starts_with_four_slots_and_grows_by_two_at_7_14_21() -> void:
 
 
 func test_rename_duplicate_delete_and_switch() -> void:
-	var second: int = Session.new_saved_deck("Second", _ids(3))
+	var second: int = Session.new_saved_deck("Second", _ids(46))  # Dec 10 (Part A): a deck needs 45 cards to be used
 	assert_eq(second, 1)
 	assert_true(Session.rename_saved_deck(second, "  Spicy Deck  "))
 	assert_eq(Session.deck_box.decks[second].name, "Spicy Deck")
@@ -54,22 +54,22 @@ func test_rename_duplicate_delete_and_switch() -> void:
 	assert_eq(Session.deck_box.decks[copy].name, "Spicy Deck (copy)")
 	assert_eq(Session.deck_box.decks[copy].card_ids, Session.deck_box.decks[second].card_ids)
 	assert_true(Session.use_deck(second))
-	assert_eq(Session.deck.size(), 3, "the active deck is what battles use")
+	assert_eq(Session.deck.size(), 46, "the active deck is what battles use")
 	assert_eq(Session.deck.deck_name, "Spicy Deck")
 	assert_true(Session.delete_saved_deck(copy))
 	assert_eq(Session.deck_box.size(), 2)
 	assert_true(Session.delete_saved_deck(0))
 	assert_eq(Session.deck_box.size(), 1)
 	assert_eq(Session.deck_box.active, 0, "the active index follows the shift")
-	assert_eq(Session.deck.size(), 3)
+	assert_eq(Session.deck.size(), 46)
 	assert_false(Session.delete_saved_deck(0), "the last deck can never be deleted")
 
 
 func test_deleting_the_active_deck_activates_another() -> void:
-	Session.new_saved_deck("B", _ids(5))
+	Session.new_saved_deck("B", _ids(47))
 	assert_true(Session.delete_saved_deck(0))
 	assert_eq(Session.deck_box.size(), 1)
-	assert_eq(Session.deck.size(), 5)
+	assert_eq(Session.deck.size(), 47)
 
 
 func test_storing_an_edited_deck_updates_the_battle_deck_only_when_it_is_active() -> void:
@@ -91,13 +91,13 @@ func test_names_are_trimmed_and_never_empty() -> void:
 
 func test_cards_no_longer_owned_give_a_warning_not_a_crash() -> void:
 	var lich: CardData = _content.card("N-28")
-	var index: int = Session.new_saved_deck("Lich deck", _ids(2, "N-28"))
+	var index: int = Session.new_saved_deck("Lich deck", _ids(2, "N-28") + _ids(45))
 	assert_false(Session.profile.owned_cards.has(lich))
 	var warnings: Array[String] = Session.deck_warnings(index)
 	assert_eq(warnings.size(), 1)
 	assert_true(warnings[0].contains("2 x Lich of Accounts Payable"), warnings[0])
 	assert_true(Session.use_deck(index), "the deck still loads")
-	assert_eq(Session.deck.size(), 2)
+	assert_eq(Session.deck.size(), 47)
 	assert_true(Session.deck_warnings(0).is_empty() or Session.deck_box.active == index)
 
 
@@ -110,7 +110,7 @@ func test_unknown_card_ids_are_skipped_with_a_warning() -> void:
 
 
 func test_decks_survive_a_save_round_trip_with_the_active_one() -> void:
-	var second: int = Session.new_saved_deck("Second", _ids(7))
+	var second: int = Session.new_saved_deck("Second", _ids(48))
 	Session.rename_saved_deck(0, "Main")
 	Session.use_deck(second)
 	var data: Dictionary = JSON.parse_string(JSON.stringify(Session.to_dict())) as Dictionary
@@ -120,8 +120,8 @@ func test_decks_survive_a_save_round_trip_with_the_active_one() -> void:
 	assert_eq(Session.deck_box.decks[0].name, "Main")
 	assert_eq(Session.deck_box.decks[1].name, "Second")
 	assert_eq(Session.deck_box.active, 1)
-	assert_eq(Session.deck.size(), 7)
-	assert_eq(Session.deck_box.decks[1].card_ids, _ids(7))
+	assert_eq(Session.deck.size(), 48)
+	assert_eq(Session.deck_box.decks[1].card_ids, _ids(48))
 
 
 func test_an_older_save_with_one_deck_becomes_a_box_with_one_deck() -> void:

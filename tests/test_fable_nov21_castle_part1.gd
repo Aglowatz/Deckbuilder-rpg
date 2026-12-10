@@ -158,8 +158,8 @@ func test_an_unfinished_new_deck_is_not_put_in_use() -> void:
 			slot = candidate
 			break
 	screen._start_new_deck(slot)
-	assert_true(screen.save_to_slot(slot))
-	assert_eq(Session.deck_box.active, before, "an empty deck is saved but the battle deck stays")
+	assert_false(screen.save_to_slot(slot), "Dec 10 (Part A): a deck under 45 cards is not saved at all")
+	assert_eq(Session.deck_box.active, before, "and the battle deck stays")
 	# ... and it is put in use at the first save at which it is legal
 	screen.editor.deck.cards = _legal_cards()
 	assert_true(screen.save_to_slot(slot))

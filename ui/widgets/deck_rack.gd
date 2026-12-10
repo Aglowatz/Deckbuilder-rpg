@@ -122,6 +122,14 @@ func _tile(slot: int, rect: Rect2) -> FancyButton:
 	tile.focus_entered.connect(func() -> void: count.visible = true)
 	tile.focus_exited.connect(func() -> void: count.visible = false)
 	tile.tooltip_text = "%s (%d cards)%s" % [saved.name, saved.card_count(), "\nSaving here overwrites it." if save_mode else "\nClick to open it."]
+	# Dec 10 (Part A): a saved deck under the minimum is kept, and says so on its tile; it cannot be the battle deck until it is fixed
+	if Session.deck_needs_cards(index):
+		var needs: Label = _chip(DeckValidator.needs_label(), 13, Color("ffb38a"))
+		needs.name = "NeedsCards"
+		needs.position = Vector2((rect.size.x - 112.0) * 0.5, rect.size.y * 0.66)
+		needs.size = Vector2(112, 22)
+		tile.add_child(needs)
+		tile.tooltip_text += "\n%s: it has %d. It can't be used in a fight until it does." % [DeckValidator.needs_label(), Session.deck_box.build(index, Session.deck_lookup()).size()]
 	return tile
 
 

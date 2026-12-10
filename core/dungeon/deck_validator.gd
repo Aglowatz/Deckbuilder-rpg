@@ -59,6 +59,29 @@ static func min_deck_size(modifiers: ModifierSet = null) -> int:
 	return maxi(1, size)
 
 
+## Dec 10 (Part A): a deck of `size` cards is under the minimum (it cannot be saved or made the battle deck).
+static func too_small(size: int, modifiers: ModifierSet = null) -> bool:
+	return size < min_deck_size(modifiers)
+
+
+## "45 cards needed: 38 / 45" - the Deck Station's count line.
+static func count_line(size: int, modifiers: ModifierSet = null) -> String:
+	return "%d cards needed: %d / %d" % [min_deck_size(modifiers), size, min_deck_size(modifiers)]
+
+
+## "Needs 45 cards" - the mark on a saved deck that is under the minimum.
+static func needs_label() -> String:
+	return "Needs %d cards" % MIN_DECK_SIZE
+
+
+## Why the Save button is off for a deck of `size` cards ("" when it is big enough).
+static func save_block(size: int, modifiers: ModifierSet = null) -> String:
+	if not too_small(size, modifiers):
+		return ""
+	var short: int = min_deck_size(modifiers) - size
+	return "A deck needs at least %d cards to be saved: add %d more." % [min_deck_size(modifiers), short]
+
+
 ## Returns every rule the deck breaks (empty = legal). With `check_ownership`, the deck may not
 ## contain more copies of a card than the profile owns (basic infrastructure are always available).
 static func validate(

@@ -1580,6 +1580,9 @@ func from_dict(data: Dictionary) -> bool:
 			cosmetics.legacy_refund = 0
 	if not cap_notice.is_empty():
 		town_notice = cap_notice if town_notice.is_empty() else town_notice + " " + cap_notice
+	var deck_notice: String = enforce_deck_minimum()  # Dec 10 (Part A)
+	if not deck_notice.is_empty():
+		town_notice = deck_notice if town_notice.is_empty() else town_notice + " " + deck_notice
 	zone_log.assign(data.get("zone_log", []) as Array)
 	map_fog = (data.get("map_fog", {}) as Dictionary).duplicate(true)
 	_fog_live = {}
@@ -1779,8 +1782,8 @@ func slot_open(slot: int) -> bool:
 ## Saves `edited` into Deck Station slot `slot` (overwriting what is there) with `cover` as its cover card; returns the
 ## saved deck's index (-1 for a locked slot). The battle deck follows when that slot holds it.
 func save_deck_to_slot(slot: int, edited: Deck, deck_name: String, cover: String = "") -> int:
-	if not slot_open(slot):
-		return -1
+	if not slot_open(slot) or DeckValidator.too_small(edited.size()):
+		return -1  # Dec 10 (Part A): a deck under 45 cards is never saved
 	var index: int = deck_box.save_to_slot(slot, deck_name, DeckBox.ids_of(edited), cover)
 	if index >= 0 and deck_box.decks[index].sleeve == Sleeves.DEFAULT:
 		deck_box.decks[index].sleeve = new_deck_sleeve(deck_box.decks[index].card_ids)  # Dec 4 (Part A1): a new deck's first sleeve
@@ -1797,13 +1800,56 @@ func save_deck_to_slot(slot: int, edited: Deck, deck_name: String, cover: String
 
 ## Makes saved deck `index` the active one (what battles and dungeons play).
 func use_deck(index: int) -> bool:
-	if not deck_box.set_active(index):
-		return false
+	if deck_needs_cards(index) or not deck_box.set_active(index):
+		return false  # Dec 10 (Part A): a deck under 45 cards cannot be the battle deck
 	_deck_sync_paused = true
 	deck = deck_box.build(index, deck_lookup())
 	_deck_sync_paused = false
 	save_game()
 	return true
+
+
+## Dec 10 (Part A): true when saved deck `index` holds fewer cards than a deck needs (45 with its Infrastructure). Such a deck
+## is kept (an older save may hold one) and marked "Needs 45 cards"; it cannot be made the battle deck until it is fixed.
+func deck_needs_cards(index: int) -> bool:
+	return deck_box.is_valid_index(index) and DeckValidator.too_small(deck_box.build(index, deck_lookup()).size())
+
+
+## Dec 10 (Part A), for a loaded save: when the battle deck is under 45 cards it stays in its slot, and the first saved deck
+## that is legal (else the first with 45 cards, else a new copy of the starting deck) becomes the battle deck. Returns the
+## line that tells the player ("" when nothing changed).
+const STARTER_DECK_NAME: String = "Starter Deck"
+
+
+func enforce_deck_minimum() -> String:
+	if profile == null or not deck_needs_cards(deck_box.active):
+		return ""
+	var short_deck: DeckBox.SavedDeck = deck_box.decks[deck_box.active]
+	var short_size: int = deck_box.build(deck_box.active, deck_lookup()).size()
+	var pick: int = -1
+	for index: int in range(deck_box.size()):
+		if DeckValidator.validate(deck_box.build(index, deck_lookup()), profile, null, true).is_empty():
+			pick = index
+			break
+	if pick < 0:
+		for index: int in range(deck_box.size()):
+			if not deck_needs_cards(index):
+				pick = index
+				break
+	if pick < 0:
+		var starter: Deck = CampaignStart.starter_deck(content, profile.primary_affinity)
+		var infra: CardData = content.infrastructure[int(profile.primary_affinity)] as CardData
+		while DeckValidator.too_small(starter.size()):
+			starter.cards.append(infra)
+		pick = deck_box.create(STARTER_DECK_NAME, DeckBox.ids_of(starter), DeckSlots.SLOT_COUNT)
+		if pick < 0:
+			pick = deck_box._add(STARTER_DECK_NAME, DeckBox.ids_of(starter), -1)  # all ten slots hold short decks: it lives outside the racks
+		deck_box.decks[pick].sleeve = new_deck_sleeve(deck_box.decks[pick].card_ids)
+	deck_box.set_active(pick)
+	_deck_sync_paused = true
+	deck = deck_box.build(pick, deck_lookup())
+	_deck_sync_paused = false
+	return "\"%s\" has %d cards and a deck needs %d, so \"%s\" is your battle deck for now. Finish \"%s\" at the Deck Station to use it again." % [short_deck.name, short_size, DeckValidator.MIN_DECK_SIZE, deck_box.decks[pick].name, short_deck.name]
 
 
 ## Stores the cards of `edited` in saved deck `index` (and refreshes the active deck when that is the one).
