@@ -47,7 +47,26 @@ The story takes about 12 to 20 hours. There is a good deal to do after it.
   text size and UI scale; a colour-blind aid; reduce shake, motion and flashing; battle speed up to 4x; a Low-end graphics
   preset for laptops without a graphics card; a Glossary of every keyword and rule in the pause menu.
 
-## New in this build (Dec 6)
+## New in this build (Dec 9)
+
+- **Caught Unprepared, made clear.** Until you free your first zone, every zone's gatekeeper and main dungeon are caught off
+  guard: the badge says so, with what is lower ("Enemy HP: about 20% lower. Enemy units: -1 attack.") and when it ends. Roaming
+  enemies and side dungeons always fight at full strength. When your first zone falls, a broadcast tells you Primm is on
+  alert, and from then on nothing is eased.
+- **Crosspath: the door under the well.** Elder Maren no longer knows where its key is, and neither does your map: the chest
+  is somewhere in town, off the roads. Bring her the key and she gives you The Forgotten Vault.
+- **Crosspath's hidden vault** (behind the old lever) holds one Epic card of your starting Path.
+- **Bertram's armory grows with you:** 12 pieces at the start, more after your first and second freed zones, the advanced
+  rack at level 13. Pieces still to come are shown as "Coming soon" with when they arrive.
+- **Quest arrows and markers step aside during conversations.**
+- **Tips you can click appear in the middle of the screen first,** then settle at the bottom (a switch in Settings turns
+  this off).
+- **Text fixes:** the Garbage rules no longer mention the Raccoon; Maren's first words, Bertram's hand-in and Brother
+  Bramble's greeting fit the scene; losing a fight names the place you really wake up in.
+- **Draft tables:** the Bloodsand Boots are offered only at the High Rollers table.
+- **The Verdant Dump:** Trey Pickett stands clear of the Rift station; the animals no longer turn see-through.
+
+## Earlier (Dec 6)
 
 - **Studio 3 AM: Reps and the other card games:** a card no longer grows over the results message when the pointer rests on
   it, so "Play again" and "Leave" are always in reach. The same holds for every message, picker and pop-up in the game: while

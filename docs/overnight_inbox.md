@@ -39,6 +39,13 @@ Brief: `docs/prompts/fable_dec09.md` (tag `pre-dec09`). Report: top of `docs/ove
 18. **"The equipment that draws a card whenever you take damage"** was found to be the Bloodsand Boots.
 19. **The centre-first tip** got its own Settings switch (the brief allowed reusing "hints").
 
+**Part C (checks and build)**
+
+20. **The fade probe failed twice** on one thing in the Verdant Dump: the roaming boar, about 2 m across, on the fader's line between a small prop and a tall occluder; its animation moved it across. This is a fault in the game (an animal flickering between "may go see-through" and "never"), not in today's work, and it kept a check red, so **I fixed it the narrow way: the Dump's animated animals never go see-through** (the small critters were already meant not to). Two tests. Say if you would rather the boar could fade.
+21. **The Capital walk smoke failed on its first run and passed on its second**, as it did on Dec 8: the bot's walker stops short of one waypoint (108, 63). Left as it is and listed under "What's left".
+22. **My first exported play checks B and C found no "Continue"**: the test save folder was empty and I had not run the seeding script (`exported_seed_save.txt`) first. Seeded and run again: clean. The checklist's step 14 now names the seeding step.
+23. **The test suite was not run a second time in full** after the animals fix (47 minutes): the fix touches one function, its two tests and the 24 other fade and Dump tests passed on their own, and the fade probe, the Dump walk smoke and the debug-mesh probe were run again on the final code.
+
 ## Dec 6 - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec06_day.md` (tag `pre-dec06`). Report: top of `docs/overnight_report.md`. Shots: `docs/overnight_shots/dec06/`. The five "Dec 5 night" decisions were not applied.

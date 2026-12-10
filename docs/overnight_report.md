@@ -1,3 +1,187 @@
+# Dec 8 + Dec 9 - Caught Unprepared reworked and reworded, its win rates, Crosspath's early game (the well key, the Forgotten Vault, Bertram's shelf), tips and text fixes; finished after the shutdown
+
+Briefs: `docs/prompts/fable_dec08.md` (tag `pre-dec08`) and `docs/prompts/fable_dec09.md` (tag `pre-dec09`). Shots: `docs/overnight_shots/dec08/` and `docs/overnight_shots/dec09/`. Questions logged: `docs/overnight_inbox.md`, "Dec 9" (23 items, the Dec 8 choices among them; the decisions are at the end of this section). **The "Dec 6" decisions were not applied.**
+Your save folder was hashed before and after every run today. It was `4f87d72691fe` from the start until 13:55, when **you** played campaign 3 from your editor (see "The check run and your play session" below), and `ee1c7d0144ea` after you closed it; every later run, the export and the exported checks left it at `ee1c7d0144ea`. Nothing of yours was touched by a test, a bot or a tool.
+
+**In one paragraph.** **Caught Unprepared** now covers only a zone's gatekeeper and main dungeon, only until you free your first zone, with the old numbers; roamers and side dungeons always fight at full strength; and its badge reads "The enemies are caught off guard." with the numbers and the end condition on their own lines. When the first zone falls, a Plume broadcast puts **Primm on alert**. **The win rates are measured and nothing was changed:** no first-zone gatekeeper or main dungeon moved at all; what moved is the Buffet as a second zone (the Test Kitchen 72% -> 38% cleared in one go), first-zone roamers in the Dump and the Buffet (down to 57 to 68%, Colonel Casserole to 31%), and early side dungeons (hard before, shut now). **Crosspath's early game:** Maren no longer knows where the well key is, its chest stands unmarked on the east side of town, handing her the key gives **The Forgotten Vault**, the old lever says "The hidden vault unlocks." and the hidden vault pays one random Epic of your starting Path, once. **Bertram** starts with 12 pieces and puts out the rest as zones fall. Quest arrows hide during conversations, clickable tips show in the centre first, and five text slips are fixed. **The shutdown cost nothing:** every Dec 8 part was already committed; only its win-rate check and its last part (checks, build, report) were open, and they are done here.
+
+| Part | Done | Where to look |
+|---|---|---|
+| Dec 8 A. Caught Unprepared reworked; Primm on alert | yes (Dec 8); A6, the win rates, today | `a_*` shots in `dec08/`; `tests/core/test_dec08_part_a.gd` (10) |
+| Dec 8 B. Text and dialogue fixes (five) | yes | `tests/test_dec08_part_b.gd` (9); the lines below |
+| Dec 8 C. Arrows hidden in conversations; centre-first tips | yes | `c_*` shots; `tests/ui/test_dec08_part_c.gd` (13) |
+| Dec 8 D. The well key, the Forgotten Vault, the hidden vault, Bertram's shelf | yes | `d_*` shots; `tests/test_dec08_part_d.gd` (16) |
+| Dec 8 E. Trey Pickett moved; the Bloodsand Boots only at High Rollers | yes | `e_*` shots; `tests/test_dec08_part_e.gd` (5) |
+| Dec 8 F. Checks, build, report | **today** (the Dec 8 checks had passed before the shutdown; no build or report had been made) | "Checks and build" below |
+| Dec 9 A. The Caught Unprepared wording | yes | `dec09/a_*` shots; `tests/core/test_dec09_part_a.gd` (5) |
+| Dec 9 B. The win rates (Dec 8, A6) | yes, measured; **no number changed** | `docs/design/win_rates_dec09.md`; decisions 1 to 3 |
+| Dec 9 C. Checks, build, report | yes: checks green, 1.0.0 exported, this report, the checklist and the release notes | "Checks and build" below |
+
+### What the shutdown left behind
+
+- **Committed and pushed before it:** Dec 8, Parts A to E (the last commit at 22:31). After that commit the Dec 8 run had gone on to its checks: the whole suite, the audits, every smoke and probe, the four story bots (120 of 120 each) and the 25-minute soak (0 issues) had all passed by 01:07, and the zone sims had started at 01:12. **The PC went down during the third sim batch, at about 01:24.**
+- **In the working tree this morning:** nothing changed, nothing half-written. Three untracked things: today's brief; `docs/design/sim/dec08/zone_runs.md` with the two finished sim rows; and `docs/overnight_shots/dec08/soak/` with the finished soak's log. **I kept all three** (committed). **Nothing was discarded.**
+- **Git:** `git fsck` clean, no lock files.
+- **Godot's import cache:** not damaged, so no forced re-import. (Two empty `.tmp` files in it date from Oct 16.)
+- **Your saves:** all 16 save files and backups parse as whole JSON; none was cut off mid-write.
+- **Not there:** no build, no report (it still began with "Dec 6") and no inbox section for Dec 8. The Dec 8 choices are in the "Dec 9" inbox section now, taken from its commits.
+
+### Caught Unprepared: the rule and the wording
+
+**The rule (Dec 8).** The story has no intended order of zones. **Until you free your first zone, every zone's gatekeeper fight and main-dungeon fights are Caught Unprepared**, with the numbers you kept:
+
+| Zone | Enemy HP | Enemy units |
+|---|---:|---:|
+| The Gainlands | about 15% lower | - |
+| The D.N.A. | about 19% lower | -1 attack |
+| The Endless Buffet | about 20% lower | -1 attack |
+| The Verdant Dump | about 35% lower (the floor) | -2 attack |
+
+**Roaming enemies and side dungeons always fight at full strength.** Once any zone is free, nothing is Caught Unprepared again, in any zone. Old saves follow the same rule from where they are. The code comments describe this rule and no longer a designed order (`core/zone/zone_order_ease.gd`).
+
+**The wording (Dec 9).** The name stays "Caught Unprepared". The text is one constant, so the battle's rule badge, its tooltip and the "Before the fight" card all say:
+
+> The enemies are caught off guard.
+> Enemy HP: about 35% lower. Enemy units: -2 attack.
+> Lasts until you free your first zone; then Primm is on alert.
+
+A line that does not apply is left out (the Gainlands have no attack part). Shots: `dec09/a_before_the_fight_<zone>.jpg` (all four gatekeepers, all three lines), `dec09/a_badge_in_the_battle.jpg`, `dec09/a_badge_tooltip.jpg`. The rule is not described in the Glossary, the help, the Collection Book or the dungeon map's rule list, so there was nothing else to change; a test reads the game's text files for the old line.
+
+**The Primm-on-alert line** (`dec09/a_primm_on_alert.jpg`), shown once, right after the first zone is freed, in Percival Plume's voice:
+
+> **PRIMM IS ON ALERT**
+> Every speaker in the kingdom crackles at once. "Great news, citizens! Absolutely nothing has happened, in a zone we need not name, to a ruler who is perfectly well. Purely to celebrate, His Perfection has asked every other zone to double its guard and to start expecting visitors. This has been your Deputy Minister of Good News!"
+> Nobody is Caught Unprepared from now on: every gatekeeper and main dungeon fights at full strength.
+
+**I left it as it was:** after "caught off guard", "double its guard" reads naturally. Say if "start expecting visitors" should go too (decision 4).
+
+### The win rates, before and after (nothing changed)
+
+The whole account, every row: **`docs/design/win_rates_dec09.md`**. Heroes are the model's reference player of each Path at level 5 to 8 (first zone), 9 to 11 (second), 12 to 14 (third), 15 to 17 (fourth). Dungeon numbers are "cleared in one go, no retry, none of a real run's boons": read them as a difference.
+
+**What did not move:** every gatekeeper and main dungeon of a **first** zone (the rule eases them exactly as before), and everything in the Gainlands and the D.N.A. after the first zone.
+
+| What moved | Before | After |
+|---|---:|---:|
+| **The Test Kitchen as a second zone** (main dungeon, L11) | 72% | **38%** |
+| Chef Fennel Gravois as a second zone (gatekeeper, L9) | 95% | 78% |
+| The Dump's roamers as a first zone (L6): Hungry Scarecrow / Mossy Trash Golem | 98% / 100% | **57% / 68%** |
+| The Buffet's roamers as a first zone (L6): Colonel Casserole / Gelatin Sentinel / Meatloaf Golem | 63% / 85% / 83% | **31%** (16 games) / 68% / 73% |
+| The D.N.A.'s Shambling Middle Manager as a first zone | 95% | 83% |
+| Side dungeons as a first zone (L6): the Raw Deal / the Waiting Room / the landfill | 28% / 13% / 17% | **6% / 6% / 0%** |
+| The landfill (the Dump's side dungeon) as a second / third zone | 25% / 38% | 6% / 19% |
+| The Raw Deal as a second zone | 88% | 69% |
+| The Rotheart as a second / third zone | 9% / 16% | 6% / 13% (it was the hardest dungeon before, too) |
+
+**Flags.** (1) The Test Kitchen as a second zone is the one main-path fight that reads as a wall now. (2) A Refusemancer or a Gourmand entering their own zone at level 6 now loses a roamer fight about one time in three. (3) Side dungeons before the first freed zone were not winnable in one go before and are shut now; the first-hour bots show three Paths in four walking from their gatekeeper straight into one.
+
+**The first-hour bots** (12 minutes each, as on Dec 5): the forest, the cave and Crosspath are the same for every Path (level 5, 584 gold at the armory fight), and **all four gatekeepers are won first try**. After that:
+
+| | Beefcake | Gourmand | Necrocrat | Refusemancer |
+|---|---|---|---|---|
+| Dec 5 | 11 of 13 fights won; the House of Gains freed at 6 min | 10 of 12; the Raw Deal's third fight lost twice | 9 of 12; two losses in the Waiting Room | 10 of 11; the landfill's third fight lost once |
+| Dec 9 | 11 of 13; **the House of Gains lost twice, not freed at 12 min** | 9 of 11; the Raw Deal lost twice | 8 of 12; the Waiting Room lost three times | 10 of 12; one roamer fight and the landfill's third fight lost |
+
+The Beefcake line is the odd one: its dungeon is eased exactly as before. One run is one run and I found no cause; it deserves a look by hand.
+
+### The well key and the Forgotten Vault (Dec 8, Part D1)
+
+1. **Maren offers "The Door Under the Well"** and no longer knows where the key is: "The key went missing long before my time, and I couldn't tell you where it got to, dearie. I only know it never left Crosspath..." The step reads **"Find the key to the door under the well"**; its "Where" line says nobody knows, a small chest somewhere off the roads.
+2. **The chest's new spot:** the east side of Crosspath, just off the Buffet road, in plain view from the road (about x 54, z 19.5; it stood beside the well on the west side). `dec08/d_key_chest_new_spot.jpg`, `dec08/d_key_chest_from_the_road.jpg`. **No quest marker, no arrow, no map mark** on it; the quest audit accepts this one step as a deliberate search.
+3. **Handing her the key gives "The Forgotten Vault"**: the existing follow-up quest ("Under the Old Well") renamed and now given in her words at the hand-in, pointing at the iron hatch beside the well. It is one quest, not two: the vault's chain is not doubled.
+4. The four story bots walk this flow (find the chest, hand in, go down): 120 of 120 steps on each of the four Paths today.
+
+### The hidden vault (Dec 8, Part D2)
+
+The old lever in Crosspath now says **"The hidden vault unlocks."** The hidden vault pays **one random Epic card of your starting Path** (that Path's ordinary single-Path Epics), shown in a reward box, saved, **once**. A save that already opened the vault is not paid again. This is the one exception to the starting-Path rule, as you asked (`core/dungeon/hidden_vault.gd`).
+
+### Bertram's unlock schedule (Dec 8, Part D3)
+
+| When | What he puts out | Pieces |
+|---|---|---|
+| From the start (once the armory quest opens the shop) | 2 helms (Thinking Cap, Saucepan Helmet), 3 weapons (Practice Foil, Card-Sleeve Gauntlets, Wicked Dagger), 2 armors (Cardboard Cuirass, Pathwork Waistcoat), 2 boots (Shuffle Slippers, Steady Sandals), 3 relics (Fair-Play Badge, Lucky Pack Wrapper, Lucky Dice) | **12** |
+| After the first freed zone | one more per slot: Dealer's Visor, Tinker's Wrench, Solid Plate, Traveler's Boots, Extra Pocket | **5** |
+| After the second freed zone | X-Ray Goggles, Rolled-Up Rulebook, Pocket Hourglass | **3** |
+| At level 13 | the advanced rack, as before | 6 |
+
+A piece not yet for sale shows as **"Coming soon"** with when it comes ("After you free your first zone", "After you free 2 zones", "At level 13"). A piece you already own is never hidden. Prices are unchanged. `dec08/d_bertram_at_the_start.jpg`, `dec08/d_bertram_after_the_first_zone.jpg`.
+
+### The other Dec 8 parts, briefly
+
+- **B. Text fixes.** The Eat Garbage glossary entry and first-time hint no longer mention the Raccoon. Maren's first meeting loses "half-drowned" (and "dripping" at the cave mouth). Bertram's "all five equipment slots" line and the pop-up's slot line are gone. A lost fight's notice names the place you actually wake in (Crosspath's town square, a zone's hub, the forest clearing). Brother Bramble's greeting fits a meeting outdoors.
+- **C1. Quest arrows, goal chevrons and marks hide while a conversation or cutscene is open** and come back after (the town, the zones, the Capital, the forest). `dec08/c_arrows_*.jpg`.
+- **C2. A clickable tip shows in the centre first** (2.6 s, or until a click, key or stick), then glides down to its usual spot and stays clickable; it waits unseen through a battle or a conversation; it has its own switch in Settings. `dec08/c_tip_*.jpg`.
+- **E1. Trey Pickett in the Verdant Dump** stands to the right of the entrance, 16 m from Rip's Rift station (he stood 3 m from it). `dec08/e_trey_*.jpg`.
+- **E2. The Bloodsand Boots** (whenever you are dealt damage, draw a card) are drafted only at the High Rollers table, by you and by the opponents.
+
+### Every changed line
+
+`docs/dialogue/dec08_lines.csv` (22 rows, with `_ids.txt`) and `docs/dialogue/dec09_lines.csv` (1 row: the badge's first line). The Dec 8 file's badge row shows today's wording as its new line. No card text changed on either day, so there is nothing to copy into your Card List sheet.
+
+| Where | Was | Is |
+|---|---|---|
+| The Caught Unprepared badge | "You reached this zone earlier than its foes expected..." (until Dec 8); "They weren't expecting you this soon." (Dec 8) | "The enemies are caught off guard." + the numbers line + "Lasts until you free your first zone; then Primm is on alert." |
+| Primm on alert (title, broadcast, rule line) | (new) | as quoted above |
+| Eat Garbage: the first-time hint and the glossary text | "...A Raccoon makes the energy free..." | the Raccoon sentence removed |
+| Maren, first meeting | "...a half-drowned stray who can barely stand." | "...a stray who can barely stand." |
+| Maren, naming your Path | "...before you go dripping on anybody else's floor." | "...before you go tracking cave dust across anybody else's floor." |
+| Bertram, handing in the armory quest | "And all five equipment slots are yours now: helm, weapon, armor, boots, relic." | (removed, with the pop-up's "All five equipment slots" line) |
+| Brother Bramble, first meeting | "...would you mind closing the door behind you, and locking it, and perhaps checking the window? The vines keep trying the latch." | "...would you mind standing a little nearer the greenhouse, and not with your back to the hedge, and perhaps keeping an eye on your bootlaces? The vines have started trying people's ankles." |
+| The Door Under the Well: summary, step, "Where" | the key is in the small chest beside the well | the key was lost long ago and never left Crosspath; "Find the key to the door under the well"; nobody knows where |
+| Maren, offering it / while it is open / at the hand-in / after it | she says where the chest is | she does not know and asks you to look; at the hand-in she feels the key's bow; then she gives The Forgotten Vault by name |
+| The follow-up quest: title, summary, step | "Under the Old Well" | "The Forgotten Vault"; "...clear the Forgotten Vault" |
+| The old lever | "Something deep in the vault unlocks." | "The hidden vault unlocks." |
+| A lost fight's notice | always "the forest clearing" | the place you wake in |
+
+### The check run and your play session
+
+You opened the editor at 13:54 and played campaign 3 from it from 13:55 while my check run was on the last group of the test suite. The suite's guard then reported "REAL SAVES TOUCHED". **It was your game, not a test:** the changed files are campaign 3's autosaves and their screenshot at 13:55 and 14:05, written by the game your editor started; the suite runs headless under the save guard and writes no screenshot. I stopped my checks at once (only my own processes), waited until both your windows were closed (14:34), and ran everything else after that. No Godot of yours was open when I looked before each later run and before the export.
+
+### Checks and build
+
+| Check | Result |
+|---|---|
+| The whole test suite (sharded, small groups) | **4,459 of 4,461 passed, 0 failing**, 2 pending (47 min). It ran before the animals fix; the fix's 2 new tests and the 24 other fade and Dump tests were run on their own after it: 26 of 26 |
+| The card audit (cards, tokens, interactions, items), the equipment audit, the encounter rules audit | 76 interactions, 19 items, 94 pieces and stacks, 182 rules (170 probed): **0 failing** |
+| The draft smoke | OK, 609 checks |
+| The eight walk smokes | all OK (reach: 38 targets). **The Capital walk failed once and passed on a second run** (below) |
+| `gamepad_smoke` | OK |
+| The probes: feet, bunting (36), markers (776), building overlap (45), NPC visibility, quest hand-in (33), signs (56), arrow signs, Rip stations, debug meshes (13 area states), hover (0 problems at three sizes) | all passed |
+| **The fade probe** | **failed twice, fixed, passed twice** (below) |
+| The four story bots, new game to the postgame, one after another | **120 of 120 steps on each of the four Paths**, through the new well-key search and the Forgotten Vault quest |
+| The first-hour bots, one per Path | run; see the win rates above |
+| The 25-minute soak with the save guard | 1,707 steps, **0 issues** (`docs/overnight_shots/dec09/soak/`) |
+| The export | **`builds/TheWaywardPath-v1.0.0-windows.zip`, 833.7 MB (833,696,736 bytes), exported 17:44 Dec 9** (build stamp 2026-12-09 17:35, commit fbac42fd), with the stock executable; unpacked 990 MB |
+| The exported smoke | PASSED (1.0.0), 20 checks |
+| The three exported play checks (A, B, C) on a fresh test pack | all ran to the end, 0 script errors, every button found. (My first B and C runs had no test save to continue from: I had left out the seeding step. Seeded, run again, clean) |
+| A test bug report from the exported build | one zip with `note.txt` (version 1.0.0, built 2026-12-09 17:35), `report.json`, `system.txt`, `screenshot.png`, the three logs and the settings; **no mention of the home folder anywhere in it** |
+
+**Two checks did not pass first time.**
+
+- **The fade probe: a real, small fault, fixed.** The Verdant Dump's roaming boar is about 2 m across, exactly on the occlusion fader's line between "small prop" (never fades) and "tall occluder" (may go see-through), and its walking animation moved it across that line. So the probe passed or failed by the moment it looked (it passed on Dec 8, failed twice today). **The Dump's animated animals now never go see-through** (`HeapModels.pet` names their type once: the boar, the goat, the raccoon, the stable animals, the small critters). `tests/world/test_dec09_pets_never_fade.gd` (2 tests). The probe passed twice after it, with the Dump walk smoke and the debug-mesh probe. This is the only game change today besides the wording.
+- **The Capital walk smoke: the bot's walker, not the Capital.** It stopped 3.4 m short of one waypoint (108, 63) and the same smoke passed unchanged on the second run. The Dec 8 run did the same (failed at 22:48, passed at 01:12). I did not change it; it is in "What's left".
+
+**The zip:** `builds/TheWaywardPath-v1.0.0-windows.zip`, 833.7 MB, unpacked 990 MB (7.6 KB larger than Dec 6's). Not uploaded anywhere.
+
+### What's left
+
+- **Your decisions** below (the first three are about the win rates) and the open "Dec 6" ones.
+- **Playing it:** the well-key search (is the chest fair to find without a marker?), the Forgotten Vault hand-in, the hidden vault's Epic, Bertram's smaller shelf, the centre-first tips, and a first zone's roamers at full strength.
+- **The House of Gains at level 5 to 6**, by hand (the Beefcake first-hour run).
+- **The Capital walk smoke's one flaky waypoint** (108, 63): it has failed on the first run and passed on the second two days running. Worth a look at the walker's route there; the Capital itself was not touched.
+- **Two sim rows are small samples** (Colonel Casserole as a first-zone roamer, 16 games; the Dump's side dungeon as a first zone, 12 runs); they are slow fights. A longer run can firm them up if a decision hangs on them.
+- **Nothing to copy into the Card List sheet:** no card text changed.
+- Everything in the release checklist's "Needs you" list (`docs/release/RELEASE_CHECKLIST.md`).
+
+### Decisions needed
+
+1. **Roamers of a first zone at full strength** (the Dump's 57 to 68%, the Buffet's 31 to 73% at level 6). **Recommendation: give roamers the first-zone ease back**, ending with the first freed zone like the gatekeeper's. They are the first fights inside a new player's own zone.
+2. **Side dungeons before the first freed zone** (0 to 6% in one go for three of four; the first-hour bots walk into them). **Recommendation: keep them at full strength and say so on the door** ("meant for later"), or do not point a new player's quest at them yet. They were not winnable early before either.
+3. **The Buffet as a second zone** (the Test Kitchen 72% -> 38%, Gravois 95% -> 78%). **Recommendation: leave it for the playtest;** if it reads as a wall, the lightest fix is the old -1 attack in the Test Kitchen until two zones are free.
+4. **The Primm-on-alert broadcast** still says "...to start expecting visitors". **Recommendation: keep it** (it is Plume talking, after the fact); say if you want it gone with the old badge line.
+5. **The Beefcake first hour** (the House of Gains not freed in the bot's 12 minutes, where it was at 6 on Dec 5). **Recommendation: play the House of Gains once at level 5 to 6 with Bertram's starting shelf** before changing anything; if it feels harder, the shelf's 12 starting pieces are the first place to look.
+6. **The "Dec 6" decisions are still open** (the smaller executable, the music size, and the two others there). **Recommendation: as written there;** today's build uses the stock executable and the music as it was.
+
 # Dec 6 - the Reps results fix, the Gainlands' floating cones, and size without visible loss
 
 Brief: `docs/prompts/fable_dec06_day.md` (tag `pre-dec06`). Shots: `docs/overnight_shots/dec06/`. Questions logged: `docs/overnight_inbox.md`, "Dec 6" (14 items; the decisions are at the end of this section).
