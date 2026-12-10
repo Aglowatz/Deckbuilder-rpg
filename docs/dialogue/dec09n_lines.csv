@@ -10,3 +10,5 @@
 "app/game_session.gd::KEEP_NONE_LINE","Draft, the result","(notice)","A won draft with no unlocked card in the deck","","None of these cards is unlocked yet, so there is no card to keep this time."
 "ui/draft/draft_screen.gd::keep_line","Draft, the card to keep","(notice)","A won draft with locked cards","Keep one card of your drafted deck. It goes into your collection.","Keep one card of your drafted deck. It goes into your collection. Darker cards are not unlocked yet."
 "core/draft/draft_gear.gd::first_pick_fedora","Equipment","First-Pick Fedora","Equipment text","Your opening hand has 1 more card.","The first card you play each duel costs 2 less."
+"ui/zone/card_match_screen.gd::result_popup","Dex's matching table","(result pop-up)","When a table ends","","You beat Dex! / All pairs found! / Out of moves / Your prize, when you turn in the Circuit: / This table is beaten. It counts toward the Circuit. / No reward this time. Deal again whenever you like."
+"ui/widgets/reward_chips.gd::essence_each","Reward chips","(notice)","A reward of the same essence for all four Paths","1 Beefcake/Gourmand/Necrocrat/Refusemancer essence","1 essence of each Path"

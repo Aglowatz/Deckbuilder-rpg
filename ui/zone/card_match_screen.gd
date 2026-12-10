@@ -147,6 +147,9 @@ func _build() -> void:
 
 
 func _new_game() -> void:
+	if result_popup != null and is_instance_valid(result_popup):
+		result_popup.queue_free()
+		result_popup = null
 	game = MatchGame.new()
 	game.max_moves = CardMatchCircuit.TABLE_MAX_MOVES
 	_busy = false
@@ -311,7 +314,39 @@ func _finish() -> void:
 	var leave: FancyButton = FancyButton.make("Leave", &"", Vector2(200, 60))
 	leave.pressed.connect(request_close)
 	row.add_child(leave)
+	_show_result_popup(won, beat, earned, line)
 	table_finished.emit(won, game.moves, earned)
+
+
+## Dec 9 night (Part B6): the standard result pop-up, like every other minigame's: won or lost, what was earned with its picture,
+## and a Continue button (it closes the pop-up; "Deal again" and "Leave" wait on the table behind it).
+var result_popup: AnnouncementScreen = null
+
+
+func _show_result_popup(won: bool, beat: bool, earned: bool, line: String) -> void:
+	if result_popup != null and is_instance_valid(result_popup):
+		result_popup.queue_free()
+	var title_text: String = "You beat Dex!" if beat else ("All pairs found!" if won else "Out of moves")
+	var lines: Array[String] = ["★★★" if beat else ("★★" if won else "☆")]
+	var reward: Dictionary = {}
+	if earned and table == CardMatchCircuit.FINAL:
+		lines.append("Your prize, when you turn in the Circuit:")
+		var quest: QuestData = CardMatchCircuit.quest()
+		reward = {"equipment": CardMatchCircuit.PRIZE_ID, "gold": quest.reward_gold, "xp": quest.reward_xp}
+	elif earned:
+		lines.append("This table is beaten. It counts toward the Circuit.")
+	elif not won:
+		lines.append("No reward this time. Deal again whenever you like.")
+	result_popup = AnnouncementScreen.make(title_text, line, lines, UIStyle.GOLD if won else Color("ff9d98"))
+	result_popup.name = "MatchResult"
+	result_popup.reward = reward
+	result_popup.sting = "none"
+	result_popup.set_meta("won", won)
+	add_child(result_popup)
+	result_popup.finished.connect(func() -> void:
+		if result_popup != null and is_instance_valid(result_popup):
+			result_popup.queue_free()
+		result_popup = null)
 
 
 ## Overnight Nov 9, Part 3: the rules in one line - what a move is, Dex's score and the limit.

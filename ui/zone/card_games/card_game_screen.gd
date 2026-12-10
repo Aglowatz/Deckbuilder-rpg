@@ -462,6 +462,19 @@ func finish(won: bool, stars: int, headline: String, detail: String) -> void:
 	reward_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	reward_label.custom_minimum_size = Vector2(760, 0)
 	box.add_child(reward_label)
+	# Dec 9 night (Part B5): each reward with its small square icon beside its name (the line of words stays for a result that
+	# pays nothing: "No reward this time", "Already won")
+	var shown: Dictionary = reward.duplicate() if won else {}
+	if not str(shown.get("gear_shown", "")).is_empty():
+		shown["equipment"] = str(shown["gear_shown"])  # a piece the game hands over itself: its picture and name stand for the line
+		shown.erase("text")
+	var chips: HFlowContainer = RewardChips.row(shown, 40.0, 28)
+	if chips.get_child_count() > 0:
+		chips.custom_minimum_size = Vector2(760, 0)
+		box.add_child(chips)
+		reward_label.visible = false
+	else:
+		chips.free()
 	var row: HBoxContainer = UIKit.hbox(16)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_child(row)

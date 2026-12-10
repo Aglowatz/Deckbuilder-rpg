@@ -81,6 +81,7 @@ func _pay(stars: int) -> Dictionary:
 		var piece: EquipmentData = Session.content.equipment_piece(def.puzzle_equipment_id)
 		if piece != null:
 			result["text"] = "%s joins your gear" % piece.source_name
+			result["gear_shown"] = piece.id  # Dec 9 night (Part B5): the result shows the piece with its picture
 	return result
 
 

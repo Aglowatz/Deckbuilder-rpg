@@ -10,6 +10,10 @@ var title: String = ""
 var body: String = ""
 var extra_lines: Array[String] = []
 var accent: Color = UIStyle.GOLD
+## Dec 9 night (Parts B6, B7): a reward shown under the lines as chips, each with its picture (see RewardChips for the keys).
+var reward: Dictionary = {}
+## The text of the button ("Continue").
+var button_text: String = "Continue"
 ## The registry sting played with the announcement (STG-ZONE-BEEF...); "" = the level-up fanfare.
 var sting: String = ""
 var _panel: PanelContainer
@@ -61,8 +65,15 @@ func _ready() -> void:
 		row.add_theme_color_override("font_color", accent)
 		row.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		column.add_child(row)
+	if not reward.is_empty():
+		var chips: HFlowContainer = RewardChips.row(reward, 46.0, 28, accent)
+		if chips.get_child_count() > 0:
+			chips.custom_minimum_size = Vector2(820, 0)
+			column.add_child(chips)
+		else:
+			chips.free()
 	column.add_child(UIKit.spacer(6))
-	var button: FancyButton = FancyButton.make("Continue", &"PrimaryButton", Vector2(260, 62))
+	var button: FancyButton = FancyButton.make(button_text, &"PrimaryButton", Vector2(260, 62))
 	button.name = "ContinueButton"
 	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	button.pressed.connect(_continue)

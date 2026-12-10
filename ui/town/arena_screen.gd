@@ -76,11 +76,19 @@ func _result_banner(story: StoryText) -> Control:
 	head.custom_minimum_size = Vector2(1500.0 - _narrow(), 0)
 	column.add_child(head)
 	if bool(result.get("first_clear", false)):
-		var prize: Label = UIKit.label("Prize: %s" % reward_text(result.get("reward", {}) as Dictionary), &"", 24, UIStyle.GOLD)
+		# Dec 9 night (Part B7): the prize with its pictures (the line of words stays for a reader and the tests)
+		var prize_row: HBoxContainer = UIKit.hbox(14)
+		var prize: Label = UIKit.label("Prize:", &"", 24, UIStyle.GOLD)
 		prize.name = "ArenaPrizeLine"
-		column.add_child(prize)
+		prize.set_meta("full_text", "Prize: %s" % reward_text(result.get("reward", {}) as Dictionary))
+		prize_row.add_child(prize)
+		var prize_chips: HFlowContainer = RewardChips.row(result.get("reward", {}) as Dictionary, 34.0, 24)
+		prize_chips.alignment = FlowContainer.ALIGNMENT_BEGIN
+		prize_chips.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		prize_row.add_child(prize_chips)
+		column.add_child(prize_row)
 	elif won and int(result.get("replay_gold", 0)) > 0:
-		column.add_child(UIKit.label("+%d gold" % int(result["replay_gold"]), &"", 22, UIStyle.GOLD))
+		column.add_child(RewardChips.row({"gold": int(result["replay_gold"])}, 30.0, 22))
 	return panel
 
 
@@ -126,6 +134,20 @@ func _row(encounter: ArenaEncounter, story: StoryText) -> Control:
 		prize.tooltip_text = piece.tooltip_text()
 		prize.mouse_filter = Control.MOUSE_FILTER_STOP
 	prize_box.add_child(prize)
+	# Dec 9 night (Part B7): the bout's prize as pictures with names (the words alone before)
+	var row_chips: HFlowContainer = RewardChips.row(ArenaScenario.resolve_reward(encounter, Session.profile.primary_affinity), 30.0, 20)
+	if row_chips.get_child_count() > 0:
+		row_chips.name = "PrizeChips"
+		row_chips.alignment = FlowContainer.ALIGNMENT_BEGIN
+		row_chips.add_theme_constant_override("h_separation", 14)
+		row_chips.custom_minimum_size = Vector2(320.0 - _narrow() * 0.2, 0)
+		if piece != null:
+			row_chips.tooltip_text = piece.tooltip_text()
+			row_chips.mouse_filter = Control.MOUSE_FILTER_STOP
+		prize_box.add_child(row_chips)
+		prize.visible = false
+	else:
+		row_chips.free()
 	var button: FancyButton = FancyButton.make(story.text("arena.screen.replay" if cleared else "arena.screen.fight"), &"" if cleared else &"PrimaryButton", Vector2(220.0 - _narrow() * 0.1, 60))
 	button.name = "Fight_%s" % encounter.id
 	button.pressed.connect(func() -> void: fight_chosen.emit(encounter.id))
@@ -162,6 +184,17 @@ func _podium() -> Control:
 		prize.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		prize.custom_minimum_size = Vector2(300 if not locked else 120, 0)
 		box.add_child(prize)
+		if not locked:
+			var tier_chips: HFlowContainer = RewardChips.row(ArenaDefs.TIER_PRIZES.get(tier, {}) as Dictionary, 30.0, 20)
+			if tier_chips.get_child_count() > 0:
+				tier_chips.name = "PodiumChips"
+				tier_chips.alignment = FlowContainer.ALIGNMENT_BEGIN
+				tier_chips.add_theme_constant_override("h_separation", 14)
+				tier_chips.custom_minimum_size = Vector2(300, 0)
+				box.add_child(tier_chips)
+				prize.visible = false
+			else:
+				tier_chips.free()
 		if locked:
 			box.modulate = Color(0.6, 0.6, 0.65, 0.8)
 		line.add_child(box)
@@ -181,11 +214,13 @@ func _show_result_popups() -> void:
 		skip_victory_for_shot = false
 		await _tier_popup()
 		return
+	# Dec 9 night (Part B7): the prize as pictures with names (it was one line of words)
 	var lines: Array[String] = []
+	var prize: Dictionary = {}
 	if bool(result.get("first_clear", false)):
-		lines.append(reward_text(result.get("reward", {}) as Dictionary))
+		prize = (result.get("reward", {}) as Dictionary).duplicate()
 	elif int(result.get("replay_gold", 0)) > 0:
-		lines.append("%d gold" % int(result["replay_gold"]))
+		prize = {"gold": int(result["replay_gold"])}
 	# Fable Nov 20 (Part 7): a solved puzzle repeats its "What you just did" line with the prize
 	var solved: ArenaEncounter = ArenaDefs.find(str(result.get("id", "")))
 	var body: String = "You won on the sand. Here is what you take home:"
@@ -193,6 +228,7 @@ func _show_result_popups() -> void:
 		body = "What you just did: %s" % solved.lesson
 	var victory: AnnouncementScreen = AnnouncementScreen.make("Puzzle solved!" if solved != null and solved.is_puzzle() else "Victory!", body, lines)
 	victory.name = "ArenaVictory"
+	victory.reward = prize
 	add_child(victory)
 	await victory.finished
 	victory.queue_free()
@@ -208,8 +244,9 @@ func _tier_popup() -> void:
 			body_text += " %s is open!" % story.text("arena.tier.%d" % int(result["next_tier"]))
 		else:
 			body_text += " You have beaten the whole Undercroft. More copies of Announcer Grand Bellows are sold at Sable's stall."
-		var done: AnnouncementScreen = AnnouncementScreen.make("Tier complete!", body_text, ["Tier prize: %s" % reward_text(result.get("tier_prize", {}) as Dictionary)])
+		var done: AnnouncementScreen = AnnouncementScreen.make("Tier complete!", body_text, ["Tier prize:"] as Array[String])
 		done.name = "ArenaTierComplete"
+		done.reward = (result.get("tier_prize", {}) as Dictionary).duplicate()  # Dec 9 night (Part B7): with pictures
 		add_child(done)
 		await done.finished
 		done.queue_free()

@@ -386,7 +386,12 @@ func test_the_result_banner_announces_the_prize() -> void:
 	add_child_autofree(screen)
 	await wait_frames(3)
 	assert_not_null(screen.find_child("ArenaResultBanner", true, false))
-	assert_true((screen.find_child("ArenaPrizeLine", true, false) as Label).text.contains("gold"))
+	# Dec 9 night (Part B7): the prize is shown as pictures with names beside "Prize:"
+	var prize_line: Label = screen.find_child("ArenaPrizeLine", true, false) as Label
+	assert_true(str(prize_line.get_meta("full_text")).contains("gold"))
+	var chips: Control = prize_line.get_parent().find_child(RewardChips.ROW_NAME, true, false) as Control
+	assert_true(RewardChips.names_of(chips).has("gold"))
+	assert_true(RewardChips.all_pictured(chips))
 
 
 ## Overnight Nov 19 (Part 1.4): no banner across the top; the bout's rules are the first line of "Rules of this fight".
