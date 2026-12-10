@@ -209,3 +209,15 @@ func test_plume_still_says_start_expecting_visitors() -> void:
 	var story: StoryText = StoryText.shared()
 	assert_string_contains(story.text("zone.primm_alert.body"), "to start expecting visitors")
 	assert_eq(story.text("zone.primm_alert.line"), "Nobody is Caught Unprepared from now on: gatekeepers, roaming enemies and main dungeons are ready for you.")
+
+
+# ---- 10. the two old smokes ----
+
+func test_the_two_failing_old_smokes_are_retired() -> void:
+	for gone: String in ["res://tools/battle_human_turns_smoke.gd", "res://tools/battle_human_turns_smoke.tscn", "res://tools/run_battle_human_smoke.sh",
+			"res://tools/card_games_smoke.gd", "res://tools/card_games_smoke_launcher.gd", "res://tools/card_games_smoke_launcher.tscn", "res://tools/run_card_games_smoke.sh"]:
+		assert_false(FileAccess.file_exists(gone), "%s is retired" % gone)
+	var readme: String = FileAccess.get_file_as_string("res://README.md")
+	assert_false(readme.contains("run_battle_human_smoke") or readme.contains("run_card_games_smoke"), "the read-me no longer lists them")
+	for kept: String in ["res://tools/run_gamepad_smoke.sh", "res://tools/run_hover_probe.sh", "res://tools/run_capital_walk_smoke.sh"]:
+		assert_true(FileAccess.file_exists(kept), "%s stays" % kept)

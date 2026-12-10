@@ -121,7 +121,6 @@ cheats (`docs/dev_menu.md`). It does not exist in a release export.
 
 ```
 tools/run_tests.sh                  # GUT unit tests (headless)
-tools/run_battle_human_smoke.sh     # regression test: 6+ human battle turns via injected mouse only (windowed)
 tools/run_gamepad_smoke.sh          # regression test: the controller through the title, the town, a shop and a battle (windowed)
 tools/shot.sh <scene> <name> [--k=v] # screenshot of a scene to _screenshots/<name>.png (git-ignored)
 Godot --path . res://tools/battle_smoke.tscn   # one battle through real mouse clicks
