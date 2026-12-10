@@ -860,6 +860,9 @@ func _anchors() -> void:
 	_at("pickup_fert_3", 38.0, 50.0)
 	_at("pickup_junk_3", 75.0, 48.0)
 	_at("pickup_bean_3", 40.0, 20.0)
+	# Dec 9 night (Part B8): the Compost Terrace's own bean, five metres from the East Sprout Mound, and a spare on the Commons
+	_at("pickup_bean_4", 57.0, 56.0)
+	_at("pickup_bean_5", 58.0, 112.0)
 	_at("chute_b_end", 27.0, 50.0)
 	_at("barricade_gate", 48.0, 45.5)
 	# T3, the Overgrown Plateau: the road to the root gate, the avenue past Rust Peak (the Seed Shrine on its summit) to the Trash Panda Throne.

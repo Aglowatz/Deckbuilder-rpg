@@ -46,6 +46,9 @@ const PICKUPS: Dictionary = {
 	"bean_1": "Magic Bean",
 	"bean_2": "Magic Bean",
 	"bean_3": "Magic Bean",
+	# Dec 9 night (Part B8): one bean for each of the four sprout mounds, and a spare (there were three beans for four mounds)
+	"bean_4": "Magic Bean",
+	"bean_5": "Magic Bean",
 	"fert_1": "Sack of Fertilizer",
 	"fert_2": "Sack of Fertilizer",
 	"fert_3": "Sack of Fertilizer",
