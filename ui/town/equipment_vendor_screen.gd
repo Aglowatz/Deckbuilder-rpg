@@ -108,7 +108,7 @@ func _make_tile(piece: EquipmentData, price: int, locked: bool, teaser: String, 
 	holder.add_child(column)
 	# Overnight Oct 29, Phase 2: the slot and the rarity (in the rarity colour) on one line, the effect readable on the tile, and a verdict against what is worn.
 	var rarity: int = clampi(int(piece.rarity), 0, 3)
-	var slot_label: Label = UIKit.label("???" if locked else GearText.kind_line(piece), &"MutedLabel", 15, UIStyle.MUTED if locked else CardView.RARITY_COLORS[rarity].lerp(UIStyle.PARCHMENT, 0.2), HORIZONTAL_ALIGNMENT_CENTER)
+	var slot_label: Label = UIKit.label("" if locked else GearText.kind_line(piece), &"MutedLabel", 15, UIStyle.MUTED if locked else CardView.RARITY_COLORS[rarity].lerp(UIStyle.PARCHMENT, 0.2), HORIZONTAL_ALIGNMENT_CENTER)
 	column.add_child(slot_label)
 	if not locked:
 		holder.add_theme_stylebox_override("panel", UIStyle.box(Color(0.08, 0.07, 0.1, 0.9), Color(CardView.RARITY_COLORS[rarity], 0.7), 2, 10))

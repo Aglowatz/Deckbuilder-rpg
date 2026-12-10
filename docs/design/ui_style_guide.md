@@ -74,8 +74,11 @@ Rules:
 - A tile's content fills the tile or sits in its middle. **No tile shows an empty slab** because another state of the
   same tile needs more room (Fenwick, Dec 9).
 - Tiles of one row line up: the same picture height and the same text block height in every tile.
-- A locked thing shows what it is (its picture, or a parcel), the words "Not in stock yet" / "Locked" / "Not unlocked yet",
-  and when it opens. Never "???" alone.
+- A locked thing shows what it is (its picture, a parcel or the padlock) and says so in words, with when it opens:
+  **"Not in stock yet"** for goods a shop will sell later (Fenwick, Tilly, Threadwell; "Coming soon" at Bertram's, the
+  owner's Dec 8 wording), **"Locked"** for a fight, a tier or a price, **"No station yet"** on the travel map.
+- "???" is only for things the player has not discovered: an entry of the Collection Book, a hidden feat, an unvisited
+  dungeon's name, a later arena tier's prize. It is never the name of something a shop shows on its shelf.
 
 ## 6. Pictures and icons
 

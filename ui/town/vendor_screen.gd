@@ -235,8 +235,8 @@ func _refresh() -> void:
 		var card: CardData = _cards[id] as CardData
 		var price_label: Label = _price_labels[id] as Label
 		if bool(_locked.get(id, false)):
-			IconArt.set_price_text(price_label, "???")
-			price_label.add_theme_color_override("font_color", UIStyle.MUTED)
+			IconArt.set_price_text(price_label, "Locked")  # Dec 9 night (Part E): it said "???" where the price goes
+			price_label.add_theme_color_override("font_color", UIStyle.PARCHMENT.darkened(0.12))
 			continue
 		var owned: int = Session.owned_count(card.id)
 		var for_sale: bool = CardPricing.is_for_sale(card, owned, Session.copy_cap(card))

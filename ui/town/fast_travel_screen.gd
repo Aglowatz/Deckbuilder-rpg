@@ -29,7 +29,9 @@ func _build() -> void:
 	scroll.add_child(list)
 	for station_id: String in shown_station_ids(Session.flags):
 		list.add_child(_row(station_id, story))
-	var warning: Label = UIKit.label(story.text("travel.warning"), &"MutedLabel", 19)
+	# Dec 9 night (Part E, the style guide): a rule the player must read is parchment, not the caption grey it was (it nearly vanished).
+	var warning: Label = UIKit.label(story.text("travel.warning"), &"", 20, UIStyle.PARCHMENT.darkened(0.1))
+	warning.name = "TravelWarning"
 	warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	warning.custom_minimum_size = Vector2(1500, 0)
 	body.add_child(warning)

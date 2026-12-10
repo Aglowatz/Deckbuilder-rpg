@@ -101,6 +101,10 @@ func _all_locked(grid: GridContainer) -> bool:
 	return grid.get_child_count() > 0
 
 
+const LOCKED_TITLE: String = "Not in stock yet"
+const LOCKED_TEXT: String = "A mysterious supply."
+
+
 func _make_tile(item: ItemData, price: int, locked: bool, teaser: String) -> Control:
 	var holder: PanelContainer = UIKit.panel(&"DarkPanel")
 	holder.custom_minimum_size = TILE_SIZE
@@ -116,11 +120,15 @@ func _make_tile(item: ItemData, price: int, locked: bool, teaser: String) -> Con
 	# freed: five stray TextureRects for the five locked items, alive until the game closed)
 	var icon: TextureRect = IconArt.rect("ICON-PADLOCK", 64.0) if (locked and IconArt.has("ICON-PADLOCK")) else IconArt.item_glyph(item, Color(0.4, 0.4, 0.46) if locked else UIStyle.PARCHMENT, 64.0)
 	icon_row.add_child(icon)
-	var title: Label = UIKit.label("???" if locked else item.display_name, &"", 20, UIStyle.PARCHMENT if not locked else UIStyle.MUTED, HORIZONTAL_ALIGNMENT_CENTER)
+	# Dec 9 night (Part E, the style guide): a locked supply says "Not in stock yet" and when it arrives (its teaser, which only the
+	# hover showed). It said "???", "A mysterious supply." and "???" again where the price goes.
+	var title: Label = UIKit.label(LOCKED_TITLE if locked else item.display_name, &"", 20, UIStyle.PARCHMENT if not locked else UIStyle.PARCHMENT.darkened(0.12), HORIZONTAL_ALIGNMENT_CENTER)
+	title.name = "ItemName"
 	title.custom_minimum_size = Vector2(TILE_SIZE.x - 20, 0)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD
 	column.add_child(title)
-	var desc: Label = UIKit.label("A mysterious supply." if locked else item.description, &"MutedLabel", 15, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_CENTER)
+	var desc: Label = UIKit.label((teaser if not teaser.is_empty() else LOCKED_TEXT) if locked else item.description, &"MutedLabel", 15, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_CENTER)
+	desc.name = "ItemText"
 	desc.custom_minimum_size = Vector2(TILE_SIZE.x - 20, 0)
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD
 	column.add_child(desc)
@@ -151,8 +159,7 @@ func _refresh() -> void:
 		var item: ItemData = _items[id] as ItemData
 		var price_label: Label = _price_labels[id] as Label
 		if bool(_locked.get(id, false)):
-			IconArt.set_price_text(price_label, "???")
-			price_label.add_theme_color_override("font_color", UIStyle.MUTED)
+			price_label.visible = false
 			continue
 		var price: int = Session.effective_price(stock.price_for(item.id))
 		IconArt.set_price(price_label, price)

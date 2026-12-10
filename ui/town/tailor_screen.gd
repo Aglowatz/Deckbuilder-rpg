@@ -10,6 +10,8 @@ extends OverlayScreen
 ## (a colour needs the cloak on the body to judge). Bought dyes are worn here or picked in the Wardrobe.
 
 const PREVIEW_SIZE: float = 380.0
+## Dec 9 night (Part E): a hat or cloak not for sale yet (it said "???").
+const LOCKED_TITLE: String = "Not in stock yet"
 const TAB_HATS: String = "hats"
 const TAB_CLOAKS: String = "cloaks"
 const PLAIN_CLOAK: String = "Plain Cloak"
@@ -279,7 +281,7 @@ func _make_tile(item: CosmeticData, open: bool) -> Control:
 		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		head.add_child(picture)
-	var title: Label = UIKit.label(item.display_name if open else "???", &"HeadingLabel", 24, UIStyle.GOLD if open else UIStyle.MUTED)
+	var title: Label = UIKit.label(item.display_name if open else LOCKED_TITLE, &"HeadingLabel", 24, UIStyle.GOLD if open else UIStyle.PARCHMENT.darkened(0.12))
 	head.add_child(title)
 	var kind: Label = UIKit.label("%s%s" % [item.slot_name(), "" if open else "   (%s)" % CosmeticCatalog.unlock_hint(item)], &"MutedLabel", 18)
 	column.add_child(kind)
