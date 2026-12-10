@@ -81,3 +81,19 @@ func test_a_stocked_pack_keeps_its_buttons_and_the_packs_are_larger() -> void:
 	while tile != null and not (tile is PanelContainer):
 		tile = tile.get_parent() as Control
 	assert_eq((tile.find_child("PackName", true, false) as Label).get_theme_color("font_color"), UIStyle.GOLD)
+
+
+## Part D: with a controller, a stall whose packs are all locked still has somewhere for the D-pad to go.
+func test_a_locked_tile_takes_the_controllers_focus() -> void:
+	Session.save_enabled = false
+	Session.new_game()
+	Session.ensure_game(Affinity.Type.BEEFCAKE)
+	var screen: PackShopScreen = PackShopScreen.make("pack_vendor", "town.pack_vendor")
+	add_child_autofree(screen)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var locked: Array[Node] = screen.find_children("LockedTile_*", "", true, false)
+	assert_gt(locked.size(), 0, "a new player's stall has locked tiles")
+	for tile: Node in locked:
+		assert_true(tile.is_in_group(PadClick.GROUP), "%s is a stop for the D-pad" % tile.name)
+

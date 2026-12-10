@@ -14,6 +14,9 @@ const TAG: String = "gamepad_smoke"
 ## Fix pass Nov 7 (item 13): the town's menu screens Esc must close (TownScene openers).
 const ESC_SCREENS: Array[String] = ["_open_quest_log", "_open_character_screen", "_open_full_map", "_open_packs", "_open_wardrobe", "_open_deck_builder_anywhere"]
 
+## Dec 9 night (Part D): the town screens the walk above does not open, each checked with the pad alone.
+const PAD_SCREENS: Array[String] = ["_open_vendor", "_open_item_vendor", "_open_equipment_vendor", "_open_pack_vendor", "_open_alchemist", "_open_arena", "_open_codex", "_open_tailor", "_open_map_travel", "_open_deck_station", "_open_wardrobe", "_open_packs"]
+
 var pad: PadDriver
 var _failures: PackedStringArray = []
 var _started_msec: int = -1
@@ -331,6 +334,40 @@ func run() -> void:
 		await pad.seconds(0.5)
 		_check(esc_opened and town._overlay == null and not get_tree().paused, "Esc closes %s (opened %s)" % [opener.trim_prefix("_open_"), str(esc_opened)])
 		await _close_overlays(town)
+	# Dec 9 night (Part D): every other town screen with the pad alone - it opens holding the focus, the D-pad reaches more than one
+	# control, and B closes it (one press, nothing left open). A shot of each goes beside the others.
+	Session.gold = maxi(Session.gold, 600)
+	for opener: String in PAD_SCREENS:
+		await _dismiss_popups()
+		town.call(opener)
+		await pad.seconds(0.9)
+		await _dismiss_popups()
+		var screen_name: String = opener.trim_prefix("_open_")
+		var screen_open: bool = town._overlay != null
+		_check(screen_open, "%s opens" % screen_name)
+		if not screen_open:
+			continue
+		var stops: Dictionary = {}
+		for step: JoyButton in [JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT]:
+			var owner_now: Control = get_viewport().gui_get_focus_owner()
+			if owner_now != null and town._overlay != null and town._overlay.is_ancestor_of(owner_now):
+				stops[owner_now.get_instance_id()] = true
+			await pad.tap(step)
+			await pad.frames(4)
+		var last: Control = get_viewport().gui_get_focus_owner()
+		if last != null and town._overlay != null and town._overlay.is_ancestor_of(last):
+			stops[last.get_instance_id()] = true
+		_check(stops.size() >= 1, "%s holds the focus" % screen_name)
+		# the travel map of a new game has no stop to travel to yet: its one control is the close button
+		_check(stops.size() >= 2 or opener == "_open_map_travel", "%s: the D-pad reaches more than one control (%d)" % [screen_name, stops.size()])
+		await _shot("10_%s" % screen_name)
+		await pad.tap(JOY_BUTTON_B)
+		await pad.seconds(0.5)
+		if town._overlay != null:
+			await pad.tap(JOY_BUTTON_B)  # a screen with a sub-page open (a category, a detail) closes that first
+			await pad.seconds(0.5)
+		_check(town._overlay == null and not get_tree().paused, "B closes %s" % screen_name)
+		await _close_overlays(town)
 	await pad.tap(JOY_BUTTON_START)
 	await pad.seconds(0.5)
 	var paused: bool = get_tree().paused
@@ -353,6 +390,34 @@ func run() -> void:
 	await pad.tap(JOY_BUTTON_B)
 	await pad.seconds(0.4)
 	_check(not get_tree().paused, "B closes the pause menu")
+	# Dec 9 night (Part D, with B1): Concede by pad - Start in a duel, Concede, the confirm box, and the duel is lost.
+	var foe: ZoneEnemy = null
+	for candidate: ZoneEnemy in town.enemies:
+		if is_instance_valid(candidate) and candidate.visible:
+			foe = candidate
+			break
+	_check(foe != null, "a roamer is left to concede to")
+	if foe != null:
+		await _dismiss_popups()
+		town.player.position = foe.position + Vector3(0.3, 0.0, 0.0)
+		await pad.seconds(1.5)
+		var concede_battle: BattleScreen = await _wait_for(BattleScreen) as BattleScreen
+		_check(concede_battle != null, "a second roamer duel starts")
+		if concede_battle != null:
+			await pad.seconds(1.5)
+			await pad.tap(JOY_BUTTON_START)
+			await pad.seconds(0.6)
+			_check(get_tree().paused, "Start pauses the duel")
+			var concede: bool = await pad.press_button("Concede")
+			_check(concede, "Concede is reachable with the D-pad")
+			await pad.seconds(0.5)
+			_check(PadFocus.top_root(get_tree()) is ConfirmDialog, "Concede asks first")
+			await _shot("11_concede_confirm")
+			var sure: bool = await pad.press_button("Concede")
+			_check(sure, "the confirm box's Concede by pad")
+			await pad.seconds(1.5)
+			_check(concede_battle.conceded and concede_battle.game.is_over(), "the duel is conceded")
+			await _shot("12_conceded")
 	_check(_foreign_events == 0, "no key or mouse event reached the game (%d)" % _foreign_events)
 	_check(pad.sent > 100, "%d pad events sent" % pad.sent)
 	_finish(_failures.is_empty(), "gamepad: the Path choice, the gate, Maren, Sable's shop, a pack, the Deck Station, a ghost duel turn, level 5, Bertram, the menus, the pause menu")

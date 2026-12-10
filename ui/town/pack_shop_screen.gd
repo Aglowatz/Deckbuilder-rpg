@@ -123,6 +123,9 @@ func _make_tile(pack: PackData, stocked: bool) -> Control:
 		# Dec 9 night (Part B9): a locked pack's picture, title and hint sit in the middle of the tile. They were packed against the
 		# top of a tile sized for a stocked pack (price, count, two buttons), which left the lower half an empty slab.
 		tile.name = "LockedTile_%s" % pack.id
+		# Dec 9 night (Part D): a locked tile takes the controller's focus, so the D-pad can walk a stall whose packs are all locked
+		# (a new player's Fenwick) and read each one; before, the only stop on the whole screen was the close button.
+		PadClick.enable(tile)
 		column.add_child(UIKit.filler())
 	var art_holder: Control = Control.new()
 	art_holder.custom_minimum_size = PackArt.SIZE * _art_scale

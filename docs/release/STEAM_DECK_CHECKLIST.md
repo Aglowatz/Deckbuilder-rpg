@@ -77,3 +77,43 @@ Results of tonight's pass are in "Results" at the end of this file.
 10. Steam Cloud, once it is set up in Steamworks (see the report's "What is left for Steam").
 
 ## Results
+
+### Dec 9 night
+
+**Controller only: passed.** `bash tools/run_gamepad_smoke.sh` plays with pad events alone (it fails if one key or mouse event
+reaches the game) and ended OK at 1600x900 and again at 1280x800 (about 212 s each). What it covers now:
+
+| Step | By pad |
+|---|---|
+| New game, the wake-up lines, the Path choice, Begin | A, D-pad |
+| The gate and its confirm box, the first walk | stick, A |
+| Maren's welcome; Sable's shop (category, a card bought, back) | A, D-pad, B |
+| A pack opened from the menu; the Deck Station (a rack slot) | D-pad up, A, B |
+| A real duel turn: keep the hand, play a card, combat, end the turn | A, X |
+| Bertram, a roamer, the gear; Character (Y), Quest Log (D-pad left, RB), map (View) | |
+| **New tonight:** twelve more town screens, each one opened, walked with the D-pad and closed with B: Sable's stall, Tilly's supplies, Bertram's armory, Fenwick's packs, Auntie Alembic's, the Undercroft arena, the Collection Book, Threadwell's, the travel map, the Deck Station, the Wardrobe, Card Packs | D-pad, B |
+| The pause menu, Settings, the Controls page, back out | Start, D-pad, A, B |
+| **New tonight:** Concede in a duel: Start, Concede, the confirm box, the duel is lost | Start, D-pad, A |
+
+**Found and fixed by the new steps:** at Fenwick's, a new player's stall has only locked packs, and the D-pad had nowhere to
+go but the close button. Locked tiles take the controller's focus now (test in `tests/ui/test_dec09n_fenwick_shop.gd`).
+The travel map of a new game has one control (close) because there is no stop to travel to yet; that is right.
+
+**Not covered by the pad smoke** (each has pad tests of its own or was checked on earlier nights, but was not walked
+tonight): the zone minigames and card games, the Shuffle House's draft tables, Octavia's puzzles, dungeon maps, the Lab,
+the ending. They use the same focus system (`PadFocus`, `PadClick`); play one of each on the Deck.
+
+**Button prompts switch by themselves: passed.** The smoke's first pad press turns "[E]" into "[A]" and the hint line into
+"Left stick"; a key press turns them back (tests `tests/ui/test_pad_*`). Settings, Controls, "Controller button names" picks
+Xbox, PlayStation or Nintendo names, or follows the controller.
+
+**1280x800: passed, with one thing to decide.** 26 screens were shot at 1280x800 with the pad run:
+`docs/overnight_shots/dec09n/deck/` (`_sheet_1.jpg` to `_sheet_3.jpg` show them all). The window shows the 16:9 picture
+(1280x720) with a band above and below; nothing is cut off, no panel runs off the screen, every button is reachable.
+**Small text is small on a 7-inch screen:** the caption sizes (15 to 17 on the canvas: the Deck Station's deck list, the
+arena's rule lines, the equipment tiles) are 10 to 11 pixels tall at this size. Settings, Text, has UI scale (0.9 to 1.5)
+and Text size (Normal, Large, Larger) for exactly this, and the screens hold at 1.5. Decision for you: start the game at UI
+scale 1.25 when it runs on a Deck (Steam sets the environment variable `SteamDeck=1`). Not done tonight because it cannot
+be tried on the device from here.
+
+**Linux build: not made** (section 4): no Linux preset, no Linux templates on this PC, nothing to run it on.
