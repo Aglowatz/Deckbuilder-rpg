@@ -1,3 +1,195 @@
+# Dec 10 - your playtest list: 45-card decks, Flex, Trey, the drafts, two quest fixes, Gear Loadouts, essence
+
+Brief: `docs/prompts/fable_dec10.md` (tag `pre-dec10`). Shots: `docs/overnight_shots/dec10/`. Questions logged: `docs/overnight_inbox.md`, "Dec 10" (15 items; the decisions are at the end of this section). **Nothing was uploaded anywhere.**
+
+Your save folder was hashed before and after every run: `cfebfd09a567` all day, unchanged. Your Godot was not open at any check, so nothing was skipped.
+
+**In one paragraph.** All seven parts are in the game and both builds are exported and checked. One thing did not need doing: **Grandmaster Flex's card was already 3/5**, so no card stat or card text changed today. Last night's unfinished test run was completed first (4530 of 4532 passed, 0 failing); tonight's full run is 4572 of 4574 passed, 0 failing, 2 pending as before.
+
+| Part | Done | Where to look |
+|---|---|---|
+| A. Decks need 45 cards | yes | "Part A"; `a_deck_station_38_of_45.jpg` |
+| B. Grandmaster Flex | descriptions yes (28 lines); **stats: no change needed, already 3/5** | "Part B"; `docs/design/flex_descriptions_dec10.md` |
+| C. Trey Pickett in the D.N.A. | yes | `c_trey_in_the_breakroom.jpg` |
+| D. Dungeon Draft list, keep rule | yes, both | `d1_*`, `d2_*`; `docs/design/draft_keep_rule_dec10.md` |
+| E. Lost in the Halls, Old Meatloaf | yes, both | `e2_old_meatloaf_mended_before.jpg` / `_after.jpg` |
+| F. Gear Loadouts | yes | `f_gear_loadouts_*` |
+| G. Essence 35 / 5 | yes | "Part G"; `docs/design/sim/essence_dec10.md` |
+| H. Checks, both builds, report | yes: every check green, both builds exported and checked | "Checks and builds" |
+
+### Part A: decks need at least 45 cards
+
+- A deck under 45 cards cannot be saved and cannot be made the battle deck. This is checked in the session as well as on the buttons.
+- The Deck Station shows "45 cards needed: 38 / 45" in red, and under the list "A deck needs at least 45 cards to be saved: add 7 more." Save Deck and Save as new slot are off and carry the same line as their tooltip.
+- **Old saves:** a short saved deck is kept as it is, marked "Needs 45 cards" on its tile, in the deck picker and beside its name; Use is off for it. If the short deck was the battle deck, the game switches to the first full legal deck in the Deck Station (inbox 3), or makes a "Starter Deck" of your Path if there is none, and tells you once in town.
+- Draft decks keep 35. No tutorial exemption was needed: every Path's starting deck is 45 (inbox 4).
+- Tests: `tests/ui/test_dec10_deck_minimum.gd` (9). Six older tests used tiny decks and now use full ones.
+- Not shot: the "Needs 45 cards" tile on the rack (it is covered by a test only).
+
+### Part B: Grandmaster Flex
+
+**Stats.** His card is the token T-15: no cost, Overtime, "At the start of your turn, your other units get +1/+1". **Old 3/5, new 3/5.** It has been 3/5 since Nov 4, and the castle ally uses the same numbers (inbox 1). Nothing changed.
+
+**Descriptions.** He is now worn out and tired, in bulky robes, everywhere the game or a current design document describes him. Every changed line:
+
+| Where | Old | New |
+|---|---|---|
+| `data/story/gainlands_story.tres` `event.hg_rescue.body` | In the last cell, a gaunt old man sits cross-legged in the dark, perfectly still. Ten years of breath and calisthenics have worn him down to wire and will. | In the last cell, a tired old man sits cross-legged in the dark, perfectly still, all but lost inside a heap of bulky robes. Ten years down here have worn him out, though not, by the look in his eye, worn him down. |
+| `data/story/gainlands_story.tres` `event.hg_rescue.result.0` | He is so thin you could count his ribs. | He looks worn out to the bone, bundled in robes so bulky you can't tell where they end and he begins. |
+| `data/story/gainlands_story.tres` `dungeon.hg_boss.after_alone` | Grandmaster Flex emerges from the Iron-less Prison alone, in thin grey robes. | Grandmaster Flex emerges from the Iron-less Prison alone, worn out and tired, in his bulky grey robes. |
+| `data/story/gainlands_story.tres` `cutscene.rescue.2` | Everyone up there talks about you as though you were twice this size. | Everyone up there talks about you as though nothing could ever tire you. |
+| `data/story/gainlands_story.tres` `cutscene.flex.1` | You brought that... that stick of a man into MY house? Look at you, Master. Ten years on bread and water, and you still won't stay down. | You brought that... that tired old heap of robes into MY house? Look at you, Master. Ten years on bread and water, worn out and half asleep on your feet, and you still won't stay down. |
+| `data/story/intro_story.tres` `still.flex` | Grandmaster Flex walks into the throne room in his prison rags, and the whole hall falls silent. | Grandmaster Flex walks into the throne room in his bulky prison robes, and the whole hall falls silent. |
+| `data/story/intro_story.tres` `still.flex` | Ten years without iron have worn him thin as wire, but he stands perfectly straight. | Ten years without iron have left him worn out and tired, but he stands perfectly straight. |
+| `data/npcs/npcs.json` `NPC-FLEX personality` | Appears frail and decrepit from years in the Iron-less Prison, but trained | Appears worn out and tired after years in the Iron-less Prison, bundled in bulky robes, but trained |
+| `data/source/npc_list.csv` | Appears frail and decrepit from years in the Iron-less Prison, but trained | Appears worn out and tired after years in the Iron-less Prison, bundled in bulky robes, but trained |
+| `data/source/npc_list.csv` | FRAIL version: a thin, elderly man in ragged prison robes | FRAIL version (worn out and tired, not thin): a tired elderly man in bulky prison robes |
+| `docs/design/npc_registry.csv` | Appears frail and decrepit from years in the Iron-less Prison, but trained | Appears worn out and tired after years in the Iron-less Prison, bundled in bulky robes, but trained |
+| `data/tokens/T-15.tres` `T-15 image description` | A once-frail old Beefcake monk tearing away his ragged prison robes to reveal | A worn-out, tired old Beefcake monk tearing away his bulky robes to reveal |
+| `data/source/token_list.csv` | A once-frail old Beefcake monk tearing away his ragged prison robes to reveal | A worn-out, tired old Beefcake monk tearing away his bulky robes to reveal |
+| `data/dungeons/dungeons.json` `D-HOG story` | the frail-looking leader throws off his robes | the worn-out, tired-looking leader throws off his bulky robes |
+| `data/source/dungeon_list.csv` | the frail-looking leader throws off his robes | the worn-out, tired-looking leader throws off his bulky robes |
+| `data/source/logo_title_art.csv` | A frail old Beefcake monk tearing away his ragged prison robes | A worn-out, tired old Beefcake monk tearing away his bulky prison robes |
+| `data/source/npc_sprite_batch.csv` | Frail version (matches token art). | Worn-out, tired version in bulky robes (matches token art). |
+| `core/data/portraits.gd` | the frail prisoner until | the worn-out, tired prisoner in bulky robes until |
+| `core/dungeon/cutscene_defs.gd` | the emaciated leader joins you | the worn-out, tired leader in his bulky robes joins you |
+| `core/dungeon/house_of_gains_dungeon.gd` | Grandmaster Flex: emaciated and decrepit | Grandmaster Flex: worn out and tired, in bulky robes |
+| `ui/dungeon/cutscene_screen.gd` | the starved prisoner standing up | the worn-out prisoner standing up |
+| `ui/dungeon/cutscene_screen.gd` | is NOT the starved prisoner he appeared to be | is NOT the worn-out, tired prisoner he appeared to be |
+| `docs/design/story_bible.md` | Flex looks frail and ancient, meditating. | Flex looks worn out and tired, bundled in bulky robes, meditating. |
+| `docs/writing/story_bible_v2.md` | who walks into the hall thin as wire and is stronger | who walks into the hall worn out and tired, in bulky robes, and is stronger |
+| `docs/design/story_source_v2.md` | Flex looks frail and ancient, sitting in meditation. | Flex looks worn out and tired, bundled in bulky robes, sitting in meditation. |
+| `docs/design/zones.md` | Grandmaster Flex, emaciated, joins | Grandmaster Flex, worn out and tired in his bulky robes, joins |
+| `docs/design/dialogue_beats.md` | contradicts the lesson (he is frail; | contradicts the lesson (he is worn out and tired, in bulky robes; |
+| `docs/design/story_source.md` | appears to the heroes as weak, emaciated, and decrepit, but | appears to the heroes as worn out and tired, dressed in bulky robes, but |
+
+Not rewritten: dated dialogue exports and old art request lists, which are records of what was sent (inbox 2). Test: `tests/test_dec10_part_b.gd` (3).
+
+### Part C: Trey Pickett in the D.N.A.
+
+He stood 1.3 m from the Rift station, on top of it. He now stands in the Breakroom on the left, by the couch, 27 m from the station and 24 m from the entrance (inbox 5). The NPC probe has a new check: every NPC in every area must stand at least 2.5 m from a Rift station (inbox 6). It passes everywhere: 237 checks, 0 failed.
+
+### Part D: the drafts
+
+**1. Dungeon Draft list.** Every dungeon slot is shown: the four zone dungeons, Primm's Castle, the Path-ology Lab, the Shattered Gallery and the Shuffled Halls. A dungeon you have not cleared is a dark tile with a padlock and "Clear the Rotheart once" under its name. It cannot be chosen; pressing it says why. Random draws only from open dungeons, and is not offered while none is open. Tests: `tests/test_dec10_part_d.gd` (4).
+
+**2. The keep rule.** Only reward-locked cards you have not earned are "Not unlocked yet". Pack and alchemy cards can be kept whether you own one or not. A card of three or four Paths says "Sealed: cards of three or four Paths are sealed until Primm is defeated." A locked card's hover also says where it is earned. Tests: `tests/test_dec09n_draft_keep.gd` (6, rewritten); the draft smoke passes.
+
+The reward-locked cards (26):
+
+| Id | Card | Earned from |
+|---|---|---|
+| B-28 | Portal-Ripping Titan | A hidden chest in the Gainlands |
+| B-30 | Barbell of the Ancients | Mount Swolympus (the Ancient Spotter) or the Capital quest The Wheel Never Stops |
+| B-32 | The Big Unit | The House of Gains, first clear (Chancellor Clench) |
+| B-37 | Baron Quadzilla, Lord of Leg Day | The Iron Cave (signature card; then the Gainlands shop) |
+| C-21 | Old Kingdom Banner | The Forgotten Vault under Crosspath |
+| C-29 | The Wanderer | The Old Service Tunnels (Enforcer Sergeant Scuff) or a hidden chest in Crosspath |
+| C-34 | The Harmony Engine | Primm's card pick (Primm's Castle) |
+| C-36 | Announcer Grand Bellows | The Arena's Diamond tier (then the Crosspath card vendor) |
+| C-40 | Trey Pickett | Trey Pickett's quest Last Pick, Best Pick (win all four zone drafts) |
+| G-27 | Toro Toro | The Raw Deal (the Itamae Supreme) |
+| G-28 | Chef de Golem | The Doppelganger's card pick (the Test Kitchen) |
+| G-30 | The Infinite Pantry | The Paste Works (Colonel Crumb) |
+| G-31 | Recipe for Wonder | The Capital quest The Recipe Box |
+| G-33 | Grand Chef Escoffina | The Test Kitchen, first clear (the Doppelganger) |
+| N-19 | Resting In Peace Clause | Mortimer Grimsby's card pick (the Hall of Final Approvals) |
+| N-28 | Lich of Accounts Payable | The Capital quest Form 27-B/6: A Burial Permit |
+| N-29 | Mass Layoffs | The Hall of Final Approvals, first clear (Mortimer Grimsby) |
+| N-30 | Betty Bones, Surly Secretary | The Waiting Room of Eternity (signature card; then its zone's shop) |
+| NB-17 | Iron Filing Clerk | Chancellor Clench's card pick (the House of Gains) |
+| P4-01 | Champion of the Four Paths | The Path-ology Lab (Dr. Siphon) |
+| P4-02 | Reunion of the Paths | Primm's Castle, first clear (Primm) |
+| P4-04 | Octavia Eightfold | The Shuffle House quest Lost in the Halls (clear the Shuffled Halls) |
+| R-27 | Raccoon | The Trash Panda Throne (His Majesty the Raccoon) |
+| R-29 | Mount Trashmore | Compostella's card pick (the Rotheart) |
+| R-30 | The Mother Heap | The Capital quest Untidy |
+| R-33 | Archdruid Compostella | The Rotheart, first clear (Compostella) |
+
+Three more are foes' own cards and are never kept: Mortimer Grimsby, CE-No; Chancellor Clench, Iron Regent; Mr. Tiggle, Rules Lawyer (inbox 7). Drafts do offer reward-locked cards to play with (inbox 8).
+
+### Part E: two quest fixes
+
+1. **Lost in the Halls:** the step reads "Defeat Primm".
+2. **Old Meatloaf. The cause:** the quest icon over him was built into his model as a fixed sign. It was never part of the quest marker system, so nothing took it down when he was mended or when the quest was handed in. It is now hidden as soon as he is mended and on every later visit.
+   - **The check for everyone else:** the quest audit has two new rules. With every quest completed, no area may show a giver mark or a quest target; and no model may carry a quest icon that nothing hides. Both pass: Old Meatloaf was the only one. The other quest icons in the zones are on sign boards, which are fixed signs and not marks.
+   - He still looks broken after mending (crossed eyes, sparks, "Out of Order" in his name). You asked about the mark only (inbox 9).
+   - Tests: `tests/test_dec10_part_e.gd` (5).
+
+### Part F: Gear Loadouts
+
+A box under the character silhouette, where the "Equipment unlocks..." line sits until gear opens.
+
+- Five sets, named "Loadout 1" to "Loadout 5". Each stores all five equipment slots.
+- **Save current gear** saves what you wear into the chosen set, and asks first if the set already holds gear.
+- **Equip** is a button under each set's name: one click puts the set on.
+- **Rename** opens a small box to type a name (12 letters at most, inbox 10). **Clear** empties the set after asking (inbox 12).
+- A saved piece you no longer own is skipped and named: "Equipped "Boss kit". Missing: Iron Helm (that slot kept what it wore)."
+- Sets are in the save file; an older save starts with five empty sets.
+- Mouse, keyboard and controller all work. The pad smoke walks to the box, saves a set and reaches Equip.
+- Tests: `tests/ui/test_dec10_gear_loadouts.gd` (10).
+- **Sizes:** the Character page is drawn at 1920x1080 and scaled as one piece, so the layout is the same at every window size. My shot tool saved 1920x1080 pictures for all three window sizes, so I have not seen the true pixels at 1280x720 or 1280x800. The box's text is the same size as the slot captions beside it. Please look at it once on your smaller window.
+
+### Part G: essence
+
+A jar holds **35** (was 18) and a brew takes **5** of each Path (was 6). The jars, the glossary, the Alchemist's instructions and tooltips read the numbers from one place. Auntie Alembic's four lines and her quest summary now say five and thirty-five. The starter jar is 5 of each Path, still two brews (inbox 14). The Forgotten Vault still pays 18 of each (inbox 13). Tests: `tests/test_dec10_part_g.gd` (5), ten older tests updated.
+
+**How much faster** (40 seeds, 240 packs, ten variants in one batch):
+
+| Visits Alembic every | Brews by pack 60: old -> new | by 120 | by 240 | First brew: old -> new |
+|---|---|---|---|---|
+| 1 pack | 0.0 -> 0.0 (=) | 2.5 -> 2.8 (+15%) | 24.4 -> 31.3 (+28%) | pack 98 -> 98 |
+| 5 packs | 0.0 -> 0.0 (=) | 2.3 -> 2.9 (+25%) | 24.8 -> 31.4 (+26%) | pack 101 -> 101 |
+| 10 packs | 0.0 -> 0.0 (=) | 2.6 -> 3.1 (+21%) | 24.9 -> 31.7 (+28%) | pack 104 -> 104 |
+| 20 packs | 0.0 -> 0.0 (=) | 2.5 -> 2.9 (+18%) | 23.1 -> 31.7 (+37%) | pack 110 -> 110 |
+| 40 packs | 0.0 -> 0.0 (=) | 2.3 -> 2.8 (+24%) | 17.8 -> 29.4 (+66%) | pack 121 -> 121 |
+
+- A player who visits Alembic often gets about a quarter more brews over 240 packs. One who visits every 40 packs gets two thirds more, because far less is lost at a full jar: 36% lost before, 8% now.
+- The first brew from duplicates does not come sooner: the first fourth copies arrive around pack 100 under both rules (inbox 15). The starter jar's two brews are not in the model.
+- The model covers pack duplicates only. Essence from feats, the Arena and the Vault is not in it.
+
+### Card changes for your sheet
+
+**None.** No card's stats, cost or rules text changed today. One card's *image description* changed (T-15 Grandmaster Flex: "A worn-out, tired old Beefcake monk tearing away his bulky robes..."). All changed lines of any kind are in `docs/dialogue/dec10_lines.csv` (21 rows).
+
+### Checks and builds
+
+| Check | Result |
+|---|---|
+| All 57 test shards | 4572 of 4574 passed, 0 failing, 2 pending (as before) |
+| Card audit | 0 failing |
+| Draft smoke | OK, 558 checks |
+| Eight walk smokes | all OK |
+| Pad smoke | OK, with the new loadouts steps |
+| Twelve probes | all passed (NPC probe 237 checks, marker probe 784) |
+| Four story bots | 120 of 120 steps each |
+| 25-minute soak | 1731 steps, 0 issues |
+
+| | `TheWaywardPath-v1.0.0-windows.zip` | `TheWaywardPath-v1.0.0-windows-slim.zip` |
+|---|---|---|
+| Zip | 833.7 MB (20:25) | 815.7 MB (20:46) |
+| Export script | EXPORT OK | EXPORT OK |
+| Exported smoke | PASSED | PASSED, on the slim executable itself |
+| Play checks A, B, C | to the end, 0 script errors | to the end, 0 script errors |
+| Test bug report | saved | saved |
+
+Both are in `builds/`. In check A one "Continue" press finds no button on both builds: it is the script's second press for a reward box that does not always come, and the steps after it ran. Last night's slim zip is kept as `builds/_stock_aside_dec10/slim_dec09n.zip`; delete it when you like.
+
+### What is left
+
+- The "Dec 9 night" decisions are still open; none was applied, as you said.
+- The Gear Loadouts box has not been seen at true 1280x720 pixels (above).
+- Old Meatloaf's mended look (inbox 9).
+
+### Decisions for you
+
+1. **Flex's stats:** the card is 3/5 already. Recommendation: leave it; tell me where you saw other numbers if you did.
+2. **Old Meatloaf after mending:** keep the broken look, or give him open eyes, no sparks and the name "Old Meatloaf". Recommendation: give him the mended look; it is the same confusion as the quest mark.
+3. **Should drafts offer reward-locked cards at all?** Today you can play The Big Unit in a draft but not keep it. Recommendation: keep it so; it is a preview of what the bosses give.
+4. **The Forgotten Vault's essence:** 18 of each Path (now half a jar), or 35 (a full jar, as it was meant). Recommendation: leave 18; essence is already 26% more useful.
+5. **Loadout names:** 12 letters so five fit in a row. Recommendation: keep 12.
+6. **"Last valid deck"** means the first full deck in slot order. Recommendation: keep it; remembering the previous battle deck would need a new save field.
+
 # Dec 9 night - your decisions applied, Concede, the fog trap, reward pictures, game feel, the controller and Steam Deck pass, the polish audit
 
 Brief: `docs/prompts/fable_dec09_night.md` (tag `pre-dec09-night`). Shots: `docs/overnight_shots/dec09n/`. Questions logged: `docs/overnight_inbox.md`, "Dec 9 night" (28 items; the decisions are at the end of this section). **Nothing was uploaded anywhere.**
