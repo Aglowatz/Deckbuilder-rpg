@@ -4,6 +4,26 @@ Leave instructions here for the overnight run (one per line). The run reads this
 
 Older open questions (Oct 17 overnight, the rebalance, the v0.4.0 playtest build) are in `docs/overnight/inbox_archive.md`.
 
+## Dec 10 - questions logged during the run (the safest choice was taken)
+
+Brief: `docs/prompts/fable_dec10.md` (tag `pre-dec10`). Report: top of `docs/overnight_report.md` ("Dec 10"). Shots: `docs/overnight_shots/dec10/`.
+
+1. **Grandmaster Flex's card was already 3/5, so no stat changed.** His card is the token T-15 ("Grandmaster Flex", no cost, Overtime, "At the start of your turn, your other units get +1/+1"). It has been 3/5 since Nov 4, and the ally who joins you in the castle uses the same 3/5. I changed nothing. If you saw other numbers in play, tell me where (which fight, which screen) and I will look there.
+2. **Flex: old exports and art request lists were not rewritten.** The dated dialogue exports and ledgers in `docs/dialogue/` and the old art request lists (Nov 2, Nov 4, Batch 23, portrait expressions) still say "frail" or "thin": they are records of what was sent on those days. Everything the game reads, and every current design document, is changed (28 lines, `docs/design/flex_descriptions_dec10.md`). His portrait expression keeps the internal id "FRAIL"; players never see it.
+3. **"The last valid deck" is the first full deck in your Deck Station.** A save does not record which deck was active before the current one. When the active deck is under 45 cards, the game switches to the first saved deck of 45 or more that is legal, in slot order. With none, it makes a "Starter Deck" of your Path in a free slot. The short deck is never deleted or changed.
+4. **No tutorial exemption was needed.** The deck every Path gets at the Path choice is exactly 45 cards (checked for all four Paths in a test), so no saved deck starts under the rule and the 45 rule has no exception outside drafts.
+5. **Trey Pickett stands 24 m from the D.N.A.'s entrance now** (he was 6 m away). The Breakroom is that far in. An older test wanted every draft host within 12 m of the entrance; the D.N.A. is now allowed 26 m. The map marker and the quest pointer lead to him.
+6. **Station clearance is 2.5 m in the NPC probe.** I first set 3 m; Clerk Ledgerbone stands exactly 3.0 m from the D.N.A.'s Rift station and has never been in the way, so the rule is 2.5 m and he was not moved.
+7. **Keep rule: a foe's own card is never kept.** Three cards are enemy-only (Mortimer Grimsby, CE-No; Chancellor Clench, Iron Regent; Mr. Tiggle, Rules Lawyer). Drafts do not normally offer them, but if one ever turned up, the keep screen refuses it and says "A foe's own card: it can't be kept." You asked only about reward-locked cards; this is the safe reading for the rest.
+8. **Keep rule: drafts do offer reward-locked cards.** In my test draft The Big Unit, Toro Toro, The Wanderer, Announcer Grand Bellows and The Harmony Engine were all on the table. You can play them in the draft; you cannot keep them until you earn them. That is your rule as written, and I did not change what drafts offer.
+9. **Old Meatloaf still looks broken after he is mended.** The quest mark is gone, but his model keeps the crossed-out eyes and the sparks, and his name plate still says "Old Meatloaf (Out of Order)". You asked only about the mark, so I left the rest. Say the word and I will give him a mended look and name.
+10. **Gear Loadouts store equipment only.** Items are single-use, so a saved item would mostly be gone when the set is put on; the four item slots are left as they are. Names are at most 12 letters so that five fit in a row without being cut.
+11. **Gear Loadouts: a slot saved empty is emptied on Equip.** A set is "what I wore in all five slots", so putting it on takes off a piece in a slot the set saved as empty. A piece you no longer own is skipped, that slot keeps what it wears, and the notice names the piece.
+12. **Gear Loadouts: Clear asks first too.** You asked for a confirmation on overwrite; Clear also empties a set, so it asks "Empty "Boss kit"? The gear itself stays yours."
+13. **The Forgotten Vault still pays 18 essence of every Path.** Its reward was written as "a full jar", which was 18. With the jar at 35 that would have nearly doubled the reward without you asking, so it stays 18.
+14. **The starter jar is 5 of every Path** (it was 6). It is defined as one brew's worth of each Path, and Auntie Alembic says "That's two brews", which is still true.
+15. **Essence: the first brew from duplicates does not come sooner.** In the model the first fourth copy arrives around pack 100 under both rules. What changes is how many brews follow and how little is lost (report, "Part G").
+
 ## Dec 9 night - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec09_night.md` (tag `pre-dec09-night`). Report: top of `docs/overnight_report.md` ("Dec 9 night"). Shots: `docs/overnight_shots/dec09n/`.
