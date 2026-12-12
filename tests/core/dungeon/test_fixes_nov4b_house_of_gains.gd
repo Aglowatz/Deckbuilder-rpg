@@ -77,7 +77,7 @@ func test_the_rescue_is_only_flex_at_your_side() -> void:
 	assert_eq(boon.modifiers.size(), 0, "no +1/+1, no +3 max HP")
 	assert_eq(rescue.choices[0].hint(), "boon: %s, Grandmaster Flex fights beside you in the final battle" % HouseOfGainsDungeon.BOON_NAME)
 	var flex: CardData = TokenRegistry.data(HouseOfGainsDungeon.ALLY_TOKEN_ID)
-	assert_eq(flex.attack, 3)
+	assert_eq(flex.attack, 1)  # Dec 12: 1/5, which is 3/5 in this fight (Pump It Up and Home Gym, +1 attack each)
 	assert_eq(flex.defense, 5)
 
 
