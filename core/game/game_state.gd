@@ -1183,7 +1183,7 @@ func _apply_static_equipment_grants(card: CardInstance, player: PlayerState) -> 
 		if not card.granted_keywords.has(keyword):
 			card.granted_keywords.append(keyword)
 			card.keyword_sources[int(keyword)] = "your equipment"
-	if player.modifiers.has(Modifier.Kind.CANNOT_BLOCK):
+	if player.modifiers.has_for(Modifier.Kind.CANNOT_BLOCK, card.data):  # Dec 12: not from equipment on Grandmaster Flex
 		card.cannot_block = true
 	if player.modifiers.sum_for_card(Modifier.Kind.ENTER_EXHAUSTED, card.data) > 0:
 		card.exhausted = true

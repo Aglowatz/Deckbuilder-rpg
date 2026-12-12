@@ -10,6 +10,9 @@ var parked: Array[Modifier] = []
 ## "modifiers": Array[Modifier]}). Nothing in the rules reads it: `RuleAudit` compares it with the rules a fight shows the player.
 ## Fixed once a duel starts, so copies of the set share the list.
 var origins: Array[Dictionary] = []
+## Dec 12 (Part A): the modifiers that came from the owner's equipment or items (instance id -> true), so a unit that is exempt
+## from equipment (`EquipmentExempt`: Grandmaster Flex) can be passed by. Fixed once a duel starts, so copies share it.
+var gear: Dictionary = {}
 
 
 ## Takes every modifier labelled `label` out of play; returns how many.
@@ -36,8 +39,11 @@ func add(modifier: Modifier) -> void:
 
 
 func add_source(source: ModifierSource) -> void:
+	var from_gear: bool = source.source_kind == ModifierSource.SourceKind.EQUIPMENT or source.source_kind == ModifierSource.SourceKind.ITEM
 	for modifier: Modifier in source.modifiers:
 		modifiers.append(modifier)
+		if from_gear and modifier != null:
+			gear[modifier.get_instance_id()] = true
 	origins.append({"name": source.source_name, "kind": int(source.source_kind), "modifiers": source.modifiers.duplicate()})
 
 
@@ -76,7 +82,10 @@ func sum_for_card(kind: Modifier.Kind, card: CardData) -> int:
 ## Combined (attack, defense) bonus for `card` (multi-Path aware).
 func stat_bonus_for(card: CardData) -> Vector2i:
 	var bonus: Vector2i = Vector2i.ZERO
+	var exempt: bool = EquipmentExempt.is_exempt(card)
 	for modifier: Modifier in modifiers:
+		if exempt and is_gear(modifier):
+			continue
 		if modifier.kind == Modifier.Kind.STAT_CHANGE and modifier.matches_card(card) and not (modifier.skip_tokens and card.is_token) and not (modifier.skip_id != "" and modifier.skip_id == card.id):
 			bonus += Vector2i(modifier.value, modifier.value2)
 	return bonus
@@ -85,7 +94,10 @@ func stat_bonus_for(card: CardData) -> Vector2i:
 ## Keywords granted to `card` (multi-Path aware).
 func keyword_grants_for(kind: Modifier.Kind, card: CardData) -> Array[CardEnums.Keyword]:
 	var result: Array[CardEnums.Keyword] = []
+	var exempt: bool = EquipmentExempt.is_exempt(card)
 	for modifier: Modifier in modifiers:
+		if exempt and is_gear(modifier):
+			continue
 		if modifier.kind == kind and modifier.matches_card(card):
 			result.append(modifier.value as CardEnums.Keyword)
 	return result
@@ -105,6 +117,20 @@ func stat_bonus(card_color: Affinity.Type) -> Vector2i:
 func has(kind: Modifier.Kind) -> bool:
 	for modifier: Modifier in modifiers:
 		if modifier.kind == kind:
+			return true
+	return false
+
+
+## Dec 12 (Part A): true when `modifier` came from the owner's equipment or items.
+func is_gear(modifier: Modifier) -> bool:
+	return modifier != null and gear.has(modifier.get_instance_id())
+
+
+## Dec 12 (Part A): `has`, for one card: a modifier from equipment does not count for a unit that is exempt from equipment.
+func has_for(kind: Modifier.Kind, card: CardData) -> bool:
+	var exempt: bool = EquipmentExempt.is_exempt(card)
+	for modifier: Modifier in modifiers:
+		if modifier.kind == kind and not (exempt and is_gear(modifier)):
 			return true
 	return false
 
@@ -154,4 +180,5 @@ func clone() -> ModifierSet:
 	copy.modifiers = modifiers.duplicate()
 	copy.parked = parked.duplicate()
 	copy.origins = origins
+	copy.gear = gear
 	return copy

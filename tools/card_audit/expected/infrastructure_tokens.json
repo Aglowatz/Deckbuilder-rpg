@@ -32,7 +32,7 @@
 		{"name": "it can be aimed at my own unit", "do": ["use contract M1", "= exh M1"]}]},
 	"T-14": {"kw": [], "cases": [{"name": "pay 1, use it: -2/-0 until the start of my next turn", "do": ["use redtape E3", "= res me redtape -1", "= exhinfra me 1", "= atk E3 2", "= def E3 6", "endturn", "= atk E3 2", "endturn", "= atk E3 4"]},
 		{"name": "attack never goes below 0", "do": ["use redtape E1", "use redtape E1", "= atk E1 0"]}]},
-	"T-15": {"kw": ["overtime"], "cases": [{"do": ["= stat SELF 3/5", "nextturn", "= stat M1 3/3", "= stat M3 6/6", "= stat SELF 3/5", "= stat E1 2/2", "endturn", "= stat M1 2/2"]}]},
+	"T-15": {"kw": ["overtime"], "note": "Dec 12: base 2/5 (3/5 with the Gainlands' Pump It Up); equipment never applies (tests/core/test_dec12_part_a.gd)", "cases": [{"do": ["= stat SELF 2/5", "nextturn", "= stat M1 3/3", "= stat M3 6/6", "= stat SELF 2/5", "= stat E1 2/2", "endturn", "= stat M1 2/2"]}]},
 	"T-16": {"kw": [], "cases": [{"do": ["= stat SELF 1/1"]}]},
 	"T-17": {"kw": [], "cases": [{"do": ["= stat SELF 3/3"]}]},
 	"T-18": {"kw": ["nourish"], "cases": [{"do": ["= stat SELF 6/6"]}]},

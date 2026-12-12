@@ -13,6 +13,8 @@ static func entries(game: GameState, card: CardInstance) -> Array[Array]:
 	var on_field: bool = game.players[card.owner].field.has(card)
 	if card.is_token() and card.data.is_unit():
 		result.append(["Token", "A unit made by an effect, not drawn from a deck. It plays like any unit; when it leaves the field it is gone for good (no Refuse Pile)."])
+	if card.data.is_unit() and EquipmentExempt.is_exempt(card.data):  # Dec 12 (Part A): Grandmaster Flex
+		result.append([EquipmentExempt.TOOLTIP_TITLE, EquipmentExempt.TOOLTIP_TEXT])
 	if not on_field:
 		return result
 	if card.exhausted and card.data.is_unit():

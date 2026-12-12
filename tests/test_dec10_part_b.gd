@@ -14,10 +14,10 @@ const FILES: Array[String] = [
 func test_flex_is_a_three_five_with_no_cost_in_the_house_of_gains_and_in_the_castle() -> void:
 	var house: CardData = TokenRegistry.data(HouseOfGainsDungeon.ALLY_TOKEN_ID)
 	assert_eq(house.display_name, "Grandmaster Flex, the Unbroken")
-	assert_eq([house.attack, house.defense], [3, 5])
+	assert_eq([house.attack, house.defense], [2, 5])  # Dec 12: base 2/5; 3/5 with the Gainlands' Pump It Up
 	assert_true(house.is_token, "a token: he has no cost and is never in a deck")
 	var castle: CardData = CastleAllies.flex_token()
-	assert_eq([castle.attack, castle.defense], [3, 5])
+	assert_eq([castle.attack, castle.defense], [2, 5])
 
 
 func test_no_text_calls_him_thin_or_frail_any_more() -> void:

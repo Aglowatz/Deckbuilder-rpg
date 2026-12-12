@@ -45,8 +45,11 @@ const HELP_ICONS: Dictionary = {
 	"beefcake": "lorc/muscle-up", "gourmand": "delapouite/chef-toque", "necrocrat": "delapouite/stamper", "refusemancer": "lorc/sprout",
 }
 const ZONE_NAMES: Dictionary = {"beefcake": "the Gainlands", "gourmand": "the Endless Buffet", "necrocrat": "the D.N.A.", "refusemancer": "the Verdant Dump"}
-## Grandmaster Flex as he fights beside you in the Model Room (tuned in Part 6; his House of Gains token T-15 is a 3/5).
-const FLEX_ATTACK: int = 3
+## Grandmaster Flex as he fights beside you in the Model Room.
+## Dec 12 (Part A): his base is 2/5 everywhere (T-15), so that with the Gainlands' Pump It Up (+1 attack) he is the owner's 3/5 in the
+## House of Gains. The castle has no Pump It Up, so here he shows the base, 2/5 (it was 3/5), as the owner's rule says; one line to
+## put back. The player's equipment never touches him (`EquipmentExempt`).
+const FLEX_ATTACK: int = 2
 const FLEX_DEFENSE: int = 5
 ## The objective of each ally room, in one line (the map's tooltip).
 const OBJECTIVES: Dictionary = {
@@ -100,7 +103,7 @@ static func flex_token() -> CardData:
 	var flex: CardData = base.duplicate() as CardData
 	flex.attack = FLEX_ATTACK
 	flex.defense = FLEX_DEFENSE
-	flex.rules_text = "He walked here from the Gainlands to stand beside you."
+	flex.rules_text = "He walked here from the Gainlands to stand beside you.\n\n%s" % EquipmentExempt.LINE
 	return flex
 
 
