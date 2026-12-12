@@ -25,7 +25,8 @@ const ZONES_NEEDED: Dictionary = {
 	# relics
 	"fair_play_badge": 0, "lucky_pack_wrapper": 0, "lucky_dice": 0, "extra_pocket": 1, "pocket_hourglass": 2,
 }
-const COMING_SOON: String = "Coming soon"
+## Dec 12 (the owner's answer): "Not in stock yet", the one wording every shop uses (it was "Coming soon" here since Dec 8).
+const COMING_SOON: String = "Not in stock yet"
 
 
 static func zones_needed(equipment_id: String) -> int:

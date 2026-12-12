@@ -36,3 +36,41 @@ func test_old_meatloaf_is_called_old_meatloaf_once_mended() -> void:
 	var source: String = FileAccess.get_file_as_string("res://world/buffet/buffet_scene.gd")
 	assert_string_contains(source, "BuffetProps.set_mended(node as Node3D, mended)")
 	assert_string_contains(source, "spot.title = BuffetZone.MEATLOAF_NAME_MENDED if mended else BuffetZone.MEATLOAF_NAME_BROKEN")
+
+
+# ---- B3: the Forgotten Vault pays 20 essence of each Path ---------------------------------------------------------------------------
+
+
+func test_the_forgotten_vault_pays_twenty_essence_of_each_path() -> void:
+	assert_eq(VaultGuardian.REWARD_ESSENCE_PER_PATH, 20)
+	assert_lt(VaultGuardian.REWARD_ESSENCE_PER_PATH, Alchemy.ESSENCE_CAP_PER_PATH, "it fits in an empty jar")
+
+
+# ---- B9: one wording for a shop item that is not for sale yet ----------------------------------------------------------------------
+
+
+func test_every_shop_says_not_in_stock_yet() -> void:
+	for title: String in [ArmoryStock.COMING_SOON, ItemVendorScreen.LOCKED_TITLE, PackShopScreen.LOCKED_TITLE, TailorScreen.LOCKED_TITLE, VendorScreen.LOCKED_TITLE]:
+		assert_eq(title, "Not in stock yet")
+	assert_string_contains(EquipmentVendorScreen.locked_note({"a": true}), "\"Not in stock yet\"")
+	for path: String in ["res://ui/town/equipment_vendor_screen.gd", "res://ui/town/item_vendor_screen.gd", "res://ui/town/pack_shop_screen.gd", "res://ui/town/tailor_screen.gd", "res://ui/town/vendor_screen.gd", "res://core/data/armory_stock.gd"]:
+		var source: String = FileAccess.get_file_as_string(path)
+		for line: String in source.split("\n"):
+			if line.strip_edges().begins_with("#"):
+				continue
+			assert_false(line.contains("\"Coming soon\""), "%s: %s" % [path, line.strip_edges()])
+
+
+# ---- B2, B4, B6, B7, B8: kept as they are ----------------------------------------------------------------------------------------------
+
+
+func test_the_things_the_owner_kept_are_unchanged() -> void:
+	assert_eq(GearLoadouts.MAX_NAME_LENGTH, 12, "loadout names stay at 12 letters")
+	var tripwire: CardData = CardSet.card("C-16")
+	assert_eq(tripwire.display_name, "Tripwire", "the fog trap keeps its name")
+	assert_string_contains(tripwire.rules_text, "prevent all combat damage this turn")
+	var fedora: EquipmentData = Session.content.equipment_piece("first_pick_fedora")
+	assert_not_null(fedora)
+	if fedora != null:
+		assert_eq(fedora.modifiers[0].kind, Modifier.Kind.FIRST_CARD_OF_DUEL_COST_CHANGE)
+		assert_eq(fedora.modifiers[0].value, -2, "the first card each duel costs 2 less")

@@ -27,6 +27,8 @@ var _preview: HoverPreview
 var _toast: Label
 var _tiles: Array[Control] = []
 var _cards: Dictionary = {}
+## Dec 12 (the owner's answer): what a card that is not for sale yet says where its price goes, as in every other shop.
+const LOCKED_TITLE: String = "Not in stock yet"
 var _locked: Dictionary = {}
 var _price_labels: Dictionary = {}
 var _owned_labels: Dictionary = {}
@@ -235,7 +237,7 @@ func _refresh() -> void:
 		var card: CardData = _cards[id] as CardData
 		var price_label: Label = _price_labels[id] as Label
 		if bool(_locked.get(id, false)):
-			IconArt.set_price_text(price_label, "Locked")  # Dec 9 night (Part E): it said "???" where the price goes
+			IconArt.set_price_text(price_label, LOCKED_TITLE)  # Dec 12: "Not in stock yet", as every shop says ("Locked" since Dec 9 night, "???" before)
 			price_label.add_theme_color_override("font_color", UIStyle.PARCHMENT.darkened(0.12))
 			continue
 		var owned: int = Session.owned_count(card.id)

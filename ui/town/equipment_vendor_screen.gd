@@ -94,7 +94,7 @@ static func locked_note(locked: Dictionary) -> String:
 			count += 1
 	if count == 0:
 		return ""
-	return " The %s \"Coming soon\" piece%s not for sale yet: each says when it comes." % [str(count) if count > 1 else "one", "s are" if count > 1 else " is"]
+	return " The %s \"%s\" piece%s not for sale yet: each says when it comes." % [str(count) if count > 1 else "one", ArmoryStock.COMING_SOON, "s are" if count > 1 else " is"]
 
 
 ## Dec 8 (Part D3): a locked tile is a "Coming soon" entry that says when the piece comes (`when`: "After you free your first zone",

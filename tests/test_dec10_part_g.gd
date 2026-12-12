@@ -59,4 +59,4 @@ func test_the_starter_jar_is_two_brews() -> void:
 
 
 func test_the_vault_reward_is_unchanged() -> void:
-	assert_eq(VaultGuardian.REWARD_ESSENCE_PER_PATH, 18, "not part of the change (inbox)")
+	assert_eq(VaultGuardian.REWARD_ESSENCE_PER_PATH, 20, "Dec 12, the owner's answer: 20 (it stayed 18 on Dec 10)")

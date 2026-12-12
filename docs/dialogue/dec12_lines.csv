@@ -4,3 +4,7 @@
 "core/dungeon/castle_allies.gd::help_text.beefcake","Primm's Castle","(rule badge)","Grandmaster Flex Stands with You, in Primm's fight","Grandmaster Flex (3/5) joins your side at the start of your turn 2, ready to fight.","Grandmaster Flex (2/5) joins your side at the start of your turn 2, ready to fight."
 "core/game/equipment_exempt.gd::TOOLTIP","Battle","(tooltip)","Hovering over Grandmaster Flex on the board","","Not affected by equipment: Your equipment's bonuses for your units pass him by. The zone's effects, the fight's rules and cards still reach him."
 "core/zone/buffet_zone.gd::MEATLOAF_NAME_MENDED","Endless Buffet","(name)","Old Meatloaf's name on the prompt and the map once he is mended","Old Meatloaf (Out of Order)","Old Meatloaf"
+"core/data/armory_stock.gd::COMING_SOON","Crosspath","(shop tile)","Bertram's stall, a piece that is not for sale yet","Coming soon","Not in stock yet"
+"ui/town/equipment_vendor_screen.gd::locked_note","Crosspath","(shop note)","Bertram's stall, the note under the shelf","The 3 ""Coming soon"" pieces are not for sale yet: each says when it comes.","The 3 ""Not in stock yet"" pieces are not for sale yet: each says when it comes."
+"ui/town/vendor_screen.gd::LOCKED_TITLE","Card stalls","(shop tile)","A card stall, a card that is not for sale yet, where its price goes","Locked","Not in stock yet"
+"app/game_session.gd::vault_reward","Crosspath","(reward box)","The Forgotten Vault's reward","+18 essence of every Path","+20 essence of every Path"

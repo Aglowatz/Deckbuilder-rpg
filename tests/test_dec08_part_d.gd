@@ -238,12 +238,12 @@ func test_a_locked_piece_says_coming_soon_and_when() -> void:
 		var text: Label = tile.find_child("TileText", true, false) as Label
 		seen[id] = [title.text, text.text]
 	assert_eq(seen.size(), 26)
-	assert_eq((seen["solid_plate"] as Array)[0], "Coming soon")
+	assert_eq((seen["solid_plate"] as Array)[0], "Not in stock yet")  # Dec 12: one wording in every shop
 	assert_eq((seen["solid_plate"] as Array)[1], "After you free your first zone")
 	assert_eq((seen["xray_goggles"] as Array)[1], "After you free 2 zones")
 	assert_eq((seen["flamethrower"] as Array)[1], "At level %d" % ProgressionTable.EQUIPMENT_VENDOR_UNLOCK_LEVEL)
 	assert_eq((seen["thinking_cap"] as Array)[0], "Thinking Cap", "a piece for sale shows its name")
-	assert_string_contains(EquipmentVendorScreen.locked_note({"a": true, "b": true}), "Coming soon")
+	assert_string_contains(EquipmentVendorScreen.locked_note({"a": true, "b": true}), "Not in stock yet")
 
 
 func test_a_piece_already_owned_is_never_hidden() -> void:
