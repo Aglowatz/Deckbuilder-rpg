@@ -4,6 +4,36 @@ Leave instructions here for the overnight run (one per line). The run reads this
 
 Older open questions (Oct 17 overnight, the rebalance, the v0.4.0 playtest build) are in `docs/overnight/inbox_archive.md`.
 
+## Dec 12 - questions logged during the run (the safest choice was taken)
+
+Brief: `docs/prompts/fable_dec12.md` (tag `pre-dec12`). Report: top of `docs/overnight_report.md` ("Dec 12"). Shots: `docs/overnight_shots/dec12/`.
+
+**Part A (Grandmaster Flex)**
+
+1. **The Beefcake buff in the House of Gains is +2 attack, not +1/+1, so his token is now 1/5.** Two rules add up there: the zone's Pump It Up (Beefcake units on both sides +1 attack) and the dungeon's own Home Gym (your Beefcake units +1 attack). Before today he was 3/5 + 2 = **5/5 with no gear at all**. You asked for 3/5 with the Beefcake buff, and the House of Gains boss fight is the only place his token stands, so his base is 1/5 and he reads 3/5 there. I did not take Home Gym away from him instead: its badge says "your Beefcake units", and a Beefcake unit it skipped would look like a bug.
+2. **The castle ally is 2/5 (he was 3/5), not 1/5.** Your rule is "the lower base where there is no Beefcake bonus". The castle has neither rule, so the strict reading is 1/5. I set 2/5: one step down, as your own example had it (a +1 bonus), because a 1/5 walking in on turn 2 is hardly an ally and that fight was tuned around a 3/5. His help line now says "(2/5)". It is one number (`CastleAllies.FLEX_ATTACK`); say 1 or 3 and I will change it.
+3. **"Equipment" means equipment and item sources on the hero.** What passes him by: every "your units get +X/+Y" piece (ten can reach a Beefcake unit), keywords from gear (Hustle from the Side-Hustle Headband, Sucker Punch from the mitts, Flying from the Hover Boots) and the Hover Boots' "can't block". Single-use items you use on a unit during a duel still work on him: they are plays, like cards.
+4. **Gear that triggers when "a unit enters" still triggers when he arrives** (the Spotter's Barbell deals its 1 damage to the foe). That helps you, not him, so I left it.
+5. **Everything else still reaches him:** the zone's effects, the dungeon's rules, boons picked up in the run, Iron, cards that buff your units, and Compostella's help in the castle ("all your units +1/+1" makes him 3/6 there). None of it struck me as making no sense.
+6. **His card says "Not affected by equipment."** as its last rules line (the sheet row T-15 has it), and hovering over him in a duel shows a "Not affected by equipment" entry.
+
+**Part B (your answers)**
+
+7. **Old Meatloaf has no painted art**, so there was no frame to pick. He is a model built in code from the loaf, two sausages and an egg. The mended look uses the same parts: upright, round open eyes with a glint, a small smile, both arms back on, no sparks, no egg on the ground. Batch 24 has a row for a painted pair (broken and mended), with both shots as references.
+8. **His name changes where it is shown:** the prompt and the map say "Old Meatloaf" once he is mended, "Old Meatloaf (Out of Order)" before.
+9. **"Not in stock yet" also replaces "Locked" on the card stalls** (where a locked card's price goes). Bertram's tiles and the note under his shelf say it too. "???" stays on things that are undiscovered, not unstocked (the Collection Book, hidden feats, the Arena's next prize).
+10. **Compostella: -10% HP is applied** (26 to 23). The confirming sim, 80 runs as a second zone: 30 heroes reach her either way; 6 win at 26 HP (20%), 9 win at 23 HP (30%). The whole Rotheart in one go goes from 8% to 11%. Her HP is one number for every place, so she is 10% lighter as a first, third and fourth zone too; I did not measure those places.
+11. **Kept as they are, no change:** reward-locked cards in drafts, loadout names at 12 letters, "last valid deck", Tripwire's name and art, the Fedora, UI scale on the Deck.
+
+**Part C (High Alert)**
+
+12. **The badge is red.** You offered amber or red. Red is what every rule that hurts you already uses; amber is taken by "what can happen in this fight" (scripted events). Its icon is two guards.
+13. **Scope, as built:** the last zone's gatekeeper and every fight on its main dungeon's map (bosses included). Not its roamers, not its side dungeon, not a freed zone's dungeon played again, not a dungeon played as a draft, not the Capital, the castle or the postgame. Same reach as Caught Unprepared had before roamers were added.
+14. **The +1/+1 covers every enemy unit, tokens included,** also a token a boss event names with numbers ("a 1/1 Snack joins his side" stands as a 2/2). The badge says why. Caught Unprepared gives such a token its stated numbers back; I did not do that here because +1/+1 on everything is the point.
+15. **The notice:** a second broadcast by Percival Plume, right after the "zone is free" screen of your third zone, in the same frame and colour as "Primm is on alert". Under it, one plain rule line.
+16. **An old save with three zones free** is on High Alert from its next fight there (nothing is stored; the rule reads the zones freed). It never saw the broadcast, so it gets the rule line once as a toast the next time the hero walks into a zone.
+17. **High Alert and the other standing rules never overlap:** Caught Unprepared ends at one zone free, the Test Kitchen's ease at two, High Alert starts at three.
+
 ## Dec 10 - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec10.md` (tag `pre-dec10`). Report: top of `docs/overnight_report.md` ("Dec 10"). Shots: `docs/overnight_shots/dec10/`.
