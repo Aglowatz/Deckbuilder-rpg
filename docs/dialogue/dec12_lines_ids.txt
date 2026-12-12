@@ -2,3 +2,4 @@ data/tokens/T-15.tres::rules_text
 core/dungeon/castle_allies.gd::flex_token.rules_text
 core/dungeon/castle_allies.gd::help_text.beefcake
 core/game/equipment_exempt.gd::TOOLTIP
+core/zone/buffet_zone.gd::MEATLOAF_NAME_MENDED

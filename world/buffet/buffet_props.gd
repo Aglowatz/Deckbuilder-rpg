@@ -455,27 +455,43 @@ static func dispenser(_story: ZoneStoryText) -> Node3D:
 const QUEST_SIGN_GROUP: StringName = &"old_meatloaf_quest_sign"
 
 
-## The broken golem: a slumped meatloaf with a detached arm, crossed-out eyes and a few sparks.
+## Dec 12 (Part B1): the two looks of Old Meatloaf are parts of one model, `LOOK_BROKEN` and `LOOK_MENDED`; `set_mended` shows one.
+const GOLEM_GROUP: StringName = &"old_meatloaf_model"
+const LOOK_BROKEN: String = "BrokenLook"
+const LOOK_MENDED: String = "MendedLook"
+const GOLEM_TILT: float = -8.0
+
+
+## Old Meatloaf. Broken: a slumped meatloaf with his arms on the ground, crossed-out eyes and a few sparks. Mended (Dec 12, the
+## owner's answer): upright, open eyes, a smile, his arms back on, no sparks. There is no painted art of him, so both looks are
+## made from the same parts (Batch 24 has a row for a painted one).
 static func broken_golem(_story: ZoneStoryText) -> Node3D:
 	var root: Node3D = Node3D.new()
+	root.add_to_group(GOLEM_GROUP)
 	var body: Node3D = BuffetModels.food("loaf")
+	body.name = "Body"
 	root.add_child(body)
 	body.scale = Vector3.ONE * 3.2
-	body.rotation_degrees = Vector3(0, 0, -8)
+	body.rotation_degrees = Vector3(0, 0, GOLEM_TILT)
 	ModelKit.tint(body, Color(1.0, 0.72, 0.58))
+	var dark: Material = M.flat(Color(0.12, 0.05, 0.05))
+	var broken: Node3D = Node3D.new()
+	broken.name = LOOK_BROKEN
+	root.add_child(broken)
 	for side: float in [-1.0, 1.0]:
-		box(root, Vector3(0.34, 0.08, 0.12), M.flat(Color(0.12, 0.05, 0.05)), Vector3(side * 0.35, 1.0, 0.92), Vector3(0, 0, 45))
-		box(root, Vector3(0.34, 0.08, 0.12), M.flat(Color(0.12, 0.05, 0.05)), Vector3(side * 0.35, 1.0, 0.92), Vector3(0, 0, -45))
-	box(root, Vector3(0.7, 0.07, 0.1), M.flat(Color(0.12, 0.05, 0.05)), Vector3(0, 0.62, 0.95), Vector3(0, 0, -6))
-	BuffetModels.put_food(root, "sausage", Vector3(1.8, 0.2, 0.9), 30.0, 3.0)
-	BuffetModels.put_food(root, "sausage", Vector3(-1.6, 0.18, 1.2), -20.0, 2.6)
-	BuffetModels.put_food(root, "egg", Vector3(0.6, 0.2, 1.7), 0.0, 3.0)
+		box(broken, Vector3(0.34, 0.08, 0.12), dark, Vector3(side * 0.35, 1.0, 0.92), Vector3(0, 0, 45))
+		box(broken, Vector3(0.34, 0.08, 0.12), dark, Vector3(side * 0.35, 1.0, 0.92), Vector3(0, 0, -45))
+	box(broken, Vector3(0.7, 0.07, 0.1), dark, Vector3(0, 0.62, 0.95), Vector3(0, 0, -6))
+	BuffetModels.put_food(broken, "sausage", Vector3(1.8, 0.2, 0.9), 30.0, 3.0)
+	BuffetModels.put_food(broken, "sausage", Vector3(-1.6, 0.18, 1.2), -20.0, 2.6)
+	BuffetModels.put_food(broken, "egg", Vector3(0.6, 0.2, 1.7), 0.0, 3.0)
 	# Dec 10 (Part E2): this quest icon is part of the model, so it stayed up for good after Old Meatloaf was mended (the owner's
 	# playtest). It is now a named node in a group, hidden once the mending is done (`BuffetScene.refresh_quest_signs`).
 	var quest_sign: MeshInstance3D = IconSign.attach(root, "ICON-MAP-QUEST", Vector3(0, 2.2, 0.9), 0.7)
 	quest_sign.name = "QuestSign"
 	quest_sign.add_to_group(QUEST_SIGN_GROUP)
 	var sparks: CPUParticles3D = CPUParticles3D.new()
+	sparks.name = "Sparks"
 	sparks.amount = 8
 	sparks.lifetime = 0.9
 	sparks.direction = Vector3.UP
@@ -488,8 +504,39 @@ static func broken_golem(_story: ZoneStoryText) -> Node3D:
 	sparks.mesh = spark_mesh
 	sparks.material_override = M.glow(Color(1.0, 0.9, 0.3), 3.0)
 	sparks.position = Vector3(0.0, 1.8, 0.4)
-	root.add_child(sparks)
+	broken.add_child(sparks)
+	# the mended look: open eyes with a glint, a smile, both arms back at his sides
+	var mended: Node3D = Node3D.new()
+	mended.name = LOOK_MENDED
+	mended.visible = false
+	root.add_child(mended)
+	for side: float in [-1.0, 1.0]:
+		ball(mended, 0.15, M.flat(Color(0.98, 0.96, 0.9)), Vector3(side * 0.35, 1.0, 0.9), Vector3(1.0, 1.15, 0.5))
+		ball(mended, 0.08, dark, Vector3(side * 0.35, 0.99, 0.97), Vector3(1.0, 1.1, 0.5))
+		ball(mended, 0.03, M.flat(Color(1.0, 1.0, 1.0)), Vector3(side * 0.35 + 0.03, 1.03, 1.0))
+		box(mended, Vector3(0.2, 0.07, 0.1), dark, Vector3(side * 0.3, 0.63, 0.95), Vector3(0, 0, side * 28.0))
+		var arm: Node3D = BuffetModels.put_food(mended, "sausage", Vector3(side * 1.15, 0.75, 0.25), 90.0, 2.8)
+		arm.rotation_degrees.z = side * 68.0
+	box(mended, Vector3(0.42, 0.07, 0.1), dark, Vector3(0, 0.58, 0.95))
 	return root
+
+
+## Dec 12 (Part B1): shows Old Meatloaf broken or mended (his look, his tilt, his sparks).
+static func set_mended(golem: Node3D, mended: bool) -> void:
+	if golem == null:
+		return
+	var broken_look: Node3D = golem.get_node_or_null(LOOK_BROKEN) as Node3D
+	var mended_look: Node3D = golem.get_node_or_null(LOOK_MENDED) as Node3D
+	var body: Node3D = golem.get_node_or_null("Body") as Node3D
+	if broken_look != null:
+		broken_look.visible = not mended
+		var sparks: CPUParticles3D = broken_look.get_node_or_null("Sparks") as CPUParticles3D
+		if sparks != null:
+			sparks.emitting = not mended
+	if mended_look != null:
+		mended_look.visible = mended
+	if body != null:
+		body.rotation_degrees.z = 0.0 if mended else GOLEM_TILT
 
 
 static func hub_pot() -> Node3D:

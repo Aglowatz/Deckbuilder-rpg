@@ -356,6 +356,13 @@ func refresh_quest_signs() -> void:
 	for node: Node in get_tree().get_nodes_in_group(BuffetProps.QUEST_SIGN_GROUP):
 		if node is Node3D:
 			(node as Node3D).visible = not Session.flag(BuffetZone.FLAG_MENDED)
+	# Dec 12 (Part B1, the owner's answer): once mended he looks mended (open eyes, no sparks) and is called "Old Meatloaf".
+	var mended: bool = Session.flag(BuffetZone.FLAG_MENDED)
+	for node: Node in get_tree().get_nodes_in_group(BuffetProps.GOLEM_GROUP):
+		BuffetProps.set_mended(node as Node3D, mended)
+	for spot: ZoneSpot in spots:
+		if spot.id == "old_meatloaf":
+			spot.title = BuffetZone.MEATLOAF_NAME_MENDED if mended else BuffetZone.MEATLOAF_NAME_BROKEN
 
 
 func _use_old_meatloaf(spot: ZoneSpot) -> void:

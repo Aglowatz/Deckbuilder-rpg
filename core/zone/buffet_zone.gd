@@ -31,6 +31,9 @@ const FLAG_QUIZ_PASSED: StringName = &"buf_quiz_passed"
 const FLAG_PUZZLE_SOLVED: StringName = &"buf_puzzle_solved"
 const FLAG_MINI_CLEARED: StringName = &"buf_mini_dungeon_cleared"
 const FLAG_ORDER_FIRST: StringName = &"buf_order_first_clear"
+## Dec 12 (Part B1): Old Meatloaf's name before and after he is mended (`BuffetScene.refresh_quest_signs` switches it).
+const MEATLOAF_NAME_BROKEN: String = "Old Meatloaf (Out of Order)"
+const MEATLOAF_NAME_MENDED: String = "Old Meatloaf"
 const FLAG_MENDED: StringName = &"buf_golem_mended"
 const FLAG_GATE_INGREDIENT: StringName = &"buf_gate_ingredient_open"
 const FLAG_GATE_QUEST: StringName = &"buf_gate_quest_open"
@@ -151,7 +154,7 @@ static func build_def() -> ZoneDef:
 		_spot("taste_test", "Taste-Test Station", "taste_test", Vector3(0, 0, 1.4), 1.8, "Take the blind taste test (8 gold)", "zone"),
 		_spot("soup_fountain", "The Soup Fountain", "soup_fountain", Vector3(0, 0, 2.4), 2.2, "Ladle some soup", "zone"),
 		_spot("fortune_cookie", "Fortune Cookie Dispenser", "fortune_cookie", Vector3(0, 0, 1.2), 1.8, "Crack a fortune cookie (5 gold)", "zone"),
-		_spot("old_meatloaf", "Old Meatloaf (Out of Order)", "old_meatloaf", Vector3(0.0, 0, 1.6), 1.9, "Look him over", "zone"),
+		_spot("old_meatloaf", MEATLOAF_NAME_BROKEN, "old_meatloaf", Vector3(0.0, 0, 1.6), 1.9, "Look him over", "zone"),
 	]
 	def.poi_kinds = {
 		"odalys": MapPoi.Kind.QUEST_GIVER, "tarragon": MapPoi.Kind.QUEST_GIVER, "dolcetta": MapPoi.Kind.VENDOR,
