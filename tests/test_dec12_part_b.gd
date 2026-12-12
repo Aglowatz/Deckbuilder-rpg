@@ -74,3 +74,14 @@ func test_the_things_the_owner_kept_are_unchanged() -> void:
 	if fedora != null:
 		assert_eq(fedora.modifiers[0].kind, Modifier.Kind.FIRST_CARD_OF_DUEL_COST_CHANGE)
 		assert_eq(fedora.modifiers[0].value, -2, "the first card each duel costs 2 less")
+
+
+# ---- B5: Compostella has 10% less HP (the confirming sim read 30% of the heroes who reach her as a second zone) -------------------
+
+
+func test_compostella_has_ten_percent_less_hp() -> void:
+	var map: DungeonMap = MainDungeons.build_map("refusemancer")
+	assert_eq(map.boss().enemy_hp, 23, "26 x 0.9, rounded")
+	assert_eq(MainDungeons.def("refusemancer").foe(map.boss().enemy_name).hp, 23)
+	# severing the Heart Roots still takes its 6 off
+	assert_eq(RotheartDungeon.SEVERED_HP_LOSS, 6)
