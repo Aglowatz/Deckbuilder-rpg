@@ -1,3 +1,168 @@
+# Dec 12 - your answers applied, Grandmaster Flex's buffs, and High Alert for the last zone
+
+Brief: `docs/prompts/fable_dec12.md` (tag `pre-dec12`). Shots: `docs/overnight_shots/dec12/`. Questions logged: `docs/overnight_inbox.md`, "Dec 12" (17 items; the decisions are at the end of this section). **Nothing was uploaded anywhere.**
+
+Your save folder was hashed before and after every check: `cfebfd09a567` all day, unchanged. Your Godot was not open at any check or export, so nothing was skipped.
+
+**In one paragraph.** Grandmaster Flex is a 3/5 in the House of Gains whatever you wear: your equipment never touches him now, and his token's base is 1/5 because that fight gives Beefcake units +2 attack, not +1/+1 (decision 1). Your ten answers are applied: Old Meatloaf looks and is named mended, the Forgotten Vault pays 20 essence, every shop says "Not in stock yet", and Compostella has 10% less HP after the confirming sim read exactly 30%. High Alert is in the game with its badge and Plume's broadcast. Measured as fourth zone it leaves the gatekeepers alone, and it costs the main dungeons 16 to 50 points; the Rotheart falls to 22% and the Test Kitchen to 44% (decision 2). Every check is green, and 1.0.0 is exported twice, the normal build first, each through the exported smoke, the three play checks and a test bug report.
+
+| Part | Done | Where to look |
+|---|---|---|
+| A. Grandmaster Flex | yes | "Part A"; `a_flex_in_the_house_of_gains_with_gear.jpg` |
+| B. Your answers (1 to 10) | yes, all ten | "Part B"; `b1_old_meatloaf_broken.jpg` / `_mended.jpg` |
+| C. High Alert | yes, with its sims | "Part C"; `c_*` shots; `docs/design/win_rates_dec12.md` |
+| D. Checks, both builds, report | yes | "Checks and builds" |
+
+### Part A: Grandmaster Flex
+
+**What was buffing him.** His token (T-15) was a 3/5. In the House of Gains boss fight he got, on top of that:
+
+| Source | What it gave him | Still applies? |
+|---|---|---|
+| Pump It Up, the Gainlands' zone effect (Beefcake units on both sides) | +1 attack | yes |
+| Home Gym, the House of Gains' own rule (your Beefcake units) | +1 attack | yes |
+| Your equipment with "your units get..." or "your Beefcake units get..." (ten pieces can reach him; the largest are the Glass Jaw Gauntlets +2 attack, the Protein Shaker Bandolier +1/+1 and the Elastic Waistband +1/+1) | up to +5/+1 | **no** |
+| Keywords from your equipment (Hustle from the Side-Hustle Headband, Sucker Punch from the mitts, Flying and "can't block" from the Hover Boots) | the keyword | **no** |
+| Boons picked up in that run, Iron, cards that buff your units | as on any unit | yes |
+
+So before today he was **5/5 with no gear at all**. With a Blade of Earned Reputation and a Protein Shaker Bandolier he was **7/6**, with Hustle if you wore the headband. The most the gear could stack on him was 10/6. No Path bonus and no ally aura reached him in that fight.
+
+**What changed.**
+
+- **Your equipment never applies to him.** His card's last line reads "Not affected by equipment.", and hovering over him in a duel shows the same as an entry. Everyone else on your side gets your gear as before.
+- **His token is 1/5** (it was 3/5). 1/5 plus the two +1 attack rules is 3/5 in the House of Gains boss fight, which is the only place the token stands. Shot `a_flex_in_the_house_of_gains_with_gear.jpg`: 3/5 beside a hero whose gear gives every other Beefcake unit +2/+1.
+- **The castle ally is 2/5** (it was 3/5). The castle has no Beefcake buff. The strict reading of your rule gives 1/5 there; I chose 2/5 (decision 1).
+- Other buffs in play still work on him (inbox 5). In the castle, Compostella's "all your units +1/+1" makes him 3/6.
+- Gear that triggers when a unit of yours enters still triggers when he arrives; that helps you, not him (inbox 4).
+- Tests: `tests/core/test_dec12_part_a.gd` (10), five older tests updated. The card audit's expectation for T-15 is 1/5; the card and gear audit is green.
+
+### Part B: your answers
+
+| # | Answer | Result |
+|---|---|---|
+| 1 | Old Meatloaf looks mended | Done. He has no painted art; he is a model built in code. Once mended he sits upright with open eyes, a smile and both arms back on, with no sparks, and the prompt and map call him "Old Meatloaf". Shots `b1_old_meatloaf_broken.jpg`, `b1_old_meatloaf_mended.jpg`. Batch 24 has a row for a painted pair. |
+| 2 | Reward-locked cards in drafts | Kept. |
+| 3 | The Forgotten Vault pays 20 essence of each Path | Done (was 18). |
+| 4 | Loadout names 12 letters; "last valid deck" | Kept, both. |
+| 5 | Compostella -10% HP | **Applied: 26 to 23 HP.** The sim: 80 runs as a second zone; 30 heroes reach her either way; 6 win at 26 HP (20%), **9 win at 23 HP (30%)**. The Rotheart in one go: 8% to 11%. Most second-zone runs end earlier, at Hortensia Clipwell (31 of 75 lose to her). |
+| 6 | The fog trap stays "Tripwire" | Kept. |
+| 7 | The Fedora | Kept. |
+| 8 | UI scale on the Steam Deck | Held, no change. |
+| 9 | "Not in stock yet" everywhere | Done: Bertram's tiles and his shelf note, and the card stalls, which said "Locked" where a price goes (inbox 9). |
+| 10 | Ship the normal build | Both exported, the normal one first (below). |
+
+Tests: `tests/test_dec12_part_b.gd` (6).
+
+### Part C: High Alert
+
+**The rule.** Once three zones are free, the zone that is left is on High Alert: its gatekeeper (if not yet beaten) and every fight in its main dungeon have enemy units +1/+1. Roaming enemies and the side dungeon are untouched. It ends when that zone is freed. Primm's Castle, the Capital, drafts and the postgame never have it (inbox 13).
+
+**The badge** is red, with two guards as its icon (inbox 12). In the battle's rule list, in its tooltip and on the "Before the fight" card it reads:
+
+> High Alert
+> Your exploits have the last zone on high alert.
+> Enemy units: +1/+1.
+
+Shots: `c_before_the_fight_<zone>.jpg` (each zone as the last one), `c_before_the_fight_main_dungeon_boss.jpg`, `c_badge_in_the_battle.jpg`, `c_badge_tooltip.jpg`.
+
+**The notice** comes once, right after the "zone is free" screen of your third zone, in the frame of "Primm is on alert" (`c_high_alert_notice.jpg`):
+
+> THE LAST ZONE IS ON HIGH ALERT
+> Every speaker in the kingdom crackles at once. "Splendid news, citizens! Three zones have each enjoyed a small, entirely planned change of management. Purely as a treat, His Perfection has ordered the last zone to full readiness: every guard awake and standing a little taller. This has been your Deputy Minister of Good News!"
+> High Alert: in the last zone, the gatekeeper and every fight in the main dungeon have enemy units +1/+1, until that zone is free.
+
+**Old saves.** Nothing is stored: the rule reads the zones freed, so a save with three zones free is on High Alert in its next fight there. It gets the rule line once as a toast when the hero next walks into a zone (inbox 16).
+
+Tests: `tests/core/test_dec12_part_c.gd` (13): the scope in real fights for each zone as the last one, the start and the end, the badge text, old saves, the notice.
+
+**The sim: each zone as the fourth zone** (level 15 for the gatekeeper, 17 for the dungeon; 40 games and 32 runs; a dungeon number is "cleared in one go, no retry"):
+
+| Zone | Gatekeeper before | after | Main dungeon before | after | The boss, won of reached, before -> after |
+|---|---:|---:|---:|---:|---|
+| The Gainlands | 100% | 100% | 88% | 72% | Chancellor Clench 28/29 -> 23/25 |
+| The D.N.A. | 100% | 98% | 72% | 47% | Mortimer Grimsby 23/28 -> 15/20 |
+| The Endless Buffet | 100% | 95% | 94% | 44% | **The Doppelganger 30/32 -> 14/26** |
+| The Verdant Dump | 100% | 95% | 63% | 22% | **Archdruid Compostella 20/27 -> 7/19** |
+
+- Gatekeepers do not notice it.
+- No fight falls under a third of the heroes who reach it, so none is a wall in the strict sense. **Two are flagged:** Compostella (74% to 37% of those who reach her) and the Doppelganger (94% to 54%).
+- The Rotheart as fourth zone (22%) is now about as hard as it was as third zone on Dec 9 (13%, before her -10%).
+- Every fight of every dungeon: `docs/design/win_rates_dec12.md`. No other number was changed.
+
+### Every changed line
+
+`docs/dialogue/dec12_lines.csv` (13 rows) with `dec12_lines_ids.txt`:
+
+| Where | Old | New |
+|---|---|---|
+| T-15 Grandmaster Flex, card text | (three lines) | adds "Not affected by equipment." |
+| The castle ally's card text | He walked here from the Gainlands to stand beside you. | adds "Not affected by equipment." |
+| "Grandmaster Flex Stands with You", the castle badge | Grandmaster Flex (3/5) joins your side at the start of your turn 2, ready to fight. | Grandmaster Flex (2/5) joins your side at the start of your turn 2, ready to fight. |
+| Flex's tooltip in a duel | (none) | Not affected by equipment: Your equipment's bonuses for your units pass him by. The zone's effects, the fight's rules and cards still reach him. |
+| Old Meatloaf's name once mended | Old Meatloaf (Out of Order) | Old Meatloaf |
+| Bertram's tile for a piece not for sale yet | Coming soon | Not in stock yet |
+| Bertram's shelf note | The 3 "Coming soon" pieces are not for sale yet: each says when it comes. | The 3 "Not in stock yet" pieces are not for sale yet: each says when it comes. |
+| A card stall, a card not for sale yet | Locked | Not in stock yet |
+| The Forgotten Vault's reward line | +18 essence of every Path | +20 essence of every Path |
+| High Alert, the badge | (none) | the three lines above |
+| High Alert, the notice's title, broadcast and rule line | (none) | the three texts above |
+
+### Card and token changes for your sheet
+
+`docs/design/card_text_changes_dec12.md`:
+
+| What | Id | Old | New |
+|---|---|---|---|
+| Grandmaster Flex, the Unbroken: Power/Toughness | `T-15` | 3/5 | 1/5 |
+| Grandmaster Flex, the Unbroken: Card Text/Effect | `T-15` | three lines | the same, then "Not affected by equipment." |
+| Tripwire: Card Text/Effect (from Dec 9 night, if not in the sheet yet) | `C-16` | When an opposing unit attacks, it gets -3/-0 until the end of the enemy's turn. | When an opposing unit attacks, prevent all combat damage this turn. |
+
+No other card, token or piece of equipment changed. Numbers that are not on the sheet: Compostella 26 to 23 HP, the Vault's essence 18 to 20, the castle ally 3/5 to 2/5.
+
+### Batch 24
+
+One new row in `docs/art/batch24.csv` (two rows in all): `BUFF-NPC-OLD-MEATLOAF`, a painted Old Meatloaf in two frames, broken and mended. Its two reference shots are in `G:\My Drive\Card Game Art\Batch 24 Refs`.
+
+### Checks and builds
+
+| Check | Result |
+|---|---|
+| All 58 test shards | First full run: 4599 of 4603 passed, **2 failing**, 2 pending (as before). Both were mine and are fixed: an older House of Gains test still expected Flex at 3/5, and Plume's broadcast was too long for the box at large text (I shortened it; the text above is the short one). Their two shards were run again and pass; the other 56 were not run a second time. |
+| Card and gear audit | 0 failing (94 pieces and stacks, 182 encounter rules) |
+| Draft smoke | OK, 589 checks |
+| Eight walk smokes | all OK (reach: 38 targets) |
+| Pad smoke (`gamepad_smoke`) | OK |
+| Thirteen probes | all passed (NPC probe 237 checks, marker probe 784, hand-in 33) |
+| Four story bots, one after another | 120 of 120 steps each |
+| 25-minute soak, save guard on | 1850 steps, 0 issues |
+| Gear Loadouts box in a true 1280x720 window | Fits: the title, three buttons, five names and five Equip buttons are all inside the box and readable. The tool now forces the window size and prints the image size (1280x720). Shots `f_gear_loadouts*_true_1280x720.jpg`. |
+
+| | `TheWaywardPath-v1.0.0-windows.zip` (the one to ship) | `TheWaywardPath-v1.0.0-windows-slim.zip` |
+|---|---|---|
+| Zip | 833.7 MB (13:26) | 815.7 MB (13:47) |
+| Export script | EXPORT OK | EXPORT OK |
+| Exported smoke | PASSED | PASSED, on the slim executable itself |
+| Play checks A, B, C | to the end, 0 script errors | to the end, 0 script errors, on the slim executable itself |
+| Test bug report | saved | saved |
+
+Both are in `builds/`. In check A one "Continue" press finds no button on both builds, as on Dec 10: it is the script's second press for a reward box that does not always come, and the steps after it ran. The normal build's smoke and play checks run the exported pack on the stock Godot binary, as before. The quit check was not in today's list and was not run. Logs: `_logs/dec12/`.
+
+### What is left
+
+- **High Alert has not been played by a person.** The sims say the Rotheart and the Test Kitchen get much harder as fourth zone (decision 2).
+- Compostella's -10% was measured as a second zone only; she is 10% lighter in every place.
+- Old Meatloaf's painted pair is a Batch 24 row, not art.
+- The Google Sheet: T-15's two cells, and C-16 Tripwire if it is not in yet (`docs/design/card_text_changes_dec12.md`).
+- Still open from earlier days: UI scale on the Steam Deck (held), a real Deck and an Intel or Nvidia PC for the slim build.
+
+### Decisions for you
+
+1. **Flex in the castle: 2/5 (now), 1/5 or 3/5.** Your rule read strictly gives 1/5, because the House of Gains' buff turned out to be +2 attack. Recommendation: keep 2/5; his aura is most of his worth there, and a 1/5 body dies to anything.
+2. **High Alert in the Dump and the Test Kitchen.** As fourth zone the Rotheart reads 22% in one go and the Kitchen 44% (from 63% and 94%). Recommendation: play one of them as your fourth zone before changing anything; if it feels like a wall, try High Alert as +1/+0 in those two dungeons (not simulated yet).
+3. **High Alert on tokens a boss event names** ("a 1/1 Snack joins his side" stands as a 2/2 under the rule). Recommendation: leave it; the badge explains it.
+4. **Old Meatloaf painted.** The mended look is built from his model's parts. Recommendation: paint the Batch 24 pair when the next batch goes out; nothing blocks 1.0.
+5. **Hortensia Clipwell as a second zone.** In the Compostella sim she, not the boss, ends most runs of the Rotheart: 31 of the 75 heroes who reach her lose. Recommendation: nothing now; she is past the strict "wall" line, and it is the first time she was looked at alone.
+
 # Dec 10 - your playtest list: 45-card decks, Flex, Trey, the drafts, two quest fixes, Gear Loadouts, essence
 
 Brief: `docs/prompts/fable_dec10.md` (tag `pre-dec10`). Shots: `docs/overnight_shots/dec10/`. Questions logged: `docs/overnight_inbox.md`, "Dec 10" (15 items; the decisions are at the end of this section). **Nothing was uploaded anywhere.**
