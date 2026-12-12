@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Dec 12: the High Alert shots (the "Before the fight" cards, the badge in the battle, its tooltip, Plume's broadcast) and Flex in
+# the House of Gains with gear on. One Godot window, under the save guard. JPGs in docs/overnight_shots/dec12/.
+#   bash tools/dec12_shots.sh            DEC12_SHOTS=briefs,notice,battle,flex picks parts
+cd "$(dirname "$0")/.."
+export WAYWARD_TEST_SAVES=1
+mkdir -p docs/overnight_shots/dec12 _logs/dec12
+[ -f STOP_OVERNIGHT ] && { echo "STOP_OVERNIGHT"; exit 3; }
+timeout 420 /c/Tools/Godot/Godot_v4.7.2-stable_win64.exe --path . --resolution 1920x1080 -s res://tools/dec12_shots.gd > _logs/dec12/shots_tool.log 2>&1
+grep -E "dec12_shots|SCRIPT ERROR|ERROR" _logs/dec12/shots_tool.log | grep -v "leaked\|never freed" | head -30

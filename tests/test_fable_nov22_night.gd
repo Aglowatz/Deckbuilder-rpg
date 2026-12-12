@@ -190,7 +190,7 @@ func test_flex_is_a_three_five_without_unbreakable_wherever_he_is_a_unit() -> vo
 	var house: CardData = TokenRegistry.data(HouseOfGainsDungeon.ALLY_TOKEN_ID)
 	var castle: CardData = CastleAllies.flex_token()
 	for flex: CardData in [house, castle]:
-		assert_eq([flex.attack, flex.defense], [2, 5], flex.display_name)  # Dec 12: base 2/5, 3/5 with Pump It Up
+		assert_eq([flex.attack, flex.defense], [1, 5] if flex == house else [2, 5], flex.display_name)  # Dec 12: 3/5 in the House of Gains with its two +1 attack rules; 2/5 in the castle
 		assert_false(flex.keywords.has(CardEnums.Keyword.UNBREAKABLE), "no Unbreakable (Indestructible)")
 	assert_eq(HouseOfGainsDungeon.ALLY_TOKEN_ID, CastleAllies.FLEX_TOKEN, "one Flex token in the game")
 	# no card, token or foe deck puts another Flex on the board

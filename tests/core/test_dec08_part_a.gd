@@ -147,7 +147,7 @@ func test_an_old_save_with_zones_already_free_gets_no_alert() -> void:
 
 func test_the_zone_scene_shows_the_alert_after_the_freed_announcement() -> void:
 	var source: String = FileAccess.get_file_as_string("res://world/zone/zone_scene.gd")
-	assert_string_contains(source, "_show_primm_alert())")
+	assert_string_contains(source, "_show_primm_alert()")  # Dec 12: followed by `_show_high_alert())`
 	assert_string_contains(source, "Session.take_primm_alert()")
 
 

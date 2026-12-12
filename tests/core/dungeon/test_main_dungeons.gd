@@ -305,7 +305,7 @@ func test_rescuing_heartlift_adds_a_dungeon_wide_boon() -> void:
 	assert_true(HouseOfGainsDungeon.rescued(Session.run), "but he is rescued: he fights beside you")
 	assert_eq(BoonText.short(rescue.boons[0]), "Grandmaster Flex fights beside you in the final battle")
 	var flex: CardData = TokenRegistry.data(HouseOfGainsDungeon.ALLY_TOKEN_ID)
-	assert_eq(Vector2i(flex.attack, flex.defense), Vector2i(2, 5), "his ally is a 2/5 (Dec 12: 3/5 with Pump It Up)")
+	assert_eq(Vector2i(flex.attack, flex.defense), Vector2i(1, 5), "his ally is a 1/5 (Dec 12: 3/5 with Pump It Up and Home Gym)")
 	assert_false(flex.has_keyword(CardEnums.Keyword.UNBREAKABLE), "no longer Unbreakable")
 
 

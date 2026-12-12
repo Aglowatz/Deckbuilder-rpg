@@ -8,6 +8,9 @@ extends SceneTree
 var _out: String = "res://docs/overnight_shots/dec10"
 var _set: String = "loadouts"
 var _tag: String = ""
+## Dec 12: `--window=1280x720` makes the window really that size (windowed) before the shots: the saved setting may open it larger,
+## and every earlier shot came out 1920x1080 whatever `--resolution` said.
+var _window: Vector2i = Vector2i.ZERO
 
 
 func _initialize() -> void:
@@ -18,6 +21,9 @@ func _initialize() -> void:
 			_set = arg.trim_prefix("--set=")
 		if arg.begins_with("--tag="):
 			_tag = arg.trim_prefix("--tag=")
+		if arg.begins_with("--window="):
+			var size: PackedStringArray = arg.trim_prefix("--window=").split("x")
+			_window = Vector2i(int(size[0]), int(size[1]))
 	process_frame.connect(_run, CONNECT_ONE_SHOT)
 
 
@@ -30,7 +36,7 @@ func _shot(name: String) -> void:
 	await process_frame
 	var image: Image = root.get_viewport().get_texture().get_image()
 	image.save_jpg("%s/%s%s.jpg" % [_out, name, _tag], 0.9)
-	print("dec10_shots: %s%s" % [name, _tag])
+	print("dec10_shots: %s%s (%dx%d image, window %s)" % [name, _tag, image.get_width(), image.get_height(), str(DisplayServer.window_get_size())])
 
 
 func _new(path: String) -> Node:
@@ -45,6 +51,11 @@ func _run() -> void:
 	session.call("ensure_game", 1)
 	session.set("gold", 900)
 	await _wait(7.0)  # the new game's own notices fade first
+	if _window != Vector2i.ZERO:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, false)
+		DisplayServer.window_set_size(_window)
+		await _wait(1.0)
 	match _set:
 		"loadouts":
 			await _loadouts(session)

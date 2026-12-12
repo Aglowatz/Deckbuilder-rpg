@@ -154,6 +154,7 @@ static func kitchen_badge_text(attack: int) -> String:
 	return "%s\nEnemy units: %d attack.\n%s" % [KITCHEN_BADGE_INTRO, attack, KITCHEN_BADGE_ENDS]
 
 
-## True for the two standing eases (Caught Unprepared, the Test Kitchen's): they are not rules of one fight, and their cards show every line.
+## True for the standing rules by zones freed (Caught Unprepared, the Test Kitchen's, and Dec 12's High Alert): they are not rules of
+## one fight, and their cards show every line.
 static func is_ease_badge(badge_name: String) -> bool:
-	return badge_name == BADGE_NAME or badge_name == KITCHEN_BADGE_NAME
+	return badge_name == BADGE_NAME or badge_name == KITCHEN_BADGE_NAME or badge_name == HighAlert.BADGE_NAME

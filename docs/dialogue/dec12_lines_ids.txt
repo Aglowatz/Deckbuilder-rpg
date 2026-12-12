@@ -7,3 +7,7 @@ core/data/armory_stock.gd::COMING_SOON
 ui/town/equipment_vendor_screen.gd::locked_note
 ui/town/vendor_screen.gd::LOCKED_TITLE
 app/game_session.gd::vault_reward
+core/zone/high_alert.gd::badge
+data/story/intro_story.tres::zone.high_alert.title
+data/story/intro_story.tres::zone.high_alert.body
+data/story/intro_story.tres::zone.high_alert.line

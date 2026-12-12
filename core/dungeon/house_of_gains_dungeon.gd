@@ -48,7 +48,7 @@ static func place_ally(game: GameState) -> CardInstance:
 	ally.just_arrived = false
 	return ally
 
-## Grandmaster Flex's boon: he fights beside you in the final battle (his T-15 ally: 2/5, 3/5 with the Gainlands' Pump It Up; Dec 12), and that is all it does. Fix pass Nov 4 (B), Part 2.3: the
+## Grandmaster Flex's boon: he fights beside you in the final battle (his T-15 ally: 1/5, which is 3/5 in this fight with the Gainlands' Pump It Up and the House's Home Gym, +1 attack each; Dec 12), and that is all it does. Fix pass Nov 4 (B), Part 2.3: the
 ## +1/+1 to all your units and +3 max HP are gone.
 static func heartlift_boon() -> ModifierSource:
 	return MainDungeonDef.boon_source(BOON_NAME, [] as Array[Modifier])

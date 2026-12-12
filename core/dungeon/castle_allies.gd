@@ -46,9 +46,11 @@ const HELP_ICONS: Dictionary = {
 }
 const ZONE_NAMES: Dictionary = {"beefcake": "the Gainlands", "gourmand": "the Endless Buffet", "necrocrat": "the D.N.A.", "refusemancer": "the Verdant Dump"}
 ## Grandmaster Flex as he fights beside you in the Model Room.
-## Dec 12 (Part A): his base is 2/5 everywhere (T-15), so that with the Gainlands' Pump It Up (+1 attack) he is the owner's 3/5 in the
-## House of Gains. The castle has no Pump It Up, so here he shows the base, 2/5 (it was 3/5), as the owner's rule says; one line to
-## put back. The player's equipment never touches him (`EquipmentExempt`).
+## Dec 12 (Part A): the owner's rule is "3/5 with the Beefcake buff, the lower base where there is none". In the House of Gains the
+## buff is +2 attack (the zone's Pump It Up +1 and the dungeon's Home Gym +1), so his token T-15 is a 1/5 there. The castle has
+## neither. Here he is 2/5 (it was 3/5): one step down, as the owner's own example had it, not two - a 1/5 arriving on turn 2 is
+## hardly an ally, and this fight was tuned around his body as well as his aura. One line to change either way (inbox, Dec 12).
+## The player's equipment never touches him (`EquipmentExempt`).
 const FLEX_ATTACK: int = 2
 const FLEX_DEFENSE: int = 5
 ## The objective of each ally room, in one line (the map's tooltip).

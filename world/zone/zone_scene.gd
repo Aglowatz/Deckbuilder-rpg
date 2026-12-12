@@ -454,6 +454,7 @@ func _ready() -> void:
 	hud.show_zone_effects(ZoneEffects.for_zone(def.id), def.display_name)
 	if _screenshot_args.is_empty():
 		_warn_rival_path()
+		_tell_high_alert()
 	EventBus.zone_hp_changed.emit(Session.zone_run.hp, Session.zone_run.max_hp())
 	_apply_pending_result.call_deferred()
 	if _arrived_by_rift:
@@ -2560,7 +2561,8 @@ func _show_zone_freed(result: Dictionary) -> void:
 	_overlay_layer.add_child(screen)
 	screen.finished.connect(func() -> void:
 		_locked = false
-		_show_primm_alert())
+		_show_primm_alert()
+		_show_high_alert())
 
 
 ## Dec 8 (Part A): after the first zone is freed, a broadcast in Percival Plume's voice: Primm has heard, and no zone is Caught Unprepared
@@ -2580,6 +2582,41 @@ func _show_primm_alert() -> void:
 		primm_alert_screen.queue_free()
 		_locked = false)
 	Session.save_game()
+
+
+## Dec 12 (Part C): after the third zone is freed, a second broadcast in Percival Plume's voice: Primm orders the last zone to full
+## readiness (High Alert, `HighAlert`). Once per save (`GameSession.take_high_alert`).
+var high_alert_screen: AnnouncementScreen = null
+
+
+func _show_high_alert() -> void:
+	if not Session.take_high_alert():
+		return
+	var story_text: StoryText = StoryText.shared()
+	high_alert_screen = AnnouncementScreen.make(story_text.text("zone.high_alert.title"), story_text.text("zone.high_alert.body"), [story_text.text("zone.high_alert.line")] as Array[String], Color("e06a5a"))
+	high_alert_screen.sting = "none"
+	_locked = true
+	_overlay_layer.add_child(high_alert_screen)
+	high_alert_screen.finished.connect(func() -> void:
+		high_alert_screen.queue_free()
+		_locked = false)
+	Session.save_game()
+
+
+## Dec 12 (Part C): a save that already had three zones free never saw that broadcast; it is told once, as a toast, the first time the
+## hero walks into a zone (after the arrival card).
+func _tell_high_alert() -> void:
+	if Session.profile == null or HighAlert.zone_on_alert(Session.flags).is_empty() or Session.flag(HighAlert.NOTICE_FLAG):
+		return
+	while SceneManager.busy:
+		await get_tree().process_frame
+	await get_tree().create_timer(5.2).timeout
+	while is_inside_tree() and _locked:  # a zone-freed announcement is up: its own broadcast comes after it
+		await get_tree().process_frame
+	if is_inside_tree() and hud != null and Session.take_high_alert():
+		Audio.sfx(&"enemy_alert", -10.0)
+		hud.toast(StoryText.shared().text("zone.high_alert.line"), Color("e06a5a"), 7.0)
+		Session.save_game()
 
 # ---- Minimap ---------------------------------------------------------------------------------
 

@@ -445,6 +445,16 @@ func take_primm_alert() -> bool:
 	return true
 
 
+## Dec 12 (Part C): freeing the THIRD zone puts the last one on High Alert (`HighAlert`). True once per save, for the notice: right
+## after that freeing, or (a save that already had three zones free) the next time the hero walks into a zone. The rule itself
+## needs no flag: it is read from the zones freed.
+func take_high_alert() -> bool:
+	if flag(HighAlert.NOTICE_FLAG) or flag(&"primm_defeated") or HighAlert.zone_on_alert(flags).is_empty():
+		return false
+	set_flag(HighAlert.NOTICE_FLAG)
+	return true
+
+
 ## Makes every zone story agree with the completion flags (after a load, a new game or a completion).
 func _sync_freed_stories() -> void:
 	for zone_id: String in ZoneDefs.all_ids():
@@ -2397,6 +2407,8 @@ func make_dungeon_battle(node: DungeonMap.MapNode) -> BattleContext:
 		ZoneOrderEase.ease_seat(enemy, eased_zone, completed_zone_count(), is_zone_completed(eased_zone))
 		# Dec 9 night (Part A3): the Test Kitchen keeps -1 attack until two zones are freed
 		ZoneOrderEase.ease_kitchen_seat(enemy, eased_zone, completed_zone_count(), is_zone_completed(eased_zone))
+		# Dec 12 (Part C): High Alert - the last zone's main dungeon once three zones are free: enemy units +1/+1
+		HighAlert.alert_seat(enemy, eased_zone, completed_zone_count(), is_zone_completed(eased_zone))
 	if capital:
 		var rules: ModifierSource = CapitalDebuffs.enemy_source(flags, content)
 		if rules != null:
@@ -2473,6 +2485,7 @@ func make_dungeon_battle(node: DungeonMap.MapNode) -> BattleContext:
 	if not eased_zone.is_empty():
 		_append_badge(context, ZoneOrderEase.badge(eased_zone, completed_zone_count(), is_zone_completed(eased_zone)))
 		_append_badge(context, ZoneOrderEase.kitchen_badge(eased_zone, completed_zone_count(), is_zone_completed(eased_zone)))
+		_append_badge(context, HighAlert.badge(eased_zone, completed_zone_count(), is_zone_completed(eased_zone)))  # Dec 12 (Part C)
 	context.ai = AIPlayer.for_foe(ZoneDecks.personality(content, node.ai_name) if (mini_active or main_dungeon_active) else TrialOfTheHollow.personality(content, node.ai_name), _skill_for_node(node), node.enemy_name)
 	context.enemy_name = node.enemy_name if phase == null else "%s - %s" % [Villain.display_name(), phase.title()]
 	context.enemy_icon = MainDungeons.enemy_icon(dungeon_key, node.enemy_name) if (main_dungeon_active or mini_active) else str(ENEMY_ICONS.get(node.enemy_name, "lorc/imp"))
@@ -2579,6 +2592,7 @@ func make_npc_challenge_battle(id: String) -> BattleContext:
 	game.add_player(PlayerSetup.create(deck, profile, player_side, "You"))
 	var gatekeeper: PlayerSetup = CorruptedNpcs.enemy_setup(content, id)
 	ZoneOrderEase.ease_seat(gatekeeper, id, completed_zone_count())  # Dec 8 (Part A): Caught Unprepared until the first zone is freed
+	HighAlert.alert_seat(gatekeeper, id, completed_zone_count(), is_zone_completed(id))  # Dec 12 (Part C): the last zone's gatekeeper
 	game.add_player(gatekeeper)
 	game.start()
 	var context: BattleContext = BattleContext.new()
@@ -2590,6 +2604,7 @@ func make_npc_challenge_battle(id: String) -> BattleContext:
 	context.encounter_rules = EncounterModifiers.rules(npc_key)
 	context.rule_badges = RuleBadges.for_encounter(context.encounter_rules)
 	_append_badge(context, ZoneOrderEase.badge(id, completed_zone_count()))  # Fable Nov 15 (Part 4): the ease is shown
+	_append_badge(context, HighAlert.badge(id, completed_zone_count(), is_zone_completed(id)))  # Dec 12 (Part C)
 	return context
 
 
