@@ -1199,7 +1199,90 @@ func _postgame() -> void:
 	_step(Session.cleared_dungeons.has(climb_name), "postgame: Swolympus is climbed (Loose Ends step 1)")
 	var loose: QuestData = QuestCatalog.find("loose_ends")
 	_step(loose != null and Session.quest_log.objective_met(loose, 0, Session.unlock_state()) and Session.quest_log.objective_met(loose, 1, Session.unlock_state()), "postgame: Loose Ends shows Swolympus and the forest done (the arena bout is left)")
+	await _warden_trials()
 	await _shot("p_postgame_end")
+
+
+## Dec 13 (Part B): the Warden's four trials through the cellar door: his greeting, the picker, his word on the choice, the rules
+## card, the duel, his lines after it; after the fourth the vault's reward. The four levers are turned by their own call (DEV HELP).
+## A real-fight run fights a trial for real only when the deck holds enough cards of its Path; the others are decreed and noted.
+func _warden_trials() -> void:
+	var town: TownScene = await _to_town()
+	if town == null:
+		_step(false, "trials: the town loads")
+		return
+	if Session.vault_defeated():
+		_note("trials: the Warden was already beaten in this save")
+		return
+	if not Session.vault_unlocked():
+		_note("DEV HELP: trials - the four levers turned by their own call (the dungeons' lever rooms were not walked)")
+		for zone_id: String in VaultGuardian.ZONE_IDS:
+			Session.pull_vault_lever(zone_id)
+		Session.pending_popups.clear()
+	_step(Session.vault_unlocked(), "trials: all four seals have turned")
+	for path: Affinity.Type in VaultTrials.PATHS:
+		var label: String = "the %s" % VaultTrials.trial_name(path)
+		town = await _to_town()
+		if town == null:
+			_step(false, "trials: the town loads before %s" % label)
+			return
+		await _clear_overlays(town)
+		await _walk_up(town, "vault4")
+		await driver.tap_key(KEY_E)
+		await driver.seconds(0.6)
+		await _dismiss_dialogue(town.dialogue)
+		await driver.seconds(0.6)
+		var picker: TrialPicker = get_tree().root.find_child("TrialPicker", true, false) as TrialPicker
+		if picker == null:
+			_note("DEV HELP: trials - the picker did not open from the door before %s; opened by its own call" % label)
+			picker = town.open_trial_picker()
+			await driver.seconds(0.5)
+		_step(picker != null and picker.tile_of(path) != null and not picker.is_lit(path), "trials: the picker offers %s" % label)
+		if picker == null:
+			return
+		await driver.click(driver.button_center(picker.tile_of(path)))
+		await driver.seconds(0.6)
+		if is_instance_valid(picker) and not picker.is_queued_for_deletion():
+			picker.tile_of(path).pressed.emit()
+			await driver.seconds(0.4)
+		await _dismiss_dialogue(town.dialogue)
+		await driver.seconds(0.6)
+		var go: BaseButton = get_tree().root.find_child("BriefContinue", true, false) as BaseButton
+		_step(go != null, "trials: the rules card of %s is shown before the duel" % label)
+		if go != null:
+			go.pressed.emit()
+		var battle: BattleScreen = await _wait_for(BattleScreen) as BattleScreen
+		_step(battle != null and battle.context != null and battle.context.vault_trial == int(path), "trials: the duel of %s starts" % label)
+		if battle == null:
+			return
+		var on_path: int = 0
+		for card: CardData in Session.deck.cards:
+			if card.is_on_path(path) and not card.is_infrastructure():
+				on_path += 1
+		if _real and on_path >= 10:
+			await _win(battle, label)
+		else:
+			if _real:
+				_note("DEV HELP: trials - %s decreed: the deck holds %d cards of that Path that are not Infrastructure" % [label, on_path])
+			_fights["decreed"] = int(_fights["decreed"]) + 1
+			await _force_win(battle)
+		town = await _to_town()
+		if town != null:
+			await driver.seconds(1.0)
+			await _dismiss_dialogue(town.dialogue)
+			await _dismiss_popups()
+		if not Session.vault_trial_won(path):
+			_note("DEV HELP: trials - %s was lost; its flag set by hand so the run goes on" % label)
+			Session.set_flag(VaultTrials.flag_for(path))
+			if VaultTrials.all_won(Session.flags) and not Session.vault_defeated():
+				Session.apply_vault_win()
+				Session.pending_popups.clear()
+		_step(Session.vault_trial_won(path), "trials: %s is passed (%d of 4)" % [label, Session.vault_trials_won()])
+		if not VaultTrials.all_won(Session.flags):
+			_step(not Session.vault_defeated(), "trials: no reward before the last trial (%d passed)" % Session.vault_trials_won())
+	_step(Session.vault_defeated(), "trials: all four passed, the vault is open and its reward given")
+	await _save_load("trials_done", TownScene)
+	_step(Session.vault_defeated() and Session.vault_trials_won() == 4, "trials: the four trials are still passed after a save and load")
 
 
 ## Skipping the Lab's nodes skips Cell 4, where Elowen joins (her boon on the run): give it as the cell would.

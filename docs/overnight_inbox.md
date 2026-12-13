@@ -4,6 +4,33 @@ Leave instructions here for the overnight run (one per line). The run reads this
 
 Older open questions (Oct 17 overnight, the rebalance, the v0.4.0 playtest build) are in `docs/overnight/inbox_archive.md`.
 
+## Dec 13 - questions logged during the run (the safest choice was taken)
+
+Brief: `docs/prompts/fable_dec13_warden.md` (tag `pre-dec13`). Report: top of `docs/overnight_report.md` ("Dec 13"). Shots: `docs/overnight_shots/dec13/`.
+
+**Before anything else**
+
+1. **The stray "5" in `world/town_scene.gd` line 200 was already gone** when the run started (the line reads `func _open_arrival_under_cover() -> void:` and the file had no uncommitted change). Nothing to commit. The only uncommitted item was the brief itself, untracked; it is committed now.
+
+**Part A (the brewing screen)**
+
+2. **The padlock's hover text stays:** "A third and a fourth Path join the brew once Primm is beaten." Only the label under the padlock is gone. Say so if the hover should go too. The label was in one place only; multi-Path brewing uses the same four slots.
+
+**Part B (the trials)**
+
+3. **Pathless cards cannot be played in a trial** (your strict reading). About one card in ten of a typical deck.
+4. **The rule binds the Warden too.** His deck in each trial is of that Path only, so it never stops him; the badge says "Applies to you and the enemy."
+5. **Opening hand, my addition under "mulligan behaves sensibly":** in a trial the opening hand is made to hold 3 Infrastructure and 3 other cards of the trial's Path when the deck has them (3 and 2 in a hand of five). Without it a third-playable deck won 3% of games; with it the trials are playable. The free mulligan keeps the same floor. Nothing else about draws changed.
+6. **Discard:** when a hand is over its limit the AI and the auto-pick toss unplayable cards first; the player chooses freely as always.
+7. **A deck with no card of the trial's Path can still walk in.** Nothing stalls (the turn can always be ended; the fight is simply lost). The picker states the rule but does not count your cards. A warning line there is in the decisions list.
+8. **Old rules:** Guardians renamed and kept; Setting Up kept (turns 1-2, as every boss); Four Seals (+1/+1) **dropped** (it was a stat tax for the four-Path fight; the trials are tuned by HP and guardians instead); The Seal of Iron Breaks kept as **The Seal Cracks**; The Last Seal kept as **The Seal Gives Way** (its rule "Seals Spent" reads "Seal Spent"). One seal per trial in every text.
+9. **Guardians of the trial's Path:** Beefcake has no plain unit token, so its seal sends two real cards as tokens (Gym Bro, Late-ish Courier). The Refusemancer ladder ends in Chef's Masterpiece Golem because that Path has no plain token above 3/3.
+10. **The Warden's boss card pick comes with the last trial only**, with the rest of the reward. A single trial pays the usual duel XP and nothing else.
+11. **Old saves:** a save that beat the old fight counts as all four trials passed and keeps its reward (nothing is paid twice). There was no mid-fight state to carry, so every other save starts at zero.
+12. **Losing a trial** costs what losing any town duel costs, and only that trial; the others stay passed.
+13. **The Warden never names the Paths in his lines.** The picker and the badges do (they have to: "Beefcake Trial").
+14. **Balance:** see `docs/design/win_rates_dec13.md`. A third-playable two-Path deck wins 40 to 53% of each trial. Flag: Gourmand with only a quarter playable is 15%.
+
 ## Dec 12 - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec12.md` (tag `pre-dec12`). Report: top of `docs/overnight_report.md` ("Dec 12"). Shots: `docs/overnight_shots/dec12/`.

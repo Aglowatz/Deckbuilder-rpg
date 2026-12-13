@@ -1,0 +1,26 @@
+ui/town/alchemist_screen.gd::locked_slot.text
+core/dungeon/vault_trials.gd::MEET_LINES.0
+core/dungeon/vault_trials.gd::MEET_LINES.1
+core/dungeon/vault_trials.gd::MEET_LINES.2
+core/dungeon/vault_trials.gd::RETURN_LINES.0
+core/dungeon/vault_trials.gd::CHOSEN_LINES.0
+core/dungeon/vault_trials.gd::TRIAL_WON_LINES.0
+core/dungeon/vault_trials.gd::TRIAL_LOST_LINES.0
+core/dungeon/vault_trials.gd::ALL_WON_LINES.0
+core/dungeon/vault_trials.gd::ALL_WON_LINES.1
+core/dungeon/vault_trials.gd::ALL_WON_LINES.2
+data/encounters/boss_intros.json::The Warden of the Four Seals.line
+data/encounters/encounter_scripts.json::town:vault:*.crack.line
+data/encounters/encounter_scripts.json::town:vault:*.gives.line
+core/dungeon/vault_trials.gd::trial_badge
+core/game/game_state.gd::path_barred_text
+core/dungeon/vault_trials.gd::GUARDIANS
+data/encounters/modifiers.json::town:vault.Four Seals
+data/encounters/encounter_scripts.json::town:vault:*.crack
+data/encounters/encounter_scripts.json::town:vault:*.gives
+core/dungeon/vault_trials.gd::PICKER
+world/town_scene.gd::prompt.vault4
+world/town_scene.gd::four_seals_poi.label
+core/quests/quest_definitions.gd::four_seals.objective.1
+app/game_session.gd::apply_vault_win.subtitle
+data/feats/feats.json::four_seals.earned_by
