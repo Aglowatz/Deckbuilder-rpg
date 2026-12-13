@@ -72,7 +72,7 @@ func test_the_warden_is_four_path_trials_each_with_a_deck_of_its_path_and_an_esc
 	var paths_seen: Dictionary = {}
 	for path: Affinity.Type in VaultTrials.PATHS:
 		var deck: Deck = VaultGuardian.deck(_content, path)
-		assert_gte(deck.size(), 28, "a full deck for one Path")
+		assert_gte(deck.size(), 20, "a deck for one Path")
 		assert_eq(deck.colors().size(), 1, "it uses the trial's Path alone")
 		paths_seen[deck.colors()[0]] = true
 		for id: Variant in VaultTrials.deck_recipe(path).keys():

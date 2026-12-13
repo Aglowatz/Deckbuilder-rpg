@@ -180,13 +180,13 @@ func test_a_whole_trial_plays_out_between_two_ais_with_a_deck_that_has_nothing_t
 
 
 func test_the_opening_hand_of_a_trial_holds_cards_that_can_be_played() -> void:
-	# 6 Refusemancer cards (3 Infrastructure) in a deck of 30: without the floor most opening hands hold none
+	# 8 Refusemancer cards (4 Infrastructure) in a deck of 30: without the floor most opening hands hold none
 	var ids: Array = []
-	for i: int in range(12):
+	for i: int in range(11):
 		ids.append("BAS-B")
-	for i: int in range(12):
+	for i: int in range(11):
 		ids.append("B-01")
-	ids.append_array(["BAS-R", "BAS-R", "BAS-R", "R-06", "R-06", "R-08"])
+	ids.append_array(["BAS-R", "BAS-R", "BAS-R", "BAS-R", "R-06", "R-06", "R-08", "R-08"])
 	for seed_value: int in [1, 2, 3, 4, 5, 6]:
 		var options: GameOptions = GameOptions.new()
 		options.rng_seed = seed_value
@@ -202,15 +202,15 @@ func test_the_opening_hand_of_a_trial_holds_cards_that_can_be_played() -> void:
 					infrastructure += 1
 				else:
 					plays += 1
-		assert_gte(infrastructure, GameState.TRIAL_HAND_INFRASTRUCTURE, "seed %d: two Refusemancer Infrastructure" % seed_value)
-		assert_gte(plays, GameState.TRIAL_HAND_PLAYS, "seed %d: and a Refusemancer card to play" % seed_value)
+		assert_gte(infrastructure, GameState.trial_hand_infrastructure, "seed %d: three Refusemancer Infrastructure" % seed_value)
+		assert_gte(plays, mini(GameState.trial_hand_plays, game.players[0].hand.size() - GameState.trial_hand_infrastructure), "seed %d: and Refusemancer cards to play in the room left" % seed_value)
 		assert_eq(game.players[0].hand.size() + game.players[0].deck.size(), 30, "no card is lost or made")
 		if game.options.free_mulligan and game.mulligan(0):
 			var again: int = 0
 			for card: CardInstance in game.players[0].hand:
 				if card.data.is_on_path(R) and card.data.is_infrastructure():
 					again += 1
-			assert_gte(again, GameState.TRIAL_HAND_INFRASTRUCTURE, "seed %d: the mulligan's hand too" % seed_value)
+			assert_gte(again, GameState.trial_hand_infrastructure, "seed %d: the mulligan's hand too" % seed_value)
 
 
 func test_at_the_hand_limit_the_ai_lets_the_barred_cards_go_first() -> void:

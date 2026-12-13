@@ -22,13 +22,14 @@ const GUARDIANS_LABEL: String = "The seal sends a guardian"
 ## last one repeats); they are units of the trial's Path (a card of several Paths that include it where the Path has no plain unit
 ## of that size). "deck": his deck, all of the trial's Path. Tuned by `tools/dec13_sims_tool.gd` (docs/design/win_rates_dec13.md).
 const TRIALS: Dictionary = {
+	# Beefcake's guardians have Hustle (they attack the turn they arrive), so its Warden is the lightest: small guardians, a small deck
 	Affinity.Type.BEEFCAKE: {
-		"hp": 22,
-		"stages": ["B-01", "B-01", "B-07", "B-07", "B-12", "B-12", "B-11", "B-11", "T-20", "T-20"],
-		"deck": {"BAS-B": 12, "B-11": 2, "B-28": 1, "B-29": 1, "B-12": 2, "B-27": 1, "B-25": 2, "B-10": 2, "B-06": 2, "B-13": 1, "B-26": 1, "B-08": 2, "B-01": 1},
+		"hp": 14,
+		"stages": ["B-01", "B-01", "B-01", "B-01", "B-01", "B-01", "B-07", "B-07", "B-07", "B-07"],
+		"deck": {"BAS-B": 14, "B-01": 2, "B-07": 2, "B-06": 2, "B-08": 2},
 	},
 	Affinity.Type.GOURMAND: {
-		"hp": 22,
+		"hp": 18,
 		"stages": ["T-03", "T-03", "T-05", "T-05", "T-06", "T-06", "T-18", "T-18", "T-07", "T-07"],
 		"deck": {"BAS-G": 12, "G-22": 2, "G-29": 1, "G-33": 1, "G-20": 2, "G-23": 2, "G-06": 2, "G-07": 2, "G-05": 2, "G-04": 1, "G-28": 1, "G-36": 2},
 	},
@@ -43,6 +44,8 @@ const TRIALS: Dictionary = {
 		"deck": {"BAS-N": 12, "N-28": 1, "N-31": 1, "N-26": 2, "N-15": 2, "N-29": 1, "N-32": 1, "N-03": 2, "N-05": 2, "N-06": 2, "N-39": 2, "N-02": 2},
 	},
 }
+## The Warden's units do not attack for this many turns ("Setting Up"), as with every boss.
+const SETUP_TURNS: int = BossTempo.DEFAULT_SETUP_TURNS
 ## The balance sims try other numbers here (Path -> {"hp": N, "stages": [...]}); the game never writes it.
 static var tuning_override: Dictionary = {}
 
@@ -231,7 +234,7 @@ static func enemy_setup(content: ContentSet, path: Affinity.Type) -> PlayerSetup
 	setup.starting_hp = hp(path)
 	setup.profile = PlayerProfile.new()
 	setup.profile.max_hp = hp(path)
-	EncounterModifiers.ensure_setup_rule(rules_key(path), BossTempo.DEFAULT_SETUP_TURNS)
+	EncounterModifiers.ensure_setup_rule(rules_key(path), SETUP_TURNS)
 	EncounterModifiers.apply_to_enemy(setup, rules_key(path))
 	return setup
 
@@ -251,7 +254,7 @@ static func guardians_badge(path: Affinity.Type) -> RuleBadges.Badge:
 
 ## Every badge of the trial's fight, in the order shown: the trial's rule, the guardians, then the trial's other rules and events.
 static func badges(path: Affinity.Type) -> Array[RuleBadges.Badge]:
-	EncounterModifiers.ensure_setup_rule(rules_key(path), BossTempo.DEFAULT_SETUP_TURNS)
+	EncounterModifiers.ensure_setup_rule(rules_key(path), SETUP_TURNS)
 	var result: Array[RuleBadges.Badge] = [trial_badge(path), guardians_badge(path)]
 	result.append_array(RuleBadges.for_encounter(EncounterModifiers.rules(rules_key(path))))
 	return result

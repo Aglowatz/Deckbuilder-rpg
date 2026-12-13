@@ -53,8 +53,8 @@ var winner: int = -1
 var is_draw: bool = false
 ## Cards the active player must discard before their turn ends (hand size limit).
 ## Dec 13 (Part B): what a Path trial's opening hand holds of the trial's Path, while the deck has them (`HandSmoother.ensure_path_hand`).
-const TRIAL_HAND_INFRASTRUCTURE: int = 2
-const TRIAL_HAND_PLAYS: int = 1
+static var trial_hand_infrastructure: int = 3
+static var trial_hand_plays: int = 3
 var pending_toss: int = 0
 ## Fix pass Nov 4 (Part 1.1): seats whose Peeks wait for the player's own Top/Bottom choice (the battle screen sets [0] for a human).
 ## Off in look-ahead clones and for the AI, which keeps the old automatic sort.
@@ -223,9 +223,9 @@ func _deal_opening_hand(player: PlayerState) -> void:
 		HandSmoother.ensure_plays(hand, player.deck, options.foe_opening_play_floor, rng)
 	var trial_path: Affinity.Type = only_path(player.index)
 	if trial_path != Affinity.Type.NEUTRAL:
-		# Dec 13 (Part B): in a Path trial the opening hand (and the mulligan's) holds cards that can be played: two Infrastructure of
-		# the trial's Path and one other card of it, while the deck has them
-		HandSmoother.ensure_path_hand(hand, player.deck, trial_path, TRIAL_HAND_INFRASTRUCTURE, TRIAL_HAND_PLAYS, rng)
+		# Dec 13 (Part B): in a Path trial the opening hand (and the mulligan's) holds cards that can be played: three Infrastructure of
+		# the trial's Path and three other cards of it, while the deck has them
+		HandSmoother.ensure_path_hand(hand, player.deck, trial_path, trial_hand_infrastructure, trial_hand_plays, rng)
 	for card: CardInstance in hand:
 		player.hand.append(card)
 		emit_event(GameEvent.Type.CARD_DRAWN, player.index, card.uid, 0, 1, player.hand.size(), "opening")

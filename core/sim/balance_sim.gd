@@ -135,7 +135,8 @@ static func play_game(content: ContentSet, player: PlayerSpec, encounter: Encoun
 		FirstDuel.apply(options, deck)
 	if encounter.group == "tutorial":
 		options.foe_opening_infrastructure_floor = 0  # Fable Nov 21 (Part 2.6): as in the game, the cave's foes get no floor
-	if full_opponent_hands and not encounter.dungeon_key.is_empty() and OPPONENT_HANDS.is_postgame_dungeon(encounter.dungeon_key):
+	# Dec 13: the vault's Warden too, as in `Session.make_vault_battle` (the sims dealt him a plain hand until now)
+	if full_opponent_hands and ((not encounter.dungeon_key.is_empty() and OPPONENT_HANDS.is_postgame_dungeon(encounter.dungeon_key)) or encounter.id.begins_with("town:vault")):
 		# Nov 25 night (Part C): as in the game, a postgame foe opens with a full hand (a boss one more) of a sensible mix
 		OPPONENT_HANDS.apply(enemy, encounter.kind == EncounterSpec.Kind.BOSS)
 		OPPONENT_HANDS.apply_options(options)
