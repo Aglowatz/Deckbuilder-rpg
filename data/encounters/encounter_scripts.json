@@ -194,41 +194,176 @@
 			"banner": "Shiro's log absorbs the next 4 damage."
 		}
 	],
-	"town:vault": [
+	"town:vault:beefcake": [
 		{
-			"id": "iron",
-			"name": "The Seal of Iron Breaks",
+			"id": "crack",
+			"name": "The Seal Cracks",
 			"icon": "lorc/rune-stone",
 			"when": {
 				"type": "hp_below",
 				"pct": 50
 			},
-			"text": "At half health the first seal breaks and the Warden gathers the pieces: the next 3 damage to it is absorbed.",
-			"line": "One seal for one Path, and the hand is real. Show me the rest of it.",
+			"text": "At half health the seal cracks and the Warden gathers the pieces: the next 3 damage to him is absorbed.",
+			"line": "The seal cracks, and the hand is real. Show me the rest of it.",
 			"effects": [
 				{
 					"kind": "shield",
 					"amount": 3
 				}
 			],
-			"banner": "The Warden gathers the broken seal: the next 3 damage is absorbed."
+			"banner": "The Warden gathers the cracked seal: the next 3 damage is absorbed."
 		},
 		{
-			"id": "rest",
-			"name": "The Last Seal",
+			"id": "gives",
+			"name": "The Seal Gives Way",
 			"icon": "lorc/padlock",
 			"when": {
 				"type": "hp_below",
 				"pct": 25
 			},
-			"text": "Near the end the last seal opens: the Warden's units get -1/-0 for the rest of the fight.",
-			"line": "The last seal opens. The four Paths agreed to bury this, and they agreed that one day you might come for it.",
+			"text": "Near the end the seal gives way: the Warden's units get -1/-0 for the rest of the fight.",
+			"line": "The seal gives way. This Path agreed to bury what I keep, and agreed that one day you might come for it.",
 			"effects": [
 				{
 					"kind": "rule",
 					"rule": {
-						"name": "Seals Spent",
-						"text": "The seals are spent: the Warden's units get -1/-0.",
+						"name": "Seal Spent",
+						"text": "The seal is spent: the Warden's units get -1/-0.",
+						"icon": "lorc/crossed-swords",
+						"kind": "stat",
+						"atk": -1,
+						"def": 0
+					}
+				}
+			],
+			"banner": "The Warden's units get -1/-0."
+		}
+	],
+	"town:vault:gourmand": [
+		{
+			"id": "crack",
+			"name": "The Seal Cracks",
+			"icon": "lorc/rune-stone",
+			"when": {
+				"type": "hp_below",
+				"pct": 50
+			},
+			"text": "At half health the seal cracks and the Warden gathers the pieces: the next 3 damage to him is absorbed.",
+			"line": "The seal cracks, and the hand is real. Show me the rest of it.",
+			"effects": [
+				{
+					"kind": "shield",
+					"amount": 3
+				}
+			],
+			"banner": "The Warden gathers the cracked seal: the next 3 damage is absorbed."
+		},
+		{
+			"id": "gives",
+			"name": "The Seal Gives Way",
+			"icon": "lorc/padlock",
+			"when": {
+				"type": "hp_below",
+				"pct": 25
+			},
+			"text": "Near the end the seal gives way: the Warden's units get -1/-0 for the rest of the fight.",
+			"line": "The seal gives way. This Path agreed to bury what I keep, and agreed that one day you might come for it.",
+			"effects": [
+				{
+					"kind": "rule",
+					"rule": {
+						"name": "Seal Spent",
+						"text": "The seal is spent: the Warden's units get -1/-0.",
+						"icon": "lorc/crossed-swords",
+						"kind": "stat",
+						"atk": -1,
+						"def": 0
+					}
+				}
+			],
+			"banner": "The Warden's units get -1/-0."
+		}
+	],
+	"town:vault:refusemancer": [
+		{
+			"id": "crack",
+			"name": "The Seal Cracks",
+			"icon": "lorc/rune-stone",
+			"when": {
+				"type": "hp_below",
+				"pct": 50
+			},
+			"text": "At half health the seal cracks and the Warden gathers the pieces: the next 3 damage to him is absorbed.",
+			"line": "The seal cracks, and the hand is real. Show me the rest of it.",
+			"effects": [
+				{
+					"kind": "shield",
+					"amount": 3
+				}
+			],
+			"banner": "The Warden gathers the cracked seal: the next 3 damage is absorbed."
+		},
+		{
+			"id": "gives",
+			"name": "The Seal Gives Way",
+			"icon": "lorc/padlock",
+			"when": {
+				"type": "hp_below",
+				"pct": 25
+			},
+			"text": "Near the end the seal gives way: the Warden's units get -1/-0 for the rest of the fight.",
+			"line": "The seal gives way. This Path agreed to bury what I keep, and agreed that one day you might come for it.",
+			"effects": [
+				{
+					"kind": "rule",
+					"rule": {
+						"name": "Seal Spent",
+						"text": "The seal is spent: the Warden's units get -1/-0.",
+						"icon": "lorc/crossed-swords",
+						"kind": "stat",
+						"atk": -1,
+						"def": 0
+					}
+				}
+			],
+			"banner": "The Warden's units get -1/-0."
+		}
+	],
+	"town:vault:necrocrat": [
+		{
+			"id": "crack",
+			"name": "The Seal Cracks",
+			"icon": "lorc/rune-stone",
+			"when": {
+				"type": "hp_below",
+				"pct": 50
+			},
+			"text": "At half health the seal cracks and the Warden gathers the pieces: the next 3 damage to him is absorbed.",
+			"line": "The seal cracks, and the hand is real. Show me the rest of it.",
+			"effects": [
+				{
+					"kind": "shield",
+					"amount": 3
+				}
+			],
+			"banner": "The Warden gathers the cracked seal: the next 3 damage is absorbed."
+		},
+		{
+			"id": "gives",
+			"name": "The Seal Gives Way",
+			"icon": "lorc/padlock",
+			"when": {
+				"type": "hp_below",
+				"pct": 25
+			},
+			"text": "Near the end the seal gives way: the Warden's units get -1/-0 for the rest of the fight.",
+			"line": "The seal gives way. This Path agreed to bury what I keep, and agreed that one day you might come for it.",
+			"effects": [
+				{
+					"kind": "rule",
+					"rule": {
+						"name": "Seal Spent",
+						"text": "The seal is spent: the Warden's units get -1/-0.",
 						"icon": "lorc/crossed-swords",
 						"kind": "stat",
 						"atk": -1,

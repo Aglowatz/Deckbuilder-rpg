@@ -44,7 +44,7 @@
 	},
 	"The Warden of the Four Seals": {
 		"title": "Keeper of the Four-Seal Vault",
-		"line": "Four seals, four Paths, one hand. Show me the hand.",
+		"line": "One seal, one Path, one hand. Show me the hand.",
 		"sting": "STG-SECRET",
 		"path": "neutral"
 	},

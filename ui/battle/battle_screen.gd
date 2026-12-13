@@ -1089,6 +1089,11 @@ func _dims() -> Dictionary:
 		for card: CardInstance in game.players[0].hand:
 			if mode != Mode.MAIN or not _is_playable(card):
 				dims[card.uid] = true
+	elif mode != Mode.OVER:
+		# Dec 13 (Part B): a card the Path trial bars stays dimmed in every other mode too (the mulligan, the toss at the hand limit, a peek)
+		for card: CardInstance in game.players[0].hand:
+			if game.path_barred(0, card.data):
+				dims[card.uid] = true
 	return dims
 
 
@@ -1162,8 +1167,11 @@ func _hover_note(view: CardView) -> String:
 	if bool(view.get_meta("trap_peek", false)):
 		return "Set face down - only you can read it."
 	var card: CardInstance = game.players[0].find_hand(view.instance_uid)
-	if card == null or mode == Mode.MULLIGAN or mode == Mode.TOSS or mode == Mode.OVER or mode == Mode.PEEK:
+	if card == null or mode == Mode.OVER:
 		return ""
+	if mode == Mode.MULLIGAN or mode == Mode.TOSS or mode == Mode.PEEK:
+		# Dec 13 (Part B): a Path trial's bar is said in the mulligan and the toss too (it tells which cards to let go)
+		return GameState.path_barred_text(game.only_path(0)) if game.path_barred(0, card.data) else ""
 	return game.why_not_playable(0, card.uid)  # Dec 5 night (Part D4): every reason, from the rules engine itself
 
 

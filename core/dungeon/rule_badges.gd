@@ -44,11 +44,15 @@ class Badge:
 	## Fable Nov 15 (Part 4): the modifiers this badge stands for, as `RuleAudit.signature` strings. `RuleAudit` checks that every
 	## modifier a fight puts on a seat (beyond the player's own gear) is covered by a shown badge.
 	var covers: Array[String] = []
+	## Dec 13 (Part B): a colour of the badge's own (a Path trial wears its Path's colour); alpha 0 = the colour of its kind.
+	var tint: Color = Color(0, 0, 0, 0)
 
 	func is_good() -> bool:
 		return good
 
 	func color() -> Color:
+		if tint.a > 0.0:
+			return tint
 		# Nov 25 night: a harmful rule on the player's side ("the first card you play each turn costs 1 more") is a bad rule: red, not green
 		if kind == "zone_buff" or kind == "boon" or kind == "ally" or (kind == "encounter" and good):
 			return Color("6fbf73")

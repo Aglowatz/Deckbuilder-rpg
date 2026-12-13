@@ -1525,7 +1525,10 @@ func _prompt_text(spot: Spot) -> String:
 		"vault":
 			return "Open the vault" if Session.flag(VAULT_LEVER_FLAG) else "Try the sealed door"
 		"vault4":
-			return "Open the cellar of the Four Seals" if Session.vault_unlocked() and not Session.vault_defeated() else "Examine the cellar door"
+			if Session.vault_unlocked() and not Session.vault_defeated():
+				# Dec 13: the Warden's four trials; the prompt counts them once he has been met
+				return "Open the cellar of the Four Seals" if Session.vault_trials_won() == 0 else "Face the Warden's trials (%d of %d passed)" % [Session.vault_trials_won(), VaultTrials.PATHS.size()]
+			return "Examine the cellar door"
 		"graveyard_cairn":
 			return "Disturb the cairn"
 		"rift_station":
@@ -2939,7 +2942,8 @@ func _start_ninja_fight() -> void:
 		RulesBrief.open(self, RuleBadges.for_encounter(EncounterModifiers.rules(NinjaBoss.RULES_KEY)), "Before the fight: %s" % NinjaBoss.DISPLAY_NAME, camera_push_then.bind(Session.challenge_ninja)), CONNECT_ONE_SHOT)
 
 
-## The Four-Seal Vault door: sealed until all four hidden levers (one per Path zone) are pulled, then the Warden's duel; empty once it is beaten.
+## The Four-Seal Vault door: sealed until all four hidden levers (one per Path zone) are pulled, then the Warden's four Path trials
+## (Dec 13: his lines, the trial picker with the four Path icons, the chosen trial's rules, its duel); empty once all four are passed.
 func _open_four_seal_vault() -> void:
 	player.face(town.anchors["vault4_mouth"] as Vector3)
 	if Session.vault_defeated():
@@ -2953,20 +2957,41 @@ func _open_four_seal_vault() -> void:
 		return
 	_locked = true
 	player.input_enabled = false
-	dialogue.start(VaultGuardian.DISPLAY_NAME, VaultGuardian.BEFORE_LINES, VaultGuardian.NPC_ID)
+	dialogue.start(VaultGuardian.DISPLAY_NAME, VaultTrials.greeting(Session.flags), VaultGuardian.NPC_ID)
+	dialogue.finished.connect(func() -> void:
+		Session.set_flag(VaultTrials.FLAG_MET)
+		open_trial_picker(), CONNECT_ONE_SHOT)
+
+
+## Dec 13 (Part B): the four trials and which are passed; a pick goes on to that trial, "Not now" gives the town back.
+func open_trial_picker() -> TrialPicker:
+	var picker: TrialPicker = TrialPicker.open(self, Session.flags)
+	picker.chosen.connect(_start_vault_trial, CONNECT_ONE_SHOT)
+	picker.left.connect(func() -> void:
+		_locked = false
+		_lock_idle = 0.0
+		player.input_enabled = true, CONNECT_ONE_SHOT)
+	return picker
+
+
+## The Warden's word on the choice, the trial's rules ("Before the fight"), then the duel.
+func _start_vault_trial(path: int) -> void:
+	var trial: Affinity.Type = path as Affinity.Type
+	dialogue.start(VaultGuardian.DISPLAY_NAME, VaultTrials.CHOSEN_LINES, VaultGuardian.NPC_ID)
 	dialogue.finished.connect(func() -> void:
 		Session.save_game()
-		Session.challenge_vault_guardian(), CONNECT_ONE_SHOT)
+		RulesBrief.open(self, VaultTrials.badges(trial), "Before the fight: %s" % VaultGuardian.DISPLAY_NAME, camera_push_then.bind(Session.challenge_vault_guardian.bind(path))), CONNECT_ONE_SHOT)
 
 
-## Shown once after the duel: the Warden's lines, and on a first win the reward box (4 Gilded Packs, essence, the Four-Seal Signet, a cloak, XP).
+## Shown once after a trial: the Warden's lines (how many trials remain, or that it waits), and after the last one the reward box
+## (4 Gilded Packs, essence, the Four-Seal Signet, a cloak, XP).
 func _show_vault_result() -> void:
 	if Session.pending_vault_result.is_empty():
 		return
 	var result: Dictionary = Session.pending_vault_result
 	Session.pending_vault_result = {}
 	var won: bool = bool(result.get("won", false))
-	dialogue.start(VaultGuardian.DISPLAY_NAME, VaultGuardian.WIN_LINES if won else VaultGuardian.LOSE_LINES, VaultGuardian.NPC_ID)
+	dialogue.start(VaultGuardian.DISPLAY_NAME, VaultTrials.result_lines(won, int(result.get("left", VaultTrials.remaining(Session.flags)))), VaultGuardian.NPC_ID)
 	if bool(result.get("first_win", false)):
 		var summary: RewardSummary = result.get("summary") as RewardSummary
 		dialogue.finished.connect(func() -> void:
@@ -3439,6 +3464,8 @@ func four_seals_poi() -> MapPoi:
 	var turned: int = FourSealVault.open_count()
 	var total: int = VaultGuardian.ZONE_IDS.size()
 	var poi: MapPoi = MapPoi.make(MapPoi.Kind.DUNGEON, town.anchors["vault4"] as Vector3, "The Cellar of the Four Seals (%d of %d)" % [turned, total])
+	if turned >= total and Session.vault_trials_won() > 0:
+		poi.label = "The Cellar of the Four Seals (%d of %d trials passed)" % [Session.vault_trials_won(), VaultTrials.PATHS.size()]  # Dec 13
 	if turned < total:
 		poi.icon_override = FourSealVault.PADLOCK_ICON
 		poi.locked = true

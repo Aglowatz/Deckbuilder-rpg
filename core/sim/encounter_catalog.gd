@@ -148,18 +148,7 @@ static func town(content: ContentSet) -> Array[EncounterSpec]:
 	ninja.enemy_builder = NinjaBoss.enemy_setup
 	_attach_rules(ninja, NinjaBoss.RULES_KEY)  # Daytime Oct 19: Shiro's rules were never read (his stat rules "did not move" him)
 	result.append(ninja)
-	var vault: EncounterSpec = EncounterSpec.new()
-	vault.id = "town:vault"
-	vault.title = VaultGuardian.DISPLAY_NAME
-	vault.group = "town"
-	vault.kind = EncounterSpec.Kind.BOSS
-	vault.expected_level = ProgressionModel.level_for("town:vault")
-	vault.enemy_name = VaultGuardian.DISPLAY_NAME
-	vault.enemy_hp = VaultGuardian.STARTING_HP
-	vault.enemy_ai_name = VaultGuardian.AI_NAME
-	vault.enemy_builder = VaultGuardian.enemy_setup
-	vault.notes = "scripted escalating summons; postgame-grade"
-	result.append(vault)
+	result.append(vault_trial(VaultTrials.PATHS[0]))  # Dec 13: the Warden is four Path trials; the town group keeps one (`vault_trials()` has all four)
 	# Overnight Oct 19-20, Part 6: the Old Well secret quest's duel (its own group, so the town group keeps its seven fights).
 	var echo: EncounterSpec = EncounterSpec.new()
 	echo.id = OldWellQuest.SIM_ID
@@ -418,3 +407,27 @@ static func _attach_rules(spec: EncounterSpec, key: String) -> void:
 	var player_side: ModifierSource = EncounterModifiers.player_source(key)
 	if player_side != null:
 		spec.player_sources.append(player_side)
+
+## Dec 13 (Part B): one of the Warden's four Path trials (only cards of the trial's Path may be played, by either seat). The first
+## trial of the door's order keeps the old id "town:vault", so the town group and the older tools still find it.
+static func vault_trial(path: Affinity.Type) -> EncounterSpec:
+	var vault: EncounterSpec = EncounterSpec.new()
+	vault.id = "town:vault" if path == VaultTrials.PATHS[0] else VaultTrials.rules_key(path)
+	vault.title = "%s (%s)" % [VaultGuardian.DISPLAY_NAME, VaultTrials.trial_name(path)]
+	vault.group = "town"
+	vault.kind = EncounterSpec.Kind.BOSS
+	vault.expected_level = ProgressionModel.level_for("town:vault")
+	vault.enemy_name = VaultGuardian.DISPLAY_NAME
+	vault.enemy_hp = VaultTrials.hp(path)
+	vault.enemy_ai_name = VaultGuardian.AI_NAME
+	vault.enemy_builder = VaultTrials.enemy_setup.bind(path)
+	vault.player_sources = [VaultTrials.path_source(path)] as Array[ModifierSource]
+	vault.notes = "a Path trial: only %s cards may be played; the seal sends a guardian each turn" % Affinity.display_name(path)
+	return vault
+
+
+static func vault_trials() -> Array[EncounterSpec]:
+	var result: Array[EncounterSpec] = []
+	for path: Affinity.Type in VaultTrials.PATHS:
+		result.append(vault_trial(path))
+	return result

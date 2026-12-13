@@ -2826,16 +2826,31 @@ func pull_vault_lever(zone_id: String) -> Dictionary:
 	return {"zone": zone_id, "count": count, "all": count == VaultGuardian.ZONE_IDS.size(), "first": first}
 
 
-## The duel against the Warden on the town battleboard, using the player's real deck at full HP.
-func make_vault_battle() -> BattleContext:
+## Dec 13 (Part B): the Warden is four Path trials (`VaultTrials`): how many are passed, and whether this one is.
+func vault_trials_won() -> int:
+	return VaultTrials.won_count(flags)
+
+
+func vault_trial_won(path: Affinity.Type) -> bool:
+	return VaultTrials.is_won(flags, path)
+
+
+## One of the Warden's Path trials on the town battleboard, using the player's real deck at full HP. Only cards of the trial's Path
+## may be played, by either side. `path` 0 = the first trial not yet passed (the screenshots, the audits and old callers).
+func make_vault_battle(path: int = 0) -> BattleContext:
 	ensure_game()
+	var trial: Affinity.Type = path as Affinity.Type
+	if not VaultTrials.PATHS.has(trial):
+		trial = VaultTrials.next_open(flags)
+	if not VaultTrials.PATHS.has(trial):
+		trial = VaultTrials.PATHS[0]
 	var options: GameOptions = GameOptions.new()
 	options.first_player = -1
 	options.rng_seed = rng.randi() % 1000000 + 1
 	OPPONENT_HANDS.apply_options(options)  # Nov 25 night (Part C): the vault's Warden is a postgame boss too
 	var game: GameState = GameState.new(options)
-	game.add_player(PlayerSetup.create(deck, profile, [] as Array[ModifierSource], "You"))
-	var warden: PlayerSetup = VaultGuardian.enemy_setup(content)
+	game.add_player(PlayerSetup.create(deck, profile, [VaultTrials.path_source(trial)] as Array[ModifierSource], "You"))
+	var warden: PlayerSetup = VaultTrials.enemy_setup(content, trial)
 	OPPONENT_HANDS.apply(warden, true)
 	game.add_player(warden)
 	game.start()
@@ -2845,21 +2860,29 @@ func make_vault_battle() -> BattleContext:
 	context.enemy_name = VaultGuardian.DISPLAY_NAME
 	context.is_boss = true
 	context.is_vault_boss = true
+	context.vault_trial = int(trial)
 	context.board_key = "town"
-	context.encounter_rules = EncounterModifiers.rules(VaultGuardian.RULES_KEY)
-	context.rule_badges = RuleBadges.for_encounter(context.encounter_rules)
-	context.rule_badges.push_front(VaultGuardian.rule_badge())  # Fable Nov 15 (Part 4): the seals' guardians are a shown rule
+	context.encounter_rules = EncounterModifiers.rules(VaultTrials.rules_key(trial))
+	context.rule_badges = VaultTrials.badges(trial)  # the trial's rule and the seal's guardians first, then the trial's other rules
 	return context
 
 
-func challenge_vault_guardian() -> void:
-	start_battle(make_vault_battle())
+func challenge_vault_guardian(path: int = 0) -> void:
+	start_battle(make_vault_battle(path))
 
 
+## After a trial: a win is saved; the vault's reward is paid once, when the fourth trial is won. A loss loses only that trial.
+## `pending_vault_result`: {"won", "first_win" (the vault was just opened), "path", "left" (trials still to pass)} plus the reward's keys.
 func _complete_vault_challenge(context: BattleContext) -> void:
-	pending_vault_result = {"won": context.won, "first_win": false}
-	if context.won and not vault_defeated():
-		pending_vault_result = apply_vault_win()
+	var trial: Affinity.Type = context.vault_trial as Affinity.Type
+	var result: Dictionary = {"won": context.won, "first_win": false, "path": int(trial)}
+	if context.won and VaultTrials.PATHS.has(trial) and not vault_defeated():
+		set_flag(VaultTrials.flag_for(trial))
+		if VaultTrials.won_count(flags) >= VaultTrials.PATHS.size():
+			result = apply_vault_win()
+			result["path"] = int(trial)
+	result["left"] = VaultTrials.remaining(flags)
+	pending_vault_result = result
 	save_game()
 	SceneManager.go_to_town()
 
@@ -2875,7 +2898,7 @@ func apply_vault_win() -> Dictionary:
 	var result: Dictionary = {"won": true, "first_win": true, "packs": packs, "essence_each": VaultGuardian.REWARD_ESSENCE_PER_PATH, "xp": VaultGuardian.REWARD_XP}
 	var summary: RewardSummary = RewardSummary.new()
 	summary.title = "The Four-Seal Vault"
-	summary.subtitle = "The Warden is beaten. Everything it kept is yours."
+	summary.subtitle = "Every trial is passed. Everything the Warden kept is yours."
 	for pack_id: String in packs:
 		var pack: PackData = PackCatalog.find(pack_id)
 		summary.add_pack(pack_id, pack.display_name if pack != null else pack_id)
@@ -2894,6 +2917,8 @@ func apply_vault_win() -> Dictionary:
 	for row: LevelData in gained:
 		summary.levels_reached.append(row.level)
 	result["summary"] = summary
+	for path: Affinity.Type in VaultTrials.PATHS:
+		set_flag(VaultTrials.flag_for(path))
 	set_flag(VaultGuardian.FLAG_DEFEATED)
 	refresh_quests()
 	EventBus.collection_changed.emit()
@@ -5668,7 +5693,10 @@ func _node_is_elite_or_boss(context: BattleContext) -> bool:
 ## Whether a won world battle (not a dungeon node) was an elite's or a boss's: the gatekeepers, the town bosses, the zone elites, the
 ## Quota rematch and the arena's tier 2 and 3 battles. Returns "boss", "elite" or "".
 func world_pick_kind(context: BattleContext) -> String:
-	if context.is_graveyard_boss or context.is_ninja_boss or context.is_vault_boss or context.is_old_well_boss:
+	if context.is_vault_boss:
+		# Dec 13 (Part B): the Warden is four trials; his boss pick comes once, with the last one (it is asked before the win is saved)
+		return "boss" if VaultTrials.is_last_open(flags, context.vault_trial as Affinity.Type) else ""
+	if context.is_graveyard_boss or context.is_ninja_boss or context.is_old_well_boss:
 		return "boss"
 	if not context.town_npc_id.is_empty():
 		return "elite"

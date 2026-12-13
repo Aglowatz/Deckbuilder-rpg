@@ -370,8 +370,8 @@ func _refresh_steps() -> void:
 			slot.add_theme_stylebox_override("panel", UIStyle.box(Color("5a4a3c"), Color("3a2c20"), 3, 14))
 			icon.texture = IconArt.texture("ICON-PADLOCK", 52.0) if IconArt.has("ICON-PADLOCK") else CardIcons.ui("lock")
 			icon.modulate = Color(1.0, 0.86, 0.5)
-			text.text = "After Primm"
-			text.add_theme_color_override("font_color", Color(0.93, 0.87, 0.74))
+			text.text = ""  # Dec 13 (Part A): the padlock only (it said "After Primm" under it); the tooltip still says when it opens
+			text.visible = false
 			slot.tooltip_text = "A third and a fourth Path join the brew once Primm is beaten."
 		elif filled:
 			var colour: Color = UIStyle.affinity_color(_selected[index])
@@ -379,12 +379,14 @@ func _refresh_steps() -> void:
 			icon.texture = IconArt.texture(PathIcons.icon(_selected[index]), 52.0) if IconArt.has(PathIcons.icon(_selected[index])) else CardIcons.ui("gems")
 			icon.modulate = Color.WHITE
 			text.text = Affinity.display_name(_selected[index])
+			text.visible = true
 			text.add_theme_color_override("font_color", Color.WHITE)
 			slot.tooltip_text = ""
 		else:
 			slot.add_theme_stylebox_override("panel", UIStyle.box(Color(0.23, 0.16, 0.09, 0.14), PAPER_EDGE, 3, 14))
 			icon.texture = null
 			text.text = "empty" if index < 2 else "optional"
+			text.visible = true
 			text.add_theme_color_override("font_color", PAPER_MUTED)
 			slot.tooltip_text = "Click a Path's socket or its jar."
 	var ready: bool = _selected.size() >= 2

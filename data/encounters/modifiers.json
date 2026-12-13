@@ -643,16 +643,6 @@
 			"def": 2
 		}
 	],
-	"town:vault": [
-		{
-			"name": "Four Seals",
-			"text": "The Warden's units get +1/+1. Only one may pass, and he is long dead.",
-			"icon": "lorc/padlock",
-			"kind": "stat",
-			"atk": 1,
-			"def": 1
-		}
-	],
 	"Echo of Vivienne Quota": [
 		{
 			"name": "Ahead of Schedule",

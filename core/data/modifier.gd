@@ -224,6 +224,11 @@ enum Kind {
 	## Infrastructure the owner plays in a duel (min cost 0). Once per duel (`PlayerState.non_infrastructure_plays_this_duel`).
 	## Added last so saved kinds keep their numbers.
 	FIRST_CARD_OF_DUEL_COST_CHANGE,
+	## Dec 13 (Part B, the Warden's Path trials): the owner may play only cards that are on Path `value` (an Affinity.Type): units,
+	## spells, traps, tools, wonders and Infrastructure alike. A multi-Path card that includes the Path counts; a card with no Path
+	## does not. See `GameState.path_barred`, `can_play_card`, `can_play_infrastructure`, `why_not_playable`. Added last so saved
+	## kinds keep their numbers.
+	ONLY_PATH_PLAYS,
 }
 
 ## `color` value meaning "matches every card".

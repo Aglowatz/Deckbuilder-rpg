@@ -67,21 +67,25 @@ func test_lever_state_survives_a_save_round_trip() -> void:
 	assert_true(Session.quest_log.is_active(VaultGuardian.QUEST_ID))
 
 
-func test_the_warden_is_a_four_path_boss_with_a_big_deck_and_an_escalating_summon() -> void:
-	var deck: Deck = VaultGuardian.deck(_content)
-	assert_gte(deck.size(), 44)
-	assert_eq(deck.colors().size(), 4, "it uses all four Paths")
-	for id: Variant in VaultGuardian.DECK_RECIPE.keys():
-		assert_not_null(_content.card(str(id)) if not str(id).begins_with("BAS-") else _content.card(str(id)), "card %s exists" % str(id))
-	var context: BattleContext = Session.make_vault_battle()
-	assert_true(context.is_vault_boss)
-	assert_eq(context.board_key, "town")
-	assert_eq(context.game.players[1].hp, VaultGuardian.STARTING_HP)
-	assert_gt(VaultGuardian.STARTING_HP, 24, "more life than the town duels (Rebalance Part E: 28, was 40)")
-	var modifier: Modifier = VaultGuardian._escalation_modifier()
-	assert_eq(modifier.tokens.size(), VaultGuardian.SUMMON_STAGES.size())
-	for token: CardData in modifier.tokens:
-		assert_not_null(token)
+func test_the_warden_is_four_path_trials_each_with_a_deck_of_its_path_and_an_escalating_summon() -> void:
+	# Dec 13: it was one four-Path boss with a deck of 49; each trial's Warden plays one Path (tests/core/test_dec13_part_b.gd)
+	var paths_seen: Dictionary = {}
+	for path: Affinity.Type in VaultTrials.PATHS:
+		var deck: Deck = VaultGuardian.deck(_content, path)
+		assert_gte(deck.size(), 28, "a full deck for one Path")
+		assert_eq(deck.colors().size(), 1, "it uses the trial's Path alone")
+		paths_seen[deck.colors()[0]] = true
+		for id: Variant in VaultTrials.deck_recipe(path).keys():
+			assert_not_null(_content.card(str(id)), "card %s exists" % str(id))
+		var context: BattleContext = Session.make_vault_battle(int(path))
+		assert_true(context.is_vault_boss)
+		assert_eq(context.board_key, "town")
+		assert_eq(context.game.players[1].hp, VaultTrials.hp(path))
+		var modifier: Modifier = VaultTrials.guardians_modifier(path)
+		assert_eq(modifier.tokens.size(), VaultTrials.stage_ids(path).size())
+		for token: CardData in modifier.tokens:
+			assert_not_null(token)
+	assert_eq(paths_seen.size(), 4, "one trial per Path")
 
 
 func test_winning_pays_packs_essence_gear_a_cloak_and_xp() -> void:

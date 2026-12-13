@@ -52,6 +52,9 @@ var first_player: int = 0
 var winner: int = -1
 var is_draw: bool = false
 ## Cards the active player must discard before their turn ends (hand size limit).
+## Dec 13 (Part B): what a Path trial's opening hand holds of the trial's Path, while the deck has them (`HandSmoother.ensure_path_hand`).
+const TRIAL_HAND_INFRASTRUCTURE: int = 2
+const TRIAL_HAND_PLAYS: int = 1
 var pending_toss: int = 0
 ## Fix pass Nov 4 (Part 1.1): seats whose Peeks wait for the player's own Top/Bottom choice (the battle screen sets [0] for a human).
 ## Off in look-ahead clones and for the AI, which keeps the old automatic sort.
@@ -218,6 +221,11 @@ func _deal_opening_hand(player: PlayerState) -> void:
 	if player.index != options.opening_infrastructure_seat and options.foe_opening_play_floor > 0:
 		# Nov 25 night (Part C.2): and enough plays - a postgame or draft foe is never dealt a hand of nothing but Infrastructure
 		HandSmoother.ensure_plays(hand, player.deck, options.foe_opening_play_floor, rng)
+	var trial_path: Affinity.Type = only_path(player.index)
+	if trial_path != Affinity.Type.NEUTRAL:
+		# Dec 13 (Part B): in a Path trial the opening hand (and the mulligan's) holds cards that can be played: two Infrastructure of
+		# the trial's Path and one other card of it, while the deck has them
+		HandSmoother.ensure_path_hand(hand, player.deck, trial_path, TRIAL_HAND_INFRASTRUCTURE, TRIAL_HAND_PLAYS, rng)
 	for card: CardInstance in hand:
 		player.hand.append(card)
 		emit_event(GameEvent.Type.CARD_DRAWN, player.index, card.uid, 0, 1, player.hand.size(), "opening")
@@ -295,6 +303,28 @@ func is_type_banned(player_index: int, data: CardData) -> bool:
 		if modifier.kind == Modifier.Kind.BANNED_CARD_TYPE and modifier.value == int(data.type):
 			return true
 	return false
+
+
+## Dec 13 (Part B, the Warden's Path trials): the Path this seat's plays are held to (Affinity.Type.NEUTRAL = any card may be played).
+func only_path(player_index: int) -> Affinity.Type:
+	for modifier: Modifier in players[player_index].modifiers.modifiers:
+		if modifier.kind == Modifier.Kind.ONLY_PATH_PLAYS:
+			return modifier.value as Affinity.Type
+	return Affinity.Type.NEUTRAL
+
+
+## True when a Path trial keeps this seat from playing `data` at all: the card is not on the trial's Path (a multi-Path card that
+## includes the Path is fine; a card with no Path is barred).
+func path_barred(player_index: int, data: CardData) -> bool:
+	if data == null:
+		return false
+	var path: Affinity.Type = only_path(player_index)
+	return path != Affinity.Type.NEUTRAL and not data.is_on_path(path)
+
+
+## The reason a barred card shows ("Only Beefcake cards may be played in this trial.").
+static func path_barred_text(path: Affinity.Type) -> String:
+	return "Only %s cards may be played in this trial." % Affinity.display_name(path)
 
 
 ## Nov 25 night (Part G, the wizard prisoner's boon): the first Trap a player with COPY_FIRST_TRAP sets each turn is set a second time
@@ -630,7 +660,7 @@ func can_play_infrastructure(player_index: int, uid: int) -> bool:
 	if player.infrastructure_played >= StaticEffects.infrastructure_drops(self, player_index):
 		return false
 	var card: CardInstance = player.find_hand(uid)
-	return card != null and card.data.is_infrastructure()
+	return card != null and card.data.is_infrastructure() and not path_barred(player_index, card.data)
 
 
 func play_infrastructure(player_index: int, uid: int) -> bool:
@@ -731,6 +761,8 @@ func can_play_card(player_index: int, uid: int, targets: Array[int] = [] as Arra
 	var card: CardInstance = player.find_hand(uid)
 	if card == null or card.data.is_infrastructure():
 		return false
+	if path_barred(player_index, card.data):
+		return false
 	if card.data.is_unit() and player.modifiers.has(Modifier.Kind.NO_UNIT_PLAYS):
 		return false
 	if is_type_banned(player_index, card.data):
@@ -771,6 +803,8 @@ func why_not_playable(player_index: int, uid: int) -> String:
 			return ""
 	elif can_play_card(player_index, uid):
 		return ""
+	if path_barred(player_index, card.data):
+		return path_barred_text(only_path(player_index))  # Dec 13: said first and at any time, as it never changes during the fight
 	if player_index != active:
 		return "Not your turn."
 	if not in_main_phase():
@@ -2139,7 +2173,9 @@ func _fire_scripted_summons(player_index: int) -> void:
 		if is_over():
 			return
 		var stage: int = mini(player.scripted_summon_count, modifier.tokens.size() - 1)
-		create_stated_token(player_index, modifier.tokens[stage])
+		var guardian: CardInstance = create_stated_token(player_index, modifier.tokens[stage])
+		if guardian != null and not guardian.data.is_token:
+			guardian.token_override = true  # Dec 13: a guardian made from a real card (the Path trials) is a token: it leaves no card behind
 		player.scripted_summon_count += 1
 	check_state()
 

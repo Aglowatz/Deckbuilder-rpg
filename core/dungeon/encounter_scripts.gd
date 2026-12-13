@@ -242,7 +242,7 @@ static func triggers(key: String) -> Array[Trigger]:
 ## Bestiary entries whose fights are keyed differently from their name (town fights, zone elites, the arena, Primm's phases, the four
 ## corrupted wanderers sharing one entry).
 const ENTRY_KEYS: Dictionary = {
-	"The Restless Dead": ["town:graveyard"], "Shiro Swindle": ["town:ninja"], "The Warden of the Four Seals": ["town:vault"],
+	"The Restless Dead": ["town:graveyard"], "Shiro Swindle": ["town:ninja"], "The Warden of the Four Seals": ["town:vault:beefcake", "town:vault:gourmand", "town:vault:refusemancer", "town:vault:necrocrat"],
 	"The Wellspring's Echo": ["town:old_well"], "Colonel Casserole": ["zone:gourmand:casserole"], "Captain Spotless": ["zone:final:spotless"],
 	"Announcer Grand Bellows": ["arena:arena_marshal"], "Cardboard Colossus": ["arena:arena_spells_only"],
 	"Champion of the Four Fists": ["arena:arena_four_fists"],
@@ -275,8 +275,14 @@ static func entry_move_hidden(entry_name: String, move: Trigger) -> bool:
 static func triggers_for_entry(entry_name: String) -> Array[Trigger]:
 	var result: Array[Trigger] = []
 	var keys: Array = ENTRY_KEYS.get(entry_name, [entry_name]) as Array
+	var seen: Dictionary = {}
 	for key: Variant in keys:
-		result.append_array(triggers(str(key)))
+		for each: Trigger in triggers(str(key)):
+			# Dec 13: the Warden's four trials share their two events; the Collection Book lists each once
+			if keys.size() > 1 and seen.has(each.name) and entry_name == VaultGuardian.DISPLAY_NAME:
+				continue
+			seen[each.name] = true
+			result.append(each)
 	if entry_name == "Vivienne Quota, Minister of Efficiency":
 		result.append_array(triggers("capital:quota"))
 	return result

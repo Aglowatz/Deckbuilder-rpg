@@ -90,6 +90,46 @@ static func ensure_plays(
 	return swaps
 
 
+## Dec 13 (Part B, the Warden's Path trials): the opening hand of a seat that may play only cards on `path`. While the hand holds
+## fewer than `infrastructure_floor` Infrastructure cards on that Path (then fewer than `play_floor` other cards on it) and the deck
+## still has one, a random card of the hand that can't be played in the trial goes back for it. The deck is reshuffled when anything
+## was swapped. Returns the number of swaps.
+static func ensure_path_hand(
+	hand: Array[CardInstance], deck: Array[CardInstance], path: Affinity.Type, infrastructure_floor: int, play_floor: int, rng: RandomNumberGenerator
+) -> int:
+	var swaps: int = 0
+	for want_infrastructure: bool in [true, false]:
+		var floor: int = infrastructure_floor if want_infrastructure else play_floor
+		while _count_on_path(hand, path, want_infrastructure) < mini(floor, hand.size()):
+			var from_deck: Array[int] = []
+			for i: int in range(deck.size()):
+				if deck[i].data != null and deck[i].data.is_on_path(path) and deck[i].data.is_infrastructure() == want_infrastructure:
+					from_deck.append(i)
+			var from_hand: Array[int] = []
+			for i: int in range(hand.size()):
+				if hand[i].data == null or not hand[i].data.is_on_path(path):
+					from_hand.append(i)
+			if from_deck.is_empty() or from_hand.is_empty():
+				break
+			var di: int = from_deck[rng.randi_range(0, from_deck.size() - 1)]
+			var hi: int = from_hand[rng.randi_range(0, from_hand.size() - 1)]
+			var incoming: CardInstance = deck[di]
+			deck[di] = hand[hi]
+			hand[hi] = incoming
+			swaps += 1
+	if swaps > 0:
+		RngUtil.shuffle(deck, rng)
+	return swaps
+
+
+static func _count_on_path(cards: Array[CardInstance], path: Affinity.Type, infrastructure: bool) -> int:
+	var count: int = 0
+	for card: CardInstance in cards:
+		if card.data != null and card.data.is_on_path(path) and card.data.is_infrastructure() == infrastructure:
+			count += 1
+	return count
+
+
 ## Returns whichever hand's infrastructure count is closer to `target_infrastructure` (ties -> `first`).
 static func pick_closest(
 	first: Array[CardInstance],

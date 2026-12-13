@@ -195,6 +195,13 @@ func _budget(share: float = 1.0) -> AISearchBudget:
 func _choose_mulligan(state: GameState, who: int) -> GameAction:
 	var player: PlayerState = state.players[who]
 	var infrastructure: int = HandSmoother.count_infrastructure(player.hand)
+	var trial_path: Affinity.Type = state.only_path(who)
+	if trial_path != Affinity.Type.NEUTRAL:
+		# Dec 13 (Part B): in a Path trial only the Infrastructure that can be played counts
+		infrastructure = 0
+		for card: CardInstance in player.hand:
+			if card.data.is_infrastructure() and card.data.is_on_path(trial_path):
+				infrastructure += 1
 	var size: int = player.hand.size()
 	var bad_hand: bool = infrastructure < 2 or infrastructure > size - 2
 	if bad_hand and not player.mulligan_used and state.options.free_mulligan:
@@ -207,7 +214,10 @@ func _choose_discard(state: GameState, who: int) -> GameAction:
 	var ranked: Array[CardInstance] = player.hand.duplicate()
 	var infrastructure_out: int = player.infrastructure.size()
 	ranked.sort_custom(func(a: CardInstance, b: CardInstance) -> bool:
-		return _keep_value(a, infrastructure_out) < _keep_value(b, infrastructure_out)
+		# Dec 13 (Part B): a card the Path trial bars can never be played, so it is the first to go
+		var a_value: float = -1.0 if state.path_barred(who, a.data) else _keep_value(a, infrastructure_out)
+		var b_value: float = -1.0 if state.path_barred(who, b.data) else _keep_value(b, infrastructure_out)
+		return a_value < b_value
 	)
 	var action: GameAction = GameAction.make(GameAction.Type.TOSS, who)
 	for i: int in range(state.pending_toss):
