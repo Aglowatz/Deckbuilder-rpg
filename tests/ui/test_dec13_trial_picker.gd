@@ -88,4 +88,4 @@ func test_the_cellar_prompt_and_map_count_the_trials() -> void:
 	Session.set_flag(VaultTrials.flag_for(B))
 	assert_eq(Session.vault_trials_won(), 1)
 	var quest: QuestData = QuestCatalog.find(VaultGuardian.QUEST_ID)
-	assert_eq(quest.objectives[1].text, "Pass the Warden's four trials in the cellar of the Four Seals")
+	assert_eq(quest.objectives[1].text, "Pass the four trials in the cellar of the Four Seals")

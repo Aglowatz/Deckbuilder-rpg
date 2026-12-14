@@ -30,7 +30,7 @@ Refusemancer ladder because that Path has no plain token above 3/3.
 | The Warden, at a quarter health | The Last Seal: Near the end the last seal opens: the Warden's units get -1/-0 for the rest of the fight. (rule shown: Seals Spent) | **The Seal Gives Way**: Near the end the seal gives way: the Warden's units get -1/-0 for the rest of the fight. (rule shown: Seal Spent) |
 | Hover on a card you can't play in a trial | (none) | Only Beefcake cards may be played in this trial. (the trial's Path) |
 | Feat, The Hardest Duel | Beat the Warden of the Four Seals. | Pass all four of the Warden's trials. |
-| Quest, The Four Seals, step 2 | Open the cellar of the Four Seals | Pass the Warden's four trials in the cellar of the Four Seals |
+| Quest, The Four Seals, step 2 | Open the cellar of the Four Seals | Pass the four trials in the cellar of the Four Seals |
 
 ## The Warden's numbers (in code, not on the sheet)
 

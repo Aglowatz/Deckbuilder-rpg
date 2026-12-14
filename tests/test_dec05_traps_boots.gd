@@ -150,10 +150,12 @@ func test_the_two_boots_exist_with_their_texts() -> void:
 func test_the_new_kinds_are_the_last_two_so_saved_kinds_keep_their_numbers() -> void:
 	var names: Array = Modifier.Kind.keys()
 	# Dec 9 night (B4): the Fedora's kind was added after them, at the end again
-	assert_eq(str(names[names.size() - 3]), "FIRST_TRAP_COST_CHANGE")
-	assert_eq(str(names[names.size() - 2]), "ON_TRAP_SPRUNG_EFFECT")
-	assert_eq(str(names[names.size() - 1]), "FIRST_CARD_OF_DUEL_COST_CHANGE")
-	assert_eq(int(Modifier.Kind.FIRST_INFRASTRUCTURE_EXTRA_RESOURCE), names.size() - 4, "yesterday's kind is where it was")
+	# Dec 13: the trials' kind (ONLY_PATH_PLAYS) was added after those, at the end again
+	assert_eq(str(names[names.size() - 4]), "FIRST_TRAP_COST_CHANGE")
+	assert_eq(str(names[names.size() - 3]), "ON_TRAP_SPRUNG_EFFECT")
+	assert_eq(str(names[names.size() - 2]), "FIRST_CARD_OF_DUEL_COST_CHANGE")
+	assert_eq(str(names[names.size() - 1]), "ONLY_PATH_PLAYS")
+	assert_eq(int(Modifier.Kind.FIRST_INFRASTRUCTURE_EXTRA_RESOURCE), names.size() - 5, "yesterday's kind is where it was")
 
 
 func test_the_treads_do_what_they_say() -> void:

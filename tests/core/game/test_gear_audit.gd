@@ -96,8 +96,8 @@ func test_every_encounter_rule_does_what_its_numbers_say() -> void:
 					uncovered.append("%s: %s" % [str(found["key"]), str(spec.get("kind", ""))])
 			for line: Variant in outcome["fails"] as Array:
 				failed.append("%s #%d %s (%s), seat %d: %s" % [str(found["key"]), int(found["index"]) + 1, str(spec.get("name", "")), str(spec.get("kind", "")), seat, str(line)])
-	assert_gte(rules, 182, "rules in data/encounters/modifiers.json")
-	assert_gte(probed, 170, "rules with a behaviour probe")
+	assert_gte(rules, 181, "rules in data/encounters/modifiers.json")  # Dec 13: the Warden's "Four Seals" (+1/+1) was dropped with the four trials
+	assert_gte(probed, 169, "rules with a behaviour probe")
 	assert_eq(uncovered, [] as Array[String], "rule kinds with neither a probe nor a named test")
 	assert_eq(failed, [] as Array[String], "encounter rules that do not do what their own numbers say")
 

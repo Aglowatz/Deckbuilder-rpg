@@ -769,7 +769,6 @@ Every rule of every "Before the fight" panel (`data/encounters/modifiers.json`),
 | town:old_well | The Spring Remembers | enemy | The Echo's units get +2/+2. It heals 2 HP at the start of each of its turns and starts with an Iron, a Red Tape, an Ingredient and a Garbage. | holds |
 | town:old_well | First, Water | player | The spring remembers the first stockpot (every Gourmand recipe begins "first, water"): your Gourmand units get +0/+1. | holds |
 | town:storeroom | Haunted Inventory | enemy | At the start of each of the ghosts' turns, a 1/1 Ghost token joins them. | holds |
-| town:vault | Four Seals | enemy | The Warden's units get +1/+1. Only one may pass, and he is long dead. | holds |
 | zone:final:spotless | Spotless Drill | enemy | Spotless's units get +4/+3. Drilled until they shine. | holds |
 | zone:gourmand:casserole | Field Rations | enemy | The Colonel starts with a 1/1 Sashimi Weenie on the field. | holds |
 
