@@ -1,3 +1,144 @@
+# Dec 13 - the Warden's four Path trials, and the padlock without its label
+
+Brief: `docs/prompts/fable_dec13_warden.md` (tag `pre-dec13`). Shots: `docs/overnight_shots/dec13/`. Questions logged: `docs/overnight_inbox.md`, "Dec 13" (14 items; the decisions are at the end of this section). **Nothing was uploaded anywhere.**
+
+Your save folder was hashed before and after every check: `810dd1572ad7` all day, unchanged. Your Godot was not open at any check or export, so nothing was skipped.
+
+**In one paragraph.** The Warden of the Four Seals is now four trials, one per Path, picked in any order at the cellar door. In a trial only that Path's cards can be played, from your own deck; the rest sit dimmed in your hand and say why. Won trials are saved, a lost one waits, and the vault's reward is paid once, after the fourth. A typical two-Path deck with a third of its cards playable wins 40 to 53% of each trial; rebuilding for a trial is worth 20 to 45 points more. To get there the trials needed one rule you did not ask for: the opening hand is made to hold cards of the trial's Path (decision 1). The brewing screen's locked slots show the padlock only.
+
+| Part | Done | Where to look |
+|---|---|---|
+| Before anything else: the stray "5" | nothing to fix: it was already gone | below |
+| A. Brewing screen | yes | `a_brewing_screen_padlocks_only.jpg` |
+| B. The four trials | yes, with sims and tuning | "Part B"; `b_*` shots; `docs/design/win_rates_dec13.md` |
+| C. Checks, both builds, report | yes | "Checks and builds" |
+
+### Before anything else
+
+`world/town_scene.gd` line 200 read `func _open_arrival_under_cover() -> void:` when the run started, with no stray "5" and no uncommitted change in the file, so there was nothing to remove or commit. The only uncommitted item in the project was the brief itself (untracked); it is committed. Tag `pre-dec13` is pushed.
+
+### Part A: the brewing screen
+
+The "After Primm" label under the padlock is gone; a locked Path slot shows the padlock alone. The lock behaves as before. The label existed in one place only (the four Path slots, which multi-Path brewing also uses). The padlock's hover text, "A third and a fourth Path join the brew once Primm is beaten.", is kept (inbox 2). Test: `tests/ui/test_dec13_part_a.gd` (3). Shot: `a_brewing_screen_padlocks_only.jpg`.
+
+### Part B: the four trials
+
+**The rule.** In a trial only cards of its Path may be played: units, spells and Infrastructure alike. A multi-Path card that includes the Path can be played. A Pathless card cannot (inbox 3). You play your own deck. A card you can't play stays in hand, dimmed, and on hover or click says "Only Gourmand cards may be played in this trial." The check lives in the one place that decides what is playable, so the mouse, the pad, the AI and the bots all obey it. Shot `b_dimmed_off_path_card_with_reason.jpg`.
+
+**No stall.** The turn can always be ended with a hand full of unplayable cards, by you, the AI and the bots (tested with a deck that has no card of the Path: the fight runs to its end). Over the hand limit, you discard what you choose; the AI throws unplayable cards first. The free mulligan works as always.
+
+**The opening hand (my addition).** In a trial your opening hand is made to hold 3 Infrastructure and 3 other cards of the trial's Path when your deck has them (3 and 2 in a hand of five). Without this a third-playable deck won 3% of games, whatever the Warden's strength. Decision 1.
+
+**The badge.** Each trial has its own, in the Path's colour with the Path's icon: "**Gourmand Trial**: Only Gourmand cards may be played." It is in the battle's rule list, its tooltip (which adds "Applies to you and the enemy.") and on the "Before the fight" card. Shots `b_trial_badge_in_the_battle.jpg`, `b_trial_badge_tooltip.jpg`, `b_before_the_fight_*_trial.jpg`.
+
+**Progress.** At the cellar door the Warden speaks, then a picker shows the four trials with their Path icons: lit and marked "Passed" once won, dim and "Not yet passed" otherwise, with "Trials passed: 2 of 4". Any order; "Not now" leaves. Won trials are saved in the save file; you can leave and come back. Losing costs only that trial. The door's prompt and the map label count the trials. Shots `b_trial_picker_none_passed.jpg`, `b_trial_picker_progress_two_passed.jpg`.
+
+**The reward** (4 Gilded Packs, 20 essence of each Path, the Four-Seal Signet, the cloak, the XP, the feat, the Warden's card pick) is paid once, when the fourth trial is won. A single trial pays nothing by itself.
+
+**Old saves.** A save that beat the old fight counts as all four trials passed and keeps its reward; nothing is paid again. Any other save starts at zero of four (the old fight had no partial state).
+
+**What happened to each old Warden rule**
+
+| Old rule | Now | Why |
+|---|---|---|
+| The Seals Send Guardians | **Kept, renamed "Guardians Protect the Seals"**: "Each turn, the seal sends a guardian." | As you asked. The guardians are of the trial's Path (table below). |
+| Four Seals (the Warden's units +1/+1) | **Dropped** | It was the stat tax of a four-Path fight. Each trial is tuned by the Warden's HP and its guardians instead; with it on top, the off-Path trials were walls. |
+| Setting Up (his units do not attack in turns 1-2) | **Kept as it is** | Every boss has it. A longer window was tried and was not needed. |
+| The Seal of Iron Breaks (half health: the next 3 damage is absorbed) | **Kept as "The Seal Cracks"** | Same effect; the text speaks of one seal. |
+| The Last Seal (a quarter health: his units -1/-0; shown as "Seals Spent") | **Kept as "The Seal Gives Way"** (shown as "Seal Spent") | Same effect; one seal. |
+
+**The Warden in each trial**
+
+| Trial | HP (was 30) | His deck (was 47 cards of all four Paths) | Guardians, one each turn |
+|---|---:|---|---|
+| Beefcake | 14 | 22 cards, Beefcake | Gym Bro x6, then Late-ish Courier (real cards sent as tokens; both have Hustle) |
+| Gourmand | 18 | 30, Gourmand | Sashimi Weenie x2, Meatloaf Golem x2, Cake Golem x2, Chef's Masterpiece Golem x2, then Wedding Cake Colossus |
+| Refusemancer | 22 | 30, Refusemancer | Rat, Goat, Poo Golem x2, Compost Golem x2, then Chef's Masterpiece Golem |
+| Necrocrat | 22 | 30, Necrocrat | Zombie Temp x2, Zombie Rat x2, Patchwork Body x2, then Failed Experiment |
+
+**Sims and tuning.** Level 24 hero (the vault's band), 46 cards, the planning AI, 40 games a row (read each as plus or minus about 15 points). Full write-up: `docs/design/win_rates_dec13.md`; rows in `docs/design/sim/dec13/`.
+
+| Trial | Two-Path deck that has the Path (half playable) | Two other Paths, a third playable | A quarter playable | Rebuilt in the Path |
+|---|---:|---:|---:|---:|
+| Beefcake | 58% | **45%** | 50% | 83% |
+| Gourmand | 38% | **53%** | 15% | 70% |
+| Refusemancer | 65% | **40%** | 23% | 83% |
+| Necrocrat | 90% | **50%** | 50% | 95% |
+
+- **No wall for the player the brief describes** (bold column): 40 to 53%.
+- **Flag: Gourmand with a quarter playable, 15%.** Its ladder ends in 6/6 and 8/8 golems and a thin splash runs dry first. Refusemancer at a quarter is 23%: hard, not a wall.
+- **Beefcake's Warden is by far the lightest.** Its guardians have Hustle; at 22 HP with the full ladder a third-playable deck won 10%.
+- What was tried on the way: the old strength unchanged (5% for an on-Path deck, 0% for a third); a very weak Warden (95 to 100% for everyone); longer setup windows; the opening-hand rule (3% to 37%). The draw decides these fights far more than the Warden's HP: on a loss he is usually near full health.
+
+**How weak the off-Path trials feel.** With a third playable you play about one card a turn and hold four or five dimmed cards. It works as a puzzle and is won about half the time, but two draws in three do nothing, so a player who does not rebuild will read it as luck. A deck with no card of the Path can walk in and cannot play anything; it loses in about six turns (nothing stalls). The trials are also not equal: Necrocrat is the kindest, Gourmand the swingiest. Decisions 2 to 4.
+
+**Tests.** `tests/core/test_dec13_part_b.gd` (21: the play restriction for single-Path, multi-Path and Pathless cards, units, spells and Infrastructure; no stall for player, AI and bot; any order; saving; the reward once; old saves; the renamed rule and the adapted ones), `tests/ui/test_dec13_trial_picker.gd` (6: the icons lit, the choice, leaving, the pad's first focus, every Warden line fits the dialogue box at the largest text), `tests/core/dungeon/test_vault_guardian.gd` updated. Each story bot now walks to the cellar door and passes all four trials through the picker, the rules card and the duel.
+
+### Every changed line
+
+All in `docs/dialogue/dec13_lines.csv` (26 rows, old beside new). The Warden never names or lists the Paths now.
+
+| When | Old | New |
+|---|---|---|
+| First meeting | "Four seals broken. Four Paths proven. Only the vault remains." / "I am the Warden. I keep what the Paths agreed to bury. Show me that you can use all of them, or be buried too." | "The seals have turned. The door has not. I am the Warden. I keep what the Paths agreed to bury." / "Prove mastery of the Paths. One trial for each. In a trial, only that Path's cards will answer you." / "Pass every trial, and the vault opens. Fail one, and that one waits for you. Choose." |
+| Coming back | (none) | "You are back. Two trials remain. The vault is patient. So am I. Choose." |
+| A trial is chosen | (none) | "So be it. Here, one Path alone will answer you. Show me you know it." |
+| A trial is won | (none) | "This seal is yours. That Path knows your hand. Two trials remain." |
+| A trial is lost | "The seals hold. Come back stronger. The vault is not going anywhere." | "The seal holds. That Path does not know you yet. The trial waits. So do I." |
+| The last trial is won | "The seals... are yours. Every Path bows to you." / "Take what was buried here. Use it wisely. Or at least loudly." | "The last trial is passed. Mastery, proven." then the two old lines, unchanged |
+| His intro line in a duel | "Four seals, four Paths, one hand. Show me the hand." | "One seal, one Path, one hand. Show me the hand." |
+| At half health | "One seal for one Path, and the hand is real. Show me the rest of it." | "The seal cracks, and the hand is real. Show me the rest of it." |
+| At a quarter health | "The last seal opens. The four Paths agreed to bury this, and they agreed that one day you might come for it." | "The seal gives way. This Path agreed to bury what I keep, and agreed that one day you might come for it." |
+
+Other texts: the picker ("The Warden's Trials", "One trial for each Path, in any order. In a trial only that Path's cards may be played. Pass all four to open the vault."), the door's prompt ("Face the Warden's trials (2 of 4 passed)"), the map label, the quest step ("Pass the four trials in the cellar of the Four Seals"; a test forbids the word "Warden" in quest text, as a spoiler), the reward box's subtitle ("Every trial is passed. Everything the Warden kept is yours."), the feat ("Pass all four of the Warden's trials.").
+
+### For the Google Sheet
+
+`docs/design/card_text_changes_dec13.md`. **No card or token row changed.** The rule texts changed are the ones in the table above plus the four trial badges and the hover reason. The Warden's HP and decks are numbers in code.
+
+### Checks and builds
+
+| Check | Result |
+|---|---|
+| All 58 test shards | First full run: 4627 of 4633 passed, **4 failing**, 2 pending (as before). All four were caused by today's work and are fixed: an older test counted 182 encounter rules (one was dropped); the quest step named the Warden; a scratch script of mine did not compile (deleted); an older test expected a different rule kind to be last. Those four files and today's three were run again: 74 of 74. The other shards were not run a second time. |
+| Card and gear audit | 0 failing (94 pieces and stacks, 181 encounter rules) |
+| Draft smoke | OK, 571 checks |
+| Eight walk smokes | all OK (reach: 38 targets) |
+| Pad smoke (`gamepad_smoke`) | OK |
+| Thirteen probes | all passed (NPC probe 237 checks, marker probe 784, hand-in 33) |
+| Four story bots, one after another | 143 of 143 steps each; each passes all four trials at the cellar door (the duels are decreed wins, as in every bot fight) |
+| 25-minute soak, save guard on | 1966 steps, 0 issues |
+
+| | `TheWaywardPath-v1.0.0-windows.zip` (the one to ship) | `TheWaywardPath-v1.0.0-windows-slim.zip` |
+|---|---|---|
+| Zip | 833.8 MB (18:12) | 815.8 MB (18:32) |
+| Export script | EXPORT OK | EXPORT OK (custom template `d0b79ebff333`) |
+| Exported smoke | PASSED | PASSED, on the slim executable itself |
+| Play checks A, B, C | to the end, 0 script errors | to the end, 0 script errors, on the slim executable itself |
+| Test bug report | saved | saved |
+
+Both are in `builds/`; the normal one was exported first. The normal build's smoke and play checks run the exported pack on the stock Godot binary, as before. `builds/_export` holds the slim build (the last one exported). The quit check was not in today's list and was not run. Logs: `_logs/dec13/`.
+
+### What is left
+
+- **Nobody has played a trial by hand.** The numbers are from the AI playing both sides.
+- The trials' duels in the story bots are decreed; the real-fight bot fights a trial for real only when its deck holds ten or more non-Infrastructure cards of the Path. That run was not made today.
+- The picker does not warn about a deck with few or no cards of the Path (decision 3).
+- The pad was checked on the picker by test (first focus) and the pad smoke passed, but the smoke does not go to the cellar.
+- The Google Sheet: nothing to enter for cards or tokens; the rule texts if you keep them there.
+- Still open from earlier days: UI scale on the Steam Deck (held), a real Deck and an Intel or Nvidia PC for the slim build.
+
+### Decisions for you
+
+1. **The opening hand in a trial holds cards of its Path (3 Infrastructure, 3 others): keep, or deal it like any hand.** Without it a third-playable deck wins about 3%. Recommendation: keep. It is the difference between a puzzle and a coin that lands on its edge.
+2. **Pathless cards in a trial: barred (now) or allowed.** Barred is your strict reading. Allowing them gives every deck four or five more live cards and softens the dead draws. Recommendation: allow them; "only this Path's cards, and cards of no Path" is still a clear rule, and it helps exactly where the trials feel weakest.
+3. **A warning on the picker when the deck has few cards of a trial's Path** (for example "Your deck has 4 Gourmand cards."): add or leave. Recommendation: add the count under each trial's name. It costs one line and stops a player from walking in with nothing to play.
+4. **Gourmand's last guardians (6/6, 6/6, 8/8): keep, or cap the ladder at the Cake Golem (4/4).** A quarter-playable deck wins 15% there. Recommendation: keep for now and play it; if it feels like a wall by hand, cap it.
+5. **The padlock's hover text on the brewing screen** ("A third and a fourth Path join the brew once Primm is beaten."): keep or remove. Recommendation: keep; without it nothing says why the slot is locked.
+6. **A reward per trial** (now: nothing until the fourth). A small one, say 5 essence of that Path at each win with the other 15 at the end, would make a single win feel like progress. Recommendation: leave as you specified unless playing it feels flat.
+
+---
+
 # Dec 12 - your answers applied, Grandmaster Flex's buffs, and High Alert for the last zone
 
 Brief: `docs/prompts/fable_dec12.md` (tag `pre-dec12`). Shots: `docs/overnight_shots/dec12/`. Questions logged: `docs/overnight_inbox.md`, "Dec 12" (17 items; the decisions are at the end of this section). **Nothing was uploaded anywhere.**

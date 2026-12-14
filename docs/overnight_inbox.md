@@ -25,9 +25,9 @@ Brief: `docs/prompts/fable_dec13_warden.md` (tag `pre-dec13`). Report: top of `d
 7. **A deck with no card of the trial's Path can still walk in.** Nothing stalls (the turn can always be ended; the fight is simply lost). The picker states the rule but does not count your cards. A warning line there is in the decisions list.
 8. **Old rules:** Guardians renamed and kept; Setting Up kept (turns 1-2, as every boss); Four Seals (+1/+1) **dropped** (it was a stat tax for the four-Path fight; the trials are tuned by HP and guardians instead); The Seal of Iron Breaks kept as **The Seal Cracks**; The Last Seal kept as **The Seal Gives Way** (its rule "Seals Spent" reads "Seal Spent"). One seal per trial in every text.
 9. **Guardians of the trial's Path:** Beefcake has no plain unit token, so its seal sends two real cards as tokens (Gym Bro, Late-ish Courier). The Refusemancer ladder ends in Chef's Masterpiece Golem because that Path has no plain token above 3/3.
-10. **The Warden's boss card pick comes with the last trial only**, with the rest of the reward. A single trial pays the usual duel XP and nothing else.
+10. **The Warden's boss card pick comes with the last trial only**, with the rest of the reward. A single trial pays nothing by itself.
 11. **Old saves:** a save that beat the old fight counts as all four trials passed and keeps its reward (nothing is paid twice). There was no mid-fight state to carry, so every other save starts at zero.
-12. **Losing a trial** costs what losing any town duel costs, and only that trial; the others stay passed.
+12. **Losing a trial** loses only that trial; the others stay passed and nothing else is taken.
 13. **The Warden never names the Paths in his lines.** The picker and the badges do (they have to: "Beefcake Trial").
 14. **Balance:** see `docs/design/win_rates_dec13.md`. A third-playable two-Path deck wins 40 to 53% of each trial. Flag: Gourmand with only a quarter playable is 15%.
 
