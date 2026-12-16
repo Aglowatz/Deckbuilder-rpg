@@ -53,6 +53,8 @@ const ZONE_NAMES: Dictionary = {"beefcake": "the Gainlands", "gourmand": "the En
 ## The player's equipment never touches him (`EquipmentExempt`).
 const FLEX_ATTACK: int = 2
 const FLEX_DEFENSE: int = 5
+## The castle ally's card script: his keyword only (the House of Gains token's turn-start pump is left out, see `flex_token`).
+const FLEX_SCRIPT: String = "kw overtime"
 ## The objective of each ally room, in one line (the map's tooltip).
 const OBJECTIVES: Dictionary = {
 	"beefcake": "Hold the line: keep a Captured Trainee alive until the Sergeant's 6th turn begins, or beat him outright.",
@@ -106,6 +108,10 @@ static func flex_token() -> CardData:
 	flex.attack = FLEX_ATTACK
 	flex.defense = FLEX_DEFENSE
 	flex.rules_text = "He walked here from the Gainlands to stand beside you.\n\n%s" % EquipmentExempt.LINE
+	# Dec 16 (Part B4): in the House of Gains his token also gives your other units +1/+1 each turn, and says so. Here its text was
+	# replaced and nothing in Primm's fight named that pump (the owner: "my units gained a buff every turn"). At the castle he
+	# stands with you and fights; he lends nothing unseen.
+	flex.script_text = FLEX_SCRIPT
 	return flex
 
 

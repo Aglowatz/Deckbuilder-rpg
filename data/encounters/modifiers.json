@@ -843,11 +843,12 @@
 	"The Pantry Mimic": [
 		{
 			"name": "Mimicry",
-			"text": "The first unit you play each turn is copied for the Mimic.",
+			"text": "The first unit you play each game is copied for the Mimic.",
 			"icon": "delapouite/chef-toque",
 			"side": "player",
 			"harmful": true,
-			"kind": "mirror_first_unit"
+			"kind": "mirror_first_unit",
+			"once": true
 		},
 		{
 			"name": "Well Fed",

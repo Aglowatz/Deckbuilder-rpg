@@ -91,6 +91,38 @@ func stat_bonus_for(card: CardData) -> Vector2i:
 	return bonus
 
 
+## Dec 16 (Part B4, the owner read "+4/+1" on his units in Primm's fight and expected the +2/+1 of two boons: the other +2/+0 was his
+## own equipment, summed into one unnamed number): `stat_bonus_for`, source by source. One entry per source that changes `card`'s
+## stats, in the order they were added: {"name", "bonus": Vector2i, "gear": bool}. The name is the rule's own label when it has
+## one (a leader's help inside a merged source), else the source's. The entries always add up to `stat_bonus_for(card)`.
+func stat_breakdown_for(card: CardData) -> Array[Dictionary]:
+	var names: Dictionary = {}
+	for origin: Dictionary in origins:
+		for entry: Variant in origin["modifiers"] as Array:
+			if entry is Modifier:
+				names[(entry as Modifier).get_instance_id()] = str(origin["name"])
+	var result: Array[Dictionary] = []
+	var exempt: bool = EquipmentExempt.is_exempt(card)
+	for modifier: Modifier in modifiers:
+		if exempt and is_gear(modifier):
+			continue
+		if not (modifier.kind == Modifier.Kind.STAT_CHANGE and modifier.matches_card(card) and not (modifier.skip_tokens and card.is_token) and not (modifier.skip_id != "" and modifier.skip_id == card.id)):
+			continue
+		var bonus: Vector2i = Vector2i(modifier.value, modifier.value2)
+		if bonus == Vector2i.ZERO:
+			continue
+		var title: String = modifier.label if not modifier.label.is_empty() else str(names.get(modifier.get_instance_id(), "Another rule"))
+		var from_gear: bool = is_gear(modifier)
+		var merged: bool = false
+		for line: Dictionary in result:
+			if str(line["name"]) == title and bool(line["gear"]) == from_gear:
+				line["bonus"] = (line["bonus"] as Vector2i) + bonus
+				merged = true
+		if not merged:
+			result.append({"name": title, "bonus": bonus, "gear": from_gear})
+	return result
+
+
 ## Keywords granted to `card` (multi-Path aware).
 func keyword_grants_for(kind: Modifier.Kind, card: CardData) -> Array[CardEnums.Keyword]:
 	var result: Array[CardEnums.Keyword] = []

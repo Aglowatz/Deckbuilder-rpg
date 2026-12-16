@@ -233,6 +233,8 @@ enum Kind {
 
 ## `color` value meaning "matches every card".
 const ANY_COLOR: int = -1
+## Dec 16: a MIRROR_FIRST_UNIT rule of this value copies only the first unit of the whole game (the Pantry Mimic); below it, the first each turn.
+const MIRROR_ONCE_A_GAME: int = 2
 
 @export var kind: Kind = Kind.MAX_HP
 @export var value: int = 0

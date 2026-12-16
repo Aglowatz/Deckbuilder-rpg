@@ -35,9 +35,8 @@ static func entries(game: GameState, card: CardInstance) -> Array[Array]:
 	if card.attack_bonus != 0 or card.defense_bonus != 0:
 		var buffed: String = " (%d buff%s)" % [card.buffs, "" if card.buffs == 1 else "s"] if card.buffs > 0 else ""
 		result.append(["Changed for good", "%s for as long as it stays on the field%s." % [_stats(card.attack_bonus, card.defense_bonus), buffed]])
-	var rules: Vector2i = game.players[card.owner].modifiers.stat_bonus_for(card.data)
-	if card.data.is_unit() and (rules.x != 0 or rules.y != 0):
-		result.append(["The fight's rules", "%s from the rules of this fight (the icons under the portraits)." % _stats(rules.x, rules.y)])
+	if card.data.is_unit():
+		result.append_array(stat_sources(game, card))
 	# Nov 18 day (Part 1.2): every keyword the unit has that is not printed - granted, this turn only, or from a Tool / aura - with its source.
 	if card.data.is_unit():
 		for entry: Dictionary in game.granted_keywords_of(card):
@@ -55,6 +54,36 @@ static func entries(game: GameState, card: CardInstance) -> Array[Array]:
 		result.append(["Protected", "Can't be damaged or targeted for now."])
 	if card.cannot_block or card.temp_cannot_block:
 		result.append(["Can't block", "This unit can't block%s." % (" this turn" if card.temp_cannot_block and not card.cannot_block else "")])
+	return result
+
+
+const RULES_TITLE: String = "The fight's rules"
+const GEAR_TITLE: String = "Your equipment"
+const FOE_GEAR_TITLE: String = "The enemy's equipment"
+
+
+## Dec 16 (Part B4): what the fight's rules and the owner's equipment do to this unit's stats, each total with its sources by name
+## ("+2/+1 from the rules of this fight: Compostella's Handful of Earth +1/+1, Stolen Seasoning +1/+0."). Until today both were one
+## number called "the rules of this fight", so two +1 attack pieces of gear read as a boon counted twice.
+static func stat_sources(game: GameState, card: CardInstance) -> Array[Array]:
+	var result: Array[Array] = []
+	var rules: Vector2i = Vector2i.ZERO
+	var gear: Vector2i = Vector2i.ZERO
+	var rule_names: PackedStringArray = []
+	var gear_names: PackedStringArray = []
+	for line: Dictionary in game.players[card.owner].modifiers.stat_breakdown_for(card.data):
+		var bonus: Vector2i = line["bonus"] as Vector2i
+		var words: String = "%s %s" % [str(line["name"]), _stats(bonus.x, bonus.y)]
+		if bool(line["gear"]):
+			gear += bonus
+			gear_names.append(words)
+		else:
+			rules += bonus
+			rule_names.append(words)
+	if not rule_names.is_empty():
+		result.append([RULES_TITLE, "%s from the rules of this fight (the icons under the portraits): %s." % [_stats(rules.x, rules.y), ", ".join(rule_names)]])
+	if not gear_names.is_empty():
+		result.append([GEAR_TITLE if card.owner == 0 else FOE_GEAR_TITLE, "%s from equipment: %s." % [_stats(gear.x, gear.y), ", ".join(gear_names)]])
 	return result
 
 

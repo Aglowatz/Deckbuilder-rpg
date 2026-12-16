@@ -14,7 +14,7 @@ const STATUSES: Array[Array] = [
 	["Red Tape (-2/-0)", "A Necrocrat Resource used on a unit: -2 attack until the start of its user's next turn, so it stays shrunk through the other side's turn. Hover the unit to see how long is left."],
 	["Until the end of your turn", "A pump that fades when the turn it was made in ends: yours for Iron's +1/+1, the enemy's for a trap that fired on theirs. One turn is both players' turns; 'your turn' is your half of it."],
 	["Buff", "+1/+1 for good, for as long as the unit stays on the field. Several buffs stack."],
-	["The fight's rules", "Some fights give one side's units extra stats (\"its units get +1/+1\"). Hover a unit to see what it gets from the rules."],
+	["The fight's rules", "Some fights give one side's units extra stats (\"its units get +1/+1\"). Hover a unit to see what it gets from the rules, rule by rule, and what it gets from equipment."],
 	["Token", "Everything on the table that is not a card and not a Resource: a unit made by an effect (a Rat, a Golem, a token copy) and a Contract. A card that says \"token\" means any of these, and never a Resource. When a token leaves the table it is gone for good."],
 	["Equipped", "A Tool attached to a unit gives its bonus for as long as it stays attached."],
 	["Top card of your deck", "The card you draw next. Nobody sees it, unless a piece of equipment says you can (the Dealer's Visor): then it lies face up on your draw pile for the whole duel, and changes whenever you draw, shuffle or put a card back on top. Your opponent never sees it."],

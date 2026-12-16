@@ -74,6 +74,8 @@ var non_infrastructure_plays_this_duel: int = 0
 var trap_copied_turn: int = -1
 ## The Shattered Gallery's Perfect Form (MIRROR_FIRST_UNIT) already copied a unit for the opponent this turn.
 var unit_mirrored_this_turn: bool = false
+## Dec 16 (the Pantry Mimic's Mimicry, a MIRROR_FIRST_UNIT of value `Modifier.MIRROR_ONCE_A_GAME`): a unit was already copied this game.
+var unit_mirrored_this_game: bool = false
 ## Overnight Nov 7-8, Part 6.3: the first non-Infrastructure card of this turn has been played (DRAW_COPY_FIRST_PLAY).
 var first_play_done_this_turn: bool = false
 ## Fable Nov 22 night (the Gladiator's Net): this side's ON_ENEMY_UNIT_ENTER_EFFECT has already answered an enemy unit this turn.
@@ -195,6 +197,7 @@ func clone(deep_deck: bool = true, keep_traps: bool = true) -> PlayerState:
 	copy.non_infrastructure_plays_this_duel = non_infrastructure_plays_this_duel
 	copy.trap_copied_turn = trap_copied_turn
 	copy.unit_mirrored_this_turn = unit_mirrored_this_turn
+	copy.unit_mirrored_this_game = unit_mirrored_this_game
 	copy.first_play_done_this_turn = first_play_done_this_turn
 	copy.enemy_enter_effect_done_this_turn = enemy_enter_effect_done_this_turn
 	copy.shield = shield

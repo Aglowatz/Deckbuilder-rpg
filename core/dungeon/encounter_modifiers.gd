@@ -307,7 +307,8 @@ static func build_rule(spec: Dictionary, key: String = "") -> Rule:
 		"opening_hand":
 			made.append(CardBuilder.modifier(Modifier.Kind.OPENING_HAND_SIZE, int(spec.get("count", 1))))
 		"mirror_first_unit":
-			made.append(CardBuilder.modifier(Modifier.Kind.MIRROR_FIRST_UNIT, 1))  # Overnight Nov 4-5: The Shattered Gallery's Perfect Form
+			# Overnight Nov 4-5: The Shattered Gallery's Perfect Form (each turn). Dec 16: "once": true = only the first unit of the game (the Pantry Mimic).
+			made.append(CardBuilder.modifier(Modifier.Kind.MIRROR_FIRST_UNIT, Modifier.MIRROR_ONCE_A_GAME if bool(spec.get("once", false)) else 1))
 		"start_of_turn_resources":
 			made.append(CardBuilder.modifier(Modifier.Kind.START_OF_TURN_RESOURCES, int(spec.get("count", 1)), Modifier.ANY_COLOR, _resource_of(spec)))
 		# Nov 25 night (Parts E and G): a head start of Infrastructure in play, a card type the side may not play, the trap copy

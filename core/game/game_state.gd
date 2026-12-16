@@ -1139,7 +1139,15 @@ func _mirror_first_unit(card: CardInstance) -> void:
 	var player: PlayerState = players[card.owner]
 	if player.unit_mirrored_this_turn or not card.data.is_unit() or not player.modifiers.has(Modifier.Kind.MIRROR_FIRST_UNIT):
 		return
+	# Dec 16 (the owner: the Pantry Mimic was too hard): a rule of value MIRROR_ONCE_A_GAME copies only the first unit of the whole game.
+	var once_a_game: bool = true
+	for modifier: Modifier in player.modifiers.modifiers:
+		if modifier.kind == Modifier.Kind.MIRROR_FIRST_UNIT and modifier.value < Modifier.MIRROR_ONCE_A_GAME:
+			once_a_game = false
+	if once_a_game and player.unit_mirrored_this_game:
+		return
 	player.unit_mirrored_this_turn = true
+	player.unit_mirrored_this_game = true
 	create_token(1 - card.owner, card.data, true)
 
 

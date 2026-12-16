@@ -2476,7 +2476,12 @@ func make_dungeon_battle(node: DungeonMap.MapNode) -> BattleContext:
 		context.rule_badges = kept
 		context.rule_badges.append_array(CastleAllies.help_badges(run))
 		if not CastleAllies.earned(run).is_empty():
-			var plan: RuleBadges.Badge = RuleBadges.special(PrimmBoss.PLAN_RULE_NAME, PrimmBoss.plan_text(CastleAllies.earned(run)), "delapouite/checklist", PrimmBoss.plan_source(CastleAllies.earned(run)).modifiers if PrimmBoss.plan_source(CastleAllies.earned(run)) != null else [] as Array[Modifier])
+			# Dec 16: a typed list either way (with a leader whose help Primm's plan does not answer, the untyped empty one stopped the fight)
+			var plan_covers: Array[Modifier] = []
+			var plan_rules: ModifierSource = PrimmBoss.plan_source(CastleAllies.earned(run))
+			if plan_rules != null:
+				plan_covers.append_array(plan_rules.modifiers)
+			var plan: RuleBadges.Badge = RuleBadges.special(PrimmBoss.PLAN_RULE_NAME, PrimmBoss.plan_text(CastleAllies.earned(run)), "delapouite/checklist", plan_covers)
 			plan.side = RuleBadges.SIDE_ENEMY
 			context.rule_badges.append(plan)
 	# Fable Nov 15 (Part 4): the rules applied in code are shown too - Primm's phase rules and Caught Unprepared
