@@ -265,3 +265,16 @@ func test_flex_at_the_castle_stands_and_fights_and_pumps_nobody() -> void:
 	var house: CardData = TokenRegistry.data(CastleAllies.FLEX_TOKEN)
 	assert_string_contains(house.script_text, "pump(all(unit.mine.other),1,1,eot)")
 	assert_string_contains(house.rules_text, "other units you control get +1/+1")
+
+
+func test_the_tooltip_says_that_standardization_makes_every_unit_three_three_first() -> void:
+	# the owner's 0/2 Mulch Mole read 7/4 in phase one: 3/3 by Standardization, +2/+1 by the two rules, +2/+0 by his equipment
+	_start(OWNER_GEAR)
+	var game: GameState = _phase(0).game
+	var mole: CardInstance = GameFactory.add_to_field(game, 0, Session.content.card("R-01"))
+	assert_eq(Vector2i(game.get_attack(mole), game.get_defense(mole)), Vector2i(7, 4))
+	var lines: Array[Array] = StatusInfo.stat_sources(game, mole)
+	assert_eq(lines.size(), 3)
+	assert_string_contains(str(lines[0][1]), "Every unit counts as 3/3 in this fight")
+	assert_string_contains(str(lines[1][1]), "+2/+1 from the rules of this fight")
+	assert_string_contains(str(lines[2][1]), "+2/+0 from equipment")

@@ -80,6 +80,11 @@ static func stat_sources(game: GameState, card: CardInstance) -> Array[Array]:
 		else:
 			rules += bonus
 			rule_names.append(words)
+	# a rule that resets every unit's printed stats (Primm's Standardization: 3/3) comes first: the bonuses below stack on that
+	for player: PlayerState in game.players:
+		for modifier: Modifier in player.modifiers.modifiers:
+			if modifier.kind == Modifier.Kind.STANDARDIZE_UNITS and result.is_empty():
+				result.append([modifier.label if not modifier.label.is_empty() else "Standardization", "Every unit counts as %d/%d in this fight, whatever is printed on it. Bonuses are added to that." % [modifier.value, modifier.value2]])
 	if not rule_names.is_empty():
 		result.append([RULES_TITLE, "%s from the rules of this fight (the icons under the portraits): %s." % [_stats(rules.x, rules.y), ", ".join(rule_names)]])
 	if not gear_names.is_empty():
