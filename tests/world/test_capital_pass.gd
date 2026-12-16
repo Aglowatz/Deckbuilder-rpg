@@ -131,8 +131,9 @@ func test_the_road_to_crosspath_runs_on_between_the_hills() -> void:
 		assert_eq(layout.cell_at(60, cz), CapitalLayout.Cell.VOID, "the road beyond the edge is seen, never walked")
 		assert_eq(layout.floor_at(60, cz), CapitalLayout.Floor.ROAD, "and drawn as road")
 		assert_almost_eq(rim.height_at(60, cz), 0.0, 0.01, "no hill on the road")
-	assert_gt(rim.height_at(48, CapitalLayout.OUT_Z1 + 7), 1.0, "hills either side of it")
-	assert_gt(rim.height_at(72, CapitalLayout.OUT_Z1 + 7), 1.0)
+	# Dec 16 (Part A1): no hills either side of it any more - the land south of the edge is flat
+	assert_lt(rim.height_at(48, CapitalLayout.OUT_Z1 + 7), 0.01, "flat either side of it")
+	assert_lt(rim.height_at(72, CapitalLayout.OUT_Z1 + 7), 0.01)
 
 
 func test_the_city_floor_meets_its_walls() -> void:

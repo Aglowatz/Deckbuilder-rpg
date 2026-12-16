@@ -182,13 +182,11 @@ func test_the_inside_rows_keep_off_the_routes_and_the_people() -> void:
 	houses.free()
 
 
-func test_the_first_return_to_a_freed_district_is_welcomed_once() -> void:
-	# CapitalScene._welcome_district: only a freed district, only before Primm falls, once per save (a cosmetic flag nothing else reads)
-	for district: String in ["transit", "hungry", "grave", "reek"]:
-		var path: String = str(MusicDirector.CAPITAL_DISTRICTS[district])
-		assert_true(CapitalScene.WELCOME.has(path), "%s has its sting and colours" % path)
-		assert_true(str((CapitalScene.WELCOME[path] as Dictionary)["sting"]).begins_with("STG-ZONE-"), "the Path's own sting")
-		assert_eq(str(CapitalScene.welcome_flag(district)), "cap_welcome_%s" % district)
+func test_the_first_return_to_a_freed_district_brings_no_pop_up() -> void:
+	# Dec 16 (Part A7): the welcome (a sting, confetti, flickering lights, four hopping citizens round the hero) was removed with its
+	# trigger; it kept only a flag nothing read. The restored district's music and lights are the builder's and stay.
 	var source: String = FileAccess.get_file_as_string("res://world/capital/capital_scene.gd")
-	assert_true(source.contains("Session.flag(welcome_flag(area_id))"), "seen once")
-	assert_true(source.contains("Session.flag(CapitalZone.FLAG_FREED)"), "not after Primm has fallen")
+	for gone: String in ["func _welcome_district", "func _welcome_crowd", "func _welcome_burst", "_welcome_district.call_deferred", "STG-ZONE-", "const WELCOME"]:
+		assert_false(source.contains(gone), "no '%s' in the Capital's scene" % gone)
+	for district: String in ["transit", "hungry", "grave", "reek"]:
+		assert_true(MusicDirector.CAPITAL_DISTRICTS.has(district), "%s still follows its Path's freedom in its music" % district)

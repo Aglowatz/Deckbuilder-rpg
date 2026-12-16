@@ -45,7 +45,7 @@ func test_the_ending_carries_the_theme() -> void:
 		all += story.text(EndingDefs.beat_key(int(beat["n"]))) + "\n"
 	assert_true(all.contains("facade") or all.contains("Facade"), "the facade crumbles")
 	assert_true(all.contains("rifts"), "the rifts close")
-	assert_true(all.contains("Paths come home") or all.contains("Paths meet"), "the four factions reunite")
+	assert_true(all.contains("Paths have come home"), "the four factions reunite (Dec 16: in File Complete)")
 	assert_true(all.contains("one way for everyone"), "Primm demanded one way for everyone")
 	assert_true(all.contains("Different Paths, working together"), "different Paths working together is what made the kingdom strong")
 

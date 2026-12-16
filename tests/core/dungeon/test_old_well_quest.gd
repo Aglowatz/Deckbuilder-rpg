@@ -338,5 +338,5 @@ func test_no_retired_or_unrevealed_name_in_the_text() -> void:
 	var raw: String = FileAccess.get_file_as_string(OldWellStory.PATH)
 	for name: Variant in banned:
 		assert_false(raw.contains(str(name)), "retired name %s" % name)
-	for word: String in ["Pathwork", "Elowen", "{prince}", "{prince_full}", "Tessar", "Wayweaver", "Primm"]:
+	for word: String in ["Pathwork", "Pathordia", "Elowen", "{prince}", "{prince_full}", "Tessar", "Wayweaver", "Primm"]:
 		assert_false(raw.contains(word), "%s is not spoken here" % word)

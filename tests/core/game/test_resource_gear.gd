@@ -40,7 +40,7 @@ func test_the_bin_lid_adds_a_garbage_and_the_stamp_starts_with_tape_and_a_contra
 func test_resource_items_create_resources() -> void:
 	CardSet.load_all()
 	var items: Dictionary = ProgressionContent.items({})
-	for pair: Array in [["iron_ration", KIND.IRON, 2], ["spice_pouch", KIND.INGREDIENT, 2], ["bag_of_rubbish", KIND.GARBAGE, 3], ["blank_form", KIND.RED_TAPE, 2]]:
+	for pair: Array in [["iron_ration", KIND.IRON, 2], ["spice_pouch", KIND.INGREDIENT, 2], ["bag_of_rubbish", KIND.GARBAGE, 2], ["blank_form", KIND.RED_TAPE, 2]]:
 		var item: ItemData = items[pair[0]] as ItemData
 		assert_not_null(item, str(pair[0]))
 		var game: GameState = _game()

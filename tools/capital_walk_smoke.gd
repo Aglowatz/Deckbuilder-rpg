@@ -58,7 +58,7 @@ func run() -> void:
 	await _back_out_through_the_gate(zone)
 	await _the_districts_restored()
 	_check(_feet.ok(), _feet.summary())
-	_finish(_failures.is_empty(), "Gate Road -> gate, camp, tunnels, outpost, rift fields (a rift sealed) -> the west strip and the hidden hole -> plaza, approach, the five districts, the Ward -> the castle door -> save/load -> through the gate -> town -> back with the four Paths freed: every district restored and welcomed (%d screenshots)" % _shots)
+	_finish(_failures.is_empty(), "Gate Road -> gate, camp, tunnels, outpost, rift fields (a rift sealed) -> the west strip and the hidden hole -> plaza, approach, the five districts, the Ward -> the castle door -> save/load -> through the gate -> town -> back with the four Paths freed: every district restored (%d screenshots)" % _shots)
 
 
 # ---- Legs ----------------------------------------------------------------------------------------------------------
@@ -79,7 +79,29 @@ func _outside(zone: CapitalScene) -> void:
 	await _use_spot(zone, "spotless", "w_03_captain_spotless")
 	await _use_spot(zone, "guard_height", "w_04_height_inspection")
 	await _use_spot(zone, "kestrel", "w_05_kestrel_at_the_camp")
+	# Dec 16 (Part A2): the tunnel's mouth is not pointed out until Kestrel tells of it, yet it opens
+	var tunnel: ZoneSpot = _spot(zone, CapitalZone.TUNNEL_SPOT)
+	var told_before: bool = CapitalScene.tunnel_known()
+	_check(not told_before, "the Old Service Tunnels: Kestrel has not told of them yet")
+	_check(tunnel != null and tunnel.quiet, "the tunnel's mouth is quiet")
+	_check(tunnel.marker == null or not tunnel.marker.visible, "the tunnel's mouth: no marker")
+	_check(tunnel.beacon == null or not tunnel.beacon.visible, "the tunnel's mouth: no glow")
+	_check(zone._resolve_marker_spot(CapitalZone.TUNNEL_SPOT).is_empty(), "the tunnel's mouth: no quest marker or arrow can stand on it")
+	_check(not _poi_at(zone, tunnel.position), "the tunnel's mouth: not on the map")
+	_check(Session.side_unlocked("S-CAP"), "the Old Service Tunnels are open from the start")
 	await _use_spot(zone, "old_tunnels", "w_06_old_service_tunnels")
+	_check(str(zone.hud._toast.text).find("sealed") < 0, "the tunnel's mouth did not answer 'sealed'")
+	Session.set_flag(CapitalZone.FLAG_TUNNEL_TOLD)
+	await driver.seconds(0.9)
+	_check(not tunnel.quiet, "told by Kestrel: the mouth is pointed out")
+	_check(tunnel.beacon != null and tunnel.beacon.visible, "told by Kestrel: the glow is on")
+	_check(tunnel.marker == null or tunnel.marker.visible, "told by Kestrel: the marker is on")
+	_check(not zone._resolve_marker_spot(CapitalZone.TUNNEL_SPOT).is_empty(), "told by Kestrel: a quest marker can stand on it")
+	_check(_poi_at(zone, tunnel.position), "told by Kestrel: it is on the map")
+	_teleport(zone, tunnel.position + Vector3(0.0, 0.0, 5.0))
+	await driver.seconds(0.8)
+	await _shot("w_06b_old_service_tunnels_highlighted")
+	await _the_edges(zone, false)
 	# the rift-stone: its prompt comes up (E would start the guardian fight while the guardian stands; sealing is unit-tested)
 	var stone: ZoneSpot = _spot(zone, "seal_out_a")
 	if stone != null:
@@ -149,7 +171,22 @@ func _inside(zone: CapitalScene) -> void:
 	await _use_spot(zone, "pell", "w_17_widow_pell_in_grave_row")
 	await _use_spot(zone, "permit_window", "w_18_the_permit_window")
 	await _use_spot(zone, "rollo", "w_19_rollo_in_the_transit_yards")
+	# Dec 16 (Part A5): a runner in every wheel, running; the wheel's talk spot works and frees the crew
+	for n: int in [1, 2, 3]:
+		var crew: Dictionary = zone.builder.wheel_crews.get(n, {}) as Dictionary
+		var runner: SpriteActor = crew.get("actor", null) as SpriteActor
+		_check(runner != null and is_instance_valid(runner) and runner.visible and bool(crew.get("running", false)), "wheel %d: one of its crew runs inside it" % n)
+		_check(not bool(crew.get("placeholder", false)), "wheel %d: a painted runner, not a placeholder" % n)
+	var wheel_at: Vector3 = zone.builder.anchor("wheel_2")
+	_teleport(zone, wheel_at + Vector3(1.5, 0.0, 0.6))
+	await driver.seconds(2.0)
+	_check(OcclusionFader.window_scale_target > 2.0, "beside a wheel the window in the wall is wide enough to show it")
+	await _shot("w_20a_the_wheels_with_runners")
 	await _use_spot(zone, "wheel_2", "w_20_a_wheel_crew")
+	await driver.seconds(0.8)
+	var freed_crew: Dictionary = zone.builder.wheel_crews.get(2, {}) as Dictionary
+	_check(Session.found_secret(CapitalZone.secret_id("wheel", "2")), "wheel 2: talking to the crew frees it")
+	_check(not bool(freed_crew.get("running", true)), "wheel 2: the freed crew has left the wheel, and it stands still")
 	await _use_spot(zone, "marlo", "w_21_chef_marlo_in_the_hungry_quarter")
 	await _use_spot(zone, "ward_window", "w_22_the_correction_ward")
 	await _use_spot(zone, "ward_patient", "w_23_a_corrected_citizen")
@@ -160,6 +197,7 @@ func _inside(zone: CapitalScene) -> void:
 	await driver.frames(4)
 	_check(str(zone.hud._prompt_label.text) != "", "a hidden chest: its prompt comes up beside it (%s)" % str(zone.hud._prompt_label.text))
 	await _shot("w_24_a_hidden_chest")
+	await _the_edges(zone, true)
 
 
 func _the_castle_door(zone: CapitalScene) -> void:
@@ -222,8 +260,44 @@ func _save_and_load() -> void:
 	await driver.frames(10)
 
 
-## Back in the Capital with the four Paths freed (debug flags): each district is built restored and its first visit is welcomed (the lights, the
-## Path's sting, the citizens), once.
+## Dec 16 (Part A1): the camera along the edges of this half of the map (`CapitalEdgeCamera`: the outside's south, west and east, or
+## the city's north, west and east), with the Cinematic and the Low angle; outside, shots at the owner's trouble spot beside Kestrel.
+func _the_edges(zone: CapitalScene, city: bool) -> void:
+	for enemy: ZoneEnemy in zone.enemies:
+		enemy.process_mode = Node.PROCESS_MODE_DISABLED
+	var half: String = "the city" if city else "the outside"
+	var result: Dictionary = await CapitalEdgeCamera.sweep(zone, city, func(count: int) -> void: await driver.frames(count))
+	for failure: String in result["failures"] as Array[String]:
+		_fail("the camera on the edges of %s: %s" % [half, failure])
+	_check((result["failures"] as Array[String]).is_empty(), "the camera on the edges of %s: above the ground and looking north at %d stands (lowest %.2f m over the ground, %s)" % [half, int(result["checked"]), float(result["lowest"]), str(result["lowest_at"])])
+	if city:
+		return
+	var kept: int = Settings.camera_angle
+	var kestrel: Vector3 = zone.builder.anchor("kestrel")
+	for angle: int in CapitalEdgeCamera.ANGLES:
+		Settings.set_camera_angle(angle)
+		_teleport(zone, kestrel + Vector3(4.0, 0.0, -1.2))
+		await driver.seconds(0.6)
+		# the walk the owner made: along the last row, past her
+		await _walk_to(zone, kestrel + Vector3(1.6, 0.0, 0.0), 0.9, 6.0)
+		await driver.seconds(0.8)
+		var found: String = CapitalEdgeCamera.problem(zone)
+		_check(found.is_empty(), "beside Kestrel on the southern edge, angle %d: the view is from above the ground (%.2f m over it)%s" % [angle, CapitalEdgeCamera.gap(zone), "" if found.is_empty() else ": " + found])
+		await _shot("w_05b_south_edge_by_kestrel_angle_%d" % angle)
+	Settings.set_camera_angle(kept)
+	await _close_everything(zone)
+	await driver.frames(6)
+
+
+func _poi_at(zone: CapitalScene, pos: Vector3) -> bool:
+	for poi: MapPoi in zone._collect_pois():
+		if Vector2(poi.pos.x - pos.x, poi.pos.z - pos.z).length() < 1.0:
+			return true
+	return false
+
+
+## Back in the Capital with the four Paths freed (debug flags): each district is built restored (its lights on). Dec 16: its first visit
+## brings no pop-up welcome any more.
 func _the_districts_restored() -> void:
 	# the completion flags only (debug flags: Session.complete_zone also plays the town's own freed-zone events, which held the smoke in town)
 	for path: String in ["beefcake", "gourmand", "necrocrat", "refusemancer"]:
@@ -253,7 +327,8 @@ func _the_districts_restored() -> void:
 		_teleport(zone, Vector3(at.x, 0.0, at.y + 3.0))
 		await _walk_to(zone, Vector3(at.x, 0.0, at.y), 0.8, 6.0)
 		await driver.seconds(1.2)
-		_check(Session.flag(CapitalScene.welcome_flag(district)), "%s restored: the first visit is welcomed" % district)
+		# Dec 16 (Part A7): the welcome pop-up (a sting, confetti, four hopping citizens) is gone; nothing marks the visit
+		_check(not Session.flag(StringName("cap_welcome_%s" % district)), "%s restored: no welcome pop-up on the first visit" % district)
 		await _shot("w_30_%s_restored" % district)
 		await driver.seconds(2.6)
 		await _dismiss_dialogue(zone.dialogue)

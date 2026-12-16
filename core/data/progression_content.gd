@@ -93,7 +93,7 @@ static func items(tokens: Dictionary = {}) -> Dictionary:
 	_add_item(result, "grave_dust", "Grave Dust", "The opponent buries the top 6 cards of their deck.", 1, CardEnums.EffectOp.BURY, 6, 0, D.PERMANENT, G.OPPONENT)
 	_add_resource_item(result, "iron_ration", "Iron Ration", "You create 2 Iron.", ResourceKind.Kind.IRON, 2)
 	_add_resource_item(result, "spice_pouch", "Spice Pouch", "You create 2 Ingredients.", ResourceKind.Kind.INGREDIENT, 2)
-	_add_resource_item(result, "bag_of_rubbish", "Bag of Rubbish", "You create 3 Garbage.", ResourceKind.Kind.GARBAGE, 3)
+	_add_resource_item(result, "bag_of_rubbish", "Bag of Rubbish", "You create 2 Garbage.", ResourceKind.Kind.GARBAGE, 2)  # Dec 16: 2, like the other three (was 3)
 	_add_resource_item(result, "blank_form", "Blank Form", "You create 2 Red Tape.", ResourceKind.Kind.RED_TAPE, 2)
 	var militia: CardData = tokens.get("T-16") as CardData
 	if militia == null:

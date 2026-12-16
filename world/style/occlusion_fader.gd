@@ -126,6 +126,12 @@ var _pieces: PackedFloat32Array = PackedFloat32Array()
 var piece_cover: bool = false
 
 static var _footprint_shader: Shader
+## Dec 16 (Part A5): a scene may ask for a wider window for a while (the Capital beside its energy wheels, which stand behind the city
+## wall as the camera sees them: the usual window showed a sliver of a 4.5 m wheel). 1 = the usual radius; eased.
+static var window_scale_target: float = 1.0
+const WINDOW_SCALE_MAX: float = 3.0
+const WINDOW_KEEP_WIDE: float = 0.06
+var _window_scale: float = 1.0
 
 
 func _ready() -> void:
@@ -133,6 +139,8 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	window_scale_target = 1.0
+	RenderingServer.global_shader_parameter_set(&"occlusion_window", Vector4(WINDOW_RADIUS, WINDOW_KEEP, FOOT, 0.0))
 	RenderingServer.global_shader_parameter_set(&"occlusion_hero", Vector3(0.0, -1000.0, 0.0))
 
 
@@ -153,6 +161,12 @@ func _process(delta: float) -> void:
 		_run_tests(TEST_INTERVAL - _test_timer)
 		_test_timer = TEST_INTERVAL
 	RenderingServer.global_shader_parameter_set(&"occlusion_hero", hero.global_position)
+	var wanted: float = clampf(window_scale_target, 1.0, WINDOW_SCALE_MAX)
+	if not is_equal_approx(_window_scale, wanted):
+		_window_scale = move_toward(_window_scale, wanted, delta * 2.5)
+		# the wider window is also clearer (it is there to show something, not only to find the hero)
+		var clear: float = inverse_lerp(1.0, WINDOW_SCALE_MAX, _window_scale)
+		RenderingServer.global_shader_parameter_set(&"occlusion_window", Vector4(WINDOW_RADIUS * _window_scale, lerpf(WINDOW_KEEP, WINDOW_KEEP_WIDE, clear), FOOT, 0.0))
 	# The painted tree cards fade themselves in their shader from the hero's position (KitFoliage / kit_card.gdshader): a MultiMesh field cannot be faded per tree from here.
 	KitFoliage.set_hero(hero.global_position)
 	var step: float = delta / EASE_TIME

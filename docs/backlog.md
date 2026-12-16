@@ -141,7 +141,7 @@ All 328 imported images in `assets/art/cards/` are real art. These **11** entrie
 
 | Item | Effect |
 |---|---|
-| Bag of Rubbish | Create 3 Garbage. |
+| Bag of Rubbish | Create 2 Garbage. |
 | Binding Chains | Return an enemy unit to its owner's hand. |
 | Blank Form | Create 2 Red Tape. |
 | Field Bandage | Mend 3 damage from one of your units. |

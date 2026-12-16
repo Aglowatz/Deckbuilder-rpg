@@ -12,6 +12,10 @@ var is_npc: bool = false
 var kind: String = "zone"
 var data: Dictionary = {}
 var marker: Node3D
+## The glow over a dungeon door or an exit (null for other spots).
+var beacon: Node3D
+## Dec 16: the spot works as ever but nothing points at it for now (no marker, no glow, no map entry, no quest arrow): `ZoneScene._spot_quiet`.
+var quiet: bool = false
 var plate: Label3D
 ## Metres above the ground the marker and plate hover at (a painted NPC's height); 0 = the default for the kind of spot.
 var label_height: float = 0.0

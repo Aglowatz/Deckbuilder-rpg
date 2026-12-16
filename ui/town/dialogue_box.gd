@@ -219,6 +219,7 @@ func start(speaker: String, lines: Array[String], speaker_npc_id: String = "") -
 	visible = true
 	_panel.visible = true
 	UIKit.pop_in(_panel)
+	_portrait.set_ghost(PortraitView.is_ghost(_portrait_id))  # Dec 16 (Part D1): Agnes Overdue is a ghost in her portrait too
 	if texture != null:
 		_portrait.present(Portraits.texture_for(_portrait_id, _expressions[0]), _right_side, _panel.position.y + _edge(), _panel.position.x, _panel.position.x + _panel.size.x)
 	else:
@@ -473,6 +474,7 @@ func _present_listener(speaker_has_portrait: bool) -> void:
 	if texture == null:
 		_listener.dismiss()
 		return
+	_listener.set_ghost(PortraitView.is_ghost(str(last["id"])))
 	_listener.present(texture, not _right_side, _panel.position.y + _edge(), _panel.position.x, _panel.position.x + _panel.size.x, false)
 
 

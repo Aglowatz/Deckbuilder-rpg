@@ -31,9 +31,7 @@ const AFTER_BOSS: Dictionary = {
 }
 
 ## Ending beat effects that bring up a still: the four Paths meeting in the Capital.
-const ENDING_FX: Dictionary = {
-	"reunion": REUNION,
-}
+const ENDING_FX: Dictionary = {}  # Dec 16 (Part C4): the reunion's full-screen picture went with its beat
 
 ## The flag that remembers the opening still was shown in this run (a new game clears the flags).
 const FLAG_WAKE_SEEN: StringName = &"wake_still_seen"

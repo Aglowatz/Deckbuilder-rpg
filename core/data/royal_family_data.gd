@@ -14,9 +14,10 @@ extends Resource
 ## Her name once Percival Plume has said it at the castle gate (`{rescuer}` after the flag `rescuer_named`), and in full (`{rescuer_full}`).
 @export var rescuer_true_name: String = "Elowen"
 @export var rescuer_full_name: String = "Elowen Vey"
-@export var kingdom: String = "Pathwork"
+## Dec 16 (Part C5, the owner): Pathordia is the country; Pathwork is the use of the Paths; Path-ology is the study of Pathwork.
+@export var kingdom: String = "Pathordia"
 @export var town: String = "Crosspath"
 ## The Capital before and after Primm falls.
 @export var capital: String = "Primm's Perfection"
-@export var capital_liberated: String = "Pathordia"
+@export var capital_liberated: String = "the Capital"  # Dec 16: it was "Pathordia", which is the country's name
 @export var showcase: String = "the Showcase Quarter"

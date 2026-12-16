@@ -3761,7 +3761,7 @@ func start_zone_battle(enemy_type: String, enemy_instance_id: String) -> void:
 
 
 ## Set by the Capital scene just before a battle: the enemy stood near an unsealed rift, so it fights empowered
-## (`CapitalRifts.EMPOWER_LIFE` more HP and +1/+1 on its units). Read and cleared by `make_zone_battle`.
+## (`CapitalRifts.EMPOWER_HP` more HP and +1/+1 on its units). Read and cleared by `make_zone_battle`.
 var zone_empower_next: bool = false
 
 
@@ -4132,8 +4132,8 @@ static func side_unlock_flag(dungeon_id: String) -> StringName:
 
 func side_unlocked(dungeon_id: String) -> bool:
 	var plan: DungeonCatalog.Blueprint = DungeonCatalog.find(dungeon_id)
-	if plan != null and plan.always_open:
-		return true  # open from the start (the Iron Cave, Gainlands v2)
+	if (plan != null and plan.always_open) or ZoneQuestDefinitions.ALWAYS_OPEN.has(dungeon_id):
+		return true  # open from the start (the Iron Cave, Gainlands v2; Dec 16: the Old Service Tunnels)
 	# Nov 18 evening (Part 1.6): "Take a Number" asks the player to clear the Waiting Room, so taking the quest unseals its door
 	var opener: String = str(ZoneQuestDefinitions.OPEN_ON_ACCEPT.get(dungeon_id, ""))
 	if opener != "" and quest_log != null and (quest_log.is_active(opener) or quest_log.is_completed(opener)):

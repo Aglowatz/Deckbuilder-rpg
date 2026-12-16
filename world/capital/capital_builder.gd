@@ -29,8 +29,8 @@ var great_wall_boxes: Array[AABB] = []
 ## The sides pass (perf): the plazas' statics (the gilded statues, the side fountains, the gate piers) merge into ONE batch per material for the
 ## whole city before the cell merge (they never fade; in 16 m cells each cost a draw call per material per cell).
 var _plaza_statics: Node3D
-## The restored districts' lights (district area id -> Array of OmniLight3D): the first return to a freed district flickers them on
-## (`CapitalScene._welcome_district`).
+## The restored districts' lights (district area id -> Array of OmniLight3D). Dec 16: the welcome that flickered them on is gone
+## (Part A7); the walk smoke still checks that they are built.
 var district_lights: Dictionary = {}
 var rift_nodes: Dictionary = {}
 ## The land round the map (CapitalRim): its distance field and its dressing counts (tests, the report).
@@ -995,6 +995,7 @@ func _build_props() -> void:
 			var spin: Node3D = node.get_node_or_null("Spin") as Node3D
 			if spin != null:
 				_spinners.append(spin)
+			_add_wheel_runner(node, prop)
 		if node.has_meta("flicker"):
 			_flickers.append(node.get_meta("flicker") as OmniLight3D)
 		var ghost: Node3D = node.get_node_or_null("Ghost") as Node3D
@@ -1506,6 +1507,71 @@ func _set_layers(node: Node, layer: int) -> void:
 		_set_layers(child, layer)
 
 
+# ---- The wheels' crews (Dec 16, Part A5) --------------------------------------------------------------------
+
+## Which painted citizen runs in which energy wheel (the wheel's number -> [character, tint]): people the game already draws walking.
+## The third wheel's crew are children (its story text): the smaller villager.
+const WHEEL_RUNNERS: Dictionary = {1: ["CITIZEN", Color(1.0, 0.92, 0.9)], 2: ["TOWNSFOLK_A", Color(1.0, 1.0, 1.0)], 3: ["VILLAGER", Color(0.96, 1.0, 0.92)]}
+## A runner is this tall as a share of the room inside the wheel, and takes this many strides a second.
+const WHEEL_RUNNER_FILL: float = 0.46
+const WHEEL_RUNNER_CYCLES: float = 2.2
+## The wheel's number -> {"actor": SpriteActor, "spin": Node3D, "speed": float, "running": bool}.
+var wheel_crews: Dictionary = {}
+
+
+func _beefcakes_free() -> bool:
+	return bool((ctx.get("free", {}) as Dictionary).get("beefcake", false)) or bool(ctx.get("final", false))
+
+
+## The number (1-3) of the energy wheel standing at this prop, 0 for none.
+func wheel_number(prop: CapitalLayout.Prop) -> int:
+	for n: int in [1, 2, 3]:
+		if layout.anchors.has("wheel_%d" % n) and absf((layout.anchors["wheel_%d" % n] as Vector3).x - prop.pos.x) < 0.2:
+			return n
+	return 0
+
+
+## One of the wheel's crew on the floor of its drum, running against the turn (the floor comes from -x: they face -x). Only while
+## the Beefcakes are not free (a restored wheel turns slowly, its crew out in the sun).
+func _add_wheel_runner(node: Node3D, prop: CapitalLayout.Prop) -> void:
+	var n: int = wheel_number(prop)
+	var spin: Node3D = node.get_node_or_null("Spin") as Node3D
+	if n == 0 or spin == null or not node.has_meta("runner_spot"):
+		return
+	var crew: Dictionary = {"actor": null, "spin": spin, "speed": float(spin.get_meta("spin_speed", 0.9)), "running": false, "placeholder": false}
+	wheel_crews[n] = crew
+	if _beefcakes_free():
+		return
+	var spec: Array = WHEEL_RUNNERS[n] as Array
+	var character: String = str(spec[0])
+	if not SpriteLibrary.has_character(character) or (SpriteLibrary.info(character).get("walk_dirs", []) as Array).is_empty():
+		crew["placeholder"] = true  # no painted runner: `docs/art_requests/batch24.csv` asks for one
+		return
+	var actor: SpriteActor = NpcSprites.make_actor(character, spec[1] as Color)
+	actor.name = "WheelRunner%d" % n
+	root.add_child(actor)
+	actor.position = prop.pos + (node.get_meta("runner_spot") as Vector3)
+	actor.rotation.y = atan2(-1.0, 0.0)
+	var natural: float = NpcSprites.rel_height(character, float(SpriteLibrary.info(character).get("rel_height", 1.0))) * WorldSprite.PLAYER_HEIGHT
+	actor.scale = Vector3.ONE * actor.natural_scale * (CapitalProps.wheel_room() * WHEEL_RUNNER_FILL / maxf(natural, 0.01))
+	crew["actor"] = actor
+	crew["running"] = true
+
+
+## The crew of wheel `n` runs (the wheel turns) or has been told it may stop (the wheel stands still, nobody in it).
+func set_wheel_running(n: int, running: bool) -> void:
+	if not wheel_crews.has(n):
+		return
+	var crew: Dictionary = wheel_crews[n] as Dictionary
+	if _beefcakes_free() or bool(crew["running"]) == running:
+		return
+	crew["running"] = running
+	var actor: SpriteActor = crew["actor"] as SpriteActor
+	if actor != null and is_instance_valid(actor):
+		actor.visible = running
+	(crew["spin"] as Node3D).set_meta("spin_speed", float(crew["speed"]) if running else 0.0)
+
+
 # ---- Animation ---------------------------------------------------------------------------------------------
 
 
@@ -1514,6 +1580,11 @@ func animate(delta: float) -> void:
 	for spin: Node3D in _spinners:
 		if is_instance_valid(spin):
 			spin.rotation.z += float(spin.get_meta("spin_speed", 0.8)) * delta
+	for crew: Dictionary in wheel_crews.values():
+		var runner: SpriteActor = crew["actor"] as SpriteActor
+		if runner != null and is_instance_valid(runner) and runner.sprite != null and bool(crew["running"]):
+			runner.sprite.footsteps = false
+			runner.sprite.run_cycles = WHEEL_RUNNER_CYCLES
 	for orbit: Node3D in _orbits:
 		if is_instance_valid(orbit):  # a sealed rift is freed with its shards
 			orbit.rotation.y += 0.6 * delta

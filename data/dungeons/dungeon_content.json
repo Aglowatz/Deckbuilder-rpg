@@ -2625,7 +2625,8 @@
 			"Three patrols: officers, inspectors, rift wretches. The Tidy-Bots and the shard swarms just clip you and buzz off, so don't count on them. I don't count on anything. That's why I'm alive."
 		],
 		"quest.cap_patrol_thinning.ready": [
-			"Three down and my chalk's still on the walls. Here's the pack, and gold we definitely didn't lift from a tax office."
+			"Three down and my chalk's still on the walls. Here's the pack, and gold we definitely didn't lift from a tax office.",
+			"One more thing, and you've earned it. There's an old service tunnel under the wall, north-east of here. Nobody's watched it in ten years, so we use it to sneak around. Now you can too. Mind my chalk."
 		],
 		"quest.cap_patrol_thinning.done": [
 			"Patrols are thinner, and I'm walking the long way round for fun now. Don't tell anyone a scout has fun."

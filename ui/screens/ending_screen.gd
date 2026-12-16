@@ -295,6 +295,9 @@ func _fx(name: String) -> void:
 			clear.tween_property(mirror, "modulate:a", 0.0, 1.4)
 			Audio.sfx(&"heal", -4.0)
 		"stamp":
+			for index: int in range(_paths.size()):  # Dec 16 (Part C4): the four Paths' icons came up in the removed reunion beat
+				var path_in: Tween = create_tween()
+				path_in.tween_property(_paths[index], "modulate:a", 1.0, 0.5 + 0.25 * float(index))
 			var mark: Label = UIKit.label("HEIR: ALIVE.\nFILE COMPLETE.", &"", 74, Color("d9402f"), HORIZONTAL_ALIGNMENT_CENTER)
 			mark.size = Vector2(900, 220)
 			mark.pivot_offset = mark.size * 0.5
@@ -379,7 +382,7 @@ func _apply_end_state(name: String) -> void:
 		"rifts":
 			for rift: TextureRect in _rifts:
 				rift.modulate.a = 0.0
-		"reunion":
+		"reunion", "stamp":
 			for path_icon: TextureRect in _paths:
 				path_icon.modulate.a = 1.0
 

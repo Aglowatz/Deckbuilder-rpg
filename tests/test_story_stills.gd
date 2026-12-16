@@ -27,7 +27,7 @@ func test_the_stills_are_placed_where_the_brief_says() -> void:
 	assert_eq(StoryStills.after_boss(RotheartDungeon.DUNGEON_ID), StoryStills.ROTHEART)
 	assert_eq(StoryStills.after_boss(PrimmsCastleDungeon.DUNGEON_ID), StoryStills.PRIMM)
 	assert_eq(StoryStills.after_boss(HouseOfGainsDungeon.DUNGEON_ID), "")
-	assert_eq(StoryStills.for_ending_fx("reunion"), StoryStills.REUNION)
+	assert_eq(StoryStills.for_ending_fx("reunion"), "", "Dec 16: no full-screen picture before File Complete")
 	# The effects the stills hang on really exist in the cutscenes and the ending.
 	var flex_fx: Array[String] = []
 	for beat: Dictionary in CutsceneDefs.beats("flex"):
@@ -40,7 +40,8 @@ func test_the_stills_are_placed_where_the_brief_says() -> void:
 	var ending_fx: Array[String] = []
 	for beat: Dictionary in EndingDefs.BEATS:
 		ending_fx.append(str(beat["fx"]))
-	assert_true(ending_fx.has("reunion"))
+	assert_false(ending_fx.has("reunion"), "Dec 16 (Part C4): removed")
+	assert_true(ending_fx.has("stamp"))
 
 
 func test_a_still_fades_in_types_its_captions_and_ends_after_the_last_click() -> void:

@@ -4,6 +4,45 @@ Leave instructions here for the overnight run (one per line). The run reads this
 
 Older open questions (Oct 17 overnight, the rebalance, the v0.4.0 playtest build) are in `docs/overnight/inbox_archive.md`.
 
+## Dec 16 - questions logged during the run (the safest choice was taken)
+
+Brief: `docs/prompts/fable_dec16_capital.md` (tag `pre-dec16`). Report: top of `docs/overnight_report.md` ("Dec 16"). Shots: `docs/overnight_shots/dec16/`. Changed lines: `docs/dialogue/dec16_lines.csv`.
+
+**Before anything else**
+
+1. **Dec 13 was complete** (its report says every part is done), so nothing was carried over. The only uncommitted item at the start was the brief itself, untracked; it is committed.
+
+**Part A (the Capital)**
+
+2. **The southern edge is flat to the horizon now** (the land used to climb from one metre south of the last walkable row; the camera's pull-in at that edge then put the lens inside the slope). The other three edges keep their hills: the bot found no clipping there.
+3. **The Old Service Tunnels need no quest any more.** Kestrel's older quest "The Older Way" (reach the Crease, come back) is still offered and still pays its 40 gold and 30 XP; it just no longer unlocks anything. Say so if it should go.
+4. **Kestrel tells of the tunnel when "Thin the Patrols" is handed in** (her three roamers), as a second line of that hand-in. A save counts as "told" if it handed in that quest, or her older quest, or has ever cleared or used the tunnels.
+5. **The "sealed" toast at the tunnel's mouth is gone** with the lock. Before Kestrel speaks, the mouth has its prompt ("Enter...") when you stand on it and nothing else: no marker, no glow, no map entry, no arrow.
+6. **The Crease exit** now comes up 3.4 m south of the tunnel's mouth, on the wall road, facing south. The old arrival point (the collapsed shaft in the south-west rift fields) is still the way DOWN into the Crease.
+7. **Wheels:** 0.6 -> 0.92 of full size (4.5 m across). The runners are the game's existing walking citizens (a citizen, a townsperson, and the smaller villager for the third wheel, whose crew the story says are children). A crew you free leaves its wheel and the wheel stops. No placeholder was needed; a proper crew runner is asked for as an optional Batch 24 row.
+8. **Rollo:** the MANDATORY CARDIO sign said "six hours a day" too and now says sixteen, to match him.
+9. **The welcome pop-up** set a flag per district that nothing else read: no quest, feat or counter relied on it. The restored districts' music and lights are separate and stay.
+
+**Part B (cards and balance)**
+
+10. **Primm's fight: nothing was applied twice.** Your "+4/+1" was +2/+1 from the two rules (Stolen Seasoning +1/+0, Compostella's Handful of Earth +1/+1) plus +2/+0 from your own equipment (Crown of Mild Hubris, Curve-Topper Boots), summed into one unnamed number in the tooltip. The tooltip now names each source.
+11. **A real per-turn buff was found and removed:** Grandmaster Flex, as a castle ally, carried a hidden script ("your other units get +1/+1 each turn") with no text anywhere. Decision 2 below asks whether to bring it back with visible text.
+12. **Archdruid Compostella's own card** buffs its controller's other units each turn by its printed text. Your deck holds three. That is kept; Primm's mirrored copy never buffs your side (tested).
+13. **The Mimic at once-a-game is easy:** 95% player wins in the sim (59% before). Decision 1 below.
+
+**Part C (story)**
+
+14. **Elowen's head shake is a narration line**, not a portrait animation: the scene plays over its painted still, which hides portraits. The line has no asterisks because the dialogue box would print them.
+15. **Primm's last line:** C2 (no hats) and C3 (keep the rest) pull against each other. It reads "Tell the Citizens... tell them I am sorry about the numbers." The feat "Sorry About the Hats" is now "Sorry About the Numbers" (same id, so nobody loses it). Decision 4.
+16. **The sign APPROVED HAT SIZES and the citizen's "little green hat" line are kept**: they are not Primm's lines.
+17. **The scene before File Complete:** I removed "The Paths Meet" AND the full-screen picture that opened it (its third caption was File Complete's last line told early). The leaders meeting again moved into File Complete as its first line; File Complete also took that scene's music and the four Path icons. Decision 3.
+18. **Naming:** the country is Pathordia everywhere. The freed city, which used to be renamed Pathordia, is plainly "the Capital". Kept and flagged: the Pathwork Throne, the Pathwork Waistcoat, the Pathwork Cloak, "Legend of Pathwork". Decision 5.
+
+**Part D (Agnes)**
+
+19. **Agnes's world sprite was already a ghost** (see-through, hovering). Her dialogue portrait was not: it is now see-through, pale blue and drifting, by a tint in code. The king and queen at the funeral speak over the painted still, so no portrait shows for them.
+20. **One line treated her as living** ("breathes on it", after the Deputy Minister falls) and Old Hob's character note had him walk her home at the funeral. Both fixed.
+
 ## Dec 13 - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec13_warden.md` (tag `pre-dec13`). Report: top of `docs/overnight_report.md` ("Dec 13"). Shots: `docs/overnight_shots/dec13/`.

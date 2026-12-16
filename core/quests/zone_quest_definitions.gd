@@ -222,6 +222,9 @@ static func defeat_three_quests() -> Array[QuestData]:
 		quest.reward_gold = int(spec["gold"])
 		quest.reward_xp = int(spec["xp"])
 		quest.reward_pack_ids = [str(spec["pack"])] as Array[String]
+		if zone_id == CapitalZone.ID:
+			# Dec 16 (Part A2): with her three patrols beaten Kestrel tells of the old service tunnel; from then on its mouth is pointed out
+			quest.reward_unlock_flags = [str(CapitalZone.FLAG_TUNNEL_TOLD)] as Array[String]
 		if zone_id == "town":
 			quest.prerequisite = QuestDefinitions.story_gate()  # after Maren's welcome: the first hour keeps its errands
 		quests.append(quest)
@@ -724,6 +727,9 @@ static func _gallery_quest() -> QuestData:
 ## (same id, same giver) with new steps: find the lit elevator in the Elevator Bank, then clear the Waiting Room. Accepting it unseals the
 ## door (`OPEN_ON_ACCEPT`). Its reward fits a three-fight side dungeon with a boss: gold, experience and a Necrocrat Path Pack.
 const OPEN_ON_ACCEPT: Dictionary = {"S-NECRO": "side_s_necro"}
+## Dec 16 (Part A2, the owner): the Old Service Tunnels can be entered from the very start. Nothing points at their mouth until
+## Kestrel has spoken of it (`CapitalInteractables.tunnel_known`); "The Older Way" still pays, it just no longer holds a key.
+const ALWAYS_OPEN: Array[String] = ["S-CAP"]
 const TAKE_A_NUMBER_GOLD: int = 260
 const TAKE_A_NUMBER_XP: int = 120
 

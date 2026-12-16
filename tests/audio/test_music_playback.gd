@@ -308,7 +308,7 @@ func test_story_scenes_map_to_their_cues() -> void:
 	assert_eq(MusicDirector.quest_conclusion("rollo"), "MUS-QUEST-ROLLO")
 	assert_eq(MusicDirector.quest_conclusion("nobody"), "")
 	assert_eq(MusicDirector.ending_beat("throne"), "MUS-THRONE")
-	assert_eq(MusicDirector.ending_beat("reunion"), "MUS-REUNION")
+	assert_eq(MusicDirector.ending_beat("stamp"), "MUS-REUNION")
 	assert_eq(MusicDirector.zone_freed_sting("necrocrat"), "STG-ZONE-NECRO")
 
 

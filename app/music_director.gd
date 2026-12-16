@@ -335,8 +335,8 @@ static func ending_beat(fx: String) -> String:
 			return "MUS-PRIMM-DEFEAT"
 		"throne":
 			return "MUS-THRONE"
-		"reunion":
-			return "MUS-REUNION"
+		"reunion", "stamp":
+			return "MUS-REUNION"  # Dec 16 (Part C4): File Complete took the removed reunion beat's cue
 	return ""
 
 

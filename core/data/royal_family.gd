@@ -72,4 +72,5 @@ static func fill(text: String) -> String:
 	return text.replace("{prince_full}", d.prince_full_name).replace("{prince}", d.prince_name) \
 		.replace("{royal_house}", d.royal_house).replace("{king}", d.king_name).replace("{queen}", d.queen_name) \
 		.replace("{rescuer_full}", d.rescuer_full_name).replace("{rescuer}", rescuer_name()).replace("{kingdom}", d.kingdom).replace("{town}", d.town) \
-		.replace("{capital}", capital_name()).replace("{showcase}", d.showcase).replace("{wanderer}", wanderer_name()).replace("{pathordia}", d.capital_liberated)
+		.replace("{capital}", capital_name()).replace("{showcase}", d.showcase).replace("{wanderer}", wanderer_name()).replace("{pathordia}", d.kingdom) \
+		.replace("{CAPITAL}", capital_name().to_upper()).replace("{KINGDOM}", d.kingdom.to_upper())

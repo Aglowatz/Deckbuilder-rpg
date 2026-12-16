@@ -331,19 +331,15 @@
 				],
 				[
 					"",
-					"You start to run. She finds you across the whole width of the square, over the guards' shoulders, and shakes her head once."
-				],
-				[
-					"NPC-ELOWEN",
-					"Don't follow me, {wanderer}! Stay out of sight and get to the top of that castle. Stop {villain}! It's the only way any of this ends."
+					"You start to run. Across the whole width of the square, over the guards' shoulders, Elowen catches your eye and gives the smallest shake of her head."
 				],
 				[
 					"",
-					"They have her through a side door before you are halfway there, and on this side the door has no handle at all. Nobody at the gate has looked your way yet."
+					"You duck behind a statue and watch them bring her through a side door. Nobody at the gate has looked your way yet. Now is your chance to sneak into the castle while the guards are distracted."
 				],
 				[
 					"NPC-PLAYER",
-					"{rescuer}. I had to learn her name from a list of charges. She said not to follow her, and to stop him. So I'll keep out of sight, and I'll go up."
+					"{rescuer}. I had to learn her name from a list of charges. She shook her head: don't follow. So I'll keep out of sight, and I'll go up, and I'll stop him."
 				]
 			]
 		},
@@ -1170,7 +1166,7 @@
 			"steps": [
 				[
 					"",
-					"Agnes floats through the wreck of the Deputy Minister's desk, picks the stamp out of the inkwell, breathes on it and brings it down once. The sound is small. Every drawer in the archive slides open an inch."
+					"Agnes floats through the wreck of the Deputy Minister's desk, picks the stamp out of the inkwell, polishes it on a sleeve that is not quite there and brings it down once. The sound is small. Every drawer in the archive slides open an inch."
 				],
 				[
 					"NPC-AGNES",

@@ -13,7 +13,8 @@ const BEATS: Array[Dictionary] = [
 	{"n": 3, "fx": "rifts"},
 	{"n": 9, "fx": "primm_sees"},
 	{"n": 4, "fx": "wrinkles"},
-	{"n": 5, "fx": "reunion"},
+	# Dec 16 (Part C4, the owner): beat 5 "The Paths Meet" and the full-screen picture that opened it are gone (they told File Complete's
+	# news before it); its one unique line (the leaders meet again) opens File Complete, which also took its music and its four icons.
 	{"n": 10, "fx": "stamp"},
 	{"n": 6, "fx": "unite"},
 	{"n": 7, "fx": "dove"},

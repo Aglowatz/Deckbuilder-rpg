@@ -86,8 +86,8 @@ at the starting area, not town (gold/cards earned so far are kept).
   talk to **Elder Maren** (a dimmed screen with a four-colour vignette, then her answer). The first announces the
   second Path; the fourth reveals who the Wanderer is, after which people address them by name. The "Fragments"
   quest tracks them. If you rush the castle first, Primm tells you instead.
-- **The finale and after**: the Pathwork Throne restores your memory and every Path; the Capital becomes
-  **Pathordia**; Primm works under guard on infrastructure. Rip Tearson then opens a rift station in the forest
+- **The finale and after**: the Pathwork Throne restores your memory and every Path; the Capital is
+  free, the heart of **Pathordia**; Primm works under guard on infrastructure. Rip Tearson then opens a rift station in the forest
   where it all began, and a hatch there leads to the postgame **Path-ology Lab** (extremely hard; placeholder
   encounters and art).
 - Names that may change (the prince, the royal house, the Rescuer, place names) live in

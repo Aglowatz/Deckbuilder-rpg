@@ -8,7 +8,7 @@ extends RefCounted
 ## Roaming enemies whose home is this close to an unsealed rift are empowered.
 const EMPOWER_RANGE: float = 9.0
 ## Empowered enemies fight with this much more HP and +1/+1 on their units.
-const EMPOWER_HP: int = 3
+const EMPOWER_HP: int = 5  # Dec 16: 5 (was 3)
 const EMPOWER_STAT: int = 1
 
 
@@ -92,7 +92,7 @@ static func empower_modifier() -> Modifier:
 
 
 static func empower_text() -> String:
-	return "This foe stood beside an open rift: its units get +%d/+%d and it has %d more HP. Seal the rift (or fight its guards away from it) and the next ones fight as normal." % [EMPOWER_STAT, EMPOWER_STAT, EMPOWER_HP]
+	return "This foe stood beside an open rift: its units get +%d/+%d and it has %d more HP." % [EMPOWER_STAT, EMPOWER_STAT, EMPOWER_HP]
 
 
 static func empower_badge() -> RuleBadges.Badge:

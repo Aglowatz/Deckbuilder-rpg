@@ -32,7 +32,9 @@ func test_the_ending_has_the_throne_primm_the_stamp_and_marens_welcome() -> void
 	var by_n: Dictionary = {}
 	for beat: Dictionary in EndingDefs.BEATS:
 		by_n[int(beat["n"])] = "\n".join(_story().get_lines(EndingDefs.beat_key(int(beat["n"]))))
-	assert_eq(EndingDefs.BEATS.size(), 10)
+	assert_eq(EndingDefs.BEATS.size(), 9, "Dec 16: the scene before File Complete is gone")
+	assert_false(by_n.has(5))
+	assert_true(str(by_n[10]).contains("Grandmaster Flex, the Grand Chef and Archdruid Compostella meet in the plaza"), "its one unique line moved into File Complete")
 	assert_true(str(by_n[8]).contains("Pathwork Throne"))
 	assert_true(str(by_n[8]).contains(RoyalFamily.data().prince_full_name), "his name and power return on the throne")
 	assert_true(str(by_n[9]).contains("how much he broke"), "Primm realizes the damage")
@@ -57,9 +59,11 @@ func test_the_capital_and_the_player_are_renamed_by_tokens() -> void:
 	Session.new_game()
 	Session.ensure_game(Affinity.Type.BEEFCAKE)
 	assert_eq(RoyalFamily.fill("{capital}"), "Primm's Perfection")
-	assert_eq(RoyalFamily.fill("{pathordia}"), "Pathordia")
+	assert_eq(RoyalFamily.fill("{pathordia}"), "Pathordia", "Dec 16: Pathordia is the country")
+	assert_eq(RoyalFamily.fill("{kingdom}"), "Pathordia")
 	Session.set_flag(&"primm_defeated")
-	assert_eq(RoyalFamily.fill("{capital}"), "Pathordia", "the Capital is Pathordia once Primm has fallen")
+	assert_eq(RoyalFamily.fill("{capital}"), "the Capital", "Primm's name for it falls with him; Pathordia is the country, not the city")
+	assert_eq(RoyalFamily.fill("WELCOME TO {CAPITAL}"), "WELCOME TO THE CAPITAL")
 	Session.new_game()
 	assert_eq(RoyalFamily.fill("{capital}"), "Primm's Perfection", "and a new game starts renamed back")
 

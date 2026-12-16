@@ -105,7 +105,11 @@ func test_the_old_service_tunnels_are_the_secret_way_into_the_capital() -> void:
 
 func test_every_side_dungeon_is_sealed_until_its_quest_is_done() -> void:
 	for dungeon_id: String in ZoneQuestDefinitions.SIDE_QUESTS.keys():
-		assert_false(Session.side_unlocked(dungeon_id), "%s starts sealed" % dungeon_id)
+		if ZoneQuestDefinitions.ALWAYS_OPEN.has(dungeon_id):
+			# Dec 16 (Part A2): the Old Service Tunnels are open from the very start (nothing points at them until Kestrel tells of them)
+			assert_true(Session.side_unlocked(dungeon_id), "%s is open from the start" % dungeon_id)
+		else:
+			assert_false(Session.side_unlocked(dungeon_id), "%s starts sealed" % dungeon_id)
 		var quest: QuestData = QuestCatalog.find(str(ZoneQuestDefinitions.SIDE_QUESTS[dungeon_id]))
 		assert_not_null(quest, "%s has its quest" % dungeon_id)
 		if quest == null:

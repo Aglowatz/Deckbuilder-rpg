@@ -9,15 +9,17 @@ Locked names, spellings and rules on one page. Created Oct 19 2026. Detail, sour
 | What | Canon | Token |
 |---|---|---|
 | Game title | The Wayward Path | - |
-| Kingdom | Pathwork (the owner, Nov 21: "Pathwork, not Patchwork"; Primm is "the protector of Pathwork") | `{kingdom}` |
-| Its throne | the Pathwork Throne | - |
+| Kingdom | Pathordia (the owner, Dec 16: Pathordia is the country; Primm is "Protector of Pathordia") | `{kingdom}`, `{KINGDOM}` |
+| The use of the Paths | Pathwork (the owner, Dec 16; never the country's name) | - |
+| The study of Pathwork | Path-ology (its people: Path-ologists; its place: the Path-ology Lab) | - |
+| Its throne | the Pathwork Throne (kept Dec 16: the seat of all four Paths' use; flagged for the owner) | - |
 | Royal house | Wayweaver | `{royal_house}` |
 | The player | the Wanderer, who is Prince Tessar Wayweaver (21) | `{wanderer}`, `{prince}`, `{prince_full}` |
 | Late king / queen | King Harmon Wayweaver / Queen Concordia Wayweaver | `{king}` / `{queen}` |
 | The rescuer | Elowen Vey: "The Rescuer" until Percival Plume names her at the castle gate, then "Elowen" (Oct 21) | `{rescuer}`, `{rescuer_full}` |
 | Villain | Primm, "His Perfection" (former Royal Minister of Improvements) | `{villain}`, `{villain_title}` |
 | Hub town | Crosspath | `{town}` |
-| Capital | Primm's Perfection; Pathordia after his fall | `{capital}`, `{pathordia}` |
+| Capital | Primm's Perfection; plainly "the Capital" after his fall (Dec 16: Pathordia is the country) | `{capital}`, `{CAPITAL}` |
 | Facade district | the Showcase Quarter | `{showcase}` |
 | Resistance / hideout | the Wrinkles / the Crease | - |
 | Starting area | the forest outside Crosspath ("The Forest Clearing") | - |
@@ -126,7 +128,7 @@ and `core/`, `world/`, `ui/`, `app/`.
 the release notes); it left the banned list.
 
 **Allowed as an ordinary word, never as the kingdom** (Dec 5 night): `Patchwork` - "the Patchwork Fields" sign in the Verdant Dump (a patchwork
-of plots) and the Patchwork Body token (N-04). The kingdom is Pathwork everywhere.
+of plots) and the Patchwork Body token (N-04). The kingdom is Pathordia everywhere (Dec 16); Pathwork is the use of the Paths.
 
 **Allowed only in one fixed phrase** (a test should check the context, not ban the word):
 - `Concordia`: only in "Queen Concordia (Wayweaver)" (and the music cue "Concordia's lullaby").

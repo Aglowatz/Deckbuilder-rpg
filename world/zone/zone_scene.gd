@@ -831,9 +831,9 @@ func _add_spot(id: String, title: String, pos: Vector3, radius: float, prompt: S
 	if not bool(data.get("hidden", false)):
 		match kind:
 			"mini_dungeon", "main_dungeon":
-				StyleBeacon.build(self, Vector3(pos.x, ground, pos.z), Color(1.0, 0.78, 0.4), 5.0, 0.12)
+				spot.beacon = StyleBeacon.build(self, Vector3(pos.x, ground, pos.z), Color(1.0, 0.78, 0.4), 5.0, 0.12)
 			"exit":
-				StyleBeacon.build(self, Vector3(pos.x, ground, pos.z), Color(0.8, 0.9, 1.0), 4.0, 0.08)
+				spot.beacon = StyleBeacon.build(self, Vector3(pos.x, ground, pos.z), Color(0.8, 0.9, 1.0), 4.0, 0.08)
 	var marker: MeshInstance3D = MeshInstance3D.new()
 	var mesh: PrismMesh = PrismMesh.new()
 	mesh.size = Vector3(0.2, 0.3, 0.2)
@@ -886,7 +886,29 @@ func _add_spot(id: String, title: String, pos: Vector3, radius: float, prompt: S
 		plate.visible = false
 		plate.modulate.a = 0.0
 	spots.append(spot)
+	_apply_quiet(spot)
 	return spot
+
+
+## Dec 16 (Part A2): a spot that works but is not pointed out yet (the Capital's Old Service Tunnels until Kestrel speaks of them): no
+## marker, no glow, no map entry, no quest arrow. A zone overrides this; `refresh_quiet_spots` re-reads it when the answer may have changed.
+func _spot_quiet(_spot: ZoneSpot) -> bool:
+	return false
+
+
+func _apply_quiet(spot: ZoneSpot) -> void:
+	spot.quiet = _spot_quiet(spot)
+	var shown: bool = not spot.quiet and not bool(spot.data.get("hidden", false))
+	if spot.marker != null and is_instance_valid(spot.marker):
+		spot.marker.visible = shown
+	if spot.beacon != null and is_instance_valid(spot.beacon):
+		spot.beacon.visible = shown
+
+
+func refresh_quiet_spots() -> void:
+	for spot: ZoneSpot in spots:
+		if spot.quiet != _spot_quiet(spot):
+			_apply_quiet(spot)
 
 
 func _build_spots() -> void:
@@ -1281,7 +1303,7 @@ func _resolve_marker_spot(spot_id: String) -> Dictionary:
 			stashes.append({"pos": chests[id] as Vector3, "top": 1.2, "title": "A hidden stash", "key": id})
 		return QuestMarkerLayer.group(stashes)
 	for spot: ZoneSpot in spots:
-		if spot.id == spot_id and _marker_spot_done(spot):
+		if spot.id == spot_id and (_marker_spot_done(spot) or spot.quiet):
 			return {}
 	var found: Dictionary = QuestMarkerLayer.resolve_in(spots, spot_id)
 	if found.is_empty() and builder != null and builder.has_anchor(spot_id):
@@ -1386,7 +1408,7 @@ func _process(delta: float) -> void:
 	if _near_timer <= 0.0 or _near_count != spots.size() or player.position.distance_to(_near_from) > 6.0:
 		_refresh_near_spots()
 	for spot: ZoneSpot in _near_spots:
-		if bool(spot.data.get("hidden", false)):
+		if bool(spot.data.get("hidden", false)) or spot.quiet:
 			continue
 		var distance: float = Vector2(player.position.x - spot.position.x, player.position.z - spot.position.z).length()
 		var base_y: float = _spot_ground(spot) + (spot.label_height if spot.label_height > 0.0 else (1.45 if spot.is_npc else 1.7))
@@ -1511,6 +1533,9 @@ func _update_camera(delta: float) -> void:
 	# the terrain from underneath. It rides CAMERA_GROUND_CLEARANCE over the ground where it stands.
 	target.y = maxf(target.y, _camera_ground(target) + CAMERA_GROUND_CLEARANCE)
 	target = _camera_soft_bounds(target)
+	# Dec 16 (Part A1): once more after the bounds - they may slide the lens to a spot the clamp above never looked at (the Capital's
+	# south edge pulled it in over the rim's rise, and the view came from under the ground)
+	target.y = maxf(target.y, _camera_ground(target) + CAMERA_GROUND_CLEARANCE)
 	_camera.position = _camera.position.lerp(target, 1.0 - exp(-CityCamera.follow_rate() * delta))
 	_camera.rotation_degrees = Vector3(-atan2(camera_offset.y, camera_offset.z) * 180.0 / PI, 0.0, 0.0)
 	if _cam_shake_time > 0.0:
@@ -2626,7 +2651,7 @@ func _tell_high_alert() -> void:
 func _collect_pois() -> Array[MapPoi]:
 	var result: Array[MapPoi] = []
 	for spot: ZoneSpot in spots:
-		if not def.poi_kinds.has(spot.id):
+		if not def.poi_kinds.has(spot.id) or spot.quiet:
 			continue
 		var poi_kind: MapPoi.Kind = def.poi_kinds[spot.id] as MapPoi.Kind
 		var marker: bool = false

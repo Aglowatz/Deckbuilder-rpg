@@ -1478,22 +1478,42 @@ static func ghost(variant: int) -> Node3D:
 ## uprights on a plaster plinth. Restored (the Beefcakes are free): red-and-gold spokes and bunting, the hub glowing. The "Spin" child turns.
 ## Overnight Nov 2-3, Part 4 (the designer's answer): the wheel and its uprights at WHEEL_SCALE of their old size, raised on a gilded plinth
 ## (a marble foot, a plaster drum with gold bands and a laurel line, a gold cap) - an exhibit of Primm's, not a machine in the street.
-const WHEEL_SCALE: float = 0.6
+## Dec 16 (Part A5, the owner: "make the wheels bigger"): 0.6 -> 0.92 (4.5 m across), each with one of its crew running inside it
+## (`CapitalBuilder._add_wheel_runner`); the spokes and hub moved to the back face to leave the drum free.
+const WHEEL_SCALE: float = 0.92
 const WHEEL_PLINTH: float = 1.25
+## The wheel's inner and outer radius and half its width, before WHEEL_SCALE.
+const WHEEL_INNER: float = 2.2
+const WHEEL_OUTER: float = 2.45
+const WHEEL_HALF_WIDTH: float = 0.35
+const WHEEL_SPOKES_Z: float = -0.3
+## The plinth's footprint (metres): the walk blocker is `CapitalLayout.WHEEL_RADIUS`.
+const WHEEL_PLINTH_SIZE: Vector2 = Vector2(5.5, 1.9)
+
+
+## Dec 16: the room inside the wheel (its inner diameter, metres) and where a runner's feet stand in the prop's own space.
+static func wheel_room() -> float:
+	return 2.0 * WHEEL_INNER * WHEEL_SCALE
+
+
+static func wheel_runner_spot() -> Vector3:
+	return Vector3(0.0, WHEEL_PLINTH + (2.7 - WHEEL_INNER) * WHEEL_SCALE, 0.06)
 
 
 static func kit_energy_wheel(freed: bool) -> Node3D:
 	var root: Node3D = Node3D.new()
 	var plinth: KitMesh = KitMesh.new()
 	CapitalKit.materials(plinth)
-	plinth.box("marble_shade", Vector3(0, 0.1, 0), Vector3(3.9, 0.2, 1.7), Basis.IDENTITY, 0.03, 0.85)
-	plinth.box("plaster", Vector3(0, 0.62, 0), Vector3(3.5, 0.84, 1.35), Basis.IDENTITY, 0.06, 0.9)
+	var wide: float = WHEEL_PLINTH_SIZE.x
+	var deep: float = WHEEL_PLINTH_SIZE.y
+	plinth.box("marble_shade", Vector3(0, 0.1, 0), Vector3(wide, 0.2, deep), Basis.IDENTITY, 0.03, 0.85)
+	plinth.box("plaster", Vector3(0, 0.62, 0), Vector3(wide - 0.4, 0.84, deep - 0.35), Basis.IDENTITY, 0.06, 0.9)
 	for y: float in [0.28, 0.98]:
-		plinth.box("gold", Vector3(0, y, 0), Vector3(3.58, 0.1, 1.43))
-	plinth.box("trim", Vector3(0, 0.63, 0.69), Vector3(3.0, 0.08, 0.04))
+		plinth.box("gold", Vector3(0, y, 0), Vector3(wide - 0.32, 0.1, deep - 0.27))
+	plinth.box("trim", Vector3(0, 0.63, (deep - 0.35) * 0.5 + 0.015), Vector3(wide - 0.9, 0.08, 0.04))
 	for side: float in [-1.0, 1.0]:
-		CapitalKit.sun_emblem(plinth, Vector3(side * 1.25, 0.63, 0.69), 0.18, Vector3(0, 0, 1))
-	plinth.box("gold", Vector3(0, WHEEL_PLINTH - 0.1, 0), Vector3(3.7, 0.16, 1.55))
+		CapitalKit.sun_emblem(plinth, Vector3(side * (wide * 0.5 - 0.7), 0.63, (deep - 0.35) * 0.5 + 0.015), 0.18, Vector3(0, 0, 1))
+	plinth.box("gold", Vector3(0, WHEEL_PLINTH - 0.1, 0), Vector3(wide - 0.2, 0.16, deep - 0.15))
 	CapitalLandmarks.finish(root, plinth, [], WHEEL_PLINTH + 5.2 * WHEEL_SCALE)
 	var mesh: KitMesh = KitMesh.new()
 	CapitalKit.materials(mesh)
@@ -1526,14 +1546,15 @@ static func kit_energy_wheel(freed: bool) -> Node3D:
 	for index: int in range(8):
 		var angle: float = TAU * float(index) / 8.0
 		var slot: String = ("red_gold" if index % 2 == 0 else "gold") if freed else "plaster"
-		wheel.box(slot, Vector3(cos(angle), sin(angle), 0) * 1.15, Vector3(2.2, 0.14, 0.14), Basis(Vector3(0, 0, 1), angle), 0.02)
-	wheel.blob("gold", Vector3.ZERO, Vector3(0.38, 0.38, 0.38), 5, 10)
+		wheel.box(slot, Vector3(cos(angle), sin(angle), 0) * 1.15 + Vector3(0, 0, WHEEL_SPOKES_Z), Vector3(2.2, 0.14, 0.14), Basis(Vector3(0, 0, 1), angle), 0.02)
+	wheel.blob("gold", Vector3(0, 0, WHEEL_SPOKES_Z), Vector3(0.38, 0.38, 0.2), 5, 10)
 	if freed:
 		wheel.set_material("hub_glow", EnvKit.glow(Color("ffcf70"), 1.6))
-		wheel.blob("hub_glow", Vector3(0, 0, 0.32), Vector3(0.18, 0.18, 0.1), 3, 8)
+		wheel.blob("hub_glow", Vector3(0, 0, WHEEL_SPOKES_Z + 0.2), Vector3(0.18, 0.18, 0.1), 3, 8)
 	var wheel_node: MeshInstance3D = wheel.instance("Wheel")
 	wheel_node.set_meta(PaintedClasses.META_NO_PAINT, true)
 	spin.add_child(wheel_node)
+	root.set_meta("runner_spot", wheel_runner_spot())
 	return root
 
 

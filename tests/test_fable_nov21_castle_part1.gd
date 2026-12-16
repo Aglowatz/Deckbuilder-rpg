@@ -169,9 +169,10 @@ func test_an_unfinished_new_deck_is_not_put_in_use() -> void:
 # ---- 1.8 Pathwork ----------------------------------------------------------------------------------------------------------------
 
 
-func test_the_kingdom_is_pathwork() -> void:
-	assert_eq(RoyalFamilyData.new().kingdom, "Pathwork")
-	assert_eq((load("res://data/story/royal_family.tres") as RoyalFamilyData).kingdom, "Pathwork")
+func test_the_kingdom_is_pathordia_and_never_patchwork() -> void:
+	# Dec 16 (Part C5): the country is Pathordia; Pathwork is the use of the Paths (it was the kingdom's name from Nov 21)
+	assert_eq(RoyalFamilyData.new().kingdom, "Pathordia")
+	assert_eq((load("res://data/story/royal_family.tres") as RoyalFamilyData).kingdom, "Pathordia")
 	for path: String in ["res://data/loading/loading_tips.txt", "res://data/npcs/npcs.json", "res://data/progression/level_track.json", "res://data/credits/credits.txt"]:
 		assert_false(FileAccess.get_file_as_string(path).contains("Patchwork"), path)
 	# left on purpose: the Patchwork Body token (a stitched body) and the Dump's Patchwork Fields (a field of patches)

@@ -66,7 +66,9 @@ func test_the_road_from_crosspath_is_the_only_way_into_the_outside() -> void:
 	assert_lt(absf(exit.x - 60.0), 0.5, "the way home is on the road")
 	assert_gt(exit.z, float(CapitalLayout.OUT_Z1) - 3.0, "at its end")
 	for side: int in [52, 68]:
-		assert_gt(rim.height_at(side, CapitalLayout.OUT_Z1 + 8), 1.0, "impassable land beside the road beyond the edge (x %d)" % side)
+		# Dec 16 (Part A1): flat land now (no rise under the camera); it is void all the same, behind the edge's row of boulders
+		assert_lt(rim.height_at(side, CapitalLayout.OUT_Z1 + 8), 0.01, "flat land beside the road beyond the edge (x %d)" % side)
+		assert_ne(layout.cell_at(side, CapitalLayout.OUT_Z1 + 8), CapitalLayout.Cell.GROUND, "and never walkable")
 
 
 ## A non-walkable cell next to walkable ground: what stops the hero there must be something you can see.

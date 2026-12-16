@@ -270,6 +270,15 @@ func _hub_spawn() -> Vector3:
 # ---- Prompts and the map -----------------------------------------------------------------------------------
 
 
+## Dec 16 (Part A2): the Old Service Tunnels' mouth is pointed out only once Kestrel has spoken of it (it can be entered either way).
+func _spot_quiet(spot: ZoneSpot) -> bool:
+	return spot.id == CapitalZone.TUNNEL_SPOT and not tunnel_known()
+
+
+static func tunnel_known() -> bool:
+	return CapitalInteractables.tunnel_known(Session.flags, Session.quest_log.completed if Session.quest_log != null else [])
+
+
 ## Fable pass Nov 10 (Part 1.1): a recipe card, compost heap, stamp or seed already taken, and a wheel crew already freed, have no marker.
 func _marker_spot_done(spot: ZoneSpot) -> bool:
 	match str(spot.data.get("act", "")):
@@ -331,96 +340,10 @@ func _destination_name(dest: String) -> String:
 # ---- Per-frame -------------------------------------------------------------------------------------------------------
 
 
-# ---- The first return to a freed district (the art pass, Part E) -------------------------------------------------------------------------------
-
-## Each Path's sting and its colours for the welcome.
-const WELCOME: Dictionary = {
-	"beefcake": {"sting": &"STG-ZONE-BEEF", "colors": [Color("e0503a"), Color("f2c14a")]},
-	"gourmand": {"sting": &"STG-ZONE-GOUR", "colors": [Color("c47a3a"), Color("f2e2c0")]},
-	"necrocrat": {"sting": &"STG-ZONE-NECRO", "colors": [Color("8af0b0"), Color("c8f0ff")]},
-	"refusemancer": {"sting": &"STG-ZONE-REF", "colors": [Color("8ac04a"), Color("f0d050")]},
-}
-
-
-## The flag that marks a district's welcome as seen (cosmetic: nothing else reads it, CAP-34).
-static func welcome_flag(district: String) -> StringName:
-	return StringName("cap_welcome_%s" % district)
-
-
-## The first time the hero walks into a district whose Path has been freed (before Primm falls): the district's lights flicker on, the Path's
-## sting rings over the district's restored music (which the area music already switches to), a burst of the Path's colours, and four citizens
-## in the Path's colours gather round the hero and cheer for a few seconds, then go home. No words, no new story; marked once per save.
-func _welcome_district(area_id: String) -> void:
-	var path: String = str(MusicDirector.CAPITAL_DISTRICTS.get(area_id, ""))
-	if path == "" or not ZoneCompletion.is_completed(Session.flags, path) or Session.flag(CapitalZone.FLAG_FREED):
-		return
-	if Session.flag(welcome_flag(area_id)):
-		return
-	Session.set_flag(welcome_flag(area_id))
-	var look: Dictionary = WELCOME[path] as Dictionary
-	Audio.sting(look["sting"] as StringName)
-	for light: Variant in capital.district_lights.get(area_id, []) as Array:
-		var lamp: OmniLight3D = light as OmniLight3D
-		if lamp == null or not is_instance_valid(lamp):
-			continue
-		var full: float = lamp.light_energy
-		lamp.light_energy = 0.0
-		var tween: Tween = lamp.create_tween()
-		for step: Vector2 in [Vector2(0.6, 0.12), Vector2(0.05, 0.1), Vector2(0.9, 0.14), Vector2(0.2, 0.08), Vector2(1.0, 0.5)]:
-			tween.tween_property(lamp, "light_energy", full * step.x, step.y)
-	_welcome_burst(look["colors"] as Array)
-	_welcome_crowd(look["colors"] as Array)
-
-
-func _welcome_burst(colors: Array) -> void:
-	for index: int in range(colors.size()):
-		var burst: CPUParticles3D = CPUParticles3D.new()
-		burst.one_shot = true
-		burst.amount = 40
-		burst.lifetime = 2.2
-		burst.explosiveness = 0.85
-		burst.direction = Vector3.UP
-		burst.spread = 50.0
-		burst.initial_velocity_min = 3.0
-		burst.initial_velocity_max = 5.5
-		burst.gravity = Vector3(0, -3.5, 0)
-		var piece: QuadMesh = QuadMesh.new()
-		piece.size = Vector2(0.14, 0.09)
-		burst.mesh = piece
-		var material: StandardMaterial3D = StandardMaterial3D.new()
-		material.albedo_color = colors[index] as Color
-		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		material.cull_mode = BaseMaterial3D.CULL_DISABLED
-		material.set_meta(StyleToon.META_NO_TOON, true)
-		burst.material_override = material
-		burst.position = player.position + Vector3(0, 1.4, 0)
-		add_child(burst)
-		burst.emitting = true
-		get_tree().create_timer(3.0).timeout.connect(burst.queue_free)
-
-
-func _welcome_crowd(colors: Array) -> void:
-	var placed: int = 0
-	# on the far side of the hero from the camera (north), never between them
-	for offset: float in [-0.55, 0.55, -1.2, 1.2, 0.0, -1.7, 1.7]:
-		if placed >= 4:
-			break
-		var angle: float = PI + offset
-		var spot: Vector3 = player.position + Vector3(sin(angle), 0, cos(angle)) * 3.2
-		if not builder.is_walkable(spot, 0.4):
-			continue
-		var tint: Color = (colors[placed % colors.size()] as Color).lerp(Color.WHITE, 0.35)
-		var citizen: SpriteActor = NpcSprites.make_actor("CITIZEN", tint)
-		ModelKit.place(self, citizen, spot, rad_to_deg(atan2(player.position.x - spot.x, player.position.z - spot.z)), TownPlayer.MODEL_SCALE)
-		var hop: Tween = citizen.create_tween()
-		hop.tween_interval(0.15 * float(placed))
-		for jump: int in range(4):
-			hop.tween_property(citizen, "position:y", 0.45, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-			hop.tween_property(citizen, "position:y", 0.0, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-		hop.tween_interval(2.4)
-		hop.tween_property(citizen, "scale", Vector3.ONE * 0.01, 0.4)
-		hop.tween_callback(citizen.queue_free)
-		placed += 1
+# Dec 16 (Part A7, the owner: "walking through some spots makes several citizen models pop up around you with fanfare. Remove that"):
+# the first return to a freed district (the art pass, Part E: a Path sting, a burst of confetti, the lights flickering, four citizens
+# hopping round the hero) is gone, with its triggers. It was cosmetic: the only thing it kept was the flag `cap_welcome_<district>`,
+# which nothing read. The district's restored music and lights still come with the Path's freedom, as before.
 
 
 ## The Capital's music follows the area the hero stands in (`CapitalLayout` areas) and the world state: outside the walls, the facade, each district
@@ -435,8 +358,23 @@ func _play_area_music(fade: float) -> void:
 	_music_area = area_id
 	Audio.play_music(StringName(MusicDirector.capital_area(area_id, Session.flags, _inside)), fade)
 	Audio.set_ambience(ZoneSoundscape.capital_profile(area_id, _inside, Session.flags), maxf(fade, 1.0))
-	# every way into a district changes the area music (walking, the gate crossing, the wall passage straight into the Reek, a teleport)
-	_welcome_district.call_deferred(area_id)
+
+
+var _quiet_timer: float = 0.0
+## Dec 16 (Part A5): within WHEEL_NEAR metres of an energy wheel the see-through window in the city wall is WHEEL_WINDOW times as
+## wide, so the whole wheel and its runner show (the wheels stand behind the wall as the camera sees them).
+const WHEEL_NEAR: float = 8.5
+const WHEEL_WINDOW: float = 2.8
+
+
+func _near_a_wheel() -> bool:
+	if player == null or builder == null:
+		return false
+	for n: int in [1, 2, 3]:
+		var wheel: Vector3 = builder.anchor("wheel_%d" % n) - Vector3(0.0, 0.0, CapitalLayout.WHEEL_BACK)
+		if Vector2(player.position.x - wheel.x, player.position.z - wheel.z).length() < WHEEL_NEAR:
+			return true
+	return false
 
 
 func _update_area_music(delta: float) -> void:
@@ -464,6 +402,13 @@ func _zone_process(delta: float) -> void:
 	if capital.crease != null:
 		capital.crease.set_shown(player.position.z >= capital_crease_z())  # A8: the cavern's shell only while the hero is in the Crease
 	_update_area_music(delta)
+	_quiet_timer -= delta
+	if _quiet_timer <= 0.0:
+		_quiet_timer = 0.5
+		refresh_quiet_spots()  # Dec 16: the tunnel's mouth lights up the moment Kestrel has told of it
+		for n: int in [1, 2, 3]:  # Dec 16 (Part A5): a crew told it may stop leaves its wheel, and the wheel stands still
+			builder.set_wheel_running(n, not Session.found_secret(CapitalZone.secret_id("wheel", str(n))))
+		OcclusionFader.window_scale_target = WHEEL_WINDOW if _near_a_wheel() else 1.0
 	if not player.airborne and not _fainting and not _traveling and style_rig != null:
 		var inside_now: bool = _is_inside(player.position)
 		if inside_now != _inside:
@@ -539,6 +484,15 @@ static func capital_crease_z() -> float:
 # ---- Teleporting (ladders, shafts, the tunnel) -----------------------------------------------------------------------------
 
 
+## Dec 16 (Part A3): where "Crawl out through the tunnel to the Outskirts" puts the hero: TUNNEL_EXIT_BACK metres south of the Old
+## Service Tunnels' mouth, on the wall road (open ground, clear of the mouth's own prompt), to face south, away from it.
+const TUNNEL_EXIT_BACK: float = 3.4
+
+
+static func tunnel_exit_spot(mouth: Vector3) -> Vector3:
+	return mouth + Vector3(0.0, 0.0, TUNNEL_EXIT_BACK)
+
+
 func _travel_to(target: Vector3, message_key: String = "") -> void:
 	if _traveling:
 		return
@@ -582,7 +536,10 @@ func _interact_zone(spot: ZoneSpot) -> void:
 		"ladder":
 			_travel_to(builder.anchor("manhole") + Vector3(0, 0, 1.4), "fx.ladder")
 		"tunnel_out":
-			_travel_to(builder.anchor("tunnel_in") + Vector3(0, 0, 2.2), "fx.tunnel_out")
+			# Dec 16 (Part A3): out beside the Old Service Tunnels' mouth, on the open road south of it, facing away from it (it came up
+			# at the collapsed shaft in the rift fields, the far south-west corner)
+			await _travel_to(tunnel_exit_spot(builder.anchor(CapitalZone.TUNNEL_SPOT)), "fx.tunnel_out")
+			player.face(player.position + Vector3(0, 0, 4.0))
 		"shaft":
 			_use_shaft(spot)
 		"spotless":

@@ -31,6 +31,23 @@ var _image_size: Vector2 = Vector2.ZERO
 var shown: bool = false
 ## Overnight Oct 30-31, Part 6: true while this portrait is the listener (dimmed, no bob).
 var listening: bool = false
+## Dec 16 (Part D1): a ghost's portrait (Agnes Overdue): see-through, pale blue, drifting slowly up and down, with a faint shadow. The
+## same idea as the ghosts' world sprites (`NpcSprites.GHOSTS`: 72 % alpha and a slow bob) until her ghost portrait is redrawn (Batch 24).
+const GHOST_IDS: Array[String] = ["NPC-AGNES"]
+const GHOST_ALPHA: float = 0.74
+const GHOST_TINT: Color = Color(0.8, 0.93, 1.0)
+const GHOST_DRIFT: float = 6.0
+var ghost: bool = false
+
+
+static func is_ghost(portrait_id: String) -> bool:
+	return GHOST_IDS.has(portrait_id)
+
+
+func set_ghost(on: bool) -> void:
+	ghost = on
+	if _material != null:
+		_material.set_shader_parameter("strength", 0.16 if on else 0.45)
 
 
 func _ready() -> void:
@@ -154,6 +171,8 @@ func _process(delta: float) -> void:
 
 
 func _apply_look(bob: float) -> void:
+	if ghost:
+		bob += sin(_time * 1.7) * GHOST_DRIFT
 	_image.position.y = _image_top + bob
 	_shadow.position.y = _image_top - SHADOW_PAD + bob
-	_image.self_modulate = Color(_brightness, _brightness, _brightness, 1.0)
+	_image.self_modulate = Color(_brightness * GHOST_TINT.r, _brightness * GHOST_TINT.g, _brightness * GHOST_TINT.b, GHOST_ALPHA) if ghost else Color(_brightness, _brightness, _brightness, 1.0)

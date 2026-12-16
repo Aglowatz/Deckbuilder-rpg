@@ -844,6 +844,12 @@ func _grave_row() -> void:
 # ---- The Transit Yards (Beefcakes: the energy wheels and the dead lines) -----------------------------------------------
 
 
+## Dec 16 (Part A5): an energy wheel stands this far north of its crew's talk spot, and blocks this far round its middle (the spot,
+## the yard's road and Rollo stay clear: `tests/world/test_dec16_capital.gd`).
+const WHEEL_BACK: float = 3.3
+const WHEEL_RADIUS: float = 2.3
+
+
 func _transit_yards() -> void:
 	# The tram shed (a long open shed over the dead tram) in the north-east block, the three energy wheels in a row along the wall, two pylons at
 	# its ends, the big rift in the north-west block.
@@ -851,7 +857,7 @@ func _transit_yards() -> void:
 	_building("shed", TRAM_SHED_TWIN.position.x, TRAM_SHED_TWIN.position.y, TRAM_SHED_TWIN.size.x, TRAM_SHED_TWIN.size.y, 6.5, 0.0, "beefcake", 1)
 	for wheel: String in ["wheel_1", "wheel_2", "wheel_3"]:
 		var pos: Vector3 = anchors[wheel] as Vector3
-		_prop("energy_wheel", pos.x, pos.z - 3.0, 0.0, 1.0, 2.0, 0, "beefcake")  # Nov 3: 60 % wheels on a 3.9 x 1.7 m plinth (was 2.6)
+		_prop("energy_wheel", pos.x, pos.z - WHEEL_BACK, 0.0, 1.0, WHEEL_RADIUS, 0, "beefcake")  # Dec 16: bigger wheels (a 5.5 x 1.9 m plinth), a runner in each
 	var rollo_pos: Vector3 = anchors["rollo"] as Vector3
 	_prop("crate_stack", rollo_pos.x + 3.5, rollo_pos.z + 1.5, 0.0, 1.0, 1.0)
 	_prop_at("power_cable", "cable", 0.0, 0.0, "beefcake")

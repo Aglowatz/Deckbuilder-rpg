@@ -60,7 +60,7 @@ static func build(parent: Node3D, layout: CapitalLayout) -> CapitalRim:
 	var ctx: HashingContext = HashingContext.new()
 	ctx.start(HashingContext.HASH_MD5)
 	ctx.update(sources)
-	var key: String = "capital_rim_v2_%s" % ctx.finish().hex_encode().substr(0, 12)  # v2 (Nov 12c): the ground under the walls
+	var key: String = "capital_rim_v3_%s" % ctx.finish().hex_encode().substr(0, 12)  # v2 (Nov 12c): the ground under the walls; v3 (Dec 16): flat south of the edge
 	var data: Variant = BuildCache.fetch(key, func() -> Variant:
 		rim._distance_field(layout)
 		rim._ground(ground)
@@ -222,6 +222,15 @@ static func _hash(x: float, z: float) -> float:
 	return fposmod(sin(x * 127.1 + z * 311.7) * 43758.5453, 1.0)
 
 
+## Dec 16: the first row of vertices south of the walkable outside. From here south the rim is flat (`height_at`).
+static func south_edge() -> int:
+	return CapitalLayout.OUT_Z1 + 1
+
+
+## Metres of height the side ridges may keep per row north of `south_edge()` (so they slope down to the flat south, no step).
+const SOUTH_FALL: float = 0.8
+
+
 ## The rim's height at a vertex `distance` metres from the walkable ground: flush at the edge, a ridge 4-5 m up a few metres out (rolling with
 ## the noise), falling back to the far plain (-0.45, the plane beyond the map) at the ring's reach.
 static func height_for(distance: float, x: float, z: float) -> float:
@@ -240,6 +249,10 @@ func height_at(vx: int, vz: int) -> float:
 		return heights[key] as float
 	var distance: float = _vertex_distance(vx, vz)
 	var h: float = -0.45 if distance == INF else minf(height_for(distance, float(vx), float(vz)), _vertex_cap(vx, vz))
+	# Dec 16 (Part A1, the owner: near Kestrel the camera turned and showed the view from underground): the land south of the map's
+	# southern edge is flat. It climbed 0.4 m a metre to a 4 m lip at the rim's end, straight under the lens that trails south of a
+	# hero on the last row. West and east of the outside, the side ridges come down to that flat over their last few rows.
+	h = minf(h, SOUTH_FALL * maxf(0.0, float(south_edge() - vz)))
 	heights[key] = h
 	return h
 

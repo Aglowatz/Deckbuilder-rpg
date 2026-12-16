@@ -54,5 +54,5 @@ func test_no_old_name_in_quest_text() -> void:
 func test_the_canon_file_names_the_kingdom_as_the_game_does() -> void:
 	var canon: String = FileAccess.get_file_as_string("res://docs/design/canon.md")
 	var kingdom: String = str((load("res://data/story/royal_family.tres") as Resource).get("kingdom"))
-	assert_eq(kingdom, "Pathwork")
-	assert_string_contains(canon, "| Kingdom | Pathwork ", "the quick reference names the kingdom the game uses")
+	assert_eq(kingdom, "Pathordia")
+	assert_string_contains(canon, "| Kingdom | Pathordia ", "the quick reference names the kingdom the game uses")

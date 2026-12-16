@@ -26,6 +26,19 @@ static func insight_count(flags: Dictionary) -> int:
 	return count
 
 
+# ---- The Old Service Tunnels' mouth (Dec 16, Part A2) --------------------------------------------------------
+
+## True once the tunnel's mouth is pointed out (its marker, its glow, the map, the quest arrow). It can be entered either way.
+## Kestrel tells the player of it when her three patrols are beaten ("Thin the Patrols" handed in sets `FLAG_TUNNEL_TOLD`); a save
+## already past that point, or one that knows the tunnel another way (her older quest "The Older Way" handed in, the tunnels
+## cleared, the way in found), has the highlight too.
+static func tunnel_known(flags: Dictionary, completed_quests: Array) -> bool:
+	for flag_name: Variant in [CapitalZone.FLAG_TUNNEL_TOLD, CapitalZone.FLAG_TUNNEL_FOUND, DungeonCatalog.side_unlock_flag("S-CAP"), SignatureCards.cleared_flag("S-CAP"), &"cap_mini_cleared"]:
+		if bool(flags.get(str(flag_name), false)):
+			return true
+	return completed_quests.has(CapitalZone.QUEST_PATROLS) or completed_quests.has(ZoneQuestDefinitions.SIDE_CAP)
+
+
 # ---- Propaganda --------------------------------------------------------------------------------------------
 
 

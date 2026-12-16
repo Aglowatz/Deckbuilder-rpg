@@ -8,11 +8,11 @@ script = ExtResource("1_f33rn")
 target = 1
 op = 12
 amount = 4
-amount2 = 3
+amount2 = 2
 
 [resource]
 script = ExtResource("2_lr2qo")
 id = "bag_of_rubbish"
 display_name = "Bag of Rubbish"
-description = "You create 3 Garbage."
+description = "You create 2 Garbage."
 effect = SubResource("Resource_ltw8e")
