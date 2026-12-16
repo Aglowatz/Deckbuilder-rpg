@@ -1,3 +1,181 @@
+# Dec 16 - the Capital's edge, tunnel and wheels; Primm's buffs; Elowen's head shake; Pathordia; Agnes the ghost
+
+Brief: `docs/prompts/fable_dec16_capital.md` (tag `pre-dec16`). Shots: `docs/overnight_shots/dec16/`. Questions logged: `docs/overnight_inbox.md`, "Dec 16" (20 items; the decisions are at the end of this section). Changed lines: `docs/dialogue/dec16_lines.csv`. **Nothing was uploaded anywhere.**
+
+Your save folder was hashed before and after every check: `52cd70386a63` all day, unchanged. Your Godot was not open at any check or export, so nothing was skipped.
+
+**In one paragraph.** Every part of the brief is done. The Capital's south edge is flat and the camera stays above ground on all four edges; the Old Service Tunnel is open from the start and lights up once Kestrel tells you about it; the Crease exit comes up beside the tunnel; the wheels are half again as big with people running in them. In Primm's fight nothing was being applied twice, but one hidden per-turn buff was real and is removed, and the tooltip now names every source. Elowen only shakes her head. The country is Pathordia everywhere. Agnes is a ghost in her portrait too. Both 1.0.0 builds are exported and checked.
+
+| Part | Done | Where to look |
+|---|---|---|
+| A1 South edge, camera never under ground | yes | `w_05b_south_edge_by_kestrel_angle_0.png`, `..._angle_3.png` |
+| A2 Tunnel open from the start, highlight after Kestrel | yes | `w_06b_old_service_tunnels_highlighted.png` |
+| A3 Crease exit beside the tunnel | yes | walk smoke check |
+| A4 Plain compost heaps | yes | lines below |
+| A5 Bigger wheels with runners | yes, no placeholder needed | `w_20a_the_wheels_with_runners.png` |
+| A6 Rollo: 16 hours a day for 10 years | yes (the sign too) | lines below |
+| A7 "Perfectly ordinary citizens" pop-up | removed | |
+| B1 Bag of Rubbish: 2 Garbage | yes | |
+| B2 Rift-Empowered: 5 HP, new text | yes | |
+| B3 Pantry Mimic once a game | yes, with sim | "Sims" |
+| B4 Primm's buffs | investigated, one fix, tooltip, sim | "Primm's fight"; `b_primm_*.jpg` |
+| C1 Elowen's silent head shake | yes | `c_elowen_shakes_her_head.jpg`, `c_elowen_taken_inside.jpg`, `c_tessar_closing_thought.jpg` |
+| C2 No hats in Primm's lines | yes | lines below |
+| C3 "Tell the Citizens..." | yes | |
+| C4 Scene before File Complete | removed (my reading; decision 3) | |
+| C5 Naming, with an audit test | yes; four names kept and flagged (decision 5) | |
+| C6 "Talk to Old Hob at the end of Grave Row" | yes | |
+| D1 Agnes always a ghost | yes | `d_agnes_overdue_ghost_portrait.jpg` (Hob beside it for comparison) |
+| D2/D3 Batch 24 art rows | yes, 6 rows | `docs/art_requests/batch24.csv` |
+| E Checks, both builds, report | yes | "Checks and builds" |
+
+### Part A: the Capital
+
+**A1, the south edge.** The land used to start climbing one metre south of the last walkable row, and the camera's pull-in at that edge put the lens inside the slope. South of the edge the ground is now flat to the horizon. The camera is also lifted above the ground after its edge clamp, in every zone. A new bot check stands the hero along all four edges, outside the wall and in the city, at two camera angles, and measures the gap between lens and ground: 54 stands outside (lowest 2.95 m, at the south edge) and 60 in the city (lowest 5.42 m). The other three edges keep their hills; nothing clipped there. One caution: I did not run the new check against the old code, so it is not proven that it would have caught the original bug; the shots are the evidence for the fix.
+
+**A2, the tunnel.** The Old Service Tunnel needs no quest. Until Kestrel speaks it has only its "Enter" prompt when you stand on it: no marker, no glow, no map entry, no arrow. She tells you when you hand in "Thin the Patrols" (her three roamers), as a second line. From then on it has its beacon, marker and map entry. A save counts as told if it handed in that quest or her older one, or ever cleared or used the tunnels.
+
+**A3, the Crease exit.** "Crawl out" now puts you 3.4 m south of the tunnel's mouth on open ground, facing away from it.
+
+**A5, the wheels.** 0.6 to 0.92 of full size (about 4.5 m across), on wider plinths. Three of the game's existing walking citizens run inside them, animated; the third wheel has the smaller villager because the story says that crew are children. A crew you free leaves its wheel and the wheel stops. Talk spots and paths are clear (the sign, overlap and NPC probes pass). The wheels stand just inside the city wall, which hid them from the camera, so the see-through window around the hero widens near a wheel; that is what the shot shows.
+
+**A7.** The pop-up set a flag per district that nothing else read. Districts' restored music and lights are separate and stay.
+
+### Part B: cards and balance
+
+**Primm's fight: what buffed your units.** Nothing was applied twice. Your "+4/+1" was:
+
+| Source | Bonus | Kind |
+|---|---|---|
+| Stolen Seasoning (boon) | +1/+0 | rule of the fight |
+| Compostella's Handful of Earth (ally) | +1/+1 | rule of the fight |
+| Crown of Mild Hubris | +1/+0 | your equipment |
+| Curve-Topper Boots | +1/+0 | your equipment |
+
+The tooltip added all four into one unnamed number. It also did not say that Primm's first phase, Standardization, makes every unit a 3/3 whatever is printed on it, so a unit could read 7/4 with no visible reason.
+
+**What changed.**
+- The tooltip lists rules and equipment apart, each source by name, and says first that the unit counts as 3/3 in this fight. Shot `b_primm_buff_breakdown_on_hover.jpg`.
+- One real hidden buff is gone: Grandmaster Flex, as a castle ally, gave your other units +1/+1 every turn by a script with no text anywhere. He now only stands and fights (decision 2).
+- Kept: Archdruid Compostella's own card buffs its controller's other units each turn by its printed text. Primm's mirrored copy never buffs your side (tested).
+
+### Sims
+
+| Fight | Before | After | Games |
+|---|---:|---:|---|
+| Pantry Mimic (level 21) | 59% | **95%** | 80 each |
+| Primm, three phases, all four allies and Stolen Seasoning (level 22) | 59% | **53%** | 32 each |
+
+The Mimic is now easy (decision 1). Primm by Path after the change: Beefcake 1 of 8, Gourmand 3 of 8, Refusemancer 5 of 8, Necrocrat 8 of 8. Eight games a Path is a small sample; read the Path split as a hint only. Rows: `docs/design/sim/dec16/`.
+
+### Part C: story
+
+**C1.** Elowen's shouted line is gone. The narration reads: "You start to run. Across the whole width of the square, over the guards' shoulders, Elowen catches your eye and gives the smallest shake of her head." Then your line: "You duck behind a statue and watch them bring her through a side door. Nobody at the gate has looked your way yet. Now is your chance to sneak into the castle while the guards are distracted." Tessar's thought follows the change: "She shook her head: don't follow. So I'll keep out of sight, and I'll go up, and I'll stop him." The head shake is a line, not an animation: the scene plays over its painted still, which hides portraits. In that still her mouth is painted open.
+
+**C4.** I removed "The Paths Meet" and the full-screen picture that opened it. The leaders meeting again is now the first line of File Complete, which also took that scene's music and the four Path icons. The ending has nine beats.
+
+**C5, naming.** Country: Pathordia. The use of the Paths: Pathwork. The study: Path-ology. A test now scans the game's data and code, the canon, the README and the store page drafts for the old uses. The freed city, which used to be renamed Pathordia, is "the Capital".
+
+### Every changed line
+
+Full old and new text for each: `docs/dialogue/dec16_lines.csv` (48 rows).
+
+| Where | Now reads |
+|---|---|
+| Kestrel, handing in "Thin the Patrols" (new second line) | "One more thing, and you've earned it. There's an old service tunnel under the wall, north-east of here. Nobody's watched it in ten years, so we use it to sneak around. Now you can too. Mind my chalk." |
+| Compost pick-up, Old Fern's offer and return (4 lines) | the heaps are good compost, hidden where she had to leave them; no line calls them alive |
+| Rollo Spokes; the MANDATORY CARDIO sign | "sixteen hours a day for ten years"; "sixteen hours a day" |
+| Capture scene (4 lines) | as under C1 |
+| Primm before the fight | "roofs, and rations, and rules"; "your different Paths and your different opinions" |
+| Primm after the fight | "Every rule, every portrait, every number"; "Tell the Citizens... tell them I am sorry about the numbers." |
+| Feat name | "Sorry About the Numbers" (was "...the Hats"; same id) |
+| File Complete, new first line | "The Paths have come home. Grandmaster Flex, the Grand Chef and Archdruid Compostella meet in the plaza for the first time in ten years, and nobody agrees on anything. It is the happiest sound the Capital has ever heard." |
+| "The Paths Meet" and its picture captions | removed |
+| Quest step, "The City Gathers" | "Talk to Old Hob at the end of Grave Row" |
+| Old Hob's character note; Agnes after the Deputy Minister falls | he walks the ghosts home and Agnes, a ghost herself, asks for one more week; she no longer "breathes on" the stamp |
+| Mimicry rule; the Gilded Pantry's blurb | "The first unit you play each game is copied for the Mimic."; "...copies the first unit you play." |
+| Bag of Rubbish | "You create 2 Garbage." |
+| Rift-Empowered | "This foe stood beside an open rift: its units get +1/+1 and it has 5 more HP." |
+
+**Naming changes, as one group**
+
+| Where | Was | Now |
+|---|---|---|
+| The country, every line that names it (`{kingdom}`) | Pathwork | Pathordia |
+| The freed city (`{capital}` after Primm) | Pathordia | the Capital |
+| Sign outside the wall | WELCOME TO THE CAPITAL OF Pathwork | WELCOME TO THE CAPITAL OF PATHORDIA |
+| Sign inside the gate, once freed | WELCOME TO Pathordia | WELCOME TO THE CAPITAL |
+| Ending, the child's sign | PATHORDIA | THE CAPITAL OF PATHORDIA. EVERYONE WELCOME. |
+| Ending decree, postgame line, return line | Pathordia (the city) | the Capital |
+| Two loading tips, Tessar's and Primm's notes, the castle's zone text, the store page drafts, README, canon | Pathwork (the country) | Pathordia |
+| **Kept, for you to confirm** | the Pathwork Throne, the Pathwork Waistcoat, the Pathwork Cloak, "Legend of Pathwork" (level 30) | unchanged |
+| Kept, already right | Path-ology Lab, Path-ologist | unchanged |
+
+### Batch 24 art rows (`docs/art_requests/batch24.csv`)
+
+| ID | What |
+|---|---|
+| STORY-GRAVESIDE | the final graveside scene at the end of Grave Row |
+| NPC-AGNES-GHOST | Agnes's dialogue portrait as a ghost (a tint in code stands in until then) |
+| AGNES-SPRITE-GHOST | her world sprite as a ghost |
+| CAP-WHEEL-RUNNER | optional: a proper wheel-crew runner |
+| UI-PACK-LOCKED-P, BUFF-NPC-OLD-MEATLOAF | carried over from the earlier Batch 24 list |
+
+### For the Google Sheet (`docs/design/card_text_changes_dec16.md`)
+
+- **Cards:** nothing changed.
+- **Tokens:** Grandmaster Flex as a castle ally loses the hidden "+1/+1 to your other units each turn". The House of Gains token is unchanged.
+- **Items:** Bag of Rubbish, 3 Garbage to 2.
+- **Rules:** Rift-Empowered (HP 3 to 5, new text); Mimicry (once a game); the Gilded Pantry's blurb.
+- **Names:** the feat "Sorry About the Numbers"; the country Pathordia.
+
+### Checks and builds
+
+| Check | Result |
+|---|---|
+| All test shards | First full run: 4657 of 4662, **3 failing**, all from today's changes (the item audit still expected 3 Garbage; an older test allowed Kestrel one hand-in line; a backdrop still pointed at the removed ending beat). Fixed, then the whole suite was run again: **4660 of 4662, 0 failing**, 2 pending as before. |
+| Card and gear audit, naming audit | 0 failing (94 pieces and stacks, 181 encounter rules); the naming test is in the suite |
+| Draft smoke | **See the warning below.** Passed 3 of 4 full runs (568 to 575 checks, 0 failed) |
+| Eight walk smokes, with the Capital's edges | all OK (reach: 38 targets) |
+| Pad smoke (`gamepad_smoke`) | OK |
+| Thirteen probes | all passed (NPC probe 237 checks, marker probe 784, hand-in 33) |
+| Four story bots, one after another | 143 of 143 steps each, through the castle gate's capture scene, Primm and the ending |
+| 25-minute soak, save guard on | 1765 steps, 0 issues |
+
+**Warning: the draft smoke hung once.** Its first full run of the day produced no output for 40 minutes and was stopped by its time limit. Each of its eight parts then passed alone, and three full runs in a row passed in the usual three to five minutes. I could not reproduce it and do not know the cause. It may be a rare endless loop in one draft fight (the smoke's fights are random), which could freeze a real player's game, or a one-off on this machine. It happened before today's last three test fixes, none of which touch fights. I have not ruled out that today's Mimic or Flex changes are involved.
+
+| | `TheWaywardPath-v1.0.0-windows.zip` (the one to ship) | `TheWaywardPath-v1.0.0-windows-slim.zip` |
+|---|---|---|
+| Zip | 833.7 MB (16:07) | 815.7 MB (16:28) |
+| Export script | EXPORT OK | EXPORT OK (custom template `d0b79ebff333`, 60 MB executable) |
+| Exported smoke | PASSED | PASSED, on the slim executable itself |
+| Play checks A, B, C | to the end, 0 script errors | to the end, 0 script errors, on the slim executable itself |
+| Test bug report | saved | saved |
+
+Both are in `builds/`; the normal one was exported first. `builds/_export` holds the slim build (the last one exported). Logs: `_logs/dec16/`.
+
+### What is left
+
+- **Nobody has played any of this by hand.** The checks are bots, tests and shots.
+- **The draft smoke's one hang is unexplained** (above).
+- The south-edge check was not shown to fail on the old code.
+- The Primm sim is 32 runs a side; the 59% to 53% difference is inside its noise.
+- Elowen's mouth is open in the capture still; a new still would need an art row (not added, since you did not ask).
+- Agnes's ghost look is a tint in code until NPC-AGNES-GHOST and AGNES-SPRITE-GHOST arrive.
+- The Google Sheet entries above.
+- Still open from earlier days: UI scale on the Steam Deck (held), a real Deck and an Intel or Nvidia PC for the slim build.
+
+### Decisions for you
+
+1. **The Pantry Mimic at once a game wins for the player 95% of the time** (59% before). Keep it easy, or give the Mimic more HP to bring it back near 70%. Recommendation: raise its HP and re-run the sim; an "optional and hard" room should not be a free Gilded Pack.
+2. **Grandmaster Flex's hidden per-turn +1/+1 as a castle ally: stay removed, or come back with visible text.** Recommendation: stay removed. Primm's fight moved only from 59% to 53% in the sim, and Beefcake, the weakest Path there, has bigger problems than this buff.
+3. **The scene before File Complete.** I took that to be "The Paths Meet" with its full-screen picture, and moved the reunion into File Complete's first line. Recommendation: keep; say so if you meant a different scene and I will put it back (one commit).
+4. **Primm's last line: "I am sorry about the numbers"** (it was "the hats"), and the feat renamed to match. Recommendation: keep; it echoes his "every number" plea.
+5. **Four names still say Pathwork:** the Pathwork Throne, Waistcoat, Cloak and "Legend of Pathwork". Recommendation: keep the throne and the two garments (the throne is where the Paths are worked; the garments are a patchwork pun) and change the level 30 title to "Legend of Pathordia".
+6. **Kestrel's older quest "The Older Way"** still pays 40 gold and 30 XP but unlocks nothing now. Recommendation: keep it as a small errand that points new players at the Crease.
+
+---
+
 # Dec 13 - the Warden's four Path trials, and the padlock without its label
 
 Brief: `docs/prompts/fable_dec13_warden.md` (tag `pre-dec13`). Shots: `docs/overnight_shots/dec13/`. Questions logged: `docs/overnight_inbox.md`, "Dec 13" (14 items; the decisions are at the end of this section). **Nothing was uploaded anywhere.**

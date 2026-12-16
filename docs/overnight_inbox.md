@@ -43,6 +43,12 @@ Brief: `docs/prompts/fable_dec16_capital.md` (tag `pre-dec16`). Report: top of `
 19. **Agnes's world sprite was already a ghost** (see-through, hovering). Her dialogue portrait was not: it is now see-through, pale blue and drifting, by a tint in code. The king and queen at the funeral speak over the painted still, so no portrait shows for them.
 20. **One line treated her as living** ("breathes on it", after the Deputy Minister falls) and Old Hob's character note had him walk her home at the funeral. Both fixed.
 
+**Part E (checks)**
+
+21. **The draft smoke hung once** (no output for 40 minutes, stopped by its time limit). Each part then passed alone and three full runs in a row passed. Cause unknown; it may be a rare endless loop in a draft fight. Not reproduced, not fixed. See the report's warning.
+
+**Decisions** (each with a recommendation in the report, "Decisions for you"): 1 the Mimic at 95%; 2 Flex's hidden castle buff; 3 the scene removed before File Complete; 4 "sorry about the numbers" and the feat's name; 5 the four names that still say Pathwork; 6 Kestrel's older quest.
+
 ## Dec 13 - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec13_warden.md` (tag `pre-dec13`). Report: top of `docs/overnight_report.md` ("Dec 13"). Shots: `docs/overnight_shots/dec13/`.
