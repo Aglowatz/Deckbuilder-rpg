@@ -33,7 +33,9 @@ func test_each_zone_has_one_with_a_giver_a_gilded_pack_gold_and_xp() -> void:
 		assert_eq(str((quest.objectives[0].parts[0] as Dictionary)["spot"]), QuestMarkers.SPOT_ROAMERS, "the step marks the roamers that count")
 		for part: String in ["offer", "active", "ready", "done"]:
 			var lines: Array[String] = DungeonCatalog.text_lines("quest.%s.%s" % [quest.id, part])
-			assert_eq(lines.size(), 1, "%s: one %s line" % [quest.id, part])
+			# Dec 16 (Part A2): Kestrel adds one line about the Old Service Tunnel when her patrols are done
+			var wanted: int = 2 if quest.id == CapitalZone.QUEST_PATROLS and part == "ready" else 1
+			assert_eq(lines.size(), wanted, "%s: %d %s line(s)" % [quest.id, wanted, part])
 	assert_true(ZoneQuestDefinitions.defeat_three_for("necrocrat").is_empty(), "the D.N.A. has Kyle's Hall Monitor")
 	# rewards rise with the zone's level, Hall Monitor's scale at the D.N.A.
 	var hall: QuestData = QuestCatalog.find(ZoneQuestDefinitions.HALL_MONITOR)

@@ -140,11 +140,10 @@ const CUTSCENE_BEAT_BACKDROPS: Dictionary = {
 const ENDING_BACKDROPS: Dictionary = {
 	"throne": THRONE,
 	"facade": FACADE_FALLS,
-	# Batch 11 (Nov 2): epilogue beats 1, 3, 4, 6, 7, 9, 10; the reunion (beat 5) keeps its still behind its words after the full-screen view
+	# Batch 11 (Nov 2): epilogue beats 1, 3, 4, 6, 7, 9, 10; the reunion (beat 5) left with its beat on Dec 16 (Part C4)
 	"crumble": EPI_MODEL_FALLS,
 	"rifts": EPI_RIFTS_CLOSE,
 	"wrinkles": EPI_WRINKLES,
-	"reunion": REUNION,
 	"unite": EPI_TOGETHER,
 	"dove": EPI_DECREE,
 	"primm_sees": EPI_PRIMM_SEES,

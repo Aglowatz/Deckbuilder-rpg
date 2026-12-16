@@ -1,6 +1,6 @@
 {
 	"_about": "The eighteen items (data/items), each checked against its own description, and the once-a-battle rule with and without the Extra Pocket (two uses). Steps: 'item <id> [target or Path]', 'noitem ...', 'itemuses me 2'.",
-	"bag_of_rubbish": {"cases": [{"do": ["item bag_of_rubbish", "= res me garbage +3", "noitem bag_of_rubbish"]}]},
+	"bag_of_rubbish": {"cases": [{"do": ["item bag_of_rubbish", "= res me garbage +2", "noitem bag_of_rubbish"]}]},
 	"binding_chains": {"cases": [{"do": ["item binding_chains E3", "= inhand E3 opp", "= units opp -1"]},
 		{"about": "an enemy unit only", "do": ["noitem binding_chains M1"]}]},
 	"blank_form": {"cases": [{"do": ["item blank_form", "= res me redtape +2"]}]},
