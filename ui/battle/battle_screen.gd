@@ -2650,15 +2650,32 @@ func mulligan_rect() -> Rect2:
 	return Rect2(panel.position + _mulligan_panel.position, panel.size)
 
 
+## Dec 17 day (Part B): the Opening-hand box has a canvas layer of its own, at the height of the Peek and the choice panels
+## (BattleHud.MODAL_LAYER). It was a plain child of the overlay (z 0), and a card on the field is lifted above that: Elowen, who
+## starts the Dr. Siphon fight in the middle of the player's row, was drawn over Keep Hand and Mulligan. On its own layer the box is
+## above every card, tray, banner and announcement of the table, and its buttons take the mouse first. `OpeningHandGuard` checks it.
+var _mulligan_layer: CanvasLayer = null
+
+
 func _show_mulligan() -> void:
 	if _mulligan_panel != null:
 		_mulligan_panel.queue_free()
+	# a layer per box, gone with it: once the hand is kept nothing of it is left at the modals' height
+	_mulligan_layer = CanvasLayer.new()
+	_mulligan_layer.name = "OpeningHandLayer"
+	_mulligan_layer.layer = BattleHud.MODAL_LAYER
+	add_child(_mulligan_layer)
 	var center: CenterContainer = CenterContainer.new()
 	UIKit.full_rect(center)
 	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	center.position = Vector2(0, -60)
+	center.name = "OpeningHand"
 	_mulligan_panel = center
-	_overlay_layer.add_child(center)
+	if OpeningHandGuard.old_fault:
+		_overlay_layer.add_child(center)  # the game as it was before Dec 17 day (the smoke's proof that it catches the fault)
+	else:
+		_mulligan_layer.add_child(center)
+	center.tree_exited.connect(_mulligan_layer.queue_free)
 	var panel: PanelContainer = UIKit.panel()
 	center.add_child(panel)
 	var column: VBoxContainer = UIKit.vbox(12)

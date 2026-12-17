@@ -686,6 +686,11 @@ func _after_step(in_battle: bool = false) -> void:
 	var under_dialogue: String = PickGuard.violation(get_tree())
 	if not under_dialogue.is_empty():
 		await _issue("PICK_UNDER_DIALOGUE", under_dialogue, under_dialogue)
+	# Dec 17 day (Part B): nothing draws over the Opening-hand box while it is up
+	for battle: Node in get_tree().root.find_children("*", "BattleScreen", true, false):
+		var over_box: String = OpeningHandGuard.describe(battle as BattleScreen)
+		if not over_box.is_empty():
+			await _issue("OVER_OPENING_HAND", over_box, over_box.left(80))
 	var signature: String = _signature()
 	if signature == _last_signature:
 		_stuck += 1
