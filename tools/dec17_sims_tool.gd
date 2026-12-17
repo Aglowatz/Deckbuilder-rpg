@@ -5,6 +5,7 @@ extends RefCounted
 ##   --part=seasoning --tag=before|after --deck=golems|gr|gn|ref|foes [--games=10]   Seasoning Station (G-14) decks against four plain decks,
 ##                                                     and the Buffet fights whose foe plays it.
 ##   --part=clock --tag=before|after --deck=three|ref|zone [--games=15]   the Alarm Clock (B-22) in a Beefcake deck.
+##   --part=hunt [--games=60] [--seed=N]   Dec 16 night (Part C2): random draft-like fights under the fight cap, looking for a hang.
 ##   --part=primm --path=beefcake [--games=30] [--fix=name]   Primm's three phases, one Path a batch, phase by phase.
 ## The hero is the expected player of the fight's level (reference deck, gear, items) played by the planning AI.
 
@@ -33,6 +34,8 @@ func run() -> bool:
 			return _clock()
 		"primm":
 			return _primm()
+		"hunt":
+			return _hunt()
 	printerr("unknown part %s" % part)
 	return false
 
@@ -284,6 +287,27 @@ func _apply_fix(fix: String, player: PlayerSpec, steps: Array[EncounterSpec], _p
 		"flex_hustle":
 			# Grandmaster Flex's ally gives the hero's units Hustle (a Beefcake-side boon)
 			player.extra_sources.append(MainDungeonDef.boon_source("Flex's Pep Talk", [CardBuilder.modifier(Modifier.Kind.GRANT_KEYWORD_TO_UNITS, int(CardEnums.Keyword.HUSTLE))] as Array[Modifier]))
+		"cap3", "no_cap":
+			# "Two Is the Perfect Number" lets three cards through a turn (or is gone: a diagnosis, not a proposal)
+			for source: ModifierSource in steps[0].player_sources:
+				var kept: Array[Modifier] = []
+				for modifier: Modifier in source.modifiers:
+					if modifier.kind == Modifier.Kind.MAX_NON_INFRASTRUCTURE_PLAYS_PER_TURN:
+						if fix == "no_cap":
+							continue
+						modifier.value = 3
+					kept.append(modifier)
+				source.modifiers = kept
+		"unravel11", "unravel21":
+			# phase 3, "Everything He Cannot Control": his units get +1/+1 (or +2/+1) instead of +2/+2
+			for source: ModifierSource in steps[2].enemy_sources:
+				for modifier: Modifier in source.modifiers:
+					if modifier.kind == Modifier.Kind.STAT_CHANGE and modifier.value == 2 and modifier.value2 == 2:
+						modifier.value = 1 if fix == "unravel11" else 2
+						modifier.value2 = 1
+		"cap3_unravel21":
+			_apply_fix("cap3", player, steps, _path)
+			_apply_fix("unravel21", player, steps, _path)
 		"hp5":
 			player.extra_sources.append(MainDungeonDef.boon_source("Second Wind", [CardBuilder.modifier(Modifier.Kind.MAX_HP, 5)] as Array[Modifier]))
 		_:
@@ -302,3 +326,146 @@ func _row(row: String, header: String) -> void:
 		return
 	file.store_string(existing + row + "\n")
 	file.close()
+
+
+# ---- Dec 16 night, Part C2: the hang hunt ---------------------------------------------------------------------------------------------
+# Random decks the way a draft makes them (two Paths, whatever came up), a third of each from the cards that make or copy
+# tokens, the Seasoning Station in half of them. Played against each other, against the Pantry Mimic with two copies, and in
+# the rooms of Primm's Castle and the House of Gains (Flex at the player's side). Every game runs under `FightCap` (60 turns,
+# 5,000 actions, a dump on a cut chain) and under the stall watchdog (180 s without an action: dump and stop).
+
+
+func _hunt_pool(first: Affinity.Type, second: Affinity.Type) -> Array:
+	var ids: Array = content.cards.keys()
+	ids.sort()
+	var plain: Array[CardData] = []
+	var tokeners: Array[CardData] = []
+	for id: Variant in ids:
+		var card: CardData = content.cards[id] as CardData
+		if card == null or card.is_token or card.is_infrastructure():
+			continue
+		var fits: bool = true
+		for path: Affinity.Type in card.paths():
+			fits = fits and (path == first or path == second)
+		if not fits:
+			continue
+		var low: String = card.rules_text.to_lower()
+		if low.contains("token") or low.contains("copy") or low.contains("copies"):
+			tokeners.append(card)
+		else:
+			plain.append(card)
+	return [plain, tokeners]
+
+
+func _random_deck(rng: RandomNumberGenerator, label: String) -> Array:
+	var paths: Array[Affinity.Type] = Affinity.colored_types()
+	var first: Affinity.Type = paths[rng.randi() % paths.size()]
+	var second: Affinity.Type = paths[rng.randi() % paths.size()]
+	var recipe: Dictionary = {}
+	var infra: int = 0
+	for source: Affinity.Type in [first, second]:
+		var taken: int = 0
+		for card: CardData in ProgressionModel.reference_deck(content, source, 16).cards:
+			if card.is_infrastructure() and taken < 9:
+				recipe[card.id] = int(recipe.get(card.id, 0)) + 1
+				taken += 1
+				infra += 1
+	var pools: Array = _hunt_pool(first, second)
+	var plain: Array[CardData] = pools[0]
+	var tokeners: Array[CardData] = pools[1]
+	var want: int = 45 - infra
+	var from_tokeners: int = want / 3 if not tokeners.is_empty() else 0
+	if rng.randf() < 0.5 and (first == Affinity.Type.GOURMAND or second == Affinity.Type.GOURMAND):
+		recipe["G-14"] = 2
+		want -= 2
+	var guard: int = 0
+	while want > 0 and guard < 2000:
+		guard += 1
+		var source: Array[CardData] = tokeners if from_tokeners > 0 else plain
+		if source.is_empty():
+			source = tokeners if plain.is_empty() else plain
+		if source.is_empty():
+			break
+		var card: CardData = source[rng.randi() % source.size()]
+		if int(recipe.get(card.id, 0)) >= 3:
+			continue
+		recipe[card.id] = int(recipe.get(card.id, 0)) + 1
+		want -= 1
+		from_tokeners -= 1
+	return [_deck(label, recipe), first]
+
+
+func _hunt() -> bool:
+	var games: int = int(args.get("games", 60))
+	var seed_value: int = int(args.get("seed", 9000))
+	FightCap.dump_dir = "res://_logs/dec16_night"
+	FightCap.watch_stalls()
+	var by_id: Dictionary = _specs()
+	var rooms: Array[EncounterSpec] = []
+	var room_ids: Array = by_id.keys()
+	room_ids.sort()
+	for id: Variant in room_ids:
+		if str(id).begins_with("D-PC:") or str(id).begins_with("D-HOG:"):
+			rooms.append(by_id[id] as EncounterSpec)
+	var mimic: EncounterSpec = by_id.get(MIMIC) as EncounterSpec
+	if mimic != null:
+		for source: ModifierSource in mimic.player_sources:
+			for modifier: Modifier in source.modifiers:
+				if modifier.kind == Modifier.Kind.MIRROR_FIRST_UNIT:
+					modifier.value = Modifier.mirror_per_game(2)
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	var started: int = Time.get_ticks_msec()
+	var longest_ms: int = 0
+	var longest: String = ""
+	var most_turns: int = 0
+	var kinds: Dictionary = {"deck against deck": 0, "the Pantry Mimic": 0, "castle and House of Gains rooms": 0}
+	var ended: int = 0
+	for index: int in range(games):
+		rng.seed = hash([seed_value, index])
+		var made: Array = _random_deck(rng, "hunt %d-%d A" % [seed_value, index])
+		var deck: Deck = made[0]
+		var game_started: int = Time.get_ticks_msec()
+		var what: String = ""
+		var game: GameState = null
+		var kind: int = index % 3
+		if kind == 0 or rooms.is_empty():
+			var other: Array = _random_deck(rng, "hunt %d-%d B" % [seed_value, index])
+			var foe: EncounterSpec = EncounterSpec.new()
+			foe.id = "deck:hunt"
+			foe.title = "a random draft deck"
+			foe.group = "decks"
+			foe.kind = EncounterSpec.Kind.ELITE
+			foe.enemy_name = "Random drafter %d" % index
+			foe.enemy_hp = ProgressionTable.row(18).max_hp
+			foe.enemy_recipe = (other[0] as Deck).copy_counts()
+			foe.expected_level = 18
+			var scratch: BalanceSim.Result = BalanceSim.Result.new()
+			scratch.encounter = foe
+			game = BalanceSim.play_game(content, PlayerSpec.make(deck, 18), foe, seed_value * 1000 + index, index % 2, 0, {}, scratch)
+			what = "deck against deck"
+		else:
+			var spec: EncounterSpec = mimic if kind == 1 and mimic != null else rooms[rng.randi() % rooms.size()]
+			var player: PlayerSpec = ProgressionModel.player_for(content, spec, made[1] as Affinity.Type)
+			player.deck = deck
+			var scratch: BalanceSim.Result = BalanceSim.Result.new()
+			scratch.encounter = spec
+			game = BalanceSim.play_game(content, player, spec, seed_value * 1000 + index, index % 2, 0, player.items.duplicate(), scratch)
+			what = "the Pantry Mimic" if spec == mimic else "castle and House of Gains rooms"
+		kinds[what] = int(kinds[what]) + 1
+		ended += 1 if game != null and game.is_over() else 0
+		most_turns = maxi(most_turns, game.turn_number() if game != null else 0)
+		var took: int = Time.get_ticks_msec() - game_started
+		if took > longest_ms:
+			longest_ms = took
+			longest = "%s, seed %d game %d" % [what, seed_value, index]
+	FightCap.stop_watching()
+	_row("| %d | %d | %d deck against deck, %d Pantry Mimic (two copies), %d castle and House of Gains rooms | %d | %d | %d | %d | %d | %.1f s (%s) | %d s |" % [seed_value, games,
+		int(kinds["deck against deck"]), int(kinds["the Pantry Mimic"]), int(kinds["castle and House of Gains rooms"]), ended, FightCap.capped.size(),
+		FightCap.dump_paths.size() - FightCap.capped.size(), FightCap.slow_actions.size(), most_turns, float(longest_ms) / 1000.0, longest,
+		int((Time.get_ticks_msec() - started) / 1000.0)],
+		"| Seed | Games | Of which | Ended | Over a cap | Chains cut | Actions over 20 s | Most turns | Longest game | Took |\n|---:|---:|---|---:|---:|---:|---:|---:|---|---:|\n")
+	for line: String in FightCap.capped:
+		print("hunt: CAPPED %s" % line)
+	for line: String in FightCap.slow_actions:
+		print("hunt: SLOW %s" % line)
+	return FightCap.capped.is_empty()

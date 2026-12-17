@@ -111,10 +111,23 @@ static func _plate(target: Control) -> PanelContainer:
 	var plate: PanelContainer = target.get_node_or_null(NODE) as PanelContainer
 	if plate != null:
 		return plate
-	plate = UIKit.panel(&"DarkPanel")
+	plate = PanelContainer.new()
 	plate.name = NODE
+	# its own dark plate, whatever the screen's theme (the Draft Table's has no dark panel: the line was bare text over the deck row)
+	var box: StyleBoxFlat = StyleBoxFlat.new()
+	box.bg_color = Color(0.07, 0.07, 0.11, 0.94)
+	box.border_color = Color(UIStyle.GOLD, 0.7)
+	box.set_border_width_all(2)
+	box.set_corner_radius_all(6)
+	box.content_margin_left = 12.0
+	box.content_margin_right = 12.0
+	box.content_margin_top = 5.0
+	box.content_margin_bottom = 5.0
+	plate.add_theme_stylebox_override("panel", box)
 	plate.top_level = true
-	plate.z_index = 2
+	# over everything the enlarged card is over (the rows of cards drawn after it), whatever the tile's own layer
+	plate.z_as_relative = false
+	plate.z_index = CardHoverZoom.ZOOM_Z + 1
 	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	plate.visible = false
 	var label: Label = UIKit.label("", &"", Settings.tooltip_font(FONT_SIZE), UIStyle.PARCHMENT, HORIZONTAL_ALIGNMENT_CENTER)

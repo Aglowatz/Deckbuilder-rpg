@@ -1,0 +1,6 @@
+| Path | Variant | Runs | Beat all three phases | Phase 1 | Phase 2 | Phase 3 | Took |
+|---|---|---:|---:|---|---|---|---:|
+| Beefcake | as in the game | 30 | **27%** (8) | 12 lost of 30 (HP after a win 8, turns 5.7, Primm's HP left on a loss 19) | 1 lost of 18 (HP after a win 9, turns 6.2, Primm's HP left on a loss 6) | 9 lost of 17 (HP after a win 6, turns 5.4, Primm's HP left on a loss 24) | 69 s |
+| Gourmand | as in the game | 30 | **73%** (22) | 6 lost of 30 (HP after a win 9, turns 5.9, Primm's HP left on a loss 9) | 1 lost of 24 (HP after a win 10, turns 6.8, Primm's HP left on a loss 21) | 1 lost of 23 (HP after a win 8, turns 6.2, Primm's HP left on a loss 26) | 132 s |
+| Refusemancer | as in the game | 30 | **77%** (23) | 3 lost of 30 (HP after a win 8, turns 5.5, Primm's HP left on a loss 9) | 0 lost of 27 (HP after a win 8, turns 6.0, Primm's HP left on a loss 0) | 4 lost of 27 (HP after a win 7, turns 6.3, Primm's HP left on a loss 31) | 135 s |
+| Necrocrat | as in the game | 30 | **83%** (25) | 4 lost of 30 (HP after a win 8, turns 5.6, Primm's HP left on a loss 22) | 0 lost of 26 (HP after a win 9, turns 6.7, Primm's HP left on a loss 0) | 1 lost of 26 (HP after a win 8, turns 6.5, Primm's HP left on a loss 45) | 137 s |

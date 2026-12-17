@@ -169,7 +169,9 @@ func _fill_cards() -> void:
 		OwnedCaption.attach(holder, _offer.cards[index])  # Dec 17 (Part D): a fight's reward
 		if Session.at_copy_cap(_offer.cards[index]):
 			# Overnight Nov 7-8, Part 0 (critic CF #4): marked before the choice.
-			var tag: Label = UIKit.label("AT CAP: becomes essence", &"", 16, UIStyle.GOLD, HORIZONTAL_ALIGNMENT_CENTER)
+			# Dec 17 (Part D): a Pathless card at its cap becomes gold, not essence; the note says which
+			var becomes_gold: bool = int(Essence.conversion(_offer.cards[index]).get("gold", 0)) > 0
+			var tag: Label = UIKit.label("AT CAP: becomes gold" if becomes_gold else "AT CAP: becomes essence", &"", 16, UIStyle.GOLD, HORIZONTAL_ALIGNMENT_CENTER)
 			tag.name = "AtCapTag"
 			tag.position = Vector2(0, CardView.SIZE.y * 0.8 + 6.0)
 			tag.size = Vector2(CardView.SIZE.x * 0.8, CAP_NOTE_ROOM - 8.0)
