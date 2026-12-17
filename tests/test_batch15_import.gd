@@ -126,7 +126,13 @@ func test_locked_path_packs_are_painted_and_only_the_dump_seal_is_tinted() -> vo
 	var painted: int = 0
 	for pack: PackData in PackCatalog.all():
 		if pack.kind != PackData.Kind.PATH:
-			assert_null(PackArt.locked_picture(pack, PackArt.SIZE))
+			# Dec 17 day (Batch 24): the four-colour parcel is the locked look of the Prismatic Pack and of Fenwick's fifth tile.
+			var four_colour: bool = PackArt.locked_id(pack) == PackArt.LOCKED_PRISMATIC_ID
+			var other: TextureRect = PackArt.locked_picture(pack, PackArt.SIZE)
+			assert_eq(other != null, four_colour, "%s: only the four-colour parcel outside the Path Packs" % pack.id)
+			if other != null:
+				assert_null(other.material, "its seal is not re-coloured")
+				other.free()
 			continue
 		var picture: TextureRect = PackArt.locked_picture(pack, PackArt.SIZE)
 		assert_not_null(picture, "%s has its locked parcel" % pack.id)

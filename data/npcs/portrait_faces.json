@@ -213,6 +213,13 @@
 				0.6
 			]
 		},
+		"NPC-AGNES-GHOST": {
+			"square": [
+				0.2731,
+				0.0,
+				0.6
+			]
+		},
 		"NPC-AUTOMATON": {
 			"square": [
 				0.1864,

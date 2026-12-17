@@ -58,8 +58,9 @@ func test_the_prismatic_pack_shows_itself_under_a_padlock() -> void:
 	assert_not_null(prismatic)
 	var tile: Control = screen.find_child("LockedTile_%s" % prismatic.id, true, false) as Control
 	assert_not_null(tile)
-	assert_eq(tile.find_children("*", "PackArt", true, false).size(), 1, "the pack itself, dimmed")
-	assert_null(tile.find_child("LockedPack", true, false), "(it has no painted parcel yet: Batch 24)")
+	# Dec 17 day (Batch 24): the tile is the painted four-colour parcel now, in place of the dimmed pack under a padlock.
+	assert_not_null(tile.find_child("LockedPack", true, false), "the painted parcel (Batch 24)")
+	assert_eq(tile.find_children("*", "PackArt", true, false).size(), 0, "not the dimmed pack as well")
 	var source: String = FileAccess.get_file_as_string("res://ui/town/pack_shop_screen.gd")
 	assert_false(source.contains("VendorFx.velvet_cover("))
 
