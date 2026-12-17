@@ -298,7 +298,9 @@ func test_the_city_gathers_sends_the_player_to_old_hob() -> void:
 
 func test_agnes_overdue_is_a_ghost_in_the_world_and_in_her_portrait() -> void:
 	assert_true(NpcSprites.GHOSTS.has("AGNES"), "her world sprite: see-through, hovering")
-	assert_true(PortraitView.is_ghost("NPC-AGNES"))
+	# Dec 17 day: her painted ghost portrait (Batch 24) is in, so the tint in code is off; without the painting it comes back
+	assert_eq(PortraitView.is_ghost("NPC-AGNES"), not Portraits.has_portrait("NPC-AGNES-GHOST"))
+	assert_true(PortraitView.is_ghost_with("NPC-AGNES", false), "no painting: tinted in code")
 	assert_false(PortraitView.is_ghost("NPC-HOB"))
 	var view: PortraitView = PortraitView.new()
 	add_child_autofree(view)

@@ -81,13 +81,17 @@ void fragment() {
 ## Dec 17 (Part E): Batch 24's locked Prismatic Pack parcel (Foil Fenwick's stall). Shown from the moment it is imported; until
 ## then the Prismatic Pack keeps its dimmed look, as before.
 const LOCKED_PRISMATIC_ID: String = "UI-PACK-LOCKED-P"
+## Dec 17 day (Batch 24): the dimmed pack under the padlock at Fenwick's stall, the fifth tile ("Stocked once all four zones are
+## free"), is the Gilded General Pack: the Prismatic Pack is not listed there until the postgame (`PackShop.is_visible`). The
+## four-colour parcel was painted for that tile, so it wears it too.
+const LOCKED_FOUR_ZONES_PACK: String = "gilded_general"
 
 
 ## The art id of a pack's locked parcel ("" for a pack that has none).
 static func locked_id(pack_data: PackData) -> String:
 	if pack_data == null:
 		return ""
-	if pack_data.kind == PackData.Kind.PRISMATIC:
+	if pack_data.kind == PackData.Kind.PRISMATIC or pack_data.id == LOCKED_FOUR_ZONES_PACK:
 		return LOCKED_PRISMATIC_ID
 	if pack_data.kind != PackData.Kind.PATH:
 		return ""

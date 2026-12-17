@@ -215,6 +215,8 @@ const EXTRA_PORTRAITS: Dictionary = {
 	"NPC-RESCUER": "The Rescuer (disguised)", "CUT-FLEX": "Entrance cut-out: Grandmaster Flex, freed", "NPC-TOWNSFOLK": "Crosspath villager",
 	"NPC-TOWNSFOLK-A": "Townsfolk A", "NPC-TOWNSFOLK-B": "Townsfolk B", "NPC-TOWNSFOLK-C": "Townsfolk C", "NPC-GYM-ATTENDANT": "Gym attendant",
 	"NPC-BRISKET": "Brisket", "NPC-SIR-LOIN": "Sir Loin", "NPC-CAPITAL-GUARD": "Capital guard",
+	# Dec 17 day (Batch 24): Agnes Overdue redrawn as a ghost (`GHOST_ART`)
+	"NPC-AGNES-GHOST": "Agnes Overdue (ghost)",
 }
 
 

@@ -527,7 +527,9 @@ static func broken_golem(_story: ZoneStoryText) -> Node3D:
 ## sign stay). With one or none imported the model stays as it is.
 const PAINTED_BROKEN: String = "BUFF-NPC-OLD-MEATLOAF-BROKEN"
 const PAINTED_MENDED: String = "BUFF-NPC-OLD-MEATLOAF-MENDED"
-const PAINTED_HEIGHT: float = 3.4
+## Dec 17 day (Batch 24 in): 3.4 m drew him nearly twice the hero's height beside the pantry. The paintings reach from the top of
+## his glaze to the tip of the spatula, so 2.8 m of picture is a loaf of about 2.5 m (the owner's size).
+const PAINTED_HEIGHT: float = 2.8
 const PAINTED_NODE: String = "Painted"
 
 

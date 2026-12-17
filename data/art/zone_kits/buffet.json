@@ -1,16 +1,16 @@
 {
-	"_about": "Written by tools/import_zone_kit.gd from data/source/buffet_kit.csv and the art in C:/Dev/Deckbuilder-rpg/_art_inbox/batch11/Approved_ZoneKits/Buffet: one entry per kit id with its lock, family (group / slot), prepared size, pivot (0..1 of the trimmed image), tile size in metres at 400 px/m, sheet parts. EnvKit reads it: every id here resolves like an Environment Kit id (assets/art/zone_kits/buffet/<ID>.webp). Hand-added keys (height, width, tile, placeholder, slot) survive a re-import; entries not on the sheet (aliases) are kept.",
+	"_about": "Written by tools/import_zone_kit.gd from data/source/buffet_kit.csv and the art in G:/My Drive/Card Game Art/Approved_ZoneKits/Buffet: one entry per kit id with its lock, family (group / slot), prepared size, pivot (0..1 of the trimmed image), tile size in metres at 400 px/m, sheet parts. EnvKit reads it: every id here resolves like an Environment Kit id (assets/art/zone_kits/buffet/<ID>.webp). Hand-added keys (height, width, tile, placeholder, slot) survive a re-import; entries not on the sheet (aliases) are kept.",
 	"density": 400.0,
 	"items": {
 		"BUF-PROP-SALT-SHAKER": {
 			"aspect": 0.499,
 			"asset": "Salt-shaker bridge pillar",
 			"category": "Prop",
-			"cleared_alpha": 13554,
+			"cleared_alpha": 13554.0,
 			"desc": "See docs/art/art_needed_nov2.csv (Batch 11).",
 			"from_px": [
-				1024,
-				1536
+				1024.0,
+				1536.0
 			],
 			"group": "prop",
 			"id": "BUF-PROP-SALT-SHAKER",
@@ -21,8 +21,8 @@
 			],
 			"priority": "2",
 			"px": [
-				756,
-				1514
+				756.0,
+				1514.0
 			],
 			"sheet_status": "Approved",
 			"size": "1024x1536 PNG, transparent",
@@ -511,11 +511,11 @@
 			"aspect": 1.203,
 			"asset": "The Raw Deal front",
 			"category": "Prop",
-			"cleared_alpha": 19149,
+			"cleared_alpha": 19149.0,
 			"desc": "See docs/art/batch18_nov18.csv (Batch 18, Nov 20).",
 			"from_px": [
-				1536,
-				1024
+				1536.0,
+				1024.0
 			],
 			"group": "prop",
 			"id": "BUFF-HERO-RAWDEAL-FRONT",
@@ -526,8 +526,8 @@
 			],
 			"priority": "2",
 			"px": [
-				1211,
-				1007
+				1211.0,
+				1007.0
 			],
 			"sheet_status": "Approved",
 			"size": "1536x1024 PNG, transparent",
@@ -558,6 +558,64 @@
 			"slot": "concept.buff-hero-test-kitchen",
 			"tinted": false,
 			"use": "Main dungeon goal, visible from the whole zone",
+			"zone": "buffet"
+		},
+		"BUFF-NPC-OLD-MEATLOAF-BROKEN": {
+			"aspect": 1.037,
+			"asset": "Old Meatloaf, broken",
+			"category": "Prop",
+			"cleared_alpha": 23130,
+			"desc": "See docs/art/batch24.csv (Batch 24), row BUFF-NPC-OLD-MEATLOAF.",
+			"from_px": [
+				1024,
+				1024
+			],
+			"group": "prop",
+			"id": "BUFF-NPC-OLD-MEATLOAF-BROKEN",
+			"lock": "CUTOUT",
+			"pivot": [
+				0.5,
+				1.0
+			],
+			"priority": "2",
+			"px": [
+				983,
+				948
+			],
+			"sheet_status": "Approved",
+			"size": "1024x1024 PNG, transparent",
+			"slot": "prop.buff-npc-old-meatloaf-broken",
+			"tinted": false,
+			"use": "By the Grand Pantry's west wall, until he is mended (BuffetProps.paint_golem)",
+			"zone": "buffet"
+		},
+		"BUFF-NPC-OLD-MEATLOAF-MENDED": {
+			"aspect": 0.906,
+			"asset": "Old Meatloaf, mended",
+			"category": "Prop",
+			"cleared_alpha": 11998,
+			"desc": "See docs/art/batch24.csv (Batch 24), row BUFF-NPC-OLD-MEATLOAF.",
+			"from_px": [
+				1024,
+				1024
+			],
+			"group": "prop",
+			"id": "BUFF-NPC-OLD-MEATLOAF-MENDED",
+			"lock": "CUTOUT",
+			"pivot": [
+				0.5,
+				1.0
+			],
+			"priority": "2",
+			"px": [
+				862,
+				951
+			],
+			"sheet_status": "Approved",
+			"size": "1024x1024 PNG, transparent",
+			"slot": "prop.buff-npc-old-meatloaf-mended",
+			"tinted": false,
+			"use": "By the Grand Pantry's west wall, once he is mended (BuffetProps.paint_golem)",
 			"zone": "buffet"
 		},
 		"BUFF-PATH-NOODLE": {
@@ -692,11 +750,11 @@
 			"aspect": 0.594,
 			"asset": "Tall cake stand",
 			"category": "Prop",
-			"cleared_alpha": 21412,
+			"cleared_alpha": 21412.0,
 			"desc": "See docs/art/batch17_nov17.csv (Batch 17, Nov 18).",
 			"from_px": [
-				1024,
-				1536
+				1024.0,
+				1536.0
 			],
 			"group": "prop",
 			"id": "BUFF-PROP-CAKESTAND-TALL",
@@ -707,8 +765,8 @@
 			],
 			"priority": "2",
 			"px": [
-				885,
-				1491
+				885.0,
+				1491.0
 			],
 			"sheet_status": "Approved",
 			"size": "1024x1536 PNG, transparent",
@@ -751,11 +809,11 @@
 			"aspect": 0.484,
 			"asset": "Giant cutlery",
 			"category": "Prop",
-			"cleared_alpha": 65791,
+			"cleared_alpha": 65791.0,
 			"desc": "A giant fork and spoon stuck upright in the ground like posts.",
 			"from_px": [
-				1024,
-				1536
+				1024.0,
+				1536.0
 			],
 			"group": "prop",
 			"height": 3.4,
@@ -767,8 +825,8 @@
 			],
 			"priority": "3",
 			"px": [
-				705,
-				1457
+				705.0,
+				1457.0
 			],
 			"sheet_status": "Needed",
 			"size": "1024x1536 PNG, transparent",
@@ -811,11 +869,11 @@
 			"aspect": 1.284,
 			"asset": "Giant fruit tart",
 			"category": "Prop",
-			"cleared_alpha": 7496,
+			"cleared_alpha": 7496.0,
 			"desc": "See docs/art/batch17_nov17.csv (Batch 17, Nov 18).",
 			"from_px": [
-				1024,
-				1024
+				1024.0,
+				1024.0
 			],
 			"group": "prop",
 			"id": "BUFF-PROP-FRUIT-TART",
@@ -826,8 +884,8 @@
 			],
 			"priority": "2",
 			"px": [
-				972,
-				757
+				972.0,
+				757.0
 			],
 			"sheet_status": "Approved",
 			"size": "1024x1024 PNG, transparent",
@@ -870,11 +928,11 @@
 			"aspect": 0.912,
 			"asset": "Sweet stall",
 			"category": "Prop",
-			"cleared_alpha": 10847,
+			"cleared_alpha": 10847.0,
 			"desc": "See docs/art/batch15_nov12.csv (Batch 15, Nov 13).",
 			"from_px": [
-				768,
-				768
+				768.0,
+				768.0
 			],
 			"group": "prop",
 			"id": "BUFF-PROP-STALL-01",
@@ -885,8 +943,8 @@
 			],
 			"priority": "2",
 			"px": [
-				682,
-				748
+				682.0,
+				748.0
 			],
 			"sheet_status": "Approved",
 			"size": "768x768 PNG, transparent",
@@ -899,11 +957,11 @@
 			"aspect": 0.91,
 			"asset": "Savoury stall",
 			"category": "Prop",
-			"cleared_alpha": 13524,
+			"cleared_alpha": 13524.0,
 			"desc": "See docs/art/batch15_nov12.csv (Batch 15, Nov 13).",
 			"from_px": [
-				768,
-				768
+				768.0,
+				768.0
 			],
 			"group": "prop",
 			"id": "BUFF-PROP-STALL-02",
@@ -914,8 +972,8 @@
 			],
 			"priority": "2",
 			"px": [
-				685,
-				753
+				685.0,
+				753.0
 			],
 			"sheet_status": "Approved",
 			"size": "768x768 PNG, transparent",
@@ -928,11 +986,11 @@
 			"aspect": 1.153,
 			"asset": "Cabbage 1",
 			"category": "Prop",
-			"cleared_alpha": 887,
+			"cleared_alpha": 887.0,
 			"desc": "See docs/art/batch17_nov17.csv (Batch 17, Nov 18).",
 			"from_px": [
-				512,
-				512
+				512.0,
+				512.0
 			],
 			"group": "prop",
 			"id": "BUFF-PROP-VEG-01",
@@ -943,8 +1001,8 @@
 			],
 			"priority": "2",
 			"px": [
-				511,
-				443
+				511.0,
+				443.0
 			],
 			"sheet_status": "Approved",
 			"size": "512x512 PNG, transparent",
@@ -957,11 +1015,11 @@
 			"aspect": 1.016,
 			"asset": "Cabbage 2",
 			"category": "Prop",
-			"cleared_alpha": 812,
+			"cleared_alpha": 812.0,
 			"desc": "See docs/art/batch17_nov17.csv (Batch 17, Nov 18).",
 			"from_px": [
-				512,
-				512
+				512.0,
+				512.0
 			],
 			"group": "prop",
 			"id": "BUFF-PROP-VEG-02",
@@ -972,8 +1030,8 @@
 			],
 			"priority": "2",
 			"px": [
-				505,
-				497
+				505.0,
+				497.0
 			],
 			"sheet_status": "Approved",
 			"size": "512x512 PNG, transparent",
@@ -986,11 +1044,11 @@
 			"aspect": 1.146,
 			"asset": "Cabbage 3",
 			"category": "Prop",
-			"cleared_alpha": 722,
+			"cleared_alpha": 722.0,
 			"desc": "See docs/art/batch17_nov17.csv (Batch 17, Nov 18).",
 			"from_px": [
-				512,
-				512
+				512.0,
+				512.0
 			],
 			"group": "prop",
 			"id": "BUFF-PROP-VEG-03",
@@ -1001,8 +1059,8 @@
 			],
 			"priority": "2",
 			"px": [
-				510,
-				445
+				510.0,
+				445.0
 			],
 			"sheet_status": "Approved",
 			"size": "512x512 PNG, transparent",
@@ -2278,11 +2336,11 @@
 			"aspect": 0.787,
 			"asset": "The Raw Deal sign",
 			"category": "Prop",
-			"cleared_alpha": 13283,
+			"cleared_alpha": 13283.0,
 			"desc": "See docs/art/batch18_nov18.csv (Batch 18, Nov 20).",
 			"from_px": [
-				1024,
-				1024
+				1024.0,
+				1024.0
 			],
 			"group": "prop",
 			"id": "BUFF-SIGN-RAWDEAL",
@@ -2293,8 +2351,8 @@
 			],
 			"priority": "2",
 			"px": [
-				796,
-				1012
+				796.0,
+				1012.0
 			],
 			"sheet_status": "Approved",
 			"size": "1024x1024 PNG, transparent",
@@ -2309,8 +2367,8 @@
 			"category": "Sky / backdrop",
 			"desc": "See docs/art/batch22.csv (Batch 22, Nov 29).",
 			"from_px": [
-				2172,
-				543
+				2172.0,
+				543.0
 			],
 			"group": "backdrop",
 			"id": "BUFF-SKY-CANDY",
@@ -2321,8 +2379,8 @@
 			],
 			"priority": "2",
 			"px": [
-				2048,
-				512
+				2048.0,
+				512.0
 			],
 			"sheet_status": "Approved",
 			"size": "4096x1024 PNG (wraps left to right)",
@@ -2365,11 +2423,11 @@
 			"aspect": 0.467,
 			"asset": "Grand Chef statue, standing",
 			"category": "Prop",
-			"cleared_alpha": 38483,
+			"cleared_alpha": 38483.0,
 			"desc": "See docs/art/batch17_nov17.csv (Batch 17, Nov 18).",
 			"from_px": [
-				1024,
-				1536
+				1024.0,
+				1536.0
 			],
 			"group": "prop",
 			"id": "BUFF-STATUE-GRANDCHEF-STANDING",
@@ -2380,8 +2438,8 @@
 			],
 			"priority": "2",
 			"px": [
-				710,
-				1521
+				710.0,
+				1521.0
 			],
 			"sheet_status": "Approved",
 			"size": "1024x1536 PNG, transparent",
@@ -2394,11 +2452,11 @@
 			"aspect": 1.496,
 			"asset": "Grand Chef statue, toppled",
 			"category": "Prop",
-			"cleared_alpha": 36315,
+			"cleared_alpha": 36315.0,
 			"desc": "See docs/art/batch17_nov17.csv (Batch 17, Nov 18).",
 			"from_px": [
-				1536,
-				1024
+				1536.0,
+				1024.0
 			],
 			"group": "prop",
 			"id": "BUFF-STATUE-GRANDCHEF-TOPPLED",
@@ -2409,8 +2467,8 @@
 			],
 			"priority": "2",
 			"px": [
-				1508,
-				1008
+				1508.0,
+				1008.0
 			],
 			"sheet_status": "Approved",
 			"size": "1536x1024 PNG, transparent",

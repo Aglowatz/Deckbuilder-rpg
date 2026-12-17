@@ -4,6 +4,22 @@ Leave instructions here for the overnight run (one per line). The run reads this
 
 Older open questions (Oct 17 overnight, the rebalance, the v0.4.0 playtest build) are in `docs/overnight/inbox_archive.md`.
 
+## Dec 17 day - questions logged during the run (the safest choice was taken)
+
+Brief: `docs/prompts/fable_dec17_art.md` (tag `pre-dec17-day`). Report: top of `docs/overnight_report.md` ("Dec 17 day"). Shots: `docs/overnight_shots/dec17d/`.
+
+**Part A (Batch 24)**
+
+1. **Uncommitted at the start:** only the brief itself, untracked. It is untouched and not committed (every commit adds files by name).
+2. **The fifth locked tile at Foil Fenwick's stall is the Gilded General Pack, not the Prismatic Pack.** The Prismatic Pack is hidden at his stall until the postgame, so UI-PACK-LOCKED-P would never have shown. The parcel now covers the Gilded General Pack's locked tile (the one unlocked by freeing all four zones) and the Prismatic Pack wherever it is shown locked. Say if the parcel was meant for something else.
+3. **STORY-FUNERAL is kept.** Nothing but the royal funeral scene used it, so by the brief it could go; it stays as the fall-back if the graveside file is ever missing, and an older test reads it. Say if you want it deleted (5 MB of source on the Drive, about 300 KB in the build).
+4. **The children's wheel (wheel 3) keeps the smaller villager.** The painted runner is a grown, broad Beefcake; scaled down he would not read as a child. Wheels 1 and 2 use the runner.
+5. **Agnes's sprite is drawn at full strength** (no see-through in code): the painting is already pale and misty at the hem, and at 72 % she vanished against the D.N.A.'s dark desk. She keeps her hover and slow bob. The sheet's four views became front, three-quarter, side and back; her talk frame is the front view (the sheet has no separate one).
+6. **Old Meatloaf is 2.8 m of picture** (was a 3.4 m slot): the painting includes his spatula, so the loaf itself is about 2.5 m.
+7. **NPC-PLAYER on the Drive differs from the game's copy** (a file dated Nov 6). The portrait importer picked it up; I put the game's copy back, because it is not part of Batch 24. Say if the Drive's version should go in.
+8. **LOAD-GAINLANDS had no row in the request sheet's CSV**; one was added so the nine pictures are nine rows. The old LOAD-GAINLANDS and STORY-CLENCH-THRONE in the Approved folder were moved to `Superseded/Batch 24 replaced/` on the Drive (nothing deleted). The nine files in Pending Review are untouched.
+9. **The importers print "Compile Error: Identifier not found: Session / GameLog"** when run headless, and still do their work. It is old noise, not from today; not fixed in this pass.
+
 ## Dec 17 - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec17.md` (tag `pre-dec17`). Report: top of `docs/overnight_report.md` ("Dec 17"). Shots: `docs/overnight_shots/dec17/`. Changed lines: `docs/dialogue/dec17_lines.csv`.

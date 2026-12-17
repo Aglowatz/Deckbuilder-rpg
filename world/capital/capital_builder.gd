@@ -1516,6 +1516,9 @@ const WHEEL_RUNNERS: Dictionary = {1: ["CITIZEN", Color(1.0, 0.92, 0.9)], 2: ["T
 ## Dec 17 (Part E): Batch 24's optional wheel-crew runner (CAP-WHEEL-RUNNER, imported as the set WHEEL_RUNNER with a walk
 ## strip). Once it is in, every wheel shows it instead of the walking citizens.
 const WHEEL_CREW_SET: String = "WHEEL_RUNNER"
+## Dec 17 day (Batch 24 in): the painted runner is a grown, broad-shouldered Beefcake. The third wheel's crew are children (Rollo's
+## line: "Some of those wheels had children on them"), so it keeps the smaller villager; a scaled-down adult would not read as a child.
+const WHEEL_CHILDREN: Array[int] = [3]
 
 
 static func wheel_runner_set(fallback: String, has: Callable = Callable()) -> String:
@@ -1554,7 +1557,7 @@ func _add_wheel_runner(node: Node3D, prop: CapitalLayout.Prop) -> void:
 	if _beefcakes_free():
 		return
 	var spec: Array = WHEEL_RUNNERS[n] as Array
-	var character: String = wheel_runner_set(str(spec[0]))
+	var character: String = str(spec[0]) if WHEEL_CHILDREN.has(n) else wheel_runner_set(str(spec[0]))
 	var runner_tint: Color = spec[1] as Color if character == str(spec[0]) else Color.WHITE
 	if not SpriteLibrary.has_character(character) or (SpriteLibrary.info(character).get("walk_dirs", []) as Array).is_empty():
 		crew["placeholder"] = true  # no painted runner: `docs/art_requests/batch24.csv` asks for one
