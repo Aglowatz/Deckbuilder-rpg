@@ -555,6 +555,8 @@ func _rebuild_preview() -> void:
 			view.set_meta("unseen", true)
 		view.mouse_filter = Control.MOUSE_FILTER_PASS
 		CardHoverZoom.attach(view)
+		if seen:
+			OwnedCaption.attach(view, card)  # Dec 17 (Part D): what a brew may give, and how many of it you have
 		holder.add_child(view)
 		var owned: Label = _ink("%d/%d" % [Session.owned_count(card.id), CopyCaps.own_cap(card)] if seen else "?/%d" % CopyCaps.own_cap(card), 17, PAPER_MUTED, HORIZONTAL_ALIGNMENT_CENTER)
 		owned.name = "Owned"
@@ -671,6 +673,7 @@ func _reveal(result: Alchemy.Result) -> void:
 	holder.name = "CraftedCard"
 	holder.mouse_filter = Control.MOUSE_FILTER_PASS
 	CardHoverZoom.attach(holder)
+	OwnedCaption.attach(holder, result.card)  # Dec 17 (Part D): the brewed card, with the count it brings you to
 	var frame: Control = Control.new()
 	frame.name = "CraftedCardFrame"
 	frame.size = card_size

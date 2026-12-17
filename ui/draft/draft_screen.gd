@@ -237,6 +237,7 @@ func _option(kind: String, id: String, index: int, card_scale: float = PICK_SCAL
 			tile.tooltip_text = ""
 			CardHoverZoom.set_height(tile, PICK_ZOOM_HEIGHT)
 			CardHoverZoom.attach(tile)
+			OwnedCaption.attach(tile, card)  # Dec 17 (Part D): the collection's count, on a draft-only pick too
 			label = "Take %s" % card.display_name
 		DraftEngine.KIND_EQUIPMENT:
 			var piece: EquipmentData = Session.content.equipment_piece(id)
@@ -746,6 +747,7 @@ func _fill_done(draft: DraftState) -> void:
 			view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			tile.add_child(view)
 			CardHoverZoom.attach(tile)
+			OwnedCaption.attach(tile, card)  # Dec 17 (Part D): the keep-one screen
 			if Session.draft_can_keep(id):
 				tile.pressed.connect(func() -> void: _keep(id))
 			else:
@@ -851,6 +853,7 @@ func _fill_dungeon_pick(draft: DraftState) -> void:
 		tile.z_index = 2  # an option grows over the deck below it, never under
 		CardHoverZoom.set_height(tile, 640.0)
 		CardHoverZoom.attach(tile)
+		OwnedCaption.attach(tile, card)  # Dec 17 (Part D): the champion's prize, the Trade Counter, the Chained Vault
 		tile.pressed.connect(func() -> void:
 			_chosen = index
 			_refresh())

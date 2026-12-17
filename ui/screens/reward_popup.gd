@@ -268,6 +268,7 @@ func _reroll() -> void:
 				tile.accept_event())
 		PadClick.enable(tile)
 		CardHoverZoom.attach(tile)  # Nov 18 day (Part 3)
+		OwnedCaption.attach(tile, summary.card_choices[index])  # Dec 17 (Part D)
 		row.add_child(tile)
 		_pick_tiles.append(tile)
 	body.add_child(row)
@@ -313,6 +314,7 @@ func _add_pick(body: VBoxContainer) -> void:
 				tile.accept_event())
 		PadClick.enable(tile)  # the pad's A on a focused card is the same click
 		CardHoverZoom.attach(tile)  # Nov 18 day (Part 3): the hovered / focused card grows to the battle preview's size
+		OwnedCaption.attach(tile, summary.card_choices[index])  # Dec 17 (Part D): quest rewards, gatekeepers, every "choose a card" pop-up
 		row.add_child(tile)
 		_pick_tiles.append(tile)
 	body.add_child(row)

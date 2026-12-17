@@ -133,12 +133,14 @@ static func zoom_in(target: Control, enabled: Callable = Callable(), held: int =
 	target.z_index = ZOOM_Z
 	Guard.hold(target, held)
 	_tween(target, new_scale, new_position, false)
+	OwnedCaption.show_for(target)  # Dec 17 (Part D): "You own 1/3" under an enlarged prize card
 
 
 static func zoom_out(target: Control) -> void:
 	if target == null or not is_instance_valid(target) or not is_zoomed(target):
 		return
 	target.remove_meta(&"zoom_on")
+	OwnedCaption.hide_for(target)
 	if active == target:
 		active = null
 	var rest: Dictionary = _rest(target)
@@ -152,6 +154,7 @@ static func snap_out(target: Control) -> void:
 	if target == null or not is_instance_valid(target) or not is_away(target):
 		return
 	target.remove_meta(&"zoom_on")
+	OwnedCaption.hide_for(target)
 	if active == target:
 		active = null
 	_kill_tween(target)
@@ -322,6 +325,8 @@ class Guard:
 	func _process(_delta: float) -> void:
 		if target == null or not is_instance_valid(target):
 			return
+		if CardHoverZoom.is_zoomed(target):
+			OwnedCaption.place(target)  # Dec 17 (Part D): the owned line follows the card as it grows
 		if not CardHoverZoom.is_zoomed(target):
 			if not CardHoverZoom.is_away(target):
 				set_process(false)
