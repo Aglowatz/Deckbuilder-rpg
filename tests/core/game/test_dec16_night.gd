@@ -169,3 +169,52 @@ func test_the_sims_report_a_capped_game_as_capped() -> void:
 	var source: String = FileAccess.get_file_as_string("res://core/sim/balance_sim.gd")
 	assert_true(source.contains("FightCap.begin("), "every simulated game runs under the cap")
 	assert_true(FileAccess.get_file_as_string("res://tools/draft_smoke_tool.gd").contains("FightCap.begin("), "and every fight of the draft smoke")
+
+
+# ---- Part C3: the slow fight the hunt caught (seed 9003, game 22: 30 units against 19, 25 s a step) -----------------------------------
+
+
+func _wide_board(mine: int, theirs: int) -> GameState:
+	var game: GameState = GameFactory.blank_game(9003022)
+	for index: int in range(mine):
+		GameFactory.add_to_field(game, 0, GameFactory.vanilla(4 + index % 5, 2 + index % 5))
+	for index: int in range(theirs):
+		GameFactory.add_to_field(game, 1, GameFactory.vanilla(3 + index % 4, 4 + index % 4))
+	return game
+
+
+func test_scoring_a_board_of_thirty_units_against_nineteen_stays_cheap() -> void:
+	var game: GameState = _wide_board(30, 19)
+	var scorer: AIEvaluator = AIEvaluator.new(AIPersonality.new())
+	scorer.package_sims = 0
+	var started: int = Time.get_ticks_usec()
+	scorer.evaluate(game, 0)
+	var took_ms: float = float(Time.get_ticks_usec() - started) / 1000.0
+	# before: up to 1 + 30 + 29 + ... packages for each of the two estimates (hundreds); now 1 + 6 rounds of 10 at most, each
+	assert_lt(scorer.package_sims, 2 * (1 + AIEvaluator.WIDE_ROUNDS * AIEvaluator.WIDE_CANDIDATES) + 1, "the work of one score is bounded (%d packages)" % scorer.package_sims)
+	assert_lt(took_ms, 40.0, "and one score takes a few milliseconds, not 150 (%.1f ms)" % took_ms)
+
+
+func test_a_whole_decision_on_that_board_takes_no_longer_than_a_breath() -> void:
+	var game: GameState = _wide_board(30, 19)
+	var personality: AIPersonality = AIPersonality.new()
+	personality.skill = 2
+	var ai: AIPlayer = AIPlayer.new(personality)
+	ai.deterministic = true
+	var started: int = Time.get_ticks_msec()
+	var action: GameAction = ai.choose_action(game)
+	var took: float = float(Time.get_ticks_msec() - started) / 1000.0
+	assert_not_null(action)
+	assert_lt(took, 8.0, "a Boss-skill decision counted by nodes (it took 42 s): %.1f s" % took)
+
+
+func test_an_ordinary_board_is_scored_as_before() -> void:
+	# up to WIDE_PACKAGE attackers the estimate tries every attacker in every round, as it always did
+	var game: GameState = _wide_board(AIEvaluator.WIDE_PACKAGE, 6)
+	var scorer: AIEvaluator = AIEvaluator.new(AIPersonality.new())
+	var attackers: Array[CardInstance] = game.players[0].units()
+	var blockers: Array[CardInstance] = game.players[1].units()
+	scorer.package_sims = 0
+	var estimate: Dictionary = scorer.attack_estimate(game, 0, attackers, blockers, -1, 200)
+	assert_gt(scorer.package_sims, AIEvaluator.WIDE_PACKAGE, "the full search ran: every attacker tried out of the package (%d packages)" % scorer.package_sims)
+	assert_true(estimate.has("face") and estimate.has("raw_face"))

@@ -560,6 +560,13 @@ func attack_estimate(state: GameState, _attacker_index: int, attackers: Array[Ca
 	return _estimate(state, a, b, expiring_for, defender_hp, false)
 
 
+const WIDE_PACKAGE: int = 12
+const WIDE_ROUNDS: int = 4
+const WIDE_CANDIDATES: int = 8
+## How many attack packages were played through (tests: the work one score of a board takes).
+var package_sims: int = 0
+
+
 ## Fast combat model: the attacker picks its package by marginal value - start with everyone, drop the unit whose presence costs the
 ## most, until every attacker pulls its weight - against the defender's greedy blocks (block when it kills the attacker and survives,
 ## trade when the attacker is worth at least as much, chump the biggest attackers only to stay alive). A package that is lethal with
@@ -580,14 +587,20 @@ func _estimate(state: GameState, attackers: Array[Fighter], blockers: Array[Figh
 		return everyone
 	var package: Array[Fighter] = ordered.duplicate()
 	var current: Dictionary = everyone
-	for _round: int in range(ordered.size()):
+	# Dec 16 night (the hang hunt): trying every attacker out of the package, round after round, grows with the cube of the board. At 30
+	# units against 19 one score of the board cost 150 ms (1 ms on an ordinary board), a sim decision 20 to 40 s and a live attack
+	# decision 4 s. A wide package (more than `WIDE_PACKAGE` attackers) gets `WIDE_ROUNDS` rounds, each over its `WIDE_CANDIDATES`
+	# weakest attackers (the ones that die for nothing). Boards up to `WIDE_PACKAGE` attackers are scored exactly as before.
+	var wide: bool = ordered.size() > WIDE_PACKAGE
+	for _round: int in range(WIDE_ROUNDS if wide else ordered.size()):
 		if package.size() <= 1:
 			break
 		var base_score: float = _package_score(current)
 		var worst: Fighter = null
 		var worst_gain: float = -0.0001
 		var worst_result: Dictionary = {}
-		for f: Fighter in package:
+		var tried: Array[Fighter] = package.slice(maxi(0, package.size() - WIDE_CANDIDATES)) if wide else package
+		for f: Fighter in tried:
 			var rest: Array[Fighter] = package.duplicate()
 			rest.erase(f)
 			var without: Dictionary = _simulate_package(state, rest, blockers, expiring_for, defender_hp, later)
@@ -644,7 +657,20 @@ static func _def(f: Fighter, later: bool) -> int:
 
 
 func _simulate_package(state: GameState, ordered: Array[Fighter], blockers: Array[Fighter], expiring_for: int, defender_hp: int, later: bool) -> Dictionary:
-	var free: Array[Fighter] = blockers.duplicate()
+	package_sims += 1
+	# Dec 16 night (the hang hunt): the same model as before, with each blocker's numbers read once and a "used" mark in place of
+	# erasing from a copy of the list (the inner loop runs attackers x blockers times for every package tried).
+	var count: int = blockers.size()
+	var b_attack: PackedInt32Array = PackedInt32Array()
+	var b_defense: PackedInt32Array = PackedInt32Array()
+	var used: PackedByteArray = PackedByteArray()
+	b_attack.resize(count)
+	b_defense.resize(count)
+	used.resize(count)
+	for index: int in range(count):
+		b_attack[index] = _atk(state, blockers[index], expiring_for, later)
+		b_defense[index] = _def(blockers[index], later)
+	var left: int = count
 	var face: int = 0
 	var my_loss: float = 0.0
 	var their_loss: float = 0.0
@@ -652,48 +678,63 @@ func _simulate_package(state: GameState, ordered: Array[Fighter], blockers: Arra
 	for attacker: Fighter in ordered:
 		var attack: int = _atk(state, attacker, expiring_for, later)
 		var attacker_defense: int = _def(attacker, later)
-		var best: Fighter = null
+		var best: int = -1
 		var best_rank: int = 0
-		for blocker: Fighter in free:
-			if not can_block(attacker, blocker):
-				continue
-			var it_kills: bool = _kills(blocker.toxic, attacker.unbreakable, _atk(state, blocker, expiring_for, later), attacker_defense)
-			var it_survives: bool = not _kills(attacker.toxic, blocker.unbreakable, attack, _def(blocker, later))
-			var rank: int = 0
-			if it_kills and it_survives:
-				rank = 3
-			elif it_kills and attacker.value >= blocker.value:
-				rank = 2
-			elif it_survives:
-				rank = 1
-			if rank > best_rank:
-				best_rank = rank
-				best = blocker
-		if best == null:
+		if not attacker.elusive and left > 0:
+			var needs_reach: bool = attacker.flying
+			var a_toxic: bool = attacker.toxic
+			var a_unbreakable: bool = attacker.unbreakable
+			var a_value: float = attacker.value
+			for index: int in range(count):
+				if used[index] == 1:
+					continue
+				var blocker: Fighter = blockers[index]
+				if needs_reach and not (blocker.flying or blocker.swat):
+					continue
+				var hit: int = b_attack[index]
+				var it_kills: bool = hit > 0 and not a_unbreakable and (blocker.toxic or hit >= attacker_defense)
+				var it_survives: bool = not (attack > 0 and not blocker.unbreakable and (a_toxic or attack >= b_defense[index]))
+				var rank: int = 0
+				if it_kills and it_survives:
+					rank = 3
+				elif it_kills and a_value >= blocker.value:
+					rank = 2
+				elif it_survives:
+					rank = 1
+				if rank > best_rank:
+					best_rank = rank
+					best = index
+					if rank == 3:
+						break  # nothing ranks higher, and the first of equals was always the one taken
+		if best < 0:
 			face += attack
 			unblocked.append(attacker)
 			continue
-		free.erase(best)
+		used[best] = 1
+		left -= 1
 		if best_rank >= 2:
 			my_loss += attacker.value
 		if best_rank == 2:
-			their_loss += best.value
+			their_loss += blockers[best].value
 		if attacker.bulldoze:
-			face += maxi(0, attack - _def(best, later))
+			face += maxi(0, attack - b_defense[best])
 	var raw_face: int = face
 	# Chump blocks only when the face damage would be lethal.
-	if face >= defender_hp and not free.is_empty():
+	if face >= defender_hp and left > 0:
 		for attacker: Fighter in unblocked:
-			if face < defender_hp or free.is_empty():
+			if face < defender_hp or left <= 0:
 				break
-			for blocker: Fighter in free:
-				if can_block(attacker, blocker):
-					free.erase(blocker)
+			for index: int in range(count):
+				if used[index] == 1:
+					continue
+				if can_block(attacker, blockers[index]):
+					used[index] = 1
+					left -= 1
 					var attack: int = _atk(state, attacker, expiring_for, later)
 					face -= attack
 					if attacker.bulldoze:
-						face += maxi(0, attack - _def(blocker, later))
-					their_loss += blocker.value
+						face += maxi(0, attack - b_defense[index])
+					their_loss += blockers[index].value
 					break
 	return {"face": face, "raw_face": raw_face, "my_loss": my_loss, "their_loss": their_loss}
 

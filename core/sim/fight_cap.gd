@@ -27,6 +27,8 @@ static var dump_paths: Array[String] = []
 ## Fights that went over a cap, and single actions slower than SLOW_ACTION_SECONDS (label -> seconds).
 static var capped: Array[String] = []
 static var slow_actions: Array[String] = []
+## Called with the game at a slow step (a tool's own measurements); unset in the game.
+static var on_slow: Callable = Callable()
 
 static var _mutex: Mutex = Mutex.new()
 static var _thread: Thread = null
@@ -60,6 +62,10 @@ func step(what: String) -> bool:
 	var now: int = Time.get_ticks_msec()
 	if _step_started > 0 and float(now - _step_started) / 1000.0 >= SLOW_ACTION_SECONDS:
 		slow_actions.append("%s: %.0f s for '%s' (turn %d)" % [label, float(now - _step_started) / 1000.0, _recent[_recent.size() - 1] if not _recent.is_empty() else "?", game.turn])
+		# the board as it stands now, with what was done last: a slow step is where a hang would begin
+		if on_slow.is_valid():
+			on_slow.call(game)
+		write_dump("a slow step: %.0f s between two actions (the last action and the thinking after it), now about to do '%s'" % [float(now - _step_started) / 1000.0, what])
 	_step_started = now
 	actions += 1
 	_recent.append("t%d seat %d: %s" % [game.turn, game.awaiting_player(), what])

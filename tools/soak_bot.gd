@@ -682,6 +682,10 @@ func _play_battle(battle: BattleScreen) -> void:
 
 func _after_step(in_battle: bool = false) -> void:
 	await _flush_errors()
+	# Dec 17 (Part B): a pick or reward screen must never be open while a conversation that is not its own is up
+	var under_dialogue: String = PickGuard.violation(get_tree())
+	if not under_dialogue.is_empty():
+		await _issue("PICK_UNDER_DIALOGUE", under_dialogue, under_dialogue)
 	var signature: String = _signature()
 	if signature == _last_signature:
 		_stuck += 1

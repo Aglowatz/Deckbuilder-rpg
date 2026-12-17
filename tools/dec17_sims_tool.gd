@@ -400,6 +400,8 @@ func _hunt() -> bool:
 	var seed_value: int = int(args.get("seed", 9000))
 	FightCap.dump_dir = "res://_logs/dec16_night"
 	FightCap.watch_stalls()
+	if args.has("probe"):
+		FightCap.on_slow = _probe_costs  # --probe: what the thinking costs at a slow step
 	var by_id: Dictionary = _specs()
 	var rooms: Array[EncounterSpec] = []
 	var room_ids: Array = by_id.keys()
@@ -420,7 +422,10 @@ func _hunt() -> bool:
 	var most_turns: int = 0
 	var kinds: Dictionary = {"deck against deck": 0, "the Pantry Mimic": 0, "castle and House of Gains rooms": 0}
 	var ended: int = 0
+	var only_game: int = int(args.get("game", -1))
 	for index: int in range(games):
+		if only_game >= 0 and index != only_game:
+			continue
 		rng.seed = hash([seed_value, index])
 		var made: Array = _random_deck(rng, "hunt %d-%d A" % [seed_value, index])
 		var deck: Deck = made[0]
@@ -469,3 +474,33 @@ func _hunt() -> bool:
 	for line: String in FightCap.slow_actions:
 		print("hunt: SLOW %s" % line)
 	return FightCap.capped.is_empty()
+
+
+## What one piece of the AI's thinking costs on the board of a slow step: a copy of the game, a score of the board, and a whole
+## decision at each skill, counted by nodes (the sims) and against the live game's clock (500 ms).
+func _probe_costs(game: GameState) -> void:
+	var who: int = game.awaiting_player()
+	if who < 0:
+		return
+	var started: int = Time.get_ticks_usec()
+	for i: int in 5:
+		game.clone(false, 1 - who)
+	var clone_ms: float = float(Time.get_ticks_usec() - started) / 5000.0
+	var scorer: AIEvaluator = AIEvaluator.new(AIPersonality.new())
+	started = Time.get_ticks_usec()
+	for i: int in 5:
+		scorer.evaluate(game, who)
+	var score_ms: float = float(Time.get_ticks_usec() - started) / 5000.0
+	var parts: PackedStringArray = []
+	for skill: int in [0, 1, 2]:
+		for by_nodes: bool in [true, false]:
+			var personality: AIPersonality = AIPersonality.new()
+			personality.skill = skill
+			var ai: AIPlayer = AIPlayer.new(personality)
+			ai.deterministic = by_nodes
+			var copy: GameState = game.clone()
+			started = Time.get_ticks_usec()
+			ai.choose_action(copy)
+			parts.append("skill %d %s %.1f s" % [skill, "by nodes" if by_nodes else "live clock", float(Time.get_ticks_usec() - started) / 1000000.0])
+	print("hunt: PROBE turn %d phase %d step %d, units %d against %d: a copy %.0f ms, a score %.0f ms; one decision: %s" % [game.turn, int(game.phase), int(game.combat_step),
+		game.players[0].units().size(), game.players[1].units().size(), clone_ms, score_ms, ", ".join(parts)])
