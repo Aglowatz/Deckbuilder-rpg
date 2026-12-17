@@ -510,7 +510,7 @@ func test_the_gilded_pantry_is_an_optional_fight_against_the_mimic() -> void:
 	assert_not_null(Bestiary.find("The Pantry Mimic"), "in the Collection Book")
 
 
-func test_the_mimic_copies_only_the_first_unit_you_play_each_game() -> void:
+func test_the_mimic_copies_only_the_first_two_units_you_play_each_game() -> void:
 	var game: GameState = _fight(2)
 	assert_true(_has(game.players[0].modifiers, Modifier.Kind.MIRROR_FIRST_UNIT))
 	assert_true(_has(game.players[0].modifiers, Modifier.Kind.MIRRORS), "and the room is under Mirrors")
@@ -524,16 +524,30 @@ func test_the_mimic_copies_only_the_first_unit_you_play_each_game() -> void:
 	var theirs: Array[CardInstance] = game.players[1].units()
 	assert_eq(theirs.size(), before + 1, "a copy stands on the Mimic's side")
 	assert_eq(theirs[theirs.size() - 1].data.display_name, unit.data.display_name)
-	# Dec 16 (Part B3): once a game. A second unit the same turn, and the first unit of the next turn, are not copied.
+	# Dec 16 (Part B3): once a game. Dec 16 night (the owner's answer): the first TWO units of the game, whenever they are played
+	# (here each on a later turn of the player's), and never a third.
 	assert_true(game.players[0].unit_mirrored_this_game)
+	assert_eq(game.players[0].units_mirrored_this_game, 1)
 	GameFactory.pass_turn(game)
 	GameFactory.pass_turn(game)
 	assert_eq(game.active, 0, "the player's next turn")
 	var foe_units: int = game.players[1].units().size()
+	var second: CardInstance = GameFactory.add_to_hand(game, 0, GameFactory.vanilla(1, 1, 1))
+	assert_true(game.play_card(0, second.uid), "the second unit of the game")
+	assert_eq(game.players[1].units().size(), foe_units + 1, "the second unit of the game is copied too")
+	assert_eq(game.players[0].units_mirrored_this_game, 2)
+	GameFactory.pass_turn(game)
+	GameFactory.pass_turn(game)
+	assert_eq(game.active, 0, "the player's turn after that")
+	foe_units = game.players[1].units().size()
 	var later: CardInstance = GameFactory.add_to_hand(game, 0, GameFactory.vanilla(2, 3, 1))
-	assert_true(game.play_card(0, later.uid), "the next turn's first unit is played")
-	assert_eq(game.players[1].units().size(), foe_units, "nor the first unit of a later turn")
-	assert_string_contains(JSON.stringify(JSON.parse_string(FileAccess.get_file_as_string("res://data/encounters/modifiers.json"))), "The first unit you play each game is copied for the Mimic.")
+	assert_true(game.play_card(0, later.uid), "the third unit of the game is played")
+	assert_eq(game.players[1].units().size(), foe_units, "the third is not copied, even as a turn's first unit")
+	assert_eq(game.players[0].units_mirrored_this_game, 2)
+	assert_string_contains(JSON.stringify(JSON.parse_string(FileAccess.get_file_as_string("res://data/encounters/modifiers.json"))), "The first two units you play each game are copied for the Mimic.")
+	assert_eq(Modifier.mirror_copies_per_game(Modifier.mirror_per_game(2)), 2)
+	assert_eq(Modifier.mirror_copies_per_game(Modifier.MIRROR_ONCE_A_GAME), 1)
+	assert_eq(Modifier.mirror_copies_per_game(1), 0, "Perfect Form: the first unit of every turn, no limit by game")
 
 
 func test_beating_the_mimic_pays_a_gilded_pack_and_a_choice_of_one_boon() -> void:

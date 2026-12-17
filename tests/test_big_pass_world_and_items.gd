@@ -170,7 +170,7 @@ func test_the_pantry_mimic_has_28_hp() -> void:
 		for foe: Variant in (foes as Dictionary).values():
 			if foe is Dictionary and str((foe as Dictionary).get("name", "")) == "The Pantry Mimic":
 				found = true
-				assert_eq(int((foe as Dictionary)["hp"]), 28)
+				assert_eq(int((foe as Dictionary)["hp"]), 60, "Dec 16 night: two copies a game and more HP (it was 28)")
 	assert_true(found, "the Mimic is in the castle")
 
 

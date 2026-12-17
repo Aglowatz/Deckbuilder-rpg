@@ -805,7 +805,7 @@
 					"name": "The Pantry Mimic",
 					"deck": "gourmand_control",
 					"size": 33,
-					"hp": 28,
+					"hp": 60,
 					"icon": "delapouite/chef-toque",
 					"ai": "Balanced"
 				},
@@ -1012,7 +1012,7 @@
 				}
 			},
 			"blurbs": {
-				"2": "Optional and hard: the Pantry Mimic copies the first unit you play. Beat it for a Gilded Pack and one strong boon for the last fight.",
+				"2": "Optional and hard: the Pantry Mimic copies the first two units you play. Beat it for a Gilded Pack and one strong boon for the last fight.",
 				"3": "A fight: the Hedge Trimmer Guard keeps the courtyard square.",
 				"4": "A choice: the shapeshifter's notes. Something for the next fight, at a price.",
 				"5": "A fight: the Gallery Curator and a thousand portraits of one man.",
