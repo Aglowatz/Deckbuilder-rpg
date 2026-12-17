@@ -2,7 +2,7 @@
 
 Brief: `docs/prompts/fable_dec17.md` (tag `pre-dec17`). Shots: `docs/overnight_shots/dec17/`. Questions logged: `docs/overnight_inbox.md`, "Dec 17" (13 items; the decisions are at the end of this section). Changed lines: `docs/dialogue/dec17_lines.csv` (10 rows, with `_ids.txt`). **Nothing was uploaded anywhere.**
 
-The Dec 16 night brief had not been run, so it was done first, as Part 0: its own section follows this one ("Dec 16 night"), with the cause of the draft smoke's hang. The only uncommitted files at the start were the two briefs themselves (`docs/prompts/fable_dec16_night.md`, `docs/prompts/fable_dec17.md`), untracked; I have not touched or committed them.
+The Dec 16 night brief had not been run, so it was done first, as Part 0: its own section follows this one ("Dec 16 night"), with the cause of the draft smoke's hang. The only uncommitted files at the start were the two briefs themselves (`docs/prompts/fable_dec16_night.md`, `docs/prompts/fable_dec17.md`), untracked. Their contents are untouched, but they are now committed: a broad `git add` of `docs/` took them along in commit `a11414697`. That was not intended (the brief says to leave uncommitted changes alone); I left it rather than rewrite pushed history. The Dec 16 brief was committed the same way.
 
 Your save folder was hashed before and after every check: `b0d7d9deb930` throughout, unchanged. Your Godot was not open at any check or export, so nothing was skipped.
 

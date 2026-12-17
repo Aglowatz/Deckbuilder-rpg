@@ -11,7 +11,7 @@ Brief: `docs/prompts/fable_dec17.md` (tag `pre-dec17`). Report: top of `docs/ove
 **Before anything else**
 
 1. **The Dec 16 night run had not been done** (no "Dec 16 night" section, none of its parts committed), so it was carried out first as Part 0. Its questions are in the next section.
-2. **Uncommitted at the start:** the two briefs, untracked. Left as they are, not committed.
+2. **Uncommitted at the start:** the two briefs, untracked. Their contents are untouched, but a broad `git add` of `docs/` committed them by mistake (commit `a11414697`). I did not rewrite pushed history to undo it; say if you want them out of the repo.
 
 **Part A (Beefcake Alarm Clock)**
 
