@@ -550,7 +550,7 @@ Every piece worn in a short scripted fight and checked against the expectation w
 | Red Tape Dispenser | Relic | At the start of your turn, create 1 Red Tape. | pass |  |
 | Refusemancer Seed Satchel | Relic | At the start of your turn, your units get +0/+1 permanently. | pass |  |
 | Sideboard Satchel | Relic | When a duel starts, draw 2 cards and gain 2 HP. | pass |  |
-| Siphon's Lens | Relic | You draw an extra card each turn. Max HP -2. | pass |  |
+| Siphon's Lens | Relic | You draw an extra card each turn and gain 1 energy of any Path each turn. Max HP -2. | pass |  |
 | Velvet Rope | Relic | Your Gourmand units get +1/+2. They have Wallflower (they cannot attack). | pass |  |
 | Card-Sleeve Gauntlets | Weapon | When a duel starts, deal 2 damage to the opponent. | pass |  |
 | Clipwell's Golden Shears | Weapon | Whenever the opponent declares attackers, deal 2 damage to each of them. | pass |  |

@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://core/data/modifier.gd" id="1_oprte"]
 [ext_resource type="Script" path="res://core/data/card_data.gd" id="2_ou4yn"]
 [ext_resource type="Script" path="res://core/data/equipment_data.gd" id="3_8ofnl"]
+[ext_resource type="Script" path="res://core/data/effect_data.gd" id="4_lens1"]
 
 [sub_resource type="Resource" id="Resource_8glss"]
 script = ExtResource("1_oprte")
@@ -13,12 +14,23 @@ script = ExtResource("1_oprte")
 kind = 7
 value = 1
 
+[sub_resource type="Resource" id="Resource_lensa"]
+script = ExtResource("4_lens1")
+target = 1
+op = 13
+amount = 1
+
+[sub_resource type="Resource" id="Resource_lensb"]
+script = ExtResource("1_oprte")
+kind = 11
+effect = SubResource("Resource_lensa")
+
 [resource]
 script = ExtResource("3_8ofnl")
 id = "siphons_lens"
-description = "You draw an extra card each turn. Max HP -2."
+description = "You draw an extra card each turn and gain 1 energy of any Path each turn. Max HP -2."
 advanced = true
 flavor_text = "A glass lens from the draining chamber, ground to see all four Paths at once. It was built to measure a boy. It works much better on someone who is allowed to look back."
 rarity = 2
 source_name = "Siphon's Lens"
-modifiers = Array[ExtResource("1_oprte")]([SubResource("Resource_8glss"), SubResource("Resource_6omtt")])
+modifiers = Array[ExtResource("1_oprte")]([SubResource("Resource_8glss"), SubResource("Resource_6omtt"), SubResource("Resource_lensb")])

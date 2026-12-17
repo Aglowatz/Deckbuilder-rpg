@@ -62,6 +62,14 @@ max HP; the Sucker Punch Mitts are an Uncommon with a max-HP cost; the Galoshes 
 the four lieutenants' relics, the Crown of Mild Hubris, the Four-Seal Signet, Siphon's Lens and the Phial of First Water were brought up to
 their rarity's worth; the Reckless Tonic heals 5. Prices: `docs/design/economy.md`.
 
+## Dec 17 day (the owner's brief)
+
+**Siphon's Lens** also gives 1 energy of any Path at the start of each of the wearer's turns (it keeps the extra card and Max HP -2):
+"You draw an extra card each turn and gain 1 energy of any Path each turn. Max HP -2." The energy is the floating any-Path energy
+the game already had (`PlayerState.POOL_ANY`, what "add one energy of any Path" gives); `EffectResolver` learned `ADD_ENERGY` so a
+start-of-turn equipment effect can give it. Sim (`docs/design/sim/dec17d/siphons_lens.md`, level 25 heroes, 320 games a row):
+relic slot empty 43%, the Lens as it was 47%, the Lens now 62%.
+
 ## Nov 22 (the owner's answers to the item table of `docs/balance_report_nov21.md`, section 5)
 
 Six pieces changed, three stay: the Gladiator's Net gives -1/-1 to the first enemy unit to enter each turn (either player's turn;

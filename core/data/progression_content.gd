@@ -231,9 +231,11 @@ static func _add_zone_pieces(result: Dictionary) -> void:
 ## Brief 16, Group G: the exclusive reward of the Four-Seal Vault (never sold): a relic that holds one of each Path's Resources and a little extra life.
 ## Story v2 Part H: the Path-ology Lab's first-clear equipment (placeholder numbers).
 static func _add_lab_gear(result: Dictionary) -> void:
-	var lens: EquipmentData = _piece("siphons_lens", "Siphon's Lens", EquipmentData.Slot.RELIC, "A glass lens from the draining chamber, ground to see all four Paths at once. You draw an extra card each turn. Max HP -2.", [
+	var lens: EquipmentData = _piece("siphons_lens", "Siphon's Lens", EquipmentData.Slot.RELIC, "A glass lens from the draining chamber, ground to see all four Paths at once. You draw an extra card each turn and gain 1 energy of any Path each turn. Max HP -2.", [
 		_mod(K.MAX_HP, -2),  # Fable Nov 22 night: was +2 (an extra card a turn had no price)
 		_mod(K.EXTRA_DRAWS, 1),
+		# Dec 17 day (Part C): and 1 energy of any Path at the start of each of the wearer's turns
+		_mod_effect(K.START_OF_TURN_EFFECT, _effect(CardEnums.EffectOp.ADD_ENERGY, 1, CardEnums.TargetKind.CONTROLLER)),
 	], true)  # Oct 29: an Epic's worth (it drew one card on the first turn only)
 	lens.flavor_text = "It was built to measure a boy. It works much better on someone who is allowed to look back."
 	_add(result, lens)

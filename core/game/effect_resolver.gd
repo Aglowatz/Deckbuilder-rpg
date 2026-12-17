@@ -195,6 +195,14 @@ static func _apply(state: GameState, effect: EffectData, ctx: EffectContext, tar
 				state.deal_damage_to_player(ctx.source_uid, player_index, effect.amount)
 			else:
 				state.deal_damage_to_unit(ctx.source_uid, card, effect.amount)
+		CardEnums.EffectOp.ADD_ENERGY:
+			# Dec 17 day (Part C, Siphon's Lens): `amount` energy of any Path for that player, in the same floating pool an
+			# "add one energy of any Path" ability fills (PlayerState.POOL_ANY). It is spent like any energy and is gone at the
+			# end of the turn. (An item's ADD_ENERGY names a Path and is resolved by GameState.use_item.)
+			if is_player and effect.amount > 0:
+				for i: int in range(effect.amount):
+					state.players[player_index].pool.append(PlayerState.POOL_ANY)
+				state.emit_event(GameEvent.Type.ENERGY_ADDED, player_index, ctx.source_uid, 0, effect.amount)
 		CardEnums.EffectOp.HEAL:
 			if is_player:
 				state.gain_hp(player_index, effect.amount)
