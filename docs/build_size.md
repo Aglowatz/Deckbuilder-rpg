@@ -1,17 +1,17 @@
-Estimated export payload: **873.0 MB** (8002 source files)
+Estimated export payload: **875.7 MB** (8028 source files)
 
 | Category | Files | MB |
 |---|---:|---:|
 | audio: music/ambience | 126 | 303.8 |
-| other images | 1116 | 237.3 |
+| other images | 1118 | 239.0 |
 | world textures (TEX/ENV/DEC, kit) | 157 | 82.1 |
-| UI and icons | 1863 | 52.9 |
-| world test art (assets/art/world_test) | 1533 | 42.6 |
-| other (scripts, scenes, data) | 1305 | 41.1 |
+| UI and icons | 1864 | 53.1 |
+| world test art (assets/art/world_test) | 1553 | 42.9 |
+| other (scripts, scenes, data) | 1306 | 41.1 |
 | card art | 727 | 24.7 |
 | audio: sfx | 504 | 17.6 |
-| portraits | 136 | 16.3 |
-| backgrounds/key art | 56 | 13.9 |
+| portraits | 137 | 16.4 |
+| backgrounds/key art | 57 | 14.3 |
 | 3D models | 310 | 10.4 |
 | maps | 24 | 9.7 |
 | sprites (characters/cosmetics) | 42 | 7.3 |
@@ -19,7 +19,7 @@ Estimated export payload: **873.0 MB** (8002 source files)
 | world: normal/roughness maps | 54 | 4.5 |
 | vendor screens | 15 | 2.4 |
 | fonts | 5 | 0.6 |
-| **Total** | 8002 | **873.0** |
+| **Total** | 8028 | **875.7** |
 
 ### 30 largest files (packed size)
 

@@ -1,3 +1,112 @@
+# Dec 17 day - Batch 24 in the game, Elowen over the opening hand, Siphon's Lens
+
+Brief: `docs/prompts/fable_dec17_art.md` (tag `pre-dec17-day`). Shots: `docs/overnight_shots/dec17d/`. Questions logged: `docs/overnight_inbox.md`, "Dec 17 day" (9 items; the decisions are at the end of this section). Sheet changes: `docs/design/card_text_changes_dec17_day.md`. **Nothing was uploaded anywhere.**
+
+The only uncommitted file at the start was the brief itself, untracked. It is untouched and not committed. Your save folder was hashed before and after every check: `d2b1bbf322c5` throughout, unchanged. Your Godot was not open at any check or export, so nothing was skipped.
+
+**In one paragraph.** Every part is done. The nine Batch 24 pictures are in the game, copied (not moved) and unedited, with three framing fixes in code. Elowen's card covered Keep Hand and Mulligan because the Opening hand box was drawn underneath the cards on the board; the box now has its own top layer, and a smoke over 12 fights with mouse, keyboard and pad fails if anything ever covers it again. Siphon's Lens gives 1 energy of any Path each turn on top of what it did. That makes it much stronger: 62% of games won with it against 47% with the old Lens (decision 1).
+
+| Part | Done | Where to look |
+|---|---|---|
+| A. Batch 24 import | yes, all nine | `a1` to `a8` |
+| B. Elowen over the opening hand | cause found, fixed, smoke and tests | `b0_..._before.jpg`, `b1_..._after.jpg` |
+| C. Siphon's Lens | yes, with a before and after sim | "The Lens sim" |
+| D. Checks, both builds, report | yes: both builds exported and checked | "Checks and builds" |
+
+### Part A: Batch 24
+
+| Picture | Where it shows | Shot |
+|---|---|---|
+| NPC-AGNES-GHOST | Agnes Overdue's portrait wherever she speaks; the code tint is off for her | `a1_agnes_ghost_portrait.jpg` |
+| AGNES-SPRITE-GHOST | Agnes in the D.N.A. lobby: front, three-quarter, side and back views, hovering | `a2_agnes_ghost_sprite_*.jpg` |
+| STORY-GRAVESIDE | the royal funeral scene | `a3_graveside_royal_funeral_line_*.jpg` |
+| STORY-CLENCH-THRONE | Chancellor Clench's throne room scenes | `a4_clench_throne_room_beat_*.jpg` |
+| UI-PACK-LOCKED-P | the locked fifth tile at Foil Fenwick's stall | `a5_fenwick_stall_prismatic_pack_locked.jpg` |
+| BUFF-NPC-OLD-MEATLOAF-BROKEN / -MENDED | Old Meatloaf by the pantry wall, before and after his quest | `a6_old_meatloaf_*.jpg` |
+| LOAD-GAINLANDS | the loading screen into the Gainlands | `a7_gainlands_loading_screen.jpg` |
+| CAP-WHEEL-RUNNER | the runners of energy wheels 1 and 2 in the Capital | `a8_capital_wheel_*.jpg` |
+
+**Framing fixes, all in code (the art is untouched):**
+
+- **Old Meatloaf** is 2.8 m of picture; the slot was 3.4 m. The painting includes his spatula, so the loaf itself is about 2.5 m.
+- **The children's wheel (wheel 3)** keeps the small villager. The painted runner is a grown, broad Beefcake and does not read as a child when scaled down (decision 4).
+- **Fenwick's fifth tile** is the Gilded General Pack, not the Prismatic Pack, which is hidden at his stall until the postgame. The parcel is on that tile, and on the Prismatic Pack wherever it is shown locked (decision 2).
+- **Agnes's sprite** is drawn at full strength with a hover and a slow bob. At 72% see-through she vanished against the D.N.A.'s dark desk (decision 5).
+
+The CSV (`docs/art_requests/batch24.csv`) has all nine rows as imported; LOAD-GAINLANDS had no row and got one. The older LOAD-GAINLANDS and STORY-CLENCH-THRONE in the Approved folder went to `Superseded/Batch 24 replaced/` on the Drive; nothing was deleted and Pending Review is as you left it. The debug-mesh probe found 0 problems in the three areas the new sprites stand in. Test: `tests/test_batch24_import.gd` (8 tests).
+
+### Part B: Elowen over the opening hand
+
+**Reproduced** in the Dr. Ambrose Siphon fight with Elowen as the ally: her card sat over the Keep Hand and Mulligan buttons (`b0_elowen_over_the_opening_hand_before.jpg`).
+
+**Cause.** The Opening hand box was an ordinary part of the battle's overlay, at the bottom of the draw order. Cards on the board are lifted above that. An ally's card stands in the middle of your row, exactly where the box is, so it drew over the box and took the clicks. It was never only Elowen: Flex did the same in the House of Gains boss fight. Boss intros were not part of it; they already finish before the box appears.
+
+**Fix.** The box has its own layer at the top of the battle's pop-up layers, made when the box opens and removed when it closes. Nothing on the board can be above it, and it takes input first (`b1_opening_hand_on_top_after.jpg`).
+
+**Checked.** A new smoke (`tools/run_opening_hand_smoke.sh`) opens 12 fights and keeps or mulligans by mouse, by Space and by controller: Siphon with and without Elowen, Clench with Flex, Primm's three phases with four leaders, the four vault trials, a draft fight and a practice duel. 36 cases, 0 failures. Run against the old layering it fails in exactly the Elowen and Flex fights. The soak bot now also reports anything drawn over the box. Tests: `tests/ui/test_dec17d_opening_hand.gd` (6 tests).
+
+### Part C: Siphon's Lens
+
+- **Text:** "You draw an extra card each turn and gain 1 energy of any Path each turn. Max HP -2." The extra draw and the Max HP cost are as they were.
+- **How it works.** It reuses the floating-energy pool that cards like the energy tonics already use: 1 energy that pays any Path or a generic cost, added at the start of each of your turns (the first too), gone at the end of the turn if unspent. It never piles up.
+- **Stacking and caps.** There is no energy cap in the game. There is one relic slot, so two Lenses cannot be worn. It adds plainly to other energy sources and to cost cuts.
+- **Where it shows.** The new text is read from the piece itself, so every screen that shows the piece shows it. The piece keeps its id; saves that hold it need nothing.
+- **Audits:** gear audit 94 pieces and stacks, 0 failing, with a new case for the Lens. Card audit 371 cards, 0 failed. Tests: `tests/core/test_dec17d_siphons_lens.gd` (5 tests).
+
+### The Lens sim
+
+Level 25 heroes of all four Paths against eight late fights, 320 games a row, same seeds (`docs/design/sim/dec17d/siphons_lens.md`).
+
+| Relic slot | Won | Beefcake | Gourmand | Refusemancer | Necrocrat |
+|---|---:|---:|---:|---:|---:|
+| Empty | 43% | 39% | 43% | 50% | 40% |
+| Lens as it was | 47% | 41% | 43% | 50% | 53% |
+| **Lens now** | **62%** | 58% | 68% | 61% | 63% |
+| The model's usual relic (Dog-Eared Bookmark) | 44% | 39% | 43% | 53% | 44% |
+
+The new Lens is worth 15 points over the old one and 18 over the usual relic. The usual relic moves the result by about a point. It is too strong for a cost of 2 Max HP; the change is applied as asked (decision 1). Dr. Ambrose Siphon's own fight is 0 of 40 in every row at this setting, so the Lens does not help there.
+
+### Sheet changes
+
+`docs/design/card_text_changes_dec17_day.md`: one equipment row (Siphon's Lens, Effect column) and the nine art rows as imported. Nothing on the card, token or item sheets changed.
+
+### Checks and builds
+
+| Check | Result |
+|---|---|
+| All test shards | 4,727 of 4,732 passed on the full run; 3 failed, 2 risky or pending. The 3 were follow-ons from Batch 24 (see below) and pass now. The full suite was not run again after that fix; the four affected files were (44 tests, all pass). |
+| Card and gear audit | 371 cards, 94 pieces, 181 encounter rules: 0 failing |
+| Opening hand, pick dialogue, draft smokes | all pass (draft: 593 checks, 41 fights) |
+| Walk smokes (Buffet, D.N.A., Capital, Crosspath, Gainlands, Dump, hub, reach) | all pass |
+| Gamepad smoke | passes |
+| Probes (feet, bunting, marker, building overlap, NPC visibility, fade, quest hand-in, signs, rift station, debug mesh, hover) | all pass |
+| Four story bots, one after another | all four finish |
+| Soak, 25 minutes, save guard on | 1,822 steps, 0 issues |
+
+**The three test failures.** Agnes's ghost portrait had no face square for the small icons; it is measured now. Two older shop tests still expected Fenwick's fifth tile to have no painted parcel; they now expect it.
+
+**Builds (1.0.0).**
+
+| Build | Zip | Exported smoke | Three play checks, seed, test bug report |
+|---|---:|---|---|
+| Normal | 835.8 MB | passed | all five finish, 0 script errors |
+| Slim (`-slim`) | 817.8 MB | passed | all five finish, 0 script errors |
+
+### What's left
+
+- The art audit was not run: the repo's art audit tools build review sheets and are not a pass/fail check. The Batch 24 test and the shots cover the nine pictures.
+- The importers print "Compile Error: Identifier not found: Session / GameLog" when run headless and still do their work. Old noise, not fixed here.
+- The Drive's NPC-PLAYER differs from the game's copy and is not part of Batch 24; the game's copy was kept (decision 6).
+
+### Decisions
+
+1. **Siphon's Lens is too strong at 2 Max HP.** Recommendation: keep the energy and raise the cost to Max HP -5, then run the same sim again; the aim is about 50%. The other option is to start the energy on your second turn.
+2. **The four-colour parcel is on the Gilded General Pack's tile.** Recommendation: keep it; that is the tile players see locked. Say if it was meant only for the Prismatic Pack.
+3. **STORY-FUNERAL is still in the repo** as the fall-back for the graveside. Recommendation: delete it next pass; nothing else uses it (about 300 KB in the build).
+4. **Wheel 3 keeps the villager.** Recommendation: keep, or order a child-sized runner if you want all three painted.
+5. **Agnes's sprite at full strength.** Recommendation: keep; the painting is already pale and misty.
+6. **NPC-PLAYER on the Drive differs from the game's.** Recommendation: leave the game's copy unless the Drive's was meant as a replacement.
+
 # Dec 17 - Beefcake Alarm Clock, the dialogue stuck over prize picks, Flex's robes, "You own 1/3", Batch 24 slots
 
 Brief: `docs/prompts/fable_dec17.md` (tag `pre-dec17`). Shots: `docs/overnight_shots/dec17/`. Questions logged: `docs/overnight_inbox.md`, "Dec 17" (13 items; the decisions are at the end of this section). Changed lines: `docs/dialogue/dec17_lines.csv` (10 rows, with `_ids.txt`). **Nothing was uploaded anywhere.**
