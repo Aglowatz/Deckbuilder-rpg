@@ -35,6 +35,8 @@ class Result:
 	var first_player_games: int = 0
 	var first_player_wins: int = 0
 	var items_used: int = 0
+	## Dec 16 night: games that ran past the turn or action cap (`FightCap`; each has a dump)
+	var capped: int = 0
 	## card id -> {"games": games it was played in, "wins": of those, won, "plays": total plays}
 	var cards: Dictionary = {}
 
@@ -160,6 +162,8 @@ static func play_game(content: ContentSet, player: PlayerSpec, encounter: Encoun
 	var steps: int = 0
 	var item_turn: int = -1
 	var used_this_turn: Dictionary = {}
+	# Dec 16 night (Part C): every sim fight is capped and, past the cap, written down (`FightCap`)
+	var cap: FightCap = FightCap.begin(game, "%s against %s, seed %d" % [player.label, encounter.id, seed_value])
 	while not game.is_over() and steps < MAX_STEPS_PER_GAME:
 		steps += 1
 		var who: int = game.awaiting_player()
@@ -169,6 +173,8 @@ static func play_game(content: ContentSet, player: PlayerSpec, encounter: Encoun
 				used_this_turn.clear()
 			if SimItemPolicy.act(game, 0, items, content, used_this_turn):
 				result.items_used += 1
+				if not cap.step("uses an item"):
+					break
 				continue
 		var action: GameAction = ais[who].choose_action(game)
 		if who == 0 and (action.type == GameAction.Type.PLAY or action.type == GameAction.Type.ACTIVATE_ABILITY):
@@ -177,10 +183,15 @@ static func play_game(content: ContentSet, player: PlayerSpec, encounter: Encoun
 				played[card.data.id] = int(played.get(card.data.id, 0)) + 1
 		if trace:
 			print("  step %d turn %d seat %d: %s" % [steps, game.turn, who, action.describe() if action.has_method("describe") else str(action.type)])
+		if not cap.step(action.describe()):
+			break
 		if not game.apply_action(action):
 			result.illegal_actions += 1
 			if not game.apply_action(GameAction.pass_phase(who)):
 				break
+	cap.finish()
+	if cap.over:
+		result.capped += 1
 	# Bookkeeping.
 	result.games += 1
 	var won: bool = game.winner == 0

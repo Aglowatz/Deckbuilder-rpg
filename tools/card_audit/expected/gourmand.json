@@ -15,7 +15,7 @@
 	"G-11": {"kw": [], "cases": [{"do": ["play", "act 0 picks=M1", "= dead M1", "= res me ingredient +2", "noact 0 picks=M2"]}]},
 	"G-12": {"kw": [], "cases": [{"do": ["play", "act 0", "= res me ingredient -2", "= tok me T-05 +1", "= tokstat me T-05 3/3", "noact 0"]}]},
 	"G-13": {"kw": [], "cases": [{"do": ["play", "act 0", "= res me ingredient -1", "= hp me +2", "act 0", "= hp me +4", "= res me ingredient -2"]}]},
-	"G-14": {"kw": [], "cases": [{"setup": ["field me tok T-05 as GO", "field opp tok T-05 as EGO"], "do": ["play", "= stat GO 4/4", "= stat M1 2/2", "= stat EGO 3/3"]}]},
+	"G-14": {"kw": [], "cases": [{"setup": ["field me tok T-05 as GO", "field me tok T-02 as RT", "field opp tok T-05 as EGO"], "do": ["play", "= stat GO 4/4", "= stat RT 2/2", "= stat M1 2/2", "= stat EGO 3/3"]}]},
 	"G-15": {"kw": [], "cases": [{"do": ["play", "= res me ingredient +0", "nextturn", "= res me ingredient +1", "nextturn", "= res me ingredient +2"]}]},
 	"G-16": {"kw": [], "cases": [{"do": ["play", "= self trap me", "endturn", "oppattack E1", "= stat E1 1/1", "= self refuse me", "= onfield E1 opp"]},
 		{"name": "a 4-attack attacker does not spring it", "do": ["play", "endturn", "oppattack E3", "= self trap me", "= hp me -4"]}]},

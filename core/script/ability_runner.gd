@@ -6,6 +6,13 @@ extends RefCounted
 
 ## Nested resolutions deeper than this are cut off (guards against infinite trigger loops).
 const MAX_DEPTH: int = 14
+## Dec 16 night (Part C, the safety net): the most abilities one chain may resolve, counted from the ability that started it (a
+## card played, an ability used, a turn-start effect) through everything it sets off. The depth limit above stops a loop that
+## runs straight down; it does not stop one that fans out (each trigger setting off two more is 16,000 resolutions at depth 14).
+## Past this number the rest of the chain is dropped, the game notes it (`GameState.chain_cuts`, a warning in the log) and play
+## goes on: the player is never frozen. The biggest chains the card audit and the sims produce resolve a few dozen abilities,
+## so no legal play comes near it.
+const MAX_CHAIN: int = 2000
 
 ## Names usable as values or selectors inside effects and conditions (the importer reports anything else as unsupported).
 const VALUE_NAMES: Array[String] = [
@@ -34,6 +41,14 @@ const AMOUNT_ANSWER: String = "_amount_answer"
 static func resolve(ctx: AbilityContext) -> bool:
 	var state: GameState = ctx.state
 	if state.is_over() or state.trigger_depth >= MAX_DEPTH:
+		return false
+	if state.trigger_depth == 0:
+		state.chain_count = 0
+	state.chain_count += 1
+	if state.chain_count > MAX_CHAIN:
+		if state.chain_count == MAX_CHAIN + 1:
+			state.chain_cuts += 1
+			push_warning("Loop limit: a chain of more than %d abilities was stopped (turn %d, started by %s)." % [MAX_CHAIN, state.turn, ctx.source.data.display_name if ctx.source != null else "a rule"])
 		return false
 	if ctx.ability.condition != null and not _condition_holds(ctx):
 		return false

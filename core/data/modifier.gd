@@ -236,6 +236,16 @@ const ANY_COLOR: int = -1
 ## Dec 16: a MIRROR_FIRST_UNIT rule of this value copies only the first unit of the whole game (the Pantry Mimic); below it, the first each turn.
 const MIRROR_ONCE_A_GAME: int = 2
 
+
+## Dec 16 night: the value of a MIRROR_FIRST_UNIT rule that copies the first `copies` units of the whole game (1 = MIRROR_ONCE_A_GAME).
+static func mirror_per_game(copies: int) -> int:
+	return MIRROR_ONCE_A_GAME - 1 + maxi(1, copies)
+
+
+## How many units a MIRROR_FIRST_UNIT rule of this value copies in a game; 0 = no limit by game (the first of each turn).
+static func mirror_copies_per_game(value: int) -> int:
+	return 0 if value < MIRROR_ONCE_A_GAME else value - MIRROR_ONCE_A_GAME + 1
+
 @export var kind: Kind = Kind.MAX_HP
 @export var value: int = 0
 @export var value2: int = 0

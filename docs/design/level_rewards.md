@@ -36,7 +36,7 @@ Every level grants something; **bold** levels are the big unlocks (the level-up 
 | 27 | 11305 | Sable's deepest drawer | Unlocks a small batch of rarer cards at Sable's stall. Gilded General Pack. |
 | **28** | 12085 | **The home stretch** | 215 gold. Gilded General Pack. +1 starting HP (29). |
 | 29 | 12900 | Almost a legend | 255 gold. Gilded General Pack. |
-| **30** | 13750 | **Legend of Pathwork** | Legendary cards: up to 3 copies in a deck. Prismatic Pack. Wizard Hat (cosmetic). +1 starting HP (30). |
+| **30** | 13750 | **Legend of Pathordia** | Legendary cards: up to 3 copies in a deck. Prismatic Pack. Wizard Hat (cosmetic). +1 starting HP (30). |
 
 ## Anchors
 

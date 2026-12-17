@@ -39,8 +39,8 @@ act once | use(ingredient,2) => create(T-05)
 == G-13 @5c5e8c875432  # Hearth Kitchen
 act | use(ingredient) => gain(me,2)
 
-== G-14 @0ad4a14b3083  # Seasoning Station
-aura(unit.mine.golem) => stat(1,1)
+== G-14 @a686a995416a  # Seasoning Station
+aura(token.mine) => stat(1,1)
 
 == G-15 @67829783e438  # Windowsill Herb Garden
 sot => create(ingredient)

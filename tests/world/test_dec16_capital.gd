@@ -204,7 +204,8 @@ func test_rift_empowered_is_five_hp_and_says_nothing_of_sealing() -> void:
 
 ## Pathordia is the country, Pathwork is the use of the Paths, Path-ology is the study of Pathwork. Any text that makes Pathwork a
 ## place, or Pathordia a city, fails here. Kept on purpose: the Pathwork Throne (the seat of all four Paths' use), the Pathwork
-## Waistcoat and Cloak (garments), "Legend of Pathwork" (a title for mastery).
+## Waistcoat and Cloak (garments). Dec 16 night (the owner's answer): the level 30 title is "Legend of Pathordia"; the track is read
+## by level, so a save that already holds level 30 shows the new name.
 const NAMING_RULES: Array[String] = [
 	"(?i)\\b(kingdom|realm|land|lands|country|nation|capital|prince|princess|king|queen|crown|people|citizens|folk|minister|improvements|protector|map|borders?|roads?|towns?|history|heir) of pathwork\\b",
 	"(?i)\\bpathwork (kingdom|realm|crown|capital|border|countryside)\\b",
@@ -214,6 +215,7 @@ const NAMING_RULES: Array[String] = [
 	"(?i)\\b(city|town|capital city) (called|named) pathordia\\b",
 	"(?i)\\b(becomes|became|renamed|is now) \\*{0,2}pathordia\\b",
 	"(?i)\\bpatchwork (kingdom|throne)\\b",
+	"(?i)\\blegend of pathwork\\b",
 ]
 const NAMING_ROOTS: Array[String] = ["res://data", "res://core", "res://ui", "res://world", "res://app"]
 const NAMING_FILES: Array[String] = ["res://docs/design/canon.md", "res://docs/release/itch_page.md", "res://docs/release/itch_page/page.md", "res://README.md"]
@@ -242,9 +244,9 @@ func naming_problems(text: String) -> Array[String]:
 
 
 func test_the_naming_audit_catches_the_old_uses() -> void:
-	for bad: String in ["the kingdom of Pathwork", "The lost prince of Pathwork", "Protector of Pathwork", "all across Pathwork", "Pathwork's capital", "the Capital becomes **Pathordia**", "the Patchwork Throne"]:
+	for bad: String in ["the kingdom of Pathwork", "The lost prince of Pathwork", "Protector of Pathwork", "all across Pathwork", "Pathwork's capital", "the Capital becomes **Pathordia**", "the Patchwork Throne", "Legend of Pathwork"]:
 		assert_gt(naming_problems(bad).size(), 0, bad)
-	for good: String in ["the Pathwork Throne", "Pathwork Waistcoat", "the kingdom of Pathordia", "She is skilled in the old ways; Pathwork is the use of the Paths.", "the Path-ology Lab", "Legend of Pathwork", "THE CAPITAL OF PATHORDIA"]:
+	for good: String in ["the Pathwork Throne", "Pathwork Waistcoat", "the kingdom of Pathordia", "She is skilled in the old ways; Pathwork is the use of the Paths.", "the Path-ology Lab", "Legend of Pathordia", "THE CAPITAL OF PATHORDIA"]:
 		assert_eq(naming_problems(good).size(), 0, good)
 
 
@@ -323,3 +325,10 @@ func test_the_batch_24_requests_ask_for_the_graveside_scene_and_the_ghost_redraw
 		assert_string_contains(text, "\"%s\"" % id)
 	for who: String in ["Old Hob", "Agnes Overdue", "tortoise elder", "FROM BEHIND", "GHOSTS of the king and queen", "sunset"]:
 		assert_string_contains(text, who)
+
+
+func test_the_level_30_title_is_legend_of_pathordia_for_new_and_old_saves() -> void:
+	# Dec 16 night: the title is not stored in a save; every screen reads it from the track by level
+	assert_eq(str(LevelTrack.level_entry(30).get("headline", "")), "Legend of Pathordia")
+	assert_eq(ProgressionTable.row(30).headline, "Legend of Pathordia")
+	assert_false(FileAccess.get_file_as_string("res://core/data/player_profile.gd").contains("headline"), "a save holds the level, never the title")

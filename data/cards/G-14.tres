@@ -12,9 +12,9 @@ color = 2
 generic_cost = 1
 colored_pips = Array[int]([2])
 defense = 0
-rules_text = "Golem tokens you control get +1/+1."
+rules_text = "Tokens you control get +1/+1."
 flavor_text = "Golems have very strong opinions about seasoning."
 paths_all = Array[int]([2])
-script_text = "aura(unit.mine.golem) => stat(1,1)"
-rules_hash = "0ad4a14b3083"
+script_text = "aura(token.mine) => stat(1,1)"
+rules_hash = "a686a995416a"
 image_description = "A row of giant spice jars and pepper mills, a cake golem and a meatloaf golem arguing over a salt shaker."

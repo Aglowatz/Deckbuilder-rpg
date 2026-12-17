@@ -82,6 +82,10 @@ var _mulligan_done: Array[bool] = [false, false]
 ## Nesting level of effect triggers (loop guard) and a counter that postpones state-based
 ## checks while simultaneous damage is being applied.
 var trigger_depth: int = 0
+## Dec 16 night (the loop limit, `AbilityRunner.MAX_CHAIN`): abilities resolved in the chain in hand, and how many chains were cut
+## short in this duel (0 in every normal game).
+var chain_count: int = 0
+var chain_cuts: int = 0
 var defer_state_checks: int = 0
 ## Brief 14: units that just died while their death triggers resolve (so `trig` selectors can still find them).
 var limbo: Array[CardInstance] = []
@@ -1139,15 +1143,18 @@ func _mirror_first_unit(card: CardInstance) -> void:
 	var player: PlayerState = players[card.owner]
 	if player.unit_mirrored_this_turn or not card.data.is_unit() or not player.modifiers.has(Modifier.Kind.MIRROR_FIRST_UNIT):
 		return
-	# Dec 16 (the owner: the Pantry Mimic was too hard): a rule of value MIRROR_ONCE_A_GAME copies only the first unit of the whole game.
-	var once_a_game: bool = true
+	# Dec 16 (the owner: the Pantry Mimic was too hard): a rule of value MIRROR_ONCE_A_GAME or more copies only the first units of the whole
+	# game (Dec 16 night: the first two, `Modifier.mirror_per_game(2)`); those are no longer held to one a turn.
+	var per_game: int = -1
 	for modifier: Modifier in player.modifiers.modifiers:
-		if modifier.kind == Modifier.Kind.MIRROR_FIRST_UNIT and modifier.value < Modifier.MIRROR_ONCE_A_GAME:
-			once_a_game = false
-	if once_a_game and player.unit_mirrored_this_game:
+		if modifier.kind == Modifier.Kind.MIRROR_FIRST_UNIT:
+			var copies: int = Modifier.mirror_copies_per_game(modifier.value)
+			per_game = 0 if copies == 0 or per_game == 0 else maxi(per_game, copies)
+	if per_game > 0 and player.units_mirrored_this_game >= per_game:
 		return
-	player.unit_mirrored_this_turn = true
+	player.unit_mirrored_this_turn = per_game <= 0
 	player.unit_mirrored_this_game = true
+	player.units_mirrored_this_game += 1
 	create_token(1 - card.owner, card.data, true)
 
 

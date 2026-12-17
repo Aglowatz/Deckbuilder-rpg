@@ -17,6 +17,12 @@ extends RefCounted
 var checks: int = 0
 var failed: int = 0
 var only: String = ""
+var seed_base: int = 0
+var fresh_count: int = 0
+var fights_played: int = 0
+var longest_fight: int = 0
+## Dec 17 (Part B): the pick screens this run opened under a live dialogue (must stay empty), see `_dungeon_run`.
+var dialogue_over_pick: Array[String] = []
 var tries: int = 3
 ## Runs cleared and runs made, by label (the Halls' clear rates).
 var cleared_runs: Dictionary = {}
@@ -36,6 +42,16 @@ func run() -> bool:
 			only = raw.trim_prefix("--only=")
 		if raw.begins_with("--tries="):
 			tries = int(raw.trim_prefix("--tries="))
+		if raw.begins_with("--seed="):
+			seed_base = int(raw.trim_prefix("--seed="))
+	# Dec 16 night (Part C, the hang hunt): every run has a seed it prints (--seed=N plays the same run again), every fight a cap
+	# with a dump (`FightCap`), and a fight that stalls is written down and ends the process instead of hanging it
+	if seed_base == 0:
+		seed_base = int(Time.get_unix_time_from_system()) % 1000000 + 1
+	print("draft_smoke: seed %d" % seed_base)
+	if not OS.get_environment("HANG_DIR").is_empty():
+		FightCap.dump_dir = OS.get_environment("HANG_DIR")
+	FightCap.watch_stalls()
 	Session.save_enabled = false
 	if _wanted("zones"):
 		for zone_id: String in DraftChallenges.ZONES:
@@ -62,7 +78,13 @@ func run() -> bool:
 		# every other large dungeon of the Dungeon Draft's list, once each: the run must hold together from the door to the end
 		for key: String in [CapitalZone.ID, "D-LAB", "S-GALLERY"]:  # Nov 25: Mount Swolympus (S-BEEF) is Mystery Mini's only
 			_dungeon_run("large %s" % key, DraftArena.dungeon_id(key), [int(Affinity.Type.BEEFCAKE), int(Affinity.Type.GOURMAND)] as Array[int], 1)
-	print("draft_smoke: %s - %d checks, %d failed" % ["OK" if failed == 0 else "FAILED", checks, failed])
+	FightCap.stop_watching()
+	for line: String in FightCap.slow_actions:
+		print("draft_smoke: slow action - %s" % line)
+	for path: String in FightCap.dump_paths:
+		print("draft_smoke: fight dump - %s" % path)
+	check(FightCap.capped.is_empty(), "no fight ran past %d turns or %d actions: %s" % [FightCap.MAX_TURNS, FightCap.MAX_ACTIONS, str(FightCap.capped)])
+	print("draft_smoke: %s - %d checks, %d failed (seed %d, %d fights, longest %d actions)" % ["OK" if failed == 0 else "FAILED", checks, failed, seed_base, fights_played, longest_fight])
 	return failed == 0
 
 
@@ -73,6 +95,9 @@ func _wanted(part: String) -> bool:
 func _fresh(level: int = 12) -> void:
 	Session.new_game()
 	Session.ensure_game()
+	fresh_count += 1
+	Session.rng.seed = hash([seed_base, fresh_count])
+	seed(hash([seed_base, fresh_count, "global"]))
 	DevActions.set_level(level, true)
 	Session.gold = 300
 
@@ -484,10 +509,16 @@ func _play(context: BattleContext) -> void:
 	context.ai.deterministic = true
 	var ais: Array[AIPlayer] = [player_ai, context.ai]
 	var steps: int = 0
+	fights_played += 1
+	var cap: FightCap = FightCap.begin(game, "draft smoke seed %d fight %d against %s (battle seed %d)" % [seed_base, fights_played, game.players[1].player_name, game.options.rng_seed])
 	while not game.is_over() and steps < BalanceSim.MAX_STEPS_PER_GAME:
 		steps += 1
 		var who: int = game.awaiting_player()
 		var action: GameAction = ais[who].choose_action(game)
+		if not cap.step(action.describe()):
+			break
 		if not game.apply_action(action):
 			if not game.apply_action(GameAction.pass_phase(who)):
 				break
+	cap.finish()
+	longest_fight = maxi(longest_fight, steps)
