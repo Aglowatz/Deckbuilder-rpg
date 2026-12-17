@@ -44,7 +44,7 @@ const REFERENCE_DECK_SIZE: int = 46
 const UPGRADES: Dictionary = {
 	Affinity.Type.BEEFCAKE: {
 		3: {"B-06": 1, "B-16": 1, "B-15": 1},  # Sable's sample, one Beefcake Common per shelf
-		5: {"B-25": 1, "B-19": 2, "B-11": 1, "B-22": 1, "B-34": 1, "B-36": 1},  # the Gainlands' shelf: Commons + the opening Uncommons (Yeet, Alarm-ish Clock); Cards Oct 27: Hammer Thrower, Desk Flip
+		5: {"B-25": 1, "B-19": 2, "B-11": 1, "B-22": 1, "B-34": 1, "B-36": 1},  # the Gainlands' shelf: Commons + the opening Uncommons (Yeet, the Beefcake Alarm Clock); Cards Oct 27: Hammer Thrower, Desk Flip
 		8: {"B-24": 1, "B-23": 1, "B-32": 1},  # the House of Gains beaten: the rest of the Uncommons, The Big Unit
 		10: {"B-29": 1, "B-10": 1},  # the shelf's Epic (Swole Patrol Sergeant)
 		14: {"B-26": 1, "B-29": 1, "B-23": 1},

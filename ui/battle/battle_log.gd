@@ -164,6 +164,9 @@ func describe(event: GameEvent) -> String:
 			return "%s got %+d/%+d" % [_card(event.card), event.amount, event.value]
 		GameEvent.Type.CARD_SHREDDED:
 			return "%s was shredded" % _card(event.card)
+		GameEvent.Type.COIN_FLIPPED:
+			# Dec 17 (Part A): which side came up
+			return "%s flipped a coin: [color=%s]%s[/color]" % [_card(event.card), "#ffd76a" if event.amount == 1 else "#a9c4e8", "heads" if event.amount == 1 else "tails"]
 		GameEvent.Type.UNIT_REINSTATED:
 			return "%s came back from the Refuse Pile" % _card(event.card)
 		GameEvent.Type.CONTROL_CHANGED:

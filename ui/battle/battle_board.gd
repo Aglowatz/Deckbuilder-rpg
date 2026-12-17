@@ -1062,6 +1062,11 @@ func present(event: GameEvent) -> void:
 			_sfx(&"card_shred")
 		GameEvent.Type.COIN_FLIPPED:
 			_sfx(&"coin_flip")
+			# Dec 17 (Part A): the side that came up, in words, over the card that flipped (it was a sound only)
+			if view_for(event.card) != null:
+				_pulse(event.card)
+				fx.floating_text(center_of(event.card) + Vector2(0, -40), coin_words(event.amount), coin_color(event.amount), 44)
+				await _wait(0.45)
 		GameEvent.Type.CARD_PLAYED:
 			await _on_cast(event)
 		GameEvent.Type.PERMANENT_ENTERED:
@@ -1154,6 +1159,15 @@ func present(event: GameEvent) -> void:
 ## Overnight Nov 9, Part 2: a buffed unit glows in `color` and pops (a quick grow and settle).
 ## Fable Nov 12 (Part 3): a buff shimmer - one band of light crosses the card when its numbers go up (ui/shaders/card_shimmer.gdshader),
 ## 0.4 s, hurried with the battle speed, not under Reduce motion.
+## Dec 17 (Part A): what a flipped coin reads on the board ("HEADS!" gold, "TAILS!" a cold blue).
+static func coin_words(side: int) -> String:
+	return "HEADS!" if side == 1 else "TAILS!"
+
+
+static func coin_color(side: int) -> Color:
+	return UIStyle.GOLD if side == 1 else Color("a9c4e8")
+
+
 func _shimmer(uid: int, color: Color) -> void:
 	var view: CardView = view_for(uid)
 	if view == null or zones.get(uid) != Zone.FIELD or Settings.reduce_motion:

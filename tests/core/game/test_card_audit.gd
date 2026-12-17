@@ -110,9 +110,10 @@ func test_a_wrong_expectation_is_caught() -> void:
 	assert_gt(CardAudit.run_case(data, {"cost": 3}, {"do": ["play E2"]}, 0).size(), 0, "and a wrong cost")
 
 
-func test_the_alarmish_clocks_coin_has_two_sides_and_each_does_what_the_text_says() -> void:
-	# Alarm-ish Clock (B-22): "flip a coin. Heads: attached unit gets +2/+0 and Sucker Punch until the end of your turn. Tails:
-	# attached unit becomes exhausted." Over several seeds both sides come up, and each is one of the two.
+func test_the_alarm_clocks_coin_has_two_sides_and_each_does_what_the_text_says() -> void:
+	# The Beefcake Alarm Clock (B-22; Dec 17: it was the Alarm-ish Clock, +2/+0 and Sucker Punch): "flip a coin. Heads: attached
+	# unit gets +3/+0, Hustle and Bulldoze until the end of your turn. Tails: attached unit becomes exhausted." Over several
+	# seeds both sides come up, and each is one of the two.
 	var data: CardData = load("res://data/cards/B-22.tres") as CardData
 	var heads: int = 0
 	var tails: int = 0
@@ -131,8 +132,10 @@ func test_the_alarmish_clocks_coin_has_two_sides_and_each_does_what_the_text_say
 			assert_eq(run.game.get_attack(unit), 3, "tails: no bonus")
 		else:
 			heads += 1
-			assert_eq(run.game.get_attack(unit), 5, "heads: +2/+0")
-			assert_true(run.game.unit_has_keyword(unit, CardEnums.Keyword.SUCKER_PUNCH), "heads: Sucker Punch")
+			assert_eq(run.game.get_attack(unit), 6, "heads: +3/+0")
+			assert_true(run.game.unit_has_keyword(unit, CardEnums.Keyword.HUSTLE), "heads: Hustle")
+			assert_true(run.game.unit_has_keyword(unit, CardEnums.Keyword.BULLDOZE), "heads: Bulldoze")
+			assert_false(run.game.unit_has_keyword(unit, CardEnums.Keyword.SUCKER_PUNCH), "no Sucker Punch any more")
 		assert_eq(run.fails, [] as Array[String])
 	assert_gt(heads, 2, "heads comes up")
 	assert_gt(tails, 2, "and so does tails")

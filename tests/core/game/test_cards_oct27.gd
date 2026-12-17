@@ -159,7 +159,7 @@ func test_dry_scoop_now_also_gives_plus_one_attack() -> void:
 func test_bronzer_costs_one_pip_and_the_mill_worker_and_clock_cost_less() -> void:
 	assert_eq(CardSet.card("B-02").energy_value(), 1, "Bronzer: (B)")
 	assert_eq(CardSet.card("B-24").energy_value(), 3, "Overclocked Mill Worker: 2(B)")
-	assert_eq(CardSet.card("B-22").colored_pips, [Affinity.Type.BEEFCAKE] as Array[Affinity.Type], "Alarm-ish Clock has a Beefcake pip now")
+	assert_eq(CardSet.card("B-22").colored_pips, [Affinity.Type.BEEFCAKE] as Array[Affinity.Type], "the Alarm Clock has a Beefcake pip now")
 	assert_eq(CardSet.card("G-22").energy_value(), 6, "The Cullinator: 4(G)(G)")
 	assert_eq(CardSet.card("N-19").rarity, CardEnums.Rarity.UNCOMMON, "Resting In Peace Clause is Uncommon")
 	assert_eq(CardSet.card("C-01").attack, 2, "Cannon Fodder 2/1")

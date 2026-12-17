@@ -31,7 +31,7 @@ Replaced (source image changed): TOK-BLASTDOOR, TOK-GYMGOLEM, TOK-SAFETYBAR
 | B-19 | Counterweight | yes |
 | B-20 | Dry Scoop | yes |
 | B-21 | Flex on 'Em | yes |
-| B-22 | Alarm-ish Clock | yes |
+| B-22 | Beefcake Alarm Clock | yes |
 | B-23 | Snack Bar | yes |
 | B-24 | Overclocked Mill Worker | yes |
 | B-25 | Yeet | yes |

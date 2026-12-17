@@ -350,7 +350,7 @@ func board_value(state: GameState, player: PlayerState, artifact_scale: float = 
 		artifacts += 1
 		var extra_scale: float = STALL_EXTRA_ARTIFACT_SCALE if stall and artifacts > STALL_ARTIFACT_LIMIT else 1.0
 		if card.data.is_tool():
-			total += (2.0 if card.attached_to != 0 else 1.5) * artifact_scale * extra_scale
+			total += ((2.0 + gamble_worth(state, card)) if card.attached_to != 0 else 1.5) * artifact_scale * extra_scale
 		else:
 			total += (2.5 + 0.8 * float(_activated_abilities(card))) * artifact_scale * extra_scale
 	# Going wide is worth a little on its own (more blocks, more attackers, token payoffs).
@@ -358,6 +358,39 @@ func board_value(state: GameState, player: PlayerState, artifact_scale: float = 
 	for trap: CardInstance in player.traps:
 		total += trap_worth(trap.data) * trap_likelihood(state, player.index, trap)
 	return total
+
+
+## Dec 17 (the Beefcake Alarm Clock): a Tool that flips a coin at the start of its owner's combat - heads a pump for its unit, tails
+## the unit is exhausted - is a gamble with the unit's own attack as the stake. Heads adds GAMBLE_PUMP attack (with Hustle and
+## Bulldoze, so the swing lands); tails loses the unit's attack for the turn. Half of each: worth (GAMBLE_PUMP - attack) / 2 on top
+## of a plain attached Tool, kept within GAMBLE_MIN .. GAMBLE_MAX. So the AI hangs it on a small sturdy unit and keeps it off its
+## biggest hitter. 0 for every other Tool.
+const GAMBLE_PUMP: float = 3.0
+const GAMBLE_MIN: float = -1.0
+const GAMBLE_MAX: float = 1.5
+
+
+func gamble_worth(state: GameState, tool: CardInstance) -> float:
+	if tool == null or tool.attached_to == 0 or not is_gamble_tool(tool.data):
+		return 0.0
+	var host: CardInstance = state.find_card(tool.attached_to)
+	if host == null or not host.data.is_unit():
+		return 0.0
+	# the unit's attack without this turn's pump (a heads already rolled must not turn the Tool's worth around)
+	return clampf((GAMBLE_PUMP - float(state.get_attack(host) - host.temp_attack)) * 0.5, GAMBLE_MIN, GAMBLE_MAX)
+
+
+## True for a Tool whose start-of-combat ability flips a coin.
+static func is_gamble_tool(data: CardData) -> bool:
+	if data == null or not data.is_tool():
+		return false
+	for ability: CardAbility in data.abilities():
+		if ability.kind != CardAbility.Kind.BEGINNING_OF_COMBAT:
+			continue
+		for fx: CardAbility.Fx in ability.effects:
+			if fx.name == "flip":
+				return true
+	return false
 
 
 static func _activated_abilities(card: CardInstance) -> int:

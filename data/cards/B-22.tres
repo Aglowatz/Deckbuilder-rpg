@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("2_keklm")
 id = "B-22"
-display_name = "Alarm-ish Clock"
+display_name = "Beefcake Alarm Clock"
 type = 5
 color = 1
 generic_cost = 1
@@ -14,11 +14,11 @@ colored_pips = Array[int]([1])
 defense = 0
 rules_text = "Exhaust, pay 1: attach to target unit you control.
 
-At the beginning of combat on your turn, flip a coin. Heads: attached unit gets +2/+0 and Sucker Punch until the end of your turn. Tails: attached unit becomes exhausted."
+At the beginning of combat on your turn, flip a coin. Heads: attached unit gets +3/+0, Hustle and Bulldoze until the end of your turn. Tails: attached unit becomes exhausted."
 rarity = 1
 flavor_text = "Oh no, I'm late! Or am I...?"
 paths_all = Array[int]([1])
 script_text = "attach | pay(1)
-boc => flip({pump(host,2,0,eot); kw_grant(host,sucker_punch,eot)},{exhaust(host)})"
-rules_hash = "f23080849626"
+boc => flip({pump(host,3,0,eot); kw_grant(host,hustle,eot); kw_grant(host,bulldoze,eot)},{exhaust(host)})"
+rules_hash = "7421616b20e0"
 image_description = "A battered wind-up alarm clock with mismatched hands and a bent bell, ringing wildly while a Beefcake either sprints off or snoozes on top of it."

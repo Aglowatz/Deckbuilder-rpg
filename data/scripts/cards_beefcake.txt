@@ -73,9 +73,9 @@ play t=unit => pump(t,1,0,eot); kw_grant(t,hustle,eot)
 play ? exists(unit.mine.atk>=5) => damage(opp,4)
 play ?! exists(unit.mine.atk>=5) => damage(opp,2)
 
-== B-22 @f23080849626  # Alarm-ish Clock
+== B-22 @7421616b20e0  # Beefcake Alarm Clock
 attach | pay(1)
-boc => flip({pump(host,2,0,eot); kw_grant(host,sucker_punch,eot)},{exhaust(host)})
+boc => flip({pump(host,3,0,eot); kw_grant(host,hustle,eot); kw_grant(host,bulldoze,eot)},{exhaust(host)})
 
 == B-23 @9634eef47186  # Snack Bar
 act once | pay(1) => gain(me,2)

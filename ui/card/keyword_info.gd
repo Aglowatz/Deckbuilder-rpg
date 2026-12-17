@@ -107,6 +107,14 @@ static func entries_for(card: CardData) -> Array[Array]:
 	if card.type == CardEnums.CardType.TRAP:
 		result.append(["Trap", str(GLOSSARY["Trap"]), IconArt.type_id(CardEnums.CardType.TRAP)])
 	var text: String = card.rules_text
+	# Dec 17 (Part A, the Beefcake Alarm Clock): a keyword the text hands out ("gets +3/+0, Hustle and Bulldoze") is explained
+	# too, as the card's own keywords are. Matched as the cards write it, with its capital letter.
+	for keyword: Variant in KEYWORD_TEXT.keys():
+		if result.size() >= MAX_ENTRIES:
+			break
+		var named: String = keyword_name(keyword as CardEnums.Keyword)
+		if not card.keywords.has(keyword) and not named.is_empty() and _prefix_word(text, named, "#") != text:
+			result.append([named, keyword_description(keyword as CardEnums.Keyword), IconArt.keyword_id(keyword as CardEnums.Keyword)])
 	for word: String in IconArt.WORD_IDS.keys():
 		if result.size() >= MAX_ENTRIES:
 			break
