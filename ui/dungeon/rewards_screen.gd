@@ -34,6 +34,7 @@ func _exit_tree() -> void:
 
 
 func _ready() -> void:
+	PickGuard.register(self)  # Dec 17 (Part B): watched - never open under a live dialogue
 	PadFocus.register(self)  # controller support (Oct 26): the pad focuses this screen's buttons
 	# Overnight Oct 31 - Nov 1 (mid-game critic #15): toasts (a feat earned by the fight) wait until the pick is made.
 	if Session.toasts != null:
@@ -165,6 +166,7 @@ func _fill_cards() -> void:
 		# Nov 18 day (Part 3): the hovered / focused card grows to the battle preview's size (it replaced a 14 px lift).
 		holder.pivot_offset = CardView.SIZE * 0.8 * 0.5
 		CardHoverZoom.attach(holder, view)
+		OwnedCaption.attach(holder, _offer.cards[index])  # Dec 17 (Part D): a fight's reward
 		if Session.at_copy_cap(_offer.cards[index]):
 			# Overnight Nov 7-8, Part 0 (critic CF #4): marked before the choice.
 			var tag: Label = UIKit.label("AT CAP: becomes essence", &"", 16, UIStyle.GOLD, HORIZONTAL_ALIGNMENT_CENTER)

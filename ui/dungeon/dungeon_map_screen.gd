@@ -120,17 +120,29 @@ func _offer_silver_reserve() -> void:
 		return
 	if not _screenshot_args.is_empty() and not _screenshot_args.has("silver"):
 		return
+	if story_busy():
+		_after_story(_offer_silver_reserve)  # Dec 17 (Part B): never under the gate's own scene
+		return
 	var start: DungeonMap.MapNode = map.nodes[0] if not map.nodes.is_empty() else null
 	_open_modal(EventScreen.make(ShatteredGallery.silver_event(Session.silver_seed()), Session.dungeon_key), start.id if start != null else 0)
 
 
 ## Fable big pass Nov 23: a dungeon draft's offer on the table (the pick of three after a fight, the Trade Counter, the Chained
 ## Vault) opens over the map as the draft table; taking, swapping or passing closes it.
+## Dec 17 (Part B, the owner's report: after Vivienne Quota fell in a House of Gains draft, her box and portrait stayed over "A
+## champion's prize: take one of three", covered the cards and took no clicks until the next screen). The map started the
+## after-fight story and this table in the same frame; the table lay under the box (z 100 against 150) but over it for the
+## mouse, so no click reached the story. The table now waits until the story is over (every box of the scene read or skipped, a
+## cutscene closed), then opens. `PickGuard` is the net under it and under every other pick screen.
 func _show_draft_pick() -> void:
 	if not Session.draft_dungeon_active or Session.draft == null or Session.draft.offer.is_empty() or _modal != null:
 		return
+	if story_busy() and not PickGuard.old_fault:
+		_after_story(_show_draft_pick)
+		return
 	var screen: DraftScreen = DraftScreen.new()
 	screen.name = "DraftPick"
+	PickGuard.register(screen, not PickGuard.old_fault)
 	screen.dungeon_mode = true
 	screen.covers_world = false
 	screen.z_index = 100
@@ -141,6 +153,48 @@ func _show_draft_pick() -> void:
 			screen.queue_free()
 		_modal = null
 		_refresh_hp())
+
+
+## True while the map is telling something: a conversation box is up, a chain of story steps is running (between two of its
+## boxes too), or a cutscene is open.
+func story_busy() -> bool:
+	if _story_steps > 0 or (_dialogue != null and (_dialogue.active or _dialogue.has_meta(StoryScenePlayer.PLAYING))):
+		return true
+	for child: Node in get_children():
+		if child is CutsceneScreen and not child.is_queued_for_deletion():
+			return true
+	return false
+
+
+## Dec 17 (Part B, the controller's half of the stuck box): a focused room button takes the pad's A (and Space / Enter) before the
+## dialogue box can, so a scene on the map could not be read with a controller once a room had the focus (the pad focuses the
+## next room as the map opens). While the map tells something no control of the map keeps the focus; the pad's next direction
+## press after the story brings it back (`PadFocus`).
+func _keep_focus_off_the_map_while_telling() -> void:
+	if _dialogue == null or not _dialogue.active:
+		return
+	var focused: Control = get_viewport().gui_get_focus_owner()
+	if focused == null or not is_ancestor_of(focused) or _dialogue.is_ancestor_of(focused):
+		return
+	if _modal != null and (_modal == focused or _modal.is_ancestor_of(focused)):
+		return
+	for child: Node in get_children():
+		if child is ConfirmDialog and (child == focused or child.is_ancestor_of(focused)):
+			return  # "Skip this scene?" keeps its buttons
+	focused.release_focus()
+
+
+## Calls `then` once the story in hand is over (one waiter per callable; nothing when the map has gone).
+func _after_story(then: Callable) -> void:
+	var key: String = str(then.get_method())
+	if _story_waiters.has(key):
+		return
+	_story_waiters[key] = true
+	while is_inside_tree() and story_busy():
+		await get_tree().process_frame
+	_story_waiters.erase(key)
+	if is_inside_tree():
+		then.call()
 
 
 ## Brief 10: between the final boss's phases the map plays the scene (`primm_p1` / `primm_p2`) and then starts the next duel.
@@ -675,13 +729,21 @@ func _show_leaders(done: Callable) -> void:
 	_dialogue.finished.connect(done, CONNECT_ONE_SHOT)
 
 
-func _run_steps(steps: Array[Callable], then: Callable) -> void:
+## Dec 17 (Part B): chains of story steps in hand (`story_busy`), and who waits for them to end.
+var _story_steps: int = 0
+var _story_waiters: Dictionary = {}
+
+
+func _run_steps(steps: Array[Callable], then: Callable, counted: bool = false) -> void:
+	if not counted:
+		_story_steps += 1
 	if steps.is_empty():
+		_story_steps -= 1
 		then.call()
 		return
 	var first: Callable = steps[0]
 	var rest: Array[Callable] = steps.slice(1)
-	first.call(func() -> void: _run_steps(rest, then))
+	first.call(func() -> void: _run_steps(rest, then, true))
 
 
 ## `speaker_npc_id`: the NPC who speaks the beat (`NpcRegistry.story_speaker`); empty for narration.
@@ -833,8 +895,8 @@ func _on_modal_finished(node_id: int) -> void:
 
 ## Controller support (Oct 26): the pad starts on a node the hero can walk to next (PadFocus), not on the Retreat button.
 func pad_first_focus() -> Control:
-	if _modal != null:
-		return null
+	if _modal != null or story_busy():
+		return null  # Dec 17 (Part B): while the map tells something the pad's A belongs to the dialogue box
 	for id: Variant in _buttons.keys():
 		var button: MapNodeButton = _buttons[id] as MapNodeButton
 		if button != null and button.available and button.is_visible_in_tree():
@@ -1321,6 +1383,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	_keep_focus_off_the_map_while_telling()
 	if _scroll_blocked():
 		return
 	var push: float = scroll_push()

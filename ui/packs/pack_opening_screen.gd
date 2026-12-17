@@ -46,6 +46,7 @@ var _conversions_shown: bool = false
 
 
 func _ready() -> void:
+	PickGuard.register(self)  # Dec 17 (Part B): watched - never open under a live dialogue
 	PadFocus.register(self)  # controller support (Oct 26): the pad focuses this screen's buttons
 	UIKit.full_rect(self)
 	mouse_filter = Control.MOUSE_FILTER_STOP

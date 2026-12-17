@@ -27,6 +27,7 @@ static func make(first_event: DungeonEvent, zone: String) -> EventScreen:
 
 
 func _ready() -> void:
+	PickGuard.register(self)  # Dec 17 (Part B): watched - never open under a live dialogue
 	PadFocus.register(self)  # controller support (Oct 26): the pad focuses this screen's buttons
 	UIKit.full_rect(self)
 	var dungeon: MainDungeonDef = MainDungeons.def(zone_id)

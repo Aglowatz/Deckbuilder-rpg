@@ -7,6 +7,9 @@ extends RefCounted
 ## Overnight Oct 31 - Nov 1 (the designer's answer 9): a FIRST viewing can be skipped too, after a confirm (`DialogueBox.ask_skip`).
 
 static var _skipping: bool = false
+## Dec 17 (Part B): set on the dialogue box from a scene's first box to its last (between two boxes too), so a screen that must
+## wait for the scene (the dungeon map's prize) can ask.
+const PLAYING: StringName = &"scene_playing"
 
 
 static func play(dialogue: DialogueBox, id: String, then: Callable = Callable()) -> void:
@@ -16,6 +19,7 @@ static func play(dialogue: DialogueBox, id: String, then: Callable = Callable())
 		return
 	GameLog.info("story", "scene %s" % id)
 	_skipping = false
+	dialogue.set_meta(PLAYING, id)
 	dialogue.skip_needs_confirm = not Session.flag(seen_flag(id))
 	dialogue.skip_callback = func() -> void:
 		_skipping = true
@@ -52,6 +56,7 @@ static func _play_step(dialogue: DialogueBox, id: String, steps: Array[Dictionar
 		if is_instance_valid(dialogue):
 			dialogue.skip_callback = Callable()
 			dialogue.skip_needs_confirm = false
+			dialogue.remove_meta(PLAYING)
 		_hide_backdrop(dialogue)
 		_finish(id, then)
 		return
