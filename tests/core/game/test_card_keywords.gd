@@ -307,7 +307,7 @@ func test_coin_flip_either_pumps_or_exhausts() -> void:
 		game.advance_phase()
 		if unit.exhausted:
 			seen_tails = true
-		elif game.get_attack(unit) == 4 and game.unit_has_keyword(unit, KW.SUCKER_PUNCH):
+		elif game.get_attack(unit) == 5 and game.unit_has_keyword(unit, KW.HUSTLE) and game.unit_has_keyword(unit, KW.BULLDOZE):  # Dec 17: +3/+0, Hustle and Bulldoze
 			seen_heads = true
 	assert_true(seen_heads and seen_tails, "both outcomes of the coin flip happen")
 

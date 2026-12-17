@@ -20,6 +20,10 @@ static var enabled: bool = OS.get_environment("WORLD_COVER") != "off"
 static func prepare(screen: Control) -> void:
 	if not enabled or not _has_3d(screen):
 		return
+	if DisplayServer.get_name() == "headless":
+		# Dec 17: nothing is drawn without a window, so there is no frame to keep; asking for one logged an engine error
+		# ("Parameter t is null") that failed whichever test opened a menu after a test that had left a 3D world behind.
+		return
 	var viewport: Viewport = screen.get_viewport()
 	if _snapshot == null or (_covering.is_empty() and Engine.get_frames_drawn() - _released_frame > 2):
 		# No screen covered the world in the last frames: the last frame shows the world (and the HUD), not a menu.
