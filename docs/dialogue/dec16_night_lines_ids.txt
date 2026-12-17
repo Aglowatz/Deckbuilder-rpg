@@ -1,0 +1,4 @@
+data/source/card_list.csv::G-14.text
+data/encounters/modifiers.json::Mimicry.text
+data/dungeons/dungeon_content.json::D-PC.blurb.2
+data/progression/level_track.json::30.headline

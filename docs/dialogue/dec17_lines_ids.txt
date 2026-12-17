@@ -1,0 +1,10 @@
+data/source/card_list.csv::B-22.name
+data/source/card_list.csv::B-22.text
+ui/battle/battle_board.gd::coin.heads
+ui/battle/battle_board.gd::coin.tails
+ui/battle/battle_log.gd::coin.line
+core/data/owned_label.gd::owned
+core/data/owned_label.gd::max.kept
+core/data/owned_label.gd::max.essence
+core/data/owned_label.gd::max.gold
+ui/dungeon/rewards_screen.gd::AtCapTag.gold

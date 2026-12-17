@@ -1,0 +1,15 @@
+﻿"ID","Zone/Area","Speaker","When it's heard","Current line","New line","Group / note"
+"data/source/card_list.csv::B-22.name","Cards (Beefcake)","(card name)","The Tool B-22","Alarm-ish Clock","Beefcake Alarm Clock","Part A"
+"data/source/card_list.csv::B-22.text","Cards (Beefcake)","(card text)","The Tool B-22","Exhaust, pay 1: attach to target unit you control.
+
+At the beginning of combat on your turn, flip a coin. Heads: attached unit gets +2/+0 and Sucker Punch until the end of your turn. Tails: attached unit becomes exhausted.","Exhaust, pay 1: attach to target unit you control.
+
+At the beginning of combat on your turn, flip a coin. Heads: attached unit gets +3/+0, Hustle and Bulldoze until the end of your turn. Tails: attached unit becomes exhausted.","Part A. Flavour kept: ""Oh no, I'm late! Or am I...?"""
+"ui/battle/battle_board.gd::coin.heads","Battle board","(floating word)","A coin flip lands heads, over the card that flipped it","(none)","HEADS!","Part A: the coin says its side (gold)"
+"ui/battle/battle_board.gd::coin.tails","Battle board","(floating word)","A coin flip lands tails","(none)","TAILS!","Part A (cold blue)"
+"ui/battle/battle_log.gd::coin.line","Battle log","(log line)","Any coin flip","(none)","<card> flipped a coin: heads / <card> flipped a coin: tails","Part A"
+"core/data/owned_label.gd::owned","Prize and reward screens","(line under an enlarged card)","Pointing at or focusing a card you can win","(none)","You own 1/3","Part D: owned, out of the deck limit for that card at your level"
+"core/data/owned_label.gd::max.kept","Prize and reward screens","(line under an enlarged card)","You own as many as a deck may hold now, fewer than three","(none)","You own 2/2: max. An extra copy is kept for when your level raises the deck limit.","Part D (amber)"
+"core/data/owned_label.gd::max.essence","Prize and reward screens","(line under an enlarged card)","You own three of a Path card","(none)","You own 3/3: max. An extra copy becomes 4 Beefcake essence.","Part D (amber); the number and Path are the card's"
+"core/data/owned_label.gd::max.gold","Prize and reward screens","(line under an enlarged card)","You own three of a Pathless card","(none)","You own 3/3: max. An extra copy becomes 25 gold.","Part D (amber)"
+"ui/dungeon/rewards_screen.gd::AtCapTag.gold","Fight reward screen","(note under a card)","A Pathless reward card you already own three of","AT CAP: becomes essence","AT CAP: becomes gold","Part D: found while taking the shots; a Pathless card becomes gold, the note said essence"
