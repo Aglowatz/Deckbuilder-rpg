@@ -4,6 +4,53 @@ Leave instructions here for the overnight run (one per line). The run reads this
 
 Older open questions (Oct 17 overnight, the rebalance, the v0.4.0 playtest build) are in `docs/overnight/inbox_archive.md`.
 
+## Dec 17 - questions logged during the run (the safest choice was taken)
+
+Brief: `docs/prompts/fable_dec17.md` (tag `pre-dec17`). Report: top of `docs/overnight_report.md` ("Dec 17"). Shots: `docs/overnight_shots/dec17/`. Changed lines: `docs/dialogue/dec17_lines.csv`.
+
+**Before anything else**
+
+1. **The Dec 16 night run had not been done** (no "Dec 16 night" section, none of its parts committed), so it was carried out first as Part 0. Its questions are in the next section.
+2. **Uncommitted at the start:** the two briefs, untracked. Left as they are, not committed.
+
+**Part A (Beefcake Alarm Clock)**
+
+3. **The flavour text is kept.** "Oh no, I'm late! Or am I...?" is about the coin, not the old name.
+4. **Tooltips now explain keywords named in a card's text**, not only the card's own keywords. Without that the Clock could not explain Hustle and Bulldoze. It applies to every card (decision 3 in the report).
+
+**Part C (Flex)**
+
+5. **The ending where Flex is never freed.** Once the Gainlands count as freed, his portrait outside the House is the freed look, also on the route where you beat the House without him. I left that alone: it is the same before and after today, and I do not know which look you want there. Recommendation: keep the freed look; the zone is free either way.
+
+**Part D (the owned line)**
+
+6. **The second number is the deck limit at your level**, as you asked, so a card can read "You own 2/1" when you own spares (decision 2).
+7. **At three owned** the amber line says what the extra copy becomes, with the real amount. Below three it says the copy is kept for when the limit rises.
+8. **Packs have no line:** a pack is opened, not picked from.
+9. **The fight reward's "AT CAP" note** said "becomes essence" for a Pathless card, which becomes gold. It now says gold for those.
+
+**Part E (Batch 24)**
+
+10. **Sprite set names** the importer should produce: `AGNES_GHOST` for AGNES-SPRITE-GHOST and `WHEEL_RUNNER` for CAP-WHEEL-RUNNER. The code looks for exactly those.
+11. **Old Meatloaf's two rows** are in the Buffet kit list as Needed; the zone-kit import makes them real when the files are filed.
+
+**Part F**
+
+12. **Two tests failed on the first full run and were fixed:** an older test still expected the Clock's +2 and Sucker Punch; and a menu test failed only because of the order it ran in (the screen that keeps a still of the world asked for a picture with no window). The second is not from today's changes; adding test files moved it next to a test that exposed it.
+13. **The soak found one thing, not from today:** a sign's speech bubble in Crosspath runs off the right edge when the camera is side-on to it. Left alone; say if you want it clamped to the screen.
+
+## Dec 16 night - questions logged during the run (done on Dec 17 as Part 0; the safest choice was taken)
+
+Brief: `docs/prompts/fable_dec16_night.md` (tag `pre-dec16-night`). Report: `docs/overnight_report.md`, "Dec 16 night". Sims: `docs/design/sim/dec16_night/`. Changed lines: `docs/dialogue/dec16_night_lines.csv`.
+
+1. **Your decisions 5 and 6 are in as confirmed, not as defaults:** level 30 is "Legend of Pathordia"; "The Older Way" is kept as it is.
+2. **The Pantry Mimic: 70% was not reached.** Two copies at 28 HP is 93%; 60 HP is 81%; 80 HP is 80%. I applied two copies and 60 HP, the point where more HP stops doing anything (decision 1 there).
+3. **The Seasoning Station:** no deck moved more than 7 points, so nothing to flag.
+4. **The hang was the AI's thinking on very wide boards, not a loop.** Fixed in the AI's attack estimate. Boards of up to 12 attackers are scored exactly as before (a sim row came out identical). The Mimic and Primm sims were run before the fix and not again.
+5. **The caps** (60 turns, 5,000 actions, 180 s without an action) are in the sims and the draft smoke only. The game itself has the loop limit on chained triggers (2,000) and no turn limit (decision 4 there).
+6. **Primm by Path:** Beefcake 27%, the others 73 to 83%. Two fixes proposed, neither applied, as the brief says (decisions 2 and 3 there).
+7. **"Two Is the Perfect Number"** made no difference to Beefcake at three cards or with no limit at all: not one of 30 runs changed. I have not checked whether the sim's player ever wants a third card; treat that row as "the limit is not why Beefcake loses", no more.
+
 ## Dec 16 - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec16_capital.md` (tag `pre-dec16`). Report: top of `docs/overnight_report.md` ("Dec 16"). Shots: `docs/overnight_shots/dec16/`. Changed lines: `docs/dialogue/dec16_lines.csv`.

@@ -1,3 +1,270 @@
+# Dec 17 - Beefcake Alarm Clock, the dialogue stuck over prize picks, Flex's robes, "You own 1/3", Batch 24 slots
+
+Brief: `docs/prompts/fable_dec17.md` (tag `pre-dec17`). Shots: `docs/overnight_shots/dec17/`. Questions logged: `docs/overnight_inbox.md`, "Dec 17" (13 items; the decisions are at the end of this section). Changed lines: `docs/dialogue/dec17_lines.csv` (10 rows, with `_ids.txt`). **Nothing was uploaded anywhere.**
+
+The Dec 16 night brief had not been run, so it was done first, as Part 0: its own section follows this one ("Dec 16 night"), with the cause of the draft smoke's hang. The only uncommitted files at the start were the two briefs themselves (`docs/prompts/fable_dec16_night.md`, `docs/prompts/fable_dec17.md`), untracked; I have not touched or committed them.
+
+Your save folder was hashed before and after every check: `b0d7d9deb930` throughout, unchanged. Your Godot was not open at any check or export, so nothing was skipped.
+
+**In one paragraph.** Every part of the brief is done, and the Dec 16 night brief before it. The dialogue box that stuck over the prize picks is fixed at its cause: the dungeon map opened the prize in the same frame as the after-fight scene, and the prize took the clicks from behind the box. A bot that failed 10 times out of 10 on the old code now passes 80 cases out of 80, and a smoke fails if it ever comes back. The Alarm-ish Clock is the Beefcake Alarm Clock (+3/+0, Hustle and Bulldoze on heads) and the coin now says which side it landed on; the deck is still better without the card (decision 1). Flex keeps his robes in the House of Gains until that run's throne room. Prize cards show "You own 1/3" when enlarged. Batch 24 has its eight rows and every slot is wired, with nothing imported. From Part 0: the draft smoke's hang was the AI's thinking on very wide boards, and it is fixed.
+
+| Part | Done | Where to look |
+|---|---|---|
+| 0. The Dec 16 night brief | yes | the next section |
+| A. Beefcake Alarm Clock | yes, with a before and after sim | `a1_beefcake_alarm_clock_card_and_tooltips.jpg`; "The Alarm Clock sim" |
+| B. Vivienne Quota's dialogue over the prize picks | cause found, fixed, bot and tests | "The stuck dialogue" |
+| C. Flex keeps his robes until the throne room | yes | `c1_..._before_the_fix_revealed.jpg`, `c2_..._after_the_fix_robes.jpg`, `c3_flex_after_the_throne_room_revealed.jpg` |
+| D. "You own 1/3" under enlarged prize cards | yes | `d1` to `d7` (champion's prize, keep-one, fight reward) |
+| E. Batch 24 rows and import paths | yes, 8 rows, nothing imported | `docs/art_requests/batch24.csv` |
+| F. Checks, both builds, report | yes: everything green, both builds exported and checked | "Checks and builds" |
+
+### Part A: Beefcake Alarm Clock (B-22)
+
+- **Name and text.** "Alarm-ish Clock" is "Beefcake Alarm Clock". Heads now gives the attached unit **+3/+0, Hustle and Bulldoze** until the end of your turn (it gave +2/+0 and Sucker Punch). Tails still exhausts the unit. Cost, type and rarity are unchanged.
+- **Flavour kept:** "Oh no, I'm late! Or am I...?" still fits a coin flip. The art note is unchanged.
+- **Tooltips.** A card's tooltip only explained the keywords the card itself has. It now also explains the ones its text names, so the Clock explains Hustle, Bulldoze and Exhaust (the shot). This holds for every card.
+- **The coin says its side.** "HEADS!" (gold) or "TAILS!" (cold blue) floats over the card that flipped, and the battle log has "Beefcake Alarm Clock flipped a coin: heads". Before, you saw only the result. This covers every coin card.
+- **The AI** values the Clock as a gamble: what heads is worth on the unit it would go on, against the attack a tails costs.
+- **Saves.** The card keeps its ID, so decks and collections that hold it need nothing; tested by loading an old save that owns it.
+- **Card audit:** 371 cards, 0 failed.
+
+### The Alarm Clock sim
+
+The Beefcake reference deck at level 8 against the four standard decks, 60 games a row (`docs/design/sim/dec17/clock.md`).
+
+| Deck | Before | After | Won when the Clock was played |
+|---|---:|---:|---|
+| With 3 Alarm Clocks | 63% | 70% | 19 of 32, then 23 of 32 |
+| With 1 Alarm Clock (the reference deck as it is) | 60% | 62% | 9 of 17, then 10 of 17 |
+| The same deck without the Clock | 75% | 75% | |
+
+The new Clock is better than the old one, and the deck is still better without it: a coin that exhausts your unit half the time costs more than +3/+0 with Hustle and Bulldoze gives back. Decision 1.
+
+### The stuck dialogue (Part B)
+
+**Reproduced.** A bot plays a dungeon draft to the room after which a story scene is told (in the House of Gains, room 6: Vivienne Quota), then tries to get past the scene by mouse, by E, Space and Esc, and by controller. On the old code it failed 10 times out of 10.
+
+**The cause, in two parts.**
+1. When you come back to the dungeon map after a champion's fight, the map started the after-fight scene and opened the "take one of three" prize in the same frame. The prize is a full-screen layer. It was drawn under the dialogue box, so the box looked like the thing to click, but the prize took the mouse: your click chose a card behind Vivienne's line, and the line never advanced.
+2. With a controller there was a second fault: a room button on the map kept the focus while the scene was told, so A pressed that button instead of advancing the line.
+
+**The fix.** The map now waits for its story to finish before it opens a prize or the silver reserve offer, and no map button holds the focus while a scene is told. Under that sits a net: every pick or reward screen registers with a guard (`PickGuard`), and one that would open under a conversation that is not its own is kept hidden until the last line is closed, and the slip is logged.
+
+**What was checked.** One after-fight scene room per dungeon draft: the House of Gains (Vivienne Quota, room 6), the Endless Buffet, the D.N.A. (Clerk Vellum, room 11), the Verdant Dump (Clipwell, room 6) and Primm's Castle (Plume, room 11, where the room's own event comes first and the prize after it). The Lab, the Shattered Gallery and the Shuffle House tell no scene after a fight. Each room with the scene unseen and with it already seen, by mouse, by each key and by controller: 80 cases, 2,216 frames watched, 0 failures (`_logs/dec17/pick_dialogue_smoke.log`). Outside the dungeons a fight's reward screen is a screen of its own that closes before you are back in the world, and the world tells its lines after that; a boss's closing scene on the reward screen is told after the pick, by the reward screen itself.
+
+**So it cannot come back.** A test for the map's order and for the guard; a smoke (`bash tools/run_pick_dialogue_smoke.sh`) that fails when a dialogue box is up while a pick screen is open, and that is shown to fail on the old code (`--old-fault`); and the soak bot now asks the same question after every step it takes.
+
+### Part C: Flex's robes
+
+Only the dialogue box picks a portrait's look, and it did so from one flag: "this zone is freed". Once the Gainlands were freed, every later visit to the House of Gains (a replay, a dungeon draft) showed Flex already out of his robes before the throne room. Now, inside a run of a zone's main dungeon, the freed look waits until that run has shown the reveal (the throne room fight with him). Outside the House he is as before: robes until the zone is freed, the freed look after. Old saves need nothing: the look is worked out from the save's flags and the run, not stored. Tests cover a first run, a replay, a draft run, the town and an old save.
+
+One case is left as it was and logged: the ending where you never free him (inbox 5).
+
+### Part D: "You own 1/3"
+
+Under a prize card while it is enlarged, by mouse, keyboard or controller focus: **"You own 1/3"**. The second number is the deck limit for that card at your level, the real one: a Legendary reads "You own 0/1" early on, an Epic "1/2".
+
+- At the limit the line turns amber and says what one more copy does: below three owned, "You own 2/2: max. An extra copy is kept for when your level raises the deck limit."; at three, "You own 3/3: max. An extra copy becomes 4 Beefcake essence." (or "...becomes 25 gold." for a Pathless card).
+- In a draft the line shows your collection's count, not the drafted deck's.
+- Where it is: the champion's prize, the Trade Counter and the Chained Vault; the keep-one screen; a fight's reward; the Alembic's brews; quest and chest reward pop-ups; the draft's own picks. Packs are opened, not picked from, so they have no line.
+- Found while taking the shots and fixed: on the Draft Table the line had no plate behind it and could not be read over the deck row; and the fight reward's "AT CAP: becomes essence" note said essence for a Pathless card, which becomes gold.
+
+Shots: `d1` (owned once), `d2` (at the limit, amber), `d3` (not owned), `d4` and `d5` (keep-one), `d6` and `d7` (fight reward, the second at three owned).
+
+### Part E: Batch 24
+
+`docs/art_requests/batch24.csv` has 8 rows. Added today: **STORY-CLENCH-THRONE** (the redo), and Old Meatloaf is now two IDs (**BUFF-NPC-OLD-MEATLOAF-BROKEN**, **-MENDED**). **Nothing was imported.** Each slot switches itself on when its file is there:
+
+| ID | What happens when the file arrives |
+|---|---|
+| STORY-GRAVESIDE | the graveside scene's backdrop uses it |
+| STORY-CLENCH-THRONE | a redrawn still replaces the old one behind the "flex" cutscene (the newest file of an ID wins) |
+| NPC-AGNES-GHOST | Agnes's portrait uses it and the see-through tint switches off |
+| AGNES-SPRITE-GHOST | her world sprite uses the set `AGNES_GHOST` and the tint switches off |
+| CAP-WHEEL-RUNNER | the wheels' crews use the set `WHEEL_RUNNER` instead of the walking citizens |
+| UI-PACK-LOCKED-P | the locked Prismatic Pack parcel |
+| BUFF-NPC-OLD-MEATLOAF-BROKEN / -MENDED | the golem's two states (rows added to the Buffet kit list, marked Needed) |
+
+### Every changed line
+
+`docs/dialogue/dec17_lines.csv`: the Clock's name and text; "HEADS!", "TAILS!" and the log line; the four forms of the owned line; the "AT CAP: becomes gold" note. No story line changed today.
+
+### For the Google Sheet (`docs/design/card_text_changes_dec17.md`)
+
+- **B-22:** name "Beefcake Alarm Clock"; text "...Heads: attached unit gets +3/+0, Hustle and Bulldoze until the end of your turn. Tails: attached unit becomes exhausted."
+- From Part 0 (`card_text_changes_dec16_night.md`): **G-14** Seasoning Station, "Tokens you control get +1/+1."; the Pantry Mimic's HP 60 and rule text; level 30 "Legend of Pathordia".
+
+### Checks and builds
+
+| Check | Result |
+|---|---|
+| All test shards (59 groups of 10 files) | First full run: 4709 of 4713, **2 failing** (an older test still expected the Clock's +2 and Sucker Punch; a menu test that failed only by the order it ran in). Both fixed, then the whole suite again, after the builds, on the same code: **4711 of 4713, 0 failing**, 2 pending as before. |
+| Card and gear audit | 371 cards, 0 failed; 94 pieces and stacks, 181 encounter rules, 76 interactions, 0 failing |
+| Pick-under-dialogue smoke (new) | OK: 80 cases, 0 failures |
+| Draft smoke | **3 of 3 full runs OK** (563 to 584 checks, 0 failed, 178 to 315 s), after the 22 seeded runs of Part 0, all OK. No hang. |
+| Eight walk smokes | all OK (reach: 38 targets, 0 failed) |
+| Pad smoke (`gamepad_smoke`) | OK |
+| Twelve probes | all passed (marker probe 784 checks, NPC probe 237, hand-in 33, bunting 36 strings, hover 0 problems, fade 0) |
+| Four story bots, one after another | 143 of 143 steps each, 0 script errors |
+| 25-minute soak, save guard on, with the new pick-under-dialogue check at every step | 1,994 steps, **1 issue**, not from today: a world sign's speech bubble in Crosspath runs off the right edge of the screen when the camera stands side-on to it (`docs/overnight_shots/dec17/soak/seed6_1920x1080/offscreen_01_town.jpg`). Not fixed. |
+
+The draft smoke plays its drafts without screens, so the dialogue check is its own smoke, run beside it, and the soak bot (which does use the screens) asks the same question at every step.
+
+| | `TheWaywardPath-v1.0.0-windows.zip` (the one to ship) | `TheWaywardPath-v1.0.0-windows-slim.zip` |
+|---|---|---|
+| Zip | 833.7 MB (06:08) | 815.7 MB (06:28) |
+| Export script | EXPORT OK | EXPORT OK (custom template `d0b79ebff333`, 60 MB executable) |
+| Exported smoke | PASSED | PASSED |
+| Play checks A, B, C and the seed save | to the end, 0 script errors | to the end, 0 script errors |
+| Test bug report | saved | saved |
+
+Both are in `builds/`; the normal one was exported first. Logs: `_logs/dec17/`. **Nothing was uploaded.**
+
+### What is left
+
+- **Nobody has played any of this by hand.** The checks are bots, tests and shots.
+- The Alarm Clock is still a card the deck is better without (decision 1).
+- Flex in the ending where you never free him (inbox 5).
+- The art for the eight Batch 24 rows.
+- The Google Sheet entries above.
+- From Part 0: the Mimic at 80%, Beefcake against Primm at 27% with two proposals not applied.
+- A sign's speech bubble that runs off the screen edge in Crosspath (the soak's one issue).
+- Still open from earlier days: UI scale on the Steam Deck (held), a real Deck and an Intel or Nvidia PC for the slim build.
+
+### Decisions for you
+
+1. **The Alarm Clock still loses to an empty slot** (70% with three, 75% with none). Recommendation: play it as it is first; if it still feels bad, make tails "nothing happens" instead of exhausting the unit. That is one line.
+2. **"You own 2/1".** When you own more copies than a deck may hold yet, the line shows both numbers as they are. Recommendation: keep; it is true, and the amber text explains the spare.
+3. **Tooltips explain keywords a card's text only names** (every card, not just the Clock). Recommendation: keep.
+4. **From Part 0: Primm's phase 3 at +1/+1** (Beefcake 27% to 47%). Recommendation: apply. Details in the next section, decisions 2 and 3.
+5. **From Part 0: the Pantry Mimic at about 80%** with two copies and 60 HP. Recommendation: keep and play it. Next section, decision 1.
+
+---
+
+# Dec 16 night - the Pantry Mimic at two copies, the Seasoning Station for every token, the hang hunt, Primm by Path
+
+Brief: `docs/prompts/fable_dec16_night.md` (tag `pre-dec16-night`). This run was not done on the night; it was carried out on Dec 17 as "Part 0" of that day's brief, before anything else. Questions logged: `docs/overnight_inbox.md`, "Dec 16 night". Changed lines: `docs/dialogue/dec16_night_lines.csv` (4 rows, with `_ids.txt`). Sims: `docs/design/sim/dec16_night/`. **Nothing was uploaded anywhere.** The checks and both builds were run once, for this section and Dec 17 together: see "Checks and builds" under Dec 17.
+
+**In one paragraph.** The draft smoke's "hang" is found and fixed: it was not an endless loop but the AI's own thinking, which slowed to 20 to 40 seconds a decision once a board held about thirty units a side, so a long fight looked frozen. The same fault cost a real player about four seconds at each of the opponent's attack decisions on such a board. The Pantry Mimic copies your first two units and has 60 HP, but stays at about 80% for the player however much HP it gets (decision 1). The Seasoning Station now lifts every token; no deck moved more than 7 points. Primm is beaten 73 to 83% of the time by three Paths and 27% by Beefcake; two small fixes are proposed and not applied (decisions 2 and 3).
+
+| Part | Done | Where to look |
+|---|---|---|
+| A1 Pantry Mimic: two copies, more HP | yes: two copies, 60 HP; 70% not reached | "Sims"; decision 1 |
+| A2 Flex's hidden buff stays removed | yes (its guard test is in the suite) | |
+| A5 Level 30: "Legend of Pathordia" | yes, as you confirmed | |
+| A6 "The Older Way" kept | yes, as you confirmed (nothing to change) | |
+| B Seasoning Station: every token | yes, with a before and after sim | "Sims" |
+| C Hang hunt | **cause found and fixed**, with tests | "The hang" |
+| D Primm by Path | yes: 30 runs a Path, two proposals, nothing applied | "Primm by Path"; decisions 2 and 3 |
+| E Checks, builds | with Dec 17's | Dec 17, "Checks and builds" |
+
+### The hang
+
+**What it was.** `AIEvaluator._estimate`, the AI's quick model of an attack, started with every attacker and then tried leaving each one out, round after round, to find the best group. That is work that grows with the cube of the number of units. On an ordinary board (up to a dozen units a side) one score of the board takes about a millisecond. On the board the hunt caught (seed 9003, game 22: the Pantry Mimic against a Refusemancer token deck, 30 units against 19 on turn 49) one score took 133 to 155 ms, and a decision is hundreds of scores.
+
+| On that board | Before | After |
+|---|---:|---:|
+| One score of the board | 133 to 155 ms | about 15 ms |
+| One sim decision (Normal / Elite / Boss skill) | 9 s / 23 s / 43 s | under 8 s at Boss skill (test) |
+| One live attack decision, under the game's 500 ms clock | 3.9 to 4.4 s | not measured again |
+| The whole fight in the sim | 490 s, five steps of 23 to 28 s | 187 s, no step over 20 s |
+
+In the sims and the draft smoke the AI counts its thinking in steps, not time, so a fight like this ran for many minutes with no output: the "hang" of Dec 16. In the real game the 500 ms clock stops most thinking, but an attack decision always looks at a minimum number of attacks first, so a player with a very wide board would have seen the opponent freeze for about four seconds each turn.
+
+**The fix.** On a wide board (more than 12 attackers) the estimate now does four rounds over its eight weakest attackers instead of every round over everyone, and the inner loop reads each blocker's numbers once. Boards of up to 12 attackers are scored exactly as before: a 60-game sim run after the change gave the same row, game for game, as before it. Tests: one score of a 30-against-19 board stays bounded in work and under 40 ms; a Boss-skill decision on it takes under 8 s; an ordinary board still gets the full search.
+
+**What the hunt ran.**
+
+| What | Runs | Result |
+|---|---:|---|
+| Seeded draft smoke, whole (`--seed=301` to `304`) | 4 | all OK, 583 to 602 checks, 198 to 321 s |
+| Seeded draft smoke, one part each (zones 6, dungeon 3, house 3, halls 2, mystery 2, large 2; seeds 305 to 322) | 18 | all OK. Seed 310 took 441 s where the others take about 65 s: one step of 22 s on turn 35 (the same fault). Seed 302 had one of 20 s on turn 31. |
+| Random draft-like fights under the caps (two-Path decks, a third token and copy cards, the Station in half; against each other, the Mimic with two copies, castle and House of Gains rooms) | 180 in 4 batches | 179 ended. No chain of triggers was cut. One fight hit the 60-turn cap with no winner (below). Five steps over 20 s, all in the one fight above. |
+
+Every fight in the sims and the draft smoke now has two caps (60 turns, 5,000 actions) and a watchdog (180 s without an action). A fight over a cap, and now any step slower than 20 s, writes the board, both hands and the last 50 actions to `_logs/dec16_night/hang_*.txt`, and the run goes on. The draft smoke takes `--seed=N` and prints each line as it happens. The game itself has a loop limit of 2,000 on chained triggers (never reached in any run; a normal play is far under it).
+
+**One stalemate.** Seed 9003, game 30: two random decks sat behind Wonders with no units for 60 turns (24 HP against 9, traps on both sides, neither side drew a unit it could keep). The cap ended it. That is a sim of two AIs with random decks; I have not seen it with a real zone or draft foe. The real game has no turn limit (decision 4).
+
+### Sims
+
+**The Pantry Mimic** (level 21, 80 games a step, 20 per Path; `mimic.md`). Before tonight, at one copy and 28 HP: 95%.
+
+| Copies | Mimic HP | Player wins | Beefcake | Gourmand | Refusemancer | Necrocrat |
+|---|---:|---:|---:|---:|---:|---:|
+| first 2 units | 28 | 93% | 18/20 | 20/20 | 19/20 | 17/20 |
+| first 2 units | 32 | 91% | 17/20 | 20/20 | 18/20 | 18/20 |
+| first 2 units | 36 | 90% | 17/20 | 20/20 | 18/20 | 17/20 |
+| first 2 units | 40 | 88% | 15/20 | 20/20 | 18/20 | 17/20 |
+| first 2 units | 50 | 86% | 15/20 | 20/20 | 17/20 | 17/20 |
+| first 2 units | **60** | **81%** | 14/20 | 20/20 | 14/20 | 17/20 |
+| first 2 units | 80 | 80% | 14/20 | 20/20 | 13/20 | 17/20 |
+| first 3 units | 40 | 84% | 15/20 | 20/20 | 15/20 | 17/20 |
+
+HP is not the lever: from 60 to 80 HP the fight gets a turn longer and one win in 80 changes hands. Gourmand wins every game at every step. I applied **two copies and 60 HP** (81%, level with the 80% at 80 HP inside the noise of 80 games, and a fight of 10 turns instead of 11). 70% was not reached: decision 1.
+
+**The Seasoning Station** (G-14, level 12, 40 games a deck; `seasoning.md`).
+
+| Deck | Before | After | Won when the Station was played |
+|---|---:|---:|---|
+| Gourmand Golems (2 Stations) | 53% | 55% | 13 of 25, then 14 of 25 |
+| Gourmand / Refusemancer tokens (3 Stations) | 43% | 50% | 12 of 23, then 15 of 24 |
+| Gourmand / Necrocrat tokens (3 Stations) | 40% | 40% | 7 of 20, then 8 of 21 |
+| The Gourmand reference deck (no Station) | 78% | 78% | |
+| Fights whose foe plays the Station (4 fights, 64 games; the player's win rate) | 95% | 94% | |
+
+No deck moved more than 7 points, so there is nothing to flag. The token decks are still far below the reference deck; the Station is not what holds them back.
+
+### Primm by Path
+
+Thirty runs a Path through all three phases at level 22, with all four leaders at your side and Stolen Seasoning (`primm.md`).
+
+| Path | Beat all three | Lost in phase 1 | phase 2 | phase 3 |
+|---|---:|---:|---:|---:|
+| Beefcake | **27%** (8 of 30) | 12 of 30 | 1 of 18 | 9 of 17 |
+| Gourmand | 73% | 6 of 30 | 1 of 24 | 1 of 23 |
+| Refusemancer | 77% | 3 of 30 | 0 of 27 | 4 of 27 |
+| Necrocrat | 83% | 4 of 30 | 0 of 26 | 1 of 26 |
+
+No Path is over 85%. Beefcake is under 30%. Why, from eight more runs of 30 with one thing changed each:
+
+| Changed for the test | Beefcake | What it shows |
+|---|---:|---|
+| (nothing) | 27% | |
+| No Standardization in phase 1 | 57% | Phase 1 is where Beefcake breaks: 12 losses there become 0. Its deck pays for big units, and every unit is a 3/3. |
+| Standardization at 4/4 | 23% | Bigger equal units do not help it (Necrocrat falls from 83% to 43%). |
+| "Two Is the Perfect Number" at three cards, or gone | 27% | The card limit is not the problem: not one game changed. |
+| 5 more maximum HP | 57% | Beefcake arrives at each phase with about 8 HP left; it loses races it would otherwise win. |
+| Phase 3: his units +1/+1 (they have +2/+2) | 47% | Phase 3 losses go from 9 of 17 to 3 of 17. |
+| Phase 3: his units +2/+1 | 33% | Not enough. |
+| Flex at your side gives your units Hustle | 40% | Phase 1 losses go from 12 to 8. |
+
+The two proposals, neither applied (decisions 2 and 3): phase 3's "Everything He Cannot Control" at +1/+1, which takes Beefcake to 47% and Necrocrat from 83% to 87%; and a visible line on Flex as an ally, "Your units have Hustle", which takes Beefcake to 40%.
+
+### Every changed line
+
+`docs/dialogue/dec16_night_lines.csv`: the Seasoning Station's text, the Mimicry rule, the Gilded Pantry's blurb, the level 30 title.
+
+### For the Google Sheet (`docs/design/card_text_changes_dec16_night.md`)
+
+- **Cards:** G-14 Seasoning Station: "Tokens you control get +1/+1." (was "Golem tokens you control get +1/+1.").
+- **Encounters:** the Pantry Mimic, HP 28 to 60; Mimicry, "The first two units you play each game are copied for the Mimic."; the Gilded Pantry's blurb.
+- **Level track:** level 30, "Legend of Pathordia".
+
+### What is left
+
+- The Mimic and Primm sims were run before the AI fix. The fix changes nothing on boards of up to 12 attackers, so the numbers stand, but they were not run again.
+- The live game's attack decision on a very wide board was measured at about 4 s before the fix and not measured again after it; the same code is five to ten times cheaper now.
+- A sim decision at Boss skill on a 30-unit board still takes several seconds. That only slows the sims.
+
+### Decisions for you
+
+1. **The Pantry Mimic stays near 80% at two copies, whatever its HP.** Applied: two copies, 60 HP (81%). Recommendation: keep it and play it; if you want 70%, the lever is not HP but what the copies are worth, for example each copy arriving with +1/+1 (not simmed).
+2. **Primm, phase 3: his units at +1/+1 instead of +2/+2.** Beefcake 27% to 47%; Necrocrat 83% to 87%, two points over your band. Recommendation: apply it. It is the one change that moves Beefcake most while moving the others least.
+3. **Flex at your side: "Your units have Hustle", printed on him.** Beefcake 27% to 40%. Recommendation: not with decision 2 until the two are simmed together; on its own it is the weaker fix, and you ruled on Flex's buff once already.
+4. **A turn limit in the real game?** One random-deck sim fight would never have ended. Recommendation: none for now; it took 180 random fights to find one, between two AIs, and the Concede button is there.
+
+---
+
 # Dec 16 - the Capital's edge, tunnel and wheels; Primm's buffs; Elowen's head shake; Pathordia; Agnes the ghost
 
 Brief: `docs/prompts/fable_dec16_capital.md` (tag `pre-dec16`). Shots: `docs/overnight_shots/dec16/`. Questions logged: `docs/overnight_inbox.md`, "Dec 16" (20 items; the decisions are at the end of this section). Changed lines: `docs/dialogue/dec16_lines.csv`. **Nothing was uploaded anywhere.**
