@@ -14,6 +14,10 @@ const GHOSTS: Dictionary = {
 	"GERALD": {"alpha": 0.72, "hover": 0.15, "bob": 0.06},
 	"AGNES": {"alpha": 0.72, "hover": 0.15, "bob": 0.06},
 }
+## Dec 17 (Part E): a ghost whose world sprite was redrawn as a ghost (Batch 24: the sheet AGNES-SPRITE-GHOST, imported as the set
+## AGNES_GHOST, files SPR-AGNES_GHOST-*). Once the set is in, it draws her and the see-through look in code is off: she keeps the
+## float and the slow bob, at full opacity (the painting is the ghost).
+const GHOST_SETS: Dictionary = {"AGNES": "AGNES_GHOST"}
 ## The throwers are Big Hurl's set, the portal rippers and Beefcake station operators Rip Tearson's.
 const THROWER: String = "HURL"
 const RIPPER: String = "RIP"
@@ -41,7 +45,7 @@ static func character_for(npc_id: String) -> String:
 	if npc_id == "" or npc_id == NpcRegistry.PLAYER_ID:
 		return ""
 	var source: String = str(DISGUISES.get(npc_id, ""))
-	var key: String = source if source != "" else str(KEY_ALIASES.get(npc_id, npc_id.substr(npc_id.find("-") + 1)))
+	var key: String = painted_ghost(source if source != "" else str(KEY_ALIASES.get(npc_id, npc_id.substr(npc_id.find("-") + 1))))
 	if key == "PLAYER" or key == "VILLAGER" or not SpriteLibrary.has_character(key):
 		return ""
 	return key
@@ -51,6 +55,7 @@ static func character_for(npc_id: String) -> String:
 static func character_for_entry(entry: Dictionary) -> String:
 	var explicit: String = str(entry.get("sprite", ""))
 	if explicit != "":
+		explicit = painted_ghost(explicit)
 		return explicit if SpriteLibrary.has_character(explicit) else ""
 	return character_for(str(entry.get("npc_id", "")))
 
@@ -68,7 +73,23 @@ static func make_actor(character: String, tint: Color = Color.WHITE) -> SpriteAc
 
 
 static func ghost_style(character: String) -> Dictionary:
+	for base: Variant in GHOST_SETS.keys():
+		if str(GHOST_SETS[base]) == character:
+			# the painted ghost: no see-through in code, the same float and bob
+			var style: Dictionary = (GHOSTS.get(base, {}) as Dictionary).duplicate()
+			style["alpha"] = 1.0
+			return style
 	return GHOSTS.get(character, {}) as Dictionary
+
+
+## The set that draws `character`: its ghost redraw when that set is imported, else itself. `has`: (set key) -> bool (tests pass
+## their own; default `SpriteLibrary.has_character`).
+static func painted_ghost(character: String, has: Callable = Callable()) -> String:
+	var redraw: String = str(GHOST_SETS.get(character, ""))
+	if redraw.is_empty():
+		return character
+	var present: bool = bool(has.call(redraw)) if has.is_valid() else SpriteLibrary.has_character(redraw)
+	return redraw if present else character
 
 
 ## Height (metres above the feet) at which a name plate / quest marker of an NPC node sits; `fallback` for a 3D model.

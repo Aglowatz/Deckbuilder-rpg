@@ -78,12 +78,26 @@ void fragment() {
 """
 
 
+## Dec 17 (Part E): Batch 24's locked Prismatic Pack parcel (Foil Fenwick's stall). Shown from the moment it is imported; until
+## then the Prismatic Pack keeps its dimmed look, as before.
+const LOCKED_PRISMATIC_ID: String = "UI-PACK-LOCKED-P"
+
+
+## The art id of a pack's locked parcel ("" for a pack that has none).
+static func locked_id(pack_data: PackData) -> String:
+	if pack_data == null:
+		return ""
+	if pack_data.kind == PackData.Kind.PRISMATIC:
+		return LOCKED_PRISMATIC_ID
+	if pack_data.kind != PackData.Kind.PATH:
+		return ""
+	return str(LOCKED_PACK_IDS.get(pack_data.path, ""))
+
+
 ## The locked parcel of a Path Pack as a picture `size` big (its seal tinted where LOCKED_SEAL_TINTS says so); null when the pack is not a
 ## Path Pack or the art is not imported (the caller keeps the dimmed pack).
 static func locked_picture(pack_data: PackData, size: Vector2) -> TextureRect:
-	if pack_data == null or pack_data.kind != PackData.Kind.PATH:
-		return null
-	var id: String = str(LOCKED_PACK_IDS.get(pack_data.path, ""))
+	var id: String = locked_id(pack_data)
 	if id.is_empty() or not UiArt.has(id):
 		return null
 	var picture: TextureRect = TextureRect.new()

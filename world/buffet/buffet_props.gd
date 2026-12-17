@@ -518,7 +518,41 @@ static func broken_golem(_story: ZoneStoryText) -> Node3D:
 		var arm: Node3D = BuffetModels.put_food(mended, "sausage", Vector3(side * 1.15, 0.75, 0.25), 90.0, 2.8)
 		arm.rotation_degrees.z = side * 68.0
 	box(mended, Vector3(0.42, 0.07, 0.1), dark, Vector3(0, 0.58, 0.95))
+	paint_golem(root)
 	return root
+
+
+## Dec 17 (Part E): Batch 24's painted Old Meatloaf, two pictures of the same figure (broken, mended). Once BOTH are imported
+## they stand in for the model: each look's parts are hidden and its painting stands in their place (the sparks and the quest
+## sign stay). With one or none imported the model stays as it is.
+const PAINTED_BROKEN: String = "BUFF-NPC-OLD-MEATLOAF-BROKEN"
+const PAINTED_MENDED: String = "BUFF-NPC-OLD-MEATLOAF-MENDED"
+const PAINTED_HEIGHT: float = 3.4
+const PAINTED_NODE: String = "Painted"
+
+
+static func has_painted_golem() -> bool:
+	return EnvKit.has(PAINTED_BROKEN) and EnvKit.has_art(PAINTED_BROKEN) and EnvKit.has(PAINTED_MENDED) and EnvKit.has_art(PAINTED_MENDED)
+
+
+static func paint_golem(root: Node3D, force: bool = false) -> bool:
+	if root == null or not (force or has_painted_golem()):
+		return false
+	var body: Node3D = root.get_node_or_null("Body") as Node3D
+	if body != null:
+		body.visible = false
+	for pair: Array in [[LOOK_BROKEN, PAINTED_BROKEN], [LOOK_MENDED, PAINTED_MENDED]]:
+		var look: Node3D = root.get_node_or_null(str(pair[0])) as Node3D
+		if look == null:
+			continue
+		for part: Node in look.get_children():
+			if part is Node3D and part.name != &"Sparks":
+				(part as Node3D).visible = false
+		var painting: Node3D = KitPieces.stand(look, str(pair[1]), Vector3.ZERO, PAINTED_HEIGHT)
+		if painting != null:
+			painting.name = PAINTED_NODE
+	root.set_meta(&"painted", true)
+	return true
 
 
 ## Dec 12 (Part B1): shows Old Meatloaf broken or mended (his look, his tilt, his sparks).

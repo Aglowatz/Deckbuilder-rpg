@@ -81,6 +81,15 @@ const KEPT_FACE: String = "STORY-KEPT-FACE"
 const FACADE_FALLS: String = "STORY-FACADE-FALLS"
 const CELL_4: String = "STORY-CELL-4"
 const FUNERAL: String = "STORY-FUNERAL"
+## Dec 17 (Part E): Batch 24's graveside painting replaces the funeral still wherever it shows, from the moment it is imported.
+const GRAVESIDE: String = "STORY-GRAVESIDE"
+const REDRAWN: Dictionary = {FUNERAL: GRAVESIDE}
+
+
+## The picture shown for `still_id`: its replacement when that is imported (`has`: (id) -> bool, the key-art check), else itself.
+static func newest(still_id: String, has: Callable) -> String:
+	var redraw: String = str(REDRAWN.get(still_id, ""))
+	return redraw if not redraw.is_empty() and has.is_valid() and bool(has.call(redraw)) else still_id
 const HOME: String = "STORY-HOME"
 const MEMORIES: Array[String] = ["STORY-MEMORY-1", "STORY-MEMORY-2", "STORY-MEMORY-3", "STORY-MEMORY-4"]
 ## Batch 11 (Nov 2): Primm's three fight cutscenes, the rescue in the cells, the Test Kitchen reveal and seven epilogue beats.

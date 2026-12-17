@@ -1513,6 +1513,17 @@ func _set_layers(node: Node, layer: int) -> void:
 ## The third wheel's crew are children (its story text): the smaller villager.
 const WHEEL_RUNNERS: Dictionary = {1: ["CITIZEN", Color(1.0, 0.92, 0.9)], 2: ["TOWNSFOLK_A", Color(1.0, 1.0, 1.0)], 3: ["VILLAGER", Color(0.96, 1.0, 0.92)]}
 ## A runner is this tall as a share of the room inside the wheel, and takes this many strides a second.
+## Dec 17 (Part E): Batch 24's optional wheel-crew runner (CAP-WHEEL-RUNNER, imported as the set WHEEL_RUNNER with a walk
+## strip). Once it is in, every wheel shows it instead of the walking citizens.
+const WHEEL_CREW_SET: String = "WHEEL_RUNNER"
+
+
+static func wheel_runner_set(fallback: String, has: Callable = Callable()) -> String:
+	var present: bool = bool(has.call(WHEEL_CREW_SET)) if has.is_valid() else (SpriteLibrary.has_character(WHEEL_CREW_SET)
+		and not (SpriteLibrary.info(WHEEL_CREW_SET).get("walk_dirs", []) as Array).is_empty())
+	return WHEEL_CREW_SET if present else fallback
+
+
 const WHEEL_RUNNER_FILL: float = 0.46
 const WHEEL_RUNNER_CYCLES: float = 2.2
 ## The wheel's number -> {"actor": SpriteActor, "spin": Node3D, "speed": float, "running": bool}.
@@ -1543,11 +1554,12 @@ func _add_wheel_runner(node: Node3D, prop: CapitalLayout.Prop) -> void:
 	if _beefcakes_free():
 		return
 	var spec: Array = WHEEL_RUNNERS[n] as Array
-	var character: String = str(spec[0])
+	var character: String = wheel_runner_set(str(spec[0]))
+	var runner_tint: Color = spec[1] as Color if character == str(spec[0]) else Color.WHITE
 	if not SpriteLibrary.has_character(character) or (SpriteLibrary.info(character).get("walk_dirs", []) as Array).is_empty():
 		crew["placeholder"] = true  # no painted runner: `docs/art_requests/batch24.csv` asks for one
 		return
-	var actor: SpriteActor = NpcSprites.make_actor(character, spec[1] as Color)
+	var actor: SpriteActor = NpcSprites.make_actor(character, runner_tint)
 	actor.name = "WheelRunner%d" % n
 	root.add_child(actor)
 	actor.position = prop.pos + (node.get_meta("runner_spot") as Vector3)

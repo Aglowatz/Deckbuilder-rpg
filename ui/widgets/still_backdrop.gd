@@ -15,6 +15,7 @@ var _picture: TextureRect
 
 
 static func make(id: String, shade: bool = true) -> StillBackdrop:
+	id = StoryStills.newest(id, KeyArt.has)  # Dec 17 (Part E): STORY-GRAVESIDE for STORY-FUNERAL once it is in
 	if id.is_empty() or not KeyArt.has(id):
 		return null
 	var backdrop: StillBackdrop = StillBackdrop.new()
