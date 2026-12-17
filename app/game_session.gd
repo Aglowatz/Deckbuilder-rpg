@@ -378,6 +378,28 @@ func is_zone_completed(zone_id: String) -> bool:
 	return ZoneCompletion.is_completed(flags, zone_id)
 
 
+## Dec 17 (Part C): true inside a run of `zone_id`'s main dungeon, whichever way it was entered (the story, a replay, a dungeon
+## draft). `Portraits.default_expression` asks, for a portrait that changes on stage in that dungeon (Grandmaster Flex).
+func in_zone_main_dungeon_run(zone_id: String) -> bool:
+	if run == null or dungeon_map == null or not (main_dungeon_active or mini_active or draft_dungeon_active):
+		return false
+	var plan: DungeonCatalog.Blueprint = MainDungeons.blueprint(zone_id) if MainDungeons.has_def(zone_id) else null
+	return dungeon_key == zone_id or (plan != null and dungeon_key == plan.id)
+
+
+## Dec 17 (Part C): whether this run's on-stage reveal has happened. "boss_with_flex": Grandmaster Flex was freed in this run and
+## its boss room is cleared (the throne room's scene, where he tears off his robes, plays as that room is entered; nobody shows
+## his portrait between that scene and the end of the fight).
+func run_reveal_shown(what: String) -> bool:
+	if run == null or dungeon_map == null:
+		return false
+	match what:
+		"boss_with_flex":
+			var boss: DungeonMap.MapNode = dungeon_map.boss()
+			return HouseOfGainsDungeon.rescued(run) and boss != null and dungeon_map.is_cleared(boss.id)
+	return false
+
+
 func completed_zone_count() -> int:
 	return ZoneCompletion.count(flags)
 
@@ -517,6 +539,22 @@ func card_by_id(id: String) -> CardData:
 		if (infra as CardData).id == id:
 			return infra as CardData
 	return null
+
+
+## Dec 17 (Part D): the player's own collection and level, also while a draft's stand-in is the profile in play (a draft fight, a
+## dungeon draft): the "You own 1/3" line under a prize card counts the real collection (`OwnedCaption`).
+func collection_profile() -> PlayerProfile:
+	return _draft_real_profile if _draft_real_profile != null else profile
+
+
+func collection_count(id: String) -> int:
+	var owner: PlayerProfile = collection_profile()
+	return owner.owned_copies(id) if owner != null else 0
+
+
+func collection_level() -> int:
+	var owner: PlayerProfile = collection_profile()
+	return owner.level if owner != null else 1
 
 
 func owned_count(id: String) -> int:

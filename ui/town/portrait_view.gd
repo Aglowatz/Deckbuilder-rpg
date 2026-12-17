@@ -41,7 +41,12 @@ var ghost: bool = false
 
 
 static func is_ghost(portrait_id: String) -> bool:
-	return GHOST_IDS.has(portrait_id)
+	return is_ghost_with(portrait_id, Portraits.has_ghost_art(portrait_id))
+
+
+## Dec 17 (Part E): the tint is only the stand-in for a ghost portrait that is not painted yet (`Portraits.GHOST_ART`).
+static func is_ghost_with(portrait_id: String, redrawn: bool) -> bool:
+	return GHOST_IDS.has(portrait_id) and not redrawn
 
 
 func set_ghost(on: bool) -> void:

@@ -43,6 +43,7 @@ class Result extends RefCounted:
 static func texture_for(portrait_id: String, expression: String = "") -> Texture2D:
 	if portrait_id.is_empty():
 		return null
+	portrait_id = shown_id(portrait_id)
 	var key: String = _key(portrait_id, expression)
 	# Size pass Nov 3 (Part 5): held by the bounded ArtCache (group "portraits") instead of for the whole session
 	return ArtCache.fetch(CACHE_GROUP, key, func() -> Texture2D: return _load_any(portrait_id, expression))
@@ -116,6 +117,25 @@ static func has_portrait(portrait_id: String) -> bool:
 	return not portrait_id.is_empty() and ResourceLoader.exists(_path(portrait_id, ""))
 
 
+## Dec 17 (Part E): a ghost whose portrait was redrawn as a ghost (Batch 24: NPC-AGNES-GHOST). Until the picture is imported the
+## living portrait is shown with a tint in code (`PortraitView.GHOST_IDS`); once it is in, it is shown instead and the tint is off.
+const GHOST_ART: Dictionary = {"NPC-AGNES": "NPC-AGNES-GHOST"}
+
+
+## The portrait actually drawn for `portrait_id`: its ghost redraw when that is imported, else itself. `has`: (id) -> bool, the
+## import check (tests pass their own; default `has_portrait`).
+static func shown_id(portrait_id: String, has: Callable = Callable()) -> String:
+	var redraw: String = str(GHOST_ART.get(portrait_id, ""))
+	if redraw.is_empty():
+		return portrait_id
+	var present: bool = bool(has.call(redraw)) if has.is_valid() else has_portrait(redraw)
+	return redraw if present else portrait_id
+
+
+static func has_ghost_art(portrait_id: String, has: Callable = Callable()) -> bool:
+	return shown_id(portrait_id, has) != portrait_id
+
+
 ## True when the exact expression image exists (not the fallback).
 static func has_expression(portrait_id: String, expression: String) -> bool:
 	return not HELD_EXPRESSIONS.has(portrait_id) and not expression.is_empty() and ResourceLoader.exists(_path(portrait_id, expression))
@@ -154,7 +174,12 @@ static func source_dir() -> String:
 
 ## Batch 12 (Nov 6): portraits that change for good once a zone is cleared. A line with no [expression] tag shows this expression
 ## (Grandmaster Flex: the worn-out, tired prisoner in bulky robes until the House of Gains falls, his revealed lion self, NPC-FLEX_REVEAL, after it).
-const AFTER_ZONE_EXPRESSIONS: Dictionary = {"NPC-FLEX": {"zone": "beefcake", "expression": "reveal"}}
+## Dec 17 (Part C, the owner: "when the player first frees Flex he talks to them already shirtless"): `in_run_until` names the run
+## in which the change happens on stage. Inside a run of that dungeon (the story's, a replay or a dungeon draft) the zone flag
+## does not decide: he is in his robes from the cell to the throne room, in every run, and revealed only once that run's boss
+## room is behind him with him at the player's side ("Stand back a little, son..."). Outside such a run the zone flag decides,
+## so a save from before the reveal shows the robes and a save from after it (the map, the castle, the postgame) the reveal.
+const AFTER_ZONE_EXPRESSIONS: Dictionary = {"NPC-FLEX": {"zone": "beefcake", "expression": "reveal", "in_run_until": "boss_with_flex"}}
 
 
 ## The expression a line without its own tag shows for `portrait_id`: "" (the base picture) unless an AFTER_ZONE_EXPRESSIONS zone is cleared.
@@ -165,12 +190,21 @@ static func default_expression(portrait_id: String) -> String:
 	# The Session autoload is looked up at run time: importer scripts (-s) compile this class without autoloads.
 	var tree: SceneTree = Engine.get_main_loop() as SceneTree
 	var session: Node = tree.root.get_node_or_null("Session") if tree != null else null
-	return default_expression_for(portrait_id, session != null and bool(session.call("is_zone_completed", str(rule["zone"]))))
+	if session == null:
+		return ""
+	var in_run: bool = rule.has("in_run_until") and bool(session.call("in_zone_main_dungeon_run", str(rule["zone"])))
+	var shown_in_run: bool = in_run and bool(session.call("run_reveal_shown", str(rule["in_run_until"])))
+	return default_expression_for(portrait_id, bool(session.call("is_zone_completed", str(rule["zone"]))), in_run, shown_in_run)
 
 
-## The rule itself (pure, for tests).
-static func default_expression_for(portrait_id: String, zone_cleared: bool) -> String:
+## The rule itself (pure, for tests). `in_run`: the player is inside a run of the dungeon where the change happens on stage;
+## `shown_in_run`: that run's reveal is behind them. Outside such a run only the zone flag counts.
+static func default_expression_for(portrait_id: String, zone_cleared: bool, in_run: bool = false, shown_in_run: bool = false) -> String:
 	var rule: Dictionary = AFTER_ZONE_EXPRESSIONS.get(portrait_id, {}) as Dictionary
+	if rule.is_empty():
+		return ""
+	if in_run and rule.has("in_run_until"):
+		return str(rule.get("expression", "")) if shown_in_run else ""
 	return str(rule.get("expression", "")) if zone_cleared else ""
 
 
