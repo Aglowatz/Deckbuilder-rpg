@@ -32,6 +32,10 @@ var skip_needs_confirm: bool = false
 var closed_msec: int = 0
 var _skip_confirm: ConfirmDialog = null
 var _last_speaker: Dictionary = {}
+## Dec 18 (trailer v2): who the listener portrait shows ("" for none), and the box's own clock in seconds of game time. The clock decides
+## what counts as one exchange; it was the wall clock, which a slow frame (or a film made frame by frame) does not follow.
+var _listener_id: String = ""
+var _clock: float = 0.0
 const LISTEN_GAP_MS: int = 700
 ## Per-letter voice blips: one every BLIP_EVERY letters (not spaces or punctuation), never closer than BLIP_GAP seconds.
 const BLIP_EVERY: int = 2
@@ -219,12 +223,13 @@ func start(speaker: String, lines: Array[String], speaker_npc_id: String = "") -
 	visible = true
 	_panel.visible = true
 	UIKit.pop_in(_panel)
-	_portrait.set_ghost(PortraitView.is_ghost(_portrait_id))  # Dec 16 (Part D1): Agnes Overdue is a ghost in her portrait too
-	if texture != null:
-		_portrait.present(Portraits.texture_for(_portrait_id, _expressions[0]), _right_side, _panel.position.y + _edge(), _panel.position.x, _panel.position.x + _panel.size.x)
-	else:
-		_portrait.dismiss()
-	_present_listener(texture != null)
+	if texture == null or not _keep_sides():
+		_portrait.set_ghost(PortraitView.is_ghost(_portrait_id))  # Dec 16 (Part D1): Agnes Overdue is a ghost in her portrait too
+		if texture != null:
+			_portrait.present(Portraits.texture_for(_portrait_id, _expressions[0]), _right_side, _panel.position.y + _edge(), _panel.position.x, _panel.position.x + _panel.size.x)
+		else:
+			_portrait.dismiss()
+		_present_listener(texture != null)
 	Audio.sfx(&"ui_open", -6.0)
 	# The music sits a little lower under text-heavy scenes (MusicManager.DIALOGUE_DUCK_DB).
 	Audio.set_dialogue_duck(get_instance_id(), true)
@@ -333,6 +338,7 @@ var _hint_typing: bool = false
 
 ## Overnight Oct 30-31, Part 6: one voice blip every BLIP_EVERY letters typed (a skipped line stays silent).
 func _process(delta: float) -> void:
+	_clock += delta
 	var typing: bool = active and _text.visible_ratio < 1.0
 	if active and typing != _hint_typing:
 		_hint_typing = typing
@@ -434,7 +440,7 @@ func press() -> void:
 		_panel.visible = false
 		_portrait.dismiss()
 		if not _portrait_id.is_empty():
-			_last_speaker = {"id": _portrait_id, "expression": _expressions[_lines.size() - 1], "right": _right_side, "msec": Time.get_ticks_msec()}
+			_last_speaker = {"id": _portrait_id, "expression": _expressions[_lines.size() - 1], "right": _right_side, "clock": _clock}
 		else:
 			_last_speaker = {}
 		Audio.set_dialogue_duck(get_instance_id(), false)
@@ -453,6 +459,7 @@ func press() -> void:
 func _dismiss_idle_listener() -> void:
 	if not active and _listener != null:
 		_listener.dismiss()
+		_listener_id = ""
 
 
 ## The box stays visible just long enough for the portrait's fade-out, unless a new conversation already started.
@@ -466,7 +473,8 @@ func _hide_when_idle() -> void:
 func _present_listener(speaker_has_portrait: bool) -> void:
 	var last: Dictionary = _last_speaker
 	_last_speaker = {}
-	var recent: bool = not last.is_empty() and Time.get_ticks_msec() - int(last["msec"]) <= LISTEN_GAP_MS
+	var recent: bool = _is_recent(last)
+	_listener_id = ""
 	if not speaker_has_portrait or not recent or str(last["id"]) == _portrait_id:
 		_listener.dismiss()
 		return
@@ -476,12 +484,52 @@ func _present_listener(speaker_has_portrait: bool) -> void:
 		return
 	_listener.set_ghost(PortraitView.is_ghost(str(last["id"])))
 	_listener.present(texture, not _right_side, _panel.position.y + _edge(), _panel.position.x, _panel.position.x + _panel.size.x, false)
+	_listener_id = str(last["id"])
+
+
+func _is_recent(last: Dictionary) -> bool:
+	return not last.is_empty() and _clock - float(last.get("clock", -1000.0)) <= float(LISTEN_GAP_MS) / 1000.0
+
+
+## Dec 18 (trailer v2, "the dialogue portraits overlap"): in a back-and-forth nobody changes sides. Until now every new speaker was shown
+## afresh on their own side and the one before was shown afresh opposite, so at each change of speaker both portraits vanished, swapped
+## places and faded in through each other. Now the portrait of whoever spoke last stays exactly where it is and only dims; the next
+## speaker keeps the place they already have (the listener's), or takes the free side. True when it placed the portraits itself.
+func _keep_sides() -> bool:
+	var last: Dictionary = _last_speaker
+	if not _is_recent(last) or Portraits.texture_for(str(last["id"])) == null:
+		return false
+	_last_speaker = {}
+	var first: Texture2D = Portraits.texture_for(_portrait_id, _expressions[0])
+	if str(last["id"]) == _portrait_id:
+		# the same speaker goes on in a new box: the portrait stays up, and so does whoever listens
+		_portrait.hold(false)
+		_portrait.set_texture(first)
+		_right_side = _portrait.on_right()
+		return true
+	# the one who spoke becomes the listener where they stand; the two views trade roles
+	var was_listening: bool = _listener.shown and _listener_id == _portrait_id
+	var spoke: PortraitView = _portrait
+	_portrait = _listener
+	_listener = spoke
+	_listener.hold(true)
+	_listener_id = str(last["id"])
+	if was_listening:
+		_portrait.hold(false)
+		_portrait.set_texture(first)
+	else:
+		_portrait.listening = false
+		_portrait.set_ghost(PortraitView.is_ghost(_portrait_id))
+		_portrait.present(first, not _listener.on_right(), _panel.position.y + _edge(), _panel.position.x, _panel.position.x + _panel.size.x)
+	_right_side = _portrait.on_right()
+	return true
 
 
 ## The exchange is over when no one spoke up within LISTEN_GAP_MS of the last line.
 func _end_exchange() -> void:
 	if not active:
 		_listener.dismiss()
+		_listener_id = ""
 		_last_speaker = {}
 
 

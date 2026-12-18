@@ -117,6 +117,26 @@ func present(texture: Texture2D, right_side: bool, panel_top: float, box_left: f
 	_tween.tween_property(_stage, "position:x", 0.0, 0.32).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
+## Dec 18 (trailer v2, the portraits that swapped sides): stays where it stands in a new role - the speaker who now listens, the listener
+## who now speaks, or a speaker whose next box follows at once. No slide and no fade from nothing: a portrait that was on its way out
+## comes back to full, and `_process` eases the brightness to the role.
+func hold(as_listener: bool) -> void:
+	if _tween != null and _tween.is_valid():
+		_tween.kill()
+	listening = as_listener
+	_talking = false
+	shown = true
+	visible = true
+	_tween = create_tween().set_parallel(true)
+	_tween.tween_property(self, "modulate:a", 1.0, 0.12)
+	_tween.tween_property(_stage, "position:x", 0.0, 0.12)
+
+
+## The side it stands on (true = right of the box).
+func on_right() -> bool:
+	return _mirrored
+
+
 ## Moves the box's top edge (a taller box for a longer line); the waist stays tucked behind it.
 func follow_panel_top(panel_top: float) -> void:
 	if shown:

@@ -8,6 +8,11 @@ extends PlayScript
 ## The script lines are the play-script driver's own commands (`tools/play_script.gd`: wait, key, hold, click, button, node, clickcard,
 ## pilot, dev ...), so a shot reuses what the bots already do, plus a few of its own:
 ##   walk <x> <z> [radius] [seconds]   walk to a world point with the real movement keys
+##   path <x,z> <x,z> ... [speed=0.98] walk a smooth curve through world points at a steady speed (the left stick's input: any direction,
+##                                     turning a little every frame, so nothing snaps the way eight key directions do)
+##   approach <spot id> [distance] [left|right|auto]   walk up to a person and stop at talk distance beside them (never on them), then
+##                                     both turn to face each other; `place <spot id> ...` does the same at once, for a set-up
+##   prewalk <x,z> ...                 (setup) start a `path` before the camera rolls and leave it running into the shot
 ##   mouse <x> <y> [seconds]           move the pointer (canvas pixels, 1920x1080); eased when the shot's cursor is "smooth"
 ##   overbutton <text> / overnode <Name>   rest the pointer on a button / a control without clicking
 ##   overcard <card> [seconds]         rest the pointer on a card in the hand or on the board (the hover zoom shows)
@@ -56,6 +61,12 @@ var _cursor_layer: CanvasLayer
 var _cursor: TextureRect
 var _cursor_target: bool = false
 var _stop: bool = false
+## Dec 18 (trailer v2): the frame-by-frame trace (`--trailer-trace`): where the camera, the hero, the pointer and the fastest card were
+## on every filmed frame, and how long the frame took on the wall clock. `trailer/scripts/trace_report.py` reads it.
+var _trace: FileAccess
+var _trace_cards: Dictionary = {}
+var _trace_wall: int = 0
+var _path_running: bool = false
 
 
 func _ready() -> void:
@@ -107,6 +118,7 @@ func run_shot() -> void:
 	_out = str(args.get("trailer-out", "res://trailer/_capture/preview"))
 	_out_dir = _out
 	_preview_every = int(args.get("trailer-preview", "0"))
+	_trace_wanted = args.has("trailer-trace")
 	for part: String in str(args.get("trailer-frames", "")).split(",", false):
 		_check_frames.append(int(part))
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(_out))
@@ -163,6 +175,11 @@ func run_shot() -> void:
 			await get_tree().process_frame
 	_rec_start = Engine.get_frames_drawn()
 	_rec_frames = 0
+	if _trace_wanted:
+		_trace = FileAccess.open("%s/%s.trace.csv" % [_out, str(shot["id"])], FileAccess.WRITE)
+		if _trace != null:
+			_trace.store_line("frame,delta,wall_ms,cam_x,cam_y,cam_z,hero_x,hero_z,mouse_x,mouse_y,card_x,card_y")
+		_trace_wall = Time.get_ticks_usec()
 	_recording = true
 	_say("trailer: REC start at frame %d" % _rec_start)
 	var total: int = int(round(float(shot["duration"]) * float(FPS)))
@@ -177,11 +194,15 @@ func run_shot() -> void:
 	for key: Variant in _held.keys():
 		if bool(_held[key]):
 			await driver.key(key as Key, false)
+	_push_stick(Vector2.ZERO, 0.0)
+	if _trace != null:
+		_trace.close()
 	_write_marks(true, "")
 	_finish()
 
 
 var _script_done: bool = false
+var _trace_wanted: bool = false
 
 
 func _play_script() -> void:
@@ -214,6 +235,8 @@ func _process(_delta: float) -> void:
 		return
 	var frame: int = _rec_frames
 	_rec_frames += 1
+	if _trace != null:
+		_trace_frame(frame, _delta)
 	var wants_check: bool = _check_frames.has(frame)
 	if wants_check or (_preview_every > 0 and frame % _preview_every == 0):
 		var image: Image = get_tree().root.get_texture().get_image()
@@ -231,6 +254,26 @@ func _run_line(line: String) -> void:
 	match command:
 		"walk":
 			await _walk(float(parts[1]), float(parts[2]), float(parts[3]) if parts.size() > 3 else 0.8, float(parts[4]) if parts.size() > 4 else 12.0)
+		"path", "prewalk":
+			var points: PackedVector2Array = []
+			var pace: float = 0.98
+			for part: String in rest.split(" ", false):
+				if part.begins_with("speed="):
+					pace = clampf(float(part.trim_prefix("speed=")), 0.4, 0.98)
+				elif part.begins_with("r") and part.contains(","):
+					# `r3,-6`: metres from where the hero stands now (x to the right of the screen, z toward the camera)
+					var hero_now: Node3D = _hero()
+					var base: Vector2 = Vector2(hero_now.position.x, hero_now.position.z) if hero_now != null else Vector2.ZERO
+					points.append(base + Vector2(float(part.trim_prefix("r").get_slice(",", 0)), float(part.get_slice(",", 1))))
+				elif part.contains(","):
+					points.append(Vector2(float(part.get_slice(",", 0)), float(part.get_slice(",", 1))))
+			if command == "prewalk":
+				_walk_path(points, pace)  # not awaited: it runs on into the shot
+				await driver.frames(2)
+			else:
+				await _walk_path(points, pace)
+		"approach", "place":
+			await _approach(parts[1] if parts.size() > 1 else "", float(parts[2]) if parts.size() > 2 else TALK_DISTANCE, parts[3] if parts.size() > 3 else "auto", command == "place")
 		"mouse":
 			await mouse.glide(Vector2(float(parts[1]), float(parts[2])), float(parts[3]) if parts.size() > 3 else -1.0)
 		"overbutton":
@@ -532,6 +575,158 @@ func _walk(x: float, z: float, radius: float, limit: float) -> void:
 		await _hold_key(key, false)
 	if left <= 0:
 		_warn("walk: did not reach (%.0f, %.0f) in %.0f s" % [x, z, limit])
+
+
+## The distance (metres, centre to centre) at which the hero stops to talk in a shot: about an arm and a half, so the two figures stand
+## clear of each other from the game's camera.
+const TALK_DISTANCE: float = 1.6
+const PATH_LOOKAHEAD: float = 1.3
+
+
+func _hero() -> Node3D:
+	var scene: Node = get_tree().current_scene
+	return scene.get("player") as Node3D if scene != null and "player" in scene else null
+
+
+## A dense polyline (every 0.15 m) of the Catmull-Rom curve from where the hero stands through `points`.
+static func smooth_path(from: Vector2, points: PackedVector2Array) -> PackedVector2Array:
+	var knots: PackedVector2Array = [from]
+	knots.append_array(points)
+	var out: PackedVector2Array = [from]
+	for index: int in range(knots.size() - 1):
+		var p0: Vector2 = knots[maxi(index - 1, 0)]
+		var p1: Vector2 = knots[index]
+		var p2: Vector2 = knots[index + 1]
+		var p3: Vector2 = knots[mini(index + 2, knots.size() - 1)]
+		var steps: int = maxi(2, int(ceil(p1.distance_to(p2) / 0.15)))
+		for step: int in range(1, steps + 1):
+			var t: float = float(step) / float(steps)
+			out.append(0.5 * ((2.0 * p1) + (-p0 + p2) * t + (2.0 * p0 - 5.0 * p1 + 4.0 * p2 - p3) * t * t + (-p0 + 3.0 * p1 - 3.0 * p2 + p3) * t * t * t))
+	return out
+
+
+## The left stick pushed toward `direction` (the hero's own input frame: x right, y down the screen) at `pace` of a full tilt.
+func _push_stick(direction: Vector2, pace: float) -> void:
+	var push: Vector2 = direction.normalized() * pace if direction.length() > 0.001 else Vector2.ZERO
+	for pair: Array in [[&"move_right", push.x], [&"move_left", -push.x], [&"move_down", push.y], [&"move_up", -push.y]]:
+		if float(pair[1]) > 0.02:
+			Input.action_press(pair[0] as StringName, float(pair[1]))
+		elif Input.is_action_pressed(pair[0] as StringName):
+			Input.action_release(pair[0] as StringName)
+
+
+## Walks the curve through `points` (world x,z) with the stick: it steers at a point a little ahead on the curve, so the heading changes
+## a little each frame and the speed never does.
+func _walk_path(points: PackedVector2Array, pace: float) -> void:
+	var player: Node3D = _hero()
+	if player == null or points.is_empty():
+		_warn("path: no hero in this scene, or no points")
+		return
+	var line: PackedVector2Array = smooth_path(Vector2(player.position.x, player.position.z), points)
+	var yaw: float = float(player.get("move_yaw")) if "move_yaw" in player else 0.0
+	var at: int = 0
+	var left: int = 60 * FPS
+	_path_running = true
+	while left > 0 and is_instance_valid(player) and not _stop:
+		left -= 1
+		var here: Vector2 = Vector2(player.position.x, player.position.z)
+		# the nearest point of the curve from where we were on it (never backwards), then the aim point ahead of that
+		while at < line.size() - 1 and here.distance_squared_to(line[at + 1]) <= here.distance_squared_to(line[at]):
+			at += 1
+		var aim: int = at
+		var ahead: float = 0.0
+		while aim < line.size() - 1 and ahead < PATH_LOOKAHEAD:
+			ahead += line[aim].distance_to(line[aim + 1])
+			aim += 1
+		if here.distance_to(line[line.size() - 1]) < 0.25:
+			break
+		var toward: Vector3 = Vector3(line[aim].x - here.x, 0.0, line[aim].y - here.y).rotated(Vector3.UP, -yaw)
+		_push_stick(Vector2(toward.x, toward.z), pace)
+		await get_tree().process_frame
+	_push_stick(Vector2.ZERO, 0.0)
+	_path_running = false
+	if left <= 0:
+		_warn("path: did not reach the end in 60 s")
+
+
+## Walks up to the person (or thing) at a spot and stops `distance` metres to one side of them, on walkable ground, never on top of
+## them; then the hero faces them and they face the hero. `at_once` places the hero there without the walk (a set-up).
+func _approach(spot_id: String, distance: float, side: String, at_once: bool) -> void:
+	var scene: Node = get_tree().current_scene
+	var player: Node3D = _hero()
+	var target: Variant = null
+	if scene != null and "spots" in scene:
+		for spot: Variant in scene.get("spots") as Array:
+			if str(spot.get("id")) == spot_id:
+				target = spot
+	if player == null or target == null:
+		_warn("approach %s: no such spot here" % spot_id)
+		return
+	var figure: Node3D = target.get("figure") as Node3D if "figure" in target else null
+	var there: Vector3 = figure.global_position if figure != null and is_instance_valid(figure) else target.get("position") as Vector3
+	var map: Object = _walk_map()
+	var yaw: float = float(player.get("move_yaw")) if "move_yaw" in player else 0.0
+	# beside them as the camera sees it (screen left or right), a little toward the camera so both are fully in view
+	var options: Array[Vector3] = []
+	var from_left: bool = side == "left" or (side == "auto" and (player.position - there).rotated(Vector3.UP, -yaw).x < 0.0)
+	for sign: float in ([-1.0, 1.0] if from_left else [1.0, -1.0]):
+		for lean: float in [0.35, 0.0, 0.7, 1.0]:
+			options.append(there + Vector3(sign, 0.0, lean).normalized().rotated(Vector3.UP, yaw) * distance)
+	var stand: Vector3 = options[0]
+	for option: Vector3 in options:
+		if map == null or bool(map.call("is_walkable", option)):
+			stand = option
+			break
+	if at_once:
+		if map != null and map.has_method("height_at"):
+			stand.y = float(map.call("height_at", stand))
+		player.position = stand
+		var camera: Camera3D = get_viewport().get_camera_3d()
+		if camera != null and "camera_offset" in scene:
+			camera.position = player.position + CameraRig.shape(scene.get("camera_offset") as Vector3)
+	else:
+		await _walk_path(PackedVector2Array([Vector2(stand.x, stand.z)]), 0.98)
+	if player.has_method("face"):
+		player.call("face", there)
+	var actor: Variant = player.get("model") if "model" in player else null
+	if actor is SpriteActor and (actor as SpriteActor).sprite != null:
+		(actor as SpriteActor).sprite.snap_heading(there - player.position)
+	if figure != null and is_instance_valid(figure):
+		var toward_hero: Vector3 = player.position - figure.global_position
+		if figure is SpriteActor:
+			figure.rotation.y = atan2(toward_hero.x, toward_hero.z)  # a SpriteActor shows where its node points
+		elif figure.has_method("look_toward"):
+			figure.call("look_toward", toward_hero)
+	_say("  approach %s: hero at (%.1f, %.1f), %.2f m from them" % [spot_id, player.position.x, player.position.z, Vector2(player.position.x - there.x, player.position.z - there.z).length()])
+	await driver.frames(6)
+
+
+## One line of the trace: this frame's camera, hero, pointer and the card that moved the most since the last frame.
+func _trace_frame(frame: int, delta: float) -> void:
+	var now: int = Time.get_ticks_usec()
+	var camera: Camera3D = get_viewport().get_camera_3d()
+	var cam: Vector3 = camera.global_position if camera != null else Vector3.ZERO
+	var player: Node3D = _hero()
+	var hero: Vector3 = player.position if player != null and is_instance_valid(player) else Vector3.ZERO
+	var card: Vector2 = Vector2.ZERO
+	var battle: BattleScreen = _find_battle()
+	if battle != null:
+		var fastest: float = 0.0
+		var seen: Dictionary = {}
+		for seat: int in range(2):
+			for instance: CardInstance in battle.game.players[seat].hand + battle.game.players[seat].field:
+				var view: Control = battle.board.view_for(instance.uid)
+				if view == null:
+					continue
+				var at: Vector2 = view.get_global_rect().get_center()
+				seen[instance.uid] = at
+				var moved: float = at.distance_to(_trace_cards.get(instance.uid, at) as Vector2)
+				if moved > fastest:
+					fastest = moved
+					card = at
+		_trace_cards = seen
+	_trace.store_line("%d,%.5f,%.2f,%.4f,%.4f,%.4f,%.4f,%.4f,%.1f,%.1f,%.1f,%.1f" % [frame, delta, float(now - _trace_wall) / 1000.0, cam.x, cam.y, cam.z, hero.x, hero.z, mouse.mouse.x, mouse.mouse.y, card.x, card.y])
+	_trace_wall = now
 
 
 func _hold_key(key: Key, down: bool) -> void:

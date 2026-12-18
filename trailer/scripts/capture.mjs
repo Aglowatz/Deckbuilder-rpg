@@ -90,6 +90,8 @@ export async function captureShots(options) {
     // a quick look needs no clock alignment; a frame comparison does (clock-driven shimmer starts from the same frame)
     if (preview && !options.frames) args.push('--trailer-align=0');
     if (options.frames) args.push(`--trailer-frames=${options.frames}`);
+    // --trace: the director writes <id>.trace.csv (camera, hero, pointer, card and wall time of every filmed frame)
+    if (options.trace) args.push('--trailer-trace=1');
     const limit = 240 + Number(shot.duration) * 6 + Number(shot.warmup || 0) * 3;
     const exit = await runGodot(args, path.join(outDir, `${id}.stdout.log`), limit);
     const seconds = (Date.now() - started) / 1000;
