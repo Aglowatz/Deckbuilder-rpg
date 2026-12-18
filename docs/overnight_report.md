@@ -1,3 +1,112 @@
+# Trailer v2 (Dec 18) - ten films delivered; scorecard 82 of 100 (target 90 not reached)
+
+**In one paragraph.** v1 looked choppy because of how the shots were scripted, not because of the render: walks were three held keys with snap turns and stops, and cuts landed in waits. Walks are now smooth curves (hero's step uneven 2.0 % to 0.1 %, stalls 6 to 0). Two dialogue bugs were fixed in the game (the hero standing in people, two portraits ghosting through each other). The cut is rebuilt round real plays with a before and an after, a new Necrocrat scene (Mass Layoffs in a silent gap, with the stamp), new music written to the cut and an alternate from the game's own score. I scored it 82, honestly; what would reach 90 is listed in the scorecard and mostly needs small game changes. **Nobody has listened to the music or the mix: I cannot hear. Please listen before showing it to anyone.**
+
+| Part | Done | Where |
+|---|---|---|
+| 1. Choppy footage | cause found, fixed at source, measured | `docs/trailer/motion_v2.md` |
+| 2. Dialogue shots | two game fixes, tests, re-filmed | below |
+| 3. Necrocrat scene | five candidates filmed, Mass Layoffs chosen | `docs/trailer/shotlist_review_v2.md` |
+| 4. Music | 126 game tracks ranked, two options made | `trailer/music/audition.md`, `README.md` |
+| 5. Facts | recounted; three of the brief's claims corrected | `docs/trailer/v2_working_notes.md` |
+| Deliverables | 10 MP4s, review file, scorecard, game list | `builds/trailers/v2/`, `docs/trailer/` |
+
+## The files
+
+| File (in `builds/trailers/v2/`, not in git) | Size | Rate | Codecs | Length | Loudness | Peak | Decodes whole |
+|---|---|---|---|---|---|---|---|
+| `v2_opening_a_combo.mp4` | 1920x1080 | 60/1 | h264/aac | 75.20 s, 4511 frames | -14.1 LUFS | -2.2 dBFS | yes |
+| `v2_opening_b_explore.mp4` | 1920x1080 | 60/1 | h264/aac | 75.20 s, 4511 frames | -14.1 LUFS | -2.1 dBFS | yes |
+| `v2_opening_c_character.mp4` | 1920x1080 | 60/1 | h264/aac | 75.20 s, 4511 frames | -14.1 LUFS | -2.2 dBFS | yes |
+| `v2_story_75s.mp4` | 1920x1080 | 60/1 | h264/aac | 75.20 s, 4511 frames | -14.1 LUFS | -2.2 dBFS | yes |
+| `v2_story_75s_alt_music.mp4` | 1920x1080 | 60/1 | h264/aac | 75.20 s, 4511 frames | -14.1 LUFS | -2.2 dBFS | yes |
+| `v2_story_75s_square.mp4` | 1080x1080 | 60/1 | h264/aac | 75.20 s, 4511 frames | -14.1 LUFS | -2.2 dBFS | yes |
+| `v2_story_75s_vertical.mp4` | 1080x1920 | 60/1 | h264/aac | 75.20 s, 4511 frames | -14.1 LUFS | -2.2 dBFS | yes |
+| `v2_teaser_30s.mp4` | 1920x1080 | 60/1 | h264/aac | 30.40 s, 1823 frames | -14.0 LUFS | -2.2 dBFS | yes |
+| `v2_teaser_30s_square.mp4` | 1080x1080 | 60/1 | h264/aac | 30.40 s, 1823 frames | -14.0 LUFS | -2.2 dBFS | yes |
+| `v2_teaser_30s_vertical.mp4` | 1080x1920 | 60/1 | h264/aac | 30.40 s, 1823 frames | -14.0 LUFS | -2.2 dBFS | yes |
+
+All are 60 fps constant, H.264/AAC. Also in `builds/trailers/v2/micro/`: three six-second excerpt sets and the 640x360 muted version. The v1 files in `builds/trailers/` are untouched. Still-picture runs per file (menus, storybook, boss cards, end card): `docs/trailer/v2_file_checks.md`.
+
+## 1. Choppiness
+
+Ruled out: the render (it copies film frames one for one), the machine (the game step is a fixed 1/60 s under the movie writer), loading hitches (none in any shot used).
+
+| Cause | Fix |
+|---|---|
+| Walks were three held keys: 45-degree snap turns, stops between legs, the hero stuck on the fountain | A `path` command: a smooth curve walked at steady speed, started before the camera rolls |
+| Cuts landed in the scripts' waits (v1's opening shot: 202 repeated frames of 1,080) | Scripts no longer wait for an idle board; cuts go from decision to result |
+| Two portraits ghosting at every change of speaker | Fixed in the game |
+| Hit pause (3 to 5 frames) and final-blow slow motion | The game's own impact effect; left alone |
+| The hero's four-frame walk cycle | Art; not changed, listed for you |
+
+| Shot | Measure | v1 | v2 |
+|---|---|---|---|
+| Walk (Crosspath), traced in game | hero's step uneven | 2.0 % | 0.1 % |
+| | hero stalls / jumps | 6 / 5 | 0 / 0 |
+| | camera uneven | 1.7 % | 0.1 % |
+| Walk, measured in the film | jitter median / 95th | 5.0 % / 18.3 % | 3.1 % / 9.9 % |
+| Card played by hand | largest one-frame move of a card | 362 px | 217 px |
+| Opening fight, first clip | longest still run | 48 frames, nothing moving | 36 frames, pointer moving |
+| Opening fight, second clip | still frames | 27 of 109 | 24 of 191 |
+
+The combat gain is the smallest of the three and is stated as measured: a card board stands still between plays.
+
+## 2. Dialogue
+
+- **The hero stood in people.** He now keeps 0.85 m from anyone he can talk to and takes a stance beside them when a talk starts. `world/town_player.gd`; `tests/world/test_dec18_talk_stance.gd`.
+- **Overlapping portraits.** Speakers keep their sides instead of both being redrawn on swapped sides. Players saw this too. `ui/town/dialogue_box.gd`, `ui/town/portrait_view.gd`; `tests/ui/test_dialogue_presentation.gd`.
+- Each talk shot was checked on a clean frame before filming.
+
+## 3. The Necrocrat scene
+
+Filmed: Mass Layoffs, Ghost Town with a Requisition Form, Prudence Pallor, Mortimer Grimsby, the D.N.A. Lobby walk. **Chosen: Mass Layoffs** at 46.4 to 48.0 s. The music stops dead, the caption "File paperwork." lands as a rubber stamp with the game's stamp sound at 47.2 s, and the table is fired unit by unit. A sixth idea (Become Useful at Work) could not be staged.
+
+## 4. Music
+
+| Option | What | Used in |
+|---|---|---|
+| A | Written for this cut with the game's music tools, 150 BPM, a hit on every landmark, a colour per Path | primary, openings, teaser |
+| B | An edit of the game's `MUS-BEEF-DUN-BATTLE` (150 BPM) | `v2_story_75s_alt_music.mp4` |
+
+Top five game tracks for a trailer: MUS-BEEF-DUN-BATTLE (150 BPM), MUS-PANDA-BATTLE (146), MUS-MINIGAME-REF (150), MUS-LAB-EXP (150), MUS-REF-BATTLE (144). v1's track ranks 48th of 126. Game sound effects are kept under the music. The stamp was 5 dB over the silence at first; it was lifted 14 dB and is now 11 dB over.
+
+## 5. Facts
+
+- **335 collectible cards, so "330+"**, not the brief's 340+. A test fails if the claim ever passes the count.
+- The Beefcake resource is **Iron**, not "Weights".
+- "A 15-20 hour story campaign": the model says 16.5 h; the store text says 12 to 20.
+- "Roguelite" appears nowhere. No spoilers past the four lands' bosses.
+
+## Checks
+
+| Check | Result |
+|---|---|
+| Trailer tests (3 files) | 27 of 27 |
+| Dialogue, talk stance, walk fixes, trailer tests together | 46 of 46 |
+| Card and gear audit tests | 25 of 25 |
+| `tests/world` shards | 717 of 720 on the first run, while renders loaded the machine: two timing tests failed, one risky. Both failing files rerun alone afterwards: `test_route_grid_nov11` passes; `test_cave_arrival` passed in the second run (11 tests, the one failure there was the route timing). Not caused by this pass's changes as far as I can tell, but `test_cave_arrival` was not rerun alone on a quiet machine. |
+| Dialogue tests (ui) | 31 of 31 |
+| Crosspath walk smoke, Capital walk smoke, pick dialogue smoke | all pass |
+| Your saves | hash `4171c6501d16`, 30 files, the same before and after |
+| Every MP4 | size, 60 fps constant, codecs, length, loudness, whole decode, still-run list: `v2_file_checks.md` |
+| Drive | 30 GB free or more throughout |
+
+## Game files changed
+
+`world/town_player.gd`, `ui/town/dialogue_box.gd`, `ui/town/portrait_view.gd` (the two fixes above) and `tools/trailer/trailer_director.gd` (capture only). No balance, card or art changes.
+
+## Decisions for you (6)
+
+1. **Music A or B?** Recommend A, but only after you have listened to both.
+2. **"330+ cards".** Recommend keeping it; 340+ would be untrue.
+3. **Hours.** Recommend changing the store text to "15 to 20 hours" so it matches the trailer and the model, or tell me to use "12-20".
+4. **"Coming to Steam".** Recommend keeping it only if a Steam page is really planned; otherwise "Wishlist soon" is also wrong, so say what the end card should promise.
+5. **Opening.** Recommend A (the combo). C has the best first frame if boss lines get larger type.
+6. **Small game changes for the trailer** (larger resource counters, a glow when Infrastructure lands, bigger boss lines): recommend doing items 2, 3 and 5 of `docs/trailer/game_improvements.md` before a v3; they are worth about 5 points.
+
+Questions logged during the run: `docs/overnight_inbox.md`, "Trailer v2".
+
 # Trailer (Dec 17 night, filmed Dec 18) - the trailer generator is built and the first cut and teaser are filmed and rendered
 
 **Dec 18 update: filmed and rendered.** You had me empty `_screenshots` (its `.gdignore` kept), `builds/_export` and `builds/_testpack`; with what you cleared yourself the drive reached 29 GB free, so the 25 GB rule was met and the 27 shots of the two cuts were filmed. Where the text below says "no film was shot", "untested" or "animatic", read it as the state on Dec 17; this block is the state now.

@@ -156,3 +156,19 @@ exported builds at all (`tools/` and `trailer/` are excluded from the export; `t
 - **A shot looks wrong**: preview it (above), fix its `script`, run again. `-Refilm id1,id2` films a shot again whatever
   the cache says.
 - **Stop a long run**: create a file named `STOP_OVERNIGHT` in the project folder; it stops before the next shot.
+
+## Trailer v2 (Dec 18)
+
+The v2 cuts are written from one table: `python trailer/scripts/build_v2_edits.py` (add `--necro=ghosttown|prudence|mortimer` to try another Necrocrat scene) writes `trailer/edits/v2_*.json`. Render one with
+`node trailer/scripts/render.mjs --edit=trailer/edits/v2_story_75s.json --formats=steam,square,vertical --no-capture`; files land in `builds/trailers/v2/`.
+Add `--audio-only` to re-mix the sound of a finished file without rendering the picture again (half a minute).
+
+| Tool | What it does |
+|---|---|
+| `trailer/scripts/check_mp4.py <files> --md=out.md` | size, rate, codecs, length, loudness, whole decode, still runs |
+| `trailer/scripts/motion.py <film>` | frame-to-frame motion of a film |
+| `trailer/scripts/trace_report.py` | reads a `--trace` capture (camera, hero, pointer, cards per frame) |
+| `trailer/scripts/review_v2.py` | writes `docs/trailer/shotlist_review_v2.md` with thumbnails |
+| `trailer/music/` | the two music options and how they were made |
+
+An edit may set `music.file`, `sounds` (with `gain_db`), top-level `captions`, `out` and `loudness`; see `trailer/schema/edit.schema.json`.

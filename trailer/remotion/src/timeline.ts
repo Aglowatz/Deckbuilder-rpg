@@ -76,7 +76,7 @@ export type Edit = {
   sfx?: { volume?: number };
   /** v2: captions on the trailer's own clock, single sounds over the cut, where the render goes, its loudness */
   captions?: Caption[];
-  sounds?: { file: string; at: number; volume?: number; note?: string }[];
+  sounds?: { file: string; at: number; volume?: number; gain_db?: number; note?: string }[];
   out?: string;
   loudness?: number;
   mute_music?: [number, number][];

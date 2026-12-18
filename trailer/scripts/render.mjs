@@ -18,6 +18,23 @@ const SUFFIX = { steam: '', square: '_square', vertical: '_vertical' };
 /** The loudness of the finished file: online video level, with room under full scale so nothing clips. */
 const loudnessFilter = (edit) => `loudnorm=I=${edit.loudness ?? -15}:TP=-1.5:LRA=11`;
 
+/** The file's measured loudness (LUFS, integrated). */
+function measuredLoudness(file) {
+  const probe = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-vn', '-af', 'ebur128', '-f', 'null', '-'], { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+  const text = probe.stderr || '';
+  return Number((text.slice(text.lastIndexOf('Summary:')).match(/I:\s+(-?[\d.]+) LUFS/) || [])[1]);
+}
+
+/**
+ * v2: an edit that names a loudness gets exactly that. One-pass loudnorm lands up to 2 LU off on a cut with a silent gap in it, so the
+ * level is measured and set by a plain gain, with a limiter under full scale; the mix itself (music against effects) is not touched.
+ */
+function exactLoudness(edit, raw) {
+  const measured = measuredLoudness(raw);
+  const gain = Number.isFinite(measured) ? edit.loudness - measured : 0;
+  return `volume=${gain.toFixed(2)}dB,alimiter=limit=0.84:attack=3:release=60:level=disabled`;
+}
+
 function link(from, to) {
   fs.rmSync(to, { force: true });
   try {
@@ -33,7 +50,14 @@ function layOutPublic(edit, ids, films = {}) {
   for (const id of ids) link(films[id] || shotFiles(id).video, path.join(PUBLIC, 'shots', `${id}.mp4`));
   const musicFile = edit.music.file ? abs(edit.music.file) : abs(`assets/audio/music/${edit.music.track}.ogg`);
   link(musicFile, path.join(PUBLIC, 'music', path.basename(musicFile)));
-  for (const sound of edit.sounds || []) link(abs(sound.file), path.join(PUBLIC, 'sfx', path.basename(sound.file)));
+  for (const sound of edit.sounds || []) {
+    const to = path.join(PUBLIC, 'sfx', path.basename(sound.file));
+    // a sound with `gain_db` is laid in louder (a copy; the game's file is not touched)
+    if (sound.gain_db) {
+      fs.rmSync(to, { force: true });
+      run('ffmpeg', ['-y', '-loglevel', 'error', '-i', abs(sound.file), '-af', `volume=${sound.gain_db}dB,alimiter=limit=0.95:level=disabled`, to]);
+    } else link(abs(sound.file), to);
+  }
   for (const font of ['Cinzel/Cinzel-Variable.ttf', 'AlegreyaSans/AlegreyaSans-Regular.ttf', 'AlegreyaSans/AlegreyaSans-Bold.ttf', 'AlegreyaSans/AlegreyaSans-Italic.ttf']) {
     link(abs(`assets/fonts/${font}`), path.join(PUBLIC, 'fonts', path.basename(font)));
   }
@@ -157,17 +181,29 @@ export async function renderEdit(options) {
     const formatStart = Date.now();
     const props = path.join(TRAILER, '_capture', `props_${edit.name}_${format}.json`);
     fs.writeFileSync(props, JSON.stringify({ edit, durations, format, watermark }));
-    const raw = path.join(TRAILER, '_capture', `${edit.name}_${format}_raw.mp4`);
+    const raw = path.join(TRAILER, '_capture', `${edit.name}_${format}_raw.${options['audio-only'] ? 'wav' : 'mp4'}`);
     // v2: an edit that names its own place (`out`) is written there under that name, with no date in it
     const final = edit.out ? abs(`${edit.out}${stand ? '_ANIMATIC' : ''}${SUFFIX[format]}.mp4`) : path.join(OUT, `${edit.name}_${date}${stand ? '_ANIMATIC' : ''}${SUFFIX[format]}.mp4`);
     fs.mkdirSync(path.dirname(final), { recursive: true });
     log(`render: ${edit.name} ${format} (${FORMATS[format].width}x${FORMATS[format].height}, ${timeline.seconds.toFixed(1)} s at ${edit.fps} fps) ...`);
     const cli = path.join(REMOTION, 'node_modules', '@remotion', 'cli', 'remotion-cli.js');
     const rendered = spawnSync(process.execPath, [cli, 'render', 'src/index.ts', 'Trailer', raw, `--props=${props}`, '--public-dir=public', '--log=error',
-      ...(options.concurrency ? [`--concurrency=${options.concurrency}`] : [])], { cwd: REMOTION, stdio: ['ignore', 'inherit', 'inherit'] });
+      ...(options['audio-only'] ? ['--codec=wav'] : []), ...(options.concurrency ? [`--concurrency=${options.concurrency}`] : [])], { cwd: REMOTION, stdio: ['ignore', 'inherit', 'inherit'] });
     if (rendered.status !== 0) throw new Error(`Remotion failed on ${format} (exit ${rendered.status})`);
+    // --audio-only: the sound was rendered alone; the picture of the finished file is kept as it is
+    if (options['audio-only']) {
+      const mixed = `${final}.sound.mp4`;
+      run('ffmpeg', ['-y', '-loglevel', 'error', '-i', final, '-i', raw, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', edit.loudness !== undefined ? exactLoudness(edit, raw) : loudnessFilter(edit), '-ar', '48000', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', mixed]);
+      fs.rmSync(final, { force: true });
+      fs.renameSync(mixed, final);
+      fs.rmSync(raw, { force: true });
+      const again = verify(final, { ...FORMATS[format], fps: edit.fps, seconds: timeline.seconds });
+      results.push(again);
+      lines.push(`${again.file}: sound re-mixed, ${again.loudness_lufs} LUFS, peak ${again.true_peak_dbfs} dBFS${again.problems.length ? `; PROBLEMS: ${again.problems.join('; ')}` : ''}`);
+      continue;
+    }
     // the loudness pass: the picture is copied as it is, the sound is levelled and limited, AAC
-    run('ffmpeg', ['-y', '-loglevel', 'error', '-i', raw, '-c:v', 'copy', '-af', loudnessFilter(edit), '-ar', '48000', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', final]);
+    run('ffmpeg', ['-y', '-loglevel', 'error', '-i', raw, '-c:v', 'copy', '-af', edit.loudness !== undefined ? exactLoudness(edit, raw) : loudnessFilter(edit), '-ar', '48000', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', final]);
     fs.rmSync(raw, { force: true });
     const check = verify(final, { ...FORMATS[format], fps: edit.fps, seconds: timeline.seconds });
     check.render_seconds = (Date.now() - formatStart) / 1000;

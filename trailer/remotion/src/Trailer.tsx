@@ -77,7 +77,7 @@ const Card: React.FC<{ placed: Placed; edit: Edit; format: FormatName }> = ({ pl
       <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', flexDirection: 'column', padding: 60 }}>
         <Img src={staticFile('art/LOGO-WORDMARK.png')} style={{ width: Math.min(width * 0.78, 1040), opacity: rise, transform: `scale(${0.96 + 0.04 * rise})` }} />
         {!isEnd && edit.title_card?.tagline ? <div style={{ ...line, marginTop: 34, opacity: later }}>{edit.title_card.tagline}</div> : null}
-        {isEnd && edit.end_card?.recap ? <div style={{ ...line, marginTop: 38, opacity: later, maxWidth: width * 0.9, whiteSpace: 'pre-line' }}>{format === 'steam' ? edit.end_card.recap : edit.end_card.recap.split(' · ').join('\n')}</div> : null}
+        {isEnd && edit.end_card?.recap ? <div style={{ ...line, fontSize: 48 * k, marginTop: 38, opacity: later, maxWidth: width * 0.9, whiteSpace: 'pre-line' }}>{format === 'steam' ? edit.end_card.recap : edit.end_card.recap.split(' · ').join('\n')}</div> : null}
         {isEnd && edit.end_card?.call_to_action ? (
           <div style={{ fontFamily: TITLE_FONT, fontWeight: 800, color: COLORS.gold, fontSize: 76 * k, marginTop: 54, letterSpacing: '0.05em', textTransform: 'uppercase', textAlign: 'center', opacity: last, textShadow: '0 3px 0 rgba(10,6,16,0.9), 0 0 30px rgba(10,6,16,0.8)' }}>
             {edit.end_card.call_to_action}
@@ -125,7 +125,7 @@ export const Trailer: React.FC<TrailerProps> = ({ edit, durations, format, water
       <Audio
         src={staticFile(`music/${(music.file ?? `${music.track}.ogg`).split('/').pop()}`)}
         trimBefore={Math.round(music.start * fps)}
-        volume={(f) => ((edit.mute_music ?? []).some(([from, to]) => f >= from * fps && f < to * fps) ? 0 : 1) * (music.volume ?? 1) * interpolate(f, [0, Math.max(1, fadeIn), durationInFrames - fadeOut, durationInFrames], [fadeIn ? 0 : 1, 1, 1, fadeOut ? 0 : 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })}
+        volume={(f) => ((edit.mute_music ?? []).some(([from, to]) => f >= from * fps && f < to * fps) ? 0 : 1) * (music.volume ?? 1) * (fadeIn ? interpolate(f, [0, fadeIn], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 1) * (fadeOut ? interpolate(f, [durationInFrames - fadeOut, durationInFrames], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 1)}
       />
     </AbsoluteFill>
   );

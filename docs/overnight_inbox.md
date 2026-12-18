@@ -4,6 +4,20 @@ Leave instructions here for the overnight run (one per line). The run reads this
 
 Older open questions (Oct 17 overnight, the rebalance, the v0.4.0 playtest build) are in `docs/overnight/inbox_archive.md`.
 
+## Trailer v2 (Dec 18) - questions logged during the run (the safest choice was taken)
+
+Brief: `docs/prompts/fable_dec18_trailer_v2.md` (tag `pre-trailer-v2`). Report: top of `docs/overnight_report.md` ("Trailer v2"). Review file: `docs/trailer/shotlist_review_v2.md`.
+
+1. **Uncommitted at the start:** five untracked briefs. The two this pass works from (`fable_dec18_trailer_v2.md`, `Wayward_Path_Trailer_Director.md`) are committed; the other three (`fable_dec17_art.md`, `fable_dec17_trailer.md`, `fable_dec18_trailer_film.md`) are untouched.
+2. **"340+ cards" is not used.** The count is 335 (342 card files, less 4 basic Infrastructure, less 3 foe-only cards). The trailer says "330+". A test (`tests/test_trailer_v2.gd`) counts the cards and fails if the claim ever passes the count.
+3. **"Weights" is not used.** The director's brief names the Beefcake resource "Weights"; the game calls it Iron in every card and on the table. The trailer uses the game's word wherever it names a resource (it names Ingredients on screen).
+4. **"15-20 hours" is kept, with a caveat.** The balance model says about 16.5 hours; the store text in `docs/release/itch_page.md` says "about 12 to 20 hours". The two should agree; see the report's decisions.
+5. **The saves folder hash was `4171c6501d16` at the start**, not the `d2b1bbf322c5` of the v1 report: you have played since. It is unchanged by this pass.
+6. **Become Useful at Work could not be staged** as a Necrocrat candidate (the click on the unit to destroy did nothing in the trailer run). Not looked into as a game bug; listed in `docs/trailer/game_improvements.md`.
+7. **The Opening Forest walk is not in the cut**: the smooth walk did not get the hero moving there in the time I gave it, and the forest is nearly black at small sizes. The game's storybook picture carries the opening of the story instead.
+8. **Nobody has heard the music.** Both options were made and judged by measurement only. Listen before anything is shown to anyone.
+9. **The first-pass render was overwritten** by the second (same file name). The second-pass render is kept in `builds/trailers/v2/passes/`; the first pass is described in the scorecard from its frames.
+
 ## Trailer (Dec 17 night) - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec17_trailer.md` (tag `pre-trailer`). Report: top of `docs/overnight_report.md` ("Trailer"). Review file: `docs/trailer/shotlist_review.md`.

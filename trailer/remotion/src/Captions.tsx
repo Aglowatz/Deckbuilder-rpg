@@ -49,7 +49,8 @@ export const CaptionView: React.FC<{ caption: Caption; clipFrames: number; forma
   const narrow = format !== 'steam';
   const sizes = {
     big: narrow ? 74 : 86 * k,
-    path: narrow ? 92 : 112 * k,
+    // a long Path line (REFUSEMANCERS - RECYCLE.) is set smaller so it stays on one line
+    path: (narrow ? 92 : 112 * k) * (caption.text.length > 20 ? 0.78 : caption.text.length > 17 ? 0.9 : 1),
     story: narrow ? 50 : 54 * k,
     small: narrow ? 36 : 36 * k,
     stamp: 0,

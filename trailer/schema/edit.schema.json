@@ -346,6 +346,12 @@
           },
           "note": {
             "type": "string"
+          },
+          "gain_db": {
+            "type": "number",
+            "minimum": -24,
+            "maximum": 24,
+            "description": "decibels to lay the sound in louder or quieter by"
           }
         }
       }
