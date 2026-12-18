@@ -1,0 +1,129 @@
+{
+  "name": "v1_teaser_30s",
+  "notes": "The short cut for social posts: the four Paths at a beat each, one boss, the modes, one story beat, the end card.",
+  "fps": 60,
+  "shots": "trailer/shots/shots.json",
+  "music": {"track": "MUS-TOWN-BATTLE", "start": 65.45, "bpm": 132, "beat_offset": 0, "volume": 1.0, "fade_in": 0.1, "fade_out": 3.0, "why": "The last bars of the same track as the long cut, so both end the same way."},
+  "snap": true,
+  "sfx": {"volume": 0.45},
+  "title_card": {"tagline": "A DECKBUILDER RPG"},
+  "end_card": {"recap": "Deckbuilder RPG · Story campaign · Draft and Puzzle modes · 330+ cards", "call_to_action": "Coming to Steam", "alternate_call_to_action": "Wishlist now", "note": "to switch, put the alternate wording in call_to_action"},
+  "timeline": [
+    {
+      "shot": "hook_big_turn",
+      "in": 3.5,
+      "out": 5.32,
+      "volume": 1.0,
+      "captions": [
+        {"text": "A DECKBUILDER RPG", "style": "big", "position": "bottom", "at": 0.1}
+      ],
+      "note": "The bomb, with the genre on it from the first frame."
+    },
+    {
+      "shot": "hook_big_turn",
+      "in": 13.3,
+      "out": 15.12,
+      "volume": 1.0,
+      "note": "The attack that follows."
+    },
+    {
+      "shot": "walk_crosspath",
+      "in": 0.8,
+      "out": 2.62,
+      "captions": [
+        {"text": "A STORY-DRIVEN CAMPAIGN", "style": "big", "position": "bottom", "at": 0.1}
+      ],
+      "note": "The world, in daylight."
+    },
+    {
+      "shot": "beef_play",
+      "in": 1.6,
+      "out": 3.42,
+      "captions": [
+        {"text": "BEEFCAKE", "sub": "Get big. Hit hard.", "style": "path", "color": "beefcake", "position": "bottom", "at": 0.15}
+      ],
+      "volume": 0.9
+    },
+    {
+      "shot": "gour_play",
+      "in": 0.7,
+      "out": 2.52,
+      "captions": [
+        {"text": "GOURMAND", "sub": "Cook up an army.", "style": "path", "color": "gourmand", "position": "bottom", "at": 0.15}
+      ],
+      "volume": 0.9
+    },
+    {
+      "shot": "ref_play",
+      "in": 5.0,
+      "out": 6.82,
+      "captions": [
+        {"text": "REFUSEMANCER", "sub": "Nothing goes to waste.", "style": "path", "color": "refusemancer", "position": "bottom", "at": 0.15}
+      ],
+      "volume": 0.9
+    },
+    {
+      "shot": "necro_play",
+      "in": 2.6,
+      "out": 4.42,
+      "captions": [
+        {"text": "NECROCRAT", "sub": "Death is just paperwork.", "style": "path", "color": "necrocrat", "position": "bottom", "at": 0.15}
+      ],
+      "volume": 0.9
+    },
+    {
+      "shot": "boss_clench",
+      "in": 2.0,
+      "out": 3.82,
+      "captions": [
+        {"text": "FIGHT THE BOSSES", "style": "big", "position": "bottom", "at": 0.1}
+      ]
+    },
+    {
+      "shot": "zone_freed",
+      "in": 2.6,
+      "out": 4.42,
+      "captions": [
+        {"text": "FREE THE LAND", "style": "big", "position": "top", "at": 0.1}
+      ]
+    },
+    {
+      "shot": "draft_pick",
+      "in": 1.2,
+      "out": 3.02,
+      "captions": [
+        {"text": "DRAFT AND PUZZLE MODES", "style": "big", "position": "bottom", "at": 0.1}
+      ]
+    },
+    {
+      "shot": "collection_book",
+      "in": 2.6,
+      "out": 4.42,
+      "captions": [
+        {"text": "330+ CARDS", "style": "big", "position": "bottom", "at": 0.1}
+      ]
+    },
+    {
+      "shot": "cutscene_flex",
+      "in": 10.2,
+      "out": 12.93,
+      "push": 0.03,
+      "focus": [0.45, 0.45],
+      "volume": 0.6,
+      "note": "One storybook beat."
+    },
+    {
+      "shot": "talk_kestrel",
+      "in": 4.6,
+      "out": 7.33,
+      "focus": [0.4, 0.6],
+      "note": "One line of the game's voice."
+    },
+    {
+      "card": "end",
+      "duration": 4.55,
+      "transition": "crossfade",
+      "fade": 0.3
+    }
+  ]
+}

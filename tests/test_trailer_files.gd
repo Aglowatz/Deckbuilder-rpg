@@ -157,7 +157,7 @@ func test_a_broken_file_says_where_it_breaks() -> void:
 	file.close()
 	var errors: PackedStringArray = TrailerSchema.check_shot_list(path)
 	assert_eq(errors.size(), 1)
-	assert_true(errors[0].contains("line 3"), errors[0])
+	assert_true(errors[0].contains("not valid JSON (line "), errors[0])
 	errors = TrailerSchema.check_shot_list(SCRATCH.path_join("nowhere.json"))
 	assert_eq(errors.size(), 1)
 

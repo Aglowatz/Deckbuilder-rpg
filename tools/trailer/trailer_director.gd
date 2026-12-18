@@ -22,6 +22,7 @@ extends PlayScript
 ##   cutscene <id> / storyscene <id>   one of the game's own cutscenes / story scenes (picture and dialogue box)
 ##   call <method>                     a method of the current scene, as its E prompt calls it (`call _open_alchemist`)
 ##   freed / pathchoice / memory <n>   the zone-freed announcement / the Path choice screen / a memory picture, each the game's own
+##   collect                           one copy of every collectible card the save lacks                             (setup)
 ##   res <kind> <n>                    resources (iron, red_tape, contract, ingredient, garbage) for the player       (setup)
 ##   speed <0..3>                      the battle speed setting (0 = 1x)
 ##   mark <name>                       note this moment (seconds into the shot) in the shot's marks file, for the edit
@@ -303,6 +304,15 @@ func _run_line(line: String) -> void:
 			else:
 				call_scene.call(rest)
 				await driver.frames(4)
+		"collect":
+			# one copy of every card a player can collect and the save does not own yet: a full Collection Book (setup; the
+			# `rich_collection` fixture was made with it)
+			var missing: Array[CardData] = []
+			for card: CardData in Session.content.cards.values():
+				if not card.is_token and Session.card_available(card) and Session.profile.owned_copies(card.id) == 0:
+					missing.append(card)
+			Session.add_cards(missing)
+			_say("  collect: +%d cards" % missing.size())
 		"res":
 			# `res <iron|red_tape|contract|ingredient|garbage> <n>`: resources for the player in the running battle (setup)
 			var kind: int = ResourceKind.Kind.keys().find((parts[1] if parts.size() > 1 else "").to_upper())
@@ -470,11 +480,22 @@ func _clear(quiet: float) -> void:
 	while rounds < 12:
 		rounds += 1
 		await _skip_dialogue(12)
+		if _announcement_up():
+			# "Now open", "Someone is waiting": a pop-up with its own Continue button
+			await driver.click_button("Continue")
+			await driver.seconds(0.5)
 		await driver.seconds(quiet)
 		if not _something_waits():
 			break
 	if _something_waits():
 		_warn("clear: something still waits for a click")
+
+
+func _announcement_up() -> bool:
+	for node: Node in get_tree().root.find_children("*", "", true, false):
+		if node is CanvasItem and (node as CanvasItem).is_visible_in_tree() and node.get_script() != null and str((node.get_script() as Script).get_global_name()) == "AnnouncementScreen":
+			return true
+	return false
 
 
 func _something_waits() -> bool:

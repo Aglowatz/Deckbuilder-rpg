@@ -81,6 +81,8 @@ export async function captureShots(options) {
     const avi = path.join(outDir, `${id}.avi`);
     const marksFile = path.join(outDir, `${id}.marks.json`);
     for (const stale of [avi, marksFile]) fs.rmSync(stale, { force: true });
+    // an earlier look at this shot: its pictures would mix with the new ones
+    for (const old of fs.readdirSync(outDir)) if (new RegExp(`^${id}_[pf]\\d+\\.(jpg|png)$`).test(old)) fs.rmSync(path.join(outDir, old), { force: true });
     const args = ['--path', '.', '--fixed-fps', String(FPS), '--resolution', '1920x1080', '--position', '0,0'];
     if (!preview) args.push('--write-movie', avi);
     args.push('--', '--no-save', `--trailer-shot=${id}`, `--trailer-list=${listPath}`, `--trailer-out=${outDir}`);

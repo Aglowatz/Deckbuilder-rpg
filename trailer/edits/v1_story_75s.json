@@ -1,0 +1,253 @@
+{
+  "name": "v1_story_75s",
+  "notes": "The first cut: hook, story, the four Paths, a boss and a freed zone, drafts and the collection, the people, the end card. 132 BPM: a beat is 0.45 s and every clip is a whole number of beats.",
+  "fps": 60,
+  "shots": "trailer/shots/shots.json",
+  "music": {"track": "MUS-TOWN-BATTLE", "start": 7.27, "bpm": 132, "beat_offset": 0, "volume": 1.0, "fade_in": 0.1, "fade_out": 3.0, "why": "Starts on a downbeat; the end card lands on the downbeat 72.7 s later."},
+  "snap": true,
+  "sfx": {"volume": 0.45},
+  "title_card": {"tagline": "A DECKBUILDER RPG"},
+  "end_card": {"recap": "Deckbuilder RPG · Story campaign · Draft and Puzzle modes · 330+ cards", "call_to_action": "Coming to Steam", "alternate_call_to_action": "Wishlist now", "note": "to switch, put the alternate wording in call_to_action"},
+  "timeline": [
+    {
+      "shot": "hook_big_turn",
+      "in": 3.5,
+      "out": 5.32,
+      "note": "Open on the biggest single moment on film: Bomb in the Pack hits a whole row.",
+      "volume": 1.0
+    },
+    {
+      "shot": "hook_big_turn",
+      "in": 13.3,
+      "out": 15.12,
+      "note": "The answer to the bomb: the whole row attacks and the foe's HP drops.",
+      "volume": 1.0
+    },
+    {
+      "card": "title",
+      "duration": 2.73,
+      "note": "The name, and what kind of game it is, inside the first six seconds."
+    },
+    {
+      "shot": "still_wake",
+      "in": 2.0,
+      "out": 5.64,
+      "transition": "crossfade",
+      "fade": 0.4,
+      "push": 0.04,
+      "volume": 0.3,
+      "focus": [0.42, 0.4],
+      "note": "The game's own first picture and its own caption: where the story starts."
+    },
+    {
+      "shot": "walk_forest",
+      "in": 1.0,
+      "out": 2.82,
+      "note": "From the picture straight into play: the same forest, now walkable."
+    },
+    {
+      "shot": "talk_elowen",
+      "in": 8.6,
+      "out": 12.24,
+      "focus": [0.5, 0.6],
+      "note": "The Rescuer: a mystery and a joke in one line, with no spoiler in it."
+    },
+    {
+      "shot": "walk_crosspath",
+      "in": 0.8,
+      "out": 3.53,
+      "captions": [
+        {"text": "A 15-20 HOUR\nSTORY-DRIVEN CAMPAIGN", "style": "big", "position": "bottom", "at": 0.15}
+      ],
+      "note": "The hub town in daylight, under the campaign claim."
+    },
+    {
+      "shot": "still_memory1",
+      "in": 2.6,
+      "out": 4.42,
+      "note": "The first memory: the story is about getting them back.",
+      "push": 0.03,
+      "transition": "crossfade",
+      "fade": 0.3
+    },
+    {
+      "shot": "beef_zone_walk",
+      "in": 0.6,
+      "out": 2.42,
+      "captions": [
+        {"text": "The Gainlands", "style": "small", "position": "top"}
+      ],
+      "note": "Each Path gets its own land, then its own cards."
+    },
+    {
+      "shot": "beef_play",
+      "in": 1.2,
+      "out": 3.93,
+      "captions": [
+        {"text": "BEEFCAKE", "sub": "Get big. Hit hard.", "style": "path", "color": "beefcake", "position": "bottom", "at": 0.15}
+      ],
+      "volume": 0.9,
+      "note": "Baron Quadzilla lands: the biggest body in the set."
+    },
+    {
+      "shot": "gour_zone_walk",
+      "in": 0.6,
+      "out": 2.42,
+      "captions": [
+        {"text": "The Endless Buffet", "style": "small", "position": "top"}
+      ]
+    },
+    {
+      "shot": "gour_play",
+      "in": 0.7,
+      "out": 3.43,
+      "captions": [
+        {"text": "GOURMAND", "sub": "Cook up an army.", "style": "path", "color": "gourmand", "position": "bottom", "at": 0.15}
+      ],
+      "volume": 0.9,
+      "note": "Grand Chef Escoffina is dragged onto the table and her Ingredients arrive."
+    },
+    {
+      "shot": "ref_zone_walk",
+      "in": 0.6,
+      "out": 2.42,
+      "captions": [
+        {"text": "The Verdant Dump", "style": "small", "position": "top"}
+      ]
+    },
+    {
+      "shot": "ref_play",
+      "in": 4.4,
+      "out": 7.13,
+      "captions": [
+        {"text": "REFUSEMANCER", "sub": "Nothing goes to waste.", "style": "path", "color": "refusemancer", "position": "bottom", "at": 0.15}
+      ],
+      "volume": 0.9,
+      "note": "Mount Trashmore eats the Garbage pile: the Path's whole idea in one play."
+    },
+    {
+      "shot": "necro_zone_walk",
+      "in": 0.6,
+      "out": 2.42,
+      "captions": [
+        {"text": "The D.N.A.", "style": "small", "position": "top"}
+      ]
+    },
+    {
+      "shot": "necro_play",
+      "in": 2.6,
+      "out": 5.33,
+      "captions": [
+        {"text": "NECROCRAT", "sub": "Death is just paperwork.", "style": "path", "color": "necrocrat", "position": "bottom", "at": 0.15}
+      ],
+      "volume": 0.9,
+      "note": "Unconscionable Contract: the foe's biggest unit changes sides."
+    },
+    {
+      "shot": "boss_clench",
+      "in": 2.0,
+      "out": 4.73,
+      "captions": [
+        {"text": "FREE THE LAND.\nFIGHT THE BOSSES.", "sub": "PvE", "style": "big", "position": "bottom", "at": 0.3}
+      ],
+      "note": "A zone boss walks on with his own rules for the fight."
+    },
+    {
+      "shot": "zone_freed",
+      "in": 2.6,
+      "out": 4.42,
+      "note": "The game's own announcement says it: the land is free."
+    },
+    {
+      "shot": "draft_pick",
+      "in": 1.2,
+      "out": 3.93,
+      "captions": [
+        {"text": "DRAFT AND PUZZLE MODES", "style": "big", "position": "bottom", "at": 0.15}
+      ],
+      "note": "A real draft pick at Trey Pickett's table, hover and take."
+    },
+    {
+      "shot": "puzzle",
+      "in": 0.5,
+      "out": 2.32,
+      "captions": [
+        {"text": "Octavia's Puzzle Tables", "style": "small", "position": "top"}
+      ],
+      "note": "The puzzle table's own felt and rules."
+    },
+    {
+      "shot": "pack_open",
+      "in": 4.8,
+      "out": 6.62,
+      "note": "Opening a pack: the collecting loop."
+    },
+    {
+      "shot": "collection_book",
+      "in": 2.6,
+      "out": 5.33,
+      "captions": [
+        {"text": "BUILD YOUR COLLECTION", "sub": "330+ CARDS", "style": "big", "position": "bottom", "at": 0.15}
+      ],
+      "note": "The Collection Book, full."
+    },
+    {
+      "shot": "deck_station",
+      "in": 3.0,
+      "out": 4.82,
+      "note": "And where the collection becomes a deck."
+    },
+    {
+      "shot": "talk_kestrel",
+      "in": 4.6,
+      "out": 8.24,
+      "focus": [0.4, 0.6],
+      "note": "\"I'm a surprise.\" The game's voice in one line."
+    },
+    {
+      "shot": "talk_bertram",
+      "in": 6.6,
+      "out": 10.24,
+      "focus": [0.4, 0.6],
+      "note": "\"The TO is load-bearing.\" The humour."
+    },
+    {
+      "shot": "cutscene_flex",
+      "in": 10.2,
+      "out": 14.75,
+      "push": 0.03,
+      "focus": [0.45, 0.45],
+      "volume": 0.6,
+      "note": "The big storybook beat that spoils no ending: a zone's hero comes home."
+    },
+    {
+      "shot": "capital_walk",
+      "in": 4.6,
+      "out": 6.42,
+      "note": "The Capital's gate: where the road ends."
+    },
+    {
+      "shot": "late_big_turn",
+      "in": 2.8,
+      "out": 5.53,
+      "volume": 1.0,
+      "note": "A late-game turn: the scale the fights reach."
+    },
+    {
+      "shot": "path_choice",
+      "in": 2.2,
+      "out": 4.93,
+      "captions": [
+        {"text": "WHICH PATH WILL YOU WALK?", "style": "big", "position": "bottom", "at": 0.15}
+      ],
+      "note": "The game's own Path choice screen as the closing question."
+    },
+    {
+      "card": "end",
+      "duration": 5.45,
+      "transition": "crossfade",
+      "fade": 0.35,
+      "note": "Recap line and the call to action, on the downbeat."
+    }
+  ]
+}

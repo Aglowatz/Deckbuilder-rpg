@@ -35,3 +35,11 @@ for p in $paths; do
 done
 unset APPDATA
 bash tools/save_hash.sh "$real_before"
+
+# rich_collection: beefcake_postgame plus one of every collectible card (the Collection Book and Deck Station shots)
+cat > trailer/_capture/make_rich.json <<'JSON'
+{"version": 1, "defaults": {"warmup": 0.5}, "shots": [{"id": "make_rich", "description": "builds the rich_collection fixture", "fixture": "beefcake_postgame", "scene": "town", "setup": ["clear", "collect", "dev save trailer_rich_out", "wait 0.5"], "script": ["wait 0.5"], "duration": 1}]}
+JSON
+node trailer/scripts/capture.mjs --list=trailer/_capture/make_rich.json --preview=30 --out=trailer/_capture/mk \
+	&& cp trailer/_capture/userdata/Deckbuilder-RPG/dev_saves/trailer_rich_out.json trailer/fixtures/rich_collection.json \
+	&& echo "  fixture written: rich_collection"

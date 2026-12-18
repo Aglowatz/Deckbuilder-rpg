@@ -5,7 +5,7 @@
   "required": ["name", "fps", "music", "snap", "timeline"],
   "additionalProperties": false,
   "properties": {
-    "name": { "type": "string", "pattern": "^_?[a-z0-9_]+$", "description": "a name is lower-case letters, digits and _ only (it becomes the file name)" },
+    "name": { "type": "string", "pattern": "^[a-z0-9_]+$", "description": "a name is lower-case letters, digits and _ only (it becomes the file name)" },
     "notes": { "type": "string" },
     "fps": { "type": "integer", "enum": [30, 60] },
     "shots": { "type": "string" },

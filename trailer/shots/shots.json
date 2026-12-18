@@ -25,7 +25,8 @@
       "script": ["pilot 13"],
       "duration": 14,
       "cursor": "smooth",
-      "tags": ["battle", "early"]
+      "tags": ["battle", "early"],
+      "note": "The starting deck on an empty board: true to the first minutes, slow for a trailer."
     },
     {
       "id": "beef_zone_walk",
@@ -43,8 +44,8 @@
       "fixture": "beefcake_four_zones",
       "scene": "encounter:D-HOG:11",
       "setup": ["await_battle", "button Keep Hand", "await_turn", "dev energy", "give B-37", "put 0 B-28", "put 0 B-29", "put 1 B-09", "put 1 B-11", "wait 1"],
-      "script": ["overcard B-37 0.7", "clickcard B-37", "wait 0.9", "button Yes", "await_idle", "wait 0.8", "button To Combat", "wait 0.6", "button Select All Attackers", "wait 0.5", "button Attack with", "await_idle", "wait 3"],
-      "duration": 15,
+      "script": ["overcard B-37 0.7", "clickcard B-37", "await_idle", "wait 0.8", "button To Combat", "wait 1.6", "click 820 580", "wait 0.8", "button Select All Attackers", "wait 0.5", "button Attack with", "await_idle", "wait 3"],
+      "duration": 14,
       "cursor": "smooth",
       "tags": ["battle", "beefcake"],
       "staged": "energy laid; Baron Quadzilla in hand; two Beefcake units on your side, two on the foe's"
@@ -121,8 +122,8 @@
       "fixture": "beefcake_first_zone",
       "scene": "zone:beefcake",
       "setup": [],
-      "script": ["wait 0.8", "dev encounter D-HOG:13", "mark intro", "await_battle 30", "wait 1.2", "button Keep Hand", "await_turn", "mark turn", "wait 4"],
-      "duration": 22,
+      "script": ["wait 0.8", "dev encounter D-HOG:13", "mark intro", "wait 6"],
+      "duration": 9,
       "tags": ["battle", "boss", "beefcake"]
     },
     {
@@ -131,9 +132,10 @@
       "fixture": "refusemancer_first_zone",
       "scene": "zone:refusemancer",
       "setup": [],
-      "script": ["wait 0.8", "dev encounter D-ROT:13", "mark intro", "await_battle 30", "wait 1.2", "button Keep Hand", "await_turn", "mark turn", "wait 4"],
-      "duration": 22,
-      "tags": ["battle", "boss", "refusemancer"]
+      "script": ["wait 0.8", "dev encounter D-ROT:13", "mark intro", "wait 6"],
+      "duration": 9,
+      "tags": ["battle", "boss", "refusemancer"],
+      "note": "A second boss arrival (Compostella). One boss is enough for the cut; she is the swap if the Gainlands is over-used."
     },
     {
       "id": "zone_freed",
@@ -186,7 +188,8 @@
       "script": ["cutscene primm_intro", "wait 5", "key E", "wait 5", "key E", "wait 5", "key E", "wait 5", "key E", "wait 5"],
       "duration": 25,
       "tags": ["story", "dialogue", "primm"],
-      "line": "Ah, a visitor. Do come in. I so rarely receive anyone who has not been summoned."
+      "line": "Ah, a visitor. Do come in. I so rarely receive anyone who has not been summoned.",
+      "note": "Primm at his model. Held back as a possible spoiler (the villain's room, late game): your call in the report."
     },
     {
       "id": "path_choice",
@@ -216,10 +219,10 @@
       "fixture": "beefcake_four_zones",
       "scene": "town",
       "setup": ["clear", "dev goto rescuer", "wait 1"],
-      "script": ["storyscene cave_mouth_2", "wait 4", "key E", "wait 4", "key E", "wait 4", "key E", "wait 4", "key E", "wait 4"],
-      "duration": 20,
+      "script": ["storyscene cave_mouth_2", "wait 0.5", "key E", "wait 0.5", "key E", "wait 0.5", "key E", "wait 0.5", "key E", "wait 0.5", "key E", "wait 0.5", "key E", "wait 0.5", "key E", "wait 0.5", "key E", "wait 0.5", "key E", "wait 0.5", "key E", "wait 0.5", "key E", "wait 0.5", "key E", "mark colour", "wait 3.5", "key E", "mark four", "wait 7"],
+      "duration": 19,
       "tags": ["dialogue", "elowen"],
-      "line": "I have four of them. Next question."
+      "line": "All right. What's your favourite colour? / I have four of them. Next question."
     },
     {
       "id": "talk_bertram",
@@ -250,7 +253,8 @@
       "setup": ["clear", "calm", "at wheel_2", "wait 1.5", "scene"],
       "script": ["hold A 2.5", "wait 0.5", "hold D 3.5"],
       "duration": 7,
-      "tags": ["world", "capital"]
+      "tags": ["world", "capital"],
+      "note": "The wheel crews read small at this camera height."
     },
     {
       "id": "trials",
@@ -261,7 +265,8 @@
       "script": ["call open_trial_picker", "wait 1.5", "dump", "mouse 600 500", "wait 1.2", "mouse 1000 500", "wait 1.2", "mouse 1350 500", "wait 1.5"],
       "duration": 8,
       "cursor": "smooth",
-      "tags": ["ui", "late"]
+      "tags": ["ui", "late"],
+      "note": "The Warden's four Path trials: a postgame screen, and the cut has no room for postgame."
     },
     {
       "id": "late_big_turn",
@@ -292,7 +297,7 @@
       "fixture": "beefcake_four_zones",
       "scene": "town",
       "setup": ["clear", "key P", "wait 1.5", "dump"],
-      "script": ["button Open", "wait 9", "dump"],
+      "script": ["button Open", "wait 2.2", "click 960 420", "mark tear", "wait 7"],
       "duration": 10,
       "cursor": "smooth",
       "tags": ["ui", "collection"]
@@ -306,52 +311,58 @@
       "script": ["call _open_alchemist", "wait 2", "dump", "wait 5"],
       "duration": 8,
       "cursor": "smooth",
-      "tags": ["ui", "collection"]
+      "tags": ["ui", "collection"],
+      "note": "Auntie Alembic's screen opens but nothing is brewed in the shot; a pour would need a longer script."
     },
     {
       "id": "collection_book",
       "description": "The Collection Book at the Hall of Records",
-      "fixture": "beefcake_postgame",
+      "fixture": "rich_collection",
       "scene": "town",
       "setup": ["clear", "dev goto codex", "wait 1"],
       "script": ["call _open_codex", "wait 2", "dump", "wait 4"],
       "duration": 7,
       "cursor": "smooth",
-      "tags": ["ui", "collection"]
+      "tags": ["ui", "collection"],
+      "staged": "the save owns one of every collectible card (the rich_collection fixture: a postgame save topped up with the `collect` dev command)"
     },
     {
       "id": "deck_station",
       "description": "The Deck Station: the collection with copy counts, building a deck",
-      "fixture": "beefcake_postgame",
+      "fixture": "rich_collection",
       "scene": "town",
       "setup": ["clear"],
       "script": ["key B", "wait 2", "dump", "mouse 500 420", "wait 1.2", "mouse 760 420", "wait 1.2", "mouse 1000 640", "wait 2"],
       "duration": 8,
       "cursor": "smooth",
-      "tags": ["ui", "collection"]
+      "tags": ["ui", "collection"],
+      "staged": "the save owns one of every collectible card (the rich_collection fixture: a postgame save topped up with the `collect` dev command)"
     },
     {
       "id": "gear_loadouts",
       "description": "The Character page: gear and loadouts",
-      "fixture": "beefcake_postgame",
+      "fixture": "rich_collection",
       "scene": "town",
       "setup": ["clear"],
       "script": ["key C", "wait 2", "dump", "wait 4"],
       "duration": 7,
       "cursor": "smooth",
-      "tags": ["ui", "collection"]
+      "tags": ["ui", "collection"],
+      "staged": "the save owns one of every collectible card (the rich_collection fixture: a postgame save topped up with the `collect` dev command)",
+      "note": "The Character page with empty gear slots (the fixture wears nothing)."
     },
     {
       "id": "puzzle",
       "description": "Octavia's Puzzle Tables: the first puzzle, played with its recorded winning deck",
       "fixture": "beefcake_four_zones",
       "scene": "puzzle:1",
-      "setup": ["await_battle"],
-      "script": ["pilot 85", "wait 4"],
-      "duration": 90,
+      "setup": ["await_battle", "button Keep Hand", "await_turn"],
+      "script": ["pilot 12"],
+      "duration": 13,
       "speed": 3,
       "cursor": "smooth",
-      "tags": ["battle", "puzzle"]
+      "tags": ["battle", "puzzle"],
+      "note": "The built-in player loses this puzzle, so the shot is only its first turns. A solved puzzle on film needs a person at the table (or a recorded line of plays)."
     },
     {
       "id": "quest_log",
@@ -361,7 +372,8 @@
       "setup": ["clear"],
       "script": ["key J", "wait 5"],
       "duration": 6,
-      "tags": ["ui", "story"]
+      "tags": ["ui", "story"],
+      "note": "The quest log: clear, but a list screen holds no eye."
     },
     {
       "id": "world_map",
@@ -371,7 +383,8 @@
       "setup": ["clear"],
       "script": ["key M", "wait 5"],
       "duration": 6,
-      "tags": ["ui", "world"]
+      "tags": ["ui", "world"],
+      "note": "Opens the town map (fogged where the save has not walked), not the map of the whole country: less of a selling picture than it sounds."
     },
     {
       "id": "walk_forest",

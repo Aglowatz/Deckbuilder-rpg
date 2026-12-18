@@ -51,7 +51,8 @@
           "tags": { "type": "array", "items": { "type": "string" } },
           "tips": { "type": "boolean" },
           "line": { "type": "string" },
-          "staged": { "type": "string" }
+          "staged": { "type": "string" },
+          "note": { "type": "string", "description": "for the review file: what was seen in the preview, why it is or is not in a cut" }
         }
       }
     }
