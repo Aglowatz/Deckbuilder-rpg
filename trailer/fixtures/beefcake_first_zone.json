@@ -1,0 +1,359 @@
+{
+	"active_deck": 0,
+	"cleared_dungeons": [
+		"The Forgotten Cave"
+	],
+	"completed_quests": [
+		"meet_the_merchants",
+		"first_deck_edit",
+		"storeroom_ghosts",
+		"some_assembly_required"
+	],
+	"cosmetics": {
+		"cloak": "",
+		"cloak_dye": -1,
+		"dyes": [],
+		"hat": "",
+		"mirrored_cards": [],
+		"mirrored_unlocked": false,
+		"owned": [
+			"hat_bowler"
+		],
+		"version": 2
+	},
+	"counters": {
+		"bestiary_met:Corrupted Wanderers": 1,
+		"bestiary_won:Corrupted Wanderers": 1,
+		"duels_won": 1,
+		"pick_wins:Brick Bronson": 1
+	},
+	"deck": [
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"BAS-B",
+		"B-03",
+		"B-03",
+		"B-05",
+		"B-05",
+		"B-05",
+		"B-09",
+		"B-09",
+		"B-12",
+		"B-12",
+		"B-21",
+		"B-24",
+		"B-35",
+		"C-02",
+		"C-02",
+		"C-02",
+		"C-04",
+		"C-04",
+		"C-06",
+		"C-06",
+		"C-08",
+		"C-08",
+		"C-11",
+		"C-11",
+		"C-13",
+		"C-13",
+		"C-16"
+	],
+	"decks": [
+		{
+			"cards": [
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"BAS-B",
+				"B-03",
+				"B-03",
+				"B-05",
+				"B-05",
+				"B-05",
+				"B-09",
+				"B-09",
+				"B-12",
+				"B-12",
+				"B-21",
+				"B-24",
+				"B-35",
+				"C-02",
+				"C-02",
+				"C-02",
+				"C-04",
+				"C-04",
+				"C-06",
+				"C-06",
+				"C-08",
+				"C-08",
+				"C-11",
+				"C-11",
+				"C-13",
+				"C-13",
+				"C-16"
+			],
+			"cover": "",
+			"name": "Wanderer's Deck",
+			"sleeve": "beefcake",
+			"slot": 0
+		}
+	],
+	"draft": {},
+	"dungeon_fog": {
+		"D-TUT": {
+			"all": false,
+			"entered": true,
+			"seen": [
+				0
+			]
+		}
+	},
+	"earned_cards": [],
+	"equipment_slots": [
+		0,
+		1,
+		2,
+		3,
+		4
+	],
+	"equipped": [
+		"starter_blade"
+	],
+	"equipped_items": [],
+	"essence": {},
+	"feats": {
+		"unlocked": {
+			"first_gate": 1797541877,
+			"leaves_in_your_hair": 1797541840,
+			"old_stone_cold_nights": 1797541842,
+			"right_up_to_my_door": 1797541849
+		},
+		"version": 1
+	},
+	"flags": {
+		"armory_unlocked": true,
+		"beefcake_zone_unlocked": true,
+		"elder_greeted": true,
+		"entered_beefcake": true,
+		"map_marker": 0,
+		"maren_met": true,
+		"maren_path_direction": true,
+		"own_path_beefcake": true,
+		"tip_collection_deck": true,
+		"tip_map": true,
+		"title_seen_dungeon_the_forgotten_cave": true,
+		"title_seen_gainlands": true,
+		"title_seen_town": true,
+		"trial_cleared": true,
+		"wake_still_seen": true
+	},
+	"found_secrets": [],
+	"gear_loadouts": [
+		{
+			"filled": false,
+			"name": "Loadout 1",
+			"pieces": {}
+		},
+		{
+			"filled": false,
+			"name": "Loadout 2",
+			"pieces": {}
+		},
+		{
+			"filled": false,
+			"name": "Loadout 3",
+			"pieces": {}
+		},
+		{
+			"filled": false,
+			"name": "Loadout 4",
+			"pieces": {}
+		},
+		{
+			"filled": false,
+			"name": "Loadout 5",
+			"pieces": {}
+		}
+	],
+	"gold": 655,
+	"gold_spent_total": 0,
+	"grandfathered_cards": [],
+	"intro_cleared": true,
+	"level": 4,
+	"map_fog": {
+		"beefcake": {
+			"data": "eJzt1jEKgDAUBUFz/0tbKEJIIhaR94uZE2y5xwEAAAAAAAAAAAAAAAAAAAB80W7pjl7rpGsebZAuuoxdNcpmXRXK5l35slVXumzdFS6rGvbWFS0TtrUrWCZMmDBhe8pyXcL2liW76ob9ttYn4JgCww==",
+			"h": 132,
+			"ox": -22.0,
+			"oz": -22.0,
+			"w": 153
+		},
+		"start": {
+			"data": "eJxjYBiGgBEKcAijyzGiA9wycDksMoy4ZRjJkWHELcNIjgwjvWQY6SRDbf8AAO/BAeA=",
+			"h": 30,
+			"ox": -9.0,
+			"oz": -23.0,
+			"w": 26
+		},
+		"town": {
+			"data": "eJzt2sEOwyAMA1D2/z+987QmQYptpWDf0TtASYK6VppPlnzpZlIBYhQCwiiJtlELbWOH6BlbgoJoGVcRHcPEHGLQkRpOCO5BBTGkYjQFRWmtjb6g6HMU3VqKoIQQAQKBgxeWGCAQ/K3gbzf/zEYC0IgJlJEICkIxUp5BKAZjEyawxhEEQlAQistcUJIkDSdfCA0kIWjVngy08IcQgF+FBTiO49wd+k3OL0j0osdvDp4FP4HsC6c8gbxkDiuEU/4NMGHiQmLC5z2C+AK24AnA",
+			"h": 97,
+			"ox": -24.0,
+			"oz": -25.0,
+			"w": 99
+		}
+	},
+	"meta": {
+		"gold": 655,
+		"level": 4,
+		"location": "Crosspath",
+		"name": "bot_beefcake_enter_beefcake",
+		"playtime": 57.4922594718624,
+		"saved_at": 1797541910,
+		"scene": "zone:beefcake"
+	},
+	"new_cards": [
+		"B-35"
+	],
+	"owned": [
+		"B-03",
+		"B-03",
+		"B-05",
+		"B-05",
+		"B-05",
+		"B-09",
+		"B-09",
+		"B-12",
+		"B-12",
+		"B-21",
+		"B-24",
+		"B-35",
+		"C-02",
+		"C-02",
+		"C-02",
+		"C-04",
+		"C-04",
+		"C-06",
+		"C-06",
+		"C-08",
+		"C-08",
+		"C-11",
+		"C-11",
+		"C-13",
+		"C-13",
+		"C-16",
+		"B-35"
+	],
+	"owned_equipment": [
+		"participation_trophy",
+		"starter_blade"
+	],
+	"owned_items": [
+		{
+			"id": "reckless_tonic",
+			"uses_left": 1
+		}
+	],
+	"packs": {
+		"general_1": 2,
+		"path_beefcake": 1
+	},
+	"pending_equipment_choices": 0,
+	"playtime": 57.4922594718624,
+	"postgame": false,
+	"primary": 1,
+	"quests": {
+		"active": [
+			"fragments",
+			"free_the_kingdom",
+			"main_beefcake",
+			"main_necrocrat",
+			"main_gourmand",
+			"main_refusemancer"
+		],
+		"baselines": {
+			"meet_the_merchants|cards_bought": 0,
+			"some_assembly_required|duels_won": 0
+		},
+		"completed": [
+			"meet_the_merchants",
+			"first_deck_edit",
+			"storeroom_ghosts",
+			"some_assembly_required"
+		],
+		"milestones_paid": [
+			"main_beefcake#0"
+		],
+		"progress_seen": {
+			"first_deck_edit": 0,
+			"fragments": 0,
+			"free_the_kingdom": 0,
+			"main_beefcake": 2,
+			"main_gourmand": 0,
+			"main_necrocrat": 0,
+			"main_refusemancer": 0,
+			"meet_the_merchants": 0,
+			"some_assembly_required": 0,
+			"storeroom_ghosts": 0
+		},
+		"tracked": "main_beefcake",
+		"version": 4
+	},
+	"save_format": 3,
+	"seen_cards": [],
+	"seen_triggers": [],
+	"sleeves": {
+		"known": [],
+		"last": ""
+	},
+	"spent_item_slots": {},
+	"talk_heard": {
+		"town:elder": {
+			"lines": [],
+			"stamp": 0
+		},
+		"town:guard": {
+			"lines": [],
+			"stamp": 0
+		},
+		"town:npc_beefcake": {
+			"lines": [],
+			"stamp": 0
+		}
+	},
+	"vendor_discount_percent": 0,
+	"version": 1,
+	"xp": 220,
+	"zone_log": []
+}

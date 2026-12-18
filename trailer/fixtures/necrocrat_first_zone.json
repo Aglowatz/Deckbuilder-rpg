@@ -1,0 +1,359 @@
+{
+	"active_deck": 0,
+	"cleared_dungeons": [
+		"The Forgotten Cave"
+	],
+	"completed_quests": [
+		"meet_the_merchants",
+		"first_deck_edit",
+		"storeroom_ghosts",
+		"some_assembly_required"
+	],
+	"cosmetics": {
+		"cloak": "",
+		"cloak_dye": -1,
+		"dyes": [],
+		"hat": "",
+		"mirrored_cards": [],
+		"mirrored_unlocked": false,
+		"owned": [
+			"hat_bowler"
+		],
+		"version": 2
+	},
+	"counters": {
+		"bestiary_met:Corrupted Wanderers": 1,
+		"bestiary_won:Corrupted Wanderers": 1,
+		"duels_won": 1,
+		"pick_wins:Prudence Pallor": 1
+	},
+	"deck": [
+		"BAS-N",
+		"BAS-N",
+		"BAS-N",
+		"BAS-N",
+		"BAS-N",
+		"BAS-N",
+		"BAS-N",
+		"BAS-N",
+		"BAS-N",
+		"BAS-N",
+		"BAS-N",
+		"BAS-N",
+		"BAS-N",
+		"BAS-N",
+		"BAS-N",
+		"BAS-N",
+		"BAS-N",
+		"BAS-N",
+		"BAS-N",
+		"C-02",
+		"C-02",
+		"C-03",
+		"C-03",
+		"C-03",
+		"C-04",
+		"C-04",
+		"C-05",
+		"C-05",
+		"C-07",
+		"C-07",
+		"C-14",
+		"C-14",
+		"C-17",
+		"N-01",
+		"N-01",
+		"N-01",
+		"N-02",
+		"N-02",
+		"N-02",
+		"N-04",
+		"N-04",
+		"N-15",
+		"N-15",
+		"N-23",
+		"N-35"
+	],
+	"decks": [
+		{
+			"cards": [
+				"BAS-N",
+				"BAS-N",
+				"BAS-N",
+				"BAS-N",
+				"BAS-N",
+				"BAS-N",
+				"BAS-N",
+				"BAS-N",
+				"BAS-N",
+				"BAS-N",
+				"BAS-N",
+				"BAS-N",
+				"BAS-N",
+				"BAS-N",
+				"BAS-N",
+				"BAS-N",
+				"BAS-N",
+				"BAS-N",
+				"BAS-N",
+				"C-02",
+				"C-02",
+				"C-03",
+				"C-03",
+				"C-03",
+				"C-04",
+				"C-04",
+				"C-05",
+				"C-05",
+				"C-07",
+				"C-07",
+				"C-14",
+				"C-14",
+				"C-17",
+				"N-01",
+				"N-01",
+				"N-01",
+				"N-02",
+				"N-02",
+				"N-02",
+				"N-04",
+				"N-04",
+				"N-15",
+				"N-15",
+				"N-23",
+				"N-35"
+			],
+			"cover": "",
+			"name": "Wanderer's Deck",
+			"sleeve": "necrocrat",
+			"slot": 0
+		}
+	],
+	"draft": {},
+	"dungeon_fog": {
+		"D-TUT": {
+			"all": false,
+			"entered": true,
+			"seen": [
+				0
+			]
+		}
+	},
+	"earned_cards": [],
+	"equipment_slots": [
+		0,
+		1,
+		2,
+		3,
+		4
+	],
+	"equipped": [
+		"starter_blade"
+	],
+	"equipped_items": [],
+	"essence": {},
+	"feats": {
+		"unlocked": {
+			"first_gate": 1797543291,
+			"leaves_in_your_hair": 1797543254,
+			"old_stone_cold_nights": 1797543256,
+			"right_up_to_my_door": 1797543264
+		},
+		"version": 1
+	},
+	"flags": {
+		"armory_unlocked": true,
+		"elder_greeted": true,
+		"entered_necrocrat": true,
+		"map_marker": 0,
+		"maren_met": true,
+		"maren_path_direction": true,
+		"necrocrat_zone_unlocked": true,
+		"own_path_necrocrat": true,
+		"tip_collection_deck": true,
+		"tip_map": true,
+		"title_seen_dna": true,
+		"title_seen_dungeon_the_forgotten_cave": true,
+		"title_seen_town": true,
+		"trial_cleared": true,
+		"wake_still_seen": true
+	},
+	"found_secrets": [],
+	"gear_loadouts": [
+		{
+			"filled": false,
+			"name": "Loadout 1",
+			"pieces": {}
+		},
+		{
+			"filled": false,
+			"name": "Loadout 2",
+			"pieces": {}
+		},
+		{
+			"filled": false,
+			"name": "Loadout 3",
+			"pieces": {}
+		},
+		{
+			"filled": false,
+			"name": "Loadout 4",
+			"pieces": {}
+		},
+		{
+			"filled": false,
+			"name": "Loadout 5",
+			"pieces": {}
+		}
+	],
+	"gold": 655,
+	"gold_spent_total": 0,
+	"grandfathered_cards": [],
+	"intro_cleared": true,
+	"level": 4,
+	"map_fog": {
+		"necrocrat": {
+			"data": "eJzt1MENgCAUBUHov2mPHhRM/Dxi4mwBc9zWJEmSJEmSflSPoGcpd6ndr8XgNfQtvIIewHV6CJfpmDyBi3RMnsIlmrxFfoCD9HuYvEn+5pEOHMsCdQ==",
+			"h": 72,
+			"ox": 0.0,
+			"oz": 0.0,
+			"w": 90
+		},
+		"start": {
+			"data": "eJxjYBiGgBEKcAijyzGiA9wycDksMoy4ZRjJkWHELcNIjgwjvWQY6SRDbf8AAO/BAeA=",
+			"h": 30,
+			"ox": -9.0,
+			"oz": -23.0,
+			"w": 26
+		},
+		"town": {
+			"data": "eJzt2MkSgzAMA1Dy/z/dK6V4CZKVDLXOdh4DmSwch5fhxm3NxicYRiAQkFhQEKiRITAjJSgIyPgrAjGa2IfYaEptTgjWQQWxyY4BCordOzZwQXKU8g0O4SEswUSIgMHQhatRDijeEh2p/9z1c9YSiIZNsAxHUBCKK+U7CMXFeGKYOiIsJxN3DXTit6WAuDaVEHPGM2LEFTAx4oq8YA2gJeDFPNO7lMgIuZ0fEuwnzFQxCeioliRu6rJCmgBOzXniXDwBTBLP0gRI8ISFBFFYRzCFZQRVEFyokUX6MUEX6v+dnJ264TudTqfT6XS+8wG9MgnW",
+			"h": 97,
+			"ox": -24.0,
+			"oz": -25.0,
+			"w": 99
+		}
+	},
+	"meta": {
+		"gold": 655,
+		"level": 4,
+		"location": "Crosspath",
+		"name": "bot_necrocrat_enter_necrocrat",
+		"playtime": 56.1921076666677,
+		"saved_at": 1797543323,
+		"scene": "zone:necrocrat"
+	},
+	"new_cards": [
+		"N-09"
+	],
+	"owned": [
+		"C-02",
+		"C-02",
+		"C-03",
+		"C-03",
+		"C-03",
+		"C-04",
+		"C-04",
+		"C-05",
+		"C-05",
+		"C-07",
+		"C-07",
+		"C-14",
+		"C-14",
+		"C-17",
+		"N-01",
+		"N-01",
+		"N-01",
+		"N-02",
+		"N-02",
+		"N-02",
+		"N-04",
+		"N-04",
+		"N-15",
+		"N-15",
+		"N-23",
+		"N-35",
+		"N-09"
+	],
+	"owned_equipment": [
+		"participation_trophy",
+		"starter_blade"
+	],
+	"owned_items": [
+		{
+			"id": "energy_draught",
+			"uses_left": 1
+		}
+	],
+	"packs": {
+		"general_1": 2,
+		"path_necrocrat": 1
+	},
+	"pending_equipment_choices": 0,
+	"playtime": 56.1921076666677,
+	"postgame": false,
+	"primary": 4,
+	"quests": {
+		"active": [
+			"fragments",
+			"free_the_kingdom",
+			"main_beefcake",
+			"main_necrocrat",
+			"main_gourmand",
+			"main_refusemancer"
+		],
+		"baselines": {
+			"meet_the_merchants|cards_bought": 0,
+			"some_assembly_required|duels_won": 0
+		},
+		"completed": [
+			"meet_the_merchants",
+			"first_deck_edit",
+			"storeroom_ghosts",
+			"some_assembly_required"
+		],
+		"milestones_paid": [
+			"main_necrocrat#0"
+		],
+		"progress_seen": {
+			"first_deck_edit": 0,
+			"fragments": 0,
+			"free_the_kingdom": 0,
+			"main_beefcake": 0,
+			"main_gourmand": 0,
+			"main_necrocrat": 2,
+			"main_refusemancer": 0,
+			"meet_the_merchants": 0,
+			"some_assembly_required": 0,
+			"storeroom_ghosts": 0
+		},
+		"tracked": "main_necrocrat",
+		"version": 4
+	},
+	"save_format": 3,
+	"seen_cards": [],
+	"seen_triggers": [],
+	"sleeves": {
+		"known": [],
+		"last": ""
+	},
+	"spent_item_slots": {},
+	"talk_heard": {
+		"town:elder": {
+			"lines": [],
+			"stamp": 0
+		},
+		"town:guard": {
+			"lines": [],
+			"stamp": 0
+		},
+		"town:npc_necrocrat": {
+			"lines": [],
+			"stamp": 0
+		}
+	},
+	"vendor_discount_percent": 0,
+	"version": 1,
+	"xp": 220,
+	"zone_log": []
+}

@@ -1,0 +1,359 @@
+{
+	"active_deck": 0,
+	"cleared_dungeons": [
+		"The Forgotten Cave"
+	],
+	"completed_quests": [
+		"meet_the_merchants",
+		"first_deck_edit",
+		"storeroom_ghosts",
+		"some_assembly_required"
+	],
+	"cosmetics": {
+		"cloak": "",
+		"cloak_dye": -1,
+		"dyes": [],
+		"hat": "",
+		"mirrored_cards": [],
+		"mirrored_unlocked": false,
+		"owned": [
+			"hat_bowler"
+		],
+		"version": 2
+	},
+	"counters": {
+		"bestiary_met:Corrupted Wanderers": 1,
+		"bestiary_won:Corrupted Wanderers": 1,
+		"duels_won": 1,
+		"pick_wins:Moss Mulligan": 1
+	},
+	"deck": [
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"BAS-R",
+		"C-02",
+		"C-02",
+		"C-02",
+		"C-03",
+		"C-03",
+		"C-03",
+		"C-06",
+		"C-06",
+		"C-09",
+		"C-09",
+		"C-11",
+		"C-11",
+		"C-17",
+		"R-02",
+		"R-02",
+		"R-05",
+		"R-06",
+		"R-06",
+		"R-06",
+		"R-08",
+		"R-08",
+		"R-08",
+		"R-14",
+		"R-22",
+		"R-22",
+		"R-34"
+	],
+	"decks": [
+		{
+			"cards": [
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"BAS-R",
+				"C-02",
+				"C-02",
+				"C-02",
+				"C-03",
+				"C-03",
+				"C-03",
+				"C-06",
+				"C-06",
+				"C-09",
+				"C-09",
+				"C-11",
+				"C-11",
+				"C-17",
+				"R-02",
+				"R-02",
+				"R-05",
+				"R-06",
+				"R-06",
+				"R-06",
+				"R-08",
+				"R-08",
+				"R-08",
+				"R-14",
+				"R-22",
+				"R-22",
+				"R-34"
+			],
+			"cover": "",
+			"name": "Wanderer's Deck",
+			"sleeve": "refusemancer",
+			"slot": 0
+		}
+	],
+	"draft": {},
+	"dungeon_fog": {
+		"D-TUT": {
+			"all": false,
+			"entered": true,
+			"seen": [
+				0
+			]
+		}
+	},
+	"earned_cards": [],
+	"equipment_slots": [
+		0,
+		1,
+		2,
+		3,
+		4
+	],
+	"equipped": [
+		"starter_blade"
+	],
+	"equipped_items": [],
+	"essence": {},
+	"feats": {
+		"unlocked": {
+			"first_gate": 1797543994,
+			"leaves_in_your_hair": 1797543959,
+			"old_stone_cold_nights": 1797543961,
+			"right_up_to_my_door": 1797543969
+		},
+		"version": 1
+	},
+	"flags": {
+		"armory_unlocked": true,
+		"elder_greeted": true,
+		"entered_refusemancer": true,
+		"map_marker": 0,
+		"maren_met": true,
+		"maren_path_direction": true,
+		"own_path_refusemancer": true,
+		"refusemancer_zone_unlocked": true,
+		"tip_collection_deck": true,
+		"tip_map": true,
+		"title_seen_dump": true,
+		"title_seen_dungeon_the_forgotten_cave": true,
+		"title_seen_town": true,
+		"trial_cleared": true,
+		"wake_still_seen": true
+	},
+	"found_secrets": [],
+	"gear_loadouts": [
+		{
+			"filled": false,
+			"name": "Loadout 1",
+			"pieces": {}
+		},
+		{
+			"filled": false,
+			"name": "Loadout 2",
+			"pieces": {}
+		},
+		{
+			"filled": false,
+			"name": "Loadout 3",
+			"pieces": {}
+		},
+		{
+			"filled": false,
+			"name": "Loadout 4",
+			"pieces": {}
+		},
+		{
+			"filled": false,
+			"name": "Loadout 5",
+			"pieces": {}
+		}
+	],
+	"gold": 655,
+	"gold_spent_total": 0,
+	"grandfathered_cards": [],
+	"intro_cleared": true,
+	"level": 4,
+	"map_fog": {
+		"refusemancer": {
+			"data": "eJzt1DEOgDAMBMHk/5+moSOJbHBhoZkHbHW6MQAAAAAAAAAAqDdvnwPvM/OhIJGOrBLJyDqRiuwSicg+EY8UNE6JaKRJ45yIRTT+2+iy05JGl/9If+EF3X0Cww==",
+			"h": 152,
+			"ox": 16.0,
+			"oz": 2.0,
+			"w": 68
+		},
+		"start": {
+			"data": "eJxjYBiGgBEKcAijyzGiA9wycDksMoy4ZRjJkWHELcNIjgwjvWQY6SRDbf8AAO/BAeA=",
+			"h": 30,
+			"ox": -9.0,
+			"oz": -23.0,
+			"w": 26
+		},
+		"town": {
+			"data": "eJzt1sESwyAIBFD7/z/dUzvTgLiw2DHt7hl8kokmY4R5RIlbwYRCi7EQOpD9xFqgDYQgjf0EJHDGXxGMIeIc4qBX6nDiVvfgvK6HiGtbhliUtxNOAy+YJbJGgUgagOAskDEQweuHinDB7a6OyxLXUhSYPAOksJ1IDIsRphurYgi/iHmjrr0zoX4uEkTxdJvOQPgGUboGTWMo/AiR/+rZvoVwMJF4TucS6z3cgAA2QRLInByBzJkSgE9yM4ENmhMGUk8S7wXAbVSExC42ClOjk6B+1epGt2CQDcCnsgtQFEVRFEVRFEVRlFeeqcYJhA==",
+			"h": 97,
+			"ox": -24.0,
+			"oz": -25.0,
+			"w": 99
+		}
+	},
+	"meta": {
+		"gold": 655,
+		"level": 4,
+		"location": "Crosspath",
+		"name": "bot_refusemancer_enter_refusemancer",
+		"playtime": 54.5745360000003,
+		"saved_at": 1797544026,
+		"scene": "zone:refusemancer"
+	},
+	"new_cards": [
+		"R-05"
+	],
+	"owned": [
+		"C-02",
+		"C-02",
+		"C-02",
+		"C-03",
+		"C-03",
+		"C-03",
+		"C-06",
+		"C-06",
+		"C-09",
+		"C-09",
+		"C-11",
+		"C-11",
+		"C-17",
+		"R-02",
+		"R-02",
+		"R-05",
+		"R-06",
+		"R-06",
+		"R-06",
+		"R-08",
+		"R-08",
+		"R-08",
+		"R-14",
+		"R-22",
+		"R-22",
+		"R-34",
+		"R-05"
+	],
+	"owned_equipment": [
+		"participation_trophy",
+		"starter_blade"
+	],
+	"owned_items": [
+		{
+			"id": "vitality_charm",
+			"uses_left": 1
+		}
+	],
+	"packs": {
+		"general_1": 2,
+		"path_refusemancer": 1
+	},
+	"pending_equipment_choices": 0,
+	"playtime": 54.5745360000003,
+	"postgame": false,
+	"primary": 3,
+	"quests": {
+		"active": [
+			"fragments",
+			"free_the_kingdom",
+			"main_beefcake",
+			"main_necrocrat",
+			"main_gourmand",
+			"main_refusemancer"
+		],
+		"baselines": {
+			"meet_the_merchants|cards_bought": 0,
+			"some_assembly_required|duels_won": 0
+		},
+		"completed": [
+			"meet_the_merchants",
+			"first_deck_edit",
+			"storeroom_ghosts",
+			"some_assembly_required"
+		],
+		"milestones_paid": [
+			"main_refusemancer#0"
+		],
+		"progress_seen": {
+			"first_deck_edit": 0,
+			"fragments": 0,
+			"free_the_kingdom": 0,
+			"main_beefcake": 0,
+			"main_gourmand": 0,
+			"main_necrocrat": 0,
+			"main_refusemancer": 2,
+			"meet_the_merchants": 0,
+			"some_assembly_required": 0,
+			"storeroom_ghosts": 0
+		},
+		"tracked": "main_refusemancer",
+		"version": 4
+	},
+	"save_format": 3,
+	"seen_cards": [],
+	"seen_triggers": [],
+	"sleeves": {
+		"known": [],
+		"last": ""
+	},
+	"spent_item_slots": {},
+	"talk_heard": {
+		"town:elder": {
+			"lines": [],
+			"stamp": 0
+		},
+		"town:guard": {
+			"lines": [],
+			"stamp": 0
+		},
+		"town:npc_refusemancer": {
+			"lines": [],
+			"stamp": 0
+		}
+	},
+	"vendor_discount_percent": 0,
+	"version": 1,
+	"xp": 220,
+	"zone_log": []
+}

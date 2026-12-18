@@ -120,6 +120,8 @@ func _ready() -> void:
 	add_child(PadFocus.new())
 	# Overnight Nov 9, Part 4: the autosave indicator (bottom-right, over everything but the fade)
 	save_indicator = SaveIndicator.install(self)
+	# Dec 17 night: the trailer capture mode (`--trailer-shot=`), never in an exported build (`TrailerBoot`)
+	TrailerBoot.start(get_tree())
 
 
 ## Overnight Oct 20: F8 is taken before the GUI (a focused control or a full-screen blocker can never swallow it); Esc during a

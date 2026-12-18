@@ -39,3 +39,9 @@ docs/art/audit_nov9/sheets/*.jpg
 
 # The export's build stamp (tools/export_windows.sh writes it; the bug report reads it)
 /data/build/
+
+# Trailer generator (trailer/README.md): raw footage, cut shots, the capture runs' own user-data folder; Node packages and renders
+/trailer/_capture/
+/trailer/remotion/node_modules/
+/trailer/remotion/out/
+/trailer/remotion/public/

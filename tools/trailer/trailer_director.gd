@@ -1,0 +1,605 @@
+class_name TrailerDirector
+extends PlayScript
+## Dec 17 night (the trailer generator, Part A): the game films its own trailer shots. Started by `TrailerBoot` when the game is run with
+##   -- --no-save --trailer-shot=<id> --trailer-list=<shots.json> [--trailer-out=<folder>] [--trailer-preview=<n>] [--trailer-frames=a,b,c]
+## (never in an exported build). It plays ONE shot of the shot list: loads the shot's fixture, goes to its scene, runs the `setup`
+## lines (not filmed), waits out the warm-up, then runs the `script` lines while the shot is filmed, and quits.
+##
+## The script lines are the play-script driver's own commands (`tools/play_script.gd`: wait, key, hold, click, button, node, clickcard,
+## pilot, dev ...), so a shot reuses what the bots already do, plus a few of its own:
+##   walk <x> <z> [radius] [seconds]   walk to a world point with the real movement keys
+##   mouse <x> <y> [seconds]           move the pointer (canvas pixels, 1920x1080); eased when the shot's cursor is "smooth"
+##   overbutton <text> / overnode <Name>   rest the pointer on a button / a control without clicking
+##   overcard <card> [seconds]         rest the pointer on a card in the hand or on the board (the hover zoom shows)
+##   dragcard <card> [<x> <y>]         drag a hand card onto the board (default: the middle of your row)
+##   put <seat> <card id>              a real card onto the field of the player (0) or the foe (1), ready to act   (setup)
+##   give <card id>                    a real card into your hand, without adding energy                           (setup)
+##   hp <seat> <n>                     a duellist's HP                                                              (setup)
+##   await_battle / await_turn / await_idle [seconds]   wait for the battle screen / your main phase / the board to stop moving
+##   await_scene [seconds]             wait for a scene change to finish
+##   clear [quiet seconds]             click away arrival talk and pop-ups until the screen stays clear               (setup)
+##   still <story still id>            the game's own full-screen storybook picture, with its captions
+##   cutscene <id> / storyscene <id>   one of the game's own cutscenes / story scenes (picture and dialogue box)
+##   speed <0..3>                      the battle speed setting (0 = 1x)
+##   mark <name>                       note this moment (seconds into the shot) in the shot's marks file, for the edit
+##   end                               stop filming here (before `duration` runs out)
+##
+## Filming is Godot's movie writer (`--write-movie x.avi --fixed-fps 60`): every frame is a fixed 1/60 s, so a slow frame never shows.
+## The movie holds the whole run; this node writes `<id>.marks.json` with the first and last frame of the shot, and
+## `trailer/scripts/capture.mjs` cuts the film there. Without the movie writer (`--trailer-preview=<n>`) it saves every nth frame of
+## the shot as a small JPG instead: a cheap look at a shot while writing it.
+##
+## SaveGuard: a capture run has its own user-data folder (APPDATA points into `trailer/_capture/userdata`). This node refuses to do
+## anything when the user-data folder is not inside a `_capture` folder, so it can never read or write the owner's saves.
+
+const FPS: int = 60
+const CURSOR_LAYER: int = 127
+const DEFAULTS: Dictionary = {"warmup": 2.0, "duration": 6.0, "speed": 0, "cursor": "hidden", "seed": 1701, "align": 600}
+
+var shot: Dictionary = {}
+var mouse: TrailerMouse
+var _out: String = ""
+var _preview_every: int = 0
+var _check_frames: Array[int] = []
+var _recording: bool = false
+var _rec_start: int = -1
+var _rec_end: int = -1
+var _rec_frames: int = 0
+var _marks: Dictionary = {}
+var _warnings: PackedStringArray = []
+var _held: Dictionary = {}
+var _cursor_layer: CanvasLayer
+var _cursor: TextureRect
+var _cursor_target: bool = false
+var _stop: bool = false
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	run_shot.call_deferred()
+
+
+## True when `user_dir` is a capture run's own folder (inside a `_capture` folder): the only place a shot may run.
+static func is_capture_dir(user_dir: String) -> bool:
+	return user_dir.replace("\\", "/").contains("/_capture/")
+
+
+## The shot `id` of a parsed shot list with the list's defaults filled in; empty when there is none.
+static func resolve(list: Dictionary, id: String) -> Dictionary:
+	for entry: Variant in list.get("shots", []) as Array:
+		if str((entry as Dictionary).get("id", "")) == id:
+			var merged: Dictionary = DEFAULTS.duplicate()
+			merged.merge(list.get("defaults", {}) as Dictionary, true)
+			merged.merge(entry as Dictionary, true)
+			return merged
+	return {}
+
+
+## The play-script line that takes the game to a shot's `scene`.
+static func scene_line(scene: String) -> String:
+	var kind: String = scene.get_slice(":", 0)
+	var rest: String = scene.substr(kind.length() + 1) if scene.contains(":") else ""
+	match kind:
+		"", "none", "resume", "title":
+			return ""
+		"town", "forest", "capital", "arena":
+			return "dev travel %s" % kind
+		"zone":
+			return "dev travel zone %s" % rest.replace("@", " ")
+		"dungeon":
+			return "dev travel dungeon %s" % rest.replace("@", " ")
+		"encounter":
+			return "dev encounter %s" % rest
+		"puzzle":
+			return "dev puzzle %s" % rest
+	return ""
+
+
+func run_shot() -> void:
+	_started_msec = Time.get_ticks_msec()
+	var args: Dictionary = _parse_args()
+	var id: String = str(args.get("trailer-shot", ""))
+	var list_path: String = str(args.get("trailer-list", ""))
+	_out = str(args.get("trailer-out", "res://trailer/_capture/preview"))
+	_out_dir = _out
+	_preview_every = int(args.get("trailer-preview", "0"))
+	for part: String in str(args.get("trailer-frames", "")).split(",", false):
+		_check_frames.append(int(part))
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(_out))
+	if not is_capture_dir(OS.get_user_data_dir()):
+		_fail("the user-data folder is %s, not a capture folder: start a shot through trailer/make_trailer.ps1 (it gives the run its own folder, so the real saves are never touched)" % OS.get_user_data_dir())
+		return
+	if not SaveGuard.test_mode():
+		_fail("the save guard is off: a shot must be started with --no-save")
+		return
+	var errors: PackedStringArray = TrailerSchema.check_shot_list(list_path)
+	if not errors.is_empty():
+		for line: String in errors:
+			_say("trailer: shot list: " + line)
+		_fail("the shot list has %d problem(s)" % errors.size())
+		return
+	shot = resolve(JSON.parse_string(FileAccess.get_file_as_string(list_path)) as Dictionary, id)
+	if shot.is_empty():
+		_fail("no shot \"%s\" in %s" % [id, list_path])
+		return
+	_say("trailer: shot %s - %s" % [id, str(shot.get("description", ""))])
+	seed(int(shot["seed"]))
+	Session.rng.seed = int(shot["seed"])
+	mouse = TrailerMouse.new(get_tree())
+	mouse.smooth = str(shot["cursor"]) == "smooth"
+	mouse.rng.seed = int(shot["seed"]) + 7
+	driver = mouse
+	Session.save_enabled = false
+	_normal_settings()
+	await driver.frames(5)
+	SceneManager.go_to_title()
+	await driver.seconds(1.0)
+	await _await_scene(60.0)
+	if not await _load_fixture(str(shot.get("fixture", ""))):
+		return
+	var travel: String = scene_line(str(shot.get("scene", "")))
+	if not travel.is_empty():
+		_say("> " + travel)
+		await _run_line(travel)
+		await _await_scene(120.0)
+	_apply_camera(shot.get("camera", {}) as Dictionary)
+	for raw: Variant in shot.get("setup", []) as Array:
+		if not await _line(str(raw)):
+			break
+	_hide_debug()
+	_build_cursor()
+	await driver.seconds(float(shot["warmup"]))
+	# The film is cut by frame numbers. Starting on a round frame number keeps everything that runs on the clock since start-up (water,
+	# foliage, the sky) at the same point in every run, however long the loading took.
+	var align: int = int(shot["align"])
+	if align > 1:
+		while Engine.get_frames_drawn() % align != 0:
+			await get_tree().process_frame
+	_rec_start = Engine.get_frames_drawn()
+	_rec_frames = 0
+	_recording = true
+	_say("trailer: REC start at frame %d" % _rec_start)
+	var total: int = int(round(float(shot["duration"]) * float(FPS)))
+	_play_script.call_deferred()
+	while _rec_frames < total and not _stop:
+		await get_tree().process_frame
+	if not _script_done and not _stop:
+		_warn("the script was still running when the %s s ran out (raise `duration` or shorten the script)" % str(shot["duration"]))
+	_recording = false
+	_rec_end = Engine.get_frames_drawn()
+	_say("trailer: REC end at frame %d (%d frames, %.2f s)" % [_rec_end, _rec_end - _rec_start, float(_rec_end - _rec_start) / float(FPS)])
+	for key: Variant in _held.keys():
+		if bool(_held[key]):
+			await driver.key(key as Key, false)
+	_write_marks(true, "")
+	_finish()
+
+
+var _script_done: bool = false
+
+
+func _play_script() -> void:
+	for raw: Variant in shot.get("script", []) as Array:
+		if _stop or not _recording:
+			break
+		if not await _line(str(raw)):
+			break
+	_script_done = true
+
+
+## One script line, echoed to the log; false when the run should stop.
+func _line(raw: String) -> bool:
+	var line: String = raw.strip_edges()
+	if line.is_empty() or line.begins_with("#"):
+		return true
+	_say("> " + line)
+	await _run_line(line)
+	return not _stop
+
+
+func _process(_delta: float) -> void:
+	if _cursor != null:
+		var targeting: bool = UiSkin._targeting
+		if targeting != _cursor_target:
+			_cursor_target = targeting
+			_set_cursor_art()
+		_cursor.position = mouse.mouse - (_cursor.size * 0.5 if _cursor_target else Vector2(2, 2))
+	if not _recording:
+		return
+	var frame: int = _rec_frames
+	_rec_frames += 1
+	var wants_check: bool = _check_frames.has(frame)
+	if wants_check or (_preview_every > 0 and frame % _preview_every == 0):
+		var image: Image = get_tree().root.get_texture().get_image()
+		if wants_check:
+			image.save_png(ProjectSettings.globalize_path("%s/%s_f%05d.png" % [_out, str(shot["id"]), frame]))
+		if _preview_every > 0 and frame % _preview_every == 0:
+			image.resize(960, 540, Image.INTERPOLATE_BILINEAR)
+			image.save_jpg(ProjectSettings.globalize_path("%s/%s_p%05d.jpg" % [_out, str(shot["id"]), frame]), 0.82)
+
+
+func _run_line(line: String) -> void:
+	var parts: PackedStringArray = line.split(" ", false)
+	var command: String = parts[0].to_lower()
+	var rest: String = line.substr(parts[0].length()).strip_edges()
+	match command:
+		"walk":
+			await _walk(float(parts[1]), float(parts[2]), float(parts[3]) if parts.size() > 3 else 0.8, float(parts[4]) if parts.size() > 4 else 12.0)
+		"mouse":
+			await mouse.glide(Vector2(float(parts[1]), float(parts[2])), float(parts[3]) if parts.size() > 3 else -1.0)
+		"overbutton":
+			var button: Button = driver.find_button(rest)
+			if button == null:
+				_warn("overbutton %s: no such button" % rest)
+			else:
+				await mouse.glide(driver.button_center(button))
+		"overnode":
+			var control: Control = _control_named(rest)
+			if control == null:
+				_warn("overnode %s: no such control" % rest)
+			else:
+				await mouse.glide(control.get_global_rect().get_center())
+		"overcard":
+			var over_uid: int = _card_uid(parts[1] if parts.size() > 1 else "")
+			if over_uid == 0:
+				_warn("overcard %s: not in the hand or on the board" % rest)
+			else:
+				await mouse.glide(_card_center(over_uid))
+				await driver.seconds(float(parts[2]) if parts.size() > 2 else 0.8)
+		"dragcard":
+			var drag_uid: int = _card_uid(parts[1] if parts.size() > 1 else "")
+			if drag_uid == 0:
+				_warn("dragcard %s: not in the hand" % rest)
+			else:
+				var to: Vector2 = Vector2(float(parts[2]), float(parts[3])) if parts.size() > 3 else Vector2(985, 480)
+				await driver.drag(_card_center(drag_uid), to)
+				await driver.frames(4)
+		"clickcard":
+			# the driver's own command, but a card in a fanned hand is clicked on the part its neighbour does not cover
+			var click_uid: int = _card_uid(rest)
+			if click_uid == 0:
+				_warn("clickcard %s: not in the hand or on the board" % rest)
+			else:
+				await driver.click(_card_center(click_uid))
+				await driver.frames(4)
+		"put":
+			_put(int(parts[1]) if parts.size() > 1 else 0, parts[2] if parts.size() > 2 else "")
+		"give":
+			_give(parts[1] if parts.size() > 1 else "")
+		"hp":
+			var hp_battle: BattleScreen = _find_battle()
+			if hp_battle != null and parts.size() > 2:
+				hp_battle.game.players[int(parts[1])].hp = int(parts[2])
+				hp_battle.dev_refresh()
+		"await_battle":
+			await _await(func() -> bool:
+				var battle: BattleScreen = _find_battle()
+				return battle != null and not battle.busy and battle.mode in [BattleScreen.Mode.MULLIGAN, BattleScreen.Mode.MAIN], float(rest) if not rest.is_empty() else 40.0, "await_battle")
+		"await_turn":
+			await _await(func() -> bool:
+				var battle: BattleScreen = _find_battle()
+				return battle != null and not battle.busy and battle.mode == BattleScreen.Mode.MAIN, float(rest) if not rest.is_empty() else 40.0, "await_turn")
+		"await_idle":
+			await driver.frames(3)
+			await _await(func() -> bool:
+				var battle: BattleScreen = _find_battle()
+				return battle == null or (not battle.busy and battle.mode != BattleScreen.Mode.WAITING), float(rest) if not rest.is_empty() else 30.0, "await_idle")
+		"clear":
+			await _clear(float(rest) if not rest.is_empty() else 1.2)
+		"await_scene":
+			await _await_scene(float(rest) if not rest.is_empty() else 90.0)
+		"still":
+			await _still(rest)
+		"cutscene":
+			await _cutscene(rest)
+		"storyscene":
+			await _story_scene(rest)
+		"speed":
+			Settings.battle_speed = clampi(int(rest), 0, Settings.BATTLE_SPEEDS.size() - 1)
+		"mark":
+			_marks[rest if not rest.is_empty() else "mark"] = snappedf(float(_rec_frames) / float(FPS), 0.001)
+		"end":
+			_stop = true
+		"shot":
+			# a still for the contact sheet, in the shot's own folder
+			await _shot("%s_%s" % [str(shot.get("id", "shot")), rest if not rest.is_empty() else "still"])
+		_:
+			await super._run_line(line)
+
+
+# ---- Set-up --------------------------------------------------------------------------------------------------------------------------
+
+
+## The settings a new player has (this run's user-data folder is new, so they are the defaults already; said again here so a shot
+## never depends on what an earlier capture run left behind). Nothing is written to disk: saving is off.
+func _normal_settings() -> void:
+	Settings.ui_scale = 1.0
+	Settings.battle_speed = clampi(int(shot.get("speed", 0)), 0, Settings.BATTLE_SPEEDS.size() - 1)
+	Settings.confirm_end_turn = false
+	Settings.reduce_motion = false
+	Settings.reduce_shake = false
+	Engine.max_fps = 0
+
+
+func _apply_camera(camera: Dictionary) -> void:
+	if camera.has("angle"):
+		Settings.set_camera_angle(int(camera["angle"]))
+	if camera.has("tilt"):
+		Settings.set_camera_tilt(int(camera["tilt"]))
+
+
+## The shot's fixture: a save prepared in `trailer/fixtures/`, copied into this run's own user-data folder and loaded as a snapshot.
+func _load_fixture(fixture: String) -> bool:
+	if fixture.is_empty():
+		Session.new_game()
+		Session.ensure_game(Affinity.Type.BEEFCAKE)
+		return true
+	var source: String = "res://trailer/fixtures/%s.json" % fixture
+	var text: String = FileAccess.get_file_as_string(source)
+	if text.is_empty():
+		_fail("no fixture %s" % source)
+		return false
+	DirAccess.make_dir_recursive_absolute(DevActions.SNAPSHOT_DIR)
+	var copy: FileAccess = FileAccess.open(DevActions.snapshot_path("trailer_" + fixture), FileAccess.WRITE)
+	copy.store_string(text)
+	copy.close()
+	var data: Dictionary = SaveSystem.read(DevActions.snapshot_path("trailer_" + fixture))
+	if data.is_empty() or not Session.from_dict(data):
+		_fail("the fixture %s did not load (rebuild it: bash trailer/rebuild_fixtures.sh)" % fixture)
+		return false
+	Session.save_enabled = false
+	_say("trailer: fixture %s loaded (level %d)" % [fixture, Session.profile.level if Session.profile != null else 0])
+	# `resume`: where the fixture was saved; any other scene travels there itself
+	if str(shot.get("scene", "")) == "resume":
+		var meta: Dictionary = data.get("meta", {}) as Dictionary
+		Session.pending_resume_scene = str(meta.get("scene", "town"))
+		Session.resume_loaded_game()
+		await _await_scene(120.0)
+	return true
+
+
+## Nothing a player would not see: the Dev Menu, a debug label, a tooltip left open by the set-up.
+func _hide_debug() -> void:
+	if SceneManager.dev_menu != null:
+		SceneManager.dev_menu.visible = false
+	for node: Node in get_tree().root.find_children("*", "Label", true, false):
+		var label: Label = node as Label
+		if label.name.to_lower().contains("fps") or label.name.to_lower().contains("debug"):
+			label.visible = false
+	if not mouse.smooth:
+		# a hidden pointer rests outside the picture, so nothing shows a hover it was never given
+		mouse.mouse = Vector2(-200, -200)
+
+
+func _build_cursor() -> void:
+	if not mouse.smooth:
+		return
+	_cursor_layer = CanvasLayer.new()
+	_cursor_layer.layer = CURSOR_LAYER
+	_cursor_layer.name = "TrailerCursor"
+	get_tree().root.add_child(_cursor_layer)
+	_cursor = TextureRect.new()
+	_cursor.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cursor.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_cursor.stretch_mode = TextureRect.STRETCH_SCALE
+	_cursor_layer.add_child(_cursor)
+	_set_cursor_art()
+	_cursor.position = mouse.mouse
+
+
+## The game's own pointer picture (`UiSkin` sets the same one as the system cursor, which a film of the window does not show).
+func _set_cursor_art() -> void:
+	var texture: Texture2D = UiArt.texture("UI-CURSOR-TARGET" if _cursor_target else "UI-CURSOR")
+	if texture == null or _cursor == null:
+		return
+	_cursor.texture = texture
+	var height: float = UiSkin.CURSOR_HEIGHT
+	_cursor.size = Vector2(round(float(texture.get_width()) * height / float(texture.get_height())), height)
+
+
+# ---- Script helpers -------------------------------------------------------------------------------------------------------------------
+
+
+func _await(done: Callable, seconds: float, what: String) -> void:
+	var left: int = int(seconds * float(FPS))
+	while left > 0 and not bool(done.call()):
+		await get_tree().process_frame
+		left -= 1
+	if left <= 0:
+		_warn("%s: still waiting after %.0f s" % [what, seconds])
+
+
+func _await_scene(seconds: float) -> void:
+	await driver.frames(3)
+	await _await(func() -> bool: return not SceneManager.busy, seconds, "await_scene")
+	await driver.frames(20)
+
+
+## Clicks away everything that waits for the player (arrival talk, pop-ups, reward boxes) until the screen has stayed clear for
+## `quiet` seconds: a shot starts on a clean picture.
+func _clear(quiet: float) -> void:
+	var rounds: int = 0
+	while rounds < 12:
+		rounds += 1
+		await _skip_dialogue(12)
+		await driver.seconds(quiet)
+		if not _something_waits():
+			break
+	if _something_waits():
+		_warn("clear: something still waits for a click")
+
+
+func _something_waits() -> bool:
+	for node: Node in get_tree().root.find_children("*", "", true, false):
+		if not (node is CanvasItem) or not (node as CanvasItem).is_visible_in_tree():
+			continue
+		var script_name: String = str((node.get_script() as Script).get_global_name()) if node.get_script() != null else ""
+		if script_name in ["StoryStillScreen", "PopupFrame", "RewardPopup", "CutsceneScreen", "EndingScreen", "AnnouncementScreen"]:
+			return true
+		if node is DialogueBox and (node as DialogueBox).active:
+			return true
+	return false
+
+
+func _walk(x: float, z: float, radius: float, limit: float) -> void:
+	var scene: Node = get_tree().current_scene
+	if scene == null or not ("player" in scene):
+		_warn("walk: no hero in this scene")
+		return
+	var player: Node3D = scene.get("player") as Node3D
+	var left: int = int(limit * float(FPS))
+	while left > 0 and is_instance_valid(player) and not _stop:
+		var offset: Vector3 = Vector3(x, 0.0, z) - player.position
+		offset.y = 0.0
+		if offset.length() < radius:
+			break
+		await _hold_key(KEY_W, offset.z < -0.35)
+		await _hold_key(KEY_S, offset.z > 0.35)
+		await _hold_key(KEY_A, offset.x < -0.35)
+		await _hold_key(KEY_D, offset.x > 0.35)
+		await get_tree().process_frame
+		left -= 1
+	for key: Key in [KEY_W, KEY_A, KEY_S, KEY_D]:
+		await _hold_key(key, false)
+	if left <= 0:
+		_warn("walk: did not reach (%.0f, %.0f) in %.0f s" % [x, z, limit])
+
+
+func _hold_key(key: Key, down: bool) -> void:
+	if bool(_held.get(key, false)) != down:
+		_held[key] = down
+		await driver.key(key, down)
+
+
+func _control_named(node_name: String) -> Control:
+	for candidate: Node in get_tree().root.find_children(node_name, "Control", true, false):
+		if (candidate as Control).is_visible_in_tree():
+			return candidate as Control
+	return null
+
+
+## A card of the running battle by id, name or uid: the hand first, then either field.
+func _card_uid(key: String) -> int:
+	var battle: BattleScreen = _find_battle()
+	if battle == null or key.is_empty():
+		return 0
+	for seat: int in range(2):
+		for candidate: CardInstance in battle.game.players[seat].hand + battle.game.players[seat].field:
+			if candidate.data.id == key or candidate.data.display_name == key or str(candidate.uid) == key:
+				return candidate.uid
+	return 0
+
+
+## Where to point at a card: the middle of a card on the board; for a hand card the part its right-hand neighbour leaves uncovered.
+func _card_center(uid: int) -> Vector2:
+	var battle: BattleScreen = _find_battle()
+	var view: Control = battle.board.view_for(uid) if battle != null else null
+	if view == null:
+		return battle.board.center_of(uid) if battle != null else Vector2(960, 540)
+	var rect: Rect2 = view.get_global_rect()
+	var hand: Array[CardInstance] = battle.game.players[0].hand
+	for index: int in range(hand.size() - 1):
+		if hand[index].uid == uid:
+			var next: Control = battle.board.view_for(hand[index + 1].uid)
+			if next != null and next.get_global_rect().position.x < rect.end.x - 4.0:
+				var free: float = maxf(12.0, next.get_global_rect().position.x - rect.position.x)
+				return Vector2(rect.position.x + free * 0.5, rect.position.y + rect.size.y * 0.38)
+	return rect.get_center()
+
+
+func _put(seat: int, card_id: String) -> void:
+	var battle: BattleScreen = _find_battle()
+	var data: CardData = Session.content.card(card_id) if Session.content != null else null
+	if data == null:
+		data = TokenRegistry.data(card_id)
+	if battle == null or data == null:
+		_warn("put: no battle, or no card %s" % card_id)
+		return
+	var unit: CardInstance = battle.game.create_instance(data, seat)
+	battle.game.players[seat].field.append(unit)
+	unit.just_arrived = false
+	unit.exhausted = false
+	battle.board.register_all()
+	battle.board.sync_state(false)
+	battle.board.layout(false)
+	battle.dev_refresh()
+
+
+func _give(card_id: String) -> void:
+	var battle: BattleScreen = _find_battle()
+	var data: CardData = Session.content.card(card_id) if Session.content != null else null
+	if battle == null or data == null:
+		_warn("give: no battle, or no card %s" % card_id)
+		return
+	battle.game.players[0].hand.append(battle.game.create_instance(data, 0))
+	battle.board.register_all()
+	battle.board.sync_state(false)
+	battle.board.layout(false)
+	battle.dev_refresh()
+
+
+## One of the game's own full-screen storybook pictures, shown by the game's own screen (`StoryStillScreen`), captions and all.
+func _still(still_id: String) -> void:
+	var screen: StoryStillScreen = StoryStillScreen.play(get_tree().root, still_id)
+	if screen == null:
+		_warn("still %s: no such story picture" % still_id)
+		return
+	await driver.frames(4)
+
+
+## One of the game's own cutscenes (a story picture with its dialogue), as the dungeon map opens it.
+func _cutscene(scene_id: String) -> void:
+	var layer: CanvasLayer = CanvasLayer.new()
+	layer.layer = 80
+	layer.name = "TrailerCutsceneLayer"
+	layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().root.add_child(layer)
+	var screen: CutsceneScreen = CutsceneScreen.make(scene_id)
+	layer.add_child(screen)
+	screen.tree_exited.connect(layer.queue_free)
+	await driver.frames(4)
+
+
+## One of the game's story scenes (several speakers) in the dialogue box of the scene the hero stands in.
+func _story_scene(scene_id: String) -> void:
+	var scene: Node = get_tree().current_scene
+	var box: DialogueBox = scene.get("dialogue") as DialogueBox if scene != null and "dialogue" in scene else null
+	if box == null:
+		_warn("storyscene %s: this scene has no dialogue box" % scene_id)
+		return
+	StoryScenePlayer.play(box, scene_id)
+	await driver.frames(4)
+
+
+# ---- Log, marks, end ------------------------------------------------------------------------------------------------------------------
+
+
+func _warn(text: String) -> void:
+	_warnings.append(text)
+	_say("trailer: WARNING " + text)
+
+
+func _fail(text: String) -> void:
+	_say("trailer: FAILED " + text)
+	_write_marks(false, text)
+	_finish()
+
+
+func _write_marks(ok: bool, error: String) -> void:
+	var data: Dictionary = {
+		"id": str(shot.get("id", "")), "ok": ok, "error": error, "fps": FPS,
+		"rec_start_frame": _rec_start, "rec_end_frame": _rec_end, "frames": maxi(0, _rec_end - _rec_start),
+		"marks": _marks, "warnings": Array(_warnings), "script_finished": _script_done,
+	}
+	var file: FileAccess = FileAccess.open("%s/%s.marks.json" % [_out, str(shot.get("id", "shot"))], FileAccess.WRITE)
+	if file != null:
+		file.store_string(JSON.stringify(data, "\t"))
+		file.close()
+
+
+func _finish() -> void:
+	_say("trailer: done")
+	if _log_file != null:
+		_log_file.close()
+	# the plain quit: the movie writer closes its file on the way out
+	get_tree().quit(0)

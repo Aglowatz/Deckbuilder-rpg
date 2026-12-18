@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "defaults": { "warmup": 2.0, "speed": 0, "cursor": "hidden", "seed": 1701, "align": 600 },
+  "shots": [
+    {
+      "id": "walk_crosspath",
+      "description": "Tessar walks across Crosspath's square",
+      "fixture": "beefcake_four_zones",
+      "scene": "town",
+      "setup": ["skip_dialogue 10", "scene", "spots"],
+      "script": ["hold W 2.5", "hold D 2"],
+      "duration": 6,
+      "tags": ["world", "town"]
+    },
+    {
+      "id": "battle_test",
+      "description": "a first battle test",
+      "fixture": "beefcake_four_zones",
+      "scene": "encounter:zone:beefcake",
+      "setup": ["await_battle", "button Keep Hand", "await_turn"],
+      "script": ["pilot 14"],
+      "duration": 15,
+      "cursor": "smooth",
+      "tags": ["battle"]
+    }
+  ]
+}

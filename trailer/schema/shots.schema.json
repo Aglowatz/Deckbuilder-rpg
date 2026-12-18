@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Trailer shot list",
+  "type": "object",
+  "required": ["version", "shots"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "integer", "minimum": 1, "maximum": 1 },
+    "notes": { "type": "string" },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "warmup": { "type": "number", "minimum": 0, "maximum": 60 },
+        "duration": { "type": "number", "minimum": 0.5, "maximum": 120 },
+        "speed": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "cursor": { "type": "string", "enum": ["hidden", "smooth"] },
+        "seed": { "type": "integer", "minimum": 0 },
+        "align": { "type": "integer", "minimum": 0, "maximum": 3600 }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "description", "scene", "duration"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_]+$", "description": "an id is lower-case letters, digits and _ only" },
+          "description": { "type": "string", "minLength": 1 },
+          "fixture": { "type": "string", "pattern": "^[a-z0-9_]*$", "description": "a fixture is the name of a file in trailer/fixtures, without .json" },
+          "scene": { "type": "string", "pattern": "^(none|title|resume|town|forest|capital|arena|zone:[a-z_]+(@[a-z0-9_]+)?|dungeon:[A-Za-z0-9-]+(@-?[0-9]+)?|encounter:.+|puzzle:[1-5])$", "description": "a scene is one of: none, title, resume, town, forest, capital, arena, zone:<id>[@anchor], dungeon:<ID>[@node], encounter:<spec id>, puzzle:<1-5>" },
+          "seed": { "type": "integer", "minimum": 0 },
+          "setup": { "type": "array", "items": { "type": "string" } },
+          "script": { "type": "array", "items": { "type": "string" } },
+          "camera": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "angle": { "type": "integer", "minimum": 0, "maximum": 3 },
+              "tilt": { "type": "integer", "minimum": 0, "maximum": 4 }
+            }
+          },
+          "duration": { "type": "number", "minimum": 0.5, "maximum": 120 },
+          "warmup": { "type": "number", "minimum": 0, "maximum": 60 },
+          "speed": { "type": "integer", "minimum": 0, "maximum": 3 },
+          "cursor": { "type": "string", "enum": ["hidden", "smooth"] },
+          "align": { "type": "integer", "minimum": 0, "maximum": 3600 },
+          "focus": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0, "maximum": 1 } },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "line": { "type": "string" },
+          "staged": { "type": "string" }
+        }
+      }
+    }
+  }
+}
