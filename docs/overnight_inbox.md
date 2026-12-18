@@ -4,6 +4,13 @@ Leave instructions here for the overnight run (one per line). The run reads this
 
 Older open questions (Oct 17 overnight, the rebalance, the v0.4.0 playtest build) are in `docs/overnight/inbox_archive.md`.
 
+## Trailer (Dec 17 night) - questions logged during the run (the safest choice was taken)
+
+Brief: `docs/prompts/fable_dec17_trailer.md` (tag `pre-trailer`). Report: top of `docs/overnight_report.md` ("Trailer"). Review file: `docs/trailer/shotlist_review.md`.
+
+1. **Uncommitted at the start:** the two briefs (`fable_dec17_art.md`, `fable_dec17_trailer.md`), untracked. Untouched and not committed (every commit adds files by name).
+2. **No film was shot: the drive has 12 GB free and the brief asks for 25 GB before any capture.** C: has 11.4 to 12 GB free; G: has 11 GB. The only way to 25 GB is to empty folders that are yours to keep or drop: `_screenshots` (11 GB of tool pictures, 5.8 GB of it old `play` runs from November), `builds/_export` (0.9 GB) and `builds/_testpack` (1.8 GB). I deleted nothing. Safest choice taken: every shot was written and checked in **preview mode** (the game plays the shot at a fixed 60 frames a second and saves small pictures, no film), the whole edit and render pipeline was built and test-rendered with its title and end cards, and the trailer itself waits for the space. Once there is room, one command films and renders everything: `trailer\make_trailer.ps1 -Edit trailer\edits\v1_story_75s.json -Formats steam,square,vertical`.
+
 ## Dec 17 day - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec17_art.md` (tag `pre-dec17-day`). Report: top of `docs/overnight_report.md` ("Dec 17 day"). Shots: `docs/overnight_shots/dec17d/`.

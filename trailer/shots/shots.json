@@ -1,7 +1,7 @@
 {
   "version": 1,
   "notes": "Every shot is the running game with the HUD on. `staged` says what a dev command prepared before filming (cards in hand, units on the board); the play itself is the game's own rules and animations. See trailer/README.md.",
-  "defaults": { "warmup": 2.0, "speed": 0, "cursor": "hidden", "seed": 1701, "align": 600 },
+  "defaults": {"warmup": 2.0, "speed": 0, "cursor": "hidden", "seed": 1701, "align": 600},
   "shots": [
     {
       "id": "hook_big_turn",
@@ -43,8 +43,8 @@
       "fixture": "beefcake_four_zones",
       "scene": "encounter:D-HOG:11",
       "setup": ["await_battle", "button Keep Hand", "await_turn", "dev energy", "give B-37", "put 0 B-28", "put 0 B-29", "put 1 B-09", "put 1 B-11", "wait 1"],
-      "script": ["overcard B-37 0.7", "clickcard B-37", "await_idle", "wait 0.8", "button To Combat", "wait 0.6", "button Select All Attackers", "wait 0.5", "button Attack with", "await_idle", "wait 3"],
-      "duration": 13,
+      "script": ["overcard B-37 0.7", "clickcard B-37", "wait 0.9", "button Yes", "await_idle", "wait 0.8", "button To Combat", "wait 0.6", "button Select All Attackers", "wait 0.5", "button Attack with", "await_idle", "wait 3"],
+      "duration": 15,
       "cursor": "smooth",
       "tags": ["battle", "beefcake"],
       "staged": "energy laid; Baron Quadzilla in hand; two Beefcake units on your side, two on the foe's"
@@ -87,7 +87,7 @@
       "fixture": "refusemancer_four_zones",
       "scene": "encounter:D-ROT:8",
       "setup": ["await_battle", "button Keep Hand", "await_turn", "dev energy", "give R-29", "put 0 R-27", "put 0 R-30", "res garbage 5", "put 1 R-10", "put 1 R-12", "wait 1"],
-      "script": ["overcard R-29 0.7", "clickcard R-29", "wait 1.5", "dump", "wait 1", "await_idle", "wait 3"],
+      "script": ["overcard R-29 0.7", "clickcard R-29", "wait 1.5", "button Confirm", "wait 1", "await_idle", "wait 3"],
       "duration": 11,
       "cursor": "smooth",
       "tags": ["battle", "refusemancer"],
@@ -98,7 +98,7 @@
       "description": "Walking into the D.N.A.",
       "fixture": "necrocrat_first_zone",
       "scene": "zone:necrocrat",
-      "setup": ["clear", "calm", "spots", "scene"],
+      "setup": ["clear", "hold W 1.2", "wait 0.8", "clear", "hold S 1.2", "calm", "spots", "scene"],
       "script": ["hold W 3", "hold W+D 2", "hold W 2"],
       "duration": 7,
       "tags": ["world", "necrocrat"]
@@ -119,20 +119,20 @@
       "id": "boss_clench",
       "description": "A zone boss arrives: Chancellor Clench, with his fight's rules shown",
       "fixture": "beefcake_first_zone",
-      "scene": "none",
+      "scene": "zone:beefcake",
       "setup": [],
-      "script": ["dev encounter D-HOG:13", "wait 14", "dump"],
-      "duration": 18,
+      "script": ["wait 0.8", "dev encounter D-HOG:13", "mark intro", "await_battle 30", "wait 1.2", "button Keep Hand", "await_turn", "mark turn", "wait 4"],
+      "duration": 22,
       "tags": ["battle", "boss", "beefcake"]
     },
     {
       "id": "boss_rotheart",
       "description": "A zone boss arrives: Compostella, the Rotheart",
       "fixture": "refusemancer_first_zone",
-      "scene": "none",
+      "scene": "zone:refusemancer",
       "setup": [],
-      "script": ["dev encounter D-ROT:13", "wait 14"],
-      "duration": 18,
+      "script": ["wait 0.8", "dev encounter D-ROT:13", "mark intro", "await_battle 30", "wait 1.2", "button Keep Hand", "await_turn", "mark turn", "wait 4"],
+      "duration": 22,
       "tags": ["battle", "boss", "refusemancer"]
     },
     {
@@ -165,16 +165,6 @@
       "script": ["memory 1", "wait 9"],
       "duration": 9,
       "tags": ["story", "still"]
-    },
-    {
-      "id": "still_model_room",
-      "description": "Storybook picture: Primm and his model of the kingdom",
-      "fixture": "",
-      "scene": "none",
-      "setup": [],
-      "script": ["still STORY-MODEL-ROOM", "wait 7"],
-      "duration": 7,
-      "tags": ["story", "still", "primm"]
     },
     {
       "id": "cutscene_flex",

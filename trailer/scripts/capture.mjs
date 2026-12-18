@@ -84,7 +84,9 @@ export async function captureShots(options) {
     const args = ['--path', '.', '--fixed-fps', String(FPS), '--resolution', '1920x1080', '--position', '0,0'];
     if (!preview) args.push('--write-movie', avi);
     args.push('--', '--no-save', `--trailer-shot=${id}`, `--trailer-list=${listPath}`, `--trailer-out=${outDir}`);
-    if (preview) args.push(`--trailer-preview=${preview}`, '--trailer-align=0');
+    if (preview) args.push(`--trailer-preview=${preview}`);
+    // a quick look needs no clock alignment; a frame comparison does (clock-driven shimmer starts from the same frame)
+    if (preview && !options.frames) args.push('--trailer-align=0');
     if (options.frames) args.push(`--trailer-frames=${options.frames}`);
     const limit = 240 + Number(shot.duration) * 6 + Number(shot.warmup || 0) * 3;
     const exit = await runGodot(args, path.join(outDir, `${id}.stdout.log`), limit);
