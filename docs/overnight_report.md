@@ -57,8 +57,8 @@ Hook (the bomb, the attack, the wordmark with "A DECKBUILDER RPG") to 6.4 s; the
 
 ### Checks
 
-- **Tests:** `tests/test_trailer_boot.gd` (9: the director cannot start in an export, needs both flags, refuses outside a capture folder, the mouse never teleports) and `tests/test_trailer_files.gd` (11: the shot list and both edits are valid, wrong files are explained in plain words, no cut uses an ending picture, the saves are as they were). All 20 pass. Full run: GUT_LINE
-- **Card audit:** AUDIT_LINE
+- **Tests:** `tests/test_trailer_boot.gd` (9: the director cannot start in an export, needs both flags, refuses outside a capture folder, the mouse never teleports) and `tests/test_trailer_files.gd` (11: the shot list and both edits are valid, wrong files are explained in plain words, no cut uses an ending picture, the saves are as they were). All 20 pass. Full run (59 shards, 63 minutes): 4750 of 4752 passed, 0 failing, 2 pending as before.
+- **Card audit:** 371 cards and tokens, 0 failing; 94 gear pieces and stacks, 181 encounter rules, 76 interactions, 19 items: 0 failing.
 - **Saves:** your save folder's hash was the same before and after every one of the 60-odd game runs tonight, and each capture run compares it itself and stops loudly on a change.
 - **Not run:** an exported build was not made to prove the director is absent from it (an export peaks at 1.7 GB of memory and this pass changed no game code beyond one start-up hook); the presets and the hook are tested instead.
 
@@ -72,7 +72,7 @@ Hook (the bomb, the attack, the wordmark with "A DECKBUILDER RPG") to 6.4 s; the
 
 - **Film and render the real trailers** (the one command above) once 25 GB is free. This is also the first run of the filming step itself: Godot's movie writer, the cut of the raw file at the shot's marks, the game's sound in the film, and whether the window can be minimised while filming. I expect small fixes there (for example a frame or two of offset at a shot's start), and I could not find them without filming.
 - Then look at every filmed shot once (the previews are two pictures a second; film shows the motion between), retime where needed, and render all three formats of the long cut and the teaser.
-- `beef_play` was re-ordered after its last preview (a choice pop-up now gets its click after "To Combat"); its attack half is unchecked. The cut uses only its first four seconds, which are checked.
+- `beef_play` shows only Baron Quadzilla landing: his attack opens a "Your choice" box the script did not get past, so the shot was cut back to the part that is checked.
 - A solved puzzle and a real brew at Auntie Alembic's would make better mode shots than the ones in the list.
 
 ### Decisions for you (the recommendation first)

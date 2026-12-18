@@ -40,15 +40,16 @@
     },
     {
       "id": "beef_play",
-      "description": "Beefcake: Baron Quadzilla lands, the row attacks with Bulldoze",
+      "description": "Beefcake: Baron Quadzilla, Lord of Leg Day, lands",
       "fixture": "beefcake_four_zones",
       "scene": "encounter:D-HOG:11",
       "setup": ["await_battle", "button Keep Hand", "await_turn", "dev energy", "give B-37", "put 0 B-28", "put 0 B-29", "put 1 B-09", "put 1 B-11", "wait 1"],
-      "script": ["overcard B-37 0.7", "clickcard B-37", "await_idle", "wait 0.8", "button To Combat", "wait 1.6", "click 820 580", "wait 0.8", "button Select All Attackers", "wait 0.5", "button Attack with", "await_idle", "wait 3"],
-      "duration": 14,
+      "script": ["overcard B-37 0.7", "clickcard B-37", "await_idle", "wait 3"],
+      "duration": 6,
       "cursor": "smooth",
       "tags": ["battle", "beefcake"],
-      "staged": "energy laid; Baron Quadzilla in hand; two Beefcake units on your side, two on the foe's"
+      "staged": "energy laid; Baron Quadzilla in hand; two Beefcake units on your side, two on the foe's",
+      "note": "Only the landing: his attack opens a \"Your choice\" box that the script did not get past, so the attack is left out."
     },
     {
       "id": "gour_zone_walk",
