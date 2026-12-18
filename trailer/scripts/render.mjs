@@ -16,7 +16,7 @@ const PUBLIC = path.join(REMOTION, 'public');
 const OUT = path.join(ROOT, 'builds', 'trailers');
 const SUFFIX = { steam: '', square: '_square', vertical: '_vertical' };
 /** The loudness of the finished file: online video level, with room under full scale so nothing clips. */
-const LOUDNESS = 'loudnorm=I=-15:TP=-1.5:LRA=11';
+const loudnessFilter = (edit) => `loudnorm=I=${edit.loudness ?? -15}:TP=-1.5:LRA=11`;
 
 function link(from, to) {
   fs.rmSync(to, { force: true });
@@ -29,9 +29,11 @@ function link(from, to) {
 
 /** Remotion's public folder: only what this edit uses. Hard links where the drive allows, so the shots are not stored twice. */
 function layOutPublic(edit, ids, films = {}) {
-  for (const sub of ['shots', 'music', 'fonts', 'art']) fs.mkdirSync(path.join(PUBLIC, sub), { recursive: true });
+  for (const sub of ['shots', 'music', 'fonts', 'art', 'sfx']) fs.mkdirSync(path.join(PUBLIC, sub), { recursive: true });
   for (const id of ids) link(films[id] || shotFiles(id).video, path.join(PUBLIC, 'shots', `${id}.mp4`));
-  link(abs(`assets/audio/music/${edit.music.track}.ogg`), path.join(PUBLIC, 'music', `${edit.music.track}.ogg`));
+  const musicFile = edit.music.file ? abs(edit.music.file) : abs(`assets/audio/music/${edit.music.track}.ogg`);
+  link(musicFile, path.join(PUBLIC, 'music', path.basename(musicFile)));
+  for (const sound of edit.sounds || []) link(abs(sound.file), path.join(PUBLIC, 'sfx', path.basename(sound.file)));
   for (const font of ['Cinzel/Cinzel-Variable.ttf', 'AlegreyaSans/AlegreyaSans-Regular.ttf', 'AlegreyaSans/AlegreyaSans-Bold.ttf', 'AlegreyaSans/AlegreyaSans-Italic.ttf']) {
     link(abs(`assets/fonts/${font}`), path.join(PUBLIC, 'fonts', path.basename(font)));
   }
@@ -156,21 +158,23 @@ export async function renderEdit(options) {
     const props = path.join(TRAILER, '_capture', `props_${edit.name}_${format}.json`);
     fs.writeFileSync(props, JSON.stringify({ edit, durations, format, watermark }));
     const raw = path.join(TRAILER, '_capture', `${edit.name}_${format}_raw.mp4`);
-    const final = path.join(OUT, `${edit.name}_${date}${stand ? '_ANIMATIC' : ''}${SUFFIX[format]}.mp4`);
+    // v2: an edit that names its own place (`out`) is written there under that name, with no date in it
+    const final = edit.out ? abs(`${edit.out}${stand ? '_ANIMATIC' : ''}${SUFFIX[format]}.mp4`) : path.join(OUT, `${edit.name}_${date}${stand ? '_ANIMATIC' : ''}${SUFFIX[format]}.mp4`);
+    fs.mkdirSync(path.dirname(final), { recursive: true });
     log(`render: ${edit.name} ${format} (${FORMATS[format].width}x${FORMATS[format].height}, ${timeline.seconds.toFixed(1)} s at ${edit.fps} fps) ...`);
     const cli = path.join(REMOTION, 'node_modules', '@remotion', 'cli', 'remotion-cli.js');
     const rendered = spawnSync(process.execPath, [cli, 'render', 'src/index.ts', 'Trailer', raw, `--props=${props}`, '--public-dir=public', '--log=error',
       ...(options.concurrency ? [`--concurrency=${options.concurrency}`] : [])], { cwd: REMOTION, stdio: ['ignore', 'inherit', 'inherit'] });
     if (rendered.status !== 0) throw new Error(`Remotion failed on ${format} (exit ${rendered.status})`);
     // the loudness pass: the picture is copied as it is, the sound is levelled and limited, AAC
-    run('ffmpeg', ['-y', '-loglevel', 'error', '-i', raw, '-c:v', 'copy', '-af', LOUDNESS, '-ar', '48000', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', final]);
+    run('ffmpeg', ['-y', '-loglevel', 'error', '-i', raw, '-c:v', 'copy', '-af', loudnessFilter(edit), '-ar', '48000', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', final]);
     fs.rmSync(raw, { force: true });
     const check = verify(final, { ...FORMATS[format], fps: edit.fps, seconds: timeline.seconds });
     check.render_seconds = (Date.now() - formatStart) / 1000;
     results.push(check);
     lines.push(`${check.file}: ${check.width}x${check.height} ${check.fps} fps ${check.video}/${check.audio}, ${check.duration.toFixed(2)} s, ${check.mb.toFixed(1)} MB, ${check.loudness_lufs} LUFS, peak ${check.true_peak_dbfs} dBFS, rendered in ${check.render_seconds.toFixed(0)} s${check.frozen.length ? `; still picture from ${check.frozen.join(', ')} (look: a card or a storybook picture is fine)` : ''}${check.problems.length ? `; PROBLEMS: ${check.problems.join('; ')}` : ''}`);
     if (format === formats[0]) {
-      const sheet = path.join(OUT, `${edit.name}_${date}${stand ? '_ANIMATIC' : ''}_contact.jpg`);
+      const sheet = edit.out ? abs(`${edit.out}${stand ? '_ANIMATIC' : ''}_contact.jpg`) : path.join(OUT, `${edit.name}_${date}${stand ? '_ANIMATIC' : ''}_contact.jpg`);
       contactSheet(final, timeline, edit.fps, sheet);
       lines.push(`contact sheet: ${rel(sheet)}`);
     }
@@ -180,7 +184,7 @@ export async function renderEdit(options) {
     lines.push(`  ${(placed.start / edit.fps).toFixed(2).padStart(6)} s  ${(placed.frames / edit.fps).toFixed(2)} s  ${placed.clip.shot ?? `[${placed.clip.card} card]`}${placed.clip.shot ? ` (${placed.sourceIn.toFixed(2)}-${placed.sourceOut.toFixed(2)})` : ''}${Math.abs(placed.snappedBy) > 0.005 ? ` snapped ${placed.snappedBy > 0 ? '+' : ''}${placed.snappedBy.toFixed(2)}` : ''}${(placed.clip.captions || []).map((caption) => `  "${caption.text.replaceAll('\n', ' / ')}"`).join('')}`);
   }
   lines.push(`total ${((Date.now() - started) / 1000).toFixed(0)} s; ${freeGb().toFixed(1)} GB free after`);
-  const logFile = path.join(OUT, `${edit.name}_${date}${stand ? '_ANIMATIC' : ''}.log`);
+  const logFile = edit.out ? abs(`${edit.out}${stand ? '_ANIMATIC' : ''}.log`) : path.join(OUT, `${edit.name}_${date}${stand ? '_ANIMATIC' : ''}.log`);
   fs.writeFileSync(logFile, `${lines.join('\n')}\n`);
   for (const line of lines) log(line);
   return { results, timeline, log: logFile };

@@ -36,7 +36,7 @@ const ShotClip: React.FC<{ placed: Placed; format: FormatName; sfx: number }> = 
   const box = framing(format, focus);
   const total = placed.frames + placed.tail;
   const opacity = placed.fadeIn ? interpolate(frame, [0, placed.fadeIn], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 1;
-  const scale = 1 + (clip.push ?? 0) * Math.min(1, frame / Math.max(1, placed.frames));
+  const scale = (clip.zoom ?? 1) * (1 + (clip.push ?? 0) * Math.min(1, frame / Math.max(1, placed.frames)));
   const level = (clip.volume ?? 1) * sfx;
   const edge = Math.round(0.08 * fps);
   return (
@@ -96,7 +96,7 @@ export const Trailer: React.FC<TrailerProps> = ({ edit, durations, format, water
   const timeline = buildTimeline(edit, durations);
   const music = edit.music;
   const fadeIn = Math.round((music.fade_in ?? 0.15) * fps);
-  const fadeOut = Math.round((music.fade_out ?? 2.5) * fps);
+  const fadeOut = Math.max(0, Math.round((music.fade_out ?? 2.5) * fps));
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.ink }}>
       {format === 'vertical' ? <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 50%, ${COLORS.plum} 0%, ${COLORS.ink} 70%)` }} /> : null}
@@ -108,10 +108,24 @@ export const Trailer: React.FC<TrailerProps> = ({ edit, durations, format, water
       {watermark ? (
         <div style={{ position: 'absolute', left: 0, right: 0, top: format === 'vertical' ? 60 : 0, padding: '6px 14px', background: 'rgba(12,8,18,0.82)', color: COLORS.parchment, fontFamily: BODY_FONT, fontSize: 24, textAlign: 'center' }}>{watermark}</div>
       ) : null}
+      {(edit.captions ?? []).map((caption, index) => {
+        const from = Math.round((caption.at ?? 0) * fps);
+        const frames = Math.max(1, Math.round((caption.for ?? 2) * fps));
+        return (
+          <Sequence key={`caption${index}`} from={from} durationInFrames={frames} name={`caption ${caption.text}`}>
+            <CaptionView caption={{ ...caption, at: 0, for: undefined }} clipFrames={frames} format={format} safeTop={format === 'vertical' ? 150 : 0} safeBottom={format === 'vertical' ? 190 : 0} fadeOut />
+          </Sequence>
+        );
+      })}
+      {(edit.sounds ?? []).map((sound, index) => (
+        <Sequence key={`sound${index}`} from={Math.round(sound.at * fps)} name={`sound ${sound.file}`}>
+          <Audio src={staticFile(`sfx/${sound.file.split('/').pop()}`)} volume={sound.volume ?? 1} />
+        </Sequence>
+      ))}
       <Audio
-        src={staticFile(`music/${music.track}.ogg`)}
+        src={staticFile(`music/${(music.file ?? `${music.track}.ogg`).split('/').pop()}`)}
         trimBefore={Math.round(music.start * fps)}
-        volume={(f) => (music.volume ?? 1) * interpolate(f, [0, fadeIn, durationInFrames - fadeOut, durationInFrames], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })}
+        volume={(f) => ((edit.mute_music ?? []).some(([from, to]) => f >= from * fps && f < to * fps) ? 0 : 1) * (music.volume ?? 1) * interpolate(f, [0, Math.max(1, fadeIn), durationInFrames - fadeOut, durationInFrames], [fadeIn ? 0 : 1, 1, 1, fadeOut ? 0 : 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })}
       />
     </AbsoluteFill>
   );

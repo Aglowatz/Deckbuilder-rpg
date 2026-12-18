@@ -63,7 +63,12 @@ export function checkEdit(editPath, listPath) {
   if (errors.length) return errors;
   const list = readJson(listPath);
   if (edit.name !== path.basename(editPath, '.json')) errors.push(`name: "${edit.name}" should be the file's name, "${path.basename(editPath, '.json')}"`);
-  if (!fs.existsSync(abs(`assets/audio/music/${edit.music.track}.ogg`))) errors.push(`music.track: no assets/audio/music/${edit.music.track}.ogg`);
+  if (!edit.music.track === !edit.music.file) errors.push('music: needs either "track" (the game\'s soundtrack) or "file" (a cue under trailer/music), not both, not neither');
+  if (edit.music.track && !fs.existsSync(abs(`assets/audio/music/${edit.music.track}.ogg`))) errors.push(`music.track: no assets/audio/music/${edit.music.track}.ogg`);
+  if (edit.music.file && !fs.existsSync(abs(edit.music.file))) errors.push(`music.file: no ${edit.music.file}`);
+  (edit.sounds || []).forEach((sound, index) => {
+    if (!fs.existsSync(abs(sound.file))) errors.push(`sounds[${index}].file: no ${sound.file}`);
+  });
   edit.timeline.forEach((clip, index) => {
     if (!clip.shot === !clip.card) errors.push(`timeline[${index}]: needs either "shot" or "card" (not both, not neither)`);
     if (clip.card && clip.duration === undefined) errors.push(`timeline[${index}]: a card needs a "duration"`);

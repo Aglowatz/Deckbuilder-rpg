@@ -54,7 +54,7 @@ export function writeReview(options = {}) {
     const timeline = buildTimeline(edit, durations);
     out.push(`## ${name} (${timeline.seconds.toFixed(1)} s)`, '');
     if (edit.notes) out.push(edit.notes, '');
-    out.push(`Music: \`${edit.music.track}\` from ${edit.music.start} s, ${edit.music.bpm} BPM${edit.snap ? ', cuts snapped to the beat' : ''}.${edit.music.why ? ` ${edit.music.why}` : ''}`, '');
+    out.push(`Music: \`${edit.music.file ?? edit.music.track}\` from ${edit.music.start} s, ${edit.music.bpm} BPM${edit.snap ? ', cuts snapped to the beat' : ''}.${edit.music.why ? ` ${edit.music.why}` : ''}`, '');
     out.push('| # | In the cut | Picture | Shot | On screen | Why this shot | Staged |', '|---|---|---|---|---|---|---|');
     timeline.clips.forEach((placed, index) => {
       const clip = placed.clip;

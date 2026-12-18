@@ -2,48 +2,133 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Trailer edit",
   "type": "object",
-  "required": ["name", "fps", "music", "snap", "timeline"],
+  "required": [
+    "name",
+    "fps",
+    "music",
+    "snap",
+    "timeline"
+  ],
   "additionalProperties": false,
   "properties": {
-    "name": { "type": "string", "pattern": "^[a-z0-9_]+$", "description": "a name is lower-case letters, digits and _ only (it becomes the file name)" },
-    "notes": { "type": "string" },
-    "fps": { "type": "integer", "enum": [30, 60] },
-    "shots": { "type": "string" },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "a name is lower-case letters, digits and _ only (it becomes the file name)"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "fps": {
+      "type": "integer",
+      "enum": [
+        30,
+        60
+      ]
+    },
+    "shots": {
+      "type": "string"
+    },
     "music": {
       "type": "object",
-      "required": ["track", "start", "bpm", "beat_offset"],
+      "required": [
+        "start",
+        "bpm",
+        "beat_offset"
+      ],
       "additionalProperties": false,
       "properties": {
-        "track": { "type": "string", "pattern": "^MUS-[A-Z0-9-]+$", "description": "a track is the id of a file in assets/audio/music, like MUS-TOWN-BATTLE: the game's own soundtrack only" },
-        "start": { "type": "number", "minimum": 0 },
-        "bpm": { "type": "number", "minimum": 30, "maximum": 300 },
-        "beat_offset": { "type": "number", "minimum": 0 },
-        "volume": { "type": "number", "minimum": 0, "maximum": 2 },
-        "fade_in": { "type": "number", "minimum": 0, "maximum": 10 },
-        "fade_out": { "type": "number", "minimum": 0, "maximum": 20 },
-        "why": { "type": "string" }
+        "track": {
+          "type": "string",
+          "pattern": "^MUS-[A-Z0-9-]+$",
+          "description": "a track is the id of a file in assets/audio/music, like MUS-TOWN-BATTLE: the game's own soundtrack only"
+        },
+        "start": {
+          "type": "number",
+          "minimum": 0
+        },
+        "bpm": {
+          "type": "number",
+          "minimum": 30,
+          "maximum": 300
+        },
+        "beat_offset": {
+          "type": "number",
+          "minimum": 0
+        },
+        "volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "fade_in": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "fade_out": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "why": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^trailer/music/[A-Za-z0-9_./-]+\\.ogg$",
+          "description": "a music file made for the trailer, under trailer/music (v2); give this or a track"
+        }
       }
     },
-    "snap": { "type": "boolean" },
-    "snap_beats": { "type": "number", "enum": [0.5, 1, 2, 4] },
+    "snap": {
+      "type": "boolean"
+    },
+    "snap_beats": {
+      "type": "number",
+      "enum": [
+        0.5,
+        1,
+        2,
+        4
+      ]
+    },
     "sfx": {
       "type": "object",
       "additionalProperties": false,
-      "properties": { "volume": { "type": "number", "minimum": 0, "maximum": 1 } }
+      "properties": {
+        "volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
     },
     "title_card": {
       "type": "object",
       "additionalProperties": false,
-      "properties": { "tagline": { "type": "string" } }
+      "properties": {
+        "tagline": {
+          "type": "string"
+        }
+      }
     },
     "end_card": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "recap": { "type": "string" },
-        "call_to_action": { "type": "string" },
-        "alternate_call_to_action": { "type": "string" },
-        "note": { "type": "string" }
+        "recap": {
+          "type": "string"
+        },
+        "call_to_action": {
+          "type": "string"
+        },
+        "alternate_call_to_action": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
       }
     },
     "timeline": {
@@ -53,37 +138,239 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "shot": { "type": "string", "pattern": "^[a-z0-9_]+$", "description": "a shot is an id from the shot list" },
-          "card": { "type": "string", "enum": ["title", "end"] },
-          "in": { "type": "number", "minimum": 0 },
-          "out": { "type": "number", "minimum": 0 },
-          "duration": { "type": "number", "minimum": 0.5, "maximum": 30 },
-          "speed": { "type": "number", "minimum": 0.25, "maximum": 4 },
-          "transition": { "type": "string", "enum": ["cut", "crossfade"] },
-          "fade": { "type": "number", "minimum": 0.05, "maximum": 3 },
-          "volume": { "type": "number", "minimum": 0, "maximum": 1 },
-          "focus": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0, "maximum": 1 } },
-          "push": { "type": "number", "minimum": 0, "maximum": 0.3 },
-          "snap": { "type": "boolean" },
-          "note": { "type": "string" },
+          "shot": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$",
+            "description": "a shot is an id from the shot list"
+          },
+          "card": {
+            "type": "string",
+            "enum": [
+              "title",
+              "end"
+            ]
+          },
+          "in": {
+            "type": "number",
+            "minimum": 0
+          },
+          "out": {
+            "type": "number",
+            "minimum": 0
+          },
+          "duration": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 30
+          },
+          "speed": {
+            "type": "number",
+            "minimum": 0.25,
+            "maximum": 4
+          },
+          "transition": {
+            "type": "string",
+            "enum": [
+              "cut",
+              "crossfade"
+            ]
+          },
+          "fade": {
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 3
+          },
+          "volume": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "focus": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "push": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.3
+          },
+          "snap": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string"
+          },
           "captions": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["text"],
+              "required": [
+                "text"
+              ],
               "additionalProperties": false,
               "properties": {
-                "text": { "type": "string", "minLength": 1 },
-                "sub": { "type": "string" },
-                "at": { "type": "number", "minimum": 0 },
-                "for": { "type": "number", "minimum": 0.3 },
-                "style": { "type": "string", "enum": ["big", "path", "story", "small"] },
-                "position": { "type": "string", "enum": ["top", "bottom", "center"] },
-                "color": { "type": "string", "pattern": "^(gold|parchment|muted|beefcake|gourmand|refusemancer|necrocrat|#[0-9a-fA-F]{6})$", "description": "a colour is gold, parchment, muted, a Path's name, or #rrggbb" }
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sub": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "for": {
+                  "type": "number",
+                  "minimum": 0.3
+                },
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "big",
+                    "path",
+                    "story",
+                    "small",
+                    "stamp",
+                    "title"
+                  ]
+                },
+                "position": {
+                  "type": "string",
+                  "enum": [
+                    "top",
+                    "bottom",
+                    "center"
+                  ]
+                },
+                "color": {
+                  "type": "string",
+                  "pattern": "^(gold|parchment|muted|beefcake|gourmand|refusemancer|necrocrat|#[0-9a-fA-F]{6})$",
+                  "description": "a colour is gold, parchment, muted, a Path's name, or #rrggbb"
+                }
               }
             }
+          },
+          "zoom": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 3,
+            "description": "a fixed close-up round the focus point: 1.5 = one and a half times closer (v2)"
           }
         }
+      }
+    },
+    "captions": {
+      "type": "array",
+      "description": "captions placed on the trailer's own clock (seconds), so one can run across a cut (v2)",
+      "items": {
+        "type": "object",
+        "required": [
+          "text",
+          "at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sub": {
+            "type": "string"
+          },
+          "at": {
+            "type": "number",
+            "minimum": 0
+          },
+          "for": {
+            "type": "number",
+            "minimum": 0.3
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "big",
+              "path",
+              "story",
+              "small",
+              "stamp",
+              "title"
+            ]
+          },
+          "position": {
+            "type": "string",
+            "enum": [
+              "top",
+              "bottom",
+              "center"
+            ]
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^(gold|parchment|muted|beefcake|gourmand|refusemancer|necrocrat|#[0-9a-fA-F]{6})$",
+            "description": "a colour is gold, parchment, muted, a Path's name, or #rrggbb"
+          }
+        }
+      }
+    },
+    "sounds": {
+      "type": "array",
+      "description": "single sounds laid over the cut, at a trailer time in seconds (v2): the game's own effects",
+      "items": {
+        "type": "object",
+        "required": [
+          "file",
+          "at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "file": {
+            "type": "string",
+            "pattern": "^assets/audio/sfx/[A-Za-z0-9_./-]+\\.(wav|ogg)$",
+            "description": "a sound is a file under assets/audio/sfx: the game's own effects only"
+          },
+          "at": {
+            "type": "number",
+            "minimum": 0
+          },
+          "volume": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "out": {
+      "type": "string",
+      "pattern": "^builds/trailers/[A-Za-z0-9_/-]+$",
+      "description": "where the render goes, without .mp4 (v2): builds/trailers/v2/v2_story_75s"
+    },
+    "loudness": {
+      "type": "number",
+      "minimum": -24,
+      "maximum": -9,
+      "description": "the finished file's loudness in LUFS (default -15)"
+    },
+    "mute_music": {
+      "type": "array",
+      "description": "[from, to] seconds where the music is silenced (v2)",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
       }
     }
   }

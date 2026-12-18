@@ -18,7 +18,8 @@ export type Caption = {
   at?: number;
   for?: number;
   /** big: a selling point; path: a Path's name with its tagline; story: a sentence; small: a quiet label */
-  style?: 'big' | 'path' | 'story' | 'small';
+  /** stamp (v2): a rubber stamp slammed onto the picture; title (v2): the game's wordmark over the footage, `text` as the line under it */
+  style?: 'big' | 'path' | 'story' | 'small' | 'stamp' | 'title';
   position?: 'top' | 'bottom' | 'center';
   /** gold, parchment, beefcake, gourmand, refusemancer, necrocrat, or a #rrggbb colour */
   color?: string;
@@ -41,6 +42,8 @@ export type Clip = {
   volume?: number;
   /** where the eye should be, 0..1 of the picture: the square and vertical versions frame the shot around it */
   focus?: [number, number];
+  /** a fixed close-up round the focus point (v2): 1.5 = one and a half times closer */
+  zoom?: number;
   /** a slow push-in over the clip: 0.05 = 5 % closer at the end */
   push?: number;
   /** false: this clip's end is not moved to a beat */
@@ -54,7 +57,9 @@ export type Edit = {
   fps: 30 | 60;
   shots?: string;
   music: {
-    track: string;
+    /** a track of the game's soundtrack (assets/audio/music/<track>.ogg) - or `file`, a cue made for the trailer under trailer/music */
+    track?: string;
+    file?: string;
     /** seconds into the track where the trailer starts */
     start: number;
     bpm: number;
@@ -69,6 +74,12 @@ export type Edit = {
   /** the grid cuts snap to, in beats (1 = every beat, 2 = every other, 4 = a bar of 4/4) */
   snap_beats?: number;
   sfx?: { volume?: number };
+  /** v2: captions on the trailer's own clock, single sounds over the cut, where the render goes, its loudness */
+  captions?: Caption[];
+  sounds?: { file: string; at: number; volume?: number; note?: string }[];
+  out?: string;
+  loudness?: number;
+  mute_music?: [number, number][];
   title_card?: { tagline?: string };
   end_card?: { recap?: string; call_to_action?: string; alternate_call_to_action?: string; note?: string };
   timeline: Clip[];

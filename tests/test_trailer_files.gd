@@ -181,7 +181,7 @@ func test_a_wrong_edit_is_explained_in_plain_words() -> void:
 	edit["timeline"] = [{"card": "title", "duration": 3, "captions": [{"text": "HELLO", "style": "huge"}]}]
 	errors = TrailerSchema.check_edit(_write("bad_edit2.json", edit), SHOTS)
 	assert_true(_has(errors, "music.track: \"some song.mp3\" does not look right"), "\n".join(errors))
-	assert_true(_has(errors, "timeline[0].captions[0].style: must be one of big, path, story, small (got \"huge\")"), "\n".join(errors))
+	assert_true(_has(errors, "timeline[0].captions[0].style: must be one of big, path, story, small, stamp, title (got \"huge\")"), "\n".join(errors))
 
 
 func test_the_real_saves_are_as_they_were() -> void:

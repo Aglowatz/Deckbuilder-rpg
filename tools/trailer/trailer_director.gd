@@ -20,6 +20,10 @@ extends PlayScript
 ##   put <seat> <card id>              a real card onto the field of the player (0) or the foe (1), ready to act   (setup)
 ##   give <card id>                    a real card into your hand, without adding energy                           (setup)
 ##   hp <seat> <n>                     a duellist's HP                                                              (setup)
+##   infra <seat> <card id> [n]        n ready Infrastructure of that card (BAS-G, INF-08 ...): a set amount of energy, where
+##                                     `dev energy` always lays eleven; no enter ability runs, so no resource appears      (setup)
+##   emptyhand                         your opening hand back into the deck, so the hand holds only what `give` puts there    (setup)
+##   clickres <kind>                   click one of your resource coins (iron, red_tape, contract, ingredient, garbage)
 ##   await_battle / await_turn / await_idle [seconds]   wait for the battle screen / your main phase / the board to stop moving
 ##   await_scene [seconds]             wait for a scene change to finish
 ##   clear [quiet seconds]             click away arrival talk and pop-ups until the screen stays clear               (setup)
@@ -27,6 +31,8 @@ extends PlayScript
 ##   cutscene <id> / storyscene <id>   one of the game's own cutscenes / story scenes (picture and dialogue box)
 ##   call <method>                     a method of the current scene, as its E prompt calls it (`call _open_alchemist`)
 ##   freed / pathchoice / memory <n>   the zone-freed announcement / the Path choice screen / a memory picture, each the game's own
+##   type <text>                       click the first search box on screen and type into it, a letter at a time
+##   pick <name> | <id> <id> <id>      the game's own "choose a card" box of a beaten boss or elite (in the town: the scene shows it)
 ##   collect                           one copy of every collectible card the save lacks                             (setup)
 ##   res <kind> <n>                    resources (iron, red_tape, contract, ingredient, garbage) for the player       (setup)
 ##   speed <0..3>                      the battle speed setting (0 = 1x)
@@ -337,6 +343,43 @@ func _run_line(line: String) -> void:
 			_put(int(parts[1]) if parts.size() > 1 else 0, parts[2] if parts.size() > 2 else "")
 		"give":
 			_give(parts[1] if parts.size() > 1 else "")
+		"infra":
+			var infra_battle: BattleScreen = _find_battle()
+			var infra_data: CardData = load("res://data/cards/%s.tres" % (parts[2] if parts.size() > 2 else "")) as CardData
+			if infra_battle == null or infra_data == null:
+				_warn("infra %s: no battle, or no such card" % rest)
+			else:
+				for count: int in range(int(parts[3]) if parts.size() > 3 else 1):
+					var laid: CardInstance = infra_battle.game.create_instance(infra_data, int(parts[1]))
+					laid.exhausted = false
+					infra_battle.game.players[int(parts[1])].infrastructure.append(laid)
+				infra_battle.board.register_all()
+				infra_battle.board.sync_state(false)
+				infra_battle.board.layout(false)
+				infra_battle.dev_refresh()
+		"emptyhand":
+			var hand_battle: BattleScreen = _find_battle()
+			if hand_battle != null:
+				var mine: PlayerState = hand_battle.game.players[0]
+				mine.deck.append_array(mine.hand)
+				mine.hand.clear()
+				hand_battle.board.register_all()
+				hand_battle.board.sync_state(false)
+				hand_battle.board.layout(false)
+				hand_battle.dev_refresh()
+		"clickres":
+			var res_battle: BattleScreen = _find_battle()
+			var res_kind: int = ResourceKind.Kind.keys().find(rest.to_upper())
+			var res_uid: int = 0
+			if res_battle != null and res_kind >= 0:
+				for coin: CardInstance in res_battle.game.players[0].resources + res_battle.game.players[0].tokens:
+					if coin.data.resource_kind == res_kind:
+						res_uid = coin.uid
+			if res_uid == 0:
+				_warn("clickres %s: you have none" % rest)
+			else:
+				await driver.click(res_battle.board.center_of(res_uid))
+				await driver.frames(4)
 		"hp":
 			var hp_battle: BattleScreen = _find_battle()
 			if hp_battle != null and parts.size() > 2:
@@ -369,6 +412,38 @@ func _run_line(line: String) -> void:
 			else:
 				call_scene.call(rest)
 				await driver.frames(4)
+		"type":
+			var boxes: Array[Node] = get_tree().root.find_children("*", "LineEdit", true, false)
+			var box: LineEdit = null
+			for candidate: Node in boxes:
+				if box == null and (candidate as LineEdit).is_visible_in_tree() and (candidate as LineEdit).editable:
+					box = candidate as LineEdit
+			if box == null:
+				_warn("type %s: no text box on screen" % rest)
+			else:
+				await driver.click(box.get_global_rect().get_center())
+				await driver.frames(6)
+				for letter: int in range(rest.length()):
+					box.text = rest.substr(0, letter + 1)
+					box.caret_column = box.text.length()
+					box.text_changed.emit(box.text)
+					await driver.frames(5)
+		"pick":
+			# `pick Chancellor Clench | B-32 B-37 B-30`: the box a beaten boss leaves (GameSession.queue_world_pick builds the same summary);
+			# the world scene shows it as it shows any queued reward
+			var pick_summary: RewardSummary = RewardSummary.new()
+			pick_summary.title = rest.get_slice("|", 0).strip_edges()
+			pick_summary.subtitle = "Beaten. Choose a card for your collection."
+			for pick_id: String in rest.get_slice("|", 1).split(" ", false):
+				var pick_card: CardData = Session.content.card(pick_id)
+				if pick_card == null:
+					pick_card = load("res://data/cards/%s.tres" % pick_id) as CardData
+				if pick_card != null:
+					pick_summary.card_choices.append(pick_card)
+			if pick_summary.card_choices.is_empty():
+				_warn("pick %s: no cards" % rest)
+			else:
+				Session.pending_popups.append(pick_summary)
 		"collect":
 			# one copy of every card a player can collect and the save does not own yet: a full Collection Book (setup; the
 			# `rich_collection` fixture was made with it)
