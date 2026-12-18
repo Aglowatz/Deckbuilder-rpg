@@ -85,12 +85,12 @@ Top five game tracks for a trailer: MUS-BEEF-DUN-BATTLE (150 BPM), MUS-PANDA-BAT
 | Trailer tests (3 files) | 27 of 27 |
 | Dialogue, talk stance, walk fixes, trailer tests together | 46 of 46 |
 | Card and gear audit tests | 25 of 25 |
-| `tests/world` shards | 717 of 720 on the first run, while renders loaded the machine: two timing tests failed, one risky. Both failing files rerun alone afterwards: `test_route_grid_nov11` passes; `test_cave_arrival` passed in the second run (11 tests, the one failure there was the route timing). Not caused by this pass's changes as far as I can tell, but `test_cave_arrival` was not rerun alone on a quiet machine. |
+| `tests/world` shards | 717 of 720 on the first run, made while renders loaded the machine: two timing tests failed (`test_cave_arrival`, `test_route_grid_nov11`), one risky. Both rerun alone on a quiet machine: 9 of 9 and 2 of 2 pass. |
 | Dialogue tests (ui) | 31 of 31 |
 | Crosspath walk smoke, Capital walk smoke, pick dialogue smoke | all pass |
 | Your saves | hash `4171c6501d16`, 30 files, the same before and after |
 | Every MP4 | size, 60 fps constant, codecs, length, loudness, whole decode, still-run list: `v2_file_checks.md` |
-| Drive | 30 GB free or more throughout |
+| Drive | 28 GB free at the end; never below the 25 GB filming line while filming |
 
 ## Game files changed
 
