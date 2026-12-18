@@ -21,6 +21,16 @@ before any filming (a render alone needs 4 GB). Close your own Godot first: one 
 **Your saves are safe.** A filming run uses its own user-data folder (`trailer\_capture\userdata`) and runs in the game's
 test mode. Your save folder is hashed before and after every run, and the run fails loudly if the hash changed.
 
+## A draft without filming (an animatic)
+
+```
+trailer\make_trailer.ps1 -Edit trailer\edits\v1_story_75s.json -Animatic
+```
+
+Every shot that has no film yet is shown as its preview pictures (two a second, silent), under the real music, captions
+and cards, with a label across the top. It is for judging the order, the lengths and the words before filming, and it
+needs no free space to speak of. The file is named `..._ANIMATIC.mp4`. It is not a trailer and not for posting.
+
 ## The files
 
 | What | Where |

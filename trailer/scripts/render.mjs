@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { ROOT, TRAILER, abs, rel, readJson, freeGb, shotFiles, shotMeta, run, ffprobe, parseArgs, log } from './lib.mjs';
+import { ROOT, TRAILER, CAPTURE, abs, rel, readJson, freeGb, resolveShot, shotFiles, shotMeta, run, ffprobe, parseArgs, log } from './lib.mjs';
 import { captureShots } from './capture.mjs';
 import { checkEdit, checkShotList } from './validate.mjs';
 import { FORMATS, buildTimeline } from '../remotion/src/timeline.ts';
@@ -28,9 +28,9 @@ function link(from, to) {
 }
 
 /** Remotion's public folder: only what this edit uses. Hard links where the drive allows, so the shots are not stored twice. */
-function layOutPublic(edit, ids) {
+function layOutPublic(edit, ids, films = {}) {
   for (const sub of ['shots', 'music', 'fonts', 'art']) fs.mkdirSync(path.join(PUBLIC, sub), { recursive: true });
-  for (const id of ids) link(shotFiles(id).video, path.join(PUBLIC, 'shots', `${id}.mp4`));
+  for (const id of ids) link(films[id] || shotFiles(id).video, path.join(PUBLIC, 'shots', `${id}.mp4`));
   link(abs(`assets/audio/music/${edit.music.track}.ogg`), path.join(PUBLIC, 'music', `${edit.music.track}.ogg`));
   for (const font of ['Cinzel/Cinzel-Variable.ttf', 'AlegreyaSans/AlegreyaSans-Regular.ttf', 'AlegreyaSans/AlegreyaSans-Bold.ttf', 'AlegreyaSans/AlegreyaSans-Italic.ttf']) {
     link(abs(`assets/fonts/${font}`), path.join(PUBLIC, 'fonts', path.basename(font)));
@@ -41,6 +41,25 @@ function layOutPublic(edit, ids) {
     const to = path.join(PUBLIC, 'art', target);
     if (!fs.existsSync(to)) run('ffmpeg', ['-y', '-loglevel', 'error', '-i', abs(`assets/art/keyart/${source}`), ...(target.endsWith('.jpg') ? ['-q:v', '2'] : []), to]);
   }
+}
+
+/**
+ * An animatic stand-in for a shot that has no film yet: its preview pictures (the same game run, one picture every half second)
+ * shown in time, silent. For judging the order, the lengths and the captions before the film exists; never a trailer.
+ */
+function animaticClip(id, seconds) {
+  const source = path.join(CAPTURE, 'preview');
+  const frames = fs.existsSync(source) ? fs.readdirSync(source).filter((file) => new RegExp(`^${id}_p\\d+\\.jpg$`).test(file)).sort() : [];
+  if (frames.length < 2) throw new Error(`shot "${id}" has no film and no preview pictures (node trailer/scripts/capture.mjs --preview=30 --only=${id})`);
+  const dir = path.join(CAPTURE, 'animatic');
+  fs.mkdirSync(dir, { recursive: true });
+  const step = (Number(frames[1].slice(id.length + 2, -4)) - Number(frames[0].slice(id.length + 2, -4))) / 60;
+  const listFile = path.join(dir, `${id}.txt`);
+  fs.writeFileSync(listFile, frames.map((file) => `file '${path.join(source, file).replaceAll('\\', '/')}'\nduration ${step}`).join('\n') + `\nfile '${path.join(source, frames.at(-1)).replaceAll('\\', '/')}'\n`);
+  const target = path.join(dir, `${id}.mp4`);
+  run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', listFile, '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', seconds.toFixed(3),
+    '-vf', 'scale=1920:1080:flags=lanczos,fps=60', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest', target]);
+  return target;
 }
 
 /** What Part E2 asks of a finished file: it plays, its size, rate and codecs, no clipping, no black or frozen stretch. */
@@ -102,7 +121,7 @@ export async function renderEdit(options) {
   const lines = [`${edit.name}: ${ids.length} shots, formats ${formats.join(', ')}; ${freeGb().toFixed(1)} GB free`];
   // film what is missing or changed
   let captured = [];
-  if (!options['no-capture']) {
+  if (!options['no-capture'] && !options.animatic) {
     captured = await captureShots({ list: listPath, only: ids.join(','), keep: options.keep, force: false });
     if (options.refilm) captured.push(...await captureShots({ list: listPath, only: String(options.refilm), force: true }));
     const failed = captured.filter((result) => result.status === 'FAILED');
@@ -110,14 +129,23 @@ export async function renderEdit(options) {
     lines.push(`shots: ${captured.filter((r) => r.status === 'filmed').length} filmed (${captured.filter((r) => r.status === 'filmed').reduce((sum, r) => sum + r.seconds, 0).toFixed(0)} s), ${captured.filter((r) => r.status === 'cached').length} unchanged`);
   }
   const durations = {};
+  const films = {};
   for (const id of ids) {
     const meta = shotMeta(id);
+    if (!meta && options.animatic) {
+      durations[id] = resolveShot(readJson(listPath), id).duration;
+      films[id] = animaticClip(id, durations[id]);
+      continue;
+    }
     if (!meta) throw new Error(`shot "${id}" has no film in trailer/_capture/shots (run without --no-capture)`);
     durations[id] = meta.duration;
   }
   const timeline = buildTimeline(edit, durations);
   if (timeline.problems.length) throw new Error(timeline.problems.join('\n'));
-  layOutPublic(edit, ids);
+  layOutPublic(edit, ids, films);
+  const stand = Object.keys(films).length;
+  const watermark = stand ? `ANIMATIC - ${stand} of ${ids.length} shots are preview pictures (2 a second, no sound), not film` : '';
+  if (stand) lines.push(watermark);
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'builds', '.gdignore'), '');
   const now = new Date();
@@ -126,9 +154,9 @@ export async function renderEdit(options) {
   for (const format of formats) {
     const formatStart = Date.now();
     const props = path.join(TRAILER, '_capture', `props_${edit.name}_${format}.json`);
-    fs.writeFileSync(props, JSON.stringify({ edit, durations, format }));
+    fs.writeFileSync(props, JSON.stringify({ edit, durations, format, watermark }));
     const raw = path.join(TRAILER, '_capture', `${edit.name}_${format}_raw.mp4`);
-    const final = path.join(OUT, `${edit.name}_${date}${SUFFIX[format]}.mp4`);
+    const final = path.join(OUT, `${edit.name}_${date}${stand ? '_ANIMATIC' : ''}${SUFFIX[format]}.mp4`);
     log(`render: ${edit.name} ${format} (${FORMATS[format].width}x${FORMATS[format].height}, ${timeline.seconds.toFixed(1)} s at ${edit.fps} fps) ...`);
     const cli = path.join(REMOTION, 'node_modules', '@remotion', 'cli', 'remotion-cli.js');
     const rendered = spawnSync(process.execPath, [cli, 'render', 'src/index.ts', 'Trailer', raw, `--props=${props}`, '--public-dir=public', '--log=error',
@@ -142,7 +170,7 @@ export async function renderEdit(options) {
     results.push(check);
     lines.push(`${check.file}: ${check.width}x${check.height} ${check.fps} fps ${check.video}/${check.audio}, ${check.duration.toFixed(2)} s, ${check.mb.toFixed(1)} MB, ${check.loudness_lufs} LUFS, peak ${check.true_peak_dbfs} dBFS, rendered in ${check.render_seconds.toFixed(0)} s${check.frozen.length ? `; still picture from ${check.frozen.join(', ')} (look: a card or a storybook picture is fine)` : ''}${check.problems.length ? `; PROBLEMS: ${check.problems.join('; ')}` : ''}`);
     if (format === formats[0]) {
-      const sheet = path.join(OUT, `${edit.name}_${date}_contact.jpg`);
+      const sheet = path.join(OUT, `${edit.name}_${date}${stand ? '_ANIMATIC' : ''}_contact.jpg`);
       contactSheet(final, timeline, edit.fps, sheet);
       lines.push(`contact sheet: ${rel(sheet)}`);
     }
@@ -152,7 +180,7 @@ export async function renderEdit(options) {
     lines.push(`  ${(placed.start / edit.fps).toFixed(2).padStart(6)} s  ${(placed.frames / edit.fps).toFixed(2)} s  ${placed.clip.shot ?? `[${placed.clip.card} card]`}${placed.clip.shot ? ` (${placed.sourceIn.toFixed(2)}-${placed.sourceOut.toFixed(2)})` : ''}${Math.abs(placed.snappedBy) > 0.005 ? ` snapped ${placed.snappedBy > 0 ? '+' : ''}${placed.snappedBy.toFixed(2)}` : ''}${(placed.clip.captions || []).map((caption) => `  "${caption.text.replaceAll('\n', ' / ')}"`).join('')}`);
   }
   lines.push(`total ${((Date.now() - started) / 1000).toFixed(0)} s; ${freeGb().toFixed(1)} GB free after`);
-  const logFile = path.join(OUT, `${edit.name}_${date}.log`);
+  const logFile = path.join(OUT, `${edit.name}_${date}${stand ? '_ANIMATIC' : ''}.log`);
   fs.writeFileSync(logFile, `${lines.join('\n')}\n`);
   for (const line of lines) log(line);
   return { results, timeline, log: logFile };

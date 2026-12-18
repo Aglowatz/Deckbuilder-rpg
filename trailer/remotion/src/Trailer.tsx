@@ -10,6 +10,8 @@ export type TrailerProps = {
   /** seconds of film per shot id (from the capture) */
   durations: Record<string, number>;
   format: FormatName;
+  /** a label burnt into a draft (an animatic made of preview pictures); empty for a real trailer */
+  watermark?: string;
 };
 
 loadFonts();
@@ -89,7 +91,7 @@ const Card: React.FC<{ placed: Placed; edit: Edit; format: FormatName }> = ({ pl
   );
 };
 
-export const Trailer: React.FC<TrailerProps> = ({ edit, durations, format }) => {
+export const Trailer: React.FC<TrailerProps> = ({ edit, durations, format, watermark }) => {
   const { fps, durationInFrames } = useVideoConfig();
   const timeline = buildTimeline(edit, durations);
   const music = edit.music;
@@ -103,6 +105,9 @@ export const Trailer: React.FC<TrailerProps> = ({ edit, durations, format }) => 
           {placed.clip.shot ? <ShotClip placed={placed} format={format} sfx={edit.sfx?.volume ?? 0.5} /> : <Card placed={placed} edit={edit} format={format} />}
         </Sequence>
       ))}
+      {watermark ? (
+        <div style={{ position: 'absolute', left: 0, right: 0, top: format === 'vertical' ? 60 : 0, padding: '6px 14px', background: 'rgba(12,8,18,0.82)', color: COLORS.parchment, fontFamily: BODY_FONT, fontSize: 24, textAlign: 'center' }}>{watermark}</div>
+      ) : null}
       <Audio
         src={staticFile(`music/${music.track}.ogg`)}
         trimBefore={Math.round(music.start * fps)}

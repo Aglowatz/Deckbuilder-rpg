@@ -24,13 +24,17 @@
   Shot ids to film again whatever the cache says.
 .PARAMETER NoCapture
   Never start Godot; fail if a shot has no film.
+.PARAMETER Animatic
+  A draft without filming: a shot that has no film is shown as its preview pictures (two a second, silent), and the
+  file is named _ANIMATIC and labelled on screen. For judging order, lengths and captions; never a trailer.
 #>
 param(
   [Parameter(Mandatory = $true)][string]$Edit,
   [string[]]$Formats = @('steam'),
   [switch]$Keep,
   [string[]]$Refilm = @(),
-  [switch]$NoCapture
+  [switch]$NoCapture,
+  [switch]$Animatic
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -48,7 +52,7 @@ $nodeVersion = [version]((& node --version).TrimStart('v'))
 if ($nodeVersion -lt [version]'22.18.0') { Fail "Node $nodeVersion is too old: install Node 24 (LTS)" }
 if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { Fail 'ffmpeg is not on the PATH (winget install Gyan.FFmpeg)' }
 $godot = if ($env:GODOT) { $env:GODOT } else { 'C:\Tools\Godot\Godot_v4.7.2-stable_win64.exe' }
-if (-not $NoCapture -and -not (Test-Path $godot)) { Fail "Godot is not at $godot (set the GODOT environment variable to its path)" }
+if (-not $NoCapture -and -not $Animatic -and -not (Test-Path $godot)) { Fail "Godot is not at $godot (set the GODOT environment variable to its path)" }
 
 # Free space: a render needs a few GB; filming is refused under 25 GB by the capture step itself
 $drive = Get-PSDrive -Name $root.Substring(0, 1)
@@ -70,6 +74,7 @@ if (-not (Test-Path (Join-Path $remotion 'node_modules\remotion'))) {
 $arguments = @((Join-Path $PSScriptRoot 'scripts\render.mjs'), "--edit=$Edit", "--formats=$($Formats -join ',')")
 if ($Keep) { $arguments += '--keep' }
 if ($NoCapture) { $arguments += '--no-capture' }
+if ($Animatic) { $arguments += '--animatic' }
 if ($Refilm.Count -gt 0) { $arguments += "--refilm=$($Refilm -join ',')" }
 & node @arguments
 exit $LASTEXITCODE
