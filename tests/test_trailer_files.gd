@@ -190,3 +190,13 @@ func test_the_real_saves_are_as_they_were() -> void:
 	var changed: Array[String] = SaveGuard.changed_files(_real_before, SaveGuard.real_fingerprint())
 	assert_eq(changed.size(), 0, "real saves changed: %s" % ", ".join(changed))
 	assert_false(SaveGuard.redirected(DevActions.snapshot_path("trailer_x")).begins_with(SaveGuard.REAL_SAVES), "a fixture copy never lands in the real save folder")
+
+
+func test_movie_runs_film_at_full_hd() -> void:
+	# Godot's movie writer takes its size from the project's window setting and ignores --resolution, so the 1600x900 window
+	# the game opens in needs a movie-only override or every film comes out at 1600x900 (Dec 18).
+	var cfg := ConfigFile.new()
+	assert_eq(cfg.load("res://project.godot"), OK)
+	assert_eq(int(cfg.get_value("display", "window/size/window_width_override.movie", 0)), 1920)
+	assert_eq(int(cfg.get_value("display", "window/size/window_height_override.movie", 0)), 1080)
+	assert_eq(int(cfg.get_value("display", "window/size/window_width_override", 0)), 1600, "the game's own window is unchanged")
