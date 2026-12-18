@@ -29,6 +29,18 @@ var moving: bool = false
 ## sprint, where holding Shift walks). Not on a mount (it is faster already) and not in scripted moves.
 var sprinting: bool = false
 var _pad_sprint: bool = false
+## Dec 18 (trailer v2, "Tessar stands in people"): the people of the scene (the figures of its talk spots), re-read twice a second. The
+## hero keeps PERSON_SPACE metres from each one's middle (it was 0.6 m: the two painted figures drew over each other), and when a talk
+## starts while he covers the person or stands behind them, he steps to their side and the two turn to face each other.
+const PERSON_SPACE: float = 0.85
+const TALK_REACH: float = 1.7
+const TALK_OVERLAP: float = 0.75
+const TALK_SIDE: float = 1.05
+const TALK_TOWARD_CAMERA: float = 0.25
+var _people: Array[Node3D] = []
+var _talking: bool = false
+var _stance: Vector3 = Vector3.INF
+var _stance_person: Node3D
 
 
 func setup(town_builder: WalkableArea, model_name: String, start: Vector3) -> void:
@@ -65,6 +77,8 @@ func _process(delta: float) -> void:
 	if _gear_timer <= 0.0:
 		_gear_timer = 0.5
 		gear_speed = 1.0 + float(ExpansionGear.equipped_total(Session.profile, Modifier.Kind.OVERWORLD_SPEED_PERCENT)) / 100.0
+		_people = people_of(get_parent())
+	_update_talk_stance(delta)
 	if forced_animation != &"":
 		_play(forced_animation)
 		return
@@ -174,7 +188,102 @@ func _key_held(action: StringName) -> bool:
 
 ## Moves by `step`, sliding along obstacles when the full step is blocked (`slide_step`).
 func _move(step: Vector3) -> void:
-	position += slide_step(position, step, func(at: Vector3) -> bool: return town.is_walkable(at))
+	position += slide_step(position, step, func(at: Vector3) -> bool: return town.is_walkable(at) and clear_of_people(at, _people, PERSON_SPACE, position))
+
+
+## The figures of a scene's talk spots (`TownScene.Spot.figure`): the people the hero talks to. Wandering townsfolk are not in it; they
+## keep their small core, so they never block the way.
+static func people_of(scene: Node) -> Array[Node3D]:
+	var result: Array[Node3D] = []
+	if scene == null or not ("spots" in scene):
+		return result
+	for spot: Variant in scene.get("spots") as Array:
+		var figure: Variant = spot.get("figure") if spot is Object and "figure" in spot else null
+		if figure is Node3D and is_instance_valid(figure) and (figure as Node3D).is_inside_tree() and (figure as Node3D).visible and not result.has(figure):
+			result.append(figure as Node3D)
+	return result
+
+
+## True when `at` keeps PERSON_SPACE from the middle of every person. With `from` (where the hero stands now), a person whose space he
+## is already in only stops steps that go deeper: he can always walk out, and somebody who stands on him (a companion at his heels, a
+## scene that placed him beside someone) never switches the rest of the walk rules off.
+static func clear_of_people(at: Vector3, people: Array[Node3D], space: float = PERSON_SPACE, from: Vector3 = Vector3.INF) -> bool:
+	for person: Node3D in people:
+		if not is_instance_valid(person):
+			continue
+		var there: Vector3 = person.global_position
+		var dx: float = at.x - there.x
+		var dz: float = at.z - there.z
+		var gap: float = dx * dx + dz * dz
+		if gap >= space * space:
+			continue
+		if from == Vector3.INF:
+			return false
+		var fx: float = from.x - there.x
+		var fz: float = from.z - there.z
+		if gap < fx * fx + fz * fz - 0.000001:
+			return false
+	return true
+
+
+## Where the hero should stand to talk to the person at `there`, or Vector3.INF to stay put. `right` and `toward_camera` are the screen's
+## right and the direction to the lens on the ground. He moves only when he is within reach and covers them (or is covered by them) as
+## the camera sees it: less than TALK_OVERLAP to the side. Then he takes the side he is already nearer to (the other when that is not
+## walkable), TALK_SIDE across and a little toward the camera.
+static func talk_stance(hero: Vector3, there: Vector3, right: Vector3, toward_camera: Vector3, walkable: Callable) -> Vector3:
+	var offset: Vector3 = Vector3(hero.x - there.x, 0.0, hero.z - there.z)
+	if offset.length() > TALK_REACH:
+		return Vector3.INF
+	var across: float = offset.dot(right)
+	if absf(across) >= TALK_OVERLAP:
+		return Vector3.INF
+	var first: float = -1.0 if across < 0.0 else 1.0
+	for side: float in [first, -first]:
+		var spot: Vector3 = there + right * side * TALK_SIDE + toward_camera * TALK_TOWARD_CAMERA
+		spot.y = hero.y
+		if bool(walkable.call(spot)):
+			return spot
+	return Vector3.INF
+
+
+## When the scene's dialogue box opens next to a person, the hero takes his talk stance (see `talk_stance`) and the two face each other.
+func _update_talk_stance(delta: float) -> void:
+	var scene: Node = get_parent()
+	var box: Variant = scene.get("dialogue") if scene != null and "dialogue" in scene else null
+	var talking: bool = box is DialogueBox and (box as DialogueBox).active
+	if talking and not _talking and not airborne and forced_animation == &"":
+		var camera: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null
+		var nearest: Node3D = null
+		for person: Node3D in people_of(scene):
+			if nearest == null or position.distance_squared_to(person.global_position) < position.distance_squared_to(nearest.global_position):
+				nearest = person
+		if camera != null and nearest != null:
+			var right: Vector3 = camera.global_transform.basis.x
+			right.y = 0.0
+			var back: Vector3 = camera.global_transform.basis.z
+			back.y = 0.0
+			if right.length() > 0.01 and back.length() > 0.01:
+				_stance = talk_stance(position, nearest.global_position, right.normalized(), back.normalized(), func(at: Vector3) -> bool: return town.is_walkable(at))
+				_stance_person = nearest if _stance != Vector3.INF else null
+	_talking = talking
+	if _stance == Vector3.INF:
+		return
+	if not talking or not is_instance_valid(_stance_person):
+		_stance = Vector3.INF
+		return
+	var flat: Vector3 = Vector3(_stance.x - position.x, 0.0, _stance.z - position.z)
+	var step: float = SPEED * 1.2 * delta
+	if flat.length() <= step:
+		position.x = _stance.x
+		position.z = _stance.z
+		_stance = Vector3.INF
+		face(_stance_person.global_position)
+		if _stance_person is SpriteActor:
+			var toward: Vector3 = position - _stance_person.global_position
+			_stance_person.rotation.y = atan2(toward.x, toward.z)
+		return
+	position += flat.normalized() * step
+	model.rotation.y = lerp_angle(model.rotation.y, atan2(flat.x, flat.z), 1.0 - exp(-14.0 * delta))
 
 
 ## Fix pass Nov 7 (item 2): the hero's body is a circle (the walkability test's body radius) that SLIDES along whatever it meets. Blocked

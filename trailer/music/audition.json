@@ -1,0 +1,5672 @@
+[
+ {
+  "bpm": 144.0,
+  "pulse": 1.7243654185537627,
+  "cands": [
+   [
+    144.0,
+    1.724
+   ],
+   [
+    143.75,
+    1.713
+   ],
+   [
+    144.25,
+    1.711
+   ],
+   [
+    144.5,
+    1.664
+   ],
+   [
+    143.5,
+    1.638
+   ]
+  ],
+  "onsets_per_s": 1.0257736309928953,
+  "flux": 3.1410404551520754,
+  "centroid": 550.4446471814784,
+  "low_db": -9.994049481695377,
+  "high_db": -27.32665054679456,
+  "lufs": -20.02346850097619,
+  "st_max": -14.938199027887931,
+  "st_min": -42.86188250046091,
+  "st_p10": -25.30513687027041,
+  "st_p90": -17.34295321832082,
+  "seconds": 77.98991666666667,
+  "best75_start": 0.0,
+  "best75_st": -21.185636418957188,
+  "id": "MUS-ARCHIVE",
+  "score_bpm": 72,
+  "meter": "4/4",
+  "key": "Eb major",
+  "profile": "orchestral",
+  "sections": "sincere 0s / narrowing 34s / the grid 61s / bare octave 67s"
+ },
+ {
+  "bpm": 140.0,
+  "pulse": 1.8271941969987122,
+  "cands": [
+   [
+    140.0,
+    1.827
+   ],
+   [
+    139.75,
+    1.827
+   ],
+   [
+    139.5,
+    1.822
+   ],
+   [
+    140.25,
+    1.819
+   ],
+   [
+    140.5,
+    1.805
+   ]
+  ],
+  "onsets_per_s": 1.513020751246704,
+  "flux": 3.938544474848465,
+  "centroid": 963.240774042981,
+  "low_db": -11.26385911047111,
+  "high_db": -20.23568076660839,
+  "lufs": -20.0138117592381,
+  "st_max": -16.726637469033736,
+  "st_min": -29.76803526976144,
+  "st_p10": -24.431103004011252,
+  "st_p90": -18.70511680521667,
+  "seconds": 109.71429166666667,
+  "best75_start": 32.0,
+  "best75_st": -20.901551960834308,
+  "id": "MUS-ARENA-BATTLE",
+  "score_bpm": 140,
+  "meter": "4/4",
+  "key": "Eb major",
+  "profile": "orchestral",
+  "sections": "fanfare 0s / A the tune 7s / B strategy 34s / C the tune, strings 62s / D presenting 89s / fanfare 103s"
+ },
+ {
+  "bpm": 148.0,
+  "pulse": 1.4406109462390762,
+  "cands": [
+   [
+    148.0,
+    1.441
+   ],
+   [
+    148.25,
+    1.439
+   ],
+   [
+    147.75,
+    1.431
+   ],
+   [
+    148.5,
+    1.421
+   ],
+   [
+    147.5,
+    1.416
+   ]
+  ],
+  "onsets_per_s": 1.73210783429275,
+  "flux": 4.23550941036687,
+  "centroid": 855.3131200701304,
+  "low_db": -9.596868842959637,
+  "high_db": -19.78261854449412,
+  "lufs": -20.019714589392283,
+  "st_max": -16.76532176361258,
+  "st_min": -25.661765318030387,
+  "st_p10": -23.69091677459602,
+  "st_p90": -18.27931618800606,
+  "seconds": 110.27027083333333,
+  "best75_start": 0.0,
+  "best75_st": -20.185781351021475,
+  "id": "MUS-ARENA-ELITE",
+  "score_bpm": 148,
+  "meter": "4/4",
+  "key": "Ab major",
+  "profile": "orchestral",
+  "sections": "fanfare 0s / A tune + countersubject + canon 6s / B fugato 32s / C climax 45s / D strategy canon 71s / E tutti return 91s / fanfare 104s"
+ },
+ {
+  "bpm": 140.0,
+  "pulse": 1.6402832653564436,
+  "cands": [
+   [
+    140.0,
+    1.64
+   ],
+   [
+    139.75,
+    1.63
+   ],
+   [
+    140.25,
+    1.613
+   ],
+   [
+    139.5,
+    1.599
+   ],
+   [
+    140.5,
+    1.558
+   ]
+  ],
+  "onsets_per_s": 2.65234360610115,
+  "flux": 6.212982517319405,
+  "centroid": 1401.7825405015485,
+  "low_db": -8.296224107508557,
+  "high_db": -13.427441431079984,
+  "lufs": -20.17672217402094,
+  "st_max": -17.457805734651732,
+  "st_min": -26.261462993390598,
+  "st_p10": -23.61210062873656,
+  "st_p90": -17.98762406728236,
+  "seconds": 109.71429166666667,
+  "best75_start": 18.5,
+  "best75_st": -19.987374058462763,
+  "id": "MUS-BEEF-BATTLE",
+  "score_bpm": 140,
+  "meter": "4/4",
+  "key": "E minor",
+  "profile": "rock",
+  "sections": "intro arp 0s / riff 7s / theme 21s / build 34s / drop 41s / breakdown 55s / build 2 69s / drop 2 75s / outro riff 96s / outro arp 106s"
+ },
+ {
+  "bpm": 136.0,
+  "pulse": 1.8318133659085785,
+  "cands": [
+   [
+    136.0,
+    1.832
+   ],
+   [
+    136.25,
+    1.821
+   ],
+   [
+    135.75,
+    1.778
+   ],
+   [
+    136.5,
+    1.76
+   ],
+   [
+    135.5,
+    1.709
+   ]
+  ],
+  "onsets_per_s": 2.921874894318761,
+  "flux": 6.779550938091816,
+  "centroid": 1539.574058339878,
+  "low_db": -7.928408185846045,
+  "high_db": -13.056692593968954,
+  "lufs": -20.19606713136885,
+  "st_max": -17.687502667517887,
+  "st_min": -24.778275563722055,
+  "st_p10": -23.58907596752774,
+  "st_p90": -18.051168704289246,
+  "seconds": 169.41177083333332,
+  "best75_start": 66.0,
+  "best75_st": -19.481337261331404,
+  "id": "MUS-BEEF-BOSS",
+  "score_bpm": 136,
+  "meter": "4/4",
+  "key": "D minor",
+  "profile": "rock",
+  "sections": "intro stopwatch 0s / Clench riff 7s / the hero fights back 35s / constriction 49s / drop 1 56s / breakdown 85s / build 99s / final drop 106s / Clench riff returns 141s / outro stopwatch 162s"
+ },
+ {
+  "bpm": 150.0,
+  "pulse": 1.944263342374675,
+  "cands": [
+   [
+    150.0,
+    1.944
+   ],
+   [
+    150.25,
+    1.858
+   ],
+   [
+    149.75,
+    1.856
+   ],
+   [
+    150.5,
+    1.771
+   ],
+   [
+    149.5,
+    1.767
+   ]
+  ],
+  "onsets_per_s": 3.170572916666667,
+  "flux": 6.613103812282757,
+  "centroid": 1510.0655252674442,
+  "low_db": -6.176006642141818,
+  "high_db": -11.371926775016526,
+  "lufs": -20.167976666759028,
+  "st_max": -18.383933571365862,
+  "st_min": -27.937971198646974,
+  "st_p10": -24.42278476824421,
+  "st_p90": -18.760103114088185,
+  "seconds": 153.6,
+  "best75_start": 72.5,
+  "best75_st": -19.710931664431218,
+  "id": "MUS-BEEF-DUN-BATTLE",
+  "score_bpm": 150,
+  "meter": "4/4",
+  "key": "E minor",
+  "profile": "rock",
+  "sections": "intro 0s / riff hammered 6s / build 1 26s / drop 1 32s / breakdown 58s / build 2 70s / drop 2 77s / build 3 115s / drop 3 122s / outro riff 144s / outro 147s"
+ },
+ {
+  "bpm": 126.0,
+  "pulse": 2.016083716276458,
+  "cands": [
+   [
+    126.0,
+    2.016
+   ],
+   [
+    126.25,
+    1.998
+   ],
+   [
+    125.75,
+    1.983
+   ],
+   [
+    126.5,
+    1.919
+   ],
+   [
+    125.5,
+    1.916
+   ]
+  ],
+  "onsets_per_s": 4.025000087348092,
+  "flux": 5.5358943828756155,
+  "centroid": 1595.8780117754245,
+  "low_db": -9.42507149325791,
+  "high_db": -12.964057791542416,
+  "lufs": -20.189482404230862,
+  "st_max": -16.568893923365355,
+  "st_min": -31.482301774941433,
+  "st_p10": -28.89765258718379,
+  "st_p90": -17.2659532210675,
+  "seconds": 137.14285416666667,
+  "best75_start": 37.5,
+  "best75_st": -21.88496385338912,
+  "id": "MUS-BEEF-DUN-EXP",
+  "score_bpm": 126,
+  "meter": "4/4",
+  "key": "E minor",
+  "profile": "rock",
+  "sections": "intro machine 0s / machine riff 8s / theme (stern) 30s / breath (Flex) 53s / build 76s / riff + lick 84s / outro riff 114s / outro machine 130s"
+ },
+ {
+  "bpm": 120.0,
+  "pulse": 1.7341431661943192,
+  "cands": [
+   [
+    120.0,
+    1.734
+   ],
+   [
+    119.75,
+    1.689
+   ],
+   [
+    120.25,
+    1.689
+   ],
+   [
+    119.5,
+    1.635
+   ],
+   [
+    120.5,
+    1.635
+   ]
+  ],
+  "onsets_per_s": 2.8541666666666665,
+  "flux": 5.1787688255570234,
+  "centroid": 1480.4589452957077,
+  "low_db": -9.724180305739232,
+  "high_db": -13.400250928090614,
+  "lufs": -20.16905060063215,
+  "st_max": -16.484787517274885,
+  "st_min": -28.015066910680286,
+  "st_p10": -25.846735473964106,
+  "st_p90": -17.21638924670094,
+  "seconds": 144.0,
+  "best75_start": 66.5,
+  "best75_st": -20.48577886312121,
+  "id": "MUS-BEEF-EXP",
+  "score_bpm": 120,
+  "meter": "4/4",
+  "key": "E minor",
+  "profile": "rock",
+  "sections": "intro bed 0s / riff 8s / theme 24s / B gentle 40s / lift 72s / riff + theme 80s / riff thinning 112s / outro bed 136s"
+ },
+ {
+  "bpm": 128.0,
+  "pulse": 1.7656593645176257,
+  "cands": [
+   [
+    128.0,
+    1.766
+   ],
+   [
+    127.75,
+    1.756
+   ],
+   [
+    128.25,
+    1.739
+   ],
+   [
+    127.5,
+    1.706
+   ],
+   [
+    128.5,
+    1.689
+   ]
+  ],
+  "onsets_per_s": 2.784313725490196,
+  "flux": 5.250036898354834,
+  "centroid": 1666.0784952809968,
+  "low_db": -10.189220538592469,
+  "high_db": -12.926720969525466,
+  "lufs": -20.164702481131723,
+  "st_max": -17.03745641258893,
+  "st_min": -27.180449372659023,
+  "st_p10": -25.476561849298573,
+  "st_p90": -17.731586517832486,
+  "seconds": 127.5,
+  "best75_start": 21.0,
+  "best75_st": -19.5729858411537,
+  "id": "MUS-BEEF-FREED",
+  "score_bpm": 128,
+  "meter": "4/4",
+  "key": "E major",
+  "profile": "rock",
+  "sections": "intro bed 0s / riff 8s / theme 22s / B anthem half-time 38s / build 52s / arena chorus 60s / riff 90s / theme 2 105s / outro bed 120s"
+ },
+ {
+  "bpm": 100.0,
+  "pulse": 1.873401156927081,
+  "cands": [
+   [
+    100.0,
+    1.873
+   ],
+   [
+    100.25,
+    1.844
+   ],
+   [
+    99.75,
+    1.843
+   ],
+   [
+    100.5,
+    1.806
+   ],
+   [
+    99.5,
+    1.805
+   ]
+  ],
+  "onsets_per_s": 1.031658099787493,
+  "flux": 4.645505874332963,
+  "centroid": 1381.866073021771,
+  "low_db": -12.449821958951226,
+  "high_db": -14.64542693487202,
+  "lufs": -20.13489409279152,
+  "st_max": -17.458941154488112,
+  "st_min": -49.05559277855295,
+  "st_p10": -25.583653136731257,
+  "st_p90": -17.8532040481708,
+  "seconds": 68.82125,
+  "best75_start": 0.0,
+  "best75_st": -21.398768990593336,
+  "id": "MUS-BEEF-RELEASE",
+  "score_bpm": 100,
+  "meter": "4/4",
+  "key": "E major",
+  "profile": "rock",
+  "sections": "hope (orchestral) 0s / the band swells in 19s / true strength 29s / chorale 48s / held E major 58s"
+ },
+ {
+  "bpm": 116.0,
+  "pulse": 0.8642635146451684,
+  "cands": [
+   [
+    116.0,
+    0.864
+   ],
+   [
+    115.75,
+    0.846
+   ],
+   [
+    116.25,
+    0.842
+   ],
+   [
+    115.5,
+    0.814
+   ],
+   [
+    116.5,
+    0.806
+   ]
+  ],
+  "onsets_per_s": 2.3735120372123535,
+  "flux": 3.91526740548259,
+  "centroid": 1479.2215619251788,
+  "low_db": -9.693240653459444,
+  "high_db": -14.526512833056099,
+  "lufs": -20.135339232671917,
+  "st_max": -16.35083280456826,
+  "st_min": -37.31127594418455,
+  "st_p10": -25.686394900879506,
+  "st_p90": -18.710513124625184,
+  "seconds": 115.8620625,
+  "best75_start": 10.0,
+  "best75_st": -21.43761725800659,
+  "id": "MUS-CAP-BEEF-BROKEN",
+  "score_bpm": 116,
+  "meter": "4/4",
+  "key": "E minor",
+  "profile": "rock",
+  "sections": "intro bed 0s / A thin 8s / B fragments 33s / C stalling 66s / A' thin 91s / outro bed 108s"
+ },
+ {
+  "bpm": 116.0,
+  "pulse": 1.652761104827842,
+  "cands": [
+   [
+    116.0,
+    1.653
+   ],
+   [
+    115.75,
+    1.622
+   ],
+   [
+    116.25,
+    1.618
+   ],
+   [
+    115.5,
+    1.566
+   ],
+   [
+    116.5,
+    1.563
+   ]
+  ],
+  "onsets_per_s": 2.9258930204181373,
+  "flux": 4.841307812681438,
+  "centroid": 1611.801476355037,
+  "low_db": -10.467470849611328,
+  "high_db": -13.533351648881567,
+  "lufs": -20.142702626232037,
+  "st_max": -17.599881640164632,
+  "st_min": -27.872414540668654,
+  "st_p10": -26.58726021269665,
+  "st_p90": -18.35094861130357,
+  "seconds": 115.8620625,
+  "best75_start": 23.0,
+  "best75_st": -19.286996530617568,
+  "id": "MUS-CAP-BEEF-RESTORED",
+  "score_bpm": 116,
+  "meter": "4/4",
+  "key": "E major",
+  "profile": "rock",
+  "sections": "intro bed 0s / A riff 8s / B theme 33s / C riff + brass 66s / A' theme 91s / outro bed 108s"
+ },
+ {
+  "bpm": 120.0,
+  "pulse": 2.2298004925233688,
+  "cands": [
+   [
+    120.0,
+    2.23
+   ],
+   [
+    119.75,
+    2.092
+   ],
+   [
+    120.25,
+    2.091
+   ],
+   [
+    119.5,
+    1.961
+   ],
+   [
+    120.5,
+    1.958
+   ]
+  ],
+  "onsets_per_s": 2.0859375,
+  "flux": 3.3644430113750334,
+  "centroid": 1006.8360359669249,
+  "low_db": -10.179130533356702,
+  "high_db": -14.773470970383297,
+  "lufs": -20.008647907644683,
+  "st_max": -15.04640123719579,
+  "st_min": -27.96724057485866,
+  "st_p10": -26.680702049763674,
+  "st_p90": -15.660029829806893,
+  "seconds": 128.0,
+  "best75_start": 34.5,
+  "best75_st": -20.160418288507323,
+  "id": "MUS-CAP-CORRECTION",
+  "score_bpm": 120,
+  "meter": "4/4",
+  "key": "A minor",
+  "profile": "orchestral",
+  "sections": "metronome 0s / A the anthem as procedure 8s / B threat 40s / C the unfinished phrase 64s / D threat returns 88s / metronome 120s"
+ },
+ {
+  "bpm": 120.0,
+  "pulse": 1.8179384320664695,
+  "cands": [
+   [
+    120.0,
+    1.818
+   ],
+   [
+    119.75,
+    1.728
+   ],
+   [
+    120.25,
+    1.727
+   ],
+   [
+    119.5,
+    1.64
+   ],
+   [
+    120.5,
+    1.639
+   ]
+  ],
+  "onsets_per_s": 1.921875,
+  "flux": 4.822866501922687,
+  "centroid": 721.4253609043799,
+  "low_db": -11.571813656308507,
+  "high_db": -22.126118390106257,
+  "lufs": -20.047197547690843,
+  "st_max": -15.22241114657083,
+  "st_min": -24.008299878711927,
+  "st_p10": -23.470529994119392,
+  "st_p90": -18.16644341501212,
+  "seconds": 128.0,
+  "best75_start": 40.0,
+  "best75_st": -19.16575424963601,
+  "id": "MUS-CAP-ENFORCER",
+  "score_bpm": 120,
+  "meter": "4/4",
+  "key": "G major",
+  "profile": "orchestral",
+  "sections": "intro drill 0s / A Spotless inspects 8s / B the anthem in block brass 40s / C pressure (G minor) 72s / D the hero fights back 96s / outro drill 120s"
+ },
+ {
+  "bpm": 144.0,
+  "pulse": 1.774303558650864,
+  "cands": [
+   [
+    144.0,
+    1.774
+   ],
+   [
+    143.75,
+    1.769
+   ],
+   [
+    144.25,
+    1.745
+   ],
+   [
+    144.5,
+    1.667
+   ],
+   [
+    143.5,
+    1.666
+   ]
+  ],
+  "onsets_per_s": 3.05,
+  "flux": 4.620451654633388,
+  "centroid": 995.5079514424344,
+  "low_db": -13.270539381282603,
+  "high_db": -17.286023807792624,
+  "lufs": -20.028792347467196,
+  "st_max": -16.424261835209922,
+  "st_min": -22.82161107564406,
+  "st_p10": -21.826342086388866,
+  "st_p90": -18.281567284746334,
+  "seconds": 120.0,
+  "best75_start": 42.5,
+  "best75_st": -19.64972255191156,
+  "id": "MUS-CAP-FACADE-BATTLE",
+  "score_bpm": 144,
+  "meter": "4/4",
+  "key": "C major",
+  "profile": "orchestral",
+  "sections": "intro strain 0s / A measured theme 7s / B slips 33s / C the motif breaks through 60s / D full strain 87s / outro strain 113s"
+ },
+ {
+  "bpm": 120.0,
+  "pulse": 1.4877923811437157,
+  "cands": [
+   [
+    120.0,
+    1.488
+   ],
+   [
+    119.75,
+    1.409
+   ],
+   [
+    120.25,
+    1.378
+   ],
+   [
+    119.5,
+    1.308
+   ],
+   [
+    120.5,
+    1.254
+   ]
+  ],
+  "onsets_per_s": 3.265625,
+  "flux": 3.292843513095712,
+  "centroid": 1010.5085146123361,
+  "low_db": -12.676301710281809,
+  "high_db": -16.82335660509474,
+  "lufs": -19.991152988024158,
+  "st_max": -17.621108800084592,
+  "st_min": -23.936654767769625,
+  "st_p10": -22.22074883029223,
+  "st_p90": -18.416570253765915,
+  "seconds": 128.0,
+  "best75_start": 43.5,
+  "best75_st": -19.835807490653867,
+  "id": "MUS-CAP-FACADE-EXP",
+  "score_bpm": 120,
+  "meter": "4/4",
+  "key": "C major",
+  "profile": "orchestral",
+  "sections": "intro muzak 0s / A music box theme 8s / B harpsichord + glock, missing cadence 40s / C minor slips, the burst 72s / A' the smile widens 96s / outro muzak 120s"
+ },
+ {
+  "bpm": 96.0,
+  "pulse": 0.8364620319367628,
+  "cands": [
+   [
+    96.0,
+    0.836
+   ],
+   [
+    96.25,
+    0.785
+   ],
+   [
+    95.75,
+    0.763
+   ],
+   [
+    190.0,
+    0.755
+   ],
+   [
+    189.75,
+    0.737
+   ]
+  ],
+  "onsets_per_s": 1.0583333333333333,
+  "flux": 1.963191629607823,
+  "centroid": 704.0863391119713,
+  "low_db": -12.561784586508697,
+  "high_db": -25.158559088537938,
+  "lufs": -19.959093108129352,
+  "st_max": -15.425909894990118,
+  "st_min": -30.10905017492006,
+  "st_p10": -26.84534596844423,
+  "st_p90": -16.848044958000667,
+  "seconds": 120.0,
+  "best75_start": 17.5,
+  "best75_st": -21.17356875058627,
+  "id": "MUS-CAP-GOUR-BROKEN",
+  "score_bpm": 96,
+  "meter": "4/4",
+  "key": "F minor",
+  "profile": "orchestral",
+  "sections": "rift 0s / broken theme 20s / hollow recipe 60s / broken theme again 90s / rift again 110s"
+ },
+ {
+  "bpm": 112.0,
+  "pulse": 1.8557654390757663,
+  "cands": [
+   [
+    112.0,
+    1.856
+   ],
+   [
+    112.25,
+    1.844
+   ],
+   [
+    111.75,
+    1.835
+   ],
+   [
+    112.5,
+    1.806
+   ],
+   [
+    111.5,
+    1.803
+   ]
+  ],
+  "onsets_per_s": 2.8333333333333335,
+  "flux": 2.3730407609154547,
+  "centroid": 1412.6159415893887,
+  "low_db": -15.996911418923421,
+  "high_db": -20.824073851118445,
+  "lufs": -19.980477750180018,
+  "st_max": -14.969012919641832,
+  "st_min": -30.518218735342046,
+  "st_p10": -26.225633240441187,
+  "st_p90": -17.080866633564522,
+  "seconds": 120.0,
+  "best75_start": 15.0,
+  "best75_st": -20.766599499516865,
+  "id": "MUS-CAP-GOUR-RESTORED",
+  "score_bpm": 112,
+  "meter": "4/4",
+  "key": "F major",
+  "profile": "orchestral",
+  "sections": "intro 0s / A theme in tune 9s / B guarded 43s / A' full + resolved 69s / intro again 111s"
+ },
+ {
+  "bpm": 160.0,
+  "pulse": 1.2493311907277076,
+  "cands": [
+   [
+    160.0,
+    1.249
+   ],
+   [
+    160.25,
+    1.149
+   ],
+   [
+    159.75,
+    1.146
+   ],
+   [
+    160.5,
+    1.049
+   ],
+   [
+    159.5,
+    1.042
+   ]
+  ],
+  "onsets_per_s": 1.3162393162393162,
+  "flux": 2.4504665411989763,
+  "centroid": 404.69210952983383,
+  "low_db": -3.7575871061355244,
+  "high_db": -28.620798425445443,
+  "lufs": -19.984736554495118,
+  "st_max": -15.144039524358643,
+  "st_min": -27.941894037165735,
+  "st_p10": -24.56120006757457,
+  "st_p90": -17.15888484385237,
+  "seconds": 117.0,
+  "best75_start": 32.5,
+  "best75_st": -20.319404527349036,
+  "id": "MUS-CAP-NECRO-BROKEN",
+  "score_bpm": 80,
+  "meter": "3/4",
+  "key": "C minor",
+  "profile": "orchestral",
+  "sections": "stall 0s / A thin theme 9s / B interrupted 45s / C the clerk returns 81s / stall 108s"
+ },
+ {
+  "bpm": 190.0,
+  "pulse": 1.839188490226513,
+  "cands": [
+   [
+    190.0,
+    1.839
+   ],
+   [
+    189.75,
+    1.836
+   ],
+   [
+    189.5,
+    1.834
+   ],
+   [
+    189.25,
+    1.832
+   ],
+   [
+    189.0,
+    1.83
+   ]
+  ],
+  "onsets_per_s": 1.36,
+  "flux": 2.7990183492240304,
+  "centroid": 1027.9538341008345,
+  "low_db": -12.797370193091758,
+  "high_db": -22.975022149847355,
+  "lufs": -19.989670371152194,
+  "st_max": -17.329166521626476,
+  "st_min": -29.925446573789827,
+  "st_p10": -25.657265744155485,
+  "st_p90": -18.259677278885988,
+  "seconds": 112.5,
+  "best75_start": 21.5,
+  "best75_st": -20.001768662105746,
+  "id": "MUS-CAP-NECRO-RESTORED",
+  "score_bpm": 96,
+  "meter": "3/4",
+  "key": "C major",
+  "profile": "orchestral",
+  "sections": "intro 0s / A clarinet + celesta 8s / A' strings + organ 38s / B resolved motif 68s / A'' tutti 82s / outro 105s"
+ },
+ {
+  "bpm": 132.0,
+  "pulse": 1.625393177147159,
+  "cands": [
+   [
+    132.0,
+    1.625
+   ],
+   [
+    131.75,
+    1.617
+   ],
+   [
+    132.25,
+    1.603
+   ],
+   [
+    131.5,
+    1.576
+   ],
+   [
+    132.5,
+    1.568
+   ]
+  ],
+  "onsets_per_s": 1.8648435982386393,
+  "flux": 4.064285479153944,
+  "centroid": 710.1267108151637,
+  "low_db": -13.129963091632629,
+  "high_db": -23.064867480315858,
+  "lufs": -20.025884792922984,
+  "st_max": -15.527544127480791,
+  "st_min": -25.503833937050146,
+  "st_p10": -23.68856534835824,
+  "st_p90": -16.741492392911876,
+  "seconds": 116.36364583333334,
+  "best75_start": 38.5,
+  "best75_st": -20.823784200743187,
+  "id": "MUS-CAP-OUT-BATTLE",
+  "score_bpm": 132,
+  "meter": "4/4",
+  "key": "E minor",
+  "profile": "orchestral",
+  "sections": "intro drive 0s / A the motif fights 7s / B the patrol (Capital theme) 36s / C broadcast breakdown 66s / D climax 87s / outro drive 109s"
+ },
+ {
+  "bpm": 190.0,
+  "pulse": 2.194711588445763,
+  "cands": [
+   [
+    190.0,
+    2.195
+   ],
+   [
+    189.75,
+    2.194
+   ],
+   [
+    189.5,
+    2.194
+   ],
+   [
+    189.25,
+    2.193
+   ],
+   [
+    188.25,
+    2.193
+   ]
+  ],
+  "onsets_per_s": 0.49772727272727274,
+  "flux": 2.9376553137328996,
+  "centroid": 747.5148912088766,
+  "low_db": -12.387275493308664,
+  "high_db": -25.315631215348553,
+  "lufs": -20.010123851084227,
+  "st_max": -14.00402052933004,
+  "st_min": -27.24183568415783,
+  "st_p10": -26.042596408666608,
+  "st_p90": -15.946677406172604,
+  "seconds": 146.66666666666666,
+  "best75_start": 67.5,
+  "best75_st": -20.486368760084357,
+  "id": "MUS-CAP-OUT-EXP",
+  "score_bpm": 72,
+  "meter": "4/4",
+  "key": "A minor",
+  "profile": "orchestral",
+  "sections": "wind 0s / A cello and piano 13s / B the broadcast 53s / C strings gather 93s / wind 133s"
+ },
+ {
+  "bpm": 176.0,
+  "pulse": 1.2274850508855988,
+  "cands": [
+   [
+    176.0,
+    1.227
+   ],
+   [
+    176.25,
+    1.227
+   ],
+   [
+    175.75,
+    1.223
+   ],
+   [
+    176.5,
+    1.223
+   ],
+   [
+    175.5,
+    1.207
+   ]
+  ],
+  "onsets_per_s": 3.8133330685185367,
+  "flux": 3.3616157736764465,
+  "centroid": 819.5742942866086,
+  "low_db": -11.34932133050901,
+  "high_db": -21.99171074003147,
+  "lufs": -19.99326006618056,
+  "st_max": -15.625103246593792,
+  "st_min": -25.708492996218062,
+  "st_p10": -24.575629472338928,
+  "st_p90": -17.649507154850976,
+  "seconds": 109.09091666666667,
+  "best75_start": 9.5,
+  "best75_st": -19.4418236198851,
+  "id": "MUS-CAP-REF-BROKEN",
+  "score_bpm": 132,
+  "meter": "6/8",
+  "key": "E minor",
+  "profile": "orchestral",
+  "sections": "clutter 0s / A thin theme 11s / B holes 33s / flute drift 54s / A' thinner 66s / clutter, glimmer 87s / clutter again 98s"
+ },
+ {
+  "bpm": 100.0,
+  "pulse": 2.334780567290573,
+  "cands": [
+   [
+    100.0,
+    2.335
+   ],
+   [
+    100.25,
+    2.236
+   ],
+   [
+    99.75,
+    2.233
+   ],
+   [
+    100.5,
+    2.129
+   ],
+   [
+    99.5,
+    2.123
+   ]
+  ],
+  "onsets_per_s": 2.326388888888889,
+  "flux": 3.505453498841831,
+  "centroid": 751.0240304678774,
+  "low_db": -12.0713630213071,
+  "high_db": -21.988564051730243,
+  "lufs": -20.00897974746006,
+  "st_max": -16.047744721918974,
+  "st_min": -32.24914557900534,
+  "st_p10": -26.097643009728564,
+  "st_p90": -16.620448278038698,
+  "seconds": 115.2,
+  "best75_start": 30.0,
+  "best75_st": -21.032285975273673,
+  "id": "MUS-CAP-REF-RESTORED",
+  "score_bpm": 150,
+  "meter": "6/8",
+  "key": "E Dorian",
+  "profile": "orchestral",
+  "sections": "glimmer 0s / A theme whole 10s / B flute, breathing 29s / Capital tension 48s / C resolved motif 58s / A' tutti 77s / outro glimmer 106s"
+ },
+ {
+  "bpm": 190.0,
+  "pulse": 1.8295252985267432,
+  "cands": [
+   [
+    190.0,
+    1.83
+   ],
+   [
+    189.75,
+    1.828
+   ],
+   [
+    189.5,
+    1.827
+   ],
+   [
+    189.25,
+    1.826
+   ],
+   [
+    189.0,
+    1.825
+   ]
+  ],
+  "onsets_per_s": 0.5687499814860032,
+  "flux": 3.4931352169883483,
+  "centroid": 776.9509644157566,
+  "low_db": -11.612637664459648,
+  "high_db": -23.177457296493564,
+  "lufs": -20.018517485462063,
+  "st_max": -15.024240394673674,
+  "st_min": -26.267096312566963,
+  "st_p10": -23.853206789057825,
+  "st_p90": -17.78942653851732,
+  "seconds": 147.6923125,
+  "best75_start": 0.0,
+  "best75_st": -20.570827496010665,
+  "id": "MUS-CAP-RESTORED",
+  "score_bpm": 104,
+  "meter": "4/4",
+  "key": "D major",
+  "profile": "orchestral",
+  "sections": "intro 0s / A the city, human 9s / B four voices weave 46s / C gentle 83s / D resolved tutti 102s / outro 138s"
+ },
+ {
+  "bpm": 152.0,
+  "pulse": 1.5827411899797523,
+  "cands": [
+   [
+    152.0,
+    1.583
+   ],
+   [
+    151.75,
+    1.569
+   ],
+   [
+    152.25,
+    1.549
+   ],
+   [
+    151.5,
+    1.522
+   ],
+   [
+    152.5,
+    1.509
+   ]
+  ],
+  "onsets_per_s": 2.1374999628906255,
+  "flux": 4.122438153774361,
+  "centroid": 755.6794011366433,
+  "low_db": -12.720109660380697,
+  "high_db": -21.336582859514333,
+  "lufs": -20.030124877316776,
+  "st_max": -16.789161811689276,
+  "st_min": -24.711177354996753,
+  "st_p10": -22.74915852808188,
+  "st_p90": -17.88732505770634,
+  "seconds": 126.31579166666667,
+  "best75_start": 48.5,
+  "best75_st": -19.207908983394137,
+  "id": "MUS-CAP-RIFT",
+  "score_bpm": 152,
+  "meter": "4/4",
+  "key": "D minor",
+  "profile": "orchestral",
+  "sections": "intro pulse 0s / A D.N.A. waltz cracks 6s / B Buffet + Dump collide 32s / C Gainlands vs the grid 57s / D all four 82s / E dissolve 107s / outro pulse 120s"
+ },
+ {
+  "bpm": 140.0,
+  "pulse": 1.2778994376007728,
+  "cands": [
+   [
+    140.0,
+    1.278
+   ],
+   [
+    140.25,
+    1.27
+   ],
+   [
+    139.75,
+    1.269
+   ],
+   [
+    139.5,
+    1.252
+   ],
+   [
+    140.5,
+    1.248
+   ]
+  ],
+  "onsets_per_s": 0.9779411015670112,
+  "flux": 4.591725489415827,
+  "centroid": 778.5760836194862,
+  "low_db": -13.143892496305767,
+  "high_db": -21.938198245738747,
+  "lufs": -20.04099463717622,
+  "st_max": -17.595876185174422,
+  "st_min": -23.670327946004022,
+  "st_p10": -23.072936616419497,
+  "st_p90": -17.971962441905525,
+  "seconds": 116.5714375,
+  "best75_start": 32.5,
+  "best75_st": -19.35790887707659,
+  "id": "MUS-CASTLE-BATTLE",
+  "score_bpm": 140,
+  "meter": "4/4",
+  "key": "G minor",
+  "profile": "orchestral",
+  "sections": "intro gavotte 0s / A Primm and his reflection 7s / B the Capital gavotte 34s / C resistance: the motif vs its mirror 62s / D climax 82s / outro gavotte 110s"
+ },
+ {
+  "bpm": 190.0,
+  "pulse": 1.6166895775692134,
+  "cands": [
+   [
+    190.0,
+    1.617
+   ],
+   [
+    189.75,
+    1.6
+   ],
+   [
+    189.5,
+    1.585
+   ],
+   [
+    189.25,
+    1.571
+   ],
+   [
+    189.0,
+    1.556
+   ]
+  ],
+  "onsets_per_s": 1.3111111111111111,
+  "flux": 3.1635894183530104,
+  "centroid": 855.3072305748843,
+  "low_db": -11.266542546371511,
+  "high_db": -20.443293087626145,
+  "lufs": -19.99738901976855,
+  "st_max": -16.997539450840993,
+  "st_min": -25.90904793610917,
+  "st_p10": -22.573425572410276,
+  "st_p90": -17.633627562081568,
+  "seconds": 135.0,
+  "best75_start": 20.0,
+  "best75_st": -19.387618307803823,
+  "id": "MUS-CASTLE-EXP",
+  "score_bpm": 96,
+  "meter": "3/4",
+  "key": "G major",
+  "profile": "orchestral",
+  "sections": "intro court 0s / A minuet 8s / B trio, Path ghosts 38s / A' the symmetry cracks 68s / C exposed (E minor) 98s / outro court 128s"
+ },
+ {
+  "bpm": 168.0,
+  "pulse": 1.789644318778531,
+  "cands": [
+   [
+    168.0,
+    1.79
+   ],
+   [
+    167.75,
+    1.79
+   ],
+   [
+    168.25,
+    1.789
+   ],
+   [
+    167.5,
+    1.788
+   ],
+   [
+    168.5,
+    1.788
+   ]
+  ],
+  "onsets_per_s": 1.0572916896113649,
+  "flux": 2.653525579015397,
+  "centroid": 1101.8125685364248,
+  "low_db": -10.732813354346867,
+  "high_db": -24.48297145794777,
+  "lufs": -20.00847597447792,
+  "st_max": -16.419597071932753,
+  "st_min": -29.25630466983665,
+  "st_p10": -24.870803002162695,
+  "st_p90": -18.01614617746742,
+  "seconds": 137.14285416666667,
+  "best75_start": 0.0,
+  "best75_st": -20.56644586758919,
+  "id": "MUS-CREASE",
+  "score_bpm": 84,
+  "meter": "4/4",
+  "key": "F major",
+  "profile": "orchestral",
+  "sections": "intro piano 0s / A clarinet tune 11s / B the motif, Path colours 57s / A' strings join 91s / outro piano 126s"
+ },
+ {
+  "bpm": 173.25,
+  "pulse": 1.7554643390874776,
+  "cands": [
+   [
+    173.25,
+    1.755
+   ],
+   [
+    173.0,
+    1.755
+   ],
+   [
+    172.75,
+    1.755
+   ],
+   [
+    173.5,
+    1.755
+   ],
+   [
+    173.75,
+    1.754
+   ]
+  ],
+  "onsets_per_s": 0.9983959878412395,
+  "flux": 3.337711290638095,
+  "centroid": 766.094513623538,
+  "low_db": -12.734944339723363,
+  "high_db": -25.026238990077125,
+  "lufs": -20.014911778726315,
+  "st_max": -14.702766760290713,
+  "st_min": -51.27062163625536,
+  "st_p10": -24.31964072911269,
+  "st_p90": -18.016882042683033,
+  "seconds": 301.48358333333334,
+  "best75_start": 13.5,
+  "best75_st": -19.25484038969771,
+  "id": "MUS-CREDITS",
+  "score_bpm": 96,
+  "meter": "4/4",
+  "key": "D major",
+  "profile": "orchestral",
+  "sections": "intro 0s / Crosspath 10s / Gainlands 55s / D.N.A. 95s / Buffet 125s / Dump 159s / adventure 175s / lullaby 209s / finale 243s / tender close 276s"
+ },
+ {
+  "bpm": 143.75,
+  "pulse": 0.9287447569156247,
+  "cands": [
+   [
+    143.75,
+    0.929
+   ],
+   [
+    144.0,
+    0.926
+   ],
+   [
+    143.5,
+    0.923
+   ],
+   [
+    144.25,
+    0.922
+   ],
+   [
+    143.25,
+    0.917
+   ]
+  ],
+  "onsets_per_s": 0.85,
+  "flux": 3.5150345567190078,
+  "centroid": 458.396214982986,
+  "low_db": -6.492184153350969,
+  "high_db": -27.789755022969096,
+  "lufs": -20.028940773007356,
+  "st_max": -15.929077433012873,
+  "st_min": -24.322242609191324,
+  "st_p10": -22.81777332224965,
+  "st_p90": -18.195177447686742,
+  "seconds": 120.0,
+  "best75_start": 31.5,
+  "best75_st": -19.401975389340592,
+  "id": "MUS-DECK",
+  "score_bpm": 72,
+  "meter": "4/4",
+  "key": "F major",
+  "profile": "orchestral",
+  "sections": "A chords 0s / B question 27s / C cello 53s / A' chords 80s / A again 107s"
+ },
+ {
+  "bpm": 156.0,
+  "pulse": 2.0601405130844417,
+  "cands": [
+   [
+    156.0,
+    2.06
+   ],
+   [
+    156.25,
+    2.06
+   ],
+   [
+    155.75,
+    2.06
+   ],
+   [
+    156.5,
+    2.059
+   ],
+   [
+    156.75,
+    2.058
+   ]
+  ],
+  "onsets_per_s": 0.9672618927670896,
+  "flux": 2.486559985010695,
+  "centroid": 780.6371695638192,
+  "low_db": -10.607452690112307,
+  "high_db": -29.652195302527158,
+  "lufs": -19.98965758066912,
+  "st_max": -15.604954037423289,
+  "st_min": -29.571282477035577,
+  "st_p10": -25.59826450734889,
+  "st_p90": -17.107813248058616,
+  "seconds": 129.23077083333334,
+  "best75_start": 33.5,
+  "best75_st": -19.28331090238273,
+  "id": "MUS-FOREST",
+  "score_bpm": 78,
+  "meter": "6/8",
+  "key": "A minor",
+  "profile": "orchestral",
+  "sections": "night 0s / fragments 18s / warmth 37s / the road 55s / dark cello 74s / warmth' 92s / night again 111s"
+ },
+ {
+  "bpm": 140.0,
+  "pulse": 1.9311022940680713,
+  "cands": [
+   [
+    140.0,
+    1.931
+   ],
+   [
+    139.75,
+    1.93
+   ],
+   [
+    140.25,
+    1.93
+   ],
+   [
+    139.5,
+    1.928
+   ],
+   [
+    140.5,
+    1.926
+   ]
+  ],
+  "onsets_per_s": 1.32540360112929,
+  "flux": 2.0976041100246885,
+  "centroid": 497.6551322408777,
+  "low_db": -14.064750491161455,
+  "high_db": -29.69745885007673,
+  "lufs": -19.99414375523081,
+  "st_max": -14.677211982521543,
+  "st_min": -34.84183077951752,
+  "st_p10": -27.556845137934722,
+  "st_p90": -16.79981528198464,
+  "seconds": 64.88589583333334,
+  "best75_start": 0.0,
+  "best75_st": -22.48289905069659,
+  "id": "MUS-GALLERY",
+  "score_bpm": 70,
+  "meter": "3/4",
+  "key": "G minor -> Bb major",
+  "profile": "orchestral",
+  "sections": "piano alone 0s / four notes 10s / the missing answer 21s / cello 26s / Bb, held 46s"
+ },
+ {
+  "bpm": 142.0,
+  "pulse": 1.9434897086589364,
+  "cands": [
+   [
+    142.0,
+    1.943
+   ],
+   [
+    142.25,
+    1.87
+   ],
+   [
+    141.75,
+    1.853
+   ],
+   [
+    142.5,
+    1.79
+   ],
+   [
+    141.5,
+    1.763
+   ]
+  ],
+  "onsets_per_s": 2.966550804322522,
+  "flux": 4.266172307517867,
+  "centroid": 989.2527044533006,
+  "low_db": -10.560116362557253,
+  "high_db": -15.75610340848715,
+  "lufs": -20.01455704668512,
+  "st_max": -16.28050606354202,
+  "st_min": -26.542025777682415,
+  "st_p10": -23.423588055635985,
+  "st_p90": -17.42746014902676,
+  "seconds": 121.69014583333333,
+  "best75_start": 42.5,
+  "best75_st": -20.771039479300075,
+  "id": "MUS-GOUR-BATTLE",
+  "score_bpm": 142,
+  "meter": "4/4",
+  "key": "Bb major",
+  "profile": "orchestral",
+  "sections": "intro bed 0s / A showtune 7s / B minor turn 34s / drop 61s / finale 88s / outro bed 115s"
+ },
+ {
+  "bpm": 128.0,
+  "pulse": 1.9352701146445774,
+  "cands": [
+   [
+    128.0,
+    1.935
+   ],
+   [
+    127.75,
+    1.917
+   ],
+   [
+    128.25,
+    1.882
+   ],
+   [
+    127.5,
+    1.846
+   ],
+   [
+    128.5,
+    1.809
+   ]
+  ],
+  "onsets_per_s": 2.5733333333333333,
+  "flux": 3.7056730861448424,
+  "centroid": 1011.9937665552922,
+  "low_db": -12.29543313732363,
+  "high_db": -17.916133838225672,
+  "lufs": -20.0229048886101,
+  "st_max": -15.743618297152166,
+  "st_min": -29.782837456716656,
+  "st_p10": -26.31348444764824,
+  "st_p90": -16.909458610750168,
+  "seconds": 150.0,
+  "best75_start": 0.0,
+  "best75_st": -19.99565021325858,
+  "id": "MUS-GOUR-BOSS",
+  "score_bpm": 128,
+  "meter": "4/4",
+  "key": "F minor",
+  "profile": "orchestral",
+  "sections": "intro mask 0s / A borrowed elegance 8s / B warmth peels 38s / C disguise lost 68s / D warped drop 98s / wind-down 135s / outro mask 142s"
+ },
+ {
+  "bpm": 140.0,
+  "pulse": 1.9128241278573421,
+  "cands": [
+   [
+    140.0,
+    1.913
+   ],
+   [
+    139.75,
+    1.884
+   ],
+   [
+    140.25,
+    1.832
+   ],
+   [
+    139.5,
+    1.805
+   ],
+   [
+    140.5,
+    1.696
+   ]
+  ],
+  "onsets_per_s": 4.156250300654681,
+  "flux": 4.866019771890904,
+  "centroid": 795.2509537792056,
+  "low_db": -10.010653613368689,
+  "high_db": -19.68602304576479,
+  "lufs": -20.045240577357355,
+  "st_max": -16.674213071674608,
+  "st_min": -26.125889285365265,
+  "st_p10": -22.315142047284272,
+  "st_p90": -18.458467291629315,
+  "seconds": 123.4285625,
+  "best75_start": 45.5,
+  "best75_st": -20.437179991783978,
+  "id": "MUS-GOUR-DUN-BATTLE",
+  "score_bpm": 140,
+  "meter": "4/4",
+  "key": "G minor",
+  "profile": "orchestral",
+  "sections": "intro bed 0s / A brass theme 7s / B tension 34s / C machine drop 62s / D tutti 89s / outro bed 117s"
+ },
+ {
+  "bpm": 112.0,
+  "pulse": 2.080990328747058,
+  "cands": [
+   [
+    112.0,
+    2.081
+   ],
+   [
+    112.25,
+    2.0
+   ],
+   [
+    111.75,
+    1.949
+   ],
+   [
+    111.5,
+    1.76
+   ],
+   [
+    112.5,
+    1.746
+   ]
+  ],
+  "onsets_per_s": 5.432291784554943,
+  "flux": 3.2737134767630964,
+  "centroid": 1168.3945428770917,
+  "low_db": -13.166206376029344,
+  "high_db": -19.34320995278327,
+  "lufs": -20.004246129395177,
+  "st_max": -15.106653732207961,
+  "st_min": -27.36437606672759,
+  "st_p10": -26.609016947670543,
+  "st_p90": -17.39196644339789,
+  "seconds": 137.14285416666667,
+  "best75_start": 25.0,
+  "best75_st": -19.601764839392732,
+  "id": "MUS-GOUR-DUN-EXP",
+  "score_bpm": 112,
+  "meter": "4/4",
+  "key": "D minor",
+  "profile": "orchestral",
+  "sections": "machinery 0s / A cold theme 17s / B assembly line 51s / A' strings 77s / machinery again 120s"
+ },
+ {
+  "bpm": 132.0,
+  "pulse": 1.9617118559622346,
+  "cands": [
+   [
+    132.0,
+    1.962
+   ],
+   [
+    131.75,
+    1.934
+   ],
+   [
+    132.25,
+    1.907
+   ],
+   [
+    131.5,
+    1.817
+   ],
+   [
+    132.5,
+    1.817
+   ]
+  ],
+  "onsets_per_s": 2.7414060269038063,
+  "flux": 4.090867554867241,
+  "centroid": 993.7293645484676,
+  "low_db": -10.795243111967274,
+  "high_db": -18.17152594704556,
+  "lufs": -20.03387124620473,
+  "st_max": -15.697326166250308,
+  "st_min": -34.13452491565986,
+  "st_p10": -24.093747839298317,
+  "st_p90": -17.394720168301742,
+  "seconds": 116.36364583333334,
+  "best75_start": 34.5,
+  "best75_st": -19.772660540641375,
+  "id": "MUS-GOUR-EXP",
+  "score_bpm": 132,
+  "meter": "4/4",
+  "key": "F major",
+  "profile": "orchestral",
+  "sections": "intro 0s / A verse 7s / A' big band 36s / drop 66s / finale 94s / outro 109s"
+ },
+ {
+  "bpm": 124.0,
+  "pulse": 2.045521931345107,
+  "cands": [
+   [
+    124.0,
+    2.046
+   ],
+   [
+    123.75,
+    2.025
+   ],
+   [
+    124.25,
+    1.999
+   ],
+   [
+    123.5,
+    1.931
+   ],
+   [
+    124.5,
+    1.929
+   ]
+  ],
+  "onsets_per_s": 1.7308333483579283,
+  "flux": 3.678862721135979,
+  "centroid": 1142.4741998532988,
+  "low_db": -12.520112818240847,
+  "high_db": -17.799912407743818,
+  "lufs": -20.019668509904477,
+  "st_max": -14.542738702856337,
+  "st_min": -32.37566207725277,
+  "st_p10": -26.300837366375763,
+  "st_p90": -16.595513166063274,
+  "seconds": 154.83870833333333,
+  "best75_start": 61.5,
+  "best75_st": -19.817730096590754,
+  "id": "MUS-GOUR-FREED",
+  "score_bpm": 124,
+  "meter": "4/4",
+  "key": "F major",
+  "profile": "orchestral",
+  "sections": "sparkle 0s / A cello 8s / A' the house sings 39s / feast drop 70s / climb 101s / G major tutti 108s / home 139s / sparkle again 147s"
+ },
+ {
+  "bpm": 190.0,
+  "pulse": 1.6174642048748886,
+  "cands": [
+   [
+    190.0,
+    1.617
+   ],
+   [
+    189.75,
+    1.617
+   ],
+   [
+    189.5,
+    1.616
+   ],
+   [
+    189.25,
+    1.615
+   ],
+   [
+    189.0,
+    1.614
+   ]
+  ],
+  "onsets_per_s": 0.9348994837703659,
+  "flux": 2.802711468402463,
+  "centroid": 627.9988005394254,
+  "low_db": -11.78197895170927,
+  "high_db": -26.988448361287418,
+  "lufs": -20.00011568148741,
+  "st_max": -16.800352792659,
+  "st_min": -51.78958254389195,
+  "st_p10": -25.591536074859263,
+  "st_p90": -18.456192445799523,
+  "seconds": 71.66545833333333,
+  "best75_start": 0.0,
+  "best75_st": -21.35740827091379,
+  "id": "MUS-GOUR-RELEASE",
+  "score_bpm": 76,
+  "meter": "4/4",
+  "key": "F major",
+  "profile": "orchestral",
+  "sections": "opening 0s / cello theme 13s / violins 38s / resolution 50s / held chord 63s"
+ },
+ {
+  "bpm": 144.0,
+  "pulse": 1.087430234027851,
+  "cands": [
+   [
+    144.0,
+    1.087
+   ],
+   [
+    143.75,
+    1.072
+   ],
+   [
+    144.25,
+    1.07
+   ],
+   [
+    144.5,
+    1.009
+   ],
+   [
+    143.5,
+    0.964
+   ]
+  ],
+  "onsets_per_s": 3.58125,
+  "flux": 4.3573366579080455,
+  "centroid": 705.4700998509568,
+  "low_db": -12.65974307907662,
+  "high_db": -23.03681988073774,
+  "lufs": -20.017820631262246,
+  "st_max": -17.35111212899229,
+  "st_min": -25.387932992000575,
+  "st_p10": -22.057706122061266,
+  "st_p90": -18.26462542979031,
+  "seconds": 106.66666666666667,
+  "best75_start": 4.5,
+  "best75_st": -20.29027944605478,
+  "id": "MUS-GRAVE-BATTLE",
+  "score_bpm": 144,
+  "meter": "4/4",
+  "key": "Bb minor",
+  "profile": "orchestral",
+  "sections": "bed 0s / A the hum 7s / B motif 33s / C bones 60s / D tension 87s / bed 100s"
+ },
+ {
+  "bpm": 190.0,
+  "pulse": 1.3848310476920023,
+  "cands": [
+   [
+    190.0,
+    1.385
+   ],
+   [
+    189.75,
+    1.383
+   ],
+   [
+    189.5,
+    1.38
+   ],
+   [
+    189.25,
+    1.378
+   ],
+   [
+    189.0,
+    1.375
+   ]
+  ],
+  "onsets_per_s": 1.5583333333333333,
+  "flux": 2.5275511706766416,
+  "centroid": 679.0764719079117,
+  "low_db": -12.396995179116182,
+  "high_db": -30.004562299577394,
+  "lufs": -19.986346881913693,
+  "st_max": -16.189636627502743,
+  "st_min": -28.413677250831697,
+  "st_p10": -24.521996941231063,
+  "st_p90": -17.529788039102414,
+  "seconds": 120.0,
+  "best75_start": 0.0,
+  "best75_st": -20.28544027942064,
+  "id": "MUS-GRAVE-EXP",
+  "score_bpm": 96,
+  "meter": "3/4",
+  "key": "G minor",
+  "profile": "orchestral",
+  "sections": "lanterns 0s / A the hum (bassoon, then Hob) 8s / B amusing 38s / C mist 68s / D all hum 98s / lanterns 112s"
+ },
+ {
+  "bpm": 160.0,
+  "pulse": 2.293096358720619,
+  "cands": [
+   [
+    160.0,
+    2.293
+   ],
+   [
+    160.25,
+    2.128
+   ],
+   [
+    159.75,
+    2.128
+   ],
+   [
+    160.5,
+    1.963
+   ],
+   [
+    159.5,
+    1.962
+   ]
+  ],
+  "onsets_per_s": 5.458333333333333,
+  "flux": 6.745685899358785,
+  "centroid": 417.3998024282444,
+  "low_db": -2.545942712980505,
+  "high_db": -18.07019144300135,
+  "lufs": -20.04732898033785,
+  "st_max": -16.934708849964128,
+  "st_min": -26.055785765479595,
+  "st_p10": -22.596801899619912,
+  "st_p90": -18.25955238004654,
+  "seconds": 144.0,
+  "best75_start": 66.5,
+  "best75_st": -19.779402860930023,
+  "id": "MUS-LAB-BATTLE",
+  "score_bpm": 160,
+  "meter": "4/4",
+  "key": "F# minor",
+  "profile": "orchestral",
+  "sections": "bed 0s / A ostinato + riff 6s / B Path answers 30s / C quiet 54s / drop 78s / D glitch 114s / bed 138s"
+ },
+ {
+  "bpm": 190.0,
+  "pulse": 2.300958927692675,
+  "cands": [
+   [
+    190.0,
+    2.301
+   ],
+   [
+    189.75,
+    2.3
+   ],
+   [
+    189.5,
+    2.3
+   ],
+   [
+    189.25,
+    2.3
+   ],
+   [
+    189.0,
+    2.3
+   ]
+  ],
+  "onsets_per_s": 0.608004449272869,
+  "flux": 2.24052512551453,
+  "centroid": 759.030394243707,
+  "low_db": -14.9907935104019,
+  "high_db": -24.41969328728065,
+  "lufs": -20.024672343399732,
+  "st_max": -15.873066593433434,
+  "st_min": -49.29294380700523,
+  "st_p10": -31.955471796782803,
+  "st_p90": -17.396336576344403,
+  "seconds": 70.72316666666667,
+  "best75_start": 0.0,
+  "best75_st": -24.59144315334217,
+  "id": "MUS-LAB-CELL",
+  "score_bpm": 66,
+  "meter": "4/4",
+  "key": "E major",
+  "profile": "orchestral",
+  "sections": "marks 0s / cello 14s / the lullaby, four notes 29s / warmth 44s / held 58s"
+ },
+ {
+  "bpm": 150.0,
+  "pulse": 2.4805467461944577,
+  "cands": [
+   [
+    150.0,
+    2.481
+   ],
+   [
+    150.25,
+    2.271
+   ],
+   [
+    149.75,
+    2.268
+   ],
+   [
+    150.5,
+    2.064
+   ],
+   [
+    149.5,
+    2.058
+   ]
+  ],
+  "onsets_per_s": 5.052083333333334,
+  "flux": 6.4161226004980945,
+  "centroid": 436.46851862343004,
+  "low_db": -2.835178359842285,
+  "high_db": -17.881195833251162,
+  "lufs": -20.045101664516984,
+  "st_max": -16.490786576128293,
+  "st_min": -27.421864536950174,
+  "st_p10": -23.51299856750973,
+  "st_p90": -17.907583519321012,
+  "seconds": 153.6,
+  "best75_start": 61.5,
+  "best75_st": -19.067172822347107,
+  "id": "MUS-LAB-EXP",
+  "score_bpm": 150,
+  "meter": "4/4",
+  "key": "A minor",
+  "profile": "orchestral",
+  "sections": "bed 0s / A grid + cello 13s / B breakdown 38s / drop 1 64s / C glitch 90s / drop 2 115s / bed 141s"
+ },
+ {
+  "bpm": 190.0,
+  "pulse": 2.013802712992703,
+  "cands": [
+   [
+    190.0,
+    2.014
+   ],
+   [
+    189.75,
+    2.013
+   ],
+   [
+    189.5,
+    2.012
+   ],
+   [
+    189.25,
+    2.011
+   ],
+   [
+    189.0,
+    2.01
+   ]
+  ],
+  "onsets_per_s": 0.6222326647843048,
+  "flux": 3.1055815111115193,
+  "centroid": 939.1767571669404,
+  "low_db": -11.735004031962823,
+  "high_db": -24.1505828498955,
+  "lufs": -20.015141678720894,
+  "st_max": -17.638269024801268,
+  "st_min": -54.99608595682015,
+  "st_p10": -23.46394457349693,
+  "st_p90": -18.492455441981217,
+  "seconds": 77.1415625,
+  "best75_start": 0.0,
+  "best75_st": -21.154452846797504,
+  "id": "MUS-LAB-RESCUE",
+  "score_bpm": 80,
+  "meter": "4/4",
+  "key": "A major",
+  "profile": "orchestral",
+  "sections": "urgency 0s / turn 18s / relief 24s / answered 48s / breath 60s"
+ },
+ {
+  "bpm": 183.25,
+  "pulse": 1.8225714274137925,
+  "cands": [
+   [
+    183.25,
+    1.823
+   ],
+   [
+    183.5,
+    1.821
+   ],
+   [
+    184.75,
+    1.821
+   ],
+   [
+    185.0,
+    1.821
+   ],
+   [
+    184.5,
+    1.821
+   ]
+  ],
+  "onsets_per_s": 0.9267245907392274,
+  "flux": 2.24491343770151,
+  "centroid": 704.2447577044179,
+  "low_db": -12.083043015277568,
+  "high_db": -33.944242872713545,
+  "lufs": -19.9854435709448,
+  "st_max": -17.24755516802404,
+  "st_min": -48.426560185064936,
+  "st_p10": -25.598468428732197,
+  "st_p90": -17.46952713822052,
+  "seconds": 36.68835416666667,
+  "best75_start": 0.0,
+  "best75_st": -22.129708392496386,
+  "id": "MUS-LULLABY",
+  "score_bpm": 70,
+  "meter": "4/4",
+  "key": "D minor",
+  "profile": "orchestral",
+  "sections": "harp 0s / the lullaby 3s / resolution 21s"
+ },
+ {
+  "bpm": 176.5,
+  "pulse": 1.6103567391282227,
+  "cands": [
+   [
+    176.5,
+    1.61
+   ],
+   [
+    176.25,
+    1.61
+   ],
+   [
+    176.0,
+    1.609
+   ],
+   [
+    176.75,
+    1.609
+   ],
+   [
+    175.75,
+    1.608
+   ]
+  ],
+  "onsets_per_s": 1.29479163856789,
+  "flux": 2.1115583548553176,
+  "centroid": 1202.3856487707983,
+  "low_db": -11.147500363895489,
+  "high_db": -24.492993642852298,
+  "lufs": -19.984998498481442,
+  "st_max": -15.301155272949437,
+  "st_min": -28.537100937144547,
+  "st_p10": -26.866748171963234,
+  "st_p90": -17.378291853640444,
+  "seconds": 87.27272916666666,
+  "best75_start": 4.0,
+  "best75_st": -21.59571848294499,
+  "id": "MUS-MAREN",
+  "score_bpm": 66,
+  "meter": "3/4",
+  "key": "G minor",
+  "profile": "orchestral",
+  "sections": "A clarinet 0s / B cello 22s / C bare 44s / A' duet 66s"
+ },
+ {
+  "bpm": 190.0,
+  "pulse": 1.744219956323924,
+  "cands": [
+   [
+    190.0,
+    1.744
+   ],
+   [
+    189.75,
+    1.743
+   ],
+   [
+    189.5,
+    1.742
+   ],
+   [
+    189.25,
+    1.74
+   ],
+   [
+    189.0,
+    1.739
+   ]
+  ],
+  "onsets_per_s": 1.5197446056311044,
+  "flux": 2.202955667245687,
+  "centroid": 685.3002311944634,
+  "low_db": -12.372208876356915,
+  "high_db": -31.938111264701597,
+  "lufs": -19.977230543450986,
+  "st_max": -14.246133463519056,
+  "st_min": -48.451523558616614,
+  "st_p10": -28.580132614097476,
+  "st_p90": -16.243582632427028,
+  "seconds": 77.644625,
+  "best75_start": 0.0,
+  "best75_st": -22.53423382274831,
+  "id": "MUS-MEM-01",
+  "score_bpm": 72,
+  "meter": "4/4",
+  "key": "F major",
+  "profile": "orchestral",
+  "sections": "piano 0s / humming 13s / four colours 33s / crossroads 47s / slipping away 67s"
+ },
+ {
+  "bpm": 157.0,
+  "pulse": 2.0097060056003864,
+  "cands": [
+   [
+    157.0,
+    2.01
+   ],
+   [
+    156.75,
+    2.009
+   ],
+   [
+    157.25,
+    2.008
+   ],
+   [
+    157.75,
+    2.007
+   ],
+   [
+    157.5,
+    2.007
+   ]
+  ],
+  "onsets_per_s": 0.7671477814307454,
+  "flux": 2.0975892636749935,
+  "centroid": 530.1785643148763,
+  "low_db": -9.353176429997163,
+  "high_db": -34.89926843207532,
+  "lufs": -19.98635220844185,
+  "st_max": -17.597117107038454,
+  "st_min": -48.65423845689664,
+  "st_p10": -22.98899063874301,
+  "st_p90": -18.158219655660357,
+  "seconds": 84.7294375,
+  "best75_start": 3.5,
+  "best75_st": -20.068582339295254,
+  "id": "MUS-MEM-02",
+  "score_bpm": 60,
+  "meter": "4/4",
+  "key": "D minor -> F major",
+  "profile": "orchestral",
+  "sections": "white room 0s / separated notes 8s / the cello remembers 48s / F major 64s"
+ },
+ {
+  "bpm": 184.0,
+  "pulse": 1.9867253403613225,
+  "cands": [
+   [
+    184.0,
+    1.987
+   ],
+   [
+    184.25,
+    1.986
+   ],
+   [
+    184.5,
+    1.986
+   ],
+   [
+    183.75,
+    1.983
+   ],
+   [
+    184.75,
+    1.98
+   ]
+  ],
+  "onsets_per_s": 1.2439083622113678,
+  "flux": 2.992718905745239,
+  "centroid": 769.93183052113,
+  "low_db": -12.034061275745309,
+  "high_db": -25.93284201917838,
+  "lufs": -20.009232513484033,
+  "st_max": -16.525613418874535,
+  "st_min": -51.38590318148646,
+  "st_p10": -23.527605199472422,
+  "st_p90": -18.62517286661788,
+  "seconds": 77.98002083333333,
+  "best75_start": 0.0,
+  "best75_st": -21.201277037095664,
+  "id": "MUS-MEM-03",
+  "score_bpm": 92,
+  "meter": "4/4",
+  "key": "C minor -> Eb major",
+  "profile": "orchestral",
+  "sections": "royal phrase 0s / the pulse cuts in 21s / Maren's admission 47s / hope 63s"
+ },
+ {
+  "bpm": 190.0,
+  "pulse": 2.198229389095944,
+  "cands": [
+   [
+    190.0,
+    2.198
+   ],
+   [
+    189.75,
+    2.198
+   ],
+   [
+    189.5,
+    2.197
+   ],
+   [
+    189.25,
+    2.197
+   ],
+   [
+    189.0,
+    2.197
+   ]
+  ],
+  "onsets_per_s": 0.5820801766936714,
+  "flux": 2.3086668763584854,
+  "centroid": 726.500069641068,
+  "low_db": -10.27105780351302,
+  "high_db": -24.421672069702,
+  "lufs": -20.01578252172384,
+  "st_max": -15.119206828499252,
+  "st_min": -48.82136072158574,
+  "st_p10": -29.39522989233382,
+  "st_p90": -16.74338277082002,
+  "seconds": 77.3089375,
+  "best75_start": 0.0,
+  "best75_st": -23.059123466562877,
+  "id": "MUS-MEM-04",
+  "score_bpm": 66,
+  "meter": "4/4",
+  "key": "D major",
+  "profile": "orchestral",
+  "sections": "uncertain 0s / the lullaby in focus 14s / held 36s / crossroads, open 44s / held fifth 62s"
+ },
+ {
+  "bpm": 132.0,
+  "pulse": 2.017352375300527,
+  "cands": [
+   [
+    132.0,
+    2.017
+   ],
+   [
+    131.75,
+    1.987
+   ],
+   [
+    132.25,
+    1.969
+   ],
+   [
+    132.5,
+    1.88
+   ],
+   [
+    131.5,
+    1.873
+   ]
+  ],
+  "onsets_per_s": 4.51000011744792,
+  "flux": 6.59869261026861,
+  "centroid": 1762.1253935500072,
+  "low_db": -8.182465139391276,
+  "high_db": -10.851129546828027,
+  "lufs": -20.190317420914944,
+  "st_max": -17.724248603287705,
+  "st_min": -25.450950521502406,
+  "st_p10": -23.849109091832844,
+  "st_p90": -18.320890658266524,
+  "seconds": 72.72727083333334,
+  "best75_start": 0.0,
+  "best75_st": -20.554922900805806,
+  "id": "MUS-MINIGAME-BEEF",
+  "score_bpm": 132,
+  "meter": "4/4",
+  "key": "A major",
+  "profile": "rock",
+  "sections": "count-in 0s / A workout 4s / B lead + count 18s / cool-down 33s / build 40s / drop 47s / count-in 69s"
+ },
+ {
+  "bpm": 138.0,
+  "pulse": 1.9673005645853336,
+  "cands": [
+   [
+    138.0,
+    1.967
+   ],
+   [
+    137.75,
+    1.857
+   ],
+   [
+    138.25,
+    1.828
+   ],
+   [
+    138.5,
+    1.667
+   ],
+   [
+    137.5,
+    1.657
+   ]
+  ],
+  "onsets_per_s": 3.450000449218809,
+  "flux": 3.744515509010998,
+  "centroid": 1375.0202571279597,
+  "low_db": -13.726722159359895,
+  "high_db": -17.340069066930162,
+  "lufs": -20.01482995543549,
+  "st_max": -14.40867862406075,
+  "st_min": -28.47625156499946,
+  "st_p10": -25.74946339756889,
+  "st_p90": -17.15165303383243,
+  "seconds": 76.52172916666666,
+  "best75_start": 0.0,
+  "best75_st": -21.257289529936106,
+  "id": "MUS-MINIGAME-GOUR",
+  "score_bpm": 138,
+  "meter": "4/4",
+  "key": "C major",
+  "profile": "orchestral",
+  "sections": "studio intro 0s / A theme 7s / B exchange 35s / A' studio band 49s / studio intro again 70s"
+ },
+ {
+  "bpm": 110.0,
+  "pulse": 1.1360343053955013,
+  "cands": [
+   [
+    110.0,
+    1.136
+   ],
+   [
+    110.25,
+    1.13
+   ],
+   [
+    109.75,
+    1.127
+   ],
+   [
+    109.5,
+    1.117
+   ],
+   [
+    110.5,
+    1.115
+   ]
+  ],
+  "onsets_per_s": 2.979166522995442,
+  "flux": 1.5558490587291707,
+  "centroid": 1186.3682949965446,
+  "low_db": -17.392915539278604,
+  "high_db": -28.34444133181176,
+  "lufs": -19.969224259893128,
+  "st_max": -16.494433255102642,
+  "st_min": -34.6198951618939,
+  "st_p10": -30.721376968369082,
+  "st_p90": -17.724802866246836,
+  "seconds": 78.54545833333333,
+  "best75_start": 0.0,
+  "best75_st": -22.43008939420439,
+  "id": "MUS-MINIGAME-NECRO",
+  "score_bpm": 110,
+  "meter": "3/4",
+  "key": "A minor",
+  "profile": "orchestral",
+  "sections": "intro 0s / A cells 6s / B the question 33s / A' together 46s / outro 72s"
+ },
+ {
+  "bpm": 150.0,
+  "pulse": 2.475803659246421,
+  "cands": [
+   [
+    150.0,
+    2.476
+   ],
+   [
+    150.25,
+    2.332
+   ],
+   [
+    149.75,
+    2.331
+   ],
+   [
+    100.0,
+    2.223
+   ],
+   [
+    150.5,
+    2.188
+   ]
+  ],
+  "onsets_per_s": 4.973958333333334,
+  "flux": 4.8538585994313586,
+  "centroid": 1054.0050660661298,
+  "low_db": -15.570192089959104,
+  "high_db": -19.083002530870356,
+  "lufs": -20.01211261763294,
+  "st_max": -17.57947088122606,
+  "st_min": -21.667725990571626,
+  "st_p10": -20.95495286121372,
+  "st_p90": -19.160831828780744,
+  "seconds": 76.8,
+  "best75_start": 0.0,
+  "best75_st": -20.048239861054103,
+  "id": "MUS-MINIGAME-REF",
+  "score_bpm": 150,
+  "meter": "4/4",
+  "key": "A major",
+  "profile": "orchestral",
+  "sections": "intro 0s / A flute reel 6s / B fiddle reel 32s / C answers 58s / outro 70s"
+ },
+ {
+  "bpm": 138.0,
+  "pulse": 1.2324809195861903,
+  "cands": [
+   [
+    138.0,
+    1.232
+   ],
+   [
+    137.75,
+    1.217
+   ],
+   [
+    138.25,
+    1.209
+   ],
+   [
+    137.5,
+    1.188
+   ],
+   [
+    138.5,
+    1.184
+   ]
+  ],
+  "onsets_per_s": 2.0364582596767122,
+  "flux": 3.3927800683560174,
+  "centroid": 733.4241483931642,
+  "low_db": -11.524691772372865,
+  "high_db": -23.25311204672241,
+  "lufs": -20.001267485049613,
+  "st_max": -16.4606646067614,
+  "st_min": -26.354278596895217,
+  "st_p10": -22.92883783296921,
+  "st_p90": -17.766439356405634,
+  "seconds": 125.21739583333333,
+  "best75_start": 6.5,
+  "best75_st": -19.589999639907457,
+  "id": "MUS-NECRO-BATTLE",
+  "score_bpm": 138,
+  "meter": "3/4",
+  "key": "C minor",
+  "profile": "orchestral",
+  "sections": "intro 0s / A brass theme 5s / B motif 26s / C paperwork 47s / D organ tutti 57s / E augmented 78s / F theme again 99s / outro 120s"
+ },
+ {
+  "bpm": 126.0,
+  "pulse": 1.461380252414413,
+  "cands": [
+   [
+    126.0,
+    1.461
+   ],
+   [
+    126.25,
+    1.447
+   ],
+   [
+    125.75,
+    1.434
+   ],
+   [
+    126.5,
+    1.4
+   ],
+   [
+    125.5,
+    1.395
+   ]
+  ],
+  "onsets_per_s": 2.2014205327208995,
+  "flux": 3.0318089410731446,
+  "centroid": 789.4100812878119,
+  "low_db": -12.168043893416552,
+  "high_db": -19.902992206247227,
+  "lufs": -19.988920627102907,
+  "st_max": -15.741339928840786,
+  "st_min": -26.867841903286855,
+  "st_p10": -24.485316987346952,
+  "st_p90": -16.73842007797374,
+  "seconds": 167.61904166666667,
+  "best75_start": 81.5,
+  "best75_st": -20.308801572692396,
+  "id": "MUS-NECRO-BOSS",
+  "score_bpm": 126,
+  "meter": "4/4",
+  "key": "C minor (harmonic)",
+  "profile": "orchestral",
+  "sections": "intro 0s / A Mortimer 8s / B the waltz in 4/4 38s / C the question inverted 69s / D he is sure 99s / E climax 114s / F filing 145s / outro 160s"
+ },
+ {
+  "bpm": 146.25,
+  "pulse": 1.6188081193313333,
+  "cands": [
+   [
+    146.25,
+    1.619
+   ],
+   [
+    146.0,
+    1.617
+   ],
+   [
+    97.25,
+    1.615
+   ],
+   [
+    97.5,
+    1.609
+   ],
+   [
+    145.75,
+    1.606
+   ]
+  ],
+  "onsets_per_s": 1.6539061453148236,
+  "flux": 3.6339551095316676,
+  "centroid": 858.769227531096,
+  "low_db": -10.676082401193781,
+  "high_db": -22.08213953302343,
+  "lufs": -20.003821803915255,
+  "st_max": -14.815348663566608,
+  "st_min": -27.44834043626057,
+  "st_p10": -24.833278835821,
+  "st_p90": -16.53902579560293,
+  "seconds": 157.80822916666668,
+  "best75_start": 5.0,
+  "best75_st": -20.45390205470165,
+  "id": "MUS-NECRO-DUN-BATTLE",
+  "score_bpm": 146,
+  "meter": "3/4",
+  "key": "F minor",
+  "profile": "orchestral",
+  "sections": "intro 0s / A walking theme 5s / B held tension 25s / C active motif 44s / D violins 64s / E choir 84s / F brass tutti 104s / G fragments 123s / H climax 143s / outro 153s"
+ },
+ {
+  "bpm": 176.25,
+  "pulse": 1.8589811499620312,
+  "cands": [
+   [
+    176.25,
+    1.859
+   ],
+   [
+    176.5,
+    1.858
+   ],
+   [
+    176.0,
+    1.856
+   ],
+   [
+    175.75,
+    1.846
+   ],
+   [
+    176.75,
+    1.825
+   ]
+  ],
+  "onsets_per_s": 2.230555684638639,
+  "flux": 2.4970559583438203,
+  "centroid": 1181.249126961234,
+  "low_db": -13.168241261946747,
+  "high_db": -23.41006078691526,
+  "lufs": -19.98850161186712,
+  "st_max": -15.056009985888636,
+  "st_min": -29.970511241729085,
+  "st_p10": -25.575340689573643,
+  "st_p90": -16.83708192131393,
+  "seconds": 130.90908333333334,
+  "best75_start": 45.0,
+  "best75_st": -20.44334992941332,
+  "id": "MUS-NECRO-DUN-EXP",
+  "score_bpm": 88,
+  "meter": "3/4",
+  "key": "F minor",
+  "profile": "orchestral",
+  "sections": "intro clock 0s / A desk to desk 8s / B fragments pile up 41s / C humane line 74s / D paperwork peak 98s / outro clock 123s"
+ },
+ {
+  "bpm": 190.0,
+  "pulse": 2.356123207199205,
+  "cands": [
+   [
+    190.0,
+    2.356
+   ],
+   [
+    189.75,
+    2.355
+   ],
+   [
+    189.5,
+    2.354
+   ],
+   [
+    189.25,
+    2.354
+   ],
+   [
+    189.0,
+    2.353
+   ]
+  ],
+  "onsets_per_s": 1.0329861111111112,
+  "flux": 2.7306092577790344,
+  "centroid": 782.0020799418096,
+  "low_db": -9.98543258352272,
+  "high_db": -21.618996457663297,
+  "lufs": -20.002735847297043,
+  "st_max": -15.094420887036494,
+  "st_min": -35.6631101802581,
+  "st_p10": -31.52219803513278,
+  "st_p90": -15.912606193318464,
+  "seconds": 115.2,
+  "best75_start": 33.0,
+  "best75_st": -22.002096454835655,
+  "id": "MUS-NECRO-EXP",
+  "score_bpm": 100,
+  "meter": "3/4",
+  "key": "C minor",
+  "profile": "orchestral",
+  "sections": "intro 0s / A waltz 7s / A' organ 36s / B calm 65s / climax 79s / outro 108s"
+ },
+ {
+  "bpm": 184.0,
+  "pulse": 1.9311155191341673,
+  "cands": [
+   [
+    184.0,
+    1.931
+   ],
+   [
+    183.75,
+    1.931
+   ],
+   [
+    184.25,
+    1.931
+   ],
+   [
+    183.5,
+    1.93
+   ],
+   [
+    184.5,
+    1.93
+   ]
+  ],
+  "onsets_per_s": 1.2351852090120603,
+  "flux": 2.8194317841884495,
+  "centroid": 1006.2727500565652,
+  "low_db": -14.213026000631167,
+  "high_db": -22.572739755790693,
+  "lufs": -19.99421260089451,
+  "st_max": -15.759728169252792,
+  "st_min": -28.415789563102333,
+  "st_p10": -25.885297291523756,
+  "st_p90": -17.855482738002486,
+  "seconds": 140.8695625,
+  "best75_start": 6.0,
+  "best75_st": -20.22035300783576,
+  "id": "MUS-NECRO-FREED",
+  "score_bpm": 92,
+  "meter": "3/4",
+  "key": "C major -> Eb major",
+  "profile": "orchestral",
+  "sections": "intro 0s / A winds, major 8s / A' strings + resolved motif 39s / B calm 70s / C Eb major tutti 94s / turn home 125s / outro 133s"
+ },
+ {
+  "bpm": 190.0,
+  "pulse": 1.9431632746525302,
+  "cands": [
+   [
+    190.0,
+    1.943
+   ],
+   [
+    189.75,
+    1.941
+   ],
+   [
+    189.5,
+    1.939
+   ],
+   [
+    189.25,
+    1.937
+   ],
+   [
+    189.0,
+    1.935
+   ]
+  ],
+  "onsets_per_s": 1.3602770204152075,
+  "flux": 2.519397063788616,
+  "centroid": 1204.700153783191,
+  "low_db": -13.679837947213919,
+  "high_db": -23.249129059185215,
+  "lufs": -19.99010456362553,
+  "st_max": -15.97516896202483,
+  "st_min": -53.14596421126696,
+  "st_p10": -26.116101824740156,
+  "st_p90": -17.758086589117795,
+  "seconds": 73.5144375,
+  "best75_start": 0.0,
+  "best75_st": -21.56014593753699,
+  "id": "MUS-NECRO-RELEASE",
+  "score_bpm": 72,
+  "meter": "3/4",
+  "key": "Eb major",
+  "profile": "orchestral",
+  "sections": "organ and harp 0s / clarinet asks 10s / strings answer 30s / resolved motif 50s / held ending 60s"
+ },
+ {
+  "bpm": 140.0,
+  "pulse": 1.8492390163434576,
+  "cands": [
+   [
+    140.0,
+    1.849
+   ],
+   [
+    139.75,
+    1.828
+   ],
+   [
+    140.25,
+    1.782
+   ],
+   [
+    139.5,
+    1.764
+   ],
+   [
+    140.5,
+    1.669
+   ]
+  ],
+  "onsets_per_s": 4.4722225457336915,
+  "flux": 4.220894357069861,
+  "centroid": 669.8407989422149,
+  "low_db": -7.801399581021091,
+  "high_db": -23.69442485338705,
+  "lufs": -20.02899617307378,
+  "st_max": -16.359566310421304,
+  "st_min": -25.7792542683409,
+  "st_p10": -24.08530931364703,
+  "st_p90": -18.31469870262909,
+  "seconds": 123.4285625,
+  "best75_start": 45.5,
+  "best75_st": -20.266887876502423,
+  "id": "MUS-OMAKASE-BATTLE",
+  "score_bpm": 140,
+  "meter": "4/4",
+  "key": "D minor",
+  "profile": "orchestral",
+  "sections": "intro bed 0s / A theme 7s / B knife 34s / C half time 62s / D tutti 89s / outro bed 117s"
+ },
+ {
+  "bpm": 132.0,
+  "pulse": 1.929552320846451,
+  "cands": [
+   [
+    132.0,
+    1.93
+   ],
+   [
+    131.75,
+    1.904
+   ],
+   [
+    132.25,
+    1.887
+   ],
+   [
+    132.5,
+    1.811
+   ],
+   [
+    131.5,
+    1.805
+   ]
+  ],
+  "onsets_per_s": 3.0112500784179708,
+  "flux": 4.08885328549264,
+  "centroid": 759.3481536063907,
+  "low_db": -7.437708409580793,
+  "high_db": -20.736105653102662,
+  "lufs": -20.02907209696723,
+  "st_max": -15.701483012832554,
+  "st_min": -31.311423577662882,
+  "st_p10": -25.090118638291134,
+  "st_p90": -17.691592117314304,
+  "seconds": 145.45454166666667,
+  "best75_start": 66.5,
+  "best75_st": -21.224035112332235,
+  "id": "MUS-OMAKASE-BOSS",
+  "score_bpm": 132,
+  "meter": "4/4",
+  "key": "G minor",
+  "profile": "orchestral",
+  "sections": "intro knife 0s / A Itamae 7s / B corrupted course 36s / C tea ceremony 66s / build 87s / D climax 94s / wind-down 131s / outro knife 138s"
+ },
+ {
+  "bpm": 168.0,
+  "pulse": 1.3925631080487109,
+  "cands": [
+   [
+    168.0,
+    1.393
+   ],
+   [
+    167.75,
+    1.39
+   ],
+   [
+    168.25,
+    1.345
+   ],
+   [
+    167.5,
+    1.286
+   ],
+   [
+    168.5,
+    1.285
+   ]
+  ],
+  "onsets_per_s": 1.9906250431993282,
+  "flux": 3.1801125180557603,
+  "centroid": 831.4660803108516,
+  "low_db": -11.349377491578107,
+  "high_db": -22.07419051532646,
+  "lufs": -19.98243538881884,
+  "st_max": -15.543356426642147,
+  "st_min": -29.012997059123975,
+  "st_p10": -26.002774961835115,
+  "st_p90": -17.04955229830488,
+  "seconds": 137.14285416666667,
+  "best75_start": 39.5,
+  "best75_st": -20.09069405387914,
+  "id": "MUS-OMAKASE-EXP",
+  "score_bpm": 84,
+  "meter": "4/4",
+  "key": "D minor",
+  "profile": "orchestral",
+  "sections": "space 0s / A koto course 23s / B shakuhachi 69s / A' strings 91s / space again 126s"
+ },
+ {
+  "bpm": 146.25,
+  "pulse": 2.3441518786501887,
+  "cands": [
+   [
+    146.25,
+    2.344
+   ],
+   [
+    146.0,
+    2.333
+   ],
+   [
+    145.75,
+    2.266
+   ],
+   [
+    146.5,
+    2.236
+   ],
+   [
+    145.5,
+    2.159
+   ]
+  ],
+  "onsets_per_s": 4.760208157718015,
+  "flux": 5.576779676501316,
+  "centroid": 777.3437160265223,
+  "low_db": -10.373051495122844,
+  "high_db": -19.490831699847007,
+  "lufs": -20.037994222822626,
+  "st_max": -15.674664290508,
+  "st_min": -25.31905318328651,
+  "st_p10": -22.712757792711084,
+  "st_p90": -17.165425738368164,
+  "seconds": 131.50685416666667,
+  "best75_start": 54.0,
+  "best75_st": -20.068699529729688,
+  "id": "MUS-PANDA-BATTLE",
+  "score_bpm": 146,
+  "meter": "4/4",
+  "key": "D Dorian",
+  "profile": "orchestral",
+  "sections": "intro 0s / A reel 7s / B court phrase 33s / C chase 46s / D tension 72s / A' tutti 86s / B court tutti 112s / outro 125s"
+ },
+ {
+  "bpm": 134.0,
+  "pulse": 1.8056793499735937,
+  "cands": [
+   [
+    134.0,
+    1.806
+   ],
+   [
+    133.75,
+    1.771
+   ],
+   [
+    134.25,
+    1.767
+   ],
+   [
+    133.5,
+    1.725
+   ],
+   [
+    134.5,
+    1.699
+   ]
+  ],
+  "onsets_per_s": 3.709978265098456,
+  "flux": 4.1003307879778195,
+  "centroid": 734.370685380257,
+  "low_db": -11.985436726292601,
+  "high_db": -22.6389505906854,
+  "lufs": -20.02302834543147,
+  "st_max": -16.24661124710901,
+  "st_min": -28.0204554418927,
+  "st_p10": -23.0463885016677,
+  "st_p90": -17.450080851680223,
+  "seconds": 136.11939583333333,
+  "best75_start": 46.5,
+  "best75_st": -20.012916627914297,
+  "id": "MUS-PANDA-BOSS",
+  "score_bpm": 134,
+  "meter": "4/4",
+  "key": "B minor",
+  "profile": "orchestral",
+  "sections": "intro 0s / A KING 7s / B jig drive 36s / C comic collapse 64s / D climax 79s / E drive 108s / wind-down 122s / outro 129s"
+ },
+ {
+  "bpm": 112.0,
+  "pulse": 2.03227353665204,
+  "cands": [
+   [
+    112.0,
+    2.032
+   ],
+   [
+    112.25,
+    1.974
+   ],
+   [
+    111.75,
+    1.942
+   ],
+   [
+    111.5,
+    1.804
+   ],
+   [
+    112.5,
+    1.792
+   ]
+  ],
+  "onsets_per_s": 3.7583333333333333,
+  "flux": 4.15841636720455,
+  "centroid": 897.847609455139,
+  "low_db": -11.112680315076648,
+  "high_db": -20.74002249716889,
+  "lufs": -20.00905633632227,
+  "st_max": -16.369086292212423,
+  "st_min": -27.827377445781448,
+  "st_p10": -23.400606241511102,
+  "st_p90": -17.427818306101894,
+  "seconds": 120.0,
+  "best75_start": 36.0,
+  "best75_st": -19.731123995584923,
+  "id": "MUS-PANDA-EXP",
+  "score_bpm": 112,
+  "meter": "4/4",
+  "key": "G Mixolydian",
+  "profile": "orchestral",
+  "sections": "fanfare 0s / A procession 9s / B court dance 43s / C chase 60s / A' procession tutti 94s / outro fanfare 111s"
+ },
+ {
+  "bpm": 128.0,
+  "pulse": 1.767084823474169,
+  "cands": [
+   [
+    128.0,
+    1.767
+   ],
+   [
+    127.75,
+    1.758
+   ],
+   [
+    128.25,
+    1.741
+   ],
+   [
+    127.5,
+    1.718
+   ],
+   [
+    128.5,
+    1.701
+   ]
+  ],
+  "onsets_per_s": 1.3019607843137255,
+  "flux": 4.185713661969844,
+  "centroid": 938.639082730007,
+  "low_db": -15.797135539931045,
+  "high_db": -22.17846147054802,
+  "lufs": -20.027259544772228,
+  "st_max": -15.723371794478997,
+  "st_min": -28.023652814265475,
+  "st_p10": -24.38113636829817,
+  "st_p90": -17.078762765630405,
+  "seconds": 127.5,
+  "best75_start": 50.0,
+  "best75_st": -20.35683023319943,
+  "id": "MUS-PRIMM-01",
+  "score_bpm": 128,
+  "meter": "4/4",
+  "key": "C major",
+  "profile": "orchestral",
+  "sections": "intro clockwork 0s / A unison 8s / B the anthem 38s / C compression 68s / D tutti unison 98s / outro clockwork 120s"
+ },
+ {
+  "bpm": 136.0,
+  "pulse": 1.6526433066859547,
+  "cands": [
+   [
+    136.0,
+    1.653
+   ],
+   [
+    136.25,
+    1.642
+   ],
+   [
+    135.75,
+    1.6
+   ],
+   [
+    136.5,
+    1.58
+   ],
+   [
+    135.5,
+    1.531
+   ]
+  ],
+  "onsets_per_s": 1.7885418219220333,
+  "flux": 4.251919662571655,
+  "centroid": 804.1196900961401,
+  "low_db": -11.356749361911671,
+  "high_db": -23.35737042128451,
+  "lufs": -20.04332576576031,
+  "st_max": -15.582778052217586,
+  "st_min": -23.077022346641936,
+  "st_p10": -22.239402366490868,
+  "st_p90": -18.450906239514687,
+  "seconds": 112.94116666666666,
+  "best75_start": 35.0,
+  "best75_st": -19.983637848104987,
+  "id": "MUS-PRIMM-02",
+  "score_bpm": 136,
+  "meter": "4/4",
+  "key": "F major",
+  "profile": "orchestral",
+  "sections": "intro mirror 0s / D.N.A. waltz 7s / Buffet showtune 28s / Buffet drop 42s / Dump jig 56s / Gainlands march 71s / glitch stack 99s / outro mirror 106s"
+ },
+ {
+  "bpm": 146.25,
+  "pulse": 1.2049292209557652,
+  "cands": [
+   [
+    146.25,
+    1.205
+   ],
+   [
+    146.0,
+    1.201
+   ],
+   [
+    145.75,
+    1.19
+   ],
+   [
+    146.5,
+    1.189
+   ],
+   [
+    145.5,
+    1.173
+   ]
+  ],
+  "onsets_per_s": 1.270343244284434,
+  "flux": 4.268011910903067,
+  "centroid": 745.8389975135542,
+  "low_db": -12.37483790172601,
+  "high_db": -24.667578417030498,
+  "lufs": -20.042908056144032,
+  "st_max": -16.222887119700157,
+  "st_min": -24.806029739690747,
+  "st_p10": -22.790042018724954,
+  "st_p90": -18.20958549964902,
+  "seconds": 111.7808125,
+  "best75_start": 34.0,
+  "best75_st": -20.07295343456737,
+  "id": "MUS-PRIMM-03",
+  "score_bpm": 146,
+  "meter": "4/4",
+  "key": "D major",
+  "profile": "orchestral",
+  "sections": "intro grid 0s / A fracture 7s / B voices return 26s / C climax 53s / D drive 79s / outro grid 105s"
+ },
+ {
+  "bpm": 120.0,
+  "pulse": 0.8351070202139663,
+  "cands": [
+   [
+    120.0,
+    0.835
+   ],
+   [
+    119.75,
+    0.682
+   ],
+   [
+    120.25,
+    0.655
+   ],
+   [
+    119.5,
+    0.528
+   ],
+   [
+    120.5,
+    0.486
+   ]
+  ],
+  "onsets_per_s": 1.475,
+  "flux": 3.3715588647913903,
+  "centroid": 643.4793859140815,
+  "low_db": -7.22539387529152,
+  "high_db": -19.17982512402881,
+  "lufs": -20.014096145367624,
+  "st_max": -17.26561357296484,
+  "st_min": -22.138027791878173,
+  "st_p10": -21.2396445429772,
+  "st_p90": -18.868010599138387,
+  "seconds": 80.0,
+  "best75_start": 2.5,
+  "best75_st": -20.130431796798142,
+  "id": "MUS-PRIMM-BREAK",
+  "score_bpm": 60,
+  "meter": "4/4",
+  "key": "C major",
+  "profile": "orchestral",
+  "sections": "tick 0s / A music box 8s / B unstable 40s / hold 72s"
+ },
+ {
+  "bpm": 175.75,
+  "pulse": 1.7282937456407952,
+  "cands": [
+   [
+    175.75,
+    1.728
+   ],
+   [
+    176.0,
+    1.728
+   ],
+   [
+    176.25,
+    1.727
+   ],
+   [
+    175.5,
+    1.726
+   ],
+   [
+    176.5,
+    1.726
+   ]
+  ],
+  "onsets_per_s": 0.9686674080454476,
+  "flux": 2.503421414079492,
+  "centroid": 623.1674239855187,
+  "low_db": -11.290916295954336,
+  "high_db": -27.801062356035036,
+  "lufs": -20.000792983573575,
+  "st_max": -16.257535029596934,
+  "st_min": -47.67847757176946,
+  "st_p10": -24.909902025919482,
+  "st_p90": -17.740573229675373,
+  "seconds": 87.74941666666666,
+  "best75_start": 5.5,
+  "best75_st": -21.0243092539677,
+  "id": "MUS-PRIMM-DEFEAT",
+  "score_bpm": 66,
+  "meter": "4/4",
+  "key": "F major",
+  "profile": "orchestral",
+  "sections": "piano + cello: the motif human 0s / the Path voices stand apart 23s / crossroads, open 53s / unresolved cadence 69s"
+ },
+ {
+  "bpm": 104.0,
+  "pulse": 2.023518413689127,
+  "cands": [
+   [
+    104.0,
+    2.024
+   ],
+   [
+    103.75,
+    2.012
+   ],
+   [
+    104.25,
+    2.011
+   ],
+   [
+    103.5,
+    1.993
+   ],
+   [
+    104.5,
+    1.988
+   ]
+  ],
+  "onsets_per_s": 1.8315950139913508,
+  "flux": 2.532889492077674,
+  "centroid": 730.5404896642648,
+  "low_db": -14.662589094712722,
+  "high_db": -23.090400596582285,
+  "lufs": -20.019153751756534,
+  "st_max": -16.322617675365173,
+  "st_min": -57.394092956830555,
+  "st_p10": -29.716573279665003,
+  "st_p90": -17.113395464367866,
+  "seconds": 37.67208333333333,
+  "best75_start": 0.0,
+  "best75_st": -24.148761087573643,
+  "id": "MUS-PRIMM-MOTIF",
+  "score_bpm": 104,
+  "meter": "4/4",
+  "key": "C major",
+  "profile": "orchestral",
+  "sections": "chime 0s / sincere: music box 2s / coercive: the city 14s / held 25s"
+ },
+ {
+  "bpm": 176.25,
+  "pulse": 1.7359327854336706,
+  "cands": [
+   [
+    176.25,
+    1.736
+   ],
+   [
+    176.5,
+    1.735
+   ],
+   [
+    176.0,
+    1.733
+   ],
+   [
+    175.75,
+    1.725
+   ],
+   [
+    176.75,
+    1.708
+   ]
+  ],
+  "onsets_per_s": 1.2468715646090744,
+  "flux": 3.253653851529496,
+  "centroid": 799.6169041729727,
+  "low_db": -12.285832291011598,
+  "high_db": -23.380206752904126,
+  "lufs": -20.01548585717709,
+  "st_max": -16.51453689640634,
+  "st_min": -55.07858062590285,
+  "st_p10": -22.656404107777828,
+  "st_p90": -18.309604665340352,
+  "seconds": 60.15054166666667,
+  "best75_start": 0.0,
+  "best75_st": -21.517013208310726,
+  "id": "MUS-QUEST-FERN",
+  "score_bpm": 132,
+  "meter": "6/8",
+  "key": "E major",
+  "profile": "orchestral",
+  "sections": "regulation pulse 0s / flute 11s / pulse tightens 22s / growth 33s / warm close 49s"
+ },
+ {
+  "bpm": 160.0,
+  "pulse": 1.8842538310279962,
+  "cands": [
+   [
+    160.0,
+    1.884
+   ],
+   [
+    160.25,
+    1.853
+   ],
+   [
+    159.75,
+    1.849
+   ],
+   [
+    160.5,
+    1.822
+   ],
+   [
+    159.5,
+    1.813
+   ]
+  ],
+  "onsets_per_s": 1.967965495962618,
+  "flux": 2.2636557031827937,
+  "centroid": 1048.0627114201252,
+  "low_db": -10.659088071267053,
+  "high_db": -27.057390052432186,
+  "lufs": -20.0132111474627,
+  "st_max": -16.095849982867694,
+  "st_min": -52.5490208700955,
+  "st_p10": -34.49523420754524,
+  "st_p90": -17.22988202719252,
+  "seconds": 69.61504166666667,
+  "best75_start": 0.0,
+  "best75_st": -23.40490347776946,
+  "id": "MUS-QUEST-MARLO",
+  "score_bpm": 80,
+  "meter": "4/4",
+  "key": "F major",
+  "profile": "orchestral",
+  "sections": "the machine kitchen 0s / a real recipe 30s / flavour 54s"
+ },
+ {
+  "bpm": 190.0,
+  "pulse": 1.9071643555614628,
+  "cands": [
+   [
+    190.0,
+    1.907
+   ],
+   [
+    189.75,
+    1.905
+   ],
+   [
+    189.5,
+    1.903
+   ],
+   [
+    189.25,
+    1.901
+   ],
+   [
+    189.0,
+    1.899
+   ]
+  ],
+  "onsets_per_s": 0.9958635355748907,
+  "flux": 2.1844137908109498,
+  "centroid": 929.8528900778512,
+  "low_db": -10.755458127197471,
+  "high_db": -25.540777723845686,
+  "lufs": -19.98841297396847,
+  "st_max": -15.527028926835486,
+  "st_min": -46.394360612335134,
+  "st_p10": -25.815535243095415,
+  "st_p90": -17.601479717298062,
+  "seconds": 64.26583333333333,
+  "best75_start": 0.0,
+  "best75_st": -21.633048662031147,
+  "id": "MUS-QUEST-PELL",
+  "score_bpm": 72,
+  "meter": "3/4",
+  "key": "Ab major",
+  "profile": "orchestral",
+  "sections": "organ 0s / cello 20s / toward rest 40s / held 50s"
+ },
+ {
+  "bpm": 189.0,
+  "pulse": 1.8520802944816128,
+  "cands": [
+   [
+    189.0,
+    1.852
+   ],
+   [
+    177.0,
+    1.852
+   ],
+   [
+    176.75,
+    1.852
+   ],
+   [
+    176.5,
+    1.852
+   ],
+   [
+    189.25,
+    1.851
+   ]
+  ],
+  "onsets_per_s": 0.6276624233163515,
+  "flux": 3.0341350812798424,
+  "centroid": 884.9211890513768,
+  "low_db": -11.879611472322111,
+  "high_db": -19.827605007598443,
+  "lufs": -20.003548293668125,
+  "st_max": -16.29688405440188,
+  "st_min": -48.16386935649623,
+  "st_p10": -23.70396033683745,
+  "st_p90": -18.33349471619289,
+  "seconds": 76.47422916666666,
+  "best75_start": 0.0,
+  "best75_st": -21.017795121916425,
+  "id": "MUS-QUEST-ROLLO",
+  "score_bpm": 88,
+  "meter": "4/4",
+  "key": "Bb major",
+  "profile": "orchestral",
+  "sections": "the wheel 0s / easing 22s / free phrasing 34s / rest 60s"
+ },
+ {
+  "bpm": 115.75,
+  "pulse": 0.7303745292964257,
+  "cands": [
+   [
+    115.75,
+    0.73
+   ],
+   [
+    116.0,
+    0.73
+   ],
+   [
+    115.5,
+    0.726
+   ],
+   [
+    116.25,
+    0.72
+   ],
+   [
+    115.25,
+    0.715
+   ]
+  ],
+  "onsets_per_s": 1.956349432778539,
+  "flux": 2.192642267612307,
+  "centroid": 932.2676944101199,
+  "low_db": -11.352140659513225,
+  "high_db": -30.749413411768636,
+  "lufs": -19.975857155640952,
+  "st_max": -16.879632391181797,
+  "st_min": -27.230465958478877,
+  "st_p10": -24.20271430565828,
+  "st_p90": -17.57863802834964,
+  "seconds": 86.89654166666666,
+  "best75_start": 5.0,
+  "best75_st": -19.86034152420717,
+  "id": "MUS-QUIZ",
+  "score_bpm": 116,
+  "meter": "3/4",
+  "key": "Bb major",
+  "profile": "orchestral",
+  "sections": "intro 0s / A three questions 6s / B thinking 31s / A' three more 56s / intro 81s"
+ },
+ {
+  "bpm": 144.0,
+  "pulse": 2.2244993075955626,
+  "cands": [
+   [
+    144.0,
+    2.224
+   ],
+   [
+    143.75,
+    2.217
+   ],
+   [
+    144.25,
+    2.199
+   ],
+   [
+    144.5,
+    2.129
+   ],
+   [
+    143.5,
+    2.12
+   ]
+  ],
+  "onsets_per_s": 3.933333333333333,
+  "flux": 5.284524252675154,
+  "centroid": 863.8481825551074,
+  "low_db": -11.035359920695534,
+  "high_db": -20.24404420450748,
+  "lufs": -20.036971519828533,
+  "st_max": -16.640325984940866,
+  "st_min": -26.46596936382213,
+  "st_p10": -22.729506921378277,
+  "st_p90": -17.192907210541488,
+  "seconds": 120.0,
+  "best75_start": 38.5,
+  "best75_st": -19.844929638079073,
+  "id": "MUS-REF-BATTLE",
+  "score_bpm": 144,
+  "meter": "4/4",
+  "key": "A Dorian",
+  "profile": "orchestral",
+  "sections": "intro 0s / A reel 7s / B horn call 33s / C fiddle variation 47s / D tension 73s / A' tutti 87s / outro 113s"
+ },
+ {
+  "bpm": 104.0,
+  "pulse": 1.9986477807438083,
+  "cands": [
+   [
+    104.0,
+    1.999
+   ],
+   [
+    156.25,
+    1.992
+   ],
+   [
+    156.0,
+    1.992
+   ],
+   [
+    156.5,
+    1.992
+   ],
+   [
+    156.75,
+    1.991
+   ]
+  ],
+  "onsets_per_s": 0.4935184947184368,
+  "flux": 4.061328154523679,
+  "centroid": 704.2752692933061,
+  "low_db": -10.808737417891429,
+  "high_db": -23.30263126947341,
+  "lufs": -20.032191105641722,
+  "st_max": -15.685185245269619,
+  "st_min": -31.44176027496427,
+  "st_p10": -24.352898658549424,
+  "st_p90": -16.704235509391843,
+  "seconds": 166.15385416666666,
+  "best75_start": 81.0,
+  "best75_st": -19.806095334255154,
+  "id": "MUS-REF-BOSS",
+  "score_bpm": 156,
+  "meter": "6/8",
+  "key": "E harmonic minor",
+  "profile": "orchestral",
+  "sections": "roots 0s / A jig in minor 9s / B lament 28s / C lament trapped 46s / grief break 65s / E drive 83s / F climax 102s / decay 129s / drive again 148s / roots again 162s"
+ },
+ {
+  "bpm": 124.0,
+  "pulse": 2.2305467042223377,
+  "cands": [
+   [
+    124.0,
+    2.231
+   ],
+   [
+    123.75,
+    2.204
+   ],
+   [
+    124.25,
+    2.172
+   ],
+   [
+    124.5,
+    2.07
+   ],
+   [
+    123.5,
+    2.065
+   ]
+  ],
+  "onsets_per_s": 3.4908117793369775,
+  "flux": 5.26427665621857,
+  "centroid": 737.036594209206,
+  "low_db": -9.349372887621893,
+  "high_db": -20.742981242339642,
+  "lufs": -20.03788461929148,
+  "st_max": -15.83781776220817,
+  "st_min": -26.37466760125368,
+  "st_p10": -24.26339651958847,
+  "st_p90": -16.90522361981148,
+  "seconds": 150.96775,
+  "best75_start": 60.5,
+  "best75_st": -19.913276739651774,
+  "id": "MUS-REF-DUN-BATTLE",
+  "score_bpm": 186,
+  "meter": "6/8",
+  "key": "E minor",
+  "profile": "orchestral",
+  "sections": "intro 0s / A jig 4s / B tangle + motif 19s / sustained tension 35s / C fiddle variation 50s / spring glimpse 66s / D cello theme, build 74s / A' tutti 89s / B' tangle tutti 104s / E climax canon 120s / wind-down 136s / outro 147s"
+ },
+ {
+  "bpm": 160.0,
+  "pulse": 1.8003256474106506,
+  "cands": [
+   [
+    160.0,
+    1.8
+   ],
+   [
+    160.25,
+    1.796
+   ],
+   [
+    159.75,
+    1.795
+   ],
+   [
+    160.5,
+    1.793
+   ],
+   [
+    159.5,
+    1.79
+   ]
+  ],
+  "onsets_per_s": 0.946969696969697,
+  "flux": 3.581979042298515,
+  "centroid": 639.5111950080491,
+  "low_db": -13.392134357469295,
+  "high_db": -24.002812240403642,
+  "lufs": -20.016057307581082,
+  "st_max": -15.929559278202602,
+  "st_min": -26.40115364690789,
+  "st_p10": -23.403422246741453,
+  "st_p90": -17.19789623763839,
+  "seconds": 132.0,
+  "best75_start": 45.0,
+  "best75_st": -19.979841319495254,
+  "id": "MUS-REF-DUN-EXP",
+  "score_bpm": 120,
+  "meter": "6/8",
+  "key": "B minor",
+  "profile": "orchestral",
+  "sections": "drone 0s / A slow theme 12s / B tangle grows 36s / spring glimpse 60s / A' cello theme 72s / C canon, overgrown 96s / drone again 120s"
+ },
+ {
+  "bpm": 116.0,
+  "pulse": 2.3509361840661125,
+  "cands": [
+   [
+    116.0,
+    2.351
+   ],
+   [
+    115.75,
+    2.311
+   ],
+   [
+    116.25,
+    2.305
+   ],
+   [
+    115.5,
+    2.246
+   ],
+   [
+    116.5,
+    2.236
+   ]
+  ],
+  "onsets_per_s": 3.776041311570189,
+  "flux": 4.256974615650353,
+  "centroid": 985.8592108573694,
+  "low_db": -12.424585978990542,
+  "high_db": -19.71645105819929,
+  "lufs": -20.027429457150806,
+  "st_max": -15.383709417691575,
+  "st_min": -34.86119403858418,
+  "st_p10": -27.78528241605342,
+  "st_p90": -15.919121756026179,
+  "seconds": 99.31035416666667,
+  "best75_start": 16.0,
+  "best75_st": -20.305087312164215,
+  "id": "MUS-REF-EXP",
+  "score_bpm": 174,
+  "meter": "6/8",
+  "key": "E Dorian",
+  "profile": "orchestral",
+  "sections": "intro glimmer 0s / A jig 8s / A' tutti 25s / B lyrical 41s / C fast variation 58s / A'' climax 74s / outro 91s"
+ },
+ {
+  "bpm": 112.0,
+  "pulse": 2.2810852506406336,
+  "cands": [
+   [
+    112.0,
+    2.281
+   ],
+   [
+    112.25,
+    2.243
+   ],
+   [
+    111.75,
+    2.22
+   ],
+   [
+    111.5,
+    2.12
+   ],
+   [
+    112.5,
+    2.118
+   ]
+  ],
+  "onsets_per_s": 3.507777534182116,
+  "flux": 4.092535945493946,
+  "centroid": 816.5755671845064,
+  "low_db": -12.408843297485674,
+  "high_db": -20.569165125814152,
+  "lufs": -20.01618812104718,
+  "st_max": -14.356684035548676,
+  "st_min": -29.027098997150848,
+  "st_p10": -26.13082064271364,
+  "st_p90": -16.32630086382679,
+  "seconds": 128.5714375,
+  "best75_start": 43.5,
+  "best75_st": -20.7549743304359,
+  "id": "MUS-REF-FREED",
+  "score_bpm": 168,
+  "meter": "6/8",
+  "key": "E major",
+  "profile": "orchestral",
+  "sections": "spring glimmer 0s / A flute jig 9s / A' fiddle 26s / B resolved motif 43s / C fiddle variation 60s / D the lament in major 77s / A'' tutti 94s / outro glimmer 120s"
+ },
+ {
+  "bpm": 190.0,
+  "pulse": 1.7867238311339808,
+  "cands": [
+   [
+    190.0,
+    1.787
+   ],
+   [
+    189.75,
+    1.785
+   ],
+   [
+    189.5,
+    1.783
+   ],
+   [
+    189.25,
+    1.782
+   ],
+   [
+    189.0,
+    1.78
+   ]
+  ],
+  "onsets_per_s": 0.9781394564863309,
+  "flux": 2.862492465847031,
+  "centroid": 834.0691260685777,
+  "low_db": -14.146226703322146,
+  "high_db": -22.595522505493047,
+  "lufs": -19.984991865402076,
+  "st_max": -16.488381113911213,
+  "st_min": -53.58448764027988,
+  "st_p10": -27.182667674164197,
+  "st_p90": -17.382202137179142,
+  "seconds": 71.5644375,
+  "best75_start": 0.0,
+  "best75_st": -21.876484711140566,
+  "id": "MUS-REF-RELEASE",
+  "score_bpm": 108,
+  "meter": "6/8",
+  "key": "E major",
+  "profile": "orchestral",
+  "sections": "seed 0s / the lament, home 13s / resolved motif 27s / the jig as a hymn 40s / held ending 53s"
+ },
+ {
+  "bpm": 169.0,
+  "pulse": 2.0968053940883604,
+  "cands": [
+   [
+    169.0,
+    2.097
+   ],
+   [
+    169.25,
+    2.097
+   ],
+   [
+    169.5,
+    2.096
+   ],
+   [
+    169.75,
+    2.096
+   ],
+   [
+    168.75,
+    2.096
+   ]
+  ],
+  "onsets_per_s": 0.9074666218200574,
+  "flux": 2.557909498871693,
+  "centroid": 900.8613030907846,
+  "low_db": -10.457609475973541,
+  "high_db": -23.162304167455886,
+  "lufs": -19.99431923143816,
+  "st_max": -16.167747378473237,
+  "st_min": -51.41465099612856,
+  "st_p10": -29.714637629114485,
+  "st_p90": -17.444456924466166,
+  "seconds": 73.83191666666667,
+  "best75_start": 0.0,
+  "best75_st": -22.20895282094681,
+  "id": "MUS-REUNION",
+  "score_bpm": 84,
+  "meter": "4/4",
+  "key": "G major",
+  "profile": "orchestral",
+  "sections": "gathering 0s / lullaby: clarinet 11s / Path punctuation 26s / lullaby: violins 37s / royal cadence 51s / space for Agnes 60s"
+ },
+ {
+  "bpm": 152.0,
+  "pulse": 1.0089519962613709,
+  "cands": [
+   [
+    152.0,
+    1.009
+   ],
+   [
+    151.75,
+    1.001
+   ],
+   [
+    152.25,
+    0.978
+   ],
+   [
+    151.5,
+    0.965
+   ],
+   [
+    152.5,
+    0.943
+   ]
+  ],
+  "onsets_per_s": 3.0171296878304337,
+  "flux": 3.90191169582711,
+  "centroid": 801.5258055428902,
+  "low_db": -12.39713181777698,
+  "high_db": -23.522410396583417,
+  "lufs": -20.02075183647725,
+  "st_max": -15.818173791952423,
+  "st_min": -26.1994810679013,
+  "st_p10": -23.533889947862292,
+  "st_p90": -18.000988673609633,
+  "seconds": 113.68420833333333,
+  "best75_start": 29.5,
+  "best75_st": -20.18157637671051,
+  "id": "MUS-SHIRO-BOSS",
+  "score_bpm": 152,
+  "meter": "4/4",
+  "key": "E minor",
+  "profile": "orchestral",
+  "sections": "clappers 0s / A the trick 6s / B the pose 32s / C chase (sincere) 44s / D brass trick 70s / E the pose again 95s / clappers 107s"
+ },
+ {
+  "bpm": 160.0,
+  "pulse": 1.2107916881575145,
+  "cands": [
+   [
+    160.0,
+    1.211
+   ],
+   [
+    159.75,
+    1.211
+   ],
+   [
+    159.5,
+    1.211
+   ],
+   [
+    159.25,
+    1.21
+   ],
+   [
+    159.0,
+    1.209
+   ]
+  ],
+  "onsets_per_s": 1.75,
+  "flux": 1.9478103720225588,
+  "centroid": 1112.298905420843,
+  "low_db": -18.4820906209411,
+  "high_db": -29.868387375590437,
+  "lufs": -19.97827913676653,
+  "st_max": -17.487790298884796,
+  "st_min": -24.59987353371172,
+  "st_p10": -23.052716311715642,
+  "st_p90": -18.166381404495443,
+  "seconds": 84.0,
+  "best75_start": 3.0,
+  "best75_st": -20.200060375573777,
+  "id": "MUS-SHOP-ALEMBIC-POST",
+  "score_bpm": 80,
+  "meter": "4/4",
+  "key": "E lydian",
+  "profile": "orchestral",
+  "sections": "A three voices 0s / B four voices in counterpoint 24s / C the royal phrase 48s / A again 72s"
+ },
+ {
+  "bpm": 152.0,
+  "pulse": 0.7540567932093143,
+  "cands": [
+   [
+    152.0,
+    0.754
+   ],
+   [
+    152.25,
+    0.753
+   ],
+   [
+    151.75,
+    0.752
+   ],
+   [
+    152.5,
+    0.749
+   ],
+   [
+    151.5,
+    0.747
+   ]
+  ],
+  "onsets_per_s": 1.7284720971880716,
+  "flux": 1.8352700723265567,
+  "centroid": 1237.9351303094286,
+  "low_db": -17.042732896019906,
+  "high_db": -27.304861304190545,
+  "lufs": -19.968228967503364,
+  "st_max": -15.26090607871269,
+  "st_min": -24.99061288495097,
+  "st_p10": -23.358209576544585,
+  "st_p90": -17.81664221471204,
+  "seconds": 75.78947916666667,
+  "best75_start": 0.0,
+  "best75_st": -20.476878322341392,
+  "id": "MUS-SHOP-ALEMBIC",
+  "score_bpm": 76,
+  "meter": "4/4",
+  "key": "E minor",
+  "profile": "orchestral",
+  "sections": "A the flute speaks 0s / the clarinet answers 13s / B conversation 25s / C blended: the motif in thirds 50s / A again 63s"
+ },
+ {
+  "bpm": 108.0,
+  "pulse": 1.4836608431111094,
+  "cands": [
+   [
+    108.0,
+    1.484
+   ],
+   [
+    108.25,
+    1.433
+   ],
+   [
+    107.75,
+    1.427
+   ],
+   [
+    107.5,
+    1.339
+   ],
+   [
+    108.5,
+    1.332
+   ]
+  ],
+  "onsets_per_s": 2.8875,
+  "flux": 2.2180838023406,
+  "centroid": 777.4301960519172,
+  "low_db": -9.378733461595218,
+  "high_db": -31.66068860998424,
+  "lufs": -19.972957178577698,
+  "st_max": -16.315494979559848,
+  "st_min": -24.59783266118443,
+  "st_p10": -22.733267485486806,
+  "st_p90": -17.778201934107965,
+  "seconds": 80.0,
+  "best75_start": 2.5,
+  "best75_st": -20.183445632751965,
+  "id": "MUS-SHOP-BEETSWORTH",
+  "score_bpm": 108,
+  "meter": "4/4",
+  "key": "C major",
+  "profile": "orchestral",
+  "sections": "intro procedure 0s / A bassoon, seriously 9s / B the oboe corrects 27s / A' clarinet joins 44s / C the motif, solemnly 62s / intro procedure 71s"
+ },
+ {
+  "bpm": 100.0,
+  "pulse": 1.1740392030163322,
+  "cands": [
+   [
+    100.0,
+    1.174
+   ],
+   [
+    100.25,
+    1.17
+   ],
+   [
+    100.5,
+    1.158
+   ],
+   [
+    99.75,
+    1.146
+   ],
+   [
+    100.75,
+    1.144
+   ]
+  ],
+  "onsets_per_s": 1.7838541666666667,
+  "flux": 2.1891827701062407,
+  "centroid": 1369.1019250389409,
+  "low_db": -12.497632214567918,
+  "high_db": -15.506695826350356,
+  "lufs": -19.97910749841488,
+  "st_max": -17.151313298187585,
+  "st_min": -26.410723671761094,
+  "st_p10": -22.389313480060608,
+  "st_p90": -17.904385727018465,
+  "seconds": 76.8,
+  "best75_start": 0.0,
+  "best75_st": -20.32196644564272,
+  "id": "MUS-SHOP-BELLOWS",
+  "score_bpm": 100,
+  "meter": "4/4",
+  "key": "F major",
+  "profile": "orchestral",
+  "sections": "fanfare (restrained) 0s / A calm: clarinet 10s / fanfare 29s / B calm: flute and harp 38s / C the motif as a fanfare 58s / calm 67s"
+ },
+ {
+  "bpm": 104.0,
+  "pulse": 2.0948596738368517,
+  "cands": [
+   [
+    104.0,
+    2.095
+   ],
+   [
+    103.75,
+    1.947
+   ],
+   [
+    104.25,
+    1.944
+   ],
+   [
+    103.5,
+    1.698
+   ],
+   [
+    104.5,
+    1.659
+   ]
+  ],
+  "onsets_per_s": 3.6833337330006217,
+  "flux": 3.134853697986603,
+  "centroid": 1265.4524433703923,
+  "low_db": -6.139563624196498,
+  "high_db": -17.9868975166291,
+  "lufs": -19.990042938659766,
+  "st_max": -17.81086998132898,
+  "st_min": -25.663222463518302,
+  "st_p10": -22.69795215132043,
+  "st_p90": -18.50091207552287,
+  "seconds": 73.84614583333334,
+  "best75_start": 0.0,
+  "best75_st": -20.359804595415017,
+  "id": "MUS-SHOP-BENCHLEY",
+  "score_bpm": 104,
+  "meter": "4/4",
+  "key": "E dorian",
+  "profile": "rock",
+  "sections": "A clean guitar 0s / B clarinet and pizz 18s / A' guitar and celesta 37s / C the motif 55s"
+ },
+ {
+  "bpm": 167.75,
+  "pulse": 0.6124265596928871,
+  "cands": [
+   [
+    167.75,
+    0.612
+   ],
+   [
+    167.5,
+    0.612
+   ],
+   [
+    167.25,
+    0.612
+   ],
+   [
+    168.0,
+    0.601
+   ],
+   [
+    167.0,
+    0.598
+   ]
+  ],
+  "onsets_per_s": 1.1375,
+  "flux": 3.324321695013731,
+  "centroid": 683.5223095187521,
+  "low_db": -8.86957885456999,
+  "high_db": -26.253545231818293,
+  "lufs": -20.01092212213873,
+  "st_max": -15.3219738709076,
+  "st_min": -22.93070084079323,
+  "st_p10": -22.37331937272198,
+  "st_p90": -17.6959188720162,
+  "seconds": 80.0,
+  "best75_start": 0.0,
+  "best75_st": -20.338497987532737,
+  "id": "MUS-SHOP-FENWICK",
+  "score_bpm": 84,
+  "meter": "4/4",
+  "key": "Eb major",
+  "profile": "orchestral",
+  "sections": "A celesta 0s / hold (anticipation) 23s / B music box + flute 29s / hold 51s / A' the motif in the binder 57s"
+ },
+ {
+  "bpm": 96.0,
+  "pulse": 1.1037339980295446,
+  "cands": [
+   [
+    96.0,
+    1.104
+   ],
+   [
+    95.75,
+    1.096
+   ],
+   [
+    96.25,
+    1.084
+   ],
+   [
+    95.5,
+    1.077
+   ],
+   [
+    96.5,
+    1.06
+   ]
+  ],
+  "onsets_per_s": 3.0625,
+  "flux": 2.1737723031154053,
+  "centroid": 1148.0213990619004,
+  "low_db": -8.195469298216022,
+  "high_db": -23.54856881080148,
+  "lufs": -20.0001235705609,
+  "st_max": -16.9312929933775,
+  "st_min": -30.67257920216169,
+  "st_p10": -24.431158211258584,
+  "st_p90": -18.203582292595588,
+  "seconds": 80.0,
+  "best75_start": 0.5,
+  "best75_st": -20.785847377035232,
+  "id": "MUS-SHOP-FIGSLY",
+  "score_bpm": 96,
+  "meter": "4/4",
+  "key": "B minor",
+  "profile": "orchestral",
+  "sections": "A low clarinet 0s / B the Crease tune, warmth 20s / A' with piano answers 40s / C the resistance phrase 60s"
+ },
+ {
+  "bpm": 96.0,
+  "pulse": 1.8974576248280077,
+  "cands": [
+   [
+    96.0,
+    1.897
+   ],
+   [
+    95.75,
+    1.763
+   ],
+   [
+    96.25,
+    1.761
+   ],
+   [
+    96.5,
+    1.617
+   ],
+   [
+    95.5,
+    1.612
+   ]
+  ],
+  "onsets_per_s": 2.942857142857143,
+  "flux": 3.06932070175328,
+  "centroid": 694.0574074436406,
+  "low_db": -11.217739803190554,
+  "high_db": -25.873654475065806,
+  "lufs": -19.9960508772234,
+  "st_max": -17.737364963383005,
+  "st_min": -25.653922988008826,
+  "st_p10": -23.42588587778544,
+  "st_p90": -18.458376303949205,
+  "seconds": 70.0,
+  "best75_start": 0.0,
+  "best75_st": -20.32529302984623,
+  "id": "MUS-SHOP-GRISTLE",
+  "score_bpm": 144,
+  "meter": "6/8",
+  "key": "D major",
+  "profile": "orchestral",
+  "sections": "porch 0s / A flute 5s / B fiddle question 25s / A' with harp 35s / raccoon coda 55s / porch again 65s"
+ },
+ {
+  "bpm": 168.0,
+  "pulse": 1.1716108133039904,
+  "cands": [
+   [
+    168.0,
+    1.172
+   ],
+   [
+    167.75,
+    1.17
+   ],
+   [
+    168.25,
+    1.153
+   ],
+   [
+    168.5,
+    1.128
+   ],
+   [
+    167.5,
+    1.127
+   ]
+  ],
+  "onsets_per_s": 2.3722223137431446,
+  "flux": 2.7290699283940545,
+  "centroid": 1083.433847242686,
+  "low_db": -10.319913908198075,
+  "high_db": -19.47099774914666,
+  "lufs": -19.9905059341235,
+  "st_max": -14.72975734202079,
+  "st_min": -25.59440979741994,
+  "st_p10": -24.177528111281685,
+  "st_p90": -17.46097598988057,
+  "seconds": 77.14285416666667,
+  "best75_start": 0.0,
+  "best75_st": -20.797398279104655,
+  "id": "MUS-SHOP-LEDGERBONE",
+  "score_bpm": 84,
+  "meter": "3/4",
+  "key": "C minor",
+  "profile": "orchestral",
+  "sections": "intro 0s / A harpsichord theme 9s / B bassoon question 43s / A answer 60s / cadence 69s"
+ },
+ {
+  "bpm": 100.0,
+  "pulse": 1.5733271523344476,
+  "cands": [
+   [
+    100.0,
+    1.573
+   ],
+   [
+    100.25,
+    1.489
+   ],
+   [
+    99.75,
+    1.488
+   ],
+   [
+    100.5,
+    1.391
+   ],
+   [
+    99.5,
+    1.39
+   ]
+  ],
+  "onsets_per_s": 1.7824074074074072,
+  "flux": 2.934723542431617,
+  "centroid": 683.0617930986324,
+  "low_db": -10.274915826269865,
+  "high_db": -25.531830463940796,
+  "lufs": -20.001613339412785,
+  "st_max": -15.70042164350076,
+  "st_min": -26.409420705153227,
+  "st_p10": -23.571443163302323,
+  "st_p90": -16.973736246018525,
+  "seconds": 86.4,
+  "best75_start": 0.5,
+  "best75_st": -20.581863473511355,
+  "id": "MUS-SHOP-MIREPOIX",
+  "score_bpm": 100,
+  "meter": "4/4",
+  "key": "Bb major",
+  "profile": "orchestral",
+  "sections": "formal 0s / welcoming 38s / formal again 67s"
+ },
+ {
+  "bpm": 184.0,
+  "pulse": 1.0716541232121197,
+  "cands": [
+   [
+    184.0,
+    1.072
+   ],
+   [
+    184.25,
+    1.068
+   ],
+   [
+    184.5,
+    1.065
+   ],
+   [
+    183.75,
+    1.063
+   ],
+   [
+    183.5,
+    1.047
+   ]
+  ],
+  "onsets_per_s": 3.7973953800851867,
+  "flux": 2.4984756171021303,
+  "centroid": 958.8116306371281,
+  "low_db": -5.562160647185635,
+  "high_db": -23.322618555116417,
+  "lufs": -20.00115265022338,
+  "st_max": -16.73247439271604,
+  "st_min": -25.794872404050114,
+  "st_p10": -24.927217834032252,
+  "st_p90": -17.959273614599493,
+  "seconds": 83.47827083333334,
+  "best75_start": 0.0,
+  "best75_st": -20.813113915054434,
+  "id": "MUS-SHOP-SABLE",
+  "score_bpm": 92,
+  "meter": "4/4",
+  "key": "D minor",
+  "profile": "orchestral",
+  "sections": "A clarinet 0s / B piano and flute 21s / A' clarinet, celesta 42s / C the motif 63s"
+ },
+ {
+  "bpm": 112.0,
+  "pulse": 1.729117469817096,
+  "cands": [
+   [
+    112.0,
+    1.729
+   ],
+   [
+    112.25,
+    1.684
+   ],
+   [
+    111.75,
+    1.668
+   ],
+   [
+    111.5,
+    1.549
+   ],
+   [
+    112.5,
+    1.544
+   ]
+  ],
+  "onsets_per_s": 3.837037185070879,
+  "flux": 2.105462046064501,
+  "centroid": 1043.0236201425641,
+  "low_db": -7.611049282725546,
+  "high_db": -30.508840320406435,
+  "lufs": -19.980300157645956,
+  "st_max": -16.98668973818874,
+  "st_min": -23.50611777980207,
+  "st_p10": -22.618856299900937,
+  "st_p90": -18.14431653570958,
+  "seconds": 77.14285416666667,
+  "best75_start": 0.0,
+  "best75_st": -20.214742722651916,
+  "id": "MUS-SHOP-THREADWELL",
+  "score_bpm": 112,
+  "meter": "4/4",
+  "key": "A minor",
+  "profile": "orchestral",
+  "sections": "intro walk 0s / A the strut 9s / B browsing 26s / A' the strut, flute ornaments 43s / C the motif walks 60s / intro walk 69s"
+ },
+ {
+  "bpm": 128.0,
+  "pulse": 1.4134898519057375,
+  "cands": [
+   [
+    128.0,
+    1.413
+   ],
+   [
+    127.75,
+    1.387
+   ],
+   [
+    128.25,
+    1.344
+   ],
+   [
+    127.5,
+    1.26
+   ],
+   [
+    128.5,
+    1.219
+   ]
+  ],
+  "onsets_per_s": 3.5733333333333333,
+  "flux": 3.399073264635384,
+  "centroid": 655.7258367860336,
+  "low_db": -7.400093262669063,
+  "high_db": -24.720630524210247,
+  "lufs": -19.985472857987144,
+  "st_max": -17.200324023676725,
+  "st_min": -23.315779340541656,
+  "st_p10": -22.80617005137823,
+  "st_p90": -18.269550859372213,
+  "seconds": 75.0,
+  "best75_start": 0.0,
+  "best75_st": -20.259827218707002,
+  "id": "MUS-SHOP-TONIC",
+  "score_bpm": 128,
+  "meter": "4/4",
+  "key": "G major",
+  "profile": "orchestral",
+  "sections": "intro bubbles 0s / A marimba 8s / B flute and clarinet argue 22s / A' xylophone 38s / C the motif bubbles up 52s / intro bubbles 68s"
+ },
+ {
+  "bpm": 172.0,
+  "pulse": 2.1066619382191147,
+  "cands": [
+   [
+    172.0,
+    2.107
+   ],
+   [
+    171.75,
+    2.089
+   ],
+   [
+    171.5,
+    2.071
+   ],
+   [
+    172.25,
+    2.014
+   ],
+   [
+    171.25,
+    1.93
+   ]
+  ],
+  "onsets_per_s": 5.3750003693757495,
+  "flux": 7.263064707161601,
+  "centroid": 475.63131274645644,
+  "low_db": -2.4430936444573206,
+  "high_db": -16.290371310653214,
+  "lufs": -20.054096576008437,
+  "st_max": -15.57535383074907,
+  "st_min": -25.403117045809044,
+  "st_p10": -22.919290246921612,
+  "st_p90": -18.62127416882985,
+  "seconds": 133.95347916666665,
+  "best75_start": 56.0,
+  "best75_st": -19.94975215246205,
+  "id": "MUS-SHUFFLE-BATTLE",
+  "score_bpm": 172,
+  "meter": "4/4",
+  "key": "G minor",
+  "profile": "orchestral",
+  "sections": "A the deal (riff) 0s / B the back room (casino tune) 22s / C half-time 45s / build 56s / drop 67s / D glitch 100s / A the deal again 123s"
+ },
+ {
+  "bpm": 184.0,
+  "pulse": 2.046483520253864,
+  "cands": [
+   [
+    184.0,
+    2.046
+   ],
+   [
+    184.25,
+    2.022
+   ],
+   [
+    183.75,
+    1.998
+   ],
+   [
+    184.5,
+    1.997
+   ],
+   [
+    183.5,
+    1.907
+   ]
+  ],
+  "onsets_per_s": 5.326735918448499,
+  "flux": 7.654402753588623,
+  "centroid": 504.88844401880533,
+  "low_db": -2.973642848923138,
+  "high_db": -16.276731376778393,
+  "lufs": -20.066976799780466,
+  "st_max": -16.758344482357806,
+  "st_min": -27.473368368083307,
+  "st_p10": -23.653014210686266,
+  "st_p90": -18.497236585373557,
+  "seconds": 125.21739583333333,
+  "best75_start": 47.5,
+  "best75_st": -20.32997820456426,
+  "id": "MUS-SHUFFLE-BOSS",
+  "score_bpm": 184,
+  "meter": "4/4",
+  "key": "E minor",
+  "profile": "orchestral",
+  "sections": "A the deal (riff) 0s / B the back room (casino tune) 21s / C half-time 42s / build 52s / drop 63s / D glitch 94s / A the deal again 115s"
+ },
+ {
+  "bpm": 128.0,
+  "pulse": 2.2686115574649204,
+  "cands": [
+   [
+    128.0,
+    2.269
+   ],
+   [
+    127.75,
+    2.216
+   ],
+   [
+    128.25,
+    2.093
+   ],
+   [
+    127.5,
+    1.987
+   ],
+   [
+    128.5,
+    1.857
+   ]
+  ],
+  "onsets_per_s": 4.933333333333334,
+  "flux": 6.436991279188926,
+  "centroid": 500.49992285235874,
+  "low_db": -2.9299864000668983,
+  "high_db": -17.20486034997236,
+  "lufs": -20.03867799019793,
+  "st_max": -17.82427353200953,
+  "st_min": -23.91861186756361,
+  "st_p10": -23.220407761243532,
+  "st_p90": -18.153936180966962,
+  "seconds": 120.0,
+  "best75_start": 36.5,
+  "best75_st": -19.538526886130047,
+  "id": "MUS-SHUFFLE-EXP",
+  "score_bpm": 128,
+  "meter": "4/4",
+  "key": "Bb major",
+  "profile": "orchestral",
+  "sections": "bed 0s / A the house hook 8s / B the back room 38s / breakdown 68s / A again, with the saw lead 82s / bed 112s"
+ },
+ {
+  "bpm": 113.25,
+  "pulse": 2.2588535142564843,
+  "cands": [
+   [
+    113.25,
+    2.259
+   ],
+   [
+    170.25,
+    2.236
+   ],
+   [
+    170.0,
+    2.199
+   ],
+   [
+    169.75,
+    2.126
+   ],
+   [
+    170.5,
+    2.058
+   ]
+  ],
+  "onsets_per_s": 11.396577469281508,
+  "flux": 11.005210195185262,
+  "centroid": 991.4490633307449,
+  "low_db": -2.547852727628033,
+  "high_db": -11.556892843599819,
+  "lufs": -20.12068222437411,
+  "st_max": -17.259378359083744,
+  "st_min": -24.36856763547308,
+  "st_p10": -22.505495312118942,
+  "st_p90": -18.397232681989284,
+  "seconds": 158.11764583333334,
+  "best75_start": 70.5,
+  "best75_st": -19.621697107712325,
+  "id": "MUS-SIPHON-BOSS",
+  "score_bpm": 170,
+  "meter": "4/4",
+  "key": "C minor",
+  "profile": "orchestral",
+  "sections": "bed 0s / A Siphon on glass 6s / drop 1 28s / C dissection 51s / climax 73s / E recombine 107s / final drop 130s / bed 152s"
+ },
+ {
+  "bpm": 146.25,
+  "pulse": 1.5963076694637381,
+  "cands": [
+   [
+    146.25,
+    1.596
+   ],
+   [
+    146.0,
+    1.592
+   ],
+   [
+    145.75,
+    1.56
+   ],
+   [
+    146.5,
+    1.543
+   ],
+   [
+    145.5,
+    1.507
+   ]
+  ],
+  "onsets_per_s": 2.676666567918117,
+  "flux": 6.439734129558115,
+  "centroid": 1509.443819698907,
+  "low_db": -8.702527418272524,
+  "high_db": -12.218893100214295,
+  "lufs": -20.176358263319067,
+  "st_max": -17.917513947424613,
+  "st_min": -26.99736965134636,
+  "st_p10": -22.958676416715065,
+  "st_p90": -18.333827524301167,
+  "seconds": 131.50685416666667,
+  "best75_start": 43.5,
+  "best75_st": -19.820947356216525,
+  "id": "MUS-SWOLY-BATTLE",
+  "score_bpm": 146,
+  "meter": "4/4",
+  "key": "B minor",
+  "profile": "rock",
+  "sections": "intro 0s / climbing riff 7s / theme + brass calls 26s / build 40s / drop 46s / breakdown 66s / build 2 79s / drop 2 86s / outro riff 118s / outro 128s"
+ },
+ {
+  "bpm": 138.0,
+  "pulse": 1.8152909039078635,
+  "cands": [
+   [
+    138.0,
+    1.815
+   ],
+   [
+    137.75,
+    1.777
+   ],
+   [
+    138.25,
+    1.772
+   ],
+   [
+    138.5,
+    1.714
+   ],
+   [
+    137.5,
+    1.707
+   ]
+  ],
+  "onsets_per_s": 2.411805468323008,
+  "flux": 5.943027370120837,
+  "centroid": 1724.29402860017,
+  "low_db": -9.36631064699997,
+  "high_db": -11.068651855446745,
+  "lufs": -20.198493703475147,
+  "st_max": -17.89754110453025,
+  "st_min": -26.504251170859746,
+  "st_p10": -22.60883484956175,
+  "st_p90": -18.645757026752385,
+  "seconds": 125.21739583333333,
+  "best75_start": 41.5,
+  "best75_st": -20.064249528345055,
+  "id": "MUS-SWOLY-BOSS",
+  "score_bpm": 138,
+  "meter": "4/4",
+  "key": "F# minor",
+  "profile": "rock",
+  "sections": "intro count 0s / A the Spotter 7s / B Gainlands vs the count 35s / C thin air 63s / build 76s / D climax 84s / outro count 118s"
+ },
+ {
+  "bpm": 118.0,
+  "pulse": 1.7045945564258078,
+  "cands": [
+   [
+    118.0,
+    1.705
+   ],
+   [
+    117.75,
+    1.693
+   ],
+   [
+    118.25,
+    1.69
+   ],
+   [
+    117.5,
+    1.655
+   ],
+   [
+    118.5,
+    1.645
+   ]
+  ],
+  "onsets_per_s": 2.250911311789628,
+  "flux": 4.593757746121989,
+  "centroid": 1642.899577492295,
+  "low_db": -9.43975211205208,
+  "high_db": -10.813162819070623,
+  "lufs": -20.089871837673325,
+  "st_max": -17.77016944189259,
+  "st_min": -38.68448705355404,
+  "st_p10": -28.812858500904543,
+  "st_p90": -18.273742902757714,
+  "seconds": 130.1695,
+  "best75_start": 52.5,
+  "best75_st": -20.98253084837873,
+  "id": "MUS-SWOLY-EXP",
+  "score_bpm": 118,
+  "meter": "4/4",
+  "key": "B minor",
+  "profile": "rock",
+  "sections": "intro 0s / A wide 8s / B thin air 41s / C the climb 65s / D summit 98s / outro 122s"
+ },
+ {
+  "bpm": 183.25,
+  "pulse": 2.020726596922843,
+  "cands": [
+   [
+    183.25,
+    2.021
+   ],
+   [
+    183.0,
+    2.021
+   ],
+   [
+    182.75,
+    2.021
+   ],
+   [
+    183.5,
+    2.02
+   ],
+   [
+    182.5,
+    2.02
+   ]
+  ],
+  "onsets_per_s": 0.5506389395983808,
+  "flux": 2.942835584802162,
+  "centroid": 605.5315519112858,
+  "low_db": -10.076381341379545,
+  "high_db": -27.708990903442796,
+  "lufs": -20.008682922972266,
+  "st_max": -15.880737229451206,
+  "st_min": -57.69614782655886,
+  "st_p10": -26.361435702141677,
+  "st_p90": -17.320178634849842,
+  "seconds": 67.19466666666666,
+  "best75_start": 0.0,
+  "best75_st": -21.957825149507453,
+  "id": "MUS-THRONE",
+  "score_bpm": 76,
+  "meter": "4/4",
+  "key": "D major",
+  "profile": "orchestral",
+  "sections": "glimmer 0s / the lullaby, whole 6s / the lullaby, all voices 22s / crossroads RESOLVED 38s / ring 50s"
+ },
+ {
+  "bpm": 190.0,
+  "pulse": 2.340615750663504,
+  "cands": [
+   [
+    190.0,
+    2.341
+   ],
+   [
+    189.75,
+    2.34
+   ],
+   [
+    189.5,
+    2.34
+   ],
+   [
+    189.25,
+    2.34
+   ],
+   [
+    189.0,
+    2.34
+   ]
+  ],
+  "onsets_per_s": 0.4947916988796679,
+  "flux": 3.040626273768122,
+  "centroid": 1035.5393090549123,
+  "low_db": -11.148210899114957,
+  "high_db": -17.40691298386762,
+  "lufs": -20.002093948718116,
+  "st_max": -13.183031861001075,
+  "st_min": -29.48881638556935,
+  "st_p10": -27.042499015014744,
+  "st_p90": -15.341536151069741,
+  "seconds": 151.5789375,
+  "best75_start": 64.0,
+  "best75_st": -21.052746284187652,
+  "id": "MUS-TITLE",
+  "score_bpm": 76,
+  "meter": "4/4",
+  "key": "D minor",
+  "profile": "orchestral",
+  "sections": "intro 0s / A 13s / A' tutti 38s / B adventure 63s / C oboe 88s / climax 114s / outro 139s"
+ },
+ {
+  "bpm": 132.0,
+  "pulse": 1.81446002948773,
+  "cands": [
+   [
+    132.0,
+    1.814
+   ],
+   [
+    131.75,
+    1.812
+   ],
+   [
+    132.25,
+    1.811
+   ],
+   [
+    132.5,
+    1.804
+   ],
+   [
+    131.5,
+    1.802
+   ]
+  ],
+  "onsets_per_s": 1.481944530205123,
+  "flux": 3.625428585026008,
+  "centroid": 702.7775224737308,
+  "low_db": -9.93763365678015,
+  "high_db": -24.17587043556083,
+  "lufs": -20.016444312370794,
+  "st_max": -14.995228559842225,
+  "st_min": -27.0145257674657,
+  "st_p10": -24.48375727463109,
+  "st_p90": -17.59440311203702,
+  "seconds": 130.90908333333334,
+  "best75_start": 18.5,
+  "best75_st": -19.582320004613077,
+  "id": "MUS-TOWN-BATTLE",
+  "score_bpm": 132,
+  "meter": "4/4",
+  "key": "D dorian",
+  "profile": "orchestral",
+  "sections": "pulse 0s / A horns 7s / A' strings 22s / B clarinet 36s / B' brass 51s / C tossed head 66s / A'' tutti 80s / D strategy 94s / A''' trumpets 109s / pulse 124s"
+ },
+ {
+  "bpm": 184.0,
+  "pulse": 2.126644117961865,
+  "cands": [
+   [
+    184.0,
+    2.127
+   ],
+   [
+    184.25,
+    2.127
+   ],
+   [
+    184.5,
+    2.127
+   ],
+   [
+    183.75,
+    2.126
+   ],
+   [
+    184.75,
+    2.125
+   ]
+  ],
+  "onsets_per_s": 0.6468749766031909,
+  "flux": 3.1514494998363936,
+  "centroid": 848.5393343186189,
+  "low_db": -11.416089331076595,
+  "high_db": -22.522317149144573,
+  "lufs": -19.99878181154479,
+  "st_max": -14.688977691661426,
+  "st_min": -28.533963815360895,
+  "st_p10": -24.532478686168087,
+  "st_p90": -16.11764330538255,
+  "seconds": 125.21739583333333,
+  "best75_start": 39.5,
+  "best75_st": -19.587403051146048,
+  "id": "MUS-TOWN-FREED",
+  "score_bpm": 92,
+  "meter": "4/4",
+  "key": "D major",
+  "profile": "orchestral",
+  "sections": "intro 0s / A + Refusemancer 10s / A' + Gourmand 31s / B + Necrocrat 52s / B' + Beefcake 73s / all four 94s / outro 115s"
+ },
+ {
+  "bpm": 176.5,
+  "pulse": 2.3916169897005077,
+  "cands": [
+   [
+    176.5,
+    2.392
+   ],
+   [
+    176.25,
+    2.391
+   ],
+   [
+    176.0,
+    2.391
+   ],
+   [
+    175.75,
+    2.391
+   ],
+   [
+    176.75,
+    2.391
+   ]
+  ],
+  "onsets_per_s": 0.4430555811953461,
+  "flux": 2.777152405919712,
+  "centroid": 979.5141718186818,
+  "low_db": -11.465892092556942,
+  "high_db": -18.491572193104652,
+  "lufs": -19.98684655347059,
+  "st_max": -12.924395236730666,
+  "st_min": -31.856180950656967,
+  "st_p10": -27.04211742979988,
+  "st_p90": -15.184653763431312,
+  "seconds": 130.90908333333334,
+  "best75_start": 45.0,
+  "best75_st": -21.006915383880184,
+  "id": "MUS-TOWN",
+  "score_bpm": 88,
+  "meter": "4/4",
+  "key": "D dorian",
+  "profile": "orchestral",
+  "sections": "intro 0s / A 11s / A' 33s / B 54s / B' 76s / climax 98s / outro 120s"
+ },
+ {
+  "bpm": 138.0,
+  "pulse": 1.5802561936109125,
+  "cands": [
+   [
+    138.0,
+    1.58
+   ],
+   [
+    138.25,
+    1.573
+   ],
+   [
+    137.75,
+    1.573
+   ],
+   [
+    138.5,
+    1.562
+   ],
+   [
+    137.5,
+    1.56
+   ]
+  ],
+  "onsets_per_s": 1.217647002865487,
+  "flux": 3.938019025142171,
+  "centroid": 749.4923863823485,
+  "low_db": -12.439163079321197,
+  "high_db": -21.740965062761482,
+  "lufs": -20.01771778509166,
+  "st_max": -15.368509467599557,
+  "st_min": -24.856125032872903,
+  "st_p10": -22.92476819670995,
+  "st_p90": -17.47901627998127,
+  "seconds": 118.260875,
+  "best75_start": 25.0,
+  "best75_st": -20.480950012938948,
+  "id": "MUS-TUNNEL-BATTLE",
+  "score_bpm": 138,
+  "meter": "4/4",
+  "key": "D minor",
+  "profile": "orchestral",
+  "sections": "intro 0s / A the motif in full 7s / B four voices 35s / A' augmented, countermelody 63s / C climax 90s / outro 111s"
+ },
+ {
+  "bpm": 132.0,
+  "pulse": 1.6945511632810066,
+  "cands": [
+   [
+    132.0,
+    1.695
+   ],
+   [
+    131.75,
+    1.68
+   ],
+   [
+    132.25,
+    1.665
+   ],
+   [
+    131.5,
+    1.619
+   ],
+   [
+    132.5,
+    1.617
+   ]
+  ],
+  "onsets_per_s": 1.6985295418604123,
+  "flux": 4.407949096209671,
+  "centroid": 754.6192453880539,
+  "low_db": -12.713888109784385,
+  "high_db": -22.86618223371657,
+  "lufs": -20.033705768425676,
+  "st_max": -15.781000309951837,
+  "st_min": -24.802481276954072,
+  "st_p10": -23.826632732103015,
+  "st_p90": -16.796352986868403,
+  "seconds": 123.63635416666666,
+  "best75_start": 46.0,
+  "best75_st": -19.399474003876225,
+  "id": "MUS-TUNNEL-BOSS",
+  "score_bpm": 132,
+  "meter": "4/4",
+  "key": "C major",
+  "profile": "orchestral",
+  "sections": "intro march 0s / A Spotless inspects the tunnels 7s / B the anthem 36s / C the tunnels answer 66s / D climax 87s / outro march 116s"
+ },
+ {
+  "bpm": 176.5,
+  "pulse": 2.090557532355876,
+  "cands": [
+   [
+    176.5,
+    2.091
+   ],
+   [
+    172.25,
+    2.09
+   ],
+   [
+    172.0,
+    2.09
+   ],
+   [
+    172.5,
+    2.09
+   ],
+   [
+    176.25,
+    2.09
+   ]
+  ],
+  "onsets_per_s": 0.8211806119879617,
+  "flux": 3.1418433477937913,
+  "centroid": 687.9911932169903,
+  "low_db": -10.059935143833819,
+  "high_db": -25.032700853588615,
+  "lufs": -20.00900192272188,
+  "st_max": -14.854748167695385,
+  "st_min": -28.133976502948553,
+  "st_p10": -25.980440620637115,
+  "st_p90": -16.607446228664845,
+  "seconds": 133.95347916666665,
+  "best75_start": 44.5,
+  "best75_st": -18.734865939804642,
+  "id": "MUS-TUNNEL-EXP",
+  "score_bpm": 86,
+  "meter": "4/4",
+  "key": "D dorian",
+  "profile": "orchestral",
+  "sections": "drone 0s / A four voices answer 11s / B a shared direction 45s / C the old harmony 89s / drone 123s"
+ },
+ {
+  "bpm": 124.0,
+  "pulse": 1.450539530487144,
+  "cands": [
+   [
+    124.0,
+    1.451
+   ],
+   [
+    123.75,
+    1.447
+   ],
+   [
+    124.25,
+    1.444
+   ],
+   [
+    124.5,
+    1.43
+   ],
+   [
+    123.5,
+    1.429
+   ]
+  ],
+  "onsets_per_s": 1.428906358532384,
+  "flux": 3.2067044616665665,
+  "centroid": 667.5715339867614,
+  "low_db": -14.271006003967457,
+  "high_db": -26.0144517513057,
+  "lufs": -19.996413603572773,
+  "st_max": -17.14075506382672,
+  "st_min": -25.34870454075338,
+  "st_p10": -23.736585493087635,
+  "st_p90": -18.258000890246507,
+  "seconds": 123.87095833333333,
+  "best75_start": 27.5,
+  "best75_st": -19.95093652931806,
+  "id": "MUS-TUT-BATTLE",
+  "score_bpm": 124,
+  "meter": "4/4",
+  "key": "E minor",
+  "profile": "orchestral",
+  "sections": "ostinato 0s / A horns 8s / B suspense 39s / A' brass 54s / C lift 85s / A'' inverted 101s / ostinato 116s"
+ },
+ {
+  "bpm": 136.0,
+  "pulse": 2.0171047411170537,
+  "cands": [
+   [
+    136.0,
+    2.017
+   ],
+   [
+    136.25,
+    2.016
+   ],
+   [
+    135.75,
+    2.014
+   ],
+   [
+    136.5,
+    2.011
+   ],
+   [
+    135.5,
+    2.01
+   ]
+  ],
+  "onsets_per_s": 1.1018517668324253,
+  "flux": 3.5117653586185553,
+  "centroid": 680.5554044515412,
+  "low_db": -10.32907320965301,
+  "high_db": -23.448871156679893,
+  "lufs": -20.021357939273248,
+  "st_max": -13.821405695507005,
+  "st_min": -26.495458787266177,
+  "st_p10": -25.25256528269928,
+  "st_p90": -16.09536975279892,
+  "seconds": 127.05883333333334,
+  "best75_start": 35.0,
+  "best75_st": -20.05196316218374,
+  "id": "MUS-TUT-BOSS",
+  "score_bpm": 136,
+  "meter": "4/4",
+  "key": "B minor",
+  "profile": "orchestral",
+  "sections": "stone drums 0s / A stone theme 7s / B royal answer 21s / A' stone theme 35s / C familiar scent 49s / D challenge 64s / climax 78s / E approval 92s / A'' stone theme 106s / stone drums 120s"
+ },
+ {
+  "bpm": 176.5,
+  "pulse": 1.5195218450206223,
+  "cands": [
+   [
+    176.5,
+    1.52
+   ],
+   [
+    176.25,
+    1.517
+   ],
+   [
+    176.75,
+    1.517
+   ],
+   [
+    176.0,
+    1.515
+   ],
+   [
+    177.0,
+    1.514
+   ]
+  ],
+  "onsets_per_s": 0.6645833717930192,
+  "flux": 2.7422618250169575,
+  "centroid": 519.2825267294364,
+  "low_db": -11.535098085145279,
+  "high_db": -32.547214778452165,
+  "lufs": -20.00120833518413,
+  "st_max": -15.561025875914039,
+  "st_min": -27.74873862894787,
+  "st_p10": -26.012371686463712,
+  "st_p90": -17.030866297126124,
+  "seconds": 130.90908333333334,
+  "best75_start": 29.0,
+  "best75_st": -18.992383248680337,
+  "id": "MUS-TUT-EXP",
+  "score_bpm": 66,
+  "meter": "4/4",
+  "key": "E minor",
+  "profile": "orchestral",
+  "sections": "drone 0s / motif 29s / ancient court 58s / echoes 87s / drone again 116s"
+ },
+ {
+  "bpm": 140.0,
+  "pulse": 1.0894193356525412,
+  "cands": [
+   [
+    140.0,
+    1.089
+   ],
+   [
+    139.75,
+    1.083
+   ],
+   [
+    140.25,
+    1.079
+   ],
+   [
+    139.5,
+    1.069
+   ],
+   [
+    140.5,
+    1.057
+   ]
+  ],
+  "onsets_per_s": 1.5636575205192071,
+  "flux": 4.024637907622186,
+  "centroid": 701.4668015204709,
+  "low_db": -11.586376250879063,
+  "high_db": -23.72779352385991,
+  "lufs": -20.02055736341553,
+  "st_max": -17.125498405127576,
+  "st_min": -23.844702116800896,
+  "st_p10": -22.850021460300447,
+  "st_p90": -18.4394779562978,
+  "seconds": 123.4285625,
+  "best75_start": 8.5,
+  "best75_st": -20.26275769796128,
+  "id": "MUS-VAULT-BATTLE",
+  "score_bpm": 140,
+  "meter": "4/4",
+  "key": "B minor",
+  "profile": "orchestral",
+  "sections": "bed 0s / A royal phrase (horns) 7s / B four colours answer 34s / C strings drive 62s / D tension 89s / bed 117s"
+ },
+ {
+  "bpm": 128.0,
+  "pulse": 1.6412135212308057,
+  "cands": [
+   [
+    128.0,
+    1.641
+   ],
+   [
+    127.75,
+    1.64
+   ],
+   [
+    128.25,
+    1.636
+   ],
+   [
+    127.5,
+    1.631
+   ],
+   [
+    128.5,
+    1.629
+   ]
+  ],
+  "onsets_per_s": 1.1686274509803922,
+  "flux": 4.100947479220399,
+  "centroid": 643.5002126568527,
+  "low_db": -8.984876735429538,
+  "high_db": -24.969247937430595,
+  "lufs": -20.037250577601796,
+  "st_max": -15.756337884529179,
+  "st_min": -28.06771730445285,
+  "st_p10": -24.833045405117712,
+  "st_p90": -17.67930932501498,
+  "seconds": 127.5,
+  "best75_start": 0.0,
+  "best75_st": -20.83628189948024,
+  "id": "MUS-VAULT-BOSS",
+  "score_bpm": 128,
+  "meter": "4/4",
+  "key": "F# minor",
+  "profile": "orchestral",
+  "sections": "seal strokes 0s / A the Guardian 8s / B four seals 38s / C hush 68s / climax 90s / seal strokes 120s"
+ },
+ {
+  "bpm": 160.0,
+  "pulse": 1.500085944742521,
+  "cands": [
+   [
+    160.0,
+    1.5
+   ],
+   [
+    160.25,
+    1.486
+   ],
+   [
+    159.75,
+    1.483
+   ],
+   [
+    160.5,
+    1.472
+   ],
+   [
+    159.5,
+    1.465
+   ]
+  ],
+  "onsets_per_s": 1.4621212121212122,
+  "flux": 3.278456653558957,
+  "centroid": 759.5159234782678,
+  "low_db": -12.733265861592713,
+  "high_db": -26.09148013536666,
+  "lufs": -20.01253059712137,
+  "st_max": -17.068476432180926,
+  "st_min": -25.851437114722938,
+  "st_p10": -24.688871912616158,
+  "st_p90": -18.257238844302247,
+  "seconds": 132.0,
+  "best75_start": 45.0,
+  "best75_st": -19.38556785766641,
+  "id": "MUS-VAULT-EXP",
+  "score_bpm": 80,
+  "meter": "4/4",
+  "key": "F# minor",
+  "profile": "orchestral",
+  "sections": "clockwork 0s / A royal phrase, four colours 12s / B discovery 60s / C the phrase together 96s / clockwork 120s"
+ },
+ {
+  "bpm": 136.0,
+  "pulse": 1.492335310754643,
+  "cands": [
+   [
+    136.0,
+    1.492
+   ],
+   [
+    136.25,
+    1.488
+   ],
+   [
+    135.75,
+    1.466
+   ],
+   [
+    136.5,
+    1.455
+   ],
+   [
+    135.5,
+    1.429
+   ]
+  ],
+  "onsets_per_s": 1.9518517012460106,
+  "flux": 3.320826668369848,
+  "centroid": 1009.6882400714891,
+  "low_db": -11.420272491399647,
+  "high_db": -24.110261742475938,
+  "lufs": -20.000871653131803,
+  "st_max": -15.99348522901072,
+  "st_min": -28.52555588393525,
+  "st_p10": -25.678643787757508,
+  "st_p90": -16.813817261862436,
+  "seconds": 127.05883333333334,
+  "best75_start": 36.0,
+  "best75_st": -19.53595168741899,
+  "id": "MUS-WAIT-BATTLE",
+  "score_bpm": 136,
+  "meter": "3/4",
+  "key": "G minor",
+  "profile": "orchestral",
+  "sections": "intro 0s / A piano theme 5s / B held, the motif 26s / A' flute + violins 48s / B' motif again 69s / C theme in the brass 90s / D wind-down 111s / outro 122s"
+ },
+ {
+  "bpm": 124.0,
+  "pulse": 1.8633642541062343,
+  "cands": [
+   [
+    124.0,
+    1.863
+   ],
+   [
+    123.75,
+    1.86
+   ],
+   [
+    124.25,
+    1.855
+   ],
+   [
+    124.5,
+    1.843
+   ],
+   [
+    123.5,
+    1.842
+   ]
+  ],
+  "onsets_per_s": 1.6935185838548834,
+  "flux": 3.1223005515724975,
+  "centroid": 989.6236017702124,
+  "low_db": -13.150679135611327,
+  "high_db": -20.68269086776896,
+  "lufs": -20.00598406694599,
+  "st_max": -15.995249742585772,
+  "st_min": -32.6229776383894,
+  "st_p10": -27.85796851254566,
+  "st_p90": -17.654650704105972,
+  "seconds": 139.35483333333335,
+  "best75_start": 59.5,
+  "best75_st": -21.38775657877986,
+  "id": "MUS-WAIT-BOSS",
+  "score_bpm": 124,
+  "meter": "3/4",
+  "key": "Eb minor",
+  "profile": "orchestral",
+  "sections": "intro bell 0s / A Betty 6s / B the paperwork 29s / C music box 52s / D the desk 76s / E climax 99s / F please wait 122s / outro bell 134s"
+ },
+ {
+  "bpm": 96.0,
+  "pulse": 1.8013005073230972,
+  "cands": [
+   [
+    96.0,
+    1.801
+   ],
+   [
+    96.25,
+    1.658
+   ],
+   [
+    95.75,
+    1.656
+   ],
+   [
+    96.5,
+    1.52
+   ],
+   [
+    95.5,
+    1.512
+   ]
+  ],
+  "onsets_per_s": 1.8666666666666667,
+  "flux": 2.0563250561556665,
+  "centroid": 1059.2563138043784,
+  "low_db": -13.054184278971661,
+  "high_db": -27.21178612546764,
+  "lufs": -19.974301870254383,
+  "st_max": -15.38782922708605,
+  "st_min": -33.80915434696024,
+  "st_p10": -29.74222019819437,
+  "st_p90": -16.604486213568983,
+  "seconds": 120.0,
+  "best75_start": 11.0,
+  "best75_st": -20.50649705043951,
+  "id": "MUS-WAIT-EXP",
+  "score_bpm": 96,
+  "meter": "3/4",
+  "key": "Ab major",
+  "profile": "orchestral",
+  "sections": "intro 0s / A piano tune 8s / A' flute 38s / B the question 68s / A'' and the sidestep 98s / outro 112s"
+ }
+]

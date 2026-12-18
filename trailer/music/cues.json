@@ -1,0 +1,2150 @@
+{
+ "generated_by": "trailer/music/verify.py",
+ "grid": {
+  "bpm": 150,
+  "beat_s": 0.4,
+  "bar_s": 1.6,
+  "frames_per_beat_60fps": 24
+ },
+ "tolerance_ms": 15.0,
+ "v1_reference": "MUS-TOWN-BATTLE from 7.27 s (132 BPM)",
+ "cues": [
+  {
+   "file_wav": "trailer/music/out/TRAILER-V2-A.wav",
+   "file_ogg": "trailer/music/out/TRAILER-V2-A.ogg",
+   "kind": "new composition (option A)",
+   "bpm": 150,
+   "meter": "4/4",
+   "beat_offset": 0.0,
+   "length": 75.2,
+   "sections": [
+    {
+     "name": "Hook",
+     "start": 0.0,
+     "bar": 1
+    },
+    {
+     "name": "Adventure",
+     "start": 9.6,
+     "bar": 7
+    },
+    {
+     "name": "Build",
+     "start": 22.4,
+     "bar": 15
+    },
+    {
+     "name": "Four Paths",
+     "start": 35.2,
+     "bar": 23
+    },
+    {
+     "name": "(silence)",
+     "start": 46.4,
+     "bar": 30
+    },
+    {
+     "name": "Finale",
+     "start": 48.0,
+     "bar": 31
+    },
+    {
+     "name": "End card",
+     "start": 70.4,
+     "bar": 45
+    }
+   ],
+   "sub_sections": [
+    {
+     "name": "Hook accent bar 3",
+     "start": 3.2,
+     "bar": 3.0
+    },
+    {
+     "name": "Hook accent bar 5",
+     "start": 6.4,
+     "bar": 5.0
+    },
+    {
+     "name": "Build lift (bar 19)",
+     "start": 28.8,
+     "bar": 19.0
+    },
+    {
+     "name": "Build riser + fill (bar 22)",
+     "start": 33.6,
+     "bar": 22.0
+    },
+    {
+     "name": "Gourmands",
+     "start": 35.2,
+     "bar": 23.0
+    },
+    {
+     "name": "Beefcakes",
+     "start": 38.4,
+     "bar": 25.0
+    },
+    {
+     "name": "Refusemancers",
+     "start": 41.6,
+     "bar": 27.0
+    },
+    {
+     "name": "Necrocrats",
+     "start": 44.8,
+     "bar": 29.0
+    },
+    {
+     "name": "Finale lift, up a tone (bar 37)",
+     "start": 57.6,
+     "bar": 37.0
+    },
+    {
+     "name": "Run-up (bars 43-44)",
+     "start": 67.2,
+     "bar": 43.0
+    },
+    {
+     "name": "Tag: the wink (glock + pizz)",
+     "start": 72.8,
+     "bar": 46.5
+    },
+    {
+     "name": "Button",
+     "start": 73.6,
+     "bar": 47.0
+    }
+   ],
+   "accent_times": [
+    0.0,
+    3.2,
+    6.4,
+    9.6,
+    22.4,
+    28.8,
+    35.2,
+    38.4,
+    41.6,
+    44.8,
+    48.0,
+    51.2,
+    54.4,
+    57.6,
+    60.8,
+    64.0,
+    67.2,
+    70.4,
+    73.6
+   ],
+   "stop_time": 46.4,
+   "silence_window": [
+    46.55,
+    48.0
+   ],
+   "stamp_time": 47.2,
+   "reentry_time": 48.0,
+   "final_hit_time": 70.4,
+   "integrated_lufs": -13.0,
+   "true_peak_dbtp": -1.8,
+   "ogg_integrated_lufs": -13.1,
+   "ogg_true_peak_dbtp": -1.1,
+   "measured_bpm": 150.0,
+   "checks_wav": {
+    "integrated_lufs": -13.0,
+    "true_peak_dbtp": -1.8,
+    "lra": 8.5,
+    "all_pass": true,
+    "checks": {
+     "a_strong_onset_at_0": {
+      "pass": true,
+      "attack_ms": 1.0,
+      "rms_first_50ms_dbfs": -8.4,
+      "peak_first_5ms_dbfs": -6.3
+     },
+     "b_accents_within_15ms": {
+      "pass": true,
+      "accents": {
+       "0.0": {
+        "t": 0.0,
+        "hf_ms": 2.9,
+        "bb_ms": 1.0,
+        "rise_db_40ms": 112.3,
+        "flux_over_median": 1.6,
+        "pass": true
+       },
+       "3.2": {
+        "t": 3.2,
+        "hf_ms": 3.0,
+        "bb_ms": 11.0,
+        "rise_db_40ms": 9.4,
+        "flux_over_median": 7.23,
+        "pass": true
+       },
+       "6.4": {
+        "t": 6.4,
+        "hf_ms": 3.0,
+        "bb_ms": 3.0,
+        "rise_db_40ms": 9.3,
+        "flux_over_median": 7.12,
+        "pass": true
+       },
+       "28.8": {
+        "t": 28.8,
+        "hf_ms": 2.9,
+        "bb_ms": 3.0,
+        "rise_db_40ms": 11.6,
+        "flux_over_median": 8.82,
+        "pass": true
+       },
+       "35.2": {
+        "t": 35.2,
+        "hf_ms": 2.7,
+        "bb_ms": 0.0,
+        "rise_db_40ms": 11.9,
+        "flux_over_median": 3.97,
+        "pass": true
+       },
+       "38.4": {
+        "t": 38.4,
+        "hf_ms": 2.9,
+        "bb_ms": 2.0,
+        "rise_db_40ms": 12.4,
+        "flux_over_median": 6.58,
+        "pass": true
+       },
+       "41.6": {
+        "t": 41.6,
+        "hf_ms": 2.7,
+        "bb_ms": 4.0,
+        "rise_db_40ms": 6.4,
+        "flux_over_median": 5.75,
+        "pass": true
+       },
+       "44.8": {
+        "t": 44.8,
+        "hf_ms": 2.7,
+        "bb_ms": 3.0,
+        "rise_db_40ms": 13.9,
+        "flux_over_median": 12.21,
+        "pass": true
+       },
+       "48.0": {
+        "t": 48.0,
+        "hf_ms": 2.9,
+        "bb_ms": 1.0,
+        "rise_db_40ms": 111.9,
+        "flux_over_median": 10.71,
+        "pass": true
+       },
+       "57.6": {
+        "t": 57.6,
+        "hf_ms": 3.0,
+        "bb_ms": -1.0,
+        "rise_db_40ms": 14.6,
+        "flux_over_median": 4.97,
+        "pass": true
+       },
+       "70.4": {
+        "t": 70.4,
+        "hf_ms": 2.0,
+        "bb_ms": -1.0,
+        "rise_db_40ms": 11.7,
+        "flux_over_median": 2.98,
+        "pass": true
+       }
+      }
+     },
+     "c_silence_hole": {
+      "pass": true,
+      "window_s": [
+       46.6,
+       47.95
+      ],
+      "rms_dbfs": -140.0,
+      "peak_dbfs_whole_hole": -180.0,
+      "tail_after_stop_rms_dbfs": -31.3
+     },
+     "d_reentry_and_final_hit": {
+      "pass": true,
+      "reentry": {
+       "t": 48.0,
+       "hf_ms": 2.9,
+       "bb_ms": 1.0,
+       "rise_db_40ms": 111.9,
+       "flux_over_median": 10.71,
+       "pass": true
+      },
+      "final_hit": {
+       "t": 70.4,
+       "hf_ms": 2.0,
+       "bb_ms": -1.0,
+       "rise_db_40ms": 11.7,
+       "flux_over_median": 2.98,
+       "pass": true
+      }
+     },
+     "e_no_clipping": {
+      "pass": true,
+      "true_peak_dbtp": -1.8,
+      "sample_peak_dbfs": -1.77
+     },
+     "f_length_exact": {
+      "pass": true,
+      "samples": 3609600,
+      "expected": 3609600,
+      "seconds": 75.2,
+      "last_0.2s_rms_dbfs": -140.0
+     },
+     "loudness_in_range": {
+      "pass": true,
+      "integrated_lufs": -13.0
+     }
+    },
+    "all_accents": {
+     "0.0": {
+      "t": 0.0,
+      "hf_ms": 2.9,
+      "bb_ms": 1.0,
+      "rise_db_40ms": 112.3,
+      "flux_over_median": 1.6,
+      "pass": true
+     },
+     "3.2": {
+      "t": 3.2,
+      "hf_ms": 3.0,
+      "bb_ms": 11.0,
+      "rise_db_40ms": 9.4,
+      "flux_over_median": 7.23,
+      "pass": true
+     },
+     "6.4": {
+      "t": 6.4,
+      "hf_ms": 3.0,
+      "bb_ms": 3.0,
+      "rise_db_40ms": 9.3,
+      "flux_over_median": 7.12,
+      "pass": true
+     },
+     "9.6": {
+      "t": 9.6,
+      "hf_ms": 3.0,
+      "bb_ms": 15.0,
+      "rise_db_40ms": 4.6,
+      "flux_over_median": 7.08,
+      "pass": true
+     },
+     "22.4": {
+      "t": 22.4,
+      "hf_ms": 3.0,
+      "bb_ms": 3.0,
+      "rise_db_40ms": 11.5,
+      "flux_over_median": 11.93,
+      "pass": true
+     },
+     "28.8": {
+      "t": 28.8,
+      "hf_ms": 2.9,
+      "bb_ms": 3.0,
+      "rise_db_40ms": 11.6,
+      "flux_over_median": 8.82,
+      "pass": true
+     },
+     "35.2": {
+      "t": 35.2,
+      "hf_ms": 2.7,
+      "bb_ms": 0.0,
+      "rise_db_40ms": 11.9,
+      "flux_over_median": 3.97,
+      "pass": true
+     },
+     "38.4": {
+      "t": 38.4,
+      "hf_ms": 2.9,
+      "bb_ms": 2.0,
+      "rise_db_40ms": 12.4,
+      "flux_over_median": 6.58,
+      "pass": true
+     },
+     "41.6": {
+      "t": 41.6,
+      "hf_ms": 2.7,
+      "bb_ms": 4.0,
+      "rise_db_40ms": 6.4,
+      "flux_over_median": 5.75,
+      "pass": true
+     },
+     "44.8": {
+      "t": 44.8,
+      "hf_ms": 2.7,
+      "bb_ms": 3.0,
+      "rise_db_40ms": 13.9,
+      "flux_over_median": 12.21,
+      "pass": true
+     },
+     "48.0": {
+      "t": 48.0,
+      "hf_ms": 2.9,
+      "bb_ms": 1.0,
+      "rise_db_40ms": 111.9,
+      "flux_over_median": 10.71,
+      "pass": true
+     },
+     "51.2": {
+      "t": 51.2,
+      "hf_ms": 2.9,
+      "bb_ms": 6.0,
+      "rise_db_40ms": 8.2,
+      "flux_over_median": 5.4,
+      "pass": true
+     },
+     "54.4": {
+      "t": 54.4,
+      "hf_ms": 3.0,
+      "bb_ms": 4.0,
+      "rise_db_40ms": 7.5,
+      "flux_over_median": 5.28,
+      "pass": true
+     },
+     "57.6": {
+      "t": 57.6,
+      "hf_ms": 3.0,
+      "bb_ms": -1.0,
+      "rise_db_40ms": 14.6,
+      "flux_over_median": 4.97,
+      "pass": true
+     },
+     "60.8": {
+      "t": 60.8,
+      "hf_ms": 3.0,
+      "bb_ms": 3.0,
+      "rise_db_40ms": 6.4,
+      "flux_over_median": 4.54,
+      "pass": true
+     },
+     "64.0": {
+      "t": 64.0,
+      "hf_ms": 3.1,
+      "bb_ms": 6.0,
+      "rise_db_40ms": 5.7,
+      "flux_over_median": 4.53,
+      "pass": true
+     },
+     "67.2": {
+      "t": 67.2,
+      "hf_ms": 2.9,
+      "bb_ms": 8.0,
+      "rise_db_40ms": 5.2,
+      "flux_over_median": 4.67,
+      "pass": true
+     },
+     "70.4": {
+      "t": 70.4,
+      "hf_ms": 2.0,
+      "bb_ms": -1.0,
+      "rise_db_40ms": 11.7,
+      "flux_over_median": 2.98,
+      "pass": true
+     },
+     "73.6": {
+      "t": 73.6,
+      "hf_ms": 3.0,
+      "bb_ms": 3.0,
+      "rise_db_40ms": 13.8,
+      "flux_over_median": 17.22,
+      "pass": true
+     }
+    }
+   },
+   "checks_ogg": {
+    "integrated_lufs": -13.1,
+    "true_peak_dbtp": -1.1,
+    "lra": 8.5,
+    "all_pass": true,
+    "checks": {
+     "a_strong_onset_at_0": {
+      "pass": true,
+      "attack_ms": 1.0,
+      "rms_first_50ms_dbfs": -8.4,
+      "peak_first_5ms_dbfs": -6.4
+     },
+     "b_accents_within_15ms": {
+      "pass": true,
+      "accents": {
+       "0.0": {
+        "t": 0.0,
+        "hf_ms": 2.9,
+        "bb_ms": 1.0,
+        "rise_db_40ms": 112.3,
+        "flux_over_median": 1.62,
+        "pass": true
+       },
+       "3.2": {
+        "t": 3.2,
+        "hf_ms": 3.0,
+        "bb_ms": 11.0,
+        "rise_db_40ms": 9.4,
+        "flux_over_median": 7.37,
+        "pass": true
+       },
+       "6.4": {
+        "t": 6.4,
+        "hf_ms": 3.0,
+        "bb_ms": 3.0,
+        "rise_db_40ms": 9.3,
+        "flux_over_median": 7.32,
+        "pass": true
+       },
+       "28.8": {
+        "t": 28.8,
+        "hf_ms": 2.9,
+        "bb_ms": 3.0,
+        "rise_db_40ms": 11.5,
+        "flux_over_median": 8.76,
+        "pass": true
+       },
+       "35.2": {
+        "t": 35.2,
+        "hf_ms": 2.7,
+        "bb_ms": 0.0,
+        "rise_db_40ms": 12.1,
+        "flux_over_median": 4.14,
+        "pass": true
+       },
+       "38.4": {
+        "t": 38.4,
+        "hf_ms": 2.9,
+        "bb_ms": 2.0,
+        "rise_db_40ms": 12.3,
+        "flux_over_median": 6.74,
+        "pass": true
+       },
+       "41.6": {
+        "t": 41.6,
+        "hf_ms": 2.7,
+        "bb_ms": 4.0,
+        "rise_db_40ms": 6.5,
+        "flux_over_median": 5.93,
+        "pass": true
+       },
+       "44.8": {
+        "t": 44.8,
+        "hf_ms": 2.6,
+        "bb_ms": 3.0,
+        "rise_db_40ms": 13.9,
+        "flux_over_median": 12.28,
+        "pass": true
+       },
+       "48.0": {
+        "t": 48.0,
+        "hf_ms": 2.9,
+        "bb_ms": 1.0,
+        "rise_db_40ms": 111.9,
+        "flux_over_median": 11.08,
+        "pass": true
+       },
+       "57.6": {
+        "t": 57.6,
+        "hf_ms": 2.9,
+        "bb_ms": -1.0,
+        "rise_db_40ms": 14.7,
+        "flux_over_median": 5.07,
+        "pass": true
+       },
+       "70.4": {
+        "t": 70.4,
+        "hf_ms": 2.0,
+        "bb_ms": -1.0,
+        "rise_db_40ms": 11.7,
+        "flux_over_median": 3.04,
+        "pass": true
+       }
+      }
+     },
+     "c_silence_hole": {
+      "pass": true,
+      "window_s": [
+       46.6,
+       47.95
+      ],
+      "rms_dbfs": -140.0,
+      "peak_dbfs_whole_hole": -142.8,
+      "tail_after_stop_rms_dbfs": -31.3
+     },
+     "d_reentry_and_final_hit": {
+      "pass": true,
+      "reentry": {
+       "t": 48.0,
+       "hf_ms": 2.9,
+       "bb_ms": 1.0,
+       "rise_db_40ms": 111.9,
+       "flux_over_median": 11.08,
+       "pass": true
+      },
+      "final_hit": {
+       "t": 70.4,
+       "hf_ms": 2.0,
+       "bb_ms": -1.0,
+       "rise_db_40ms": 11.7,
+       "flux_over_median": 3.04,
+       "pass": true
+      }
+     },
+     "e_no_clipping": {
+      "pass": true,
+      "true_peak_dbtp": -1.1,
+      "sample_peak_dbfs": -1.12
+     },
+     "f_length_exact": {
+      "pass": true,
+      "samples": 3609600,
+      "expected": 3609600,
+      "seconds": 75.2,
+      "last_0.2s_rms_dbfs": -138.4
+     },
+     "loudness_in_range": {
+      "pass": true,
+      "integrated_lufs": -13.1
+     }
+    },
+    "all_accents": null
+   },
+   "energy_vs_v1": {
+    "whole": {
+     "window_s": [
+      0.0,
+      75.2
+     ],
+     "this": {
+      "lufs": -13.0,
+      "onsets_per_s": 4.04,
+      "flux": 13.09,
+      "low_30_150_db_rel": -4.6,
+      "high_4k_12k_db_rel": -14.7
+     },
+     "v1_same_window_loudness_matched": {
+      "lufs": -13.0,
+      "onsets_per_s": 1.54,
+      "flux": 6.76,
+      "low_30_150_db_rel": -9.8,
+      "high_4k_12k_db_rel": -25.0
+     },
+     "short_term_loudness_gain_lu": 0.0,
+     "onset_density_ratio": 2.62,
+     "flux_ratio": 1.94
+    },
+    "hook": {
+     "window_s": [
+      0.0,
+      9.6
+     ],
+     "this": {
+      "lufs": -14.25,
+      "onsets_per_s": 3.96,
+      "flux": 12.78,
+      "low_30_150_db_rel": -3.9,
+      "high_4k_12k_db_rel": -15.2
+     },
+     "v1_same_window_loudness_matched": {
+      "lufs": -12.99,
+      "onsets_per_s": 1.04,
+      "flux": 6.06,
+      "low_30_150_db_rel": -11.9,
+      "high_4k_12k_db_rel": -34.4
+     },
+     "short_term_loudness_gain_lu": -1.3,
+     "onset_density_ratio": 3.81,
+     "flux_ratio": 2.11
+    },
+    "finale": {
+     "window_s": [
+      48.0,
+      70.4
+     ],
+     "this": {
+      "lufs": -10.74,
+      "onsets_per_s": 4.91,
+      "flux": 19.32,
+      "low_30_150_db_rel": -4.6,
+      "high_4k_12k_db_rel": -14.5
+     },
+     "v1_same_window_loudness_matched": {
+      "lufs": -13.56,
+      "onsets_per_s": 1.65,
+      "flux": 6.6,
+      "low_30_150_db_rel": -9.0,
+      "high_4k_12k_db_rel": -26.5
+     },
+     "short_term_loudness_gain_lu": 2.8,
+     "onset_density_ratio": 2.98,
+     "flux_ratio": 2.93
+    },
+    "as_delivered_level_gain_db": 7.0
+   },
+   "loudness_per_bar_lufs": [
+    -13.7,
+    -15.1,
+    -13.3,
+    -15.1,
+    -13.4,
+    -14.4,
+    -17.5,
+    -19.1,
+    -18.9,
+    -17.1,
+    -16.4,
+    -17.0,
+    -17.5,
+    -17.9,
+    -18.6,
+    -20.7,
+    -20.0,
+    -18.3,
+    -13.6,
+    -13.9,
+    -13.7,
+    -11.7,
+    -13.4,
+    -15.5,
+    -12.7,
+    -13.3,
+    -14.5,
+    -16.9,
+    -13.5,
+    -34.9,
+    -11.2,
+    -11.8,
+    -10.8,
+    -11.5,
+    -11.3,
+    -11.5,
+    -10.3,
+    -10.2,
+    -10.1,
+    -10.3,
+    -9.9,
+    -10.1,
+    -10.6,
+    -11.0,
+    -7.8,
+    -16.1,
+    -23.5
+   ]
+  },
+  {
+   "file_wav": "trailer/music/out/TRAILER-V2-A-TEASER.wav",
+   "file_ogg": "trailer/music/out/TRAILER-V2-A-TEASER.ogg",
+   "kind": "new composition (option A), 30 s cut",
+   "bpm": 150,
+   "meter": "4/4",
+   "beat_offset": 0.0,
+   "length": 30.4,
+   "sections": [
+    {
+     "name": "Hook",
+     "start": 0.0,
+     "bar": 1
+    },
+    {
+     "name": "Four Paths",
+     "start": 6.4,
+     "bar": 5
+    },
+    {
+     "name": "(silence)",
+     "start": 17.6,
+     "bar": 12
+    },
+    {
+     "name": "Finale",
+     "start": 19.2,
+     "bar": 13
+    },
+    {
+     "name": "End card",
+     "start": 25.6,
+     "bar": 17
+    }
+   ],
+   "sub_sections": [
+    {
+     "name": "Hook accent bar 3",
+     "start": 3.2,
+     "bar": 3.0
+    },
+    {
+     "name": "Gourmands",
+     "start": 6.4,
+     "bar": 5.0
+    },
+    {
+     "name": "Beefcakes",
+     "start": 9.6,
+     "bar": 7.0
+    },
+    {
+     "name": "Refusemancers",
+     "start": 12.8,
+     "bar": 9.0
+    },
+    {
+     "name": "Necrocrats",
+     "start": 16.0,
+     "bar": 11.0
+    },
+    {
+     "name": "Run-up",
+     "start": 22.4,
+     "bar": 15.0
+    },
+    {
+     "name": "Tag: the wink",
+     "start": 28.0,
+     "bar": 18.5
+    },
+    {
+     "name": "Button",
+     "start": 28.8,
+     "bar": 19.0
+    }
+   ],
+   "accent_times": [
+    0.0,
+    3.2,
+    6.4,
+    9.6,
+    12.8,
+    16.0,
+    19.2,
+    22.4,
+    25.6,
+    28.8
+   ],
+   "stop_time": 17.6,
+   "silence_window": [
+    17.75,
+    19.2
+   ],
+   "stamp_time": 18.4,
+   "reentry_time": 19.2,
+   "final_hit_time": 25.6,
+   "integrated_lufs": -13.0,
+   "true_peak_dbtp": -1.8,
+   "ogg_integrated_lufs": -13.1,
+   "ogg_true_peak_dbtp": -1.4,
+   "measured_bpm": 150.0,
+   "checks_wav": {
+    "integrated_lufs": -13.0,
+    "true_peak_dbtp": -1.8,
+    "lra": 6.2,
+    "all_pass": true,
+    "checks": {
+     "a_strong_onset_at_0": {
+      "pass": true,
+      "attack_ms": 2.0,
+      "rms_first_50ms_dbfs": -9.0,
+      "peak_first_5ms_dbfs": -8.1
+     },
+     "b_accents_within_15ms": {
+      "pass": true,
+      "accents": {
+       "0.0": {
+        "t": 0.0,
+        "hf_ms": 2.9,
+        "bb_ms": 2.0,
+        "rise_db_40ms": 111.8,
+        "flux_over_median": 1.56,
+        "pass": true
+       },
+       "6.4": {
+        "t": 6.4,
+        "hf_ms": 2.9,
+        "bb_ms": 5.0,
+        "rise_db_40ms": 9.1,
+        "flux_over_median": 7.06,
+        "pass": true
+       },
+       "9.6": {
+        "t": 9.6,
+        "hf_ms": 2.9,
+        "bb_ms": 3.0,
+        "rise_db_40ms": 12.6,
+        "flux_over_median": 6.88,
+        "pass": true
+       },
+       "12.8": {
+        "t": 12.8,
+        "hf_ms": 2.9,
+        "bb_ms": 5.0,
+        "rise_db_40ms": 6.6,
+        "flux_over_median": 5.89,
+        "pass": true
+       },
+       "16.0": {
+        "t": 16.0,
+        "hf_ms": 2.9,
+        "bb_ms": 3.0,
+        "rise_db_40ms": 15.3,
+        "flux_over_median": 12.63,
+        "pass": true
+       },
+       "19.2": {
+        "t": 19.2,
+        "hf_ms": 2.9,
+        "bb_ms": 1.0,
+        "rise_db_40ms": 111.8,
+        "flux_over_median": 8.53,
+        "pass": true
+       },
+       "25.6": {
+        "t": 25.6,
+        "hf_ms": 3.0,
+        "bb_ms": -1.0,
+        "rise_db_40ms": 11.9,
+        "flux_over_median": 3.18,
+        "pass": true
+       }
+      }
+     },
+     "c_silence_hole": {
+      "pass": true,
+      "window_s": [
+       17.8,
+       19.15
+      ],
+      "rms_dbfs": -140.0,
+      "peak_dbfs_whole_hole": -180.0,
+      "tail_after_stop_rms_dbfs": -30.8
+     },
+     "d_reentry_and_final_hit": {
+      "pass": true,
+      "reentry": {
+       "t": 19.2,
+       "hf_ms": 2.9,
+       "bb_ms": 1.0,
+       "rise_db_40ms": 111.8,
+       "flux_over_median": 8.53,
+       "pass": true
+      },
+      "final_hit": {
+       "t": 25.6,
+       "hf_ms": 3.0,
+       "bb_ms": -1.0,
+       "rise_db_40ms": 11.9,
+       "flux_over_median": 3.18,
+       "pass": true
+      }
+     },
+     "e_no_clipping": {
+      "pass": true,
+      "true_peak_dbtp": -1.8,
+      "sample_peak_dbfs": -1.76
+     },
+     "f_length_exact": {
+      "pass": true,
+      "samples": 1459200,
+      "expected": 1459200,
+      "seconds": 30.4,
+      "last_0.2s_rms_dbfs": -140.0
+     },
+     "loudness_in_range": {
+      "pass": true,
+      "integrated_lufs": -13.0
+     }
+    },
+    "all_accents": {
+     "0.0": {
+      "t": 0.0,
+      "hf_ms": 2.9,
+      "bb_ms": 2.0,
+      "rise_db_40ms": 111.8,
+      "flux_over_median": 1.56,
+      "pass": true
+     },
+     "3.2": {
+      "t": 3.2,
+      "hf_ms": 3.0,
+      "bb_ms": 5.0,
+      "rise_db_40ms": 9.7,
+      "flux_over_median": 7.21,
+      "pass": true
+     },
+     "6.4": {
+      "t": 6.4,
+      "hf_ms": 2.9,
+      "bb_ms": 5.0,
+      "rise_db_40ms": 9.1,
+      "flux_over_median": 7.06,
+      "pass": true
+     },
+     "9.6": {
+      "t": 9.6,
+      "hf_ms": 2.9,
+      "bb_ms": 3.0,
+      "rise_db_40ms": 12.6,
+      "flux_over_median": 6.88,
+      "pass": true
+     },
+     "12.8": {
+      "t": 12.8,
+      "hf_ms": 2.9,
+      "bb_ms": 5.0,
+      "rise_db_40ms": 6.6,
+      "flux_over_median": 5.89,
+      "pass": true
+     },
+     "16.0": {
+      "t": 16.0,
+      "hf_ms": 2.9,
+      "bb_ms": 3.0,
+      "rise_db_40ms": 15.3,
+      "flux_over_median": 12.63,
+      "pass": true
+     },
+     "19.2": {
+      "t": 19.2,
+      "hf_ms": 2.9,
+      "bb_ms": 1.0,
+      "rise_db_40ms": 111.8,
+      "flux_over_median": 8.53,
+      "pass": true
+     },
+     "22.4": {
+      "t": 22.4,
+      "hf_ms": 2.8,
+      "bb_ms": 12.0,
+      "rise_db_40ms": 7.4,
+      "flux_over_median": 4.69,
+      "pass": true
+     },
+     "25.6": {
+      "t": 25.6,
+      "hf_ms": 3.0,
+      "bb_ms": -1.0,
+      "rise_db_40ms": 11.9,
+      "flux_over_median": 3.18,
+      "pass": true
+     },
+     "28.8": {
+      "t": 28.8,
+      "hf_ms": 2.9,
+      "bb_ms": 3.0,
+      "rise_db_40ms": 14.6,
+      "flux_over_median": 17.11,
+      "pass": true
+     }
+    }
+   },
+   "checks_ogg": {
+    "integrated_lufs": -13.1,
+    "true_peak_dbtp": -1.4,
+    "lra": 6.1,
+    "all_pass": true,
+    "checks": {
+     "a_strong_onset_at_0": {
+      "pass": true,
+      "attack_ms": 2.0,
+      "rms_first_50ms_dbfs": -9.0,
+      "peak_first_5ms_dbfs": -8.0
+     },
+     "b_accents_within_15ms": {
+      "pass": true,
+      "accents": {
+       "0.0": {
+        "t": 0.0,
+        "hf_ms": 2.9,
+        "bb_ms": 2.0,
+        "rise_db_40ms": 111.8,
+        "flux_over_median": 1.57,
+        "pass": true
+       },
+       "6.4": {
+        "t": 6.4,
+        "hf_ms": 2.9,
+        "bb_ms": 5.0,
+        "rise_db_40ms": 9.2,
+        "flux_over_median": 7.05,
+        "pass": true
+       },
+       "9.6": {
+        "t": 9.6,
+        "hf_ms": 2.9,
+        "bb_ms": 3.0,
+        "rise_db_40ms": 12.6,
+        "flux_over_median": 6.98,
+        "pass": true
+       },
+       "12.8": {
+        "t": 12.8,
+        "hf_ms": 2.9,
+        "bb_ms": 5.0,
+        "rise_db_40ms": 6.7,
+        "flux_over_median": 5.98,
+        "pass": true
+       },
+       "16.0": {
+        "t": 16.0,
+        "hf_ms": 2.9,
+        "bb_ms": 3.0,
+        "rise_db_40ms": 15.3,
+        "flux_over_median": 12.72,
+        "pass": true
+       },
+       "19.2": {
+        "t": 19.2,
+        "hf_ms": 2.9,
+        "bb_ms": 1.0,
+        "rise_db_40ms": 111.8,
+        "flux_over_median": 8.68,
+        "pass": true
+       },
+       "25.6": {
+        "t": 25.6,
+        "hf_ms": 2.9,
+        "bb_ms": -1.0,
+        "rise_db_40ms": 12.0,
+        "flux_over_median": 3.25,
+        "pass": true
+       }
+      }
+     },
+     "c_silence_hole": {
+      "pass": true,
+      "window_s": [
+       17.8,
+       19.15
+      ],
+      "rms_dbfs": -140.0,
+      "peak_dbfs_whole_hole": -132.6,
+      "tail_after_stop_rms_dbfs": -30.8
+     },
+     "d_reentry_and_final_hit": {
+      "pass": true,
+      "reentry": {
+       "t": 19.2,
+       "hf_ms": 2.9,
+       "bb_ms": 1.0,
+       "rise_db_40ms": 111.8,
+       "flux_over_median": 8.68,
+       "pass": true
+      },
+      "final_hit": {
+       "t": 25.6,
+       "hf_ms": 2.9,
+       "bb_ms": -1.0,
+       "rise_db_40ms": 12.0,
+       "flux_over_median": 3.25,
+       "pass": true
+      }
+     },
+     "e_no_clipping": {
+      "pass": true,
+      "true_peak_dbtp": -1.4,
+      "sample_peak_dbfs": -1.43
+     },
+     "f_length_exact": {
+      "pass": true,
+      "samples": 1459200,
+      "expected": 1459200,
+      "seconds": 30.4,
+      "last_0.2s_rms_dbfs": -138.4
+     },
+     "loudness_in_range": {
+      "pass": true,
+      "integrated_lufs": -13.1
+     }
+    },
+    "all_accents": null
+   },
+   "energy_vs_v1": {
+    "whole": {
+     "window_s": [
+      0.0,
+      30.4
+     ],
+     "this": {
+      "lufs": -13.0,
+      "onsets_per_s": 3.45,
+      "flux": 13.08,
+      "low_30_150_db_rel": -4.2,
+      "high_4k_12k_db_rel": -14.2
+     },
+     "v1_same_window_loudness_matched": {
+      "lufs": -12.5,
+      "onsets_per_s": 1.09,
+      "flux": 7.18,
+      "low_30_150_db_rel": -11.3,
+      "high_4k_12k_db_rel": -24.3
+     },
+     "short_term_loudness_gain_lu": -0.5,
+     "onset_density_ratio": 3.17,
+     "flux_ratio": 1.82
+    },
+    "hook": {
+     "window_s": [
+      0.0,
+      6.4
+     ],
+     "this": {
+      "lufs": -14.91,
+      "onsets_per_s": 4.06,
+      "flux": 12.17,
+      "low_30_150_db_rel": -3.9,
+      "high_4k_12k_db_rel": -15.1
+     },
+     "v1_same_window_loudness_matched": {
+      "lufs": -13.13,
+      "onsets_per_s": 1.25,
+      "flux": 5.96,
+      "low_30_150_db_rel": -11.6,
+      "high_4k_12k_db_rel": -34.2
+     },
+     "short_term_loudness_gain_lu": -1.8,
+     "onset_density_ratio": 3.25,
+     "flux_ratio": 2.04
+    },
+    "finale": {
+     "window_s": [
+      19.2,
+      25.6
+     ],
+     "this": {
+      "lufs": -11.04,
+      "onsets_per_s": 4.37,
+      "flux": 20.82,
+      "low_30_150_db_rel": -4.4,
+      "high_4k_12k_db_rel": -13.6
+     },
+     "v1_same_window_loudness_matched": {
+      "lufs": -11.18,
+      "onsets_per_s": 0.47,
+      "flux": 8.73,
+      "low_30_150_db_rel": -12.7,
+      "high_4k_12k_db_rel": -20.8
+     },
+     "short_term_loudness_gain_lu": 0.1,
+     "onset_density_ratio": 9.3,
+     "flux_ratio": 2.38
+    },
+    "as_delivered_level_gain_db": 7.0
+   },
+   "loudness_per_bar_lufs": [
+    -13.9,
+    -15.8,
+    -14.0,
+    -15.2,
+    -14.2,
+    -16.0,
+    -13.3,
+    -14.1,
+    -15.4,
+    -17.6,
+    -14.1,
+    -34.4,
+    -10.6,
+    -10.6,
+    -10.9,
+    -11.9,
+    -8.2,
+    -16.8,
+    -23.9
+   ]
+  },
+  {
+   "file_wav": "trailer/music/out/TRAILER-V2-B.wav",
+   "file_ogg": "trailer/music/out/TRAILER-V2-B.ogg",
+   "kind": "edit of an existing track (option B)",
+   "bpm": 150,
+   "meter": "4/4",
+   "beat_offset": 0.0,
+   "length": 75.2,
+   "sections": [
+    {
+     "name": "Hook: riff hammered (source 6.4 s)",
+     "start": 0.0,
+     "bar": 1
+    },
+    {
+     "name": "Adventure: drop 1 (source 32.0 s)",
+     "start": 9.6,
+     "bar": 7
+    },
+    {
+     "name": "Build: breakdown, 2nd half (source 64.0 s)",
+     "start": 22.4,
+     "bar": 15
+    },
+    {
+     "name": "Build: build 2, snare roll + riser (source 70.4 s)",
+     "start": 28.8,
+     "bar": 19
+    },
+    {
+     "name": "Four Paths: drop 2 (source 76.8 s)",
+     "start": 35.2,
+     "bar": 23
+    },
+    {
+     "name": "(silence)",
+     "start": 46.4,
+     "bar": 30
+    },
+    {
+     "name": "Finale: drop 3 complete (source 121.6 s)",
+     "start": 48.0,
+     "bar": 31
+    },
+    {
+     "name": "End card: frozen downbeat + hall tail",
+     "start": 70.4,
+     "bar": 45
+    }
+   ],
+   "sub_sections": [
+    {
+     "name": "Lead guitar enters with the motif",
+     "start": 6.4,
+     "bar": 5.0
+    }
+   ],
+   "accent_times": [
+    0.0,
+    6.4,
+    9.6,
+    16.0,
+    35.2,
+    41.6,
+    48.0,
+    54.4,
+    60.8,
+    67.2,
+    70.4
+   ],
+   "stop_time": 46.4,
+   "silence_window": [
+    46.55,
+    48.0
+   ],
+   "stamp_time": 47.2,
+   "reentry_time": 48.0,
+   "final_hit_time": 70.4,
+   "integrated_lufs": -13.0,
+   "true_peak_dbtp": -1.8,
+   "ogg_integrated_lufs": -13.2,
+   "ogg_true_peak_dbtp": -1.3,
+   "measured_bpm": 150.0,
+   "checks_wav": {
+    "integrated_lufs": -13.0,
+    "true_peak_dbtp": -1.8,
+    "lra": 4.0,
+    "all_pass": true,
+    "checks": {
+     "a_strong_onset_at_0": {
+      "pass": true,
+      "attack_ms": 2.0,
+      "rms_first_50ms_dbfs": -15.3,
+      "peak_first_5ms_dbfs": -15.1
+     },
+     "b_accents_within_15ms": {
+      "pass": true,
+      "accents": {
+       "0.0": {
+        "t": 0.0,
+        "hf_ms": 22.0,
+        "bb_ms": 2.0,
+        "rise_db_40ms": 104.5,
+        "flux_over_median": 1.44,
+        "pass": true
+       },
+       "48.0": {
+        "t": 48.0,
+        "hf_ms": 4.2,
+        "bb_ms": -2.0,
+        "rise_db_40ms": 106.0,
+        "flux_over_median": 9.9,
+        "pass": true
+       },
+       "70.4": {
+        "t": 70.4,
+        "hf_ms": 23.7,
+        "bb_ms": -1.0,
+        "rise_db_40ms": 11.3,
+        "flux_over_median": 4.14,
+        "pass": true
+       }
+      }
+     },
+     "c_silence_hole": {
+      "pass": true,
+      "window_s": [
+       46.6,
+       47.95
+      ],
+      "rms_dbfs": -140.0,
+      "peak_dbfs_whole_hole": -180.0,
+      "tail_after_stop_rms_dbfs": -21.1
+     },
+     "d_reentry_and_final_hit": {
+      "pass": true,
+      "reentry": {
+       "t": 48.0,
+       "hf_ms": 4.2,
+       "bb_ms": -2.0,
+       "rise_db_40ms": 106.0,
+       "flux_over_median": 9.9,
+       "pass": true
+      },
+      "final_hit": {
+       "t": 70.4,
+       "hf_ms": 23.7,
+       "bb_ms": -1.0,
+       "rise_db_40ms": 11.3,
+       "flux_over_median": 4.14,
+       "pass": true
+      }
+     },
+     "e_no_clipping": {
+      "pass": true,
+      "true_peak_dbtp": -1.8,
+      "sample_peak_dbfs": -1.8
+     },
+     "f_length_exact": {
+      "pass": true,
+      "samples": 3609600,
+      "expected": 3609600,
+      "seconds": 75.2,
+      "last_0.2s_rms_dbfs": -140.0
+     },
+     "loudness_in_range": {
+      "pass": true,
+      "integrated_lufs": -13.0
+     }
+    },
+    "all_accents": {
+     "0.0": {
+      "t": 0.0,
+      "hf_ms": 22.0,
+      "bb_ms": 2.0,
+      "rise_db_40ms": 104.5,
+      "flux_over_median": 1.44,
+      "pass": true
+     },
+     "6.4": {
+      "t": 6.4,
+      "hf_ms": 23.4,
+      "bb_ms": 13.0,
+      "rise_db_40ms": 4.0,
+      "flux_over_median": 1.94,
+      "pass": true
+     },
+     "9.6": {
+      "t": 9.6,
+      "hf_ms": 32.3,
+      "bb_ms": null,
+      "rise_db_40ms": 1.7,
+      "flux_over_median": 3.55,
+      "pass": false
+     },
+     "16.0": {
+      "t": 16.0,
+      "hf_ms": 28.7,
+      "bb_ms": 15.0,
+      "rise_db_40ms": 4.2,
+      "flux_over_median": 3.57,
+      "pass": true
+     },
+     "35.2": {
+      "t": 35.2,
+      "hf_ms": 25.7,
+      "bb_ms": null,
+      "rise_db_40ms": 2.5,
+      "flux_over_median": 1.42,
+      "pass": false
+     },
+     "41.6": {
+      "t": 41.6,
+      "hf_ms": 37.5,
+      "bb_ms": null,
+      "rise_db_40ms": 4.2,
+      "flux_over_median": 2.94,
+      "pass": false
+     },
+     "48.0": {
+      "t": 48.0,
+      "hf_ms": 4.2,
+      "bb_ms": -2.0,
+      "rise_db_40ms": 106.0,
+      "flux_over_median": 9.9,
+      "pass": true
+     },
+     "54.4": {
+      "t": 54.4,
+      "hf_ms": -8.8,
+      "bb_ms": null,
+      "rise_db_40ms": 1.4,
+      "flux_over_median": 2.58,
+      "pass": true
+     },
+     "60.8": {
+      "t": 60.8,
+      "hf_ms": 5.0,
+      "bb_ms": null,
+      "rise_db_40ms": 1.8,
+      "flux_over_median": 3.02,
+      "pass": true
+     },
+     "67.2": {
+      "t": 67.2,
+      "hf_ms": -19.0,
+      "bb_ms": null,
+      "rise_db_40ms": 1.5,
+      "flux_over_median": 2.62,
+      "pass": false
+     },
+     "70.4": {
+      "t": 70.4,
+      "hf_ms": 23.7,
+      "bb_ms": -1.0,
+      "rise_db_40ms": 11.3,
+      "flux_over_median": 4.14,
+      "pass": true
+     }
+    }
+   },
+   "checks_ogg": {
+    "integrated_lufs": -13.2,
+    "true_peak_dbtp": -1.3,
+    "lra": 4.1,
+    "all_pass": true,
+    "checks": {
+     "a_strong_onset_at_0": {
+      "pass": true,
+      "attack_ms": 2.0,
+      "rms_first_50ms_dbfs": -15.5,
+      "peak_first_5ms_dbfs": -15.1
+     },
+     "b_accents_within_15ms": {
+      "pass": true,
+      "accents": {
+       "0.0": {
+        "t": 0.0,
+        "hf_ms": 22.2,
+        "bb_ms": 2.0,
+        "rise_db_40ms": 104.3,
+        "flux_over_median": 1.41,
+        "pass": true
+       },
+       "48.0": {
+        "t": 48.0,
+        "hf_ms": 3.9,
+        "bb_ms": -2.0,
+        "rise_db_40ms": 101.8,
+        "flux_over_median": 9.87,
+        "pass": true
+       },
+       "70.4": {
+        "t": 70.4,
+        "hf_ms": 23.1,
+        "bb_ms": -1.0,
+        "rise_db_40ms": 11.2,
+        "flux_over_median": 4.25,
+        "pass": true
+       }
+      }
+     },
+     "c_silence_hole": {
+      "pass": true,
+      "window_s": [
+       46.6,
+       47.95
+      ],
+      "rms_dbfs": -140.0,
+      "peak_dbfs_whole_hole": -86.4,
+      "tail_after_stop_rms_dbfs": -21.2
+     },
+     "d_reentry_and_final_hit": {
+      "pass": true,
+      "reentry": {
+       "t": 48.0,
+       "hf_ms": 3.9,
+       "bb_ms": -2.0,
+       "rise_db_40ms": 101.8,
+       "flux_over_median": 9.87,
+       "pass": true
+      },
+      "final_hit": {
+       "t": 70.4,
+       "hf_ms": 23.1,
+       "bb_ms": -1.0,
+       "rise_db_40ms": 11.2,
+       "flux_over_median": 4.25,
+       "pass": true
+      }
+     },
+     "e_no_clipping": {
+      "pass": true,
+      "true_peak_dbtp": -1.3,
+      "sample_peak_dbfs": -1.3
+     },
+     "f_length_exact": {
+      "pass": true,
+      "samples": 3609600,
+      "expected": 3609600,
+      "seconds": 75.2,
+      "last_0.2s_rms_dbfs": -139.9
+     },
+     "loudness_in_range": {
+      "pass": true,
+      "integrated_lufs": -13.2
+     }
+    },
+    "all_accents": null
+   },
+   "energy_vs_v1": {
+    "whole": {
+     "window_s": [
+      0.0,
+      75.2
+     ],
+     "this": {
+      "lufs": -13.0,
+      "onsets_per_s": 3.12,
+      "flux": 12.32,
+      "low_30_150_db_rel": -6.1,
+      "high_4k_12k_db_rel": -11.7
+     },
+     "v1_same_window_loudness_matched": {
+      "lufs": -13.0,
+      "onsets_per_s": 1.54,
+      "flux": 6.76,
+      "low_30_150_db_rel": -9.8,
+      "high_4k_12k_db_rel": -25.0
+     },
+     "short_term_loudness_gain_lu": 0.0,
+     "onset_density_ratio": 2.03,
+     "flux_ratio": 1.82
+    },
+    "hook": {
+     "window_s": [
+      0.0,
+      9.6
+     ],
+     "this": {
+      "lufs": -14.2,
+      "onsets_per_s": 3.54,
+      "flux": 12.17,
+      "low_30_150_db_rel": -6.7,
+      "high_4k_12k_db_rel": -14.8
+     },
+     "v1_same_window_loudness_matched": {
+      "lufs": -12.99,
+      "onsets_per_s": 1.04,
+      "flux": 6.06,
+      "low_30_150_db_rel": -11.9,
+      "high_4k_12k_db_rel": -34.4
+     },
+     "short_term_loudness_gain_lu": -1.2,
+     "onset_density_ratio": 3.4,
+     "flux_ratio": 2.01
+    },
+    "finale": {
+     "window_s": [
+      48.0,
+      70.4
+     ],
+     "this": {
+      "lufs": -12.14,
+      "onsets_per_s": 3.97,
+      "flux": 14.82,
+      "low_30_150_db_rel": -5.5,
+      "high_4k_12k_db_rel": -10.3
+     },
+     "v1_same_window_loudness_matched": {
+      "lufs": -13.56,
+      "onsets_per_s": 1.65,
+      "flux": 6.6,
+      "low_30_150_db_rel": -9.0,
+      "high_4k_12k_db_rel": -26.5
+     },
+     "short_term_loudness_gain_lu": 1.4,
+     "onset_density_ratio": 2.41,
+     "flux_ratio": 2.25
+    },
+    "as_delivered_level_gain_db": 7.0
+   },
+   "loudness_per_bar_lufs": [
+    -14.1,
+    -14.3,
+    -15.7,
+    -15.8,
+    -12.8,
+    -13.1,
+    -12.6,
+    -13.4,
+    -13.1,
+    -13.0,
+    -12.9,
+    -13.1,
+    -12.7,
+    -12.7,
+    -14.3,
+    -14.1,
+    -14.2,
+    -15.5,
+    -22.1,
+    -20.6,
+    -17.2,
+    -14.3,
+    -12.1,
+    -12.4,
+    -12.4,
+    -12.4,
+    -11.9,
+    -12.4,
+    -12.1,
+    -26.8,
+    -12.3,
+    -12.3,
+    -12.3,
+    -11.9,
+    -12.2,
+    -12.2,
+    -12.0,
+    -12.5,
+    -11.9,
+    -11.7,
+    -12.0,
+    -12.5,
+    -12.2,
+    -12.0,
+    -9.8,
+    -25.4,
+    -46.2
+   ],
+   "source": "assets/audio/music/MUS-BEEF-DUN-BATTLE.ogg",
+   "stretch": "none (source is exactly 150 BPM)",
+   "beat_offset_per_section": [
+    {
+     "section": "all sections",
+     "beat_offset": 0.0
+    }
+   ],
+   "joins": [
+    {
+     "at": 9.6,
+     "source_out": 16.0,
+     "source_in": 32.0
+    },
+    {
+     "at": 22.4,
+     "source_out": 44.8,
+     "source_in": 64.0
+    },
+    {
+     "at": 48.0,
+     "source_out": null,
+     "source_in": 121.6
+    },
+    {
+     "at": 70.4,
+     "source_out": null,
+     "source_in": 121.6
+    }
+   ]
+  },
+  {
+   "file_wav": "trailer/music/out/TRAILER-V2-B-TEASER.wav",
+   "file_ogg": "trailer/music/out/TRAILER-V2-B-TEASER.ogg",
+   "kind": "edit of an existing track (option B), 30 s cut",
+   "bpm": 150,
+   "meter": "4/4",
+   "beat_offset": 0.0,
+   "length": 30.4,
+   "sections": [
+    {
+     "name": "Hook: riff hammered (source 6.4 s)",
+     "start": 0.0,
+     "bar": 1
+    },
+    {
+     "name": "Four Paths: drop 2 (source 76.8 s)",
+     "start": 6.4,
+     "bar": 5
+    },
+    {
+     "name": "(silence)",
+     "start": 17.6,
+     "bar": 12
+    },
+    {
+     "name": "Finale: drop 3, first 4 bars (source 121.6 s)",
+     "start": 19.2,
+     "bar": 13
+    },
+    {
+     "name": "End card: frozen downbeat + hall tail",
+     "start": 25.6,
+     "bar": 17
+    }
+   ],
+   "sub_sections": [],
+   "accent_times": [
+    0.0,
+    6.4,
+    12.8,
+    19.2,
+    25.6
+   ],
+   "stop_time": 17.6,
+   "silence_window": [
+    17.75,
+    19.2
+   ],
+   "stamp_time": 18.4,
+   "reentry_time": 19.2,
+   "final_hit_time": 25.6,
+   "integrated_lufs": -13.0,
+   "true_peak_dbtp": -1.8,
+   "ogg_integrated_lufs": -13.2,
+   "ogg_true_peak_dbtp": -1.5,
+   "measured_bpm": 150.0,
+   "checks_wav": {
+    "integrated_lufs": -13.0,
+    "true_peak_dbtp": -1.8,
+    "lra": 4.5,
+    "all_pass": true,
+    "checks": {
+     "a_strong_onset_at_0": {
+      "pass": true,
+      "attack_ms": 2.0,
+      "rms_first_50ms_dbfs": -15.7,
+      "peak_first_5ms_dbfs": -15.5
+     },
+     "b_accents_within_15ms": {
+      "pass": true,
+      "accents": {
+       "0.0": {
+        "t": 0.0,
+        "hf_ms": 22.0,
+        "bb_ms": 2.0,
+        "rise_db_40ms": 104.1,
+        "flux_over_median": 1.44,
+        "pass": true
+       },
+       "19.2": {
+        "t": 19.2,
+        "hf_ms": 4.2,
+        "bb_ms": -2.0,
+        "rise_db_40ms": 105.6,
+        "flux_over_median": 9.9,
+        "pass": true
+       },
+       "25.6": {
+        "t": 25.6,
+        "hf_ms": 23.6,
+        "bb_ms": -1.0,
+        "rise_db_40ms": 10.5,
+        "flux_over_median": 3.85,
+        "pass": true
+       }
+      }
+     },
+     "c_silence_hole": {
+      "pass": true,
+      "window_s": [
+       17.8,
+       19.15
+      ],
+      "rms_dbfs": -140.0,
+      "peak_dbfs_whole_hole": -180.0,
+      "tail_after_stop_rms_dbfs": -21.5
+     },
+     "d_reentry_and_final_hit": {
+      "pass": true,
+      "reentry": {
+       "t": 19.2,
+       "hf_ms": 4.2,
+       "bb_ms": -2.0,
+       "rise_db_40ms": 105.6,
+       "flux_over_median": 9.9,
+       "pass": true
+      },
+      "final_hit": {
+       "t": 25.6,
+       "hf_ms": 23.6,
+       "bb_ms": -1.0,
+       "rise_db_40ms": 10.5,
+       "flux_over_median": 3.85,
+       "pass": true
+      }
+     },
+     "e_no_clipping": {
+      "pass": true,
+      "true_peak_dbtp": -1.8,
+      "sample_peak_dbfs": -1.76
+     },
+     "f_length_exact": {
+      "pass": true,
+      "samples": 1459200,
+      "expected": 1459200,
+      "seconds": 30.4,
+      "last_0.2s_rms_dbfs": -140.0
+     },
+     "loudness_in_range": {
+      "pass": true,
+      "integrated_lufs": -13.0
+     }
+    },
+    "all_accents": {
+     "0.0": {
+      "t": 0.0,
+      "hf_ms": 22.0,
+      "bb_ms": 2.0,
+      "rise_db_40ms": 104.1,
+      "flux_over_median": 1.44,
+      "pass": true
+     },
+     "6.4": {
+      "t": 6.4,
+      "hf_ms": 24.2,
+      "bb_ms": -5.0,
+      "rise_db_40ms": 7.0,
+      "flux_over_median": 3.53,
+      "pass": true
+     },
+     "12.8": {
+      "t": 12.8,
+      "hf_ms": 37.5,
+      "bb_ms": null,
+      "rise_db_40ms": 4.2,
+      "flux_over_median": 2.92,
+      "pass": false
+     },
+     "19.2": {
+      "t": 19.2,
+      "hf_ms": 4.2,
+      "bb_ms": -2.0,
+      "rise_db_40ms": 105.6,
+      "flux_over_median": 9.9,
+      "pass": true
+     },
+     "25.6": {
+      "t": 25.6,
+      "hf_ms": 23.6,
+      "bb_ms": -1.0,
+      "rise_db_40ms": 10.5,
+      "flux_over_median": 3.85,
+      "pass": true
+     }
+    }
+   },
+   "checks_ogg": {
+    "integrated_lufs": -13.2,
+    "true_peak_dbtp": -1.5,
+    "lra": 4.5,
+    "all_pass": true,
+    "checks": {
+     "a_strong_onset_at_0": {
+      "pass": true,
+      "attack_ms": 2.0,
+      "rms_first_50ms_dbfs": -15.9,
+      "peak_first_5ms_dbfs": -15.5
+     },
+     "b_accents_within_15ms": {
+      "pass": true,
+      "accents": {
+       "0.0": {
+        "t": 0.0,
+        "hf_ms": 22.0,
+        "bb_ms": 2.0,
+        "rise_db_40ms": 103.9,
+        "flux_over_median": 1.43,
+        "pass": true
+       },
+       "19.2": {
+        "t": 19.2,
+        "hf_ms": 3.9,
+        "bb_ms": -2.0,
+        "rise_db_40ms": 103.8,
+        "flux_over_median": 9.99,
+        "pass": true
+       },
+       "25.6": {
+        "t": 25.6,
+        "hf_ms": 23.1,
+        "bb_ms": -1.0,
+        "rise_db_40ms": 10.6,
+        "flux_over_median": 3.94,
+        "pass": true
+       }
+      }
+     },
+     "c_silence_hole": {
+      "pass": true,
+      "window_s": [
+       17.8,
+       19.15
+      ],
+      "rms_dbfs": -140.0,
+      "peak_dbfs_whole_hole": -95.2,
+      "tail_after_stop_rms_dbfs": -21.6
+     },
+     "d_reentry_and_final_hit": {
+      "pass": true,
+      "reentry": {
+       "t": 19.2,
+       "hf_ms": 3.9,
+       "bb_ms": -2.0,
+       "rise_db_40ms": 103.8,
+       "flux_over_median": 9.99,
+       "pass": true
+      },
+      "final_hit": {
+       "t": 25.6,
+       "hf_ms": 23.1,
+       "bb_ms": -1.0,
+       "rise_db_40ms": 10.6,
+       "flux_over_median": 3.94,
+       "pass": true
+      }
+     },
+     "e_no_clipping": {
+      "pass": true,
+      "true_peak_dbtp": -1.5,
+      "sample_peak_dbfs": -1.49
+     },
+     "f_length_exact": {
+      "pass": true,
+      "samples": 1459200,
+      "expected": 1459200,
+      "seconds": 30.4,
+      "last_0.2s_rms_dbfs": -139.9
+     },
+     "loudness_in_range": {
+      "pass": true,
+      "integrated_lufs": -13.2
+     }
+    },
+    "all_accents": null
+   },
+   "energy_vs_v1": {
+    "whole": {
+     "window_s": [
+      0.0,
+      30.4
+     ],
+     "this": {
+      "lufs": -13.0,
+      "onsets_per_s": 3.26,
+      "flux": 11.67,
+      "low_30_150_db_rel": -5.9,
+      "high_4k_12k_db_rel": -11.9
+     },
+     "v1_same_window_loudness_matched": {
+      "lufs": -12.5,
+      "onsets_per_s": 1.09,
+      "flux": 7.18,
+      "low_30_150_db_rel": -11.3,
+      "high_4k_12k_db_rel": -24.3
+     },
+     "short_term_loudness_gain_lu": -0.5,
+     "onset_density_ratio": 2.99,
+     "flux_ratio": 1.63
+    },
+    "hook": {
+     "window_s": [
+      0.0,
+      6.4
+     ],
+     "this": {
+      "lufs": -15.38,
+      "onsets_per_s": 3.91,
+      "flux": 11.55,
+      "low_30_150_db_rel": -6.0,
+      "high_4k_12k_db_rel": -15.5
+     },
+     "v1_same_window_loudness_matched": {
+      "lufs": -13.13,
+      "onsets_per_s": 1.25,
+      "flux": 5.96,
+      "low_30_150_db_rel": -11.6,
+      "high_4k_12k_db_rel": -34.2
+     },
+     "short_term_loudness_gain_lu": -2.2,
+     "onset_density_ratio": 3.13,
+     "flux_ratio": 1.94
+    },
+    "finale": {
+     "window_s": [
+      19.2,
+      25.6
+     ],
+     "this": {
+      "lufs": -12.62,
+      "onsets_per_s": 4.06,
+      "flux": 14.34,
+      "low_30_150_db_rel": -5.4,
+      "high_4k_12k_db_rel": -11.0
+     },
+     "v1_same_window_loudness_matched": {
+      "lufs": -11.18,
+      "onsets_per_s": 0.47,
+      "flux": 8.73,
+      "low_30_150_db_rel": -12.7,
+      "high_4k_12k_db_rel": -20.8
+     },
+     "short_term_loudness_gain_lu": -1.4,
+     "onset_density_ratio": 8.64,
+     "flux_ratio": 1.64
+    },
+    "as_delivered_level_gain_db": 7.0
+   },
+   "loudness_per_bar_lufs": [
+    -14.5,
+    -14.7,
+    -16.1,
+    -16.2,
+    -12.5,
+    -12.8,
+    -12.8,
+    -12.8,
+    -12.3,
+    -12.8,
+    -12.5,
+    -27.2,
+    -12.7,
+    -12.7,
+    -12.7,
+    -12.5,
+    -9.8,
+    -25.8,
+    -46.6
+   ],
+   "source": "assets/audio/music/MUS-BEEF-DUN-BATTLE.ogg",
+   "stretch": "none",
+   "beat_offset_per_section": [
+    {
+     "section": "all sections",
+     "beat_offset": 0.0
+    }
+   ],
+   "joins": [
+    {
+     "at": 6.4,
+     "source_out": 12.8,
+     "source_in": 76.8
+    },
+    {
+     "at": 19.2,
+     "source_out": null,
+     "source_in": 121.6
+    },
+    {
+     "at": 25.6,
+     "source_out": null,
+     "source_in": 121.6
+    }
+   ]
+  }
+ ]
+}

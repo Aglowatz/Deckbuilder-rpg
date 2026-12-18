@@ -67,6 +67,7 @@ var _trace: FileAccess
 var _trace_cards: Dictionary = {}
 var _trace_wall: int = 0
 var _path_running: bool = false
+var _path_token: int = 0
 
 
 func _ready() -> void:
@@ -272,6 +273,27 @@ func _run_line(line: String) -> void:
 				await driver.frames(2)
 			else:
 				await _walk_path(points, pace)
+		"bump":
+			# `bump <spot id> [seconds]`: pushes the stick straight at a person for a while, as a player walking into them would (the check
+			# that the game itself keeps the hero off them)
+			var bump_player: Node3D = _hero()
+			var bump_scene: Node = get_tree().current_scene
+			var bump_at: Vector3 = Vector3.INF
+			if bump_scene != null and "spots" in bump_scene:
+				for spot: Variant in bump_scene.get("spots") as Array:
+					if str(spot.get("id")) == (parts[1] if parts.size() > 1 else ""):
+						var bump_figure: Node3D = spot.get("figure") as Node3D
+						bump_at = bump_figure.global_position if bump_figure != null and is_instance_valid(bump_figure) else spot.get("position") as Vector3
+			if bump_player == null or bump_at == Vector3.INF:
+				_warn("bump %s: no such spot here" % rest)
+			else:
+				var bump_yaw: float = float(bump_player.get("move_yaw")) if "move_yaw" in bump_player else 0.0
+				for frame: int in range(int((float(parts[2]) if parts.size() > 2 else 2.0) * float(FPS))):
+					var push: Vector3 = (bump_at - bump_player.position).rotated(Vector3.UP, -bump_yaw)
+					_push_stick(Vector2(push.x, push.z), 0.98)
+					await get_tree().process_frame
+				_push_stick(Vector2.ZERO, 0.0)
+				_say("  bump %s: the hero stopped %.2f m from them" % [parts[1], Vector2(bump_player.position.x - bump_at.x, bump_player.position.z - bump_at.z).length()])
 		"approach", "place":
 			await _approach(parts[1] if parts.size() > 1 else "", float(parts[2]) if parts.size() > 2 else TALK_DISTANCE, parts[3] if parts.size() > 3 else "auto", command == "place")
 		"mouse":
@@ -627,6 +649,9 @@ func _walk_path(points: PackedVector2Array, pace: float) -> void:
 	var at: int = 0
 	var left: int = 60 * FPS
 	_path_running = true
+	# a new path takes over from one still running (a `prewalk` going on into the shot)
+	_path_token += 1
+	var token: int = _path_token
 	while left > 0 and is_instance_valid(player) and not _stop:
 		left -= 1
 		var here: Vector2 = Vector2(player.position.x, player.position.z)
@@ -643,6 +668,8 @@ func _walk_path(points: PackedVector2Array, pace: float) -> void:
 		var toward: Vector3 = Vector3(line[aim].x - here.x, 0.0, line[aim].y - here.y).rotated(Vector3.UP, -yaw)
 		_push_stick(Vector2(toward.x, toward.z), pace)
 		await get_tree().process_frame
+		if token != _path_token:
+			return
 	_push_stick(Vector2.ZERO, 0.0)
 	_path_running = false
 	if left <= 0:
@@ -672,6 +699,8 @@ func _approach(spot_id: String, distance: float, side: String, at_once: bool) ->
 	for sign: float in ([-1.0, 1.0] if from_left else [1.0, -1.0]):
 		for lean: float in [0.35, 0.0, 0.7, 1.0]:
 			options.append(there + Vector3(sign, 0.0, lean).normalized().rotated(Vector3.UP, yaw) * distance)
+	if side == "front":
+		options = [there + Vector3(0.0, 0.0, 1.0).rotated(Vector3.UP, yaw) * distance]  # between them and the camera (the bump check)
 	var stand: Vector3 = options[0]
 	for option: Vector3 in options:
 		if map == null or bool(map.call("is_walkable", option)):
