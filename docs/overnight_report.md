@@ -1,3 +1,91 @@
+# Trailer (Dec 17 night) - the trailer generator is built; the film itself waits for disk space
+
+Brief: `docs/prompts/fable_dec17_trailer.md` (tag `pre-trailer`). Review file: `docs/trailer/shotlist_review.md`. Guide: `trailer/README.md`. Questions logged: `docs/overnight_inbox.md`, "Trailer".
+
+The only uncommitted files at the start were the two briefs, untracked. They are untouched and not committed. Your save folder was hashed before and after every run: `d2b1bbf322c5` throughout, unchanged.
+
+**In one paragraph.** The generator works end to end except for the one step I was not allowed to take: **no film was shot, because the drive has 12 GB free and the brief asks for 25 GB before any capture.** Getting to 25 GB means emptying folders that are yours (`_screenshots`, 11 GB; `builds/_export` and `builds/_testpack`, 2.7 GB), so I deleted nothing. Everything else is done and checked without film: 36 candidate shots written and each one looked at in preview mode (the game plays the shot at a fixed 60 frames a second and saves pictures instead of film), both cuts written, the Remotion edit rendering all three formats, the one command, the tests and the review file. So that you can judge the cut tonight anyway, there is an **animatic** of each cut: the real timing, captions, cards and music over the preview pictures (two a second, silent), labelled as an animatic on screen. Once there is room, one command films and renders the real thing.
+
+| Part | Done | Notes |
+|---|---|---|
+| A. Capture mode | built and checked in preview mode; **filming itself not run** | Movie Maker step untested (see "What is left") |
+| B. The edit (Remotion) | yes | three formats rendered (as animatics) |
+| C. One command | yes | `trailer\make_trailer.ps1`; filming branch stops at the 25 GB check today |
+| D. First cut and teaser | written, timed to the beat, reviewed as animatics; **not rendered from film** | `docs/trailer/shotlist_review.md` |
+| E. Checks and report | tests and audits: see "Checks" | no trailer MP4 to check, only the animatics |
+
+### How to run it
+
+```
+trailer\make_trailer.ps1 -Edit trailer\edits\v1_story_75s.json -Formats steam,square,vertical
+trailer\make_trailer.ps1 -Edit trailer\edits\v1_teaser_30s.json
+trailer\make_trailer.ps1 -Edit trailer\edits\v1_story_75s.json -Animatic      (a draft from preview pictures, no filming)
+```
+
+The first two need 25 GB free and your Godot closed. Expect about a minute a shot to film (27 shots in the long cut) and about 9 minutes to render each format of the long cut. How to change a caption, swap a shot, add a shot or change the music: `trailer/README.md`.
+
+### What was built
+
+- **The game films itself.** `TrailerDirector` (`tools/trailer/`) starts only when the game is run with `--trailer-shot` and `--trailer-list`, loads the shot's save, goes to its scene, hides every debug overlay, uses normal settings, plays the shot's script and quits. It reuses the test bots' commands and adds its own (walk, a hand-like eased mouse drawn with the game's own pointer, card drags, the game's own storybook pictures and cutscenes). It is not in exported builds: `tools/` and `trailer/` are now left out of both export presets, and the start-up hook refuses in an export even if the file were there.
+- **The shot list** `trailer/shots/shots.json`: 36 candidates, each with its save, scene, script, length, cursor and, where a dev command dealt cards, a plain `staged` line. A wrong entry is reported in plain words with its place.
+- **Saves the shots start from** (`trailer/fixtures/`): 13 files (three stages of each Path's story-bot run, and a full collection). `bash trailer/rebuild_fixtures.sh` rebuilds them.
+- **Caching:** a shot is filmed again only when its entry, its save or the game's code changed.
+- **The edit** (`trailer/remotion/`, Remotion 4.0.550, pinned; `npm ci` works): clips with trims, speed, cut or crossfade, captions in Cinzel and Alegreya Sans in the game's colours, the music with BPM and beat snapping, title and end cards over the title art, and square and vertical versions framed around each clip's `focus`. Sound is the music plus the game's own effects underneath, levelled to about -15 LUFS with a limiter.
+- **The review file** writes itself from the edits: `node trailer/scripts/review.mjs`.
+
+### The animatics (in `builds/trailers/`, not in git)
+
+| File | Size | Length | Sound | Render time |
+|---|---|---|---|---|
+| `v1_story_75s_2026-12-17_ANIMATIC.mp4` | 1920x1080, 60 fps, H.264/AAC | 78.2 s | -15.2 LUFS, peak -1.6 dBFS | 540 s |
+| `v1_story_75s_2026-12-17_ANIMATIC_square.mp4` | 1080x1080 | 78.2 s | -15.2 LUFS, peak -1.6 dBFS | 472 s |
+| `v1_teaser_30s_2026-12-17_ANIMATIC.mp4` | 1920x1080 | 30.1 s | -13.4 LUFS, peak -1.5 dBFS | 195 s |
+| `v1_teaser_30s_2026-12-17_ANIMATIC_vertical.mp4` | 1080x1920 | 30.1 s | -13.4 LUFS, peak -1.5 dBFS | 191 s |
+
+Each was checked with ffprobe (size, rate, codecs, length), decoded whole, and frames were looked at in all three formats. No clipping. Contact sheets and logs sit beside them. The story cut was not rendered in vertical, nor the teaser in square: the two formats are proven on the other cut and the real renders will redo all of it. Disk used: 115 MB of animatics, 0.4 GB of Remotion packages, about 60 MB of preview pictures; free space is where it started (11.8 GB).
+
+### The cut (v1_story_75s, 78.2 s)
+
+Hook (the bomb, the attack, the wordmark with "A DECKBUILDER RPG") to 6.4 s; the story (the opening picture, the forest, the Rescuer's "I have four of them", Crosspath under "A 15-20 HOUR STORY-DRIVEN CAMPAIGN", the first memory) to 20 s; the four Paths, each a walk into its land and then a play, with its name and tagline in its colour, to 38 s; Chancellor Clench under "FREE THE LAND. FIGHT THE BOSSES. PvE" and the game's own "The Gainlands are free!" to 42.7 s; a draft pick under "DRAFT AND PUZZLE MODES", the puzzle table, a pack, the full Collection Book under "BUILD YOUR COLLECTION / 330+ CARDS", the Deck Station to 53.6 s; Kestrel, Bertram, Grandmaster Flex breaking his chains, the Capital gate, a late fight, the Path choice under "WHICH PATH WILL YOU WALK?" to 72.7 s; the end card ("Coming to Steam") on the downbeat. Every cut is on a beat of `MUS-TOWN-BATTLE` (132 BPM). The teaser is the same material at a beat a clip.
+
+- **Music:** `MUS-TOWN-BATTLE` from 7.27 s. Alternates: `MUS-ARENA-BATTLE`, `MUS-REF-BATTLE` (why, and how to swap: the review file).
+- **Taglines in the cut:** Beefcake "Get big. Hit hard." Gourmand "Cook up an army." Refusemancer "Nothing goes to waste." Necrocrat "Death is just paperwork." Three more options each are in the review file.
+- **Card count:** "330+ CARDS". The data has 335 cards a player can collect.
+- **Playtime:** "15-20 HOUR" as the brief words it. The timeline model says about 16.5 hours for a first run; the store text says 12-20 (decision 2).
+- **Staged shots:** six fight shots were set up with dev commands (cards in hand, units on the board) so the play happens inside a few seconds; the play itself is the game's rules and animations. Three menu shots use a save topped up to one of every card. Each says so in the review file (decision 4).
+- **Determinism:** the same shot played twice gives the same picture: a fight shot and the draft shot were identical pixel for pixel on four frames each; a walk shot was 99.2 to 99.9 % the same (wandering townsfolk, particles), inside the tolerance. `node trailer/scripts/determinism.mjs --shot=<id>`.
+
+### Checks
+
+- **Tests:** `tests/test_trailer_boot.gd` (9: the director cannot start in an export, needs both flags, refuses outside a capture folder, the mouse never teleports) and `tests/test_trailer_files.gd` (11: the shot list and both edits are valid, wrong files are explained in plain words, no cut uses an ending picture, the saves are as they were). All 20 pass. Full run: GUT_LINE
+- **Card audit:** AUDIT_LINE
+- **Saves:** your save folder's hash was the same before and after every one of the 60-odd game runs tonight, and each capture run compares it itself and stops loudly on a change.
+- **Not run:** an exported build was not made to prove the director is absent from it (an export peaks at 1.7 GB of memory and this pass changed no game code beyond one start-up hook); the presets and the hook are tested instead.
+
+### Found on the way
+
+1. **The Collection Book counts 197 cards; the data has 335 a player can collect.** Cards of two or more Paths are not in its pages, so a full collection reads "183 / 197". Not changed tonight (outside the brief).
+2. **The built-in player loses Octavia's first puzzle** with its recorded deck, so the puzzle shot is only the table's first seconds.
+3. **"Someone is waiting"** pops up on every arrival in Crosspath from a four-zones save until the Rescuer is visited; the shots click it away before the camera rolls.
+
+### What is left
+
+- **Film and render the real trailers** (the one command above) once 25 GB is free. This is also the first run of the filming step itself: Godot's movie writer, the cut of the raw file at the shot's marks, the game's sound in the film, and whether the window can be minimised while filming. I expect small fixes there (for example a frame or two of offset at a shot's start), and I could not find them without filming.
+- Then look at every filmed shot once (the previews are two pictures a second; film shows the motion between), retime where needed, and render all three formats of the long cut and the teaser.
+- `beef_play` was re-ordered after its last preview (a choice pop-up now gets its click after "To Combat"); its attack half is unchecked. The cut uses only its first four seconds, which are checked.
+- A solved puzzle and a real brew at Auntie Alembic's would make better mode shots than the ones in the list.
+
+### Decisions for you (the recommendation first)
+
+1. **Disk space for filming.** Recommend: empty `_screenshots\play` (5.8 GB of November test runs) and `_screenshots\exported`, `marker_probe`, `template` (2.5 GB), plus `builds\_testpack` and `builds\_export` (2.7 GB; both are rebuilt by the next export), and something else of about 3 GB outside the project, then run the command. Or tell me a lower figure than 25 GB is fine: a filmed shot is about 0.5 to 1 GB of raw file, deleted as soon as it is cut, so 10 GB would do in practice.
+2. **"15-20 HOUR".** Recommend keeping it: the model's 16.5 hours sits inside it. The store text says 12-20; one of the two should change so they agree.
+3. **Primm in the trailer.** Recommend leaving him out, as the cuts do. The `cutscene_primm` shot (Primm at his model of the kingdom) is ready if you want the villain shown; it is late-game but not an ending picture.
+4. **Staged fight shots.** Recommend accepting them: every card, rule and animation is the game's own, and only the starting position was arranged. The alternative is fishing for good turns in long bot fights, which is slow and no more honest.
+5. **"PvE" as a caption.** The brief asks for it; it sits small under "FREE THE LAND. FIGHT THE BOSSES." Recommend keeping it small or moving it to the end card's recap line, where the other facts are.
+6. **The Collection Book count** (197 against 335). Recommend fixing the Book in the next pass so the game agrees with the trailer's "330+".
+
+---
+
 # Dec 17 day - Batch 24 in the game, Elowen over the opening hand, Siphon's Lens
 
 Brief: `docs/prompts/fable_dec17_art.md` (tag `pre-dec17-day`). Shots: `docs/overnight_shots/dec17d/`. Questions logged: `docs/overnight_inbox.md`, "Dec 17 day" (9 items; the decisions are at the end of this section). Sheet changes: `docs/design/card_text_changes_dec17_day.md`. **Nothing was uploaded anywhere.**
