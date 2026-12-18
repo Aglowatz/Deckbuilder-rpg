@@ -20,6 +20,9 @@ extends PlayScript
 ##   clear [quiet seconds]             click away arrival talk and pop-ups until the screen stays clear               (setup)
 ##   still <story still id>            the game's own full-screen storybook picture, with its captions
 ##   cutscene <id> / storyscene <id>   one of the game's own cutscenes / story scenes (picture and dialogue box)
+##   call <method>                     a method of the current scene, as its E prompt calls it (`call _open_alchemist`)
+##   freed / pathchoice / memory <n>   the zone-freed announcement / the Path choice screen / a memory picture, each the game's own
+##   res <kind> <n>                    resources (iron, red_tape, contract, ingredient, garbage) for the player       (setup)
 ##   speed <0..3>                      the battle speed setting (0 = 1x)
 ##   mark <name>                       note this moment (seconds into the shot) in the shot's marks file, for the edit
 ##   end                               stop filming here (before `duration` runs out)
@@ -122,6 +125,8 @@ func run_shot() -> void:
 	if shot.is_empty():
 		_fail("no shot \"%s\" in %s" % [id, list_path])
 		return
+	if args.has("trailer-align"):
+		shot["align"] = int(args["trailer-align"])  # a preview does not need the round start frame
 	_say("trailer: shot %s - %s" % [id, str(shot.get("description", ""))])
 	seed(int(shot["seed"]))
 	Session.rng.seed = int(shot["seed"])
@@ -290,6 +295,47 @@ func _run_line(line: String) -> void:
 			await _await_scene(float(rest) if not rest.is_empty() else 90.0)
 		"still":
 			await _still(rest)
+		"call":
+			# a method of the scene the hero stands in, as its own E prompt would call it (`call _open_alchemist`)
+			var call_scene: Node = get_tree().current_scene
+			if call_scene == null or not call_scene.has_method(rest):
+				_warn("call %s: this scene has no such method" % rest)
+			else:
+				call_scene.call(rest)
+				await driver.frames(4)
+		"res":
+			# `res <iron|red_tape|contract|ingredient|garbage> <n>`: resources for the player in the running battle (setup)
+			var kind: int = ResourceKind.Kind.keys().find((parts[1] if parts.size() > 1 else "").to_upper())
+			if kind < 0 or _find_battle() == null:
+				_warn("res %s: no battle, or no such resource" % rest)
+			else:
+				DevActions.add_resource(_find_battle(), kind as ResourceKind.Kind, int(parts[2]) if parts.size() > 2 else 1)
+		"freed":
+			# the zone's own "this land is free" announcement, as it plays after the zone's last boss
+			var freed_scene: Node = get_tree().current_scene
+			if freed_scene is ZoneScene:
+				(freed_scene as ZoneScene)._show_zone_freed({})
+			else:
+				_warn("freed: not in a zone")
+		"pathchoice":
+			# the game's own Path choice screen (the prologue's "which Path resonates within you?")
+			var choice_layer: CanvasLayer = CanvasLayer.new()
+			choice_layer.layer = 80
+			choice_layer.name = "TrailerPathChoice"
+			get_tree().root.add_child(choice_layer)
+			choice_layer.add_child(ElementChoiceScreen.new())
+			await driver.frames(4)
+		"memory":
+			# one of the game's memory pictures with its own title and lines (`memory 1`)
+			var story: StoryText = StoryText.shared()
+			var memory_layer: CanvasLayer = CanvasLayer.new()
+			memory_layer.layer = 80
+			memory_layer.name = "TrailerMemory"
+			get_tree().root.add_child(memory_layer)
+			var memory_screen: MemoryScreen = MemoryScreen.make(int(rest), story.text(MemoryDefs.key(int(rest), "title")), story.get_lines(MemoryDefs.key(int(rest), "fragment")))
+			memory_layer.add_child(memory_screen)
+			memory_screen.tree_exited.connect(memory_layer.queue_free)
+			await driver.frames(4)
 		"cutscene":
 			await _cutscene(rest)
 		"storyscene":
@@ -316,6 +362,8 @@ func _normal_settings() -> void:
 	Settings.ui_scale = 1.0
 	Settings.battle_speed = clampi(int(shot.get("speed", 0)), 0, Settings.BATTLE_SPEEDS.size() - 1)
 	Settings.confirm_end_turn = false
+	# the once-ever tutorial tips belong to a new player's first fights; a shot from a later save would never show them
+	Settings.tutorial_tips = bool(shot.get("tips", false))
 	Settings.reduce_motion = false
 	Settings.reduce_shake = false
 	Engine.max_fps = 0

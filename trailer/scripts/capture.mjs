@@ -84,7 +84,7 @@ export async function captureShots(options) {
     const args = ['--path', '.', '--fixed-fps', String(FPS), '--resolution', '1920x1080', '--position', '0,0'];
     if (!preview) args.push('--write-movie', avi);
     args.push('--', '--no-save', `--trailer-shot=${id}`, `--trailer-list=${listPath}`, `--trailer-out=${outDir}`);
-    if (preview) args.push(`--trailer-preview=${preview}`);
+    if (preview) args.push(`--trailer-preview=${preview}`, '--trailer-align=0');
     if (options.frames) args.push(`--trailer-frames=${options.frames}`);
     const limit = 240 + Number(shot.duration) * 6 + Number(shot.warmup || 0) * 3;
     const exit = await runGodot(args, path.join(outDir, `${id}.stdout.log`), limit);
@@ -130,7 +130,7 @@ export async function captureShots(options) {
   return results;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'))) {
+if (process.argv[1] && process.argv[1].replaceAll('\\', '/').endsWith('scripts/capture.mjs')) {
   captureShots(parseArgs(process.argv.slice(2))).then((results) => {
     const failed = results.filter((result) => result.status === 'FAILED');
     log(`capture: ${results.length} shot(s): ${results.filter((r) => r.status === 'cached').length} cached, ${results.filter((r) => r.status === 'filmed' || r.status === 'previewed').length} run, ${failed.length} failed`);

@@ -1,0 +1,12 @@
+{
+  "name": "_cards_test",
+  "fps": 60,
+  "snap": true,
+  "music": { "track": "MUS-TOWN-BATTLE", "start": 72.73, "bpm": 132, "beat_offset": 0 },
+  "title_card": { "tagline": "A deckbuilder RPG" },
+  "end_card": { "recap": "Deckbuilder RPG · Story campaign · Draft and Puzzle modes · 330+ cards", "call_to_action": "Coming to Steam" },
+  "timeline": [
+    { "card": "title", "duration": 3, "captions": [{ "text": "BEEFCAKE", "sub": "Lift. Hustle. Bulldoze.", "style": "path", "color": "beefcake", "position": "bottom" }] },
+    { "card": "end", "duration": 5, "transition": "crossfade", "fade": 0.4 }
+  ]
+}

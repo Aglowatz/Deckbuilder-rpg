@@ -1,0 +1,173 @@
+// Dec 17 night (the trailer generator, Parts B and C): one edit file -> the MP4s, a contact sheet and a log.
+//   node trailer/scripts/render.mjs --edit=trailer/edits/v1_story_75s.json [--formats=steam,square,vertical] [--no-capture] [--keep] [--refilm=id,id]
+// Steps: check the files, film the shots the edit uses that are missing or changed (one Godot at a time), lay out Remotion's public
+// folder (shots, music, fonts, art), render each format, set the loudness, check each file, write the contact sheet and the log.
+// `trailer/make_trailer.ps1` is the front door; this is what it runs.
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { ROOT, TRAILER, abs, rel, readJson, freeGb, shotFiles, shotMeta, run, ffprobe, parseArgs, log } from './lib.mjs';
+import { captureShots } from './capture.mjs';
+import { checkEdit, checkShotList } from './validate.mjs';
+import { FORMATS, buildTimeline } from '../remotion/src/timeline.ts';
+
+const REMOTION = path.join(TRAILER, 'remotion');
+const PUBLIC = path.join(REMOTION, 'public');
+const OUT = path.join(ROOT, 'builds', 'trailers');
+const SUFFIX = { steam: '', square: '_square', vertical: '_vertical' };
+/** The loudness of the finished file: online video level, with room under full scale so nothing clips. */
+const LOUDNESS = 'loudnorm=I=-15:TP=-1.5:LRA=11';
+
+function link(from, to) {
+  fs.rmSync(to, { force: true });
+  try {
+    fs.linkSync(from, to);
+  } catch {
+    fs.copyFileSync(from, to);
+  }
+}
+
+/** Remotion's public folder: only what this edit uses. Hard links where the drive allows, so the shots are not stored twice. */
+function layOutPublic(edit, ids) {
+  for (const sub of ['shots', 'music', 'fonts', 'art']) fs.mkdirSync(path.join(PUBLIC, sub), { recursive: true });
+  for (const id of ids) link(shotFiles(id).video, path.join(PUBLIC, 'shots', `${id}.mp4`));
+  link(abs(`assets/audio/music/${edit.music.track}.ogg`), path.join(PUBLIC, 'music', `${edit.music.track}.ogg`));
+  for (const font of ['Cinzel/Cinzel-Variable.ttf', 'AlegreyaSans/AlegreyaSans-Regular.ttf', 'AlegreyaSans/AlegreyaSans-Bold.ttf', 'AlegreyaSans/AlegreyaSans-Italic.ttf']) {
+    link(abs(`assets/fonts/${font}`), path.join(PUBLIC, 'fonts', path.basename(font)));
+  }
+  // the title art and the wordmark, as files a browser shows without fuss
+  const art = [['TITLE-KEYART.webp', 'TITLE-KEYART.jpg'], ['LOGO-WORDMARK.webp', 'LOGO-WORDMARK.png']];
+  for (const [source, target] of art) {
+    const to = path.join(PUBLIC, 'art', target);
+    if (!fs.existsSync(to)) run('ffmpeg', ['-y', '-loglevel', 'error', '-i', abs(`assets/art/keyart/${source}`), ...(target.endsWith('.jpg') ? ['-q:v', '2'] : []), to]);
+  }
+}
+
+/** What Part E2 asks of a finished file: it plays, its size, rate and codecs, no clipping, no black or frozen stretch. */
+export function verify(file, expect) {
+  const info = ffprobe(file);
+  const video = info.streams.find((stream) => stream.codec_type === 'video');
+  const audio = info.streams.find((stream) => stream.codec_type === 'audio');
+  const problems = [];
+  const [rateTop, rateBottom] = (video?.r_frame_rate || '0/1').split('/').map(Number);
+  const fps = rateTop / (rateBottom || 1);
+  if (!video || video.codec_name !== 'h264') problems.push(`video codec is ${video?.codec_name}, not h264`);
+  if (!audio || audio.codec_name !== 'aac') problems.push(`audio codec is ${audio?.codec_name}, not aac`);
+  if (video && (video.width !== expect.width || video.height !== expect.height)) problems.push(`size is ${video.width}x${video.height}, not ${expect.width}x${expect.height}`);
+  if (Math.abs(fps - expect.fps) > 0.01) problems.push(`frame rate is ${fps}, not ${expect.fps}`);
+  const duration = Number(info.format.duration);
+  if (Math.abs(duration - expect.seconds) > 0.25) problems.push(`length is ${duration.toFixed(2)} s, not ${expect.seconds.toFixed(2)} s`);
+  // decode the whole file once: a broken file fails here; the filters report loudness, peaks, black and frozen stretches
+  const decode = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-vf', 'blackdetect=d=0.5:pix_th=0.06,freezedetect=n=0.003:d=2.5', '-af', 'ebur128=peak=true', '-f', 'null', '-'], { encoding: 'utf8', maxBuffer: 512 * 1024 * 1024 });
+  const text = decode.stderr || '';
+  if (decode.status !== 0) problems.push('ffmpeg could not decode the whole file');
+  const summary = text.slice(text.lastIndexOf('Summary:'));
+  const loudness = Number((summary.match(/I:\s+(-?[\d.]+) LUFS/) || [])[1]);
+  const peak = Number((summary.match(/Peak:\s+(-?[\d.]+) dBFS/) || [])[1]);
+  if (!(peak < -0.5)) problems.push(`the sound peaks at ${peak} dBFS (clipping risk)`);
+  const black = [...text.matchAll(/black_start:([\d.]+) black_end:([\d.]+)/g)].map((match) => `${Number(match[1]).toFixed(1)}-${Number(match[2]).toFixed(1)} s`);
+  const frozen = [...text.matchAll(/freeze_start: ([\d.]+)/g)].map((match) => `${Number(match[1]).toFixed(1)} s`);
+  if (black.length) problems.push(`black picture at ${black.join(', ')}`);
+  return { file: rel(file), width: video?.width, height: video?.height, fps, duration, video: video?.codec_name, audio: audio?.codec_name, loudness_lufs: loudness, true_peak_dbfs: peak, black, frozen, mb: fs.statSync(file).size / 1e6, problems };
+}
+
+/** One frame per clip, labelled with the shot's id and its time in the cut. */
+function contactSheet(file, timeline, fps, target) {
+  const dir = path.join(TRAILER, '_capture', 'sheet');
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+  const font = 'assets/fonts/AlegreyaSans/AlegreyaSans-Bold.ttf';
+  timeline.clips.forEach((placed, index) => {
+    const at = (placed.start + placed.frames * 0.5) / fps;
+    const label = `${String(index + 1).padStart(2, '0')}  ${placed.clip.shot ?? `${placed.clip.card} card`}  ${(placed.start / fps).toFixed(1)}-${((placed.start + placed.frames) / fps).toFixed(1)} s`;
+    run('ffmpeg', ['-y', '-loglevel', 'error', '-ss', at.toFixed(3), '-i', file, '-frames:v', '1', '-vf',
+      `scale=480:270:force_original_aspect_ratio=decrease,pad=480:300:(ow-iw)/2:0:color=0x14101c,drawtext=fontfile=${font}:text='${label.replaceAll(':', '\\:').replaceAll("'", '')}':fontcolor=0xf3e9d2:fontsize=17:x=8:y=276`,
+      path.join(dir, `f${String(index).padStart(3, '0')}.jpg`)], { cwd: ROOT });
+  });
+  const columns = 5;
+  const rows = Math.ceil(timeline.clips.length / columns);
+  run('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '1', '-i', path.join(dir, 'f%03d.jpg'), '-frames:v', '1', '-vf', `tile=${columns}x${rows}:color=0x14101c`, '-q:v', '3', target]);
+}
+
+export async function renderEdit(options) {
+  const started = Date.now();
+  const editPath = abs(options.edit);
+  const edit = readJson(editPath);
+  const listPath = abs(options.list || edit.shots || 'trailer/shots/shots.json');
+  const problems = [...checkShotList(listPath), ...checkEdit(editPath, listPath)];
+  if (problems.length) throw new Error(`the files have ${problems.length} problem(s):\n  ${problems.join('\n  ')}`);
+  const formats = String(options.formats || 'steam').split(',').map((name) => name.trim()).filter(Boolean);
+  for (const format of formats) if (!FORMATS[format]) throw new Error(`unknown format "${format}" (steam, square, vertical)`);
+  const ids = [...new Set(edit.timeline.filter((clip) => clip.shot).map((clip) => clip.shot))];
+  const lines = [`${edit.name}: ${ids.length} shots, formats ${formats.join(', ')}; ${freeGb().toFixed(1)} GB free`];
+  // film what is missing or changed
+  let captured = [];
+  if (!options['no-capture']) {
+    captured = await captureShots({ list: listPath, only: ids.join(','), keep: options.keep, force: false });
+    if (options.refilm) captured.push(...await captureShots({ list: listPath, only: String(options.refilm), force: true }));
+    const failed = captured.filter((result) => result.status === 'FAILED');
+    if (failed.length) throw new Error(`could not film: ${failed.map((result) => `${result.id} (${result.error})`).join('; ')}`);
+    lines.push(`shots: ${captured.filter((r) => r.status === 'filmed').length} filmed (${captured.filter((r) => r.status === 'filmed').reduce((sum, r) => sum + r.seconds, 0).toFixed(0)} s), ${captured.filter((r) => r.status === 'cached').length} unchanged`);
+  }
+  const durations = {};
+  for (const id of ids) {
+    const meta = shotMeta(id);
+    if (!meta) throw new Error(`shot "${id}" has no film in trailer/_capture/shots (run without --no-capture)`);
+    durations[id] = meta.duration;
+  }
+  const timeline = buildTimeline(edit, durations);
+  if (timeline.problems.length) throw new Error(timeline.problems.join('\n'));
+  layOutPublic(edit, ids);
+  fs.mkdirSync(OUT, { recursive: true });
+  fs.writeFileSync(path.join(ROOT, 'builds', '.gdignore'), '');
+  const now = new Date();
+  const date = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const results = [];
+  for (const format of formats) {
+    const formatStart = Date.now();
+    const props = path.join(TRAILER, '_capture', `props_${edit.name}_${format}.json`);
+    fs.writeFileSync(props, JSON.stringify({ edit, durations, format }));
+    const raw = path.join(TRAILER, '_capture', `${edit.name}_${format}_raw.mp4`);
+    const final = path.join(OUT, `${edit.name}_${date}${SUFFIX[format]}.mp4`);
+    log(`render: ${edit.name} ${format} (${FORMATS[format].width}x${FORMATS[format].height}, ${timeline.seconds.toFixed(1)} s at ${edit.fps} fps) ...`);
+    const cli = path.join(REMOTION, 'node_modules', '@remotion', 'cli', 'remotion-cli.js');
+    const rendered = spawnSync(process.execPath, [cli, 'render', 'src/index.ts', 'Trailer', raw, `--props=${props}`, '--public-dir=public', '--log=error',
+      ...(options.concurrency ? [`--concurrency=${options.concurrency}`] : [])], { cwd: REMOTION, stdio: ['ignore', 'inherit', 'inherit'] });
+    if (rendered.status !== 0) throw new Error(`Remotion failed on ${format} (exit ${rendered.status})`);
+    // the loudness pass: the picture is copied as it is, the sound is levelled and limited, AAC
+    run('ffmpeg', ['-y', '-loglevel', 'error', '-i', raw, '-c:v', 'copy', '-af', LOUDNESS, '-ar', '48000', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', final]);
+    fs.rmSync(raw, { force: true });
+    const check = verify(final, { ...FORMATS[format], fps: edit.fps, seconds: timeline.seconds });
+    check.render_seconds = (Date.now() - formatStart) / 1000;
+    results.push(check);
+    lines.push(`${check.file}: ${check.width}x${check.height} ${check.fps} fps ${check.video}/${check.audio}, ${check.duration.toFixed(2)} s, ${check.mb.toFixed(1)} MB, ${check.loudness_lufs} LUFS, peak ${check.true_peak_dbfs} dBFS, rendered in ${check.render_seconds.toFixed(0)} s${check.frozen.length ? `; still picture from ${check.frozen.join(', ')} (look: a card or a storybook picture is fine)` : ''}${check.problems.length ? `; PROBLEMS: ${check.problems.join('; ')}` : ''}`);
+    if (format === formats[0]) {
+      const sheet = path.join(OUT, `${edit.name}_${date}_contact.jpg`);
+      contactSheet(final, timeline, edit.fps, sheet);
+      lines.push(`contact sheet: ${rel(sheet)}`);
+    }
+  }
+  lines.push('cut:');
+  for (const placed of timeline.clips) {
+    lines.push(`  ${(placed.start / edit.fps).toFixed(2).padStart(6)} s  ${(placed.frames / edit.fps).toFixed(2)} s  ${placed.clip.shot ?? `[${placed.clip.card} card]`}${placed.clip.shot ? ` (${placed.sourceIn.toFixed(2)}-${placed.sourceOut.toFixed(2)})` : ''}${Math.abs(placed.snappedBy) > 0.005 ? ` snapped ${placed.snappedBy > 0 ? '+' : ''}${placed.snappedBy.toFixed(2)}` : ''}${(placed.clip.captions || []).map((caption) => `  "${caption.text.replaceAll('\n', ' / ')}"`).join('')}`);
+  }
+  lines.push(`total ${((Date.now() - started) / 1000).toFixed(0)} s; ${freeGb().toFixed(1)} GB free after`);
+  const logFile = path.join(OUT, `${edit.name}_${date}.log`);
+  fs.writeFileSync(logFile, `${lines.join('\n')}\n`);
+  for (const line of lines) log(line);
+  return { results, timeline, log: logFile };
+}
+
+if (process.argv[1] && process.argv[1].replaceAll('\\', '/').endsWith('scripts/render.mjs')) {
+  const args = parseArgs(process.argv.slice(2));
+  if (!args.edit) {
+    console.error('usage: node trailer/scripts/render.mjs --edit=trailer/edits/<name>.json [--formats=steam,square,vertical]');
+    process.exit(2);
+  }
+  renderEdit(args).then(({ results }) => {
+    process.exit(results.some((result) => result.problems.length) ? 1 : 0);
+  }).catch((error) => {
+    console.error(`make_trailer: ${error.message}`);
+    process.exit(2);
+  });
+}

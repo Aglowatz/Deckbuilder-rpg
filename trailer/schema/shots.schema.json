@@ -49,6 +49,7 @@
           "align": { "type": "integer", "minimum": 0, "maximum": 3600 },
           "focus": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0, "maximum": 1 } },
           "tags": { "type": "array", "items": { "type": "string" } },
+          "tips": { "type": "boolean" },
           "line": { "type": "string" },
           "staged": { "type": "string" }
         }

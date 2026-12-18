@@ -1,0 +1,21 @@
+{
+  "name": "wayward-path-trailer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Wayward Path: the trailer edit (Remotion). Driven by trailer/edits/<name>.json; run through trailer/make_trailer.ps1.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts --public-dir=public",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "ajv": "8.20.0",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.12",
+    "typescript": "5.9.2"
+  }
+}
