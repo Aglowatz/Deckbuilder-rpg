@@ -3,7 +3,7 @@
 Written by `node trailer/scripts/review.mjs` from the edit files and the shot list. Change a caption or swap a shot in
 `trailer/edits/<name>.json` (how: `trailer/README.md`), run `trailer\make_trailer.ps1` again, and this file follows.
 
-**0 of 36 shots are filmed.** The other thumbnails are frames of the shot's preview run: the same game, the same script, saved as small pictures instead of film.
+**27 of 36 shots are filmed.** The other thumbnails are frames of the shot's preview run: the same game, the same script, saved as small pictures instead of film.
 
 Every shot is the running game with the HUD on. "Staged" says what a dev command set up before the camera rolled (cards in hand, units on the board); the play itself is the game's own rules and animations.
 

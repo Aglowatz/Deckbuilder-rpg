@@ -148,6 +148,7 @@ exported builds at all (`tools/` and `trailer/` are excluded from the export; `t
 
 ## When something goes wrong
 
+- **The film is 1600x900**: Godot's movie writer takes its size from `project.godot`, not from the command line. The two `window_*_override.movie` lines there must stay (a test checks them).
 - **"only N GB free"**: filming is refused under 25 GB. Free space, or render with `-NoCapture` if the film is already there.
 - **"another Godot is running"**: close it (one Godot at a time).
 - **"the fixture ... did not load"**: the save format moved on. `bash trailer/rebuild_fixtures.sh` lets the story bots

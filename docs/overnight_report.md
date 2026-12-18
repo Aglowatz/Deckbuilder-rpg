@@ -1,4 +1,21 @@
-# Trailer (Dec 17 night) - the trailer generator is built; the film itself waits for disk space
+# Trailer (Dec 17 night, filmed Dec 18) - the trailer generator is built and the first cut and teaser are filmed and rendered
+
+**Dec 18 update: filmed and rendered.** You had me empty `_screenshots` (its `.gdignore` kept), `builds/_export` and `builds/_testpack`; with what you cleared yourself the drive reached 29 GB free, so the 25 GB rule was met and the 27 shots of the two cuts were filmed. Where the text below says "no film was shot", "untested" or "animatic", read it as the state on Dec 17; this block is the state now.
+
+| File (in `builds/trailers/`, not in git) | Size | Length | Sound | Render time |
+|---|---|---|---|---|
+| `v1_story_75s_2026-12-18.mp4` | 1920x1080, 60 fps, H.264/AAC, 123 MB | 78.2 s | -15.2 LUFS, peak -1.7 dBFS | 540 s |
+| `v1_story_75s_2026-12-18_square.mp4` | 1080x1080, 83 MB | 78.2 s | -15.2 LUFS, peak -1.7 dBFS | 440 s |
+| `v1_story_75s_2026-12-18_vertical.mp4` | 1080x1920, 88 MB | 78.2 s | -15.2 LUFS, peak -1.7 dBFS | 513 s |
+| `v1_teaser_30s_2026-12-18.mp4` | 1920x1080, 29 MB | 30.1 s | -13.4 LUFS, peak -1.5 dBFS | 197 s |
+
+- **Filming:** 27 shots, 0 failed, 113 to 278 s each to run (about 80 minutes in all), raw file 0.2 to 0.8 GB a shot and deleted once cut; the drive never dropped below 28 GB. Your save folder hash was the same before and after (`d2b1bbf322c5`).
+- **One fix the first film showed:** Godot's movie writer sizes the film from the project's 1600x900 window setting and ignores the size on the command line, so the first test film came out 1600x900. `project.godot` now has a movie-only 1920x1080 window setting (the game's own window is unchanged), with a test (`test_movie_runs_film_at_full_hd`).
+- **Frame offset:** none needed. A film frame and the preview picture of the same frame number show the same moment, so the cut timings written from the previews held without change.
+- **Looked at:** a one-frame-per-second strip of every filmed shot, the contact sheets of both cuts, and strips of the square and vertical versions. Captions, cards and framing are as in the animatics. The game's sound is in every shot (peaks -7 to -21 dBFS before the mix).
+- **Not done:** the nine candidates that are in neither cut were not filmed (they film on demand when an edit uses them). The teaser sits at -13.4 LUFS against the story cut's -15.2. The Dec 17 animatics are still in `builds/trailers/` and can be deleted.
+- **Decision 1 (disk space) is settled.** Decisions 2 to 6 below still stand.
+
 
 Brief: `docs/prompts/fable_dec17_trailer.md` (tag `pre-trailer`). Review file: `docs/trailer/shotlist_review.md`. Guide: `trailer/README.md`. Questions logged: `docs/overnight_inbox.md`, "Trailer".
 
@@ -22,7 +39,7 @@ trailer\make_trailer.ps1 -Edit trailer\edits\v1_teaser_30s.json
 trailer\make_trailer.ps1 -Edit trailer\edits\v1_story_75s.json -Animatic      (a draft from preview pictures, no filming)
 ```
 
-The first two need 25 GB free and your Godot closed. Expect about a minute a shot to film (27 shots in the long cut) and about 9 minutes to render each format of the long cut. How to change a caption, swap a shot, add a shot or change the music: `trailer/README.md`.
+The first two need 25 GB free and your Godot closed. Expect about three minutes a shot to film (27 shots in the long cut) and about 9 minutes to render each format of the long cut. How to change a caption, swap a shot, add a shot or change the music: `trailer/README.md`.
 
 ### What was built
 
