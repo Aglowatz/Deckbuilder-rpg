@@ -30,10 +30,16 @@ const DOOR: float = 2.7
 ## (y: the top of the cobbles, so the hem of her gown rests on the apron and her shadow lies on it)
 const HOST_OFFSET: Vector3 = Vector3(3.5, 0.07, 3.0)
 ## The sign posts: where the door path leaves the square's rim, and where it reaches the lawn.
-const SIGN_POST: Vector3 = Vector3(37.2, 0.0, -0.1)
+## (Dec 22, the owner: the first one stands further left, at the path's entrance on the square, and is larger: it hangs over the
+## mouth of the path, facing the square. It was at (37.2, -0.1), 3.4 m tall and 1.9 m wide, half behind the tailor's roof.)
+const SIGN_POST: Vector3 = Vector3(33.65, 0.0, 1.55)
 const SIGN_POST_LAWN: Vector3 = Vector3(43.7, 0.0, -3.2)
-const SIGN_HEIGHT: float = 3.4
-const SIGN_WIDTH: float = 1.9
+const SIGN_HEIGHT: float = 4.6
+const SIGN_WIDTH: float = 2.7
+const LAWN_SIGN_HEIGHT: float = 3.4
+const LAWN_SIGN_WIDTH: float = 1.9
+## Dec 22: the door path is half as wide again (it was 2.4 m, like every other door path).
+const PATH_WIDTH: float = 3.6
 ## The paved path from the square to the door.
 const PATH: Array[Vector3] = [Vector3(33.6, 0.0, 4.0), Vector3(37.6, 0.0, 1.1), Vector3(40.6, 0.0, -2.4), Vector3(44.2, 0.0, -5.6), Vector3(47.0, 0.0, -7.8), Vector3(47.4, 0.0, -10.5)]
 ## The hedge that closes the east side of the Secret Dealer's alley now that the row house is gone: from / to along x = HEDGE_X.
@@ -147,8 +153,8 @@ static func build(root: Node3D, obstacles: Array[Vector3]) -> Node3D:
 			obstacles.append(Vector3(CENTER.x + x, CENTER.z + z, 1.5))
 	for x: float in [-1.0, 1.0]:
 		obstacles.append(Vector3(CENTER.x + x, CENTER.z + FRONT_Z + FOUNDATION_LIP + STEP_TREAD, 0.85))
-	_sign(holder, obstacles, SIGN_POST, "SignPost", "ShuffleHouseSign")
-	_sign(holder, obstacles, SIGN_POST_LAWN, "SignPostLawn", "ShuffleHouseSignLawn")
+	hanging_sign(holder, obstacles, SIGN_POST, "SignPost", "ShuffleHouseSign", SIGN, SIGN_HEIGHT, SIGN_WIDTH)
+	hanging_sign(holder, obstacles, SIGN_POST_LAWN, "SignPostLawn", "ShuffleHouseSignLawn", SIGN, LAWN_SIGN_HEIGHT, LAWN_SIGN_WIDTH)
 	# the alley keeps its east side: two lengths of hedge where the row house's wall stood
 	for z: float in HEDGE_Z:
 		var hedge: Node3D = PropKit.make("hedge", 3.2, int(absf(z) * 10.0))
@@ -639,27 +645,29 @@ static func _flower_beds(house: Node3D, obstacles: Array[Vector3]) -> void:
 # ---- The signs --------------------------------------------------------------------------------------------------------------------
 
 
-## A hanging sign on its own post beside the door path: seen from the square, off the paving (`SignPlacement`).
-static func _sign(holder: Node3D, obstacles: Array[Vector3], at: Vector3, post_name: String, sign_name: String) -> void:
+## A hanging sign on its own post: a painted sign card (`art`, its bracket on the left edge) `width` wide, its top `height` up a
+## square timber post at `at`, facing +z (the square and the usual camera). Used beside the door path (off the paving,
+## `SignPlacement`) and, since Dec 22, for Foil Fenwick's pack sign on the square.
+static func hanging_sign(holder: Node3D, obstacles: Array[Vector3], at: Vector3, post_name: String, sign_name: String, art: String, height: float, width: float) -> void:
 	var post: MeshInstance3D = MeshInstance3D.new()
 	post.name = post_name
 	var shaft: BoxMesh = BoxMesh.new()
-	shaft.size = Vector3(0.16, SIGN_HEIGHT, 0.16)
+	shaft.size = Vector3(0.16, height, 0.16)
 	post.mesh = shaft
 	post.material_override = EnvKit.flat(Color("4a3626"), "wood")
-	post.position = at + Vector3(0.0, SIGN_HEIGHT * 0.5, 0.0)
+	post.position = at + Vector3(0.0, height * 0.5, 0.0)
 	holder.add_child(post)
 	obstacles.append(Vector3(at.x, at.z, 0.25))
-	if not EnvKit.has(SIGN) or not EnvKit.has_art(SIGN):
+	if not EnvKit.has(art) or not EnvKit.has_art(art):
 		return
 	var quad: QuadMesh = QuadMesh.new()
-	quad.size = Vector2(SIGN_WIDTH, SIGN_WIDTH / maxf(EnvKit.aspect(SIGN), 0.2))
+	quad.size = Vector2(width, width / maxf(EnvKit.aspect(art), 0.2))
 	var sign: MeshInstance3D = MeshInstance3D.new()
 	sign.name = sign_name
 	sign.mesh = quad
-	sign.material_override = EnvKit.material(SIGN, true)
+	sign.material_override = EnvKit.material(art, true)
 	# the painted bracket is on the sign's left edge: it meets the post there
-	sign.position = at + Vector3(SIGN_WIDTH * 0.5 - 0.1, SIGN_HEIGHT - quad.size.y * 0.5 + 0.2, 0.06)
+	sign.position = at + Vector3(width * 0.5 - 0.1, height - quad.size.y * 0.5 + 0.2, 0.06)
 	sign.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	sign.set_meta(&"no_occlusion_fade", true)
 	holder.add_child(sign)

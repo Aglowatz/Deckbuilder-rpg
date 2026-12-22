@@ -257,6 +257,8 @@ static func distance_to_roads(pos: Vector3, road_dict: Dictionary = {}) -> float
 
 ## How wide a road is paved: the streets and tracks ROAD_WIDTH, the short paths to the doors off the Gate Road 2.4 m (Crosspath pass, Part D).
 static func road_width(id: String) -> float:
+	if id == "shuffle_path":
+		return TownShuffleHouse.PATH_WIDTH  # Dec 22: half as wide again
 	return 2.4 if id.ends_with("_path") else ROAD_WIDTH
 
 
@@ -273,11 +275,29 @@ static func is_paved(pos: Vector3, margin: float = 0.0) -> bool:
 
 ## Street lamp positions: along the cobbled town streets, alternating sides, plus four round the fountain on the square's diagonals. Crosspath pass,
 ## Part B: no lamps along the dirt tracks out in the fields (they lit nothing and stood alone in the meadow).
+## Dec 22 (the owner): the lamp post in front of Foil Fenwick's shop (the square's north-east one) is gone, and his pack sign,
+## which hung on his wall half inside the crates, hangs from a post of its own where that lamp stood.
+const PACK_SIGN_CORNER: int = 3
+const PACK_SIGN: String = "ENV-SIGN-PACK"
+const PACK_SIGN_HEIGHT: float = 4.3
+const PACK_SIGN_WIDTH: float = 1.7
+
+
+static func _plaza_corner(index: int) -> Vector3:
+	var angle: float = TAU * (float(index) + 0.5) / 4.0
+	return PLAZA + Vector3(cos(angle), 0.0, sin(angle)) * 7.6
+
+
+static func pack_sign_post() -> Vector3:
+	return _plaza_corner(PACK_SIGN_CORNER)
+
+
 static func lamps() -> Array[Vector3]:
 	var result: Array[Vector3] = []
 	for index: int in range(4):
-		var angle: float = TAU * (float(index) + 0.5) / 4.0
-		result.append(PLAZA + Vector3(cos(angle), 0.0, sin(angle)) * 7.6)
+		if index == PACK_SIGN_CORNER:
+			continue  # Dec 22: Foil Fenwick's sign post stands here instead (`pack_sign_post`)
+		result.append(_plaza_corner(index))
 	var all_roads: Dictionary = roads()
 	var kinds: Dictionary = road_kinds()
 	for id: String in all_roads.keys():

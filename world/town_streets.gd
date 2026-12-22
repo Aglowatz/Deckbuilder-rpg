@@ -41,6 +41,7 @@ static func build(parent: Node3D, builder: TownBuilder) -> TownStreets:
 	streets._notice_board()
 	streets._signposts()
 	streets._lamps()
+	streets._pack_sign()
 	streets._plaza_furniture()
 	return streets
 
@@ -491,6 +492,30 @@ func _lamps() -> void:
 		root.add_child(light)
 		light.position = (entry["pos"] as Vector3) + Basis(Vector3.UP, deg_to_rad(float(entry["yaw"]))) * Vector3(0.7, 3.4, 0.0)
 		lights.append(light)
+
+
+## Dec 22: Foil Fenwick's pack sign on its own post where the square's north-east lamp stood, facing the square. The lamp's
+## light pool stays, with one small warm light on the sign (the lamp was one of the lit ones).
+var pack_sign_light: OmniLight3D = null
+
+
+func _pack_sign() -> void:
+	var pos: Vector3 = TownLayout.pack_sign_post()
+	var holder: Node3D = Node3D.new()
+	holder.name = "PackSign"
+	root.add_child(holder)
+	TownShuffleHouse.hanging_sign(holder, town.obstacles, pos, "PackSignPost", "PackSignBoard", TownLayout.PACK_SIGN, TownLayout.PACK_SIGN_HEIGHT, TownLayout.PACK_SIGN_WIDTH)
+	town.add_ao_blob(pos, 0.3, 0.3)
+	town.add_glow(Vector3(pos.x, 0.0, pos.z), 2.8, WARM_LIGHT, 0.16)
+	pack_sign_light = OmniLight3D.new()
+	pack_sign_light.name = "PackSignLight"
+	pack_sign_light.light_color = WARM_LIGHT
+	pack_sign_light.light_energy = 1.4
+	pack_sign_light.omni_range = 5.5
+	pack_sign_light.omni_attenuation = 1.3
+	holder.add_child(pack_sign_light)
+	pack_sign_light.position = pos + Vector3(TownLayout.PACK_SIGN_WIDTH * 0.5, TownLayout.PACK_SIGN_HEIGHT - 0.6, 0.9)
+	lights.append(pack_sign_light)
 
 
 # ---- benches, planters and the market set round the plaza ---------------------------------------------------------------------------
