@@ -548,7 +548,7 @@
 		]
 	},
 	"a_full_board": {
-		"about": "Eighteen units on my side (twelve tokens, then Zombie Apocalypse Drill's six): the game has no board limit and nothing breaks.",
+		"about": "Eighteen units on my side (twelve tokens, then Apocalypse Drill's six): the game has no board limit and nothing breaks.",
 		"setup": [
 			"field me tok T-02 x12 as RT",
 			"trap me card NBR-06 as ZD"

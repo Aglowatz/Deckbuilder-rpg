@@ -130,8 +130,8 @@ act once | use(ingredient) => create(iron)
 == GB-06 @f7e609aa350c  # The Gainz Kitchen
 when(golem_created:mine) => pump(trig,1,0,perm); kw_grant(trig,hustle,perm)
 
-== GB-07 @d6ff826ff6a8  # Bulking Program
-when(resource_used:mine:ingredient) once => buff(pick(unit.mine),1)
+== GB-07 @f038a0a1eb6c  # Bulking Program
+when(resource_used:mine:ingredient) => buff(pick(unit.mine),1)
 
 == GB-08 @6c58b06e4c6b  # Shaker Bottle
 act t=unit | destroy_self => pump(t,2,2,eot); create(ingredient)

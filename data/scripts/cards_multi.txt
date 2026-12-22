@@ -8,8 +8,8 @@ attach
 host => stat(2,2)
 host ? has_buff(host) => kw(bulldoze)
 
-== GRB-03 @a73c912f0bc3  # County Fairgrounds
-sot => choose({create(ingredient)},{create(garbage)},{create(iron)})
+== GRB-03 @4657ad98eec3  # County Fairgrounds
+sot => create(ingredient); create(garbage); create(iron)
 
 == GRB-04 @4af889a8e931  # The Competitive Eater
 act once | use(ingredient), use(garbage) => buff(self,2); create(iron)
@@ -92,8 +92,8 @@ trap(plays:opp:tool|wonder) => destroy(trig); create(redtape); create(iron); cre
 == NBR-02 @b9241792e62c  # Wrecking Ball
 act t=tool|wonder|infra | destroy_self => destroy(t)
 
-== NBR-03 @6735404c8982  # Demolition Permit
-play t=unit => set(c,ctl(t)); destroy(t); create(garbage,1,$c); create(iron); create(redtape)
+== NBR-03 @b2a76139a83b  # Demolition Permit
+play t=unit|wonder|tool => set(c,ctl(t)); destroy(t); create(garbage,1,$c); create(iron); create(redtape)
 
 == NBR-04 @2a85205d48d2  # Total Teardown
 play => destroy(all(tool)); destroy(all(wonder)); destroy(all(unit.cost<=3))
@@ -103,7 +103,7 @@ attach
 host => stat(3,3); kw(bulldoze,hustle)
 when(attached_dies) => reinstate(trig); destroy_self
 
-== NBR-06 @82f2c832e0b2  # Zombie Apocalypse Drill
+== NBR-06 @82f2c832e0b2  # Apocalypse Drill
 trap(attacks:opp) => create(T-10,3); create(T-02,3)
 
 == NBR-07 @9d7df7a3428a  # Scrapheap Lich

@@ -292,7 +292,7 @@ Replaced (source image changed): TOK-BLASTDOOR, TOK-GYMGOLEM, TOK-SAFETYBAR
 | NBR-03 | Demolition Permit | yes |
 | NBR-04 | Total Teardown | yes |
 | NBR-05 | Salvaged Exoskeleton | yes |
-| NBR-06 | Zombie Apocalypse Drill | yes |
+| NBR-06 | Apocalypse Drill | yes |
 | NBR-07 | Scrapheap Lich | yes |
 | NBR-08 | Big Wreck Ronnie, Boss of the Wrecking Crew | yes |
 | NR-01 | Sewer Rat Courier | yes |

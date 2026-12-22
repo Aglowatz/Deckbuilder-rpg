@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("2_vrekl")
 id = "NBR-06"
-display_name = "Zombie Apocalypse Drill"
+display_name = "Apocalypse Drill"
 type = 3
 color = 1
 color2 = 3

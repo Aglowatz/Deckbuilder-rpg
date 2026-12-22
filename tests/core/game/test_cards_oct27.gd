@@ -182,7 +182,8 @@ func test_amuse_bouche_makes_an_ingredient_peeks_and_draws() -> void:
 	assert_eq(game.players[0].hand.size(), hand + 1, "then draw a card")
 
 
-func test_bulking_program_buffs_once_per_turn_when_an_ingredient_is_used() -> void:
+## Dec 22 (Part B): the once-per-turn limit is gone - every Ingredient used gives a buff.
+func test_bulking_program_buffs_for_every_ingredient_used() -> void:
 	var game: GameState = _game()
 	_energy(game)
 	_field(game, 0, "GB-07")
@@ -191,14 +192,14 @@ func test_bulking_program_buffs_once_per_turn_when_an_ingredient_is_used() -> vo
 	var second_mold: CardInstance = _field(game, 0, "G-12")
 	_give(game, 0, KIND.INGREDIENT, 4)
 	assert_true(_activate(game, mold, 0), "cook two Ingredients into a Golem")
-	assert_eq(_buffs_total(game), 1, "one buff for the turn, not one per Ingredient")
+	assert_eq(_buffs_total(game), 2, "one buff per Ingredient: the Mold used two")
 	assert_true(_activate(game, second_mold, 0))
-	assert_eq(_buffs_total(game), 1, "Do this only once per turn")
+	assert_eq(_buffs_total(game), 4, "and two more: no once-per-turn limit")
 	_until_turn_of(game, 0)
 	_give(game, 0, KIND.INGREDIENT, 2)
 	assert_true(_activate(game, mold, 0))
-	assert_eq(_buffs_total(game), 2, "a new turn, a new buff")
-	assert_true(cook.buffs <= 1)
+	assert_eq(_buffs_total(game), 6, "and again next turn")
+	assert_gt(cook.buffs, 0, "the cook got some of them")
 
 
 func _buffs_total(game: GameState) -> int:

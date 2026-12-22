@@ -1669,3 +1669,13 @@ the Old Service Tunnels (Spotless 66, +6), the castle normals (100). Not re-meas
 | Puzzle Tables' prizes: 150/120 + General; 200/160 + **one pack of each Path**; 300/220 + Gilded General + 2 General II; 400/280 + 2 Gilded General + General II; 600/400 + 2 Prismatic + 2 Gilded General | The owner: no "your Path's Pack"; rising table by table, table 5 the best. |
 | Table 5, All In: the fold at seven units and the 2-damage sweep removed; **Hal destroys one non-Infrastructure card of yours each turn** (a fixed shuffle); Pit Boss every turn -> **every second turn**; 52 -> **44 HP** | The owner's rework. With a Pit Boss every turn at 52 HP no deck won (0 of 156); now exploit decks 75 / 58 / 58 %, late decks 100 / 83 / 42 / 33 %, the four reference decks 27 %. |
 | No reward by the player's own Path: the Clashatorium's own-Path packs and essence, the level track's Path / Gilded Packs, the Bestiary and Collection milestones -> General Pack / General Pack II / Gilded General Pack, essence of all four Paths | The owner: the Path chosen at the start decides the starting deck and nothing else. |
+
+## Dec 22 - five card changes from the owner
+
+| What | Old -> New | Why | Evidence |
+|---|---|---|---|
+| GB-07 Bulking Program | "... Do this only once per turn." -> the limit is gone: every Ingredient used puts a buff on a unit you control | The owner's change. | `docs/design/sim/dec22/cards.md`: 50% -> 51% (100 games each) |
+| GRB-03 County Fairgrounds | "create an Ingredient, a Garbage, or an Iron" -> "an Ingredient, a Garbage, and an Iron" | The owner's change. | 39% -> 42% |
+| NBR-06 | "Zombie Apocalypse Drill" -> "Apocalypse Drill" (name only) | The owner's change. | - |
+| NBR-03 Demolition Permit | "Destroy target unit." -> "Destroy target unit, Wonder or Tool." | The owner's change. | 23% -> 23%; against the Tool and Wonder decks 30% -> 30% (the AI aims at a unit when there is one) |
+| GRN-05 The Great Compost Cycle | 2(G)(R)(N) -> 1(G)(R)(N) | The owner's change. | 30% -> 31% |

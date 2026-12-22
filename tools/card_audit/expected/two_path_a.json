@@ -25,7 +25,7 @@
 	"GB-04": {"kw": [], "cases": [{"do": ["play", "endturn", "oppattack E1", "= stat M1 4/4", "= stat M3 7/7", "= res me ingredient +1", "= self refuse me", "endturn", "= stat M1 2/2"]}]},
 	"GB-05": {"kw": [], "cases": [{"do": ["play", "act 0", "= res me ingredient -1", "= res me iron +1", "noact 0", "nextturn", "= res me ingredient +0"]}]},
 	"GB-06": {"kw": [], "cases": [{"setup": ["field me card G-12 as MM"], "do": ["play", "act @MM 0", "= tok me T-05 +1", "= tokstat me T-05 4/3", "= tokkw me T-05 +hustle", "nextturn", "= tokstat me T-05 4/3", "= tokkw me T-05 +hustle"]}]},
-	"GB-07": {"kw": [], "cases": [{"setup": ["field me card G-13 as HK"], "do": ["play", "ans M2", "act @HK 0", "= buffs M2 1", "act @HK 0", "= buffs M2 1", "= buffs M1 0", "= buffs M3 0"]}]},
+	"GB-07": {"kw": [], "cases": [{"setup": ["field me card G-13 as HK"], "do": ["play", "ans M2 M2", "act @HK 0", "= buffs M2 1", "act @HK 0", "= buffs M2 2", "= buffs M1 0", "= buffs M3 0"]}]},
 	"GB-08": {"kw": [], "cases": [{"do": ["play", "= acttargets 0 0 U", "act 0 M2", "= stat M2 5/5", "= res me ingredient +1", "= self refuse me", "endturn", "= stat M2 3/3"]}]},
 	"GB-09": {"kw": [], "cases": [{"name": "all 4 at one unit", "do": ["play", "act 0 E3", "= dmg E3 4", "= res me ingredient -2", "= self refuse me"]},
 		{"name": "two targets: the game splits it, finishing off what it can first", "do": ["play", "act 0 E3 E2", "= res me ingredient -2", "= dead E2", "= dmg E3 1"]}]},

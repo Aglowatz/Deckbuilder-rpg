@@ -13,10 +13,10 @@ color2 = 2
 generic_cost = 1
 colored_pips = Array[int]([2, 3, 1])
 defense = 0
-rules_text = "At the start of your turn, create an Ingredient, a Garbage, or an Iron."
+rules_text = "At the start of your turn, create an Ingredient, a Garbage, and an Iron."
 rarity = 1
 flavor_text = "Fried everything, prize pumpkins, and a strongman tent."
 paths_all = Array[int]([1, 2, 3])
-script_text = "sot => choose({create(ingredient)},{create(garbage)},{create(iron)})"
-rules_hash = "a73c912f0bc3"
+script_text = "sot => create(ingredient); create(garbage); create(iron)"
+rules_hash = "4657ad98eec3"
 image_description = "A bustling county fair with a Ferris wheel, food stalls, a prize-vegetable tent, and a strongman bell, all at golden hour."
