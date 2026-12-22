@@ -1120,7 +1120,7 @@ func present(event: GameEvent) -> void:
 		GameEvent.Type.KEYWORD_GRANTED:
 			_refresh_view(event.card)
 			_sfx(&"keyword_gain")
-			fx.floating_text(center_of(event.card), KeywordInfo.keyword_name(event.value as CardEnums.Keyword), UIStyle.GOLD, 34)
+			fx.floating_text(center_of(event.card), KeywordInfo.grant_readout(event), UIStyle.GOLD, 34)
 			await _wait(0.25)
 		GameEvent.Type.DAMAGE_HEALED:
 			_refresh_view(event.card)

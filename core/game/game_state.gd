@@ -2769,7 +2769,7 @@ func grant_keyword(card: CardInstance, keyword: CardEnums.Keyword, until_end_of_
 		card.temp_keywords.append(keyword)
 	else:
 		card.granted_keywords.append(keyword)
-	emit_event(GameEvent.Type.KEYWORD_GRANTED, card.owner, card.uid, 0, int(keyword))
+	emit_event(GameEvent.Type.KEYWORD_GRANTED, card.owner, card.uid, 0, int(keyword), int(keyword))
 
 
 ## Attaches a Tool to a unit (moving it if it was attached elsewhere).

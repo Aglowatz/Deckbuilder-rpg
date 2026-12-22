@@ -50,6 +50,15 @@ static func keyword_name(keyword: CardEnums.Keyword) -> String:
 	return str((KEYWORD_TEXT[keyword] as Array)[0])
 
 
+## Dec 22 (Part C): the words that float over a unit when it is granted a keyword. A KEYWORD_GRANTED event carries the keyword in
+## `value` (it used to sit in `amount` only, so the board read 0 and every grant said "Flying"). "" for any other event or a value
+## that is no keyword.
+static func grant_readout(event: GameEvent) -> String:
+	if event == null or event.type != GameEvent.Type.KEYWORD_GRANTED or not KEYWORD_TEXT.has(event.value):
+		return ""
+	return keyword_name(event.value as CardEnums.Keyword)
+
+
 ## Fable big pass Nov 23 (release plan item 17, the owner's answer of Nov 23): the Path a keyword belongs to, for its colour in
 ## the Glossary. A keyword belongs to a Path when every one-Path card that carries it is of that Path and no Pathless card
 ## carries it; a keyword on cards of several Paths (Flying, Swat, Overtime...) belongs to none and keeps the neutral colour.

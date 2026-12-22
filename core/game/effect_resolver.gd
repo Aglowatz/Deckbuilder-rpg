@@ -262,4 +262,4 @@ static func _apply(state: GameState, effect: EffectData, ctx: EffectContext, tar
 						card.granted_keywords.append(keyword)
 					else:
 						card.temp_keywords.append(keyword)
-					state.emit_event(GameEvent.Type.KEYWORD_GRANTED, card.owner, card.uid, 0, int(keyword))
+					state.emit_event(GameEvent.Type.KEYWORD_GRANTED, card.owner, card.uid, 0, int(keyword), int(keyword))
