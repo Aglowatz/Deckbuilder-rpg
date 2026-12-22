@@ -168,7 +168,14 @@ func test_the_keep_screen_darkens_locked_cards_and_says_why() -> void:
 	assert_eq(open_tiles.size(), ids.size() - expected_locked, "every general card can be kept, owned or not")
 	assert_gt(open_tiles.size(), locked_tiles.size(), "most of the deck can be kept (Dec 9 night: almost none could)")
 	var grid: Node = screen.find_child("KeepGrid", true, false)
-	assert_true(str(grid.get_child(0).name).begins_with("Keep_"), "the cards that can be kept come first")
+	# Dec 22 (Part D): the list goes by rarity; inside a rarity the cards that can be kept come first
+	var locked_seen: Dictionary = {}
+	for tile: Node in grid.get_children():
+		var shown: CardData = Session.card_by_id(str(tile.name).trim_prefix("Keep_").trim_prefix("Locked_"))
+		if str(tile.name).begins_with("Locked_"):
+			locked_seen[int(shown.rarity)] = true
+		else:
+			assert_false(locked_seen.has(int(shown.rarity)), "%s can be kept: it comes before the locked cards of its rarity" % shown.display_name)
 	var locked_tile: Button = screen.find_child("Locked_%s" % LOCKED, true, false) as Button
 	assert_not_null(locked_tile)
 	assert_string_contains(locked_tile.tooltip_text, "Not unlocked yet: earn your first copy to keep it.")

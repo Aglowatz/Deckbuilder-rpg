@@ -178,7 +178,8 @@ func _fill_pick(draft: DraftState) -> void:
 	var ids: Array = draft.offer.get("options", []) as Array
 	var scale_now: float = pick_scale(maxi(ids.size(), DraftRules.options()))
 	options.set_meta(&"pick_scale", scale_now)
-	for index: int in range(ids.size()):
+	# Dec 22 (Part D): cards are laid out by rarity, highest first; each keeps its own number (the pick it stands for)
+	for index: int in option_order(ids, kind == DraftEngine.KIND_CARD):
 		options.add_child(_option(kind, str(ids[index]), index, scale_now))
 	if ids.size() < DraftRules.options():
 		# one fewer only when the pool truly ran out, and the screen says so
@@ -379,6 +380,37 @@ func _fill_deck(draft: DraftState) -> void:
 		grid.add_child(_deck_card(draft, index))
 	grid.queue_sort.call_deferred()  # the first row was laid out before the scroll bar took its width
 	split.add_child(_deck_panel(draft))
+
+
+## Dec 22 (Part D): the order the options of an offer are laid out in, as positions into `ids`. Cards (`cards` true: a pick of
+## three, the prize after a fight, the Trade Counter) go by rarity, Legendary first, then Epic, Uncommon and Common; within a
+## rarity a card that cannot be kept yet goes last, then by cost and by name (`DraftOrder`). Equipment and items keep the order
+## they were offered in. An option keeps its own number whatever its place, so a pick still names the same card.
+static func option_order(ids: Array, cards: bool) -> Array[int]:
+	var order: Array[int] = []
+	if not cards:
+		for index: int in range(ids.size()):
+			order.append(index)
+		return order
+	var list: Array[CardData] = []
+	var locked: Array[bool] = []
+	for id: Variant in ids:
+		list.append(Session.card_by_id(str(id)))
+		locked.append(not Session.draft_can_keep(str(id)))
+	return DraftOrder.positions(list, locked)
+
+
+## Dec 22 (Part D): the cards of the keep-one screen, each once, in the same order: by rarity (highest first); within a rarity
+## the ones that can be kept, then the ones that cannot yet; then by cost and by name.
+static func keep_order(ids: Array[String]) -> Array[String]:
+	var distinct: Array[String] = []
+	for id: String in ids:
+		if not distinct.has(id):
+			distinct.append(id)
+	var result: Array[String] = []
+	for index: int in option_order(distinct, true):
+		result.append(distinct[index])
+	return result
 
 
 ## The order the drafted cards are shown in when the deck is picked: by cost (generic energy plus pips), low to high, then by
@@ -724,19 +756,9 @@ func _fill_done(draft: DraftState) -> void:
 		grid.add_theme_constant_override("h_separation", 10)
 		grid.add_theme_constant_override("v_separation", 10)
 		scroll.add_child(grid)
-		var seen: Dictionary = {}
-		# Dec 9 night (Part B3): the cards that can be kept come first (a controller's focus starts on one of them)
-		var order: Array[String] = []
-		for id: String in draft.cards:
-			if Session.draft_can_keep(id):
-				order.append(id)
-		for id: String in draft.cards:
-			if not Session.draft_can_keep(id):
-				order.append(id)
-		for id: String in order:
-			if seen.has(id):
-				continue
-			seen[id] = true
+		# Dec 22 (Part D): by rarity, highest first; within a rarity the cards that can be kept come before the ones that cannot
+		# yet (Dec 9 night, Part B3, put every card that can be kept first); then by cost and by name. Each card is shown once.
+		for id: String in keep_order(draft.cards):
 			var card: CardData = Session.card_by_id(id)
 			var tile: Button = Button.new()
 			tile.name = "Keep_%s" % id
@@ -837,7 +859,7 @@ func _fill_dungeon_pick(draft: DraftState) -> void:
 	options.name = "Options"
 	options.alignment = BoxContainer.ALIGNMENT_CENTER
 	body.add_child(options)
-	for index: int in range(ids.size()):
+	for index: int in option_order(ids, true):  # Dec 22 (Part D): by rarity, highest first
 		var card: CardData = Session.card_by_id(str(ids[index]))
 		var tile: Button = Button.new()
 		tile.name = "Card%d" % index
