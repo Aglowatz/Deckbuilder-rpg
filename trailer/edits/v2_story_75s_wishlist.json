@@ -1,0 +1,467 @@
+{
+  "name": "v2_story_75s_wishlist",
+  "notes": "Trailer v2, 75.2 s. Opening A. A card combination: steal their best card, then throw it at them. Music: Option A, written for this cut (trailer/music/trailer_v2.py): 150 BPM, a hit on every landmark, a dead stop at 46.4 s for the stamp.",
+  "fps": 60,
+  "shots": "trailer/shots/shots.json",
+  "out": "builds/trailers/v2/v2_story_75s_wishlist",
+  "loudness": -14,
+  "music": {
+    "file": "trailer/music/out/TRAILER-V2-A.ogg",
+    "why": "Option A, written for this cut (trailer/music/trailer_v2.py): 150 BPM, a hit on every landmark, a dead stop at 46.4 s for the stamp.",
+    "start": 0,
+    "bpm": 150,
+    "beat_offset": 0,
+    "volume": 0.9,
+    "fade_in": 0,
+    "fade_out": 0
+  },
+  "snap": false,
+  "sfx": {
+    "volume": 0.7
+  },
+  "sounds": [
+    {
+      "file": "assets/audio/sfx/necro/stamp_03.wav",
+      "at": 47.2,
+      "volume": 1.0,
+      "gain_db": 14,
+      "note": "the Necrocrats' own rubber stamp, alone in the music's gap"
+    }
+  ],
+  "captions": [
+    {
+      "text": "Steal their best card.",
+      "at": 0.5,
+      "for": 2.5,
+      "style": "big",
+      "position": "bottom"
+    },
+    {
+      "text": "Then throw it at them.",
+      "at": 3.5,
+      "for": 2.6,
+      "style": "big",
+      "position": "bottom"
+    },
+    {
+      "text": "A single-player deckbuilding RPG",
+      "at": 6.6,
+      "for": 2.9,
+      "style": "title",
+      "position": "bottom"
+    },
+    {
+      "text": "A 15-20 hour story campaign",
+      "at": 16.2,
+      "for": 2.8,
+      "style": "big",
+      "position": "bottom"
+    },
+    {
+      "text": "Bosses with opinions",
+      "at": 19.4,
+      "for": 2.8,
+      "style": "big",
+      "position": "bottom"
+    },
+    {
+      "text": "Not enough energy...",
+      "at": 22.7,
+      "for": 1.9,
+      "style": "story",
+      "position": "top"
+    },
+    {
+      "text": "Build infrastructure.",
+      "at": 24.9,
+      "for": 1.8,
+      "style": "big",
+      "position": "top"
+    },
+    {
+      "text": "Spend Ingredients. Go big.",
+      "at": 26.9,
+      "for": 1.8,
+      "style": "big",
+      "position": "top"
+    },
+    {
+      "text": "Earn a card.",
+      "at": 28.9,
+      "for": 1.4,
+      "style": "big",
+      "position": "bottom"
+    },
+    {
+      "text": "Collect 330+ cards",
+      "at": 30.5,
+      "for": 2.2,
+      "style": "big",
+      "position": "bottom"
+    },
+    {
+      "text": "Then play it.",
+      "at": 32.9,
+      "for": 2.2,
+      "style": "big",
+      "position": "bottom"
+    },
+    {
+      "text": "Gourmands - Feast.",
+      "at": 35.4,
+      "for": 2.9,
+      "style": "path",
+      "position": "bottom",
+      "color": "gourmand",
+      "sub": "The Endless Buffet"
+    },
+    {
+      "text": "Beefcakes - Bulk up.",
+      "at": 38.6,
+      "for": 2.9,
+      "style": "path",
+      "position": "bottom",
+      "color": "beefcake",
+      "sub": "The Gainlands"
+    },
+    {
+      "text": "Refusemancers - Recycle.",
+      "at": 41.8,
+      "for": 2.9,
+      "style": "path",
+      "position": "bottom",
+      "color": "refusemancer",
+      "sub": "The Verdant Dump"
+    },
+    {
+      "text": "Necrocrats -",
+      "at": 45.0,
+      "for": 1.4,
+      "style": "path",
+      "position": "bottom",
+      "color": "necrocrat",
+      "sub": "The Department of Necrotic Affairs"
+    },
+    {
+      "text": "File paperwork.",
+      "at": 47.2,
+      "for": 0.8,
+      "style": "stamp",
+      "position": "bottom",
+      "color": "necrocrat"
+    },
+    {
+      "text": "Mix the Paths.",
+      "at": 48.3,
+      "for": 2.7,
+      "style": "big",
+      "position": "bottom"
+    },
+    {
+      "text": "Brew. Draft. Experiment.",
+      "at": 51.4,
+      "for": 2.8,
+      "style": "big",
+      "position": "bottom"
+    },
+    {
+      "text": "One card. A whole engine.",
+      "at": 54.7,
+      "for": 2.7,
+      "style": "big",
+      "position": "bottom"
+    },
+    {
+      "text": "Keep every card you earn.",
+      "at": 57.8,
+      "for": 1.3,
+      "style": "big",
+      "position": "bottom"
+    },
+    {
+      "text": "Free the four lands.",
+      "at": 67.5,
+      "for": 2.6,
+      "style": "big",
+      "position": "bottom"
+    }
+  ],
+  "end_card": {
+    "recap": "Single-player · 330+ cards to keep · No microtransactions",
+    "call_to_action": "Wishlist now on Steam",
+    "alternate_call_to_action": "Coming to Steam",
+    "note": "to switch, put the alternate wording in call_to_action"
+  },
+  "timeline": [
+    {
+      "shot": "v2_hook_steal_yeet",
+      "in": 1.133,
+      "out": 4.333,
+      "volume": 1.0,
+      "note": "The problem and the decision in one look: you are at 5 HP, they have a 12/12. Unconscionable Contract signs it over."
+    },
+    {
+      "shot": "v2_hook_steal_yeet",
+      "in": 9.917,
+      "out": 13.117,
+      "note": "The pay-off: Yeet throws the stolen 12/12 at its old owner. 12 HP to nothing, Victory.",
+      "volume": 1.0
+    },
+    {
+      "shot": "v2_walk_town",
+      "in": 0.0,
+      "out": 3.2,
+      "note": "Crosspath in daylight under the wordmark: a card game AND a place to walk round, inside ten seconds."
+    },
+    {
+      "shot": "still_wake",
+      "in": 2.0,
+      "out": 4.4,
+      "transition": "crossfade",
+      "fade": 0.3,
+      "push": 0.04,
+      "volume": 0.3,
+      "focus": [
+        0.42,
+        0.4
+      ],
+      "note": "The game's own first picture and caption: where the story starts."
+    },
+    {
+      "shot": "v2_talk_bertram",
+      "in": 1.3,
+      "out": 5.3,
+      "focus": [
+        0.4,
+        0.6
+      ],
+      "note": "A person worth meeting: Bertram's Security Protocol One. The hero stands beside him, one clean portrait."
+    },
+    {
+      "shot": "world_map",
+      "in": 1.6,
+      "out": 3.2,
+      "note": "The country: four lands round Crosspath, the Capital above."
+    },
+    {
+      "shot": "capital_wheels",
+      "in": 1.2,
+      "out": 2.8,
+      "note": "The Capital."
+    },
+    {
+      "shot": "v2_walk_into_boss",
+      "in": 7.05,
+      "out": 8.65,
+      "focus": [
+        0.4,
+        0.5
+      ],
+      "note": "A boss steps in."
+    },
+    {
+      "shot": "boss_rotheart",
+      "in": 4.633,
+      "out": 6.233,
+      "focus": [
+        0.4,
+        0.5
+      ],
+      "note": "And another."
+    },
+    {
+      "shot": "v2_infra_gourmand",
+      "in": 1.0,
+      "out": 2.6,
+      "focus": [
+        0.45,
+        0.8
+      ],
+      "volume": 1.0,
+      "note": "The problem: Toro Toro cannot be played. The game says why."
+    },
+    {
+      "shot": "v2_infra_gourmand",
+      "in": 3.717,
+      "out": 8.517,
+      "push": 0.05,
+      "focus": [
+        0.45,
+        0.8
+      ],
+      "volume": 1.0,
+      "note": "Infrastructure, energy and a Path resource in one play: Toro Toro needs 3 energy and 3 Ingredients, you have 2 and 2. The Feastforge gives both."
+    },
+    {
+      "shot": "v2_pick",
+      "in": 2.0,
+      "out": 3.6,
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "volume": 1.0,
+      "note": "A beaten boss's pick: The Big Unit, kept."
+    },
+    {
+      "shot": "collection_book",
+      "in": 2.4,
+      "out": 3.6,
+      "note": "The collection."
+    },
+    {
+      "shot": "v2_deck_add",
+      "in": 1.5,
+      "out": 2.7,
+      "focus": [
+        0.3,
+        0.4
+      ],
+      "note": "Found in the Deck Station and put in the deck."
+    },
+    {
+      "shot": "v2_big_unit",
+      "in": 3.467,
+      "out": 4.667,
+      "volume": 1.0,
+      "note": "The same card, played: 12/12 for one energy."
+    },
+    {
+      "shot": "v2_big_unit",
+      "in": 9.467,
+      "out": 10.667,
+      "volume": 1.0,
+      "note": "And what it does."
+    },
+    {
+      "shot": "v2_walk_buffet",
+      "in": 1.2,
+      "out": 2.4,
+      "note": "The Endless Buffet."
+    },
+    {
+      "shot": "v2_gour_feast",
+      "in": 2.25,
+      "out": 4.25,
+      "volume": 1.0,
+      "note": "The Cullinator carves a 12/12 into twelve Ingredients."
+    },
+    {
+      "shot": "v2_walk_gain",
+      "in": 1.0,
+      "out": 2.2,
+      "note": "The Gainlands."
+    },
+    {
+      "shot": "v2_beef_bulk",
+      "in": 1.567,
+      "out": 3.567,
+      "volume": 1.0,
+      "note": "GLP-100: a 1/1 Gym Bro becomes an 11/1."
+    },
+    {
+      "shot": "v2_walk_dump",
+      "in": 1.0,
+      "out": 2.2,
+      "note": "The Verdant Dump."
+    },
+    {
+      "shot": "v2_ref_recycle",
+      "in": 0.6,
+      "out": 2.6,
+      "volume": 1.0,
+      "note": "The Possum Prowler eats five Garbage and grows with each."
+    },
+    {
+      "shot": "v2_walk_dna",
+      "in": 1.4,
+      "out": 3.0,
+      "note": "The Department of Necrotic Affairs: the Lobby."
+    },
+    {
+      "shot": "v2_necro_layoffs",
+      "in": 2.983,
+      "out": 4.583,
+      "volume": 1.0,
+      "note": "The music stops. Mass Layoffs: every unit on the table gets its pink slip."
+    },
+    {
+      "shot": "v2_plague",
+      "in": 1.083,
+      "out": 4.283,
+      "volume": 1.0,
+      "note": "A reversal with a two-Path card: Plague Season clears their side and leaves you the Rats."
+    },
+    {
+      "shot": "brewing",
+      "in": 2.4,
+      "out": 4.0,
+      "note": "Auntie Alembic brews two-Path cards."
+    },
+    {
+      "shot": "draft_pick",
+      "in": 1.2,
+      "out": 2.8,
+      "note": "A draft at Trey Pickett's table."
+    },
+    {
+      "shot": "v2_leviathan",
+      "in": 1.283,
+      "out": 4.483,
+      "volume": 1.0,
+      "note": "One card, a whole engine: a 7/7, two Garbage, two Rats, two Ingredients."
+    },
+    {
+      "shot": "gear_loadouts",
+      "in": 2.4,
+      "out": 4.0,
+      "note": "Gear and the character page."
+    },
+    {
+      "shot": "v2_boss_quadzilla",
+      "in": 4.633,
+      "out": 6.233,
+      "focus": [
+        0.35,
+        0.5
+      ],
+      "note": "One more boss, for the smile."
+    },
+    {
+      "shot": "v2_talk_kestrel",
+      "in": 1.2,
+      "out": 3.2,
+      "focus": [
+        0.4,
+        0.6
+      ],
+      "note": "Kestrel: 'I'm a surprise.'"
+    },
+    {
+      "shot": "v2_ref_recycle",
+      "in": 6.933,
+      "out": 8.133,
+      "volume": 1.0,
+      "note": "The 12/12 Possum swings."
+    },
+    {
+      "shot": "v2_beef_bulk",
+      "in": 5.45,
+      "out": 8.65,
+      "volume": 1.0,
+      "note": "The finish: the 12/1 Gym Bro swings for everything. Victory."
+    },
+    {
+      "shot": "zone_freed",
+      "in": 0.4,
+      "out": 3.6,
+      "volume": 0.8,
+      "note": "What winning is for: a land freed."
+    },
+    {
+      "card": "end",
+      "duration": 4.8,
+      "note": "The name, what it is, where to find it. The music's last hit lands on the cut."
+    }
+  ]
+}

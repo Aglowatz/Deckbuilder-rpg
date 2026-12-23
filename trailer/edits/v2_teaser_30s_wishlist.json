@@ -1,0 +1,212 @@
+{
+  "name": "v2_teaser_30s_wishlist",
+  "notes": "Trailer v2, the 30.4 s teaser: the hook, the four Paths with the stamp, a reversal, a new card, a win.",
+  "fps": 60,
+  "shots": "trailer/shots/shots.json",
+  "out": "builds/trailers/v2/v2_teaser_30s_wishlist",
+  "loudness": -14,
+  "music": {
+    "file": "trailer/music/out/TRAILER-V2-A-TEASER.ogg",
+    "why": "Option A's teaser cue, from the same score.",
+    "start": 0,
+    "bpm": 150,
+    "beat_offset": 0,
+    "volume": 0.9,
+    "fade_in": 0,
+    "fade_out": 0
+  },
+  "snap": false,
+  "sfx": {
+    "volume": 0.7
+  },
+  "sounds": [
+    {
+      "file": "assets/audio/sfx/necro/stamp_03.wav",
+      "at": 18.4,
+      "volume": 1.0,
+      "gain_db": 14,
+      "note": "the Necrocrats' own rubber stamp, alone in the music's gap"
+    }
+  ],
+  "captions": [
+    {
+      "text": "Steal their best card.",
+      "at": 0.5,
+      "for": 2.5,
+      "style": "big",
+      "position": "bottom"
+    },
+    {
+      "text": "Then throw it at them.",
+      "at": 3.5,
+      "for": 2.6,
+      "style": "big",
+      "position": "bottom"
+    },
+    {
+      "text": "Gourmands - Feast.",
+      "at": 6.6,
+      "for": 2.9,
+      "style": "path",
+      "position": "bottom",
+      "color": "gourmand",
+      "sub": "The Endless Buffet"
+    },
+    {
+      "text": "Beefcakes - Bulk up.",
+      "at": 9.8,
+      "for": 2.9,
+      "style": "path",
+      "position": "bottom",
+      "color": "beefcake",
+      "sub": "The Gainlands"
+    },
+    {
+      "text": "Refusemancers - Recycle.",
+      "at": 13.0,
+      "for": 2.9,
+      "style": "path",
+      "position": "bottom",
+      "color": "refusemancer",
+      "sub": "The Verdant Dump"
+    },
+    {
+      "text": "Necrocrats -",
+      "at": 16.2,
+      "for": 1.4,
+      "style": "path",
+      "position": "bottom",
+      "color": "necrocrat",
+      "sub": "The Department of Necrotic Affairs"
+    },
+    {
+      "text": "File paperwork.",
+      "at": 18.4,
+      "for": 0.8,
+      "style": "stamp",
+      "position": "bottom",
+      "color": "necrocrat"
+    },
+    {
+      "text": "Mix the Paths.",
+      "at": 19.4,
+      "for": 2.0,
+      "style": "big",
+      "position": "bottom"
+    },
+    {
+      "text": "Collect 330+ cards",
+      "at": 21.7,
+      "for": 1.5,
+      "style": "big",
+      "position": "bottom"
+    },
+    {
+      "text": "A single-player deckbuilding RPG",
+      "at": 23.4,
+      "for": 2.1,
+      "style": "big",
+      "position": "bottom"
+    }
+  ],
+  "end_card": {
+    "recap": "Single-player · 330+ cards to keep · No microtransactions",
+    "call_to_action": "Wishlist now on Steam",
+    "alternate_call_to_action": "Coming to Steam",
+    "note": "to switch, put the alternate wording in call_to_action"
+  },
+  "timeline": [
+    {
+      "shot": "v2_hook_steal_yeet",
+      "in": 1.133,
+      "out": 4.333,
+      "volume": 1.0,
+      "note": "Steal their best card."
+    },
+    {
+      "shot": "v2_hook_steal_yeet",
+      "in": 9.917,
+      "out": 13.117,
+      "note": "The pay-off: Yeet throws the stolen 12/12 at its old owner. 12 HP to nothing, Victory.",
+      "volume": 1.0
+    },
+    {
+      "shot": "v2_walk_buffet",
+      "in": 1.2,
+      "out": 2.4,
+      "note": "The Endless Buffet."
+    },
+    {
+      "shot": "v2_gour_feast",
+      "in": 2.25,
+      "out": 4.25,
+      "volume": 1.0,
+      "note": "The Cullinator carves a 12/12 into twelve Ingredients."
+    },
+    {
+      "shot": "v2_walk_gain",
+      "in": 1.0,
+      "out": 2.2,
+      "note": "The Gainlands."
+    },
+    {
+      "shot": "v2_beef_bulk",
+      "in": 1.567,
+      "out": 3.567,
+      "volume": 1.0,
+      "note": "GLP-100: a 1/1 Gym Bro becomes an 11/1."
+    },
+    {
+      "shot": "v2_walk_dump",
+      "in": 1.0,
+      "out": 2.2,
+      "note": "The Verdant Dump."
+    },
+    {
+      "shot": "v2_ref_recycle",
+      "in": 0.6,
+      "out": 2.6,
+      "volume": 1.0,
+      "note": "The Possum Prowler eats five Garbage and grows with each."
+    },
+    {
+      "shot": "v2_walk_dna",
+      "in": 1.4,
+      "out": 3.0,
+      "note": "The Department of Necrotic Affairs: the Lobby."
+    },
+    {
+      "shot": "v2_necro_layoffs",
+      "in": 2.983,
+      "out": 4.583,
+      "volume": 1.0,
+      "note": "The music stops. Mass Layoffs: every unit on the table gets its pink slip."
+    },
+    {
+      "shot": "v2_plague",
+      "in": 1.083,
+      "out": 3.483,
+      "volume": 1.0,
+      "note": "A reversal with a two-Path card."
+    },
+    {
+      "shot": "v2_pick",
+      "in": 2.0,
+      "out": 3.6,
+      "volume": 1.0,
+      "note": "A new card, kept."
+    },
+    {
+      "shot": "v2_beef_bulk",
+      "in": 5.45,
+      "out": 7.85,
+      "volume": 1.0,
+      "note": "The finish. Victory."
+    },
+    {
+      "card": "end",
+      "duration": 4.8,
+      "note": "The name and where to find it."
+    }
+  ]
+}

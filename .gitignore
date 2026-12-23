@@ -50,3 +50,10 @@ docs/art/audit_nov9/sheets/*.jpg
 /trailer/music/out/*.wav
 /trailer/music/__pycache__/
 /trailer/scripts/__pycache__/
+
+# Steam kit (steam/README.md): working files, the upload masters of the trailers, lossless screenshots and the 3840-wide library hero
+# are rebuilt by the scripts in steam/tools/ and never committed; the text, the scripts and the small images are
+/steam/_work/
+/steam/trailers/*.mp4
+/steam/screenshots/png/
+/steam/assets/library_hero.png
