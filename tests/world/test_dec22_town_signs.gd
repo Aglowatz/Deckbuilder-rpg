@@ -86,7 +86,13 @@ func test_the_draft_house_sign_stands_left_at_the_mouth_of_the_path_and_is_large
 	assert_gt(TownShuffleHouse.SIGN_HEIGHT, 3.4, "taller")
 	assert_lt(_flat(post, TownShuffleHouse.PATH[0]), 3.5, "at the path's entrance")
 	assert_lt(_flat(post, TownLayout.PLAZA), TownLayout.PLAZA_RADIUS + 2.5, "read from the square")
-	assert_gt(_to_path(post), TownShuffleHouse.PATH_WIDTH * 0.5, "the post is off the paving")
+	assert_gt(_to_path(post), (TownShuffleHouse.PATH_WIDTH - 0.3) * 0.5, "the post is off the drawn paving (0.3 m narrower than the road, as on every cobbled road)")
+	# no pocket between the post and the clutter beside it: a body does not fit between them, so nobody walks in and gets stuck
+	var town: TownBuilder = _town()
+	for circle: Vector3 in town.obstacles:
+		var gap: float = Vector2(circle.x - post.x, circle.y - post.z).length() - circle.z - 0.25
+		if gap > 0.01:
+			assert_true(gap < 0.25 or gap > StorybookScale.BODY_RADIUS * 2.0 + 0.3, "no pocket beside the post (gap %.2f m to %s)" % [gap, str(circle)])
 	assert_false(TownLayout.in_footprint(post, 0.4), "clear of the houses")
 	assert_false(TownLayout.ALLEY.grow(0.4).has_point(Vector2(post.x, post.z)), "not in the alley's mouth")
 

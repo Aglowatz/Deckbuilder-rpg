@@ -32,7 +32,7 @@ const HOST_OFFSET: Vector3 = Vector3(3.5, 0.07, 3.0)
 ## The sign posts: where the door path leaves the square's rim, and where it reaches the lawn.
 ## (Dec 22, the owner: the first one stands further left, at the path's entrance on the square, and is larger: it hangs over the
 ## mouth of the path, facing the square. It was at (37.2, -0.1), 3.4 m tall and 1.9 m wide, half behind the tailor's roof.)
-const SIGN_POST: Vector3 = Vector3(33.65, 0.0, 1.55)
+const SIGN_POST: Vector3 = Vector3(33.6, 0.0, 1.45)  # tight against Fenwick's barrel and crate: no pocket to walk into
 const SIGN_POST_LAWN: Vector3 = Vector3(43.7, 0.0, -3.2)
 const SIGN_HEIGHT: float = 4.6
 const SIGN_WIDTH: float = 2.7
@@ -40,8 +40,8 @@ const LAWN_SIGN_HEIGHT: float = 3.4
 const LAWN_SIGN_WIDTH: float = 1.9
 ## Dec 22: the door path is half as wide again (it was 2.4 m, like every other door path).
 const PATH_WIDTH: float = 3.6
-## The paved path from the square to the door.
-const PATH: Array[Vector3] = [Vector3(33.6, 0.0, 4.0), Vector3(37.6, 0.0, 1.1), Vector3(40.6, 0.0, -2.4), Vector3(44.2, 0.0, -5.6), Vector3(47.0, 0.0, -7.8), Vector3(47.4, 0.0, -10.5)]
+## The paved path from the square to the door. (Dec 22: its first two points moved 0.35 m to the north-west, so the wider paving clears the tailor's corner.)
+const PATH: Array[Vector3] = [Vector3(33.4, 0.0, 3.7), Vector3(37.4, 0.0, 0.8), Vector3(40.6, 0.0, -2.4), Vector3(44.2, 0.0, -5.6), Vector3(47.0, 0.0, -7.8), Vector3(47.4, 0.0, -10.5)]
 ## The hedge that closes the east side of the Secret Dealer's alley now that the row house is gone: from / to along x = HEDGE_X.
 const HEDGE_X: float = 37.25
 const HEDGE_Z: Array[float] = [-5.0, -2.0]
