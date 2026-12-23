@@ -1,0 +1,20 @@
+// SteamPipe app build script for The Wayward Path. A template: upload_build.ps1 fills in <APPID>, <DEPOTID>, <CONTENT_ROOT>,
+// <BUILD_OUTPUT> and <DESC> and writes the result to steam/steampipe/_generated/app_build_<your app id>.vdf.
+// To fill it in by hand instead: replace the five <...> marks below and in depot_build_DEPOTID.vdf, and save both files
+// under their real names (for app 1234560 and depot 1234561: app_build_1234560.vdf and depot_build_1234561.vdf).
+"AppBuild"
+{
+	"AppID" "<APPID>"
+	"Desc" "<DESC>"
+	// "1" = a dry run: steamcmd checks the files and writes logs, and uploads nothing
+	"Preview" "<PREVIEW>"
+	// the folder that holds TheWaywardPath.exe and TheWaywardPath.pck (made by steam/tools/prepare_steam_build.sh)
+	"ContentRoot" "<CONTENT_ROOT>"
+	// steamcmd's own logs and cache; not part of the game
+	"BuildOutput" "<BUILD_OUTPUT>"
+	// No "SetLive": the default branch cannot be set live by a script. You set the build live on the Builds page yourself.
+	"Depots"
+	{
+		"<DEPOTID>" "depot_build_<DEPOTID>.vdf"
+	}
+}

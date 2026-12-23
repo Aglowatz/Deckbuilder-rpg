@@ -1,5 +1,5 @@
 // Dec 17 night (the trailer generator, Part A): films the shots of a shot list, one Godot at a time.
-//   node trailer/scripts/capture.mjs [--list=trailer/shots/shots.json] [--only=id,id] [--force] [--preview=20] [--frames=30,120] [--out=<dir>]
+//   node trailer/scripts/capture.mjs [--list=trailer/shots/shots.json] [--only=id,id] [--force] [--preview=20] [--frames=30,120] [--fullscreen] [--out=<dir>]
 // Film mode (the default): each shot that is missing or changed (its entry, its fixture or the game's code: a hash) is run under
 // Godot's movie writer at 1920x1080, 60 fps with sound, cut at the director's marks and kept as trailer/_capture/shots/<id>.mp4.
 // Preview mode (--preview=<n>): no film; every nth frame of the shot as a small JPG in trailer/_capture/preview/ - for writing shots.
@@ -85,6 +85,9 @@ export async function captureShots(options) {
     for (const old of fs.readdirSync(outDir)) if (new RegExp(`^${id}_[pf]\\d+\\.(jpg|png)$`).test(old)) fs.rmSync(path.join(outDir, old), { force: true });
     const args = ['--path', '.', '--fixed-fps', String(FPS), '--resolution', '1920x1080', '--position', '0,0'];
     if (!preview) args.push('--write-movie', avi);
+    // --fullscreen (a preview only): a window is clamped under its title bar on a 1920x1080 screen (frames come out 1886x1061);
+    // full screen gives the exact 1920x1080 picture a store screenshot needs. The movie writer already films at the exact size.
+    if (preview && options.fullscreen) args.unshift('--fullscreen');
     args.push('--', '--no-save', `--trailer-shot=${id}`, `--trailer-list=${listPath}`, `--trailer-out=${outDir}`);
     if (preview) args.push(`--trailer-preview=${preview}`);
     // a quick look needs no clock alignment; a frame comparison does (clock-driven shimmer starts from the same frame)

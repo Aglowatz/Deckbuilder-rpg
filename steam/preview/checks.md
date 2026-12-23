@@ -1,0 +1,107 @@
+# Checks of the Steam kit
+
+Written by `python steam/tools/check_kit.py`. Every file is measured, not assumed. Rules: `steamworks_facts_dec23.md`.
+
+**Result: PASS** (66 checks, 0 failed)
+
+
+## Graphics
+
+| Check | Result | Measured |
+|---|---|---|
+| header_capsule_A_wanderer.png | PASS | 920x430 PNG, 727 KB |
+| header_capsule_B_battle.png | PASS | 920x430 PNG, 707 KB |
+| header_capsule_C_town.png | PASS | 920x430 PNG, 692 KB |
+| small_capsule_A_words.png | PASS | 462x174 PNG, 146 KB |
+| small_capsule_B_full_logo.png | PASS | 462x174 PNG, 157 KB |
+| small_capsule_C_wanderer.png | PASS | 462x174 PNG, 154 KB |
+| main_capsule_A_wanderer.png | PASS | 1232x706 PNG, 1468 KB |
+| main_capsule_B_battle.png | PASS | 1232x706 PNG, 1489 KB |
+| main_capsule_C_town.png | PASS | 1232x706 PNG, 1280 KB |
+| vertical_capsule.png | PASS | 748x896 PNG, 1095 KB |
+| library_capsule.png | PASS | 600x900 PNG, 873 KB |
+| library_header.png | PASS | 920x430 PNG, 727 KB |
+| library_hero.png | PASS | 3840x1240 PNG, 6137 KB |
+| library_logo.png | PASS | 1280x641 PNG, 905 KB |
+| app_icon_184.jpg | PASS | 184x184 JPEG, 31 KB |
+| shortcut_icon_512.png | PASS | 512x512 PNG, 384 KB |
+| event_cover_800x450.png | PASS | 800x450 PNG, 658 KB |
+| event_header_1920x622.png | PASS | 1920x622 PNG, 1772 KB |
+| page_background_1438x810.png | PASS | 1438x810 PNG, 733 KB |
+| library_logo.png has a transparent background | PASS | RGBA |
+| no file of an unknown size in assets/ | PASS | none |
+
+## Screenshots
+
+| Check | Result | Measured |
+|---|---|---|
+| eight numbered screenshots | PASS | 8 found |
+| 01_battle_big_attack.jpg | PASS | 1920x1080 JPEG, 1060 KB |
+| 02_crosspath_town.jpg | PASS | 1920x1080 JPEG, 1010 KB |
+| 03_dungeon_house_of_gains_rules.jpg | PASS | 1920x1080 JPEG, 1111 KB |
+| 04_draft_table.jpg | PASS | 1920x1080 JPEG, 712 KB |
+| 05_talk_bertram.jpg | PASS | 1920x1080 JPEG, 963 KB |
+| 06_battle_mass_layoffs.jpg | PASS | 1920x1080 JPEG, 843 KB |
+| 07_collection_book.jpg | PASS | 1920x1080 JPEG, 865 KB |
+| 08_deck_station.jpg | PASS | 1920x1080 JPEG, 895 KB |
+| alternates/alt_09_pack_opened.jpg | PASS | 1920x1080 |
+| alternates/alt_10_verdant_dump.jpg | PASS | 1920x1080 |
+| alternates/alt_11_gainlands.jpg | PASS | 1920x1080 |
+| alternates/alt_12_boss_clench_intro.jpg | PASS | 1920x1080 |
+
+## Description clips
+
+| Check | Result | Measured |
+|---|---|---|
+| three to five clips, each as .webm and .mp4 | PASS | 10 files |
+| 01_steal_and_throw.mp4 | PASS | h264 1170x658, 11.5 s, 1.16 MB, silent |
+| 01_steal_and_throw.webm | PASS | vp9 1170x658, 11.5 s, 1.18 MB, silent |
+| 02_walk_the_buffet.mp4 | PASS | h264 1170x658, 7.0 s, 2.69 MB, silent |
+| 02_walk_the_buffet.webm | PASS | vp9 1170x658, 7.0 s, 3.35 MB, silent |
+| 03_mass_layoffs.mp4 | PASS | h264 1170x658, 8.0 s, 0.47 MB, silent |
+| 03_mass_layoffs.webm | PASS | vp9 1170x658, 8.0 s, 0.61 MB, silent |
+| 04_open_a_pack.mp4 | PASS | h264 1170x658, 10.0 s, 1.00 MB, silent |
+| 04_open_a_pack.webm | PASS | vp9 1170x658, 10.0 s, 1.01 MB, silent |
+| 05_draft_table.mp4 | PASS | h264 1170x658, 9.0 s, 0.57 MB, silent |
+| 05_draft_table.webm | PASS | vp9 1170x658, 9.0 s, 0.64 MB, silent |
+
+## Trailers
+
+| Check | Result | Measured |
+|---|---|---|
+| four upload masters (two films, each with and without the wishlist card) | PASS | wayward_path_gameplay_trailer_75s.mp4, wayward_path_gameplay_trailer_75s_wishlist.mp4, wayward_path_teaser_30s.mp4, wayward_path_teaser_30s_wishlist.mp4 |
+| wayward_path_gameplay_trailer_75s.mp4 | PASS | h264 High yuvj420p, 1920x1080, 60.00 fps (avg 60.00), 10.5 Mbps, 75.2 s, 93 MB; audio aac 48000 Hz 2ch 324 kbps; fast start yes |
+| wayward_path_gameplay_trailer_75s.mp4: colour range | note | full-range 4:2:0 (yuvj420p), as the trailer generator renders it. Steam re-encodes every upload; look at the dark scenes once on the store page. |
+| wayward_path_gameplay_trailer_75s_wishlist.mp4 | PASS | h264 High yuvj420p, 1920x1080, 60.00 fps (avg 60.00), 10.5 Mbps, 75.2 s, 93 MB; audio aac 48000 Hz 2ch 320 kbps; fast start yes |
+| wayward_path_gameplay_trailer_75s_wishlist.mp4: colour range | note | full-range 4:2:0 (yuvj420p), as the trailer generator renders it. Steam re-encodes every upload; look at the dark scenes once on the store page. |
+| wayward_path_teaser_30s.mp4 | PASS | h264 High yuvj420p, 1920x1080, 60.00 fps (avg 60.00), 11.5 Mbps, 30.4 s, 41 MB; audio aac 48000 Hz 2ch 322 kbps; fast start yes |
+| wayward_path_teaser_30s.mp4: colour range | note | full-range 4:2:0 (yuvj420p), as the trailer generator renders it. Steam re-encodes every upload; look at the dark scenes once on the store page. |
+| wayward_path_teaser_30s_wishlist.mp4 | PASS | h264 High yuvj420p, 1920x1080, 60.00 fps (avg 60.00), 11.5 Mbps, 30.4 s, 41 MB; audio aac 48000 Hz 2ch 316 kbps; fast start yes |
+| wayward_path_teaser_30s_wishlist.mp4: colour range | note | full-range 4:2:0 (yuvj420p), as the trailer generator renders it. Steam re-encodes every upload; look at the dark scenes once on the store page. |
+
+## Text
+
+| Check | Result | Measured |
+|---|---|---|
+| short description | PASS | 271 characters (limit 300) |
+| short description, alternative 1 | PASS | 225 characters (limit 300) |
+| short description, alternative 2 | PASS | 224 characters (limit 300) |
+| the character count stated in store_text.md is right | PASS | stated 271, counted 271 |
+| About This Game: every BBCode tag is one Steam knows and is closed | PASS | 3779 characters |
+| About This Game: no web links | PASS |  |
+| About This Game: every clip it names is in description_media/ | PASS | 5 clips; missing: none |
+| nothing to paste says roguelite or roguelike | PASS | none |
+| nothing to paste claims a Steam feature that is not built | PASS | none |
+| tags | PASS | 20 tags, first five: Card Battler, Deckbuilding, RPG, Singleplayer, Story Rich |
+| AI disclosure (content survey) | note | 1310 characters, 221 words. No limit is published for this box; if the form cuts it, the first paragraph stands alone. |
+| every kit file a document names exists | PASS |  |
+
+## Upload scripts
+
+| Check | Result | Measured |
+|---|---|---|
+| placeholders, no real ids | PASS | <APPID>, <DEPOTID> |
+| the build is never set live by the script | PASS | no SetLive branch |
+| .bat files and the readme are left out of the depot | PASS | FileExclusion lines |
+| no password or Steam Guard code is taken, kept or passed | PASS | steamcmd asks for them itself |
+| it asks before uploading | PASS | type YES |

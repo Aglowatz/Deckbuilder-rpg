@@ -18,7 +18,7 @@ The word "roguelite" is not used anywhere, on purpose.
 
 ## 1. Short description
 
-Field: Store Page > Basic Info > Short Description. Plain text. 276 characters (the limit is about 300).
+Field: Store Page > Basic Info > Short Description. Plain text. 271 characters (the limit is about 300).
 
 ```
 Build a deck, walk four absurd lands and out-duel the rulers who ruined them. A cozy, funny single-player card RPG with a 15 to 20 hour story, 330+ cards to collect and keep, drafts, puzzles and bosses who announce their dirty tricks. No microtransactions. No paid packs.
@@ -184,7 +184,7 @@ Leave out: **Roguelike Deckbuilder, Roguelite, Roguelike** (untrue: the collecti
 | Feature | Tick? | Why |
 |---|---|---|
 | Single-player | yes | |
-| Partial Controller Support | yes | Everything is playable with a controller except typing: your hero's name, a deck's name and the Deck Station's search box need a keyboard. "Full" would be untrue until those have a controller way in. See `deck_readiness.md`. |
+| Partial Controller Support | yes | The whole game is playable with a controller. What is not: typing. The optional text boxes (a save's name, a deck's name, a gear loadout's name, the Deck Station's search, the bug report's note) need a keyboard, and Steam's rule for "Full" is that text entry works with the controller too. See `deck_readiness.md`. |
 | Full Controller Support | no | as above |
 | Steam Cloud | only after you set it up and test it | `steam_cloud.md` |
 | Steam Achievements | no | not built; `achievements_draft.md` |

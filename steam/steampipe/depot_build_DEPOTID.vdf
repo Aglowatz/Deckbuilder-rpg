@@ -1,0 +1,17 @@
+// SteamPipe depot build script for The Wayward Path (the one Windows depot). A template: see app_build_APPID.vdf.
+"DepotBuild"
+{
+	"DepotID" "<DEPOTID>"
+	"FileMapping"
+	{
+		// every file of the content folder, into the root of the install folder
+		"LocalPath" "*"
+		"DepotPath" "."
+		"Recursive" "1"
+	}
+	// belt and braces: prepare_steam_build.sh already leaves these out of the content folder
+	"FileExclusion" "*.bat"
+	"FileExclusion" "README*.txt"
+	"FileExclusion" "*.pdb"
+	"FileExclusion" "steam_appid.txt"
+}
