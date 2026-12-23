@@ -4,6 +4,18 @@ Leave instructions here for the overnight run (one per line). The run reads this
 
 Older open questions (Oct 17 overnight, the rebalance, the v0.4.0 playtest build) are in `docs/overnight/inbox_archive.md`.
 
+## Dec 22 - questions logged during the run (the safest choice was taken)
+
+Brief: `docs/prompts/fable_dec22.md` (tag `pre-dec22`). Report: top of `docs/overnight_report.md` ("Dec 22").
+
+1. **The brief was started as a nested `claude` command.** I carried it out in the session that was already open (same model) instead of launching a second one.
+2. **Which lamp.** "The post with the hanging lantern at the front left of the shop" was taken to be the square's north-east lamp, which stood in front of Fenwick's door in the usual camera. The arrow signpost at the shop's corner has no lantern and is unchanged.
+3. **Which sign.** "Foil Fenwick - Packs" is the name label over Fenwick himself; the sign that clipped into the house was the painted pack sign on his wall. The painted sign moved; the label is unchanged.
+4. **Draft Table order.** "Locked" is a card the keep rule will not let you keep. Offers of equipment or items and the grid of your own deck keep their order.
+5. **`project.godot` restored three times.** Once at the start (the leftover), and after each export: the 4.7.2 exporter moves one line without changing a value.
+6. **Crosspath walk smoke** failed once on a loop leg at the south edge and did not repeat; cause not found.
+7. **The full shard run was not repeated** after the last town fix; the town's test files, the walk smoke, the draft smoke, the reach walk smoke and the overlap probe were.
+
 ## Trailer v2 (Dec 18) - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec18_trailer_v2.md` (tag `pre-trailer-v2`). Report: top of `docs/overnight_report.md` ("Trailer v2"). Review file: `docs/trailer/shotlist_review_v2.md`.

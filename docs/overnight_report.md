@@ -1,3 +1,107 @@
+# Dec 22 - town signs and paths, five card changes, the Quadzilla readout, draft-table sorting
+
+**In one paragraph.** All five parts are done and pushed, and both 1.0.0 zips are built and checked. Fenwick's pack sign hangs on its own post where the lamp stood, and the Draft House sign is larger and further left on a path half as wide again. The five card changes are in with no big swing in the sims. "Never Skip Leg Day" said "Flying" because every keyword grant did: the board read the wrong field. The Draft Table lists cards by rarity. Nothing was uploaded.
+
+Brief: `docs/prompts/fable_dec22.md` (left untracked). Tag: `pre-dec22`. Questions logged during the run: `docs/overnight_inbox.md`, "Dec 22".
+
+| Part | Done | Where |
+|---|---|---|
+| Engine check | yes | below |
+| A. Town signs and path | yes | shots in `docs/overnight_shots/dec22/` |
+| B. Five card changes | yes | `docs/design/card_text_changes_dec22.md`, `docs/design/sim/dec22/cards.md` |
+| C. Quadzilla readout | yes, cause found | below |
+| D. Draft Table sorting | yes | below |
+| E. Checks, builds, report | yes | below |
+
+## Engine check
+
+- `project.godot` says 4.7. Your stash "Godot 4.8 changes Dec 22" is untouched (still `stash@{0}`).
+- One leftover was in the working tree: `project.godot` had the line `window/stretch/mode="canvas_items"` moved (no value changed). I restored it from HEAD. The 4.7.2 exporter makes the same move on every export, so it is not 4.8 churn; I restored it after each build too.
+- The tools' Godot 4.7.2 is where the tools expect it (`C:\Tools\Godot`); no path was changed. Only 4.7.2 was used.
+
+## A. Town
+
+| | Before | After |
+|---|---|---|
+| Fenwick's shop | `fenwick_before.jpg` | `fenwick_after.jpg` |
+| Draft House approach | `draft_house_before.jpg` | `draft_house_after.jpg` |
+
+- **Fenwick.** The lamp post in front of his shop (the square's north-east lamp) is removed. His pack sign, which hung on the wall half inside the crates, now hangs on a 4.3 m post where the lamp stood, facing the square, with his door visible beneath it from the usual camera. The lamp's glow stays and the sign has a small warm light. Only the post is solid.
+- **Draft House.** The sign moved from (37.2, -0.1) to the mouth of the path at (33.6, 1.45), and grew from 1.9 m to 2.7 m wide on a 4.6 m post. The lawn sign is unchanged.
+- **Path.** 3.6 m wide (was 2.4 m), same cobble and edge blending. Its first two points moved 0.35 m north-west so the wider paving clears the tailor's corner (a test caught the overlap).
+- **Checks.** New test `tests/world/test_dec22_town_signs.gd` (6 tests). The Crosspath walk smoke passes (all seven shop doors, the alley). The draft smoke, which goes through the Draft House, passes; the gamepad smoke passes.
+- **Two things to know.** (1) I took "the lamp post at the front left of the shop" to be the square's lamp that stood in front of his door, not the arrow signpost at the shop's corner (that one has no lantern and is unchanged). (2) The first position of the Draft House post left a gap beside Fenwick's barrel that a walker could wedge into; the post now stands tight against the barrel and a test checks there is no such gap.
+
+## B. Cards
+
+| Card | Change | Win rate before | After |
+|---|---|---:|---:|
+| GB-07 Bulking Program | no "once per turn" | 50% | 51% |
+| GRB-03 County Fairgrounds | an Ingredient, a Garbage and an Iron | 39% | 42% |
+| NBR-06 | renamed "Apocalypse Drill" (id, effect, art kept) | 23% | 23% |
+| NBR-03 Demolition Permit | unit, Wonder or Tool | 23% | 23% |
+| GRN-05 The Great Compost Cycle | costs 1(G)(R)(N) | 30% | 31% |
+
+- 100 games each, same seeds, three copies in a deck built round the card, against four standard decks. No big swing.
+- Demolition Permit against the Tool and Wonder decks (60 games): 30% before and after, game for game. The AI aims at a unit whenever there is one, so the new targets rarely come up for it.
+- Each card: data, `data/source/card_list.csv`, text, AI valuation, card audit expectation, rules tests (`tests/core/game/test_dec22_cards.gd`, 26 tests). The card audit is green: 371 cards, 0 failed.
+- The rename needs no save migration: saves hold card ids. A save round-trip test covers it.
+- **For your Google Sheet:** `docs/design/card_text_changes_dec22.md` (five rows: four text or cost cells and one name).
+
+## C. Quadzilla's readout
+
+- **Cause.** When a card grants a keyword, the game sends an event. Both places that send it put the keyword in one field; the board read another, which was always 0, and 0 is Flying. So every keyword grant floated "Flying", not only Never Skip Leg Day's Bulldoze.
+- **Fix.** The event now carries the keyword in both fields and the board reads it through one function.
+- **Checked.** Every keyword, by card and by item: Quadzilla (B-37), Alarm Clock, Pre-Workout Canister, Hustle, Bulldoze, Elusive, Flying, Swat. `tests/core/game/test_dec22_keyword_readout.gd` (13 tests).
+
+## D. Draft Table
+
+- The pick of three, the champion's prize and the keep-one screen list cards Legendary, Epic, Uncommon, Common. Within a rarity: cards you can keep first, locked ones last, then cost, then name.
+- Copy counts and pad or keyboard focus follow the new order; a pick still takes the card it shows.
+- Left as they were: offers of equipment or items, and the grid of your own deck on the prize screen.
+- `tests/ui/test_dec22_draft_order.gd` (9 tests).
+
+## E. Checks
+
+| Check | Result |
+|---|---|
+| All test shards | 4820 of 4823 passed, 2 pending, 1 failed (the tailor's corner, fixed; its file and the other town tests pass since) |
+| Card audit, with items, equipment, encounter rules | 0 failing |
+| Draft smoke | OK, twice (595 and 617 checks) |
+| Gamepad smoke | OK |
+| Walk smokes: Buffet, D.N.A., Capital, Gainlands, Dump, hub, reach | OK |
+| Crosspath walk smoke | OK on the last run; see below |
+| Twelve probes | OK |
+| Four story bots | all four finished |
+| Soak, 25 minutes | 1,898 steps, 0 issues |
+| Your real saves | unchanged after every check and both builds |
+
+The full shard run was not repeated after the tailor fix; the files that touch the town were.
+
+**Crosspath walk smoke, in full.** Four runs: OK, failed, failed, OK. The second failure was the gap beside the barrel (fixed, above). The first was one leg of the loop round the town, stuck 6.9 m short of a point on the south edge (25.2, 63.2), far from today's changes. It did not happen in the other three runs and I did not find the cause.
+
+## The zips
+
+| File (in `builds/`, not in git) | Size | Exported smoke | Three play checks + seed | Test bug report |
+|---|---:|---|---|---|
+| `TheWaywardPath-v1.0.0-windows.zip` | 836 MB | passed | passed | passed |
+| `TheWaywardPath-v1.0.0-windows-slim.zip` | 818 MB | passed | passed | passed |
+
+No Godot of yours was open. Nothing was uploaded.
+
+## What's left
+
+- The one-off stuck leg in the Crosspath walk smoke (above).
+- The arrow signpost at the corner of Fenwick's shop has its boards under his roof edge. Not asked for, not touched.
+
+## Decisions needed
+
+1. **Is the right lamp gone?** I removed the square's lamp in front of Fenwick's door. Recommendation: look at `fenwick_after.jpg`; if you meant the arrow signpost at his corner, say so and I will swap them.
+2. **Draft House sign over the path.** The larger sign hangs over the left edge of the path and covers the right end of Fenwick's front from the usual camera. Recommendation: keep; it is the first thing read from the square.
+3. **Demolition Permit and the AI.** The AI almost never uses it on a Wonder or Tool. Recommendation: leave it; teach the AI only if foes with the Permit feel too soft against your Tools.
+4. **County Fairgrounds, +3 points.** The largest move of the five. Recommendation: keep and watch it in play.
+5. **The stuck loop leg.** Recommendation: I run the Crosspath walk smoke ten times next pass and trace it if it recurs.
+
 # Trailer v2 (Dec 18) - ten films delivered; scorecard 82 of 100 (target 90 not reached)
 
 **In one paragraph.** v1 looked choppy because of how the shots were scripted, not because of the render: walks were three held keys with snap turns and stops, and cuts landed in waits. Walks are now smooth curves (hero's step uneven 2.0 % to 0.1 %, stalls 6 to 0). Two dialogue bugs were fixed in the game (the hero standing in people, two portraits ghosting through each other). The cut is rebuilt round real plays with a before and an after, a new Necrocrat scene (Mass Layoffs in a silent gap, with the stamp), new music written to the cut and an alternate from the game's own score. I scored it 82, honestly; what would reach 90 is listed in the scorecard and mostly needs small game changes. **Nobody has listened to the music or the mix: I cannot hear. Please listen before showing it to anyone.**
