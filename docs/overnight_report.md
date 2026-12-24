@@ -1,3 +1,74 @@
+# Steam kit (Dec 23)
+
+Brief: `docs/prompts/fable_dec23_steam.md`. Tag at the start: `pre-steam`. Godot 4.7.2 only. **Nothing was uploaded, posted or sent to Steam; steamcmd was never run (it is not installed).** No gameplay, balance or art was changed, no AI art was made, and the Steam SDK is not in the game.
+
+**Start here: `steam/STEAM_CHECKLIST.md`.** It lists your steps in order and, for every Steamworks field, the file to upload or the text to paste. `steam/README.md` is the index of the folder.
+
+## What is ready
+
+| Part | What | Where |
+|---|---|---|
+| A | 19 store and library graphics at Steam's exact sizes, three variants each of the header, main and small capsule, and a sheet showing every capsule at the sizes Steam really shows it | `steam/assets/`, `thumbnail_check.jpg`, `README.md` |
+| B | 8 screenshots at 1920x1080 in store order, 4 alternates, a 600x338 check sheet | `steam/screenshots/` |
+| C | 4 trailer upload masters: the 75 s and 30 s cuts, each with "Coming to Steam" and a new "Wishlist now on Steam" end card; titles and upload notes | `steam/trailers/` (films not in git) |
+| D | short description (271 characters), About This Game in Steam's BBCode with 5 short clips, features, 20 ranked tags, languages, system requirements, price research | `steam/store_text.md`, `description_media/`, `system_requirements.md`, `price_research.md` |
+| E | content survey answers and the AI disclosure, with how "no AI at run time" was checked in the code | `steam/content_survey_draft.md` |
+| F | Steam Cloud settings; 31 achievements drafted from the Feats and a plan to build them; the build for Steam and its launch options; upload scripts with `<APPID>` / `<DEPOTID>`; Steam Deck readiness; privacy policy draft | `steam_cloud.md`, `achievements_draft.md`, `build_for_steam.md`, `steampipe/`, `deck_readiness.md`, `privacy_policy_draft.md` |
+| G | the checklist with a timeline from today | `steam/STEAM_CHECKLIST.md` |
+| H | a mock-up of the store page and the measured check of every file | `steam/preview/store_preview.html`, `preview/checks.md` |
+
+## Checks
+
+| Check | Result |
+|---|---|
+| `python steam/tools/check_kit.py` (every image's size and format, every video by ffprobe, text limits, clip limits, upload scripts) | **PASS, 66 checks** |
+| Steam build first launch with empty user data | title screen in 0.9 s, D3D12, no errors, wrote only into its own data folder |
+| Cloud rules against your real data folder (read-only) | 17 files, 1.03 MB would sync; backups, settings, logs and caches stay local; no mistakes |
+| Controller-only smoke at 1280x800 | passed, 0 key or mouse events |
+| Upload script with placeholders | stops with "AppId must be the number from Steamworks" |
+| All test shards (60 groups) | First full run: 4822 of 4826, **2 failing, both left over from Dec 22** (finding 1). Fixed; the three files concerned pass (39 tests). The whole suite was not run a second time. |
+| Card audit, with items, equipment, encounter rules, interactions | 0 failing |
+| Your saves | unchanged after every run that started the game (hashed before and after) |
+
+## What I found that you should know
+
+1. **The Dec 22 v1.0.0 builds contain developer files by mistake, and need one more export before anything goes to Steam.** The Dec 22 build commit dropped `trailer/*` from the Windows export's exclude list, so the pack carries the trailer's shot list, edit files, 13 fixture saves and four trailer music tracks (5 MB or more; harmless in play). A test caught it in today's full run; Dec 22 had not repeated the full run. I restored the line and did **not** export again, because that makes a second "v1.0.0" and you may have shared the first. The other failing test was stale: it expected the Draft Table's old card order from before Dec 22's sorting; brought in line.
+2. **Steam's rules have moved since the brief was written** (`steam/steamworks_facts_dec23.md`). The wait after paying the fee reads as 21 days today, not 30 (the plan uses 30). Build review now asks for a five-minute playtest through Steam in the last 7 days. The first two trailers show before the screenshots. Description clips must be under 12 seconds and 5 MB.
+3. **The small capsule is the one that matters most and the hardest.** At 120x45 only the words-only version is readable, so that is the recommended one. For the header and main capsule the Wanderer version reads best; the battle version shows the game better but its cards carry their own names, which Steam's "logo only, no other text" rule may catch.
+4. **The library hero is enlarged 1.74 times** from the approved 2206-wide painting. It is the right size and a little soft. A native one is the first row of `docs/art_requests/batch25.csv`.
+5. **Screenshots first came out 1886x1061**, because a window on this 1920x1080 screen is clamped under its title bar. The trailer camera got a `--fullscreen` option for stills (tested), and all twelve were shot again at the exact size.
+6. **Steam Deck: expect "Playable", not "Verified",** unless two things are built: the on-screen keyboard opening by itself in the five optional text boxes, and larger text by default on the Deck (captions are about 12 px at 1280x800, the smallest labels 10). Both are small and ride with the Steam plug-in that achievements need. Nothing was run on a real Deck or on Proton.
+7. **The hero has no typed name.** Older notes say the name box needs a keyboard; there is none. The text boxes are a save's, a deck's and a loadout's name, the Deck Station's search and the bug report's note, all optional.
+8. **System requirements are one PC wide.** Minimum is this laptop (Ryzen 5 4500U, built-in graphics, 8 GB). The memory peak (2.2 GB) is from Dec 6, not today. The recommended line is an estimate.
+9. **The trailers' sound is still unheard by anyone.** Listen before uploading.
+10. **The itch.io page gives the full game away free.** Decide what happens to it before the Steam page goes live (decision 8).
+
+## Decisions for you (8)
+
+| # | Decision | My recommendation |
+|---|---|---|
+| 1 | **Price** | $19.99, with a 10 % launch discount for 7 days. $14.99 is the careful choice if wishlists are few. (`price_research.md`) |
+| 2 | **Developer and publisher name** | Your own name is the simplest and needs no company. If you have or plan an LLC, use its name from the start: the Steamworks account name must match your bank and tax records, and changing it later is slow. The drafts say "Alex Glowatz". |
+| 3 | **Achievements at launch** | Yes, if you take the later release date in 5: 31 achievements from the Feats, about half a day of code plus 31 icons (Batch 25, on hold until you say yes). The same plug-in gives the Deck its keyboard. If you want the earliest date, launch without and add them in the first update. |
+| 4 | **Normal or slim build** | Normal. Slim saves 2 % of the download and puts a self-built engine in front of Valve's review and every player. |
+| 5 | **Release timing** | Get the Coming Soon page up as soon as the paperwork clears (mid-January at the earliest), then release 6 to 10 weeks later (late March to April 2027) rather than at the two-week minimum, to gather wishlists. Earliest possible: about Jan 29. |
+| 6 | **Steam Cloud** | On, with the five rules in `steam_cloud.md`; do not sync settings (a desktop's graphics settings would land on a laptop or Deck). Keep the save folder's name `Deckbuilder-RPG`: renaming is possible before Cloud goes live but risks every existing tester's saves for a name no player sees. |
+| 7 | **AI disclosure and the store art** | Use the disclosure as drafted (plain and complete), keep the short "How this game was made" section in the description so nobody feels misled, and use capsule set A. The wording is yours. |
+| 8 | **The free itch.io build** | Before the Steam page is public, replace the full free build on itch with a demo (the opening and the first zone) or take the download down. A free full version next to a $19.99 one invites refunds and bad reviews. I can cut the demo when you say so. |
+
+Smaller open points are in `docs/overnight_inbox.md` under "Steam".
+
+## Not done, and why
+
+- **No upload of any kind**, by the brief.
+- **No Steam SDK, achievements or Cloud code** (Auto-Cloud needs none), by the brief.
+- **Achievement icons, a native library hero:** new art; rows in Batch 25.
+- **A new game saved by the Steam build's own exe in a clean folder:** a release exe cannot be scripted. The first launch was checked; saving was checked by the Dec 22 release checks and is the first thing your Steam playtest covers.
+- **Memory measured on today's build:** the Dec 6 figure is used and marked.
+- **Windows 10, other graphics cards, Proton, a Deck:** no such machine here.
+
+---
+
 # Dec 22 - town signs and paths, five card changes, the Quadzilla readout, draft-table sorting
 
 **In one paragraph.** All five parts are done and pushed, and both 1.0.0 zips are built and checked. Fenwick's pack sign hangs on its own post where the lamp stood, and the Draft House sign is larger and further left on a path half as wide again. The five card changes are in with no big swing in the sims. "Never Skip Leg Day" said "Flying" because every keyword grant did: the board read the wrong field. The Draft Table lists cards by rarity. Nothing was uploaded.

@@ -4,6 +4,28 @@ Leave instructions here for the overnight run (one per line). The run reads this
 
 Older open questions (Oct 17 overnight, the rebalance, the v0.4.0 playtest build) are in `docs/overnight/inbox_archive.md`.
 
+## Steam (Dec 23) - questions logged during the run (the safest choice was taken)
+
+Brief: `docs/prompts/fable_dec23_steam.md` (tag `pre-steam`). Report: top of `docs/overnight_report.md` ("Steam kit (Dec 23)"). Start with `steam/STEAM_CHECKLIST.md`.
+
+1. **What name should show as developer and publisher?** The drafts use "Alex Glowatz" as a placeholder (store text, legal line, privacy policy, page mock-up). It must match the name on the Steamworks account, bank and tax forms, or be a trading name you register there.
+2. **Uncommitted at the start:** `project.godot` (one line moved by the 4.7.2 exporter, no value changed) and two untracked briefs (`fable_dec22.md`, `fable_dec23_steam.md`). Untouched and not committed; every commit added files by name. Your stash "Godot 4.8 changes Dec 22" was left alone.
+3. **The brief was started as a nested `claude` command.** Carried out in the session that was already open.
+4. **Steam's pages disagree with the brief in places** (21 days after the fee, not 30; no "12 business days" for build review on any Valve page). Both numbers are given; the timeline uses the slower. `steam/steamworks_facts_dec23.md`.
+5. **Which capsule.** Three variants each are made; A is recommended (words-only small capsule, Wanderer header and main). The battle variant holds card names, which may break "no other text".
+6. **"Boss with its rules" screenshot.** The boss introduction card dims the board and has a plain look, so screenshot 3 is the House of Gains dungeon map with its rules sheet open; the introduction is among the alternates.
+7. **Screenshot size.** The first capture was 1886x1061 (window clamped on this screen). `trailer/scripts/capture.mjs` got a `--fullscreen` option for stills, with a test; the pictures were taken again. This is the only code change of the run.
+8. **Slim build.** Still not approved by you (open since Dec 6), so the Steam content folder is made from the normal build.
+9. **Save folder name.** Left as `Deckbuilder-RPG`. If you want "The Wayward Path", say so before Steam Cloud goes live: it needs a one-time move of existing saves.
+10. **Settings in Steam Cloud.** Left out of the rules (graphics settings should not travel between PCs). One line adds them.
+11. **Hero's name.** Older notes list "the hero's name" as needing a keyboard. There is no such box in the game; the notes in `steam/` say so. `docs/release/STEAM_DECK_CHECKLIST.md` still has the old wording and was not edited.
+12. **Achievement icons** are a Batch 25 row marked on hold: they are only worth making after your yes on achievements.
+13. **Support address.** The game's Support button is hidden because no address is set. Steam needs a support contact, and bug reports need somewhere to go; left empty until you choose one.
+14. **Memory was not measured again today**; the Dec 6 peak (2.2 GB) is quoted and marked as such.
+15. **A portrait painting for the vertical and library capsules** was not requested (they are crops of the wide title art and pass). Say so if you want a row.
+16. **The Dec 22 builds were not exported again.** They carry trailer developer files (the exclude list lost `trailer/*` on Dec 22; restored today). Say the word and I export v1.0.0 again, or a v1.0.1.
+17. **Two tests failed in the full run, both from Dec 22**, not from this pass: the export-preset test above, and a Draft Table test that expected the old card order. Both fixed; the full suite was not run a second time after two one-line fixes.
+
 ## Dec 22 - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec22.md` (tag `pre-dec22`). Report: top of `docs/overnight_report.md` ("Dec 22").

@@ -216,7 +216,7 @@ Processor: 4-core, 2.3 GHz (AMD Ryzen 5 4500U or similar)
 Memory: 8 GB RAM
 Graphics: Integrated graphics with DirectX 12 or Vulkan support (AMD Radeon Graphics of a Ryzen 4000 laptop, or similar)
 DirectX: Version 12
-Storage: 1.2 GB available space
+Storage: 1.5 GB available space
 Additional Notes: On weaker PCs the game chooses its Low-end graphics preset by itself.
 ```
 
@@ -229,7 +229,7 @@ Processor: 6-core, 3.0 GHz or better
 Memory: 16 GB RAM
 Graphics: Dedicated graphics card with 4 GB of memory (GeForce GTX 1650, Radeon RX 570 or better)
 DirectX: Version 12
-Storage: 1.2 GB available space
+Storage: 1.5 GB available space
 ```
 
 The minimum is the PC the game was built and measured on. The recommended line is an estimate: no PC with a dedicated card was measured.

@@ -123,6 +123,7 @@ The other variants (`_B_battle`, `_C_town`, `small_capsule_B_full_logo`, `small_
 ### 2.11 SteamPipe > Depots, and the build
 
 - [ ] Check there is one depot, for Windows 64-bit. Note its ID.
+- [ ] **Export a fresh build first** (`docs/release/how_to_build.md`, or ask me). The Dec 22 zips contain a few developer files by mistake; see `build_for_steam.md`.
 - [ ] Make the content folder: `bash steam/tools/prepare_steam_build.sh`
 - [ ] Upload with `steam\steampipe\upload_build.ps1` as `steampipe/README.md` describes: `-Preview` first, then for real.
 - [ ] On SteamPipe > Builds, set the build live on a private test branch, install it from Steam on your PC, and play for at least five minutes (Steam's build review asks for a recent playtest through Steam).
