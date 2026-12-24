@@ -570,7 +570,11 @@ func test_the_three_options_fit_a_narrow_window() -> void:
 	assert_eq(options.get_child_count(), 3)
 	var page: Rect2 = screen.get_global_rect()
 	for index: int in range(3):
-		var card: Control = options.get_child(index).find_child("Card%d" % index, true, false) as Control
+		# Dec 22: the columns are listed by rarity, so a column's place is not its offer index; the card is found by its name alone
+		var card: Control = options.find_child("Card%d" % index, true, false) as Control
+		assert_not_null(card, "card %d is on the screen" % index)
+		if card == null:
+			continue
 		assert_gte(card.get_global_rect().position.x, page.position.x, "card %d starts on the page" % index)
 		assert_lte(card.get_global_rect().end.x, page.end.x, "card %d ends on the page" % index)
 	assert_null(screen.find_child("ShortOffer", true, false), "nothing is missing, so nothing says so")
