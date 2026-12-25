@@ -1,3 +1,49 @@
+# Dec 25 - Foil Fenwick's sign moved back to the front of his house
+
+Brief: `docs/prompts/fable_dec25_fenwick.md`. Tag at the start: `pre-dec25`. Godot 4.7.2 only. Nothing was uploaded.
+
+**The change.** The pack sign's post moved from the square (where the lamp stood) to (28.85, 1.05): directly in front of the shop, 0.25 m in from its left corner as the usual camera sees it. The sign hangs to the right of the post, over the barrels and the window, and faces the square.
+
+- **Distance from the house.** The post stands 1.2 m in front of the wall. It cannot stand closer: the thatch overhangs the wall by 0.9 m and its edge (2.6 m up) is lower than the sign (2.75 to 4.5 m up), so anything nearer puts the sign through the roof. The sign hangs 0.34 m past the roof's edge. The window box and the awning are under the eave, behind it.
+- **Clear of.** The sign ends 1.15 m left of the door's centre. The post is 2.8 m from the door spot and from Fenwick. It stands tight against the corner's arrow signpost and the barrels, so there is no pocket to walk into; the arrow boards point north, away from it. Only the post is solid.
+- **Light.** The small warm light and the glow on the ground moved with the sign. The lamp removed on Dec 22 stays gone, and nothing is left on the square where the post stood.
+- **Nothing else moved.** The town's other 286 solid objects and all 1,198 grass and flower clumps are in the same places as before (compared before and after).
+
+Shots in `docs/overnight_shots/dec25/`:
+
+| View | Before | After |
+|---|---|---|
+| Usual camera, in front of the shop | `fenwick_usual_before.jpg` | `fenwick_usual_after.jpg` |
+| Plaza approach, beside the fountain | `fenwick_approach_before.jpg` | `fenwick_approach_after.jpg` |
+| Closer | `fenwick_close_before.jpg` | `fenwick_close_after.jpg` |
+| From the side (the Gate Road), the gap to the roof | `fenwick_side_before.jpg` | `fenwick_side_after.jpg` |
+
+## Checks
+
+| Check | Result |
+|---|---|
+| New test `tests/world/test_dec25_fenwick_sign.gd` (4 tests: the place, the gaps, what it keeps clear of, no snagging); the Dec 22 sign tests brought in line | pass |
+| Crosspath walk smoke (the loop, all seven shop doors, the alley) | passed first time |
+| Reach walk smoke | 38 targets, 0 failed |
+| Sign walkway probe, arrow sign probe, building overlap probe, NPC visibility probe | 0 problems |
+| All test shards | 4828 of 4830, 0 failing, 2 risky or pending |
+| Card audit (items, equipment, encounter rules, interactions) | 0 failing |
+| Your saves | unchanged after every check and build |
+
+## Builds
+
+| Zip (in `builds/`) | Size | Exported smoke | Play checks (a, seed, b, c) | Test bug report |
+|---|---|---|---|---|
+| `TheWaywardPath-v1.0.0-windows.zip` | 836 MB | passed | passed | passed |
+| `TheWaywardPath-v1.0.0-windows-slim.zip` | 818 MB | passed | passed | passed |
+
+**These two replace the Dec 22 zips and no longer carry the trailer's developer files** (Dec 23, finding 1). The cause was in the export tool: `tools/update_export_excludes.js` rewrites the exclude list on every export from a fixed list that never had `trailer/*`, so the line restored by hand on Dec 23 was dropped again by today's first export. `trailer/*` is in the fixed list now; the normal build was exported a second time and the pack holds no trailer file.
+
+## For you
+
+- **Your uncommitted changes are untouched:** `project.godot` (one line moved by the exporter, no value change) and `ui/game_theme.tres` (re-saved by the editor with uids). Both went into today's builds as they are.
+- **One thing to look at:** the sign now reads against the thatch instead of the sky. It is clear in the shots; if you want more contrast, say so.
+
 # Steam kit (Dec 23)
 
 Brief: `docs/prompts/fable_dec23_steam.md`. Tag at the start: `pre-steam`. Godot 4.7.2 only. **Nothing was uploaded, posted or sent to Steam; steamcmd was never run (it is not installed).** No gameplay, balance or art was changed, no AI art was made, and the Steam SDK is not in the game.
