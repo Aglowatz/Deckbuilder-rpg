@@ -276,7 +276,9 @@ static func is_paved(pos: Vector3, margin: float = 0.0) -> bool:
 ## Street lamp positions: along the cobbled town streets, alternating sides, plus four round the fountain on the square's diagonals. Crosspath pass,
 ## Part B: no lamps along the dirt tracks out in the fields (they lit nothing and stood alone in the meadow).
 ## Dec 22 (the owner): the lamp post in front of Foil Fenwick's shop (the square's north-east one) is gone, and his pack sign,
-## which hung on his wall half inside the crates, hangs from a post of its own where that lamp stood.
+## which hung on his wall half inside the crates, hangs from a post of its own.
+## Dec 25 (the owner): the post stands further back, directly in front of his house by its left corner (`pack_sign_post`); the
+## lamp stays gone.
 const PACK_SIGN_CORNER: int = 3
 const PACK_SIGN: String = "ENV-SIGN-PACK"
 const PACK_SIGN_HEIGHT: float = 4.3
@@ -288,7 +290,21 @@ static func _plaza_corner(index: int) -> Vector3:
 	return PLAZA + Vector3(cos(angle), 0.0, sin(angle)) * 7.6
 
 
+## How far the sign post stands in from the shop's left corner, and how far its board hangs clear of the roof's edge.
+const PACK_SIGN_INSET: float = 0.25
+const PACK_SIGN_ROOF_GAP: float = 0.28
+
+
+## Dec 25: just in front of Foil Fenwick's front wall by its left corner (left from the usual camera, which looks north). The
+## thatch overhangs the wall and its edge is lower than the board, so the post stands a small gap past the roof's edge (1.2 m
+## from the wall) and the board hangs to the right, over his barrels. It stands tight against the corner's arrow signpost and
+## the barrels: no pocket to walk into.
 static func pack_sign_post() -> Vector3:
+	for shop: Shop in shops():
+		if shop.key == "pack_vendor":
+			var roof: Dictionary = BuildingPresets.spec(shop.preset, shop.overrides).get("roof", {}) as Dictionary
+			var out: float = shop.footprint.y * 0.5 + float(roof.get("overhang", 0.75)) + PACK_SIGN_ROOF_GAP
+			return shop.center + shop.front() * out - shop.right() * (shop.footprint.x * 0.5 - PACK_SIGN_INSET)
 	return _plaza_corner(PACK_SIGN_CORNER)
 
 
@@ -296,7 +312,7 @@ static func lamps() -> Array[Vector3]:
 	var result: Array[Vector3] = []
 	for index: int in range(4):
 		if index == PACK_SIGN_CORNER:
-			continue  # Dec 22: Foil Fenwick's sign post stands here instead (`pack_sign_post`)
+			continue  # Dec 22: the lamp in front of Foil Fenwick's shop is gone (his sign post stood here until Dec 25)
 		result.append(_plaza_corner(index))
 	var all_roads: Dictionary = roads()
 	var kinds: Dictionary = road_kinds()

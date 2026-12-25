@@ -494,8 +494,9 @@ func _lamps() -> void:
 		lights.append(light)
 
 
-## Dec 22: Foil Fenwick's pack sign on its own post where the square's north-east lamp stood, facing the square. The lamp's
-## light pool stays, with one small warm light on the sign (the lamp was one of the lit ones).
+## Dec 22: Foil Fenwick's pack sign on its own post, facing the square, with one small warm light on the sign and a light pool
+## at its foot. Dec 25: the post stands in front of his house by its left corner (`TownLayout.pack_sign_post`); the light and
+## the pool moved with it.
 var pack_sign_light: OmniLight3D = null
 
 

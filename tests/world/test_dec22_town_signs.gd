@@ -1,6 +1,6 @@
 extends GutTest
-## Dec 22, Part A (the owner): the lamp post in front of Foil Fenwick's shop is gone and his pack sign hangs on a post of its own
-## where it stood, clear of the house; the Draft House (the Shuffle House) sign stands further left at the mouth of its path and
+## Dec 22, Part A (the owner): the lamp post in front of Foil Fenwick's shop is gone and his pack sign hangs on a post of its own,
+## clear of the house (Dec 25: in front of the house by its left corner, see test_dec25_fenwick_sign.gd); the Draft House (the Shuffle House) sign stands further left at the mouth of its path and
 ## is larger; the path is half as wide again. Walking to both stays open.
 
 
@@ -36,9 +36,10 @@ func _to_path(pos: Vector3) -> float:
 
 
 func test_the_lamp_in_front_of_fenwicks_shop_is_gone() -> void:
-	var post: Vector3 = TownLayout.pack_sign_post()
+	var corner: Vector3 = TownLayout._plaza_corner(TownLayout.PACK_SIGN_CORNER)
 	for lamp: Vector3 in TownLayout.lamps():
-		assert_gt(_flat(lamp, post), 3.0, "no lamp post where the sign post stands")
+		assert_gt(_flat(lamp, corner), 3.0, "no lamp post in front of Fenwick's shop")
+		assert_gt(_flat(lamp, TownLayout.pack_sign_post()), 3.0, "no lamp post where the sign post stands")
 	var on_square: int = 0
 	for lamp: Vector3 in TownLayout.lamps():
 		if _flat(lamp, TownLayout.PLAZA) < TownLayout.PLAZA_RADIUS:
@@ -46,16 +47,11 @@ func test_the_lamp_in_front_of_fenwicks_shop_is_gone() -> void:
 	assert_eq(on_square, 3, "the square's other three lamps stay")
 
 
-func test_fenwicks_sign_is_off_his_wall_and_clear_of_the_house() -> void:
+## (Dec 25: the post moved from the lamp's place to the front of his house; where it stands is in test_dec25_fenwick_sign.gd.)
+func test_fenwicks_sign_is_off_his_wall() -> void:
 	var front: Array = (BuildingPresets.spec("pack_shop").get("faces", {}) as Dictionary).get("front", []) as Array
 	for socket: Variant in front:
 		assert_ne(str((socket as Dictionary).get("type", "")), "sign", "no sign on the shop's wall any more")
-	var post: Vector3 = TownLayout.pack_sign_post()
-	var shop: TownLayout.Shop = _fenwick()
-	assert_false(TownLayout.in_footprint(post, 2.0), "the post stands clear of every house")
-	assert_gt(post.z, shop.center.z + shop.footprint.y * 0.5 + 3.0, "in front of the shop, well clear of its roof")
-	assert_lt(absf(post.x - shop.center.x), shop.footprint.x * 0.5 + TownLayout.PACK_SIGN_WIDTH, "in front of his shop, not a neighbour's")
-	assert_lt(_flat(post, TownLayout.PLAZA), TownLayout.PLAZA_RADIUS, "on the square, where the lamp stood")
 
 
 func test_fenwicks_sign_is_built_on_its_post_with_a_light() -> void:
@@ -70,7 +66,7 @@ func test_fenwicks_sign_is_built_on_its_post_with_a_light() -> void:
 		assert_almost_eq(board.global_basis.z.z, 1.0, 0.01, "it faces the square and the usual camera")
 		assert_lt(_flat(board.global_position, post), TownLayout.PACK_SIGN_WIDTH, "beside its post")
 	var light: OmniLight3D = _root.find_child("PackSignLight", true, false) as OmniLight3D
-	assert_not_null(light, "a small warm light where the lamp's was")
+	assert_not_null(light, "a small warm light on the sign")
 	var solid: bool = false
 	for circle: Vector3 in town.obstacles:
 		if Vector2(circle.x - post.x, circle.y - post.z).length() < 0.05:
@@ -119,13 +115,10 @@ func test_the_walk_to_both_shops_is_open() -> void:
 	# from the fountain side of the square up to Fenwick's door, past the new sign post
 	var shop: TownLayout.Shop = _fenwick()
 	var door: Vector3 = TownKit.front_point(shop, TownKit.door_u(BuildingPresets.spec(shop.preset, shop.overrides)), 1.6)
-	var from: Vector3 = TownLayout.pack_sign_post() + Vector3(1.2, 0.0, 2.0)  # (a quest plinth stands on the other side)
+	var from: Vector3 = TownLayout._plaza_corner(TownLayout.PACK_SIGN_CORNER) + Vector3(1.2, 0.0, 2.0)  # (a quest plinth stands on the other side)
 	for step: int in range(21):
 		var p: Vector3 = from.lerp(door, float(step) / 20.0)
 		assert_true(town.is_walkable(p), "the way to Fenwick's door is open at %s" % str(p))
-	# past both sides of the post
-	for dx: float in [-0.9, 0.9]:
-		assert_true(town.is_walkable(TownLayout.pack_sign_post() + Vector3(dx, 0.0, 0.0)), "room beside the sign post")
 	# the Draft House post stands by Fenwick's barrel on the verge: the square side and the path beside it stay open
 	assert_true(town.is_walkable(TownShuffleHouse.SIGN_POST + Vector3(-0.9, 0.0, 0.9)), "room on the square side of the Draft House sign post")
 	assert_true(town.is_walkable(TownShuffleHouse.SIGN_POST + Vector3(0.0, 0.0, 1.2)), "room in front of the Draft House sign post")
