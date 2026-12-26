@@ -997,11 +997,21 @@ func _finish_bakes() -> void:
 				if mask[index] == 0:
 					continue
 				if other[index] == 0:
+					# the town has no layer per state: what is solid in one state where the other state's hero cannot come at all
+					# (the strip behind the north row of shops) blocks in both - it can only matter in the state that reaches it
+					if area_id == "town" and ((states[i] as Dictionary)["reach"] as PackedByteArray)[index] == 0:
+						continue
 					mask[index] = 0
 					dropped_state += 1
 					continue
 				# solid, and reported, in both states: it blocks in both (what stands in one state only goes to that state's layer
 				# below, and there never beside ground whose walkability differs between the states)
+		if area_id == "town" and states.size() == 2:
+			var first_reach: PackedByteArray = (states[0] as Dictionary)["reach"] as PackedByteArray
+			var second: PackedByteArray = (states[1] as Dictionary)["mask"] as PackedByteArray
+			for index: int in range(w * h):
+				if second[index] == 1 and first_reach[index] == 0:
+					mask[index] = 1
 		var opened: Array = []
 		for state: Dictionary in states:
 			opened.append_array(_open_pinches(grid, state["legit"] as PackedByteArray, mask, int(state["start"])))
