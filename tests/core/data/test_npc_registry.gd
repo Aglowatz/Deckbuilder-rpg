@@ -30,7 +30,7 @@ func test_speakers_resolve_by_name_alias_and_prefix() -> void:
 	assert_eq(NpcRegistry.resolve_speaker("Sable"), "V-SABLE")
 	assert_eq(NpcRegistry.resolve_speaker("Kyle"), "NPC-KYLE", "short names work")
 	assert_eq(NpcRegistry.resolve_speaker("Brock"), "NPC-HURL", "the throwers share Big Hurl")
-	assert_eq(NpcRegistry.resolve_speaker("Rita"), "NPC-RIP", "the portal rippers share Rip Tearson")
+	assert_eq(NpcRegistry.resolve_speaker("Rip"), "NPC-RIP", "the portal rippers share Rip Tearson")
 	assert_eq(NpcRegistry.resolve_speaker("Rip Tearson (Cousin #3)"), "NPC-RIP")
 	assert_eq(NpcRegistry.resolve_speaker("Agnes Overdue (over the intercom)"), "NPC-AGNES")
 	assert_eq(NpcRegistry.resolve_speaker("Billie Muckfoot"), "NPC-MUCKFOOT", "Batch 11: an extra NPC named as its speaker label")

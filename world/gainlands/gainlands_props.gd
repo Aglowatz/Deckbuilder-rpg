@@ -299,7 +299,7 @@ static func lecture_log() -> Node3D:
 	_box(root, Vector3(1.2, 1.2, 0.8), Vector3(-1.9, 0.6, 1.4), M.wood_dark())
 	for seat: int in range(3):
 		_cylinder(root, 0.4, 0.5, Vector3(-1.5 + 1.5 * float(seat), 0.25, 2.2), M.wood_dark(), Vector3.ZERO, 8)
-	_box(root, Vector3(1.4, 0.9, 0.12), Vector3(1.3, 1.9, -0.2), M.flat(Color(0.12, 0.3, 0.2)), Vector3(0, 0, 0))
+	# Dec 26 (Part A.1): the chalkboard that hung here had no legs or frame: a dark green slab floating 1.9 m up beside the hay bales. Removed.
 	return root
 
 

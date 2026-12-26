@@ -1,0 +1,6 @@
+data/story/gainlands_story.tres::travel.ripper_delt.intro/0
+data/story/gainlands_story.tres::travel.ripper_delt.locked/0
+data/story/gainlands_story.tres::travel.ripper_delt_back.intro/0
+data/story/gainlands_story.tres::fx.wheel_run/0
+core/zone/gainlands_travel.gd::ripper_delt/title
+core/zone/gainlands_travel.gd::ripper_delt/speaker
