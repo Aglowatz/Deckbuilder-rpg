@@ -5,7 +5,7 @@ Verdant Dump corners, and compared with the approved portraits in `assets/art/po
 
 - Contact sheet of everything, in story order: `story_art_sheet.jpg`. One sheet per chapter: `story_art_ch1_title_opening.jpg` to
   `story_art_ch9_epilogue_other.jpg`.
-- Rows for the art batch: `batch25_story_rows.csv` (23 rows, most important first; the Verdant Dump rows the owner asked for are rows 1 and 2).
+- Rows for the art batch: `batch25_story_rows.csv` (23 rows, most important first). They are in `docs/art_requests/batch25.csv` now as Orders 3 and 5 to 26 (LOAD-DUMP is Order 3; Order 4 is the D.N.A. map).
 - Reference crops for three rows: `docs/art_requests/refs/batch25_*.jpg`.
 
 ## Summary

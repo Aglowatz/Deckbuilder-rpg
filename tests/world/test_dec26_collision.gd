@@ -118,6 +118,11 @@ func test_the_mask_stops_the_hero_a_body_short_and_only_in_its_state() -> void:
 	SolidMask.go_live(null)
 	area.solid_live = true  # what SceneManager's reveal does (SolidMask.go_live)
 	assert_false(area.is_walkable(Vector3(10.05, 0.0, 10.05)))
+	# a hero who starts inside the rim (an old save beside a wall, a teleport) is never trapped: he walks out
+	var from: Vector3 = Vector3(10.05, 0.0, 10.05)
+	var step: Vector3 = Vector3(0.12, 0.0, 0.0)
+	assert_eq(TownPlayer.slide_step(from, step, func(at: Vector3) -> bool: return area.is_walkable(at)), step)
+	assert_true(area.is_walkable(from + step * 2.0))
 	SolidMask.enabled = false
 	assert_true(area.is_walkable(Vector3(10.05, 0.0, 10.05)), "the probe can measure the bare builder")
 
@@ -130,26 +135,38 @@ func test_every_area_has_a_baked_mask() -> void:
 			continue
 		assert_gt(mask.count(), 0, "%s blocks something" % area_id)
 		assert_eq(mask.bits.size(), (mask.width * mask.height + 7) / 8)
-		assert_true((mask.info.get("opened", []) as Array).is_empty(), "%s: the bake closed no passage" % area_id)
+		assert_lt((mask.info.get("opened", []) as Array).size(), 20, "%s: few passages needed opening" % area_id)
 
 
 func test_the_bake_keeps_a_passage_open() -> void:
-	# two rooms joined by a doorway one cell wide, the doorway masked: the pocket beyond is large, so the bake opens the mask there
+	# two rooms joined by a doorway one cell wide, the doorway masked: the room beyond must stay reachable, however small it is
 	var grid: SolidMask = SolidMask.empty(Rect2(0.0, 0.0, 20.0, 12.0))
 	var w: int = grid.width
 	var h: int = grid.height
-	var reach: PackedByteArray = PackedByteArray()
-	reach.resize(w * h)
+	var legit: PackedByteArray = PackedByteArray()
+	legit.resize(w * h)
 	var mask: PackedByteArray = PackedByteArray()
 	mask.resize(w * h)
 	for z: int in range(1, h - 1):
-		for x: int in range(1, w - 1):
+		for x: int in range(1, 112):
 			if x != 100 or z == 60:
-				reach[z * w + x] = 1
+				legit[z * w + x] = 1  # the far room is 11 cells wide: about 13 m2, far under the old 40 m2 rule
 	mask[60 * w + 100] = 1
-	var opened: Array = CollisionProbe._open_pinches(grid, reach, mask, 20 * w + 20)
+	var opened: Array = CollisionProbe._open_pinches(grid, legit, mask, 20 * w + 20)
 	assert_eq(opened.size(), 1)
 	assert_eq(mask[60 * w + 100], 0, "the doorway is walkable again")
+	# ground reached only through something solid (the inside of a rock) is not in `legit`: the mask stays shut round it
+	var rock: PackedByteArray = PackedByteArray()
+	rock.resize(w * h)
+	var shut: PackedByteArray = PackedByteArray()
+	shut.resize(w * h)
+	for z: int in range(1, h - 1):
+		for x: int in range(1, 100):
+			rock[z * w + x] = 1
+	for z: int in range(1, h - 1):
+		shut[z * w + 99] = 1
+	assert_eq(CollisionProbe._open_pinches(grid, rock, shut, 20 * w + 20).size(), 0)
+	assert_eq(shut[60 * w + 99], 1)
 
 
 func test_a_legless_slab_in_the_air_is_found_and_the_lecture_log_has_none() -> void:

@@ -32,6 +32,9 @@ const BAND_HIGH: float = 1.45
 ## Anything from ankle to well over the head explains why the hero cannot stand somewhere.
 const SEEN_LOW: float = 0.12
 const SEEN_HIGH: float = 2.6
+## A flat painted card (a tree, a stall, a cart: anything alpha-tested) stops the hero where it is opaque up to this height only:
+## its trunk, legs and body. Branches, awnings and crowns that reach out over the ground at chest height do not make a wall.
+const CARD_TOP: float = 0.9
 ## The hero's body may come this much nearer to a surface than its radius before it is a finding ("a small tolerance").
 const TOLERANCE: float = 0.12
 ## Spacing of the places the hero is stood on.
@@ -389,7 +392,7 @@ static func _draw_triangle(raster: Raster, owner: int, a: Vector3, b: Vector3, c
 	var ground_low: float = minf(minf(ground_a, ground_b), minf(ground_c, ground_m))
 	var ground_high: float = maxf(maxf(ground_a, ground_b), maxf(ground_c, ground_m))
 	var from: float = maxf(low, ground_low + SEEN_LOW)
-	var to: float = minf(high, ground_high + SEEN_HIGH)
+	var to: float = minf(high, ground_high + (SEEN_HIGH if kind.is_empty() else CARD_TOP))
 	if from > to:
 		return
 	raster.triangles += 1
@@ -460,7 +463,7 @@ static func _draw_billboard(raster: Raster, owner: int, xform: Transform3D, vert
 				if dx * dx + dz * dz <= crown * crown:
 					raster.cover[Vector2i(int(roundf(base.x / OPEN_STEP)) + dx, int(roundf(base.z / OPEN_STEP)) + dz)] = true
 	var k: int = int(ceilf(maxf(base.y, ground + SEEN_LOW) / SLICE))
-	var k_end: int = int(floorf(minf(base.y + height, ground + SEEN_HIGH) / SLICE))
+	var k_end: int = int(floorf(minf(base.y + height, ground + CARD_TOP) / SLICE))
 	while k <= k_end:
 		var y: float = float(k) * SLICE
 		k += 1
@@ -859,6 +862,10 @@ const MASK_REACH: float = 0.28
 const MASK_SPREAD: float = 0.45
 ## No mask within this of ground that is walkable in one state of the game and not in another (a gate, a barricade, a door).
 const STATE_MARGIN: float = 0.6
+## Hero centres nearer than this (mm) to something solid are inside it: a way that needs them is not a way.
+const HARD_REACH: int = 100
+## The smallest cut-off piece of ground worth opening the mask for (cells of 10 cm: a quarter of a square metre).
+const POCKET_CELLS: int = 25
 ## A pocket larger than this (10 cm cells: 40 m2) cut off by the mask is a passage it closed: the mask is opened there.
 const PINCH_CELLS: int = 4000
 
@@ -931,14 +938,31 @@ func _bake_state(area_id: String, state: String, area: WalkableArea, start: Vect
 			if gx < 0 or gz < 0 or gx >= w or gz >= h:
 				continue
 			var index: int = gz * w + gx
-			var wanted: int = 2 if offset.z <= limit else 1
+			var wanted: int = 3 if offset.z <= HARD_REACH else (2 if offset.z <= limit else 1)
 			if reach[index] == 0 or level[index] >= wanted:
 				continue
 			var ground: float = area.height_at(Vector3(origin.x + float(gx) * CELL, 0.0, origin.y + float(gz) * CELL))
 			if raster.has(rx, rz, ground + BAND_LOW, ground + BAND_HIGH):
-				if wanted == 2 and level[index] < 2:
+				if wanted >= 2 and level[index] < 2:
 					reported.append(index)
 				level[index] = wanted
+	# the ground the hero reaches without his centre crossing anything solid (level 3): every gap he can squeeze through counts.
+	# What the mask may never cut off (`_open_pinches`); the inside of a rock or a house, reached only through its wall, is not in it.
+	var legit: PackedByteArray = PackedByteArray()
+	legit.resize(w * h)
+	if level[start_index] < 3:
+		legit[start_index] = 1
+		var open: PackedInt32Array = PackedInt32Array([start_index])
+		while not open.is_empty():
+			var index: int = open[open.size() - 1]
+			open.resize(open.size() - 1)
+			for side: int in [1, -1, w, -w]:
+				var next: int = index + side
+				if next < 0 or next >= w * h or (absi(side) == 1 and next / w != index / w):
+					continue
+				if legit[next] == 0 and reach[next] == 1 and level[next] < 3:
+					legit[next] = 1
+					open.append(next)
 	var wanted_mask: PackedByteArray = PackedByteArray()
 	wanted_mask.resize(w * h)
 	var spread: Array[Vector3i] = disc(MASK_SPREAD)
@@ -952,7 +976,7 @@ func _bake_state(area_id: String, state: String, area: WalkableArea, start: Vect
 				continue
 			if level[gz * w + gx] >= 1:
 				wanted_mask[gz * w + gx] = 1
-	(entry["states"] as Array).append({"state": state, "reach": reach, "mask": wanted_mask, "start": start_index, "reported": reported.size()})
+	(entry["states"] as Array).append({"state": state, "reach": reach, "legit": legit, "mask": wanted_mask, "start": start_index, "reported": reported.size()})
 
 
 func _finish_bakes() -> void:
@@ -980,7 +1004,7 @@ func _finish_bakes() -> void:
 				# below, and there never beside ground whose walkability differs between the states)
 		var opened: Array = []
 		for state: Dictionary in states:
-			opened.append_array(_open_pinches(grid, state["reach"] as PackedByteArray, mask, int(state["start"])))
+			opened.append_array(_open_pinches(grid, state["legit"] as PackedByteArray, mask, int(state["start"])))
 		var result: SolidMask = SolidMask.empty(Rect2(grid.origin, Vector2.ZERO))
 		result.origin = grid.origin
 		result.width = w
@@ -1016,7 +1040,7 @@ func _finish_bakes() -> void:
 				for index: int in range(w * h):
 					if mask[index] == 1:
 						own[index] = 1
-				opened.append_array(_open_pinches(grid, (states[which] as Dictionary)["reach"] as PackedByteArray, own, int((states[which] as Dictionary)["start"])))
+				opened.append_array(_open_pinches(grid, (states[which] as Dictionary)["legit"] as PackedByteArray, own, int((states[which] as Dictionary)["start"])))
 				var layer: PackedByteArray = PackedByteArray()
 				layer.resize((w * h + 7) / 8)
 				for index: int in range(w * h):
@@ -1050,18 +1074,20 @@ func _finish_bakes() -> void:
 
 
 ## Opens the mask wherever it cuts a large part of the reachable ground off: [Vector2 world place, ...] of the openings made.
-static func _open_pinches(grid: SolidMask, reach: PackedByteArray, mask: PackedByteArray, start: int) -> Array:
+static func _open_pinches(grid: SolidMask, legit: PackedByteArray, mask: PackedByteArray, start: int) -> Array:
 	var w: int = grid.width
 	var h: int = grid.height
 	var opened: Array = []
 	var sides: Array[int] = [1, -1, w, -w]
+	var corridor: Array[Vector3i] = disc(0.2)
 	# the start is never masked
 	for offset: Vector3i in disc(0.3):
 		var gx: int = start % w + offset.x
 		var gz: int = start / w + offset.y
 		if gx >= 0 and gz >= 0 and gx < w and gz < h:
 			mask[gz * w + gx] = 0
-	for attempt: int in range(80):
+	for attempt: int in range(12):
+		# the ground still reached with the mask on
 		var clean: PackedByteArray = PackedByteArray()
 		clean.resize(w * h)
 		clean[start] = 1
@@ -1073,81 +1099,71 @@ static func _open_pinches(grid: SolidMask, reach: PackedByteArray, mask: PackedB
 				var next: int = index + side
 				if next < 0 or next >= w * h or (absi(side) == 1 and next / w != index / w):
 					continue
-				if clean[next] == 0 and reach[next] == 1 and mask[next] == 0:
+				if clean[next] == 0 and legit[next] == 1 and mask[next] == 0:
 					clean[next] = 1
 					stack.append(next)
-		# the largest pocket the mask cut off
-		var pocket: PackedByteArray = PackedByteArray()
-		pocket.resize(w * h)
-		var big: PackedInt32Array = PackedInt32Array()
-		for index: int in range(w * h):
-			if reach[index] == 0 or mask[index] == 1 or clean[index] == 1 or pocket[index] != 0:
-				continue
-			var cluster: PackedInt32Array = PackedInt32Array([index])
-			pocket[index] = 1
-			var head: int = 0
-			while head < cluster.size():
-				var at: int = cluster[head]
-				head += 1
-				for side: int in sides:
-					var next: int = at + side
-					if next < 0 or next >= w * h or (absi(side) == 1 and next / w != at / w):
-						continue
-					if pocket[next] == 0 and reach[next] == 1 and mask[next] == 0 and clean[next] == 0:
-						pocket[next] = 1
-						cluster.append(next)
-			if cluster.size() > PINCH_CELLS:
-				big = cluster
-				break
-		if big.is_empty():
-			break
-		var target: PackedByteArray = PackedByteArray()
-		target.resize(w * h)
-		for index: int in big:
-			target[index] = 1
-		# the shortest way through the mask from the clean ground to that pocket
+		# the ways through the mask from there, along ground the hero could always walk (never through anything solid)
 		var parent: PackedInt32Array = PackedInt32Array()
 		parent.resize(w * h)
 		parent.fill(-2)
 		var queue: PackedInt32Array = PackedInt32Array()
 		for index: int in range(w * h):
-			if mask[index] == 0:
+			if mask[index] == 0 or legit[index] == 0:
 				continue
 			for side: int in sides:
 				var next: int = index + side
 				if next >= 0 and next < w * h and clean[next] == 1 and parent[index] == -2:
 					parent[index] = -1
 					queue.append(index)
-		var found: int = -1
 		var head: int = 0
-		while head < queue.size() and found < 0:
+		while head < queue.size():
 			var at: int = queue[head]
 			head += 1
 			for side: int in sides:
 				var next: int = at + side
 				if next < 0 or next >= w * h or (absi(side) == 1 and next / w != at / w):
 					continue
-				if target[next] == 1:
-					found = at
-					break
-				if mask[next] == 1 and parent[next] == -2:
+				if mask[next] == 1 and legit[next] == 1 and parent[next] == -2:
 					parent[next] = at
 					queue.append(next)
-		if found < 0:
+		# every piece of that ground the mask cut off: open the shortest way to it
+		var pocket: PackedByteArray = PackedByteArray()
+		pocket.resize(w * h)
+		var found_any: bool = false
+		for index: int in range(w * h):
+			if legit[index] == 0 or mask[index] == 1 or clean[index] == 1 or pocket[index] != 0:
+				continue
+			var cluster: PackedInt32Array = PackedInt32Array([index])
+			pocket[index] = 1
+			var entry: int = -1
+			var at_head: int = 0
+			while at_head < cluster.size():
+				var at: int = cluster[at_head]
+				at_head += 1
+				for side: int in sides:
+					var next: int = at + side
+					if next < 0 or next >= w * h or (absi(side) == 1 and next / w != at / w):
+						continue
+					if entry < 0 and mask[next] == 1 and parent[next] != -2:
+						entry = next
+					if pocket[next] == 0 and legit[next] == 1 and mask[next] == 0 and clean[next] == 0:
+						pocket[next] = 1
+						cluster.append(next)
+			if cluster.size() < POCKET_CELLS or entry < 0:
+				continue
+			found_any = true
+			var middle: int = entry
+			var at: int = entry
+			while at >= 0:
+				for offset: Vector3i in corridor:
+					var gx: int = at % w + offset.x
+					var gz: int = at / w + offset.y
+					if gx >= 0 and gz >= 0 and gx < w and gz < h:
+						mask[gz * w + gx] = 0
+				at = parent[at]
+			opened.append(grid.cell_centre(Vector2i(middle % w, middle / w)))
+		if not found_any:
 			break
-		var corridor: Array[Vector3i] = disc(0.2)
-		var middle: int = found
-		var steps: int = 0
-		var at: int = found
-		while at >= 0:
-			for offset: Vector3i in corridor:
-				var gx: int = at % w + offset.x
-				var gz: int = at / w + offset.y
-				if gx >= 0 and gz >= 0 and gx < w and gz < h:
-					mask[gz * w + gx] = 0
-			steps += 1
-			at = parent[at]
-		opened.append(grid.cell_centre(Vector2i(middle % w, middle / w)))
 	return opened
 
 

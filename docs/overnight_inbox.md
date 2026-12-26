@@ -4,6 +4,21 @@ Leave instructions here for the overnight run (one per line). The run reads this
 
 Older open questions (Oct 17 overnight, the rebalance, the v0.4.0 playtest build) are in `docs/overnight/inbox_archive.md`.
 
+## Dec 26 - questions logged during the run (the safest choice was taken)
+
+Brief: `docs/prompts/fable_dec26.md` (tag `pre-dec26`). Report: top of `docs/overnight_report.md` ("Dec 26").
+
+1. **Uncommitted at the start:** `project.godot` (one line moved by the exporter) and `ui/game_theme.tres` (an editor re-save), plus four untracked briefs (`fable_dec22.md`, `fable_dec23_steam.md`, `fable_dec25_fenwick.md`, `fable_dec26.md`). Left exactly as found and not committed; every commit added files by name. Your stash "Godot 4.8 changes Dec 22" was left alone.
+2. **The Portal Ripper's new name is Rip** ("Rip, Portal Ripper"). His portrait is the shared ripper portrait, whose own name is Rip Tearson, so nothing else had to change. Alternatives: **Tearence** and **Shredward**. Saves store the travel point's id, not the name, so no save migration was needed (a test loads an old-style save).
+3. **Three more travel NPCs have the same problem and were NOT changed** (the brief named only Rita): **Shredna** ("rolls her shoulders") and **Raelynn** are rippers with the same male portrait, and **Greta** ("checks her watch") is a thrower shown with Big Hurl's portrait. **Ripley** (same portrait, neutral name) said "her hands" in one line; that line now says "his". Recommendation: rename the three the same way (for example Shredward, Rayburn and Grant) rather than paint new portraits.
+4. **What the floating box was:** a chalkboard for Professor Pump's lecture log, built as a bare dark-green slab 1.9 m up with no legs or frame. Removed; nothing replaces it (a painted chalkboard would be a Batch row if you want one). A scan of every walkable area for plain untextured slabs hanging in the air found no others.
+5. **How the collision fix works, and what it does not do.** Each area's barriers are its old rules plus a baked 10 cm map of everything solid-looking at knee-to-shoulder height (`data/collision/`). It must be baked again after things are moved in an area (`bash tools/run_collision_bake.sh`, about 10 minutes); the nightly probe fails if anything new appears. Left as found: 85 small penetrations and 132 invisible walls (listed in the report). The invisible walls are older blockers with nothing drawn on them; removing one changes where the player can walk, so they need a look one by one. Recommendation: a follow-up pass on those with before/after shots.
+6. **Plants are walk-through.** Roses, lupins, herbs, grass and other low plants do not stop the hero (as before). Planter boxes, hedges and topiary do.
+7. **Autosaves show no toast** (they come every few minutes; the small corner indicator stays). "Game saved" shows for saves made by hand, new or overwritten, for 2 seconds. "Save failed: <why>" shows for any failed save, autosaves too (at most once a minute), for 5 seconds, and goes to the log.
+8. **The Wanderer's cloak has three colours in the art** (teal in 12 story pictures, green in 3, grey-brown in his portrait, the title picture and the credits). The Batch 25 rows repaint the 3 green ones to teal. Recommendation: teal as the one true cloak; say so if you want brown instead and the rows change.
+9. **Two story pictures are asked for as new pictures, not repaints:** STORY-CLENCH-THRONE (a different room and guards from the picture that follows it) and STORY-EPI-TOGETHER (a good picture of the wrong moment). And STORY-WAKE-NIGHT asks to add the hooded Elowen its caption describes. Recommendation: do all three; they are Orders 8, 14 and 16 and can be dropped from the batch without harm.
+10. **The Batch 25 reference pictures were not copied to the Drive** (`Batch 25 Refs` does not exist yet). They are in `docs/art_requests/refs/`. Say the word and I copy them.
+
 ## Steam (Dec 23) - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec23_steam.md` (tag `pre-steam`). Report: top of `docs/overnight_report.md` ("Steam kit (Dec 23)"). Start with `steam/STEAM_CHECKLIST.md`.

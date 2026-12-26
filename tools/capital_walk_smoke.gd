@@ -324,8 +324,21 @@ func _the_districts_restored() -> void:
 		await _unpause()
 		await _close_everything(zone)
 		var at: Vector2 = CapitalLayout.PO_CAMERAS[cameras[district]] as Vector2
-		_teleport(zone, Vector3(at.x, 0.0, at.y + 3.0))
-		await _walk_to(zone, Vector3(at.x, 0.0, at.y), 0.8, 6.0)
+		# Dec 26 (Part B): a camera point is a place to look from, not to stand on (the Transit Yards' one is inside a kerb planter,
+		# which stops the hero now): walk to the nearest ground beside it
+		var goal: Vector3 = Vector3(at.x, 0.0, at.y)
+		for ring: float in [0.0, 0.6, 1.0, 1.4, 1.8]:
+			var found: bool = false
+			for turn: int in range(8):
+				var near: Vector3 = Vector3(at.x, 0.0, at.y) + Vector3(0.0, 0.0, ring).rotated(Vector3.UP, float(turn) * TAU / 8.0)
+				if zone.builder.is_walkable(near) and _clear_line(zone, near + Vector3(0.0, 0.0, 3.0), near):
+					goal = near
+					found = true
+					break
+			if found:
+				break
+		_teleport(zone, goal + Vector3(0.0, 0.0, 3.0))
+		await _walk_to(zone, goal, 0.8, 6.0)
 		await driver.seconds(1.2)
 		# Dec 16 (Part A7): the welcome pop-up (a sting, confetti, four hopping citizens) is gone; nothing marks the visit
 		_check(not Session.flag(StringName("cap_welcome_%s" % district)), "%s restored: no welcome pop-up on the first visit" % district)

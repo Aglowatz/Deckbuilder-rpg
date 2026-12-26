@@ -106,8 +106,9 @@ func _vendors(town: TownScene) -> void:
 func _alley(town: TownScene) -> void:
 	var dealer: Vector3 = town.town.anchors["hidden_vendor"] as Vector3
 	var mouth: Vector3 = Vector3(TownLayout.ALLEY.get_center().x, 0.0, TownLayout.ALLEY.end.y + 1.5)
-	_teleport(town, Vector3(30.0, 0.0, 6.0))
+	_teleport(town, Vector3(35.0, 0.0, 6.5))  # Dec 26: from (30, 6) the straight line went through the hand cart and the pack shop's barrels, which are solid now
 	await driver.frames(4)
+	await _walk_to(town, Vector3(mouth.x, 0.0, 4.5), 0.8, 5.0)
 	await _walk_to(town, mouth, 0.8, 5.0)
 	await _shot("c_alley_mouth")
 	await _walk_to(town, dealer + Vector3(0.0, 0.0, 1.0), 0.8, 5.0)
@@ -147,6 +148,7 @@ func _undercroft(town: TownScene) -> void:
 	var hatch: Vector3 = town.town.anchors["arena"] as Vector3
 	_teleport(town, Vector3(25.2, 0.0, 41.5))
 	await driver.frames(4)
+	await _walk_to(town, Vector3(29.6, 0.0, 43.2), 0.9, 4.0)  # Dec 26: round the cottage's corner (the straight line cut through it)
 	await _walk_to(town, Vector3(30.5, 0.0, 47.0), 0.9, 4.0)
 	await _walk_to(town, hatch + Vector3(1.5, 0.0, 1.5), 0.9, 4.0)
 	await _walk_to(town, hatch, 0.8, 3.0)

@@ -51,7 +51,7 @@
 "x": 36.9,
 "z": 20.1,
 "m2": 0.72,
-"what": "Town/Building_alchemist/Body + TownSquare/KitBatches/Batch_-9223371015155871070_"
+"what": "Town/Building_alchemist/Body + TownSquare/KitBatches/Batch_-9223371014820326751_"
 },
 {
 "area": "town",
@@ -750,37 +750,10 @@
 "area": "final",
 "state": "mid",
 "kind": "penetration",
-"x": 35.1,
-"z": 95.5,
-"m2": 0.34,
-"what": "Capital/Rift_out_b/Kit_CAPI-SHEET-RIFTS-01/Body"
-},
-{
-"area": "final",
-"state": "mid",
-"kind": "penetration",
-"x": 114.2,
-"z": 61.4,
-"m2": 0.32,
-"what": "Capital/Rift_transit/Kit_CAPI-SHEET-RIFTS-03/Body"
-},
-{
-"area": "final",
-"state": "mid",
-"kind": "penetration",
-"x": 105.6,
-"z": 31.9,
-"m2": 0.34,
-"what": "Capital/Rift_hungry/Kit_CAPI-SHEET-RIFTS-01/Body"
-},
-{
-"area": "final",
-"state": "mid",
-"kind": "penetration",
-"x": 10.2,
-"z": 45.9,
-"m2": 0.34,
-"what": "Capital/Rift_reek/Kit_CAPI-SHEET-RIFTS-01/Body"
+"x": 40.4,
+"z": 2.9,
+"m2": 0.56,
+"what": "Capital/Rift_approach_w/Body"
 },
 {
 "area": "final",
@@ -790,6 +763,15 @@
 "z": 9.3,
 "m2": 0.32,
 "what": "Capital/Rift_ward/Kit_CAPI-SHEET-RIFTS-02/Body"
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "penetration",
+"x": 10.2,
+"z": 45.9,
+"m2": 0.29,
+"what": "Capital/Rift_reek/Kit_CAPI-SHEET-RIFTS-01/Body"
 },
 {
 "area": "final",
@@ -813,9 +795,36 @@
 "area": "final",
 "state": "mid",
 "kind": "penetration",
+"x": 114.3,
+"z": 61.4,
+"m2": 0.22,
+"what": "Capital/Rift_transit/Kit_CAPI-SHEET-RIFTS-03/Body"
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "penetration",
+"x": 35.2,
+"z": 95.5,
+"m2": 0.2,
+"what": "Capital/Rift_out_b/Kit_CAPI-SHEET-RIFTS-01/Body"
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "penetration",
+"x": 105.8,
+"z": 31.9,
+"m2": 0.25,
+"what": "Capital/Rift_hungry/Kit_CAPI-SHEET-RIFTS-01/Body"
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "penetration",
 "x": 30.6,
 "z": 16.1,
-"m2": 0.22,
+"m2": 0.18,
 "what": "Capital/Rift_grave/Kit_CAPI-SHEET-RIFTS-01/Body"
 },
 {
@@ -824,7 +833,7 @@
 "kind": "penetration",
 "x": 42.1,
 "z": 6.8,
-"m2": 0.22,
+"m2": 0.18,
 "what": "Capital/Rift_approach_w/Kit_CAPI-SHEET-RIFTS-03/Body"
 },
 {
@@ -1725,7 +1734,7 @@
 "x": 68.4,
 "z": 49.8,
 "m2": 0.2,
-"what": "Capital/PlazaStatics/KitBatches/Batch_-9223367477210111208_0_0"
+"what": "Capital/PlazaStatics/KitBatches/Batch_-9223367477075893816_0_0"
 },
 {
 "area": "final",
