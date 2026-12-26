@@ -39,6 +39,7 @@ var shore: BuffetShore
 
 
 func build(parent: Node3D) -> void:
+	use_solid_mask("gourmand")  # Dec 26 (Part B): what draws stops the hero (SolidMask)
 	_rng.seed = 91
 	layout.build()
 	LoadTiming.detail("buffet: layout.build")
@@ -228,6 +229,8 @@ func is_walkable_through_gates(pos: Vector3, body_radius: float = StorybookScale
 
 
 func _walkable(pos: Vector3, body_radius: float, through_gates: bool) -> bool:
+	if masked(pos):
+		return false
 	var surface: BuffetLayout.Surface = layout.surface_at(pos.x, pos.z)
 	if surface == BuffetLayout.Surface.VOID or surface == BuffetLayout.Surface.CLIFF:
 		return false

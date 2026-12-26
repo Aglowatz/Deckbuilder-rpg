@@ -42,6 +42,7 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
 func build(parent: Node3D) -> void:
+	use_solid_mask("beefcake")  # Dec 26 (Part B): what draws stops the hero (SolidMask)
 	_rng.seed = 77
 	layout.build()
 	layout.ridge_open = swolympus_open
@@ -175,7 +176,7 @@ func add_blocker(pos: Vector3, radius: float) -> void:
 
 func is_walkable(pos: Vector3, body_radius: float = StorybookScale.BODY_RADIUS) -> bool:
 	var surface: GainlandsLayout.Surface = layout.surface_at(pos.x, pos.z)
-	if surface == GainlandsLayout.Surface.VOID:
+	if surface == GainlandsLayout.Surface.VOID or masked(pos):
 		return false
 	if surface == GainlandsLayout.Surface.BRIDGE:
 		if GainlandsLayout.on_bridge(pos.x, pos.z):
@@ -235,10 +236,45 @@ func add_rect_blocker(rect: Rect2) -> void:
 	_rects.append(rect)
 
 
+## Rock walls with a slanted outline (the Iron Cave's cliff): the hero's body stays outside each polygon.
+var _polygons: Array[PackedVector2Array] = []
+var _polygon_boxes: Array[Rect2] = []
+
+
+## The outline of the cave's cliff rock (IronCliffBase), on the ground.
+static func cave_cliff_outline() -> PackedVector2Array:
+	var cliff: Rect2 = GainlandsLayout.CAVE_CLIFF
+	return PackedVector2Array([cliff.position, Vector2(cliff.end.x - 3.0, cliff.position.y - 1.0), Vector2(cliff.end.x + 1.0, cliff.position.y + 8.0),
+		Vector2(cliff.end.x, cliff.end.y), Vector2(cliff.position.x + 2.0, cliff.end.y), Vector2(cliff.position.x - 2.0, cliff.position.y + 10.0)])
+
+
+func add_polygon_blocker(outline: PackedVector2Array) -> void:
+	var box: Rect2 = Rect2(outline[0], Vector2.ZERO)
+	for point: Vector2 in outline:
+		box = box.expand(point)
+	_polygons.append(outline)
+	_polygon_boxes.append(box)
+
+
+func _hits_polygon(at: Vector2, radius: float) -> bool:
+	for i: int in range(_polygons.size()):
+		if not _polygon_boxes[i].grow(radius).has_point(at):
+			continue
+		var outline: PackedVector2Array = _polygons[i]
+		if Geometry2D.is_point_in_polygon(at, outline):
+			return true
+		for k: int in range(outline.size()):
+			if Geometry2D.get_closest_point_to_segment(at, outline[k], outline[(k + 1) % outline.size()]).distance_squared_to(at) < radius * radius:
+				return true
+	return false
+
+
 func _hits_obstacle(pos: Vector3, radius: float) -> bool:
 	for rect: Rect2 in _rects:
 		if rect.grow(radius).has_point(Vector2(pos.x, pos.z)):
 			return true
+	if not _polygons.is_empty() and _hits_polygon(Vector2(pos.x, pos.z), radius):
+		return true
 	var key: Vector2i = _bucket_key(pos.x, pos.z)
 	for dz: int in range(-1, 2):
 		for dx: int in range(-1, 2):
@@ -287,8 +323,11 @@ func _build_land() -> void:
 	iron.name = "IronCliff"
 	root.add_child(iron)
 	# the cave's cliff: a broad sandstone rock whose south face (the cave mouth's wall) stands right on the left lands' north rim, a narrower tier stacked on its back
-	iron.add_child(GainlandsTerrain.rock(PackedVector2Array([cliff.position, Vector2(cliff.end.x - 3.0, cliff.position.y - 1.0), Vector2(cliff.end.x + 1.0, cliff.position.y + 8.0),
-		Vector2(cliff.end.x, cliff.end.y), Vector2(cliff.position.x + 2.0, cliff.end.y), Vector2(cliff.position.x - 2.0, cliff.position.y + 10.0)]), GainlandsLayout.CAVE_CLIFF_TOP, "IronCliffBase", GainlandsTerrain.SAND, true))
+	var cliff_outline: PackedVector2Array = cave_cliff_outline()
+	iron.add_child(GainlandsTerrain.rock(cliff_outline, GainlandsLayout.CAVE_CLIFF_TOP, "IronCliffBase", GainlandsTerrain.SAND, true))
+	# Dec 26 (Part A.3): the rock is wider than the layout's cliff rectangle at its south-east corner (it bulges 1 m east and its face slants),
+	# so beside Brock and the squat racks the hero walked 20 m2 into the cliff wall. The rock's own outline stops the hero now.
+	add_polygon_blocker(cliff_outline)
 	iron.add_child(GainlandsTerrain.rock(GainlandsTerrain.blob_outline(Vector2(cliff.get_center().x - 1.0, cliff.position.y + 6.0), Vector2(9.0, 5.0), 10, 7.7), GainlandsLayout.CAVE_CLIFF_TOP + 4.0, "IronCliffTop"))
 	# Fix pass Nov 4 (B), Part 1.3: the Iron Cave's crag, rising out of the east canyon beside the middle road (its mouth is the "cavern" prop)
 	var crag: MeshInstance3D = GainlandsTerrain.rock(PackedVector2Array(GainlandsLayout.IRON_CRAG), GainlandsLayout.IRON_CRAG_TOP, "IronCrag", GainlandsTerrain.SAND, true)

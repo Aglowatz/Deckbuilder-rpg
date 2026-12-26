@@ -1,0 +1,38 @@
+"""Dec 26 (Part B): the collision probe's findings against the list of known ones.
+
+    python tools/collision_known.py <findings.json>            passes when every finding is on the known list (within 1.5 m)
+    python tools/collision_known.py <findings.json> --accept   writes the findings as the new known list
+
+The known list (tools/collision_known.json) is what was left on Dec 26 after the fixes: thin slivers and small corners, each
+listed in docs/overnight_report.md. Anything new fails the nightly check; fix it (or re-bake: bash tools/run_collision_bake.sh).
+"""
+import json
+import os
+import sys
+
+KNOWN = os.path.join(os.path.dirname(__file__), "collision_known.json")
+NEAR = 1.5
+
+
+def main():
+    found = json.load(open(sys.argv[1], encoding="utf-8"))
+    if "--accept" in sys.argv:
+        rows = [{"area": f["area"], "state": f["state"], "kind": f["kind"], "x": round(f["x"], 1), "z": round(f["z"], 1), "m2": round(f["m2"], 2),
+                 "what": str(f.get("what", ""))[:80]} for f in found]
+        json.dump(rows, open(KNOWN, "w", encoding="utf-8"), indent=0)
+        print("collision_probe: %d findings written as the known list" % len(rows))
+        return 0
+    known = json.load(open(KNOWN, encoding="utf-8")) if os.path.exists(KNOWN) else []
+    new = []
+    for f in found:
+        if not any(k["area"] == f["area"] and k["state"] == f["state"] and k["kind"] == f["kind"] and abs(k["x"] - f["x"]) <= NEAR and abs(k["z"] - f["z"]) <= NEAR for k in known):
+            new.append(f)
+    for f in new[:40]:
+        print("collision_probe: NEW %s %s (%s) at (%.1f, %.1f), %.2f m2  %s" % (f["kind"], f["area"], f["state"], f["x"], f["z"], f["m2"], str(f.get("what", ""))[:90]))
+    pens = sum(1 for f in found if f["kind"] == "penetration")
+    print("collision_probe: %s - %d penetrations and %d invisible walls found, %d of them new (known list: %d)" % ("FAILED" if new else "OK", pens, len(found) - pens, len(new), len(known)))
+    return 1 if new else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

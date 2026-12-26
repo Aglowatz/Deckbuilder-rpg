@@ -5,6 +5,25 @@ extends RefCounted
 ## and its collision/sliding logic be shared by every walkable 3D scene.
 
 
+## Dec 26 (Part B): what draws in this area and must stop the hero, baked from the geometry (SolidMask; null when none is baked).
+## Each area sets it by its id and asks `masked(pos)` first in `is_walkable`.
+var solid_mask: SolidMask
+var solid_freed: bool = false
+## The mask stops the hero only once the world is fully built and shown (`SolidMask.go_live`, from SceneManager's reveal): while an
+## area builds, its dressing asks `is_walkable` where it may put things, and must get the builder's own answer.
+var solid_live: bool = false
+
+
+func use_solid_mask(area_id: String) -> void:
+	solid_mask = SolidMask.for_area(area_id)
+	solid_freed = SolidMask.freed_state(area_id)
+
+
+## True when something that draws stands where the hero's centre would be (the baked mask of the area).
+func masked(pos: Vector3) -> bool:
+	return solid_live and solid_mask != null and SolidMask.enabled and solid_mask.blocks(pos, solid_freed)
+
+
 ## True when a character may stand at `pos` (on a walkable cell and clear of obstacles).
 func is_walkable(_pos: Vector3, _body_radius: float = StorybookScale.BODY_RADIUS) -> bool:
 	return false

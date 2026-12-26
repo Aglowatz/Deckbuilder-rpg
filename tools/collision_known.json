@@ -1,0 +1,1955 @@
+[
+{
+"area": "town",
+"state": "mid",
+"kind": "penetration",
+"x": 15.8,
+"z": -4.3,
+"m2": 3.46,
+"what": "Town/Building_item_vendor/Body + Town/Building_storeroom/Body"
+},
+{
+"area": "town",
+"state": "mid",
+"kind": "penetration",
+"x": 10.7,
+"z": -6.9,
+"m2": 1.84,
+"what": "Town/Building_storeroom/Body"
+},
+{
+"area": "town",
+"state": "mid",
+"kind": "penetration",
+"x": 21.3,
+"z": -0.1,
+"m2": 1.71,
+"what": "Town/Building_item_vendor/Body"
+},
+{
+"area": "town",
+"state": "mid",
+"kind": "penetration",
+"x": 21.9,
+"z": -4.0,
+"m2": 1.62,
+"what": "Town/Building_item_vendor/Body"
+},
+{
+"area": "town",
+"state": "mid",
+"kind": "penetration",
+"x": 9.0,
+"z": 0.0,
+"m2": 0.95,
+"what": "Town/Building_storeroom/Body"
+},
+{
+"area": "town",
+"state": "mid",
+"kind": "penetration",
+"x": 36.9,
+"z": 20.1,
+"m2": 0.72,
+"what": "Town/Building_alchemist/Body + TownSquare/KitBatches/Batch_-9223371015155871070_"
+},
+{
+"area": "town",
+"state": "mid",
+"kind": "penetration",
+"x": 37.0,
+"z": 19.2,
+"m2": 0.32,
+"what": "AlchemistDressing/@MeshInstance3D@737 + Town/Building_alchemist/Body + Alchemist"
+},
+{
+"area": "town",
+"state": "mid",
+"kind": "penetration",
+"x": 22.2,
+"z": 46.6,
+"m2": 0.07,
+"what": "Town/UndercroftHouse/AbandonedCottage/Body"
+},
+{
+"area": "town",
+"state": "mid",
+"kind": "invisible",
+"x": -7.8,
+"z": 6.0,
+"m2": 13.14,
+"what": ""
+},
+{
+"area": "town",
+"state": "mid",
+"kind": "invisible",
+"x": -6.9,
+"z": 19.2,
+"m2": 12.51,
+"what": ""
+},
+{
+"area": "town",
+"state": "mid",
+"kind": "invisible",
+"x": 7.8,
+"z": -12.3,
+"m2": 11.97,
+"what": ""
+},
+{
+"area": "town",
+"state": "mid",
+"kind": "invisible",
+"x": 42.6,
+"z": 54.9,
+"m2": 9.9,
+"what": ""
+},
+{
+"area": "town",
+"state": "mid",
+"kind": "invisible",
+"x": 12.9,
+"z": 50.1,
+"m2": 5.31,
+"what": ""
+},
+{
+"area": "town",
+"state": "mid",
+"kind": "invisible",
+"x": 62.1,
+"z": 6.3,
+"m2": 4.77,
+"what": ""
+},
+{
+"area": "town",
+"state": "mid",
+"kind": "invisible",
+"x": 30.6,
+"z": -11.1,
+"m2": 3.96,
+"what": ""
+},
+{
+"area": "town",
+"state": "mid",
+"kind": "invisible",
+"x": 2.1,
+"z": 3.9,
+"m2": 3.15,
+"what": ""
+},
+{
+"area": "town",
+"state": "mid",
+"kind": "invisible",
+"x": 0.0,
+"z": 6.3,
+"m2": 2.79,
+"what": ""
+},
+{
+"area": "town",
+"state": "mid",
+"kind": "invisible",
+"x": 8.1,
+"z": 60.3,
+"m2": 2.7,
+"what": ""
+},
+{
+"area": "town",
+"state": "mid",
+"kind": "invisible",
+"x": 14.7,
+"z": 59.7,
+"m2": 2.7,
+"what": ""
+},
+{
+"area": "town",
+"state": "mid",
+"kind": "invisible",
+"x": 54.6,
+"z": 3.9,
+"m2": 2.25,
+"what": ""
+},
+{
+"area": "town",
+"state": "mid",
+"kind": "invisible",
+"x": 18.3,
+"z": -21.6,
+"m2": 1.89,
+"what": ""
+},
+{
+"area": "town",
+"state": "mid",
+"kind": "invisible",
+"x": 49.8,
+"z": 45.3,
+"m2": 1.62,
+"what": ""
+},
+{
+"area": "town",
+"state": "mid",
+"kind": "invisible",
+"x": 3.9,
+"z": -1.5,
+"m2": 1.26,
+"what": ""
+},
+{
+"area": "town",
+"state": "mid",
+"kind": "invisible",
+"x": 30.6,
+"z": -2.1,
+"m2": 0.81,
+"what": ""
+},
+{
+"area": "town",
+"state": "mid",
+"kind": "invisible",
+"x": 10.8,
+"z": -3.9,
+"m2": 0.72,
+"what": ""
+},
+{
+"area": "beefcake",
+"state": "mid",
+"kind": "penetration",
+"x": 28.8,
+"z": 15.2,
+"m2": 0.07,
+"what": "Gainlands/IronCliff/IronCliffBase"
+},
+{
+"area": "beefcake",
+"state": "mid",
+"kind": "invisible",
+"x": 56.4,
+"z": 63.3,
+"m2": 29.7,
+"what": ""
+},
+{
+"area": "beefcake",
+"state": "mid",
+"kind": "invisible",
+"x": 31.2,
+"z": 38.4,
+"m2": 4.68,
+"what": ""
+},
+{
+"area": "beefcake",
+"state": "mid",
+"kind": "invisible",
+"x": 90.0,
+"z": 69.6,
+"m2": 4.41,
+"what": ""
+},
+{
+"area": "beefcake",
+"state": "mid",
+"kind": "invisible",
+"x": 26.7,
+"z": 18.9,
+"m2": 3.24,
+"what": ""
+},
+{
+"area": "beefcake",
+"state": "mid",
+"kind": "invisible",
+"x": 45.9,
+"z": 13.5,
+"m2": 1.71,
+"what": ""
+},
+{
+"area": "beefcake",
+"state": "mid",
+"kind": "invisible",
+"x": 67.8,
+"z": 76.5,
+"m2": 1.17,
+"what": ""
+},
+{
+"area": "beefcake",
+"state": "mid",
+"kind": "invisible",
+"x": 65.4,
+"z": 13.5,
+"m2": 0.72,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "mid",
+"kind": "penetration",
+"x": 45.6,
+"z": 67.2,
+"m2": 0.11,
+"what": "@Node3D@4203/@MeshInstance3D@4215 + @Node3D@4203/@MeshInstance3D@4216"
+},
+{
+"area": "gourmand",
+"state": "mid",
+"kind": "penetration",
+"x": 6.6,
+"z": 67.2,
+"m2": 0.09,
+"what": "Buffet/BroccoliGiant/Body"
+},
+{
+"area": "gourmand",
+"state": "mid",
+"kind": "invisible",
+"x": 78.0,
+"z": 28.5,
+"m2": 4.86,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "mid",
+"kind": "invisible",
+"x": 22.2,
+"z": 28.5,
+"m2": 4.05,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "mid",
+"kind": "invisible",
+"x": 10.2,
+"z": 34.8,
+"m2": 2.07,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "mid",
+"kind": "invisible",
+"x": 89.7,
+"z": 63.9,
+"m2": 1.98,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "mid",
+"kind": "invisible",
+"x": 9.9,
+"z": 39.0,
+"m2": 1.98,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "mid",
+"kind": "invisible",
+"x": 93.6,
+"z": 37.2,
+"m2": 1.98,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "mid",
+"kind": "invisible",
+"x": 87.6,
+"z": 64.5,
+"m2": 1.8,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "mid",
+"kind": "invisible",
+"x": 7.8,
+"z": 36.6,
+"m2": 1.71,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "mid",
+"kind": "invisible",
+"x": 15.6,
+"z": 54.6,
+"m2": 1.71,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "mid",
+"kind": "invisible",
+"x": 79.2,
+"z": 31.5,
+"m2": 1.53,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "mid",
+"kind": "invisible",
+"x": 12.0,
+"z": 36.3,
+"m2": 1.44,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "mid",
+"kind": "invisible",
+"x": 91.2,
+"z": 39.0,
+"m2": 1.44,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "mid",
+"kind": "invisible",
+"x": 90.9,
+"z": 49.2,
+"m2": 1.44,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "mid",
+"kind": "invisible",
+"x": 76.8,
+"z": 31.5,
+"m2": 1.35,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "mid",
+"kind": "invisible",
+"x": 28.8,
+"z": 39.6,
+"m2": 1.35,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "mid",
+"kind": "invisible",
+"x": 14.4,
+"z": 52.5,
+"m2": 1.08,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "mid",
+"kind": "invisible",
+"x": 23.4,
+"z": 31.5,
+"m2": 0.99,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "mid",
+"kind": "invisible",
+"x": 7.2,
+"z": 39.6,
+"m2": 0.99,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "mid",
+"kind": "invisible",
+"x": 29.7,
+"z": 51.0,
+"m2": 0.99,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 33.8,
+"z": 99.0,
+"m2": 1.8,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 44.2,
+"z": 89.1,
+"m2": 0.88,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 28.9,
+"z": 99.0,
+"m2": 0.7,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 49.4,
+"z": 99.0,
+"m2": 0.67,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 74.7,
+"z": 99.9,
+"m2": 0.36,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 40.2,
+"z": 99.9,
+"m2": 0.34,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 45.1,
+"z": 98.4,
+"m2": 0.25,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 36.9,
+"z": 99.9,
+"m2": 0.2,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 70.2,
+"z": 72.9,
+"m2": 0.11,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 71.2,
+"z": 72.9,
+"m2": 0.11,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 68.7,
+"z": 72.9,
+"m2": 0.09,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 22.4,
+"z": 100.5,
+"m2": 0.09,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 43.8,
+"z": 99.9,
+"m2": 0.09,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 35.1,
+"z": 91.2,
+"m2": 0.07,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 35.5,
+"z": 99.0,
+"m2": 0.07,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 44.7,
+"z": 98.4,
+"m2": 0.07,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 30.4,
+"z": 81.9,
+"m2": 0.07,
+"what": "Heap/ApplianceGrove/Body"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "invisible",
+"x": 27.9,
+"z": 40.8,
+"m2": 2.88,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "invisible",
+"x": 79.5,
+"z": 68.1,
+"m2": 1.53,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "invisible",
+"x": 57.9,
+"z": 128.1,
+"m2": 1.53,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "invisible",
+"x": 72.6,
+"z": 133.2,
+"m2": 1.35,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "invisible",
+"x": 26.7,
+"z": 130.8,
+"m2": 1.26,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "invisible",
+"x": 30.6,
+"z": 49.8,
+"m2": 1.17,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "invisible",
+"x": 78.3,
+"z": 119.7,
+"m2": 1.08,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "invisible",
+"x": 58.5,
+"z": 125.7,
+"m2": 1.08,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "invisible",
+"x": 19.8,
+"z": 106.8,
+"m2": 0.9,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "invisible",
+"x": 75.0,
+"z": 45.0,
+"m2": 0.72,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "invisible",
+"x": 76.2,
+"z": 125.1,
+"m2": 0.72,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "invisible",
+"x": 23.1,
+"z": 125.4,
+"m2": 0.72,
+"what": ""
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "penetration",
+"x": 35.1,
+"z": 95.5,
+"m2": 0.34,
+"what": "Capital/Rift_out_b/Kit_CAPI-SHEET-RIFTS-01/Body"
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "penetration",
+"x": 114.2,
+"z": 61.4,
+"m2": 0.32,
+"what": "Capital/Rift_transit/Kit_CAPI-SHEET-RIFTS-03/Body"
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "penetration",
+"x": 105.6,
+"z": 31.9,
+"m2": 0.34,
+"what": "Capital/Rift_hungry/Kit_CAPI-SHEET-RIFTS-01/Body"
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "penetration",
+"x": 10.2,
+"z": 45.9,
+"m2": 0.34,
+"what": "Capital/Rift_reek/Kit_CAPI-SHEET-RIFTS-01/Body"
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "penetration",
+"x": 95.7,
+"z": 9.3,
+"m2": 0.32,
+"what": "Capital/Rift_ward/Kit_CAPI-SHEET-RIFTS-02/Body"
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "penetration",
+"x": 79.2,
+"z": 6.6,
+"m2": 0.22,
+"what": "Capital/Rift_approach_e/Kit_CAPI-SHEET-RIFTS-02/Body"
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "penetration",
+"x": 24.1,
+"z": 91.8,
+"m2": 0.22,
+"what": "Capital/Rift_out_a/Kit_CAPI-SHEET-RIFTS-02/Body"
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "penetration",
+"x": 30.6,
+"z": 16.1,
+"m2": 0.22,
+"what": "Capital/Rift_grave/Kit_CAPI-SHEET-RIFTS-01/Body"
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "penetration",
+"x": 42.1,
+"z": 6.8,
+"m2": 0.22,
+"what": "Capital/Rift_approach_w/Kit_CAPI-SHEET-RIFTS-03/Body"
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "penetration",
+"x": 30.9,
+"z": 116.4,
+"m2": 0.11,
+"what": "Capital/ResistanceCamp/Body"
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "penetration",
+"x": 43.5,
+"z": 98.7,
+"m2": 0.11,
+"what": "Wasteland/@Node3D@6661/@Node3D@6660/Body"
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "penetration",
+"x": 70.5,
+"z": 92.2,
+"m2": 0.11,
+"what": "Wasteland/@Node3D@6681/@Node3D@6680/Body"
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "penetration",
+"x": 68.0,
+"z": 50.1,
+"m2": 0.09,
+"what": "InsideDressing/Parterres"
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "penetration",
+"x": 93.8,
+"z": 62.7,
+"m2": 0.09,
+"what": "InsideDressing/KerbPlanters"
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "penetration",
+"x": 106.3,
+"z": 62.7,
+"m2": 0.09,
+"what": "InsideDressing/KerbPlanters"
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "penetration",
+"x": 12.6,
+"z": 62.7,
+"m2": 0.09,
+"what": "InsideDressing/KerbPlanters"
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "penetration",
+"x": 96.8,
+"z": 113.7,
+"m2": 0.09,
+"what": "Capital/booth_(97_0, 0_0, 112_5)/Body"
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "penetration",
+"x": 42.9,
+"z": 97.0,
+"m2": 0.07,
+"what": "Wasteland/DeadTree/Card_CAP-TREE-DEAD_0"
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "penetration",
+"x": 44.1,
+"z": 97.0,
+"m2": 0.07,
+"what": "Wasteland/DeadTree/Card_CAP-TREE-DEAD_0"
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "penetration",
+"x": 25.4,
+"z": 62.7,
+"m2": 0.07,
+"what": "InsideDressing/KerbPlanters"
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "penetration",
+"x": 23.2,
+"z": 118.2,
+"m2": 0.07,
+"what": "Capital/ResistanceCamp/Body"
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "invisible",
+"x": 87.9,
+"z": 64.5,
+"m2": 2.34,
+"what": ""
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "invisible",
+"x": 99.9,
+"z": 64.5,
+"m2": 2.34,
+"what": ""
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "invisible",
+"x": 105.6,
+"z": 15.9,
+"m2": 1.8,
+"what": ""
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "invisible",
+"x": 87.9,
+"z": 68.7,
+"m2": 1.71,
+"what": ""
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "invisible",
+"x": 99.9,
+"z": 68.7,
+"m2": 1.71,
+"what": ""
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "invisible",
+"x": 111.9,
+"z": 68.7,
+"m2": 1.71,
+"what": ""
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "invisible",
+"x": 39.9,
+"z": 88.2,
+"m2": 1.44,
+"what": ""
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "invisible",
+"x": 5.7,
+"z": 115.5,
+"m2": 1.44,
+"what": ""
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "invisible",
+"x": 4.2,
+"z": 91.5,
+"m2": 1.08,
+"what": ""
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "invisible",
+"x": 21.0,
+"z": 97.5,
+"m2": 1.08,
+"what": ""
+},
+{
+"area": "final",
+"state": "mid",
+"kind": "invisible",
+"x": 94.5,
+"z": 96.3,
+"m2": 0.72,
+"what": ""
+},
+{
+"area": "town",
+"state": "freed",
+"kind": "penetration",
+"x": 22.2,
+"z": 46.6,
+"m2": 0.07,
+"what": "Town/UndercroftHouse/AbandonedCottage/Body"
+},
+{
+"area": "town",
+"state": "freed",
+"kind": "invisible",
+"x": -6.9,
+"z": 19.2,
+"m2": 13.14,
+"what": ""
+},
+{
+"area": "town",
+"state": "freed",
+"kind": "invisible",
+"x": -7.8,
+"z": 6.0,
+"m2": 13.14,
+"what": ""
+},
+{
+"area": "town",
+"state": "freed",
+"kind": "invisible",
+"x": 7.8,
+"z": -12.3,
+"m2": 11.97,
+"what": ""
+},
+{
+"area": "town",
+"state": "freed",
+"kind": "invisible",
+"x": 42.6,
+"z": 54.9,
+"m2": 9.9,
+"what": ""
+},
+{
+"area": "town",
+"state": "freed",
+"kind": "invisible",
+"x": 12.9,
+"z": 50.1,
+"m2": 5.31,
+"what": ""
+},
+{
+"area": "town",
+"state": "freed",
+"kind": "invisible",
+"x": 62.1,
+"z": 6.3,
+"m2": 4.77,
+"what": ""
+},
+{
+"area": "town",
+"state": "freed",
+"kind": "invisible",
+"x": 30.6,
+"z": -11.1,
+"m2": 3.96,
+"what": ""
+},
+{
+"area": "town",
+"state": "freed",
+"kind": "invisible",
+"x": 2.1,
+"z": 3.9,
+"m2": 3.15,
+"what": ""
+},
+{
+"area": "town",
+"state": "freed",
+"kind": "invisible",
+"x": 0.0,
+"z": 6.3,
+"m2": 2.79,
+"what": ""
+},
+{
+"area": "town",
+"state": "freed",
+"kind": "invisible",
+"x": 8.1,
+"z": 60.3,
+"m2": 2.7,
+"what": ""
+},
+{
+"area": "town",
+"state": "freed",
+"kind": "invisible",
+"x": 14.7,
+"z": 59.7,
+"m2": 2.7,
+"what": ""
+},
+{
+"area": "town",
+"state": "freed",
+"kind": "invisible",
+"x": 54.6,
+"z": 3.9,
+"m2": 2.25,
+"what": ""
+},
+{
+"area": "town",
+"state": "freed",
+"kind": "invisible",
+"x": 10.2,
+"z": -4.2,
+"m2": 2.07,
+"what": ""
+},
+{
+"area": "town",
+"state": "freed",
+"kind": "invisible",
+"x": 18.3,
+"z": -21.6,
+"m2": 1.89,
+"what": ""
+},
+{
+"area": "town",
+"state": "freed",
+"kind": "invisible",
+"x": 49.8,
+"z": 45.3,
+"m2": 1.62,
+"what": ""
+},
+{
+"area": "town",
+"state": "freed",
+"kind": "invisible",
+"x": 3.9,
+"z": -1.5,
+"m2": 1.26,
+"what": ""
+},
+{
+"area": "town",
+"state": "freed",
+"kind": "invisible",
+"x": 30.6,
+"z": -2.1,
+"m2": 0.81,
+"what": ""
+},
+{
+"area": "beefcake",
+"state": "freed",
+"kind": "penetration",
+"x": 28.8,
+"z": 15.2,
+"m2": 0.07,
+"what": "Gainlands/IronCliff/IronCliffBase"
+},
+{
+"area": "beefcake",
+"state": "freed",
+"kind": "invisible",
+"x": 56.4,
+"z": 63.3,
+"m2": 29.7,
+"what": ""
+},
+{
+"area": "beefcake",
+"state": "freed",
+"kind": "invisible",
+"x": 31.2,
+"z": 38.4,
+"m2": 4.68,
+"what": ""
+},
+{
+"area": "beefcake",
+"state": "freed",
+"kind": "invisible",
+"x": 90.0,
+"z": 69.6,
+"m2": 4.41,
+"what": ""
+},
+{
+"area": "beefcake",
+"state": "freed",
+"kind": "invisible",
+"x": 26.7,
+"z": 18.9,
+"m2": 3.24,
+"what": ""
+},
+{
+"area": "beefcake",
+"state": "freed",
+"kind": "invisible",
+"x": 45.9,
+"z": 13.5,
+"m2": 1.71,
+"what": ""
+},
+{
+"area": "beefcake",
+"state": "freed",
+"kind": "invisible",
+"x": 67.8,
+"z": 76.5,
+"m2": 1.17,
+"what": ""
+},
+{
+"area": "beefcake",
+"state": "freed",
+"kind": "invisible",
+"x": 65.4,
+"z": 13.5,
+"m2": 0.72,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "freed",
+"kind": "penetration",
+"x": 45.6,
+"z": 67.2,
+"m2": 0.11,
+"what": "@Node3D@9977/@MeshInstance3D@9989 + @Node3D@9977/@MeshInstance3D@9990"
+},
+{
+"area": "gourmand",
+"state": "freed",
+"kind": "penetration",
+"x": 6.6,
+"z": 67.2,
+"m2": 0.09,
+"what": "Buffet/BroccoliGiant/Body"
+},
+{
+"area": "gourmand",
+"state": "freed",
+"kind": "invisible",
+"x": 78.0,
+"z": 28.5,
+"m2": 4.86,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "freed",
+"kind": "invisible",
+"x": 22.2,
+"z": 28.5,
+"m2": 4.05,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "freed",
+"kind": "invisible",
+"x": 10.2,
+"z": 34.8,
+"m2": 2.07,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "freed",
+"kind": "invisible",
+"x": 89.7,
+"z": 63.9,
+"m2": 1.98,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "freed",
+"kind": "invisible",
+"x": 9.9,
+"z": 39.0,
+"m2": 1.98,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "freed",
+"kind": "invisible",
+"x": 93.6,
+"z": 37.2,
+"m2": 1.98,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "freed",
+"kind": "invisible",
+"x": 87.6,
+"z": 64.5,
+"m2": 1.8,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "freed",
+"kind": "invisible",
+"x": 7.8,
+"z": 36.6,
+"m2": 1.71,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "freed",
+"kind": "invisible",
+"x": 15.6,
+"z": 54.6,
+"m2": 1.71,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "freed",
+"kind": "invisible",
+"x": 79.2,
+"z": 31.5,
+"m2": 1.53,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "freed",
+"kind": "invisible",
+"x": 12.0,
+"z": 36.3,
+"m2": 1.44,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "freed",
+"kind": "invisible",
+"x": 91.2,
+"z": 39.0,
+"m2": 1.44,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "freed",
+"kind": "invisible",
+"x": 90.9,
+"z": 49.2,
+"m2": 1.44,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "freed",
+"kind": "invisible",
+"x": 76.8,
+"z": 31.5,
+"m2": 1.35,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "freed",
+"kind": "invisible",
+"x": 28.8,
+"z": 39.6,
+"m2": 1.35,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "freed",
+"kind": "invisible",
+"x": 14.4,
+"z": 52.5,
+"m2": 1.08,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "freed",
+"kind": "invisible",
+"x": 23.4,
+"z": 31.5,
+"m2": 0.99,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "freed",
+"kind": "invisible",
+"x": 7.2,
+"z": 39.6,
+"m2": 0.99,
+"what": ""
+},
+{
+"area": "gourmand",
+"state": "freed",
+"kind": "invisible",
+"x": 29.7,
+"z": 51.0,
+"m2": 0.99,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 33.8,
+"z": 99.0,
+"m2": 1.8,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 44.2,
+"z": 89.1,
+"m2": 0.88,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 28.9,
+"z": 99.0,
+"m2": 0.7,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 49.4,
+"z": 99.0,
+"m2": 0.67,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 74.7,
+"z": 99.9,
+"m2": 0.36,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 40.2,
+"z": 99.9,
+"m2": 0.34,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 45.1,
+"z": 98.4,
+"m2": 0.25,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 36.9,
+"z": 99.9,
+"m2": 0.2,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 70.2,
+"z": 72.9,
+"m2": 0.11,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 71.2,
+"z": 72.9,
+"m2": 0.11,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 68.7,
+"z": 72.9,
+"m2": 0.09,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 22.4,
+"z": 100.5,
+"m2": 0.09,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 43.8,
+"z": 99.9,
+"m2": 0.09,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 35.1,
+"z": 91.2,
+"m2": 0.07,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 35.5,
+"z": 99.0,
+"m2": 0.07,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 44.7,
+"z": 98.4,
+"m2": 0.07,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 30.4,
+"z": 81.9,
+"m2": 0.07,
+"what": "Heap/ApplianceGrove/Body"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "invisible",
+"x": 27.6,
+"z": 40.8,
+"m2": 2.25,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "invisible",
+"x": 79.5,
+"z": 68.1,
+"m2": 1.53,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "invisible",
+"x": 57.9,
+"z": 128.1,
+"m2": 1.53,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "invisible",
+"x": 26.7,
+"z": 130.8,
+"m2": 1.26,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "invisible",
+"x": 30.6,
+"z": 49.8,
+"m2": 1.17,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "invisible",
+"x": 78.3,
+"z": 119.7,
+"m2": 1.08,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "invisible",
+"x": 58.5,
+"z": 125.7,
+"m2": 1.08,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "invisible",
+"x": 19.8,
+"z": 106.8,
+"m2": 0.9,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "invisible",
+"x": 75.0,
+"z": 45.0,
+"m2": 0.72,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "invisible",
+"x": 76.2,
+"z": 125.1,
+"m2": 0.72,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "invisible",
+"x": 23.1,
+"z": 125.4,
+"m2": 0.72,
+"what": ""
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "penetration",
+"x": 10.3,
+"z": 45.3,
+"m2": 0.79,
+"what": "Capital/@Node3D@11493/DistrictHouse_refusemancer/Detail"
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "penetration",
+"x": 68.4,
+"z": 49.8,
+"m2": 0.2,
+"what": "Capital/PlazaStatics/KitBatches/Batch_-9223367477210111208_0_0"
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "penetration",
+"x": 70.5,
+"z": 92.2,
+"m2": 0.11,
+"what": "Wasteland/@Node3D@12532/@Node3D@12531/Body"
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "penetration",
+"x": 43.5,
+"z": 98.7,
+"m2": 0.11,
+"what": "Wasteland/@Node3D@12512/@Node3D@12511/Body"
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "penetration",
+"x": 30.9,
+"z": 116.4,
+"m2": 0.11,
+"what": "Capital/ResistanceCamp/Body"
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "penetration",
+"x": 96.8,
+"z": 113.7,
+"m2": 0.09,
+"what": "Capital/booth_(97_0, 0_0, 112_5)/Body"
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "penetration",
+"x": 93.8,
+"z": 62.7,
+"m2": 0.09,
+"what": "InsideDressing/KerbPlanters"
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "penetration",
+"x": 106.3,
+"z": 62.7,
+"m2": 0.09,
+"what": "InsideDressing/KerbPlanters"
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "penetration",
+"x": 12.6,
+"z": 62.7,
+"m2": 0.09,
+"what": "InsideDressing/KerbPlanters"
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "penetration",
+"x": 114.9,
+"z": 61.6,
+"m2": 0.09,
+"what": "Capital/Kit_CAPI-SHEET-RIFTS-06/Body"
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "penetration",
+"x": 95.8,
+"z": 9.6,
+"m2": 0.09,
+"what": "Capital/@Node3D@11842/Body"
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "penetration",
+"x": 44.1,
+"z": 97.0,
+"m2": 0.07,
+"what": "Wasteland/DeadTree/Card_CAP-TREE-DEAD_0"
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "penetration",
+"x": 42.9,
+"z": 97.0,
+"m2": 0.07,
+"what": "Wasteland/DeadTree/Card_CAP-TREE-DEAD_0"
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "penetration",
+"x": 23.2,
+"z": 118.2,
+"m2": 0.07,
+"what": "Capital/ResistanceCamp/Body"
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "penetration",
+"x": 25.4,
+"z": 62.7,
+"m2": 0.07,
+"what": "InsideDressing/KerbPlanters"
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "invisible",
+"x": 87.9,
+"z": 64.5,
+"m2": 2.34,
+"what": ""
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "invisible",
+"x": 99.9,
+"z": 64.5,
+"m2": 2.34,
+"what": ""
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "invisible",
+"x": 105.6,
+"z": 15.9,
+"m2": 1.8,
+"what": ""
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "invisible",
+"x": 87.9,
+"z": 68.7,
+"m2": 1.71,
+"what": ""
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "invisible",
+"x": 99.9,
+"z": 68.7,
+"m2": 1.71,
+"what": ""
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "invisible",
+"x": 111.9,
+"z": 68.7,
+"m2": 1.71,
+"what": ""
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "invisible",
+"x": 39.9,
+"z": 88.2,
+"m2": 1.44,
+"what": ""
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "invisible",
+"x": 5.7,
+"z": 115.5,
+"m2": 1.44,
+"what": ""
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "invisible",
+"x": 105.6,
+"z": 25.8,
+"m2": 1.08,
+"what": ""
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "invisible",
+"x": 4.2,
+"z": 91.5,
+"m2": 1.08,
+"what": ""
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "invisible",
+"x": 21.0,
+"z": 97.5,
+"m2": 1.08,
+"what": ""
+},
+{
+"area": "final",
+"state": "freed",
+"kind": "invisible",
+"x": 94.5,
+"z": 96.3,
+"m2": 0.72,
+"what": ""
+}
+]

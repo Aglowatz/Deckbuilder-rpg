@@ -43,6 +43,7 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
 func build(parent: Node3D) -> void:
+	use_solid_mask("refusemancer")  # Dec 26 (Part B): what draws stops the hero (SolidMask)
 	_rng.seed = 33
 	layout.build_cached()  # Fable pass Nov 1 (Part 7): the layout as data from the BuildCache (641 ms cold -> a read)
 	LoadTiming.detail("heap: layout.build")
@@ -220,6 +221,8 @@ func is_walkable_through_barricades(pos: Vector3, body_radius: float = Storybook
 
 
 func _walkable(pos: Vector3, body_radius: float, through_barricades: bool) -> bool:
+	if masked(pos):
+		return false
 	var surface: HeapLayout.Surface = layout.surface_at(pos.x, pos.z)
 	if surface == HeapLayout.Surface.BRIDGE:
 		# the way in: the deck between the kerbs; the kerbs are the edge

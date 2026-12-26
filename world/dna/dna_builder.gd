@@ -70,6 +70,7 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
 func build(parent: Node3D) -> void:
+	use_solid_mask("necrocrat")  # Dec 26 (Part B): what draws stops the hero (SolidMask)
 	_rng.seed = 88
 	layout.build()
 	LoadTiming.detail("dna: layout.build")
@@ -1408,6 +1409,8 @@ func add_blocker(pos: Vector3, radius: float) -> void:
 
 
 func is_walkable(pos: Vector3, body_radius: float = StorybookScale.BODY_RADIUS) -> bool:
+	if masked(pos):
+		return false
 	var r: float = body_radius * 0.75
 	for offset: Vector2 in [Vector2(r, r), Vector2(-r, r), Vector2(r, -r), Vector2(-r, -r)]:
 		var cell: Vector2i = DnaLayout.world_to_cell(Vector3(pos.x + offset.x, 0.0, pos.z + offset.y))

@@ -95,6 +95,7 @@ var _map: Array[String] = []
 
 
 func build(parent: Node3D, decorate_far: bool = true) -> void:
+	use_solid_mask("town")  # Dec 26 (Part B): what draws stops the hero (SolidMask)
 	_rng.seed = 7
 	root = Node3D.new()
 	root.name = "Town"
@@ -745,7 +746,7 @@ func _prop(model: String, position: Vector3, yaw: float, model_scale: float, rad
 
 ## True when a character may stand at `pos` (on a walkable cell and clear of obstacles).
 func is_walkable(pos: Vector3, body_radius: float = StorybookScale.BODY_RADIUS) -> bool:
-	if not is_floor_at(pos):
+	if not is_floor_at(pos) or masked(pos):
 		return false
 	for obstacle: Vector3 in obstacles:
 		var dx: float = pos.x - obstacle.x

@@ -20,8 +20,9 @@ static func build(parent: Node3D, builder: ZoneMap, zone_def: ZoneDef, story: Zo
 	statue_pos.y = builder.height_at(statue_pos)
 	parent.add_child(statue)
 	statue.position = statue_pos
-	if not freed:
-		builder.add_blocker(statue_pos, 0.9)
+	# Dec 26 (Part B): the plinth is 1.8 m square and stands in both states (the hero walked through its corners, and through all
+	# of it once the zone was freed: the blocker was a 0.9 m circle, and only while oppressed).
+	builder.add_blocker(statue_pos, 1.0)
 	var banners: Node3D = Node3D.new()
 	banners.name = BANNERS_NAME
 	parent.add_child(banners)

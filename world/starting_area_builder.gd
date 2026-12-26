@@ -35,6 +35,7 @@ func _init() -> void:
 
 
 func build(parent: Node3D) -> void:
+	use_solid_mask("forest")  # Dec 26 (Part B): what draws stops the hero (SolidMask)
 	layout = OpeningForestLayout.new(lab_open)
 	root = Node3D.new()
 	root.name = "StartingArea"
@@ -313,7 +314,7 @@ func _build_lab_hatch(center: Vector3) -> void:
 
 
 func is_walkable(pos: Vector3, body_radius: float = StorybookScale.BODY_RADIUS) -> bool:
-	if layout.floor_sdf(Vector2(pos.x, pos.z)) > -EDGE_MARGIN:
+	if layout.floor_sdf(Vector2(pos.x, pos.z)) > -EDGE_MARGIN or masked(pos):
 		return false
 	for obstacle: Vector3 in obstacles:
 		var dx: float = pos.x - obstacle.x

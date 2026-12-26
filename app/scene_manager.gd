@@ -394,6 +394,7 @@ func _end_transition() -> void:
 	_tweens.clear()
 	busy = false
 	_set_phase("")
+	SolidMask.go_live(get_tree().current_scene)  # Dec 26 (Part B): the baked barriers apply from here, not while the area builds
 	GameLog.step("scene", "%s revealed" % _target)
 	GameLog.scene_revealed(_target)
 	revealed.emit()

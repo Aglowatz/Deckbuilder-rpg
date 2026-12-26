@@ -50,6 +50,7 @@ var _barrier: Node3D
 
 
 func build(parent: Node3D) -> void:
+	use_solid_mask("final")  # Dec 26 (Part B): what draws stops the hero (SolidMask)
 	_rng.seed = 4242
 	layout.build()
 	LoadTiming.detail("capital: layout.build")
@@ -172,6 +173,8 @@ func add_blocker(pos: Vector3, radius: float) -> void:
 
 
 func is_walkable(pos: Vector3, body_radius: float = StorybookScale.BODY_RADIUS) -> bool:
+	if masked(pos):
+		return false
 	for offset: Vector2 in [Vector2.ZERO, Vector2(body_radius, 0.0), Vector2(-body_radius, 0.0), Vector2(0.0, body_radius), Vector2(0.0, -body_radius)]:
 		var cell: Vector2i = layout.cell_of(pos.x + offset.x, pos.z + offset.y)
 		if layout.cell_at(cell.x, cell.y) != CapitalLayout.Cell.GROUND:
