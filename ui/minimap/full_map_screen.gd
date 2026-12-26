@@ -125,7 +125,8 @@ func _legend() -> Control:
 	talk_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	talk_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	talk_row.add_child(talk_icon)
-	var talk_text: Label = UIKit.label("Someone to talk to (bright: news)", &"", 22)
+	var talk_text: Label = UIKit.label(TALK_LEGEND, &"", 22)  # Dec 26 (Part F.1): the bracketed note is gone; the bright bubble itself stays
+	talk_text.name = "TalkLegendText"
 	talk_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	talk_text.custom_minimum_size = Vector2(300, 0)
 	talk_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -453,6 +454,8 @@ const PAINTED_MAPS: Dictionary = {
 	"necrocrat": {"path": "res://assets/art/maps/MAP-WORLD-DNA.webp", "rect": Rect2(-2.62, -11.88, 95.24, 94.77)},
 	"final": {"path": "res://assets/art/maps/MAP-WORLD-CAP.webp", "rect": Rect2(-34.41, -13.83, 181.72, 184.18)},
 }
+## The legend's line for the talk bubble.
+const TALK_LEGEND: String = "Someone to talk to"
 const PAINTED_FOG: Color = Color(0.07, 0.05, 0.04, 0.9)
 var _painted_clip: Control = null
 var _painted_fog_key: int = -1

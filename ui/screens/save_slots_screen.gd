@@ -292,7 +292,7 @@ func _do_save(slot: int) -> void:
 		Audio.sfx(&"game_save")
 		_status.text = "Saved to %s." % SaveSlots.slot_label(slot)
 	else:
-		_status.text = "The game could not be saved."
+		_status.text = "Save failed: %s." % (SaveSystem.last_error if not SaveSystem.last_error.is_empty() else "the file could not be written")
 		Audio.sfx(&"ui_error")
 	_rebuild()
 

@@ -36,8 +36,8 @@ func _on_essence_converted(message: String, essence: Dictionary, gold: int) -> v
 	show_toast(message, tint, icon)
 
 
-## Shows one toast (a panel with an optional tinted icon and the text); it fades after `LIFETIME` seconds.
-func show_toast(text: String, tint: Color, icon: Texture2D) -> void:
+## Shows one toast (a panel with an optional tinted icon and the text); it fades after `lifetime` seconds (LIFETIME unless given).
+func show_toast(text: String, tint: Color, icon: Texture2D, lifetime: float = LIFETIME) -> void:
 	history.append(text)
 	var panel: PanelContainer = PanelContainer.new()
 	panel.name = "Toast"
@@ -61,7 +61,7 @@ func show_toast(text: String, tint: Color, icon: Texture2D) -> void:
 	Audio.sfx(&"notify")
 	var tween: Tween = panel.create_tween()
 	tween.tween_property(panel, "modulate:a", 1.0, 0.25)
-	tween.tween_interval(LIFETIME)
+	tween.tween_interval(lifetime)
 	tween.tween_property(panel, "modulate:a", 0.0, 0.6)
 	tween.tween_callback(panel.queue_free)
 

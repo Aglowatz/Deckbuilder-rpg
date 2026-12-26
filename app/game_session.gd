@@ -1813,17 +1813,22 @@ func save_game() -> void:
 	if _draft_real_profile != null:
 		return  # Draft mode: during a draft fight `profile` is the draft's stand-in; never write that one to disk
 	last_location = location_name()
+	var now: int = Time.get_ticks_msec()
 	if save_path != SaveSystem.PATH:
-		SaveSystem.write(to_dict(), save_path)
+		if not SaveSystem.write(to_dict(), save_path):
+			_autosave_failed(now)
 		return
 	# The autosave also keeps a small screenshot, refreshed at most every 20 seconds (grabbing the frame is not free).
-	var now: int = Time.get_ticks_msec()
 	var thumbnail: Image = null
 	if now - _last_autosave_thumb_msec > 20000:
 		thumbnail = capture_thumbnail()
 		if thumbnail != null:
 			_last_autosave_thumb_msec = now
-	SaveSlots.write(SaveSlots.AUTOSAVE, to_dict(), thumbnail)
+	# Dec 26 (Part F.2): an autosave shows no "Game saved" toast (it happens every few minutes; the small corner indicator is its sign).
+	# One that fails says so, at most once a minute.
+	if not SaveSlots.write(SaveSlots.AUTOSAVE, to_dict(), thumbnail):
+		_autosave_failed(now)
+		return
 	EventBus.game_saved.emit()
 
 
@@ -2204,14 +2209,50 @@ func capture_thumbnail() -> Image:
 ## Saves the campaign into manual slot `slot` (1..5) under `save_name`. `thumbnail` is the screenshot taken when the pause menu opened.
 func save_to_slot(slot: int, save_name: String, thumbnail: Image = null) -> bool:
 	if profile == null or slot < 1 or slot > SaveSlots.SLOT_COUNT:
+		SaveSystem.last_error = "there is no game to save" if profile == null else "there is no save slot %d" % slot
+		notify_save_failed()
 		return false
 	last_location = location_name()
 	var data: Dictionary = to_dict()
 	data["meta"] = slot_meta(save_name)
 	if not SaveSlots.write(slot, data, thumbnail):
+		notify_save_failed()
 		return false
 	active_slot = slot
+	notify_saved()
 	return true
+
+
+## Dec 26 (Part F.2): the notice for a save the player made by hand (a new slot or an overwrite): "Game saved", a small toast at the
+## top of the screen for about two seconds. Autosaves show none (the corner indicator is theirs).
+const SAVED_TEXT: String = "Game saved"
+const SAVED_SECONDS: float = 2.0
+const SAVE_FAILED_SECONDS: float = 5.0
+var _last_save_failed_msec: int = 0
+## The last "Save failed" line that went to the log and the toast ("" when no save has failed).
+var last_save_failure: String = ""
+
+
+func _autosave_failed(now: int) -> void:
+	if _last_save_failed_msec == 0 or now - _last_save_failed_msec > 60000:
+		_last_save_failed_msec = maxi(now, 1)
+		notify_save_failed()
+
+
+func notify_saved() -> void:
+	if toasts != null:
+		toasts.show_toast(SAVED_TEXT, Color("9fe0a0"), CardIcons.ui("fountain"), SAVED_SECONDS)
+
+
+## "Save failed: <why>" as a toast (it stays longer: it has to be read) and in the log; returns the line.
+func notify_save_failed() -> String:
+	var reason: String = SaveSystem.last_error if not SaveSystem.last_error.is_empty() else "the file could not be written"
+	var line: String = "Save failed: %s." % reason
+	last_save_failure = line
+	GameLog.warn("save", line)
+	if toasts != null:
+		toasts.show_toast(line, Color("ff8a7a"), null, SAVE_FAILED_SECONDS)
+	return line
 
 
 ## Loads a slot (0 = the autosave). False for an empty, unreadable or older-format slot. The caller changes scene (`resume_scene_path`).

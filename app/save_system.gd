@@ -18,6 +18,10 @@ const BACKUP_COUNT: int = 3
 static var autosave_spacing: int = 600
 ## Set by `read` when it had to use a backup: {"path", "backup" (1..3), "saved_at" (unix)}; {} after a clean read.
 static var last_fallback: Dictionary = {}
+## Dec 26 (Part F.2): why the last `write` failed, in plain words for the "Save failed" notice ("" after a good write).
+static var last_error: String = ""
+## Tests only: the next `write` fails with this reason (a full disk cannot be staged in a test).
+static var test_fail_reason: String = ""
 
 
 static func exists(path: String = PATH) -> bool:
@@ -35,14 +39,21 @@ static func exists(path: String = PATH) -> bool:
 static func write(data: Dictionary, path: String = PATH) -> bool:
 	# Overnight Nov 16 (Part 3.1): in a test run a path into the player's save folder is redirected under user://test_saves/ (SaveGuard)
 	path = SaveGuard.safe(path)
+	last_error = ""
+	if not test_fail_reason.is_empty():
+		last_error = test_fail_reason
+		test_fail_reason = ""
+		return false
 	if SaveGuard.test_mode() and SaveGuard.is_protected(path):
 		push_error("SaveSystem: a test run tried to write the player's file %s" % path)
+		last_error = "a test run may not write your saves"
 		return false
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path.get_base_dir()))
 	var temp: String = path + ".tmp"
 	var file: FileAccess = FileAccess.open(temp, FileAccess.WRITE)
 	if file == null:
 		push_warning("SaveSystem: cannot write %s" % temp)
+		last_error = "the save folder cannot be written to (%s)" % error_string(FileAccess.get_open_error()).to_lower()
 		return false
 	var payload: Dictionary = data.duplicate()
 	payload["version"] = VERSION
@@ -51,13 +62,17 @@ static func write(data: Dictionary, path: String = PATH) -> bool:
 	if _parse(temp).is_empty():
 		push_warning("SaveSystem: the new save %s did not read back; the old one is kept" % temp)
 		DirAccess.remove_absolute(temp)
+		last_error = "the new save did not read back from the disk (it may be full); your old save is kept"
 		return false
 	if FileAccess.file_exists(path):
 		if _parse(path).is_empty():
 			DirAccess.remove_absolute(path)  # a damaged file never replaces a good backup
 		else:
 			_roll_backups(path)
-	return DirAccess.rename_absolute(temp, path) == OK
+	var renamed: Error = DirAccess.rename_absolute(temp, path)
+	if renamed != OK:
+		last_error = "the save file could not be replaced (%s)" % error_string(renamed).to_lower()
+	return renamed == OK
 
 
 ## Moves the save at `path` (a good file) into the backups: it becomes `.bak`; what was `.bak` moves to `.bak2` and that to `.bak3`
