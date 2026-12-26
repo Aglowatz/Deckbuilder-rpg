@@ -864,6 +864,9 @@ const MASK_SPREAD: float = 0.45
 const STATE_MARGIN: float = 0.6
 ## Hero centres nearer than this (mm) to something solid are inside it: a way that needs them is not a way.
 const HARD_REACH: int = 100
+## Sloping ground: the walk height changes by more than SLOPE_RISE within SLOPE_REACH (a stair or a ramp, not a kerb).
+const SLOPE_REACH: float = 0.5
+const SLOPE_RISE: float = 0.12
 ## The smallest cut-off piece of ground worth opening the mask for (cells of 10 cm: a quarter of a square metre).
 const POCKET_CELLS: int = 25
 ## A pocket larger than this (10 cm cells: 40 m2) cut off by the mask is a passage it closed: the mask is opened there.
@@ -976,6 +979,21 @@ func _bake_state(area_id: String, state: String, area: WalkableArea, start: Vect
 				continue
 			if level[gz * w + gx] >= 1:
 				wanted_mask[gz * w + gx] = 1
+	# ramps and steps stay walkable: no mask where the ground the hero stands on slopes (a stair's own steps rise above the walk
+	# line and would count as a wall across it; the Verdant Dump's central stairs were left a sliver wide)
+	var around: Array[Vector2] = [Vector2(SLOPE_REACH, 0), Vector2(-SLOPE_REACH, 0), Vector2(0, SLOPE_REACH), Vector2(0, -SLOPE_REACH)]
+	var sloped: int = 0
+	for index: int in range(w * h):
+		if wanted_mask[index] == 0:
+			continue
+		var here: Vector3 = Vector3(origin.x + float(index % w) * CELL, 0.0, origin.y + float(index / w) * CELL)
+		var base: float = area.height_at(here)
+		for offset: Vector2 in around:
+			var near: Vector3 = here + Vector3(offset.x, 0.0, offset.y)
+			if area.is_walkable(near) and absf(area.height_at(near) - base) > SLOPE_RISE:
+				wanted_mask[index] = 0
+				sloped += 1
+				break
 	(entry["states"] as Array).append({"state": state, "reach": reach, "legit": legit, "mask": wanted_mask, "start": start_index, "reported": reported.size()})
 
 
