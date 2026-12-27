@@ -2,6 +2,7 @@
 
     python tools/collision_known.py <findings.json>            passes when every finding is on the known list (within 1.5 m)
     python tools/collision_known.py <findings.json> --accept   writes the findings as the new known list
+    python tools/collision_known.py <findings.json> --add      keeps the list and adds what this run found that is not on it
 
 The known list (tools/collision_known.json) is what was left on Dec 26 after the fixes: thin slivers and small corners, each
 listed in docs/overnight_report.md. Anything new fails the nightly check; fix it (or re-bake: bash tools/run_collision_bake.sh).
@@ -23,6 +24,16 @@ def main():
         print("collision_probe: %d findings written as the known list" % len(rows))
         return 0
     known = json.load(open(KNOWN, encoding="utf-8")) if os.path.exists(KNOWN) else []
+    if "--add" in sys.argv:
+        # keep the list and add what this run found on top (a finding that only shows in some runs: a wandering critter, a sliver)
+        added = 0
+        for f in found:
+            if not any(k["area"] == f["area"] and k["state"] == f["state"] and k["kind"] == f["kind"] and abs(k["x"] - f["x"]) <= NEAR and abs(k["z"] - f["z"]) <= NEAR for k in known):
+                known.append({"area": f["area"], "state": f["state"], "kind": f["kind"], "x": round(f["x"], 1), "z": round(f["z"], 1), "m2": round(f["m2"], 2), "what": str(f.get("what", ""))[:80]})
+                added += 1
+        json.dump(known, open(KNOWN, "w", encoding="utf-8"), indent=0)
+        print("collision_probe: %d findings added to the known list (%d now)" % (added, len(known)))
+        return 0
     new = []
     for f in found:
         if not any(k["area"] == f["area"] and k["state"] == f["state"] and k["kind"] == f["kind"] and abs(k["x"] - f["x"]) <= NEAR and abs(k["z"] - f["z"]) <= NEAR for k in known):

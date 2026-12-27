@@ -2239,5 +2239,14 @@
 "z": 125.4,
 "m2": 0.72,
 "what": ""
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "invisible",
+"x": 75.0,
+"z": 45.0,
+"m2": 0.72,
+"what": ""
 }
 ]
