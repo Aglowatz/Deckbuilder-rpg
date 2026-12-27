@@ -1101,7 +1101,7 @@
 		},
 		"DUMP-HERO-THRONE-DUMPSTER": {
 			"aspect": 1.19,
-			"asset": "Throne dumpster",
+			"asset": "Throne chest",
 			"category": "Hero landmark",
 			"cleared_alpha": 26581,
 			"desc": "See docs/art/art_batch_oct28.csv (art import Oct 29).",
@@ -1544,7 +1544,7 @@
 			"asset": "Sorted scrap pile",
 			"category": "Prop",
 			"cleared_alpha": 11331,
-			"desc": "A tidy pile of kettles, cogs, wheels and pipes with flowers.",
+			"desc": "A tidy pile of kettles, cogs, cart wheels and a broken barrel with flowers.",
 			"from_px": [
 				995,
 				754
@@ -1663,10 +1663,10 @@
 		},
 		"DUMP-PROP-TYRE": {
 			"aspect": 1.073,
-			"asset": "Tyre garden",
+			"asset": "Barrel garden",
 			"category": "Prop",
 			"cleared_alpha": 11826,
-			"desc": "Stacked tyres planted with vegetables.",
+			"desc": "Stacked half-barrels and baskets planted with vegetables.",
 			"from_px": [
 				980,
 				921
@@ -3537,10 +3537,10 @@
 		},
 		"DUMP-TREE-BIRCH": {
 			"aspect": 0.641,
-			"asset": "Tyre birch",
+			"asset": "Barrel birch",
 			"category": "Tree / plant",
 			"cleared_alpha": 19991,
-			"desc": "Birch growing through an old tyre with lupins.",
+			"desc": "Birch growing through an old half-barrel with lupins.",
 			"from_px": [
 				968,
 				1511

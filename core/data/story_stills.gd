@@ -159,6 +159,18 @@ const ENDING_BACKDROPS: Dictionary = {
 	"stamp": EPI_FILE_COMPLETE,
 }
 
+## Dec 27 (Batch 25): stills whose subject sits low in the picture, where the narration box is. `StillBackdrop` raises such a picture by
+## this share of its height (its top is cut by as much, and its lower edge fades into the dark under the box). STORY-SEVER: the four
+## hands around the seed are at 78 to 88 % of the height and the box starts at 74 %; raised, they sit just above it.
+const LIFT: Dictionary = {
+	SEVER: 0.16,
+}
+
+
+static func lift(still_id: String) -> float:
+	return float(LIFT.get(still_id, 0.0))
+
+
 ## Story scene (`StoryScenes` id, played in the dialogue box) -> its backdrop: Elowen taken at the castle gate, the Prince's old cell,
 ## the royal funeral, Isla's homecoming.
 const SCENE_BACKDROPS: Dictionary = {

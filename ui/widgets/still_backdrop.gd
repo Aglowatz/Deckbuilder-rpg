@@ -12,6 +12,7 @@ const SHADE_FROM: float = 0.5
 
 var still_id: String = ""
 var _picture: TextureRect
+var _fade: TextureRect
 
 
 static func make(id: String, shade: bool = true) -> StillBackdrop:
@@ -41,6 +42,9 @@ func _ready() -> void:
 	UIKit.full_rect(_picture)
 	_picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_picture)
+	_fade = _lift_fade()
+	add_child(_fade)
+	_frame()
 	if bool(get_meta("shade", true)):
 		add_child(_shade())
 
@@ -67,6 +71,7 @@ func show_still(id: String) -> void:
 	still_id = id
 	if _picture != null:
 		_picture.texture = KeyArt.texture(id)
+		_frame()
 
 
 func fade_in(duration: float = FADE_IN) -> void:
@@ -100,3 +105,42 @@ func _shade() -> TextureRect:
 	UIKit.full_rect(shade)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return shade
+
+
+## Dec 27 (Batch 25): how far the picture is raised (`StoryStills.LIFT`), as a share of the height.
+func lift() -> float:
+	return StoryStills.lift(still_id)
+
+
+## Places the picture: raised by its lift, with the strip that fades its lower edge into the dark shown only then.
+func _frame() -> void:
+	var up: float = lift()
+	_picture.anchor_top = -up
+	_picture.anchor_bottom = 1.0 - up
+	_fade.visible = up > 0.0
+	_fade.anchor_top = 1.0 - up - LIFT_FADE
+	_fade.anchor_bottom = 1.0
+
+
+const LIFT_FADE: float = 0.1
+
+
+func _lift_fade() -> TextureRect:
+	var gradient: Gradient = Gradient.new()
+	gradient.set_color(0, Color(0.02, 0.01, 0.04, 0.0))
+	gradient.set_color(1, Color(0.02, 0.01, 0.04, 1.0))
+	gradient.set_offset(1, 0.35)
+	var texture: GradientTexture2D = GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.fill_from = Vector2(0.5, 0.0)
+	texture.fill_to = Vector2(0.5, 1.0)
+	texture.width = 8
+	texture.height = 128
+	var fade: TextureRect = TextureRect.new()
+	fade.name = "LiftFade"
+	fade.texture = texture
+	fade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	fade.stretch_mode = TextureRect.STRETCH_SCALE
+	UIKit.full_rect(fade)
+	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return fade

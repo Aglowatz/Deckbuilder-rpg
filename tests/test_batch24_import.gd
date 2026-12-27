@@ -85,8 +85,8 @@ func test_the_graveside_is_the_funerals_picture_and_the_old_still_stays() -> voi
 
 func test_the_throne_room_and_the_loading_screen_are_the_new_files() -> void:
 	var manifest: String = FileAccess.get_file_as_string("res://data/source/key_art_import_manifest.csv")
-	assert_true(manifest.contains("STORY-CLENCH-THRONE,STORY-CLENCH-THRONE.png,2850782,"), "the redo, by its size on the Drive")
-	assert_true(manifest.contains("LOAD-GAINLANDS,LOAD-GAINLANDS.png,2332825,"))
+	assert_true(manifest.contains("STORY-CLENCH-THRONE,STORY-CLENCH-THRONE.png,5019177,"), "the Batch 25 redo, by its size on the Drive")
+	assert_true(manifest.contains("LOAD-GAINLANDS,LOAD-GAINLANDS.png,6139532,"))
 	assert_eq(StoryStills.cutscene_backdrop("flex", 1), "STORY-CLENCH-THRONE")
 	assert_eq(StoryStills.cutscene_backdrop("flex", 2), "STORY-CLENCH-THRONE")
 	assert_eq(Areas.loading_id(Areas.GAINLANDS), "LOAD-GAINLANDS")
