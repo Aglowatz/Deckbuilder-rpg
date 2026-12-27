@@ -993,15 +993,15 @@
 			"zone": "heap"
 		},
 		"DUMP-HERO-JUNK-MOUNTAIN": {
-			"aspect": 0.995,
+			"aspect": 0.99,
 			"asset": "Junk Mountain",
 			"category": "Hero landmark",
-			"cleared_alpha": 70498,
+			"cleared_alpha": 54197,
 			"concept": "res://docs/art/zone_kits/heap/concepts/DUMP-HERO-JUNK-MOUNTAIN.jpg",
 			"desc": "A towering mound of doors, wheels, tins and crates overgrown with flowers, a plank stair zig-zagging to a lantern-lit shack with a little windmill on the summit.",
 			"from_px": [
-				2048,
-				2048
+				1499,
+				1507
 			],
 			"group": "concept",
 			"id": "DUMP-HERO-JUNK-MOUNTAIN",
@@ -1012,7 +1012,7 @@
 			],
 			"priority": "1",
 			"px": [
-				1499,
+				1492,
 				1507
 			],
 			"sheet_status": "Approved",
@@ -1100,14 +1100,14 @@
 			"zone": "heap"
 		},
 		"DUMP-HERO-THRONE-DUMPSTER": {
-			"aspect": 1.195,
+			"aspect": 1.19,
 			"asset": "Throne dumpster",
 			"category": "Hero landmark",
-			"cleared_alpha": 42110,
+			"cleared_alpha": 26581,
 			"desc": "See docs/art/art_batch_oct28.csv (art import Oct 29).",
 			"from_px": [
-				2048,
-				1536
+				1362,
+				1140
 			],
 			"group": "concept",
 			"id": "DUMP-HERO-THRONE-DUMPSTER",
@@ -1118,7 +1118,7 @@
 			],
 			"priority": "2",
 			"px": [
-				1362,
+				1357,
 				1140
 			],
 			"sheet_status": "Approved",
@@ -1543,11 +1543,11 @@
 			"aspect": 1.32,
 			"asset": "Sorted scrap pile",
 			"category": "Prop",
-			"cleared_alpha": 36022.0,
+			"cleared_alpha": 11331,
 			"desc": "A tidy pile of kettles, cogs, wheels and pipes with flowers.",
 			"from_px": [
-				1024.0,
-				1024.0
+				995,
+				754
 			],
 			"group": "prop",
 			"height": 1.7,
@@ -1559,8 +1559,8 @@
 			],
 			"priority": "3",
 			"px": [
-				995.0,
-				754.0
+				994,
+				753
 			],
 			"sheet_status": "Approved",
 			"size": "1024x1024 PNG, transparent",
@@ -1662,14 +1662,14 @@
 			"zone": "heap"
 		},
 		"DUMP-PROP-TYRE": {
-			"aspect": 1.064,
+			"aspect": 1.073,
 			"asset": "Tyre garden",
 			"category": "Prop",
-			"cleared_alpha": 25443.0,
+			"cleared_alpha": 11826,
 			"desc": "Stacked tyres planted with vegetables.",
 			"from_px": [
-				1024.0,
-				1024.0
+				980,
+				921
 			],
 			"group": "prop",
 			"height": 1.5,
@@ -1681,8 +1681,8 @@
 			],
 			"priority": "3",
 			"px": [
-				980.0,
-				921.0
+				980,
+				913
 			],
 			"sheet_status": "Approved",
 			"size": "1024x1024 PNG, transparent",
@@ -3539,11 +3539,11 @@
 			"aspect": 0.641,
 			"asset": "Tyre birch",
 			"category": "Tree / plant",
-			"cleared_alpha": 101346.0,
+			"cleared_alpha": 19991,
 			"desc": "Birch growing through an old tyre with lupins.",
 			"from_px": [
-				1024.0,
-				1536.0
+				968,
+				1511
 			],
 			"group": "tree",
 			"height": 5.4,
@@ -3559,8 +3559,8 @@
 			],
 			"priority": "2",
 			"px": [
-				968.0,
-				1511.0
+				968,
+				1511
 			],
 			"sheet_status": "Approved",
 			"size": "1024x1536 PNG, transparent",
