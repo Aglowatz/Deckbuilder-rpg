@@ -55,6 +55,11 @@ func test_the_key_art_sits_in_its_slots_at_the_slots_sizes() -> void:
 		var image: Image = _image("res://assets/art/keyart/%s.webp" % id)
 		if image != null:
 			assert_eq(image.get_size(), Vector2i(1792, 1008), id)
+	# thirteen came with a slightly see-through one-pixel border; the game's copies are fully opaque (batch25_import.py --flatten)
+	for id: String in WIDE + STORY + ["STORY-CREDITS-PANORAMA"]:
+		var image: Image = _image("res://assets/art/keyart/%s.webp" % id)
+		if image != null:
+			assert_eq(image.detect_alpha(), Image.ALPHA_NONE, "%s is opaque to its last pixel" % id)
 	for id: String in WIDE + STORY + ["ZONE-TITLE-DUMP", "STORY-CREDITS-PANORAMA"]:
 		assert_true(manifest.contains("\n%s,%s.png," % [id, id]), "%s is in the import record" % id)
 

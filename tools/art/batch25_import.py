@@ -5,6 +5,7 @@ Superseded/Batch 25 replaced/ first), and the request sheet is marked. The impor
 
     python tools/art/batch25_import.py            copy to the Approved folders
     python tools/art/batch25_import.py --map      MAP-WORLD-DNA -> assets/art/maps/MAP-WORLD-DNA.webp (1536, the slot's size)
+    python tools/art/batch25_import.py --flatten  the full-screen pictures are made fully opaque (see flatten())
     python tools/art/batch25_import.py --finish   after the importers: the CSV marks
     python tools/art/batch25_import.py --check    only report
 """
@@ -63,6 +64,26 @@ def make_map():
     print('MAP-WORLD-DNA.webp written at %d' % MAP_SIZE)
 
 
+def flatten():
+    """Thirteen of the full-screen pictures came with a one-pixel border that is slightly see-through (alpha 176 to 253), as the
+    Batch 23 loading screen did: over the dark screen behind a still it shows as a faint darker frame. The game's copies are made
+    fully opaque, straight from the approved PNGs (one encode, the colours as painted). The Dump banner is a cut-out and keeps its
+    transparency. Run after the key-art importer. Idempotent."""
+    for stem in KEYART:
+        if stem == 'ZONE-TITLE-DUMP':
+            continue
+        path = os.path.join(ROOT, 'assets', 'art', 'keyart', stem + '.webp')
+        now = Image.open(path)
+        if now.mode == 'RGB':
+            print('%s: already opaque' % stem)
+            continue
+        painted = Image.open('%s/%s.png' % (SOURCE, stem)).convert('RGB')
+        if painted.size != now.size:
+            painted = painted.resize(now.size, Image.LANCZOS)
+        painted.save(path, 'WEBP', quality=93, method=6)
+        print('%s: made opaque (%dx%d, %d KB)' % (stem, painted.size[0], painted.size[1], os.path.getsize(path) // 1024))
+
+
 def check():
     bad = 0
     for stem, folder in sorted(FOLDER.items()):
@@ -77,6 +98,9 @@ def check():
         place = os.path.join(ROOT, IN_GAME[stem].split(' ')[0])
         if not os.path.exists(place):
             print('not in its place:', stem, IN_GAME[stem])
+            bad += 1
+        elif stem in KEYART and stem != 'ZONE-TITLE-DUMP' and Image.open(place).mode != 'RGB':
+            print('not opaque:', stem)
             bad += 1
     rows = request_rows()
     status = rows[0].index('Status')
@@ -96,6 +120,9 @@ def main():
         return
     if '--map' in sys.argv:
         make_map()
+        return
+    if '--flatten' in sys.argv:
+        flatten()
         return
     assert len(FOLDER) == 25
     copied, same, replaced = [], 0, []
