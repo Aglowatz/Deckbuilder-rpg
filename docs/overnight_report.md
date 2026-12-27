@@ -1,3 +1,191 @@
+# Dec 26 - Gainlands fixes, collision across the game, the D.N.A. map, story-art review, small UI touches
+
+Brief: `docs/prompts/fable_dec26.md`. Tag at the start: `pre-dec26`. Godot 4.7.2 only. Nothing was uploaded. Questions and the choices taken: `docs/overnight_inbox.md` ("Dec 26").
+
+**Uncommitted at the start, left as found:** `project.godot` (one line moved by the exporter), `ui/game_theme.tres` (an editor re-save) and four untracked briefs. Not committed; every commit added files by name. The stash "Godot 4.8 changes Dec 22" was left alone.
+
+## What was done
+
+| Part | Status | In one line |
+|---|---|---|
+| A1 Floating box by Professor Pump | Done | It was a chalkboard with no legs or frame. Removed. A scan of every area found no other one. Shot: `docs/overnight_shots/dec26/a_pump_after.jpg`. |
+| A2 The Portal Ripper's name | Done | **Rip** ("Rip, Portal Ripper"), he/him in every line. Alternatives: Tearence, Shredward. |
+| A3 The cliff by Brock and the squat rack | Done | The rock's own outline stops the hero now. |
+| B Collision everywhere | Done, with a list of what is left | 2,211 places where the hero stood inside something, 115 left. The check runs every night. |
+| C Maps | Done | The D.N.A. map needs new art (Batch 25 row and overlay made). The other five maps match their levels. |
+| D Story-art review | Done | 54 pictures scored, 33 keep, 16 repaint, 2 recreate. 23 Batch 25 rows. |
+| E Verdant Dump loading picture | Done | Batch 25 row, Order 3. Five more Dump pieces with modern junk listed. |
+| F1 Map legend | Done | "Someone to talk to". The bright bubble marker is unchanged. |
+| F2 Save notice | Done | "Game saved" for 2 s on saves made by hand; "Save failed: why" on any failed save. |
+| G Checks and builds | Done | See "Checks" and "Builds". |
+
+## Part A - the Gainlands
+
+1. **The floating dark box** stood at Professor Pump's lecture log (22, 68): a chalkboard built as a bare dark-green slab 1.9 m up, with no legs, frame or texture. Removed (`world/gainlands/gainlands_props.gd`). Nothing replaces it. The new probe also looks for plain untextured slabs hanging in the air with nothing under them: **0 found** in the forest, Crosspath, the four zones and the Capital, in both states. The older debug-mesh probe (placeholder and debug meshes) also reports 0 problems in 13 area states. So there was nothing else to remove and no list of shots.
+2. **Rita is Rip.** Title "Rip, Portal Ripper", speaker "Rip" (the portrait he shares is named Rip Tearson). Two lines and one effect line said she/her; they say he/his. Alternatives if you prefer: **Tearence** or **Shredward**. Saves keep the travel point's id, not the name, so nothing needed migrating; a test loads an old-style save. The changed lines are in `docs/dialogue/dec26_lines.csv` (6 rows) with `dec26_lines_ids.txt`.
+3. **The cliff near Brock.** The cave's rock is wider than the rectangle the layout used as its barrier: it bulges a metre east and its south-east face slants, so about 20 m2 of rock could be walked into. The rock's own outline is the barrier now. Picture: `docs/overnight_shots/dec26/collision_1_gainlands_cliff.jpg`.
+
+## Part B - collision
+
+**The check** (`bash tools/run_collision_probe.sh`, about 10 minutes): in every walkable area and in both of its states (before and after it is freed) it stands the hero on every place he can reach, 15 cm apart, and compares with everything that is drawn at knee-to-shoulder height. Two kinds of finding:
+
+- **Penetration:** the hero's body is more than 12 cm inside something solid-looking.
+- **Invisible wall:** open-looking ground he cannot stand on, with nothing drawn within 85 cm to explain it.
+
+Grass, flowers, low plants, water, light, smoke and people do not count as solid. A flat painted card (a tree, a stall) counts where it is opaque below 0.9 m, so trunks and legs block and branches and awnings do not.
+
+**The fix.** Each area keeps its old barrier rules and also asks a baked map of what is solid (`data/collision/<area>.res`, 10 cm cells, a 28 cm skin round everything solid). Three rules keep it from getting in the way: it never closes a way the hero could walk without crossing something solid (8 narrow passages were kept open); it leaves stairs and ramps alone; and it only starts once an area is fully built, so nothing in the world moved. A hero who loads an old save standing against a wall walks out normally. Also fixed at the source: the Gainlands cliff (above) and the ruler statues' plinths, which blocked only a 0.9 m circle and nothing at all once the zone was freed.
+
+**After moving things in an area, bake again:** `bash tools/run_collision_bake.sh` (about 15 minutes), then run the probe.
+
+Counts per area (penetrations, then invisible walls; "before" is the game as it was this morning):
+
+| Area | State | Penetrations found | Left | Invisible walls found | Left |
+|---|---|---|---|---|---|
+| Opening forest | start | 6 | 0 | 0 | 0 |
+| Crosspath | before the zones are freed | 251 | 2 | 17 | 17 |
+| Crosspath | after | 246 | 1 | 17 | 17 |
+| The Gainlands | before | 101 | 1 | 10 | 7 |
+| The Gainlands | freed | 99 | 1 | 10 | 7 |
+| The D.N.A. | before | 29 | 0 | 0 | 0 |
+| The D.N.A. | freed | 28 | 0 | 0 | 0 |
+| The Endless Buffet | before | 86 | 2 | 19 | 19 |
+| The Endless Buffet | freed | 86 | 2 | 19 | 19 |
+| The Verdant Dump | before | 227 | 34 | 19 | 12 |
+| The Verdant Dump | freed | 226 | 35 | 22 | 11 |
+| The Capital | before | 455 | 22 | 13 | 11 |
+| The Capital | freed | 371 | 15 | 14 | 12 |
+| **All** | | **2,211** | **115** | **160** | **132** |
+
+Fixed: 2,096 penetrations (95 %) and 28 invisible walls. The counts are from the last full run; one or two small findings come and go between runs. Floating slabs: 0 in every area.
+
+Before and after pictures of the five worst (plan views; the probe has no camera): `docs/overnight_shots/dec26/collision_1_gainlands_cliff.jpg`, `collision_2_dump_drain.jpg`, `collision_3_capital_planters.jpg`, `collision_4_capital_north_ward.jpg`, `collision_5_buffet_west.jpg`.
+
+**What is left** (all on the known list `tools/collision_known.json`; the nightly check fails only on something new; one small finding on the Dump's scree slope shows in some runs only and is on the list too):
+
+- **The Verdant Dump, 35 places (24 m2 together).** The decks of the three bridges and the middle of the stairs, the root ramp and the ladder are left open on purpose: their own steps and arches rise above the walking line, and with the mask on them the way was closed (the reach smoke caught that). The rest are thin slivers along terrace edges.
+- **The Capital, 22 places (under 4 m2 together, the largest 0.6 m2):** kerb planters, the rift frames, the camp, two dead trees in the wasteland.
+- **Crosspath 2, the Gainlands 1, the Buffet 2:** each under 0.4 m2 (a corner of the alchemist's dressing, the abandoned cottage, a sliver of the cliff base, the broccoli giant).
+- **132 invisible walls.** These are older barriers with nothing drawn on them: the largest are in the Gainlands at (56, 63), 30 m2, and four in Crosspath of 10 to 13 m2. I did not remove them: each one changes where the player can go, and some guard things that appear later in the story. See decision 5.
+- Plants (bushes, crops, flowers, low hedges) are walked through, as before.
+
+**Nightly:** `collision_probe` is in the default list of `tools/checks_dec04.sh`. Tests: `tests/world/test_dec26_collision.gd` (10 tests).
+
+**One thing the probe had wrong until tonight:** the camera's fader makes buildings near the lens see-through, and the probe skipped see-through things, so which walls it measured depended on where the hero stood. The bake and the probe now run with the fader off. That added about 35 m2 of real wall to the masks (the two north shops in Crosspath among them).
+
+**Three bot routes changed**, because their straight lines went through things that are solid now: the Crosspath smoke (the hand cart and barrels by the pack shop, the abandoned cottage's corner), the Capital smoke (a camera point inside a kerb planter) and the Dump smoke (its start point). **Trey Pickett moved 1.8 m east in the Gainlands:** a sign board stood right in front of him; the visibility probe had only passed because the hero stood inside that board.
+
+## Part C - maps
+
+Check sheets for all six maps (the painting with the real walkable outline and every marker on it, beside the plain walk grid): `docs/art_review/maps/<area>_check.jpg`. Made by `bash tools/run_map_audit.sh`.
+
+| Map | Result |
+|---|---|
+| The D.N.A. | **Wrong: a red-roofed village on a checkerboard.** The outline is right, the content is not an office. New art asked for: Batch 25 row MAP-WORLD-DNA (Order 4), overlay `docs/art_requests/refs/MAP-DNA-LAYOUT.png` (nine rooms, the red carpet, the stair, the Hall, the way in, 15 labelled places). The current map stays until the art arrives; the new one is asked for at the same square shape and margins, so it drops in with no code change. |
+| Crosspath | Matches. All 28 markers sit on the right buildings and roads. |
+| The Gainlands | Matches. The painting also shows the windmill hill in the north-east, which is not walkable; no marker points there. |
+| The Endless Buffet | Matches (river, lazy Susan, bridges, kitchens). |
+| The Verdant Dump | Matches (terraces, canal, stairs). |
+| The Capital | Matches (districts inside the wall, the wasteland, the camp). |
+
+No marker needed moving in code.
+
+## Parts D and E - story art
+
+Full review: `docs/art_review/story_art_review.md` (a table of every picture with its score, problems and recommendation, and a style bible at the end). Contact sheets: `docs/art_review/story_art_sheet.jpg` and `story_art_ch1` to `ch9`.
+
+- 54 story pictures scored; the average is about 8 of 10. **33 keep, 16 repaint, 2 recreate**, 3 are no longer shown.
+- Nothing has extra fingers or melted faces. The problems are consistency and story match: modern junk in the Dump, the Wanderer's cloak in three colours, Agnes painted as a solid green lady instead of her approved blue ghost, and two rendering styles.
+
+**Top 10 to fix:** 1 LOAD-DUMP (rusted cars) · 2 TITLE-KEYART and TITLE-KEYART-NIGHT (trucks and a steel crane in the Dump corner) · 3 STORY-CLENCH-THRONE (a different room and guards from the next picture) · 4 STORY-PRIMM-FALL (a different-looking Wanderer) · 5 STORY-WONDER (the impostor is smoke here, porcelain before) · 6 LOAD-GAINLANDS (a human thrower; the game's is a stone troll) · 7 STORY-EPI-TOGETHER (the wrong moment for its words) · 8 STORY-EPI-FILE-COMPLETE and STORY-VACANCY (Agnes) · 9 STORY-EPI-DECREE (the wrong word crossed out) · 10 STORY-WAKE-NIGHT (the caption's hooded figure is missing).
+
+**Part E:** the Verdant Dump loading picture really is full of rusted cars (six car bodies, wheels, steel derricks, a railway bridge). Its row asks for fairy-tale junk (carts, barrels, kettles, shields, lanterns), critters drawn like the Refusemancer unit cards (named by card id), the moss-green grade, and lists every reference. Other Dump art with modern junk: the Dump corner of the title pictures and the credits panorama, the zone title banner (two bottle caps), and four zone-kit pieces (junk mountain, dumpster throne, tyre stack, scrap pile) plus a birch growing through a tyre. All have rows.
+
+## Batch 25 rows added (in order; rows 1 and 2 were there and are unchanged)
+
+| Order | ID | What |
+|---|---|---|
+| 3 | LOAD-DUMP | Repaint: no cars, fairy-tale junk, critters |
+| 4 | MAP-WORLD-DNA | New: the office floor plan |
+| 5 | ZONE-TITLE-DUMP | Repaint, optional: two bottle caps |
+| 6 | TITLE-KEYART | Repaint: the Dump corner |
+| 7 | TITLE-KEYART-NIGHT | Repaint: the same corner |
+| 8 | STORY-CLENCH-THRONE | Recreate |
+| 9 | STORY-PRIMM-FALL | Repaint: the Wanderer |
+| 10 | LOAD-GAINLANDS | Repaint: Big Hurl, the Wanderer's face |
+| 11 | STORY-WONDER | Repaint: the impostor, the dish |
+| 12 | STORY-EPI-FILE-COMPLETE | Repaint: Agnes |
+| 13 | STORY-VACANCY | Repaint: Agnes |
+| 14 | STORY-EPI-TOGETHER | Recreate |
+| 15 | STORY-EPI-DECREE | Repaint: the crossed-out word |
+| 16 | STORY-WAKE-NIGHT | Repaint: add Elowen |
+| 17 | STORY-CREDITS-PANORAMA | Repaint: the Dump corner |
+| 18 | STORY-RESCUE | Repaint: the cloak |
+| 19 | STORY-MEMORY-4 | Repaint: the dumbbell, the boy's age |
+| 20 | STORY-MEMORY-2 | Repaint: modern lab fittings |
+| 21 | STORY-SEVER | Repaint: fingers |
+| 22 | DUMP-HERO-JUNK-MOUNTAIN | Repaint: no modern junk |
+| 23 | DUMP-HERO-THRONE-DUMPSTER | Repaint |
+| 24 | DUMP-PROP-TYRE | Repaint |
+| 25 | DUMP-TREE-BIRCH | Repaint |
+| 26 | DUMP-PROP-SCRAPPILE | Repaint |
+
+Reference pictures: `docs/art_requests/refs/` (the D.N.A. overlay and three crops). They were not copied to the Drive.
+
+## Part F - UI
+
+1. **Map legend:** the line reads "Someone to talk to". The bright bubble marker is unchanged.
+2. **Save notice:** saving by hand, to a new slot or over an old one, shows a small "Game saved" toast at the top for 2 seconds, in the game's toast style, readable from a couch. **Autosaves show no toast** (they come every few minutes; the small corner indicator is theirs). A save that fails shows "Save failed: " and the reason for 5 seconds, writes it to the log, and the save screen shows the same line; a failed autosave says so too, at most once a minute. Tests: `tests/test_dec26_rip_and_save.gd` (7 tests, both cases).
+
+## Checks
+
+All on the final code and masks, one Godot at a time, under the save guard (real saves unchanged in every run). Logs: `_logs/dec26c/checks.txt` and `_logs/dec26e/checks.txt`.
+
+| Check | Result |
+|---|---|
+| Test shards (60) | 4,844 of 4,847 passed, 1 failing, 2 pending. The one failure was a test that pinned Trey's old Gainlands spot; the test was updated and passes. The whole suite was not run again after that one-line test change. |
+| Card audit | 0 failing (cards, items, interactions, equipment 94, encounter rules 181) |
+| Collision probe | OK: 115 penetrations and 132 invisible walls, 0 new |
+| Draft smoke | OK, 563 checks, 0 failed |
+| Walk smokes (Buffet, D.N.A., Capital, Crosspath, Gainlands, Dump, hub, reach) | All OK; reach: 38 targets, 0 failed |
+| Gamepad smoke | OK |
+| Probes: NPC visibility, feet, bunting, marker, building overlap, fade, quest hand-in, sign walkway, arrow sign, rift station, debug mesh, hover | All pass (NPC visibility 237 checks, marker 784, hand-in 33) |
+| Story bots, one after another: Gainlands, Buffet, D.N.A., Dump | All four finished with every item checked, about 12 minutes each |
+| Soak | 25 minutes, 2,013 steps, 0 issues |
+
+Two things the checks caught on the way, both fixed: the mask closed the Dump's arched centre bridge and stairs (the reach smoke was sent a long way round and stuck), and Trey stood behind a sign board in the Gainlands.
+
+## Builds
+
+Your Godot was closed, so both builds were made. Version 1.0.0, normal first.
+
+| Build | Zip | Exported smoke | Three play checks | Test bug report |
+|---|---|---|---|---|
+| Normal | `builds/TheWaywardPath-v1.0.0-windows.zip` (836 MB) | Passed | a, b, c: all passed (and the seed-save step) | Passed |
+| Slim (custom template, 60 MB executable) | `builds/TheWaywardPath-v1.0.0-windows-slim.zip` (818 MB) | Passed | a, b, c: all passed (and the seed-save step) | Passed |
+
+Nothing was uploaded. `project.godot` and `ui/game_theme.tres` are exactly as you left them (compared byte for byte after the builds).
+
+## What is left
+
+- The 115 small penetrations and 132 invisible walls listed under Part B.
+- The before and after pictures for collision are plan views from the probe, not game screenshots.
+- No "before" game shot of the Pump box: it was removed before I thought to take one.
+- The D.N.A. map and the 23 story-art rows wait for art. Nothing in the game changed for them.
+- The Batch 25 reference pictures are not on the Drive.
+- Shredna, Raelynn and Greta keep their names until you decide (decision 2).
+
+## Decisions for you (each with a recommendation)
+
+1. **Rip's name.** Keep Rip, or Tearence or Shredward. Recommendation: keep Rip; it is already the portrait's name.
+2. **Three more travel NPCs with a woman's name and a man's portrait:** Shredna and Raelynn (rippers), Greta (a thrower shown as Big Hurl). Recommendation: rename them the same way (no new art needed).
+3. **The Wanderer's cloak:** teal (12 story pictures), green (3) or grey-brown (portrait, title, credits). Recommendation: teal; the rows already say so.
+4. **Two new pictures and one addition** in Batch 25 (STORY-CLENCH-THRONE, STORY-EPI-TOGETHER, Elowen in STORY-WAKE-NIGHT). Recommendation: do them; drop them if the batch is too big.
+5. **The 132 invisible walls** are old barriers with nothing drawn on them. Recommendation: a follow-up pass that goes through them one by one with shots, because removing one changes where the player can walk.
+6. **Autosaves show no toast.** Recommendation: keep it that way; say so if you want a small "Autosaved".
+
+---
+
 # Dec 25 - Foil Fenwick's sign moved back to the front of his house
 
 Brief: `docs/prompts/fable_dec25_fenwick.md`. Tag at the start: `pre-dec25`. Godot 4.7.2 only. Nothing was uploaded.
