@@ -3,7 +3,7 @@
     python steam/tools/make_assets.py
 
 Sources (nothing new is drawn; every picture is a crop, a resize or a layering of approved art):
-  - G:/My Drive/Card Game Art/Approved_KeyArt/ (TITLE-KEYART, LOAD-TOWN, STEAM-HERO, LOGO-WORDMARK, APP-ICON)
+  - G:/My Drive/Card Game Art/Approved_KeyArt/ (TITLE-KEYART, LOAD-TOWN, STEAM-HERO-4K, LOGO-WORDMARK, APP-ICON)
   - steam/screenshots/source/battle_board.jpg (a 1920x1080 frame of the running game, for the "battle" variant)
 Sizes are the Steamworks sizes checked on Dec 23 2026 (steam/steamworks_facts_dec23.md).
 """
@@ -130,8 +130,13 @@ def main() -> int:
     save(place(cover(key, 748, 896, (0.30, 0.5)), full, (0.5, 0.17), 0.90), "vertical_capsule.png", (748, 896))
     save(place(cover(key, 600, 900, (0.27, 0.5)), full, (0.5, 0.15), 0.92), "library_capsule.png", (600, 900))
 
-    # --- Library hero 3840x1240: art only, no text. The source is 2206x713, so this is a 1.74x enlargement. ---
-    hero = art("STEAM-HERO").convert("RGB").resize((3840, 1240), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2.0, 60, 2))
+    # --- Library hero 3840x1240: art only, no text. Batch 25 (Dec 27): STEAM-HERO-4K is painted at the native size and is used
+    # as it is, pixel for pixel (no crop, no resize, no sharpening). Without it the older STEAM-HERO (2206x713) is enlarged 1.74x. ---
+    if os.path.exists(os.path.join(KEYART, "STEAM-HERO-4K.png")):
+        hero = art("STEAM-HERO-4K").convert("RGB")
+        assert hero.size == (3840, 1240), "STEAM-HERO-4K is %s, wanted 3840x1240" % (hero.size,)
+    else:
+        hero = art("STEAM-HERO").convert("RGB").resize((3840, 1240), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2.0, 60, 2))
     save(hero, "library_hero.png", (3840, 1240))
 
     # --- Library logo: the wordmark alone on transparency, 1280 wide ---

@@ -9,25 +9,25 @@ Written by `python steam/tools/check_kit.py`. Every file is measured, not assume
 
 | Check | Result | Measured |
 |---|---|---|
-| header_capsule_A_wanderer.png | PASS | 920x430 PNG, 727 KB |
+| header_capsule_A_wanderer.png | PASS | 920x430 PNG, 788 KB |
 | header_capsule_B_battle.png | PASS | 920x430 PNG, 707 KB |
 | header_capsule_C_town.png | PASS | 920x430 PNG, 692 KB |
-| small_capsule_A_words.png | PASS | 462x174 PNG, 146 KB |
-| small_capsule_B_full_logo.png | PASS | 462x174 PNG, 157 KB |
-| small_capsule_C_wanderer.png | PASS | 462x174 PNG, 154 KB |
-| main_capsule_A_wanderer.png | PASS | 1232x706 PNG, 1468 KB |
+| small_capsule_A_words.png | PASS | 462x174 PNG, 160 KB |
+| small_capsule_B_full_logo.png | PASS | 462x174 PNG, 169 KB |
+| small_capsule_C_wanderer.png | PASS | 462x174 PNG, 162 KB |
+| main_capsule_A_wanderer.png | PASS | 1232x706 PNG, 1582 KB |
 | main_capsule_B_battle.png | PASS | 1232x706 PNG, 1489 KB |
 | main_capsule_C_town.png | PASS | 1232x706 PNG, 1280 KB |
-| vertical_capsule.png | PASS | 748x896 PNG, 1095 KB |
-| library_capsule.png | PASS | 600x900 PNG, 873 KB |
-| library_header.png | PASS | 920x430 PNG, 727 KB |
-| library_hero.png | PASS | 3840x1240 PNG, 6137 KB |
+| vertical_capsule.png | PASS | 748x896 PNG, 1154 KB |
+| library_capsule.png | PASS | 600x900 PNG, 921 KB |
+| library_header.png | PASS | 920x430 PNG, 788 KB |
+| library_hero.png | PASS | 3840x1240 PNG, 5482 KB |
 | library_logo.png | PASS | 1280x641 PNG, 905 KB |
 | app_icon_184.jpg | PASS | 184x184 JPEG, 31 KB |
 | shortcut_icon_512.png | PASS | 512x512 PNG, 384 KB |
-| event_cover_800x450.png | PASS | 800x450 PNG, 658 KB |
-| event_header_1920x622.png | PASS | 1920x622 PNG, 1772 KB |
-| page_background_1438x810.png | PASS | 1438x810 PNG, 733 KB |
+| event_cover_800x450.png | PASS | 800x450 PNG, 712 KB |
+| event_header_1920x622.png | PASS | 1920x622 PNG, 1959 KB |
+| page_background_1438x810.png | PASS | 1438x810 PNG, 808 KB |
 | library_logo.png has a transparent background | PASS | RGBA |
 | no file of an unknown size in assets/ | PASS | none |
 

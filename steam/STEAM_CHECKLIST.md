@@ -73,7 +73,7 @@ All files are in `assets/` at the exact size. `assets/thumbnail_check.jpg` shows
 | Page Background (optional) | `page_background_1438x810.png` | 1438x810 |
 | Library Capsule | `library_capsule.png` | 600x900 |
 | Library Header | `library_header.png` | 920x430 |
-| Library Hero | `library_hero.png` (made by `python steam/tools/make_assets.py`; not in git because of its size) | 3840x1240 |
+| Library Hero | `library_hero.png` (made by `python steam/tools/make_assets.py`; not in git because of its size). **Dec 27:** now the native painting STEAM-HERO-4K, used pixel for pixel; the Wanderer stands inside the 860x380 centre that Steam always shows | 3840x1240 |
 | Library Logo | `library_logo.png`; after upload choose the position **centred bottom** or **bottom left** | 1280x641 |
 | App Icon (community icon) | `app_icon_184.jpg` | 184x184 |
 | Shortcut Icon | `shortcut_icon_512.png` | 512x512 |
@@ -179,7 +179,7 @@ You decide the date.
 | A support email address | you | also where bug reports go |
 | What happens to the free itch.io version | you | `price_research.md`, last section |
 | App ID and Depot ID into the upload command | you | `steampipe/README.md` |
-| A native 3840-wide library hero (the current one is enlarged 1.74 times) | ChatGPT, then me | `docs/art_requests/batch25.csv` |
+| ~~A native 3840-wide library hero~~ **Done Dec 27** (Batch 25, STEAM-HERO-4K). The capsules, the library capsule, the event pictures and the page background were re-made from the new title picture the same day; `preview/checks.md` passes 66 of 66 | done | `assets/README.md` |
 | Achievement icons (31 pairs), if achievements ship | ChatGPT or cut from existing art, then me | `achievements_draft.md` |
 | Building achievements (GodotSteam) | me, after your yes | `achievements_draft.md`, the plan |
 | Steam Deck: text size, on-screen keyboard, a test on a real Deck | you (the device), me (the fixes) | `deck_readiness.md` |
