@@ -1198,6 +1198,7 @@ func _enter_field(card: CardInstance, chosen: int, played_from_hand: bool, targe
 	card.exhausted = false
 	card.damage = 0
 	card.entered_turn = turn
+	card.arrival += 1
 	if card.data.is_unit():
 		_apply_static_equipment_grants(card, player)
 		if StaticEffects.enters_exhausted(self, card.owner):
@@ -2076,6 +2077,7 @@ func check_state() -> void:
 		if is_over():
 			return
 		var dying: Array[CardInstance] = []
+		var arrivals: Array[int] = []
 		for player: PlayerState in players:
 			for card: CardInstance in player.field:
 				if not card.data.is_unit():
@@ -2083,13 +2085,20 @@ func check_state() -> void:
 				var defense: int = get_defense(card)
 				if defense <= 0:
 					dying.append(card)
+					arrivals.append(card.arrival)
 				elif card.damage >= defense or card.toxic_hit:
 					if not unit_has_keyword(card, CardEnums.Keyword.UNBREAKABLE):
 						dying.append(card)
+						arrivals.append(card.arrival)
 		if dying.is_empty():
 			break
-		for card: CardInstance in dying:
-			destroy_unit(card)
+		for index: int in range(dying.size()):
+			# Dec 27 (Part B, Permission to Die - Denied): the death of an earlier unit in this list can run a check of its own (its
+			# "when this dies" ability resolves), which already kills a later unit of the list; a trap brings that one back; and this
+			# loop then destroyed the returned unit, unhurt, a second time. A unit that has entered the field again since the list
+			# was made is a new arrival: this list has nothing to say about it (the next pass looks at it afresh).
+			if dying[index].arrival == arrivals[index]:
+				destroy_unit(dying[index])
 	_resolve_losses()
 	if not script_runs.is_empty() and script_busy == 0:
 		EncounterScripts.check(self)
@@ -2376,6 +2385,10 @@ func _resolve_event_ability(card: CardInstance, ability: CardAbility, data: Dict
 	_bind_host(ctx, card, ctx.trigger)
 	if not AbilityRunner.condition_holds_for(ability, ctx):
 		return
+	# Dec 27 (Part B): a trap that only brings the dead unit back stays set when there is nothing to bring back (a token, which
+	# never reaches a Refuse Pile; a unit that another effect already returned or took away). It used to spring for nothing.
+	if is_trap and _only_returns_trigger(ability) and not in_refuse_pile(ctx.trigger):
+		return
 	if ability.once:
 		card.used_abilities.append(ability_index)
 	if is_trap:
@@ -2398,6 +2411,25 @@ func _resolve_event_ability(card: CardInstance, ability: CardAbility, data: Dict
 			return
 		TargetResolver.auto_targets(ctx)
 		AbilityRunner.resolve(ctx)
+
+
+## True when everything the ability does is "Reinstate the card that triggered it" (Permission to Die - Denied).
+func _only_returns_trigger(ability: CardAbility) -> bool:
+	if ability.effects.is_empty():
+		return false
+	for fx: CardAbility.Fx in ability.effects:
+		if fx.name != "reinstate" or fx.args.is_empty() or str(fx.args[0]) != "trig":
+			return false
+	return true
+
+
+func in_refuse_pile(card: CardInstance) -> bool:
+	if card == null:
+		return false
+	for player: PlayerState in players:
+		if player.refuse_pile.has(card):
+			return true
+	return false
 
 
 ## The Tools attached to a unit.

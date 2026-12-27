@@ -60,6 +60,9 @@ var entered_turn: int = 0
 var creator: int = -1
 ## Brief 14: Toxic damage was dealt to this unit (it is destroyed at the next check unless Unbreakable).
 var toxic_hit: bool = false
+## Dec 27 (Part B): how many times this card has entered the field. A unit that died and was brought back (Reinstate, Restless Dead) is a
+## new arrival: a list of dying units made before it left must not destroy it a second time (`GameState.check_state`). Never reset.
+var arrival: int = 0
 ## Fable Nov 21 castle (Part 5.3): a card the Mirrors rule copied into this hand - its Path pips may be paid with energy of any Path.
 var any_path_cost: bool = false
 
@@ -105,6 +108,10 @@ func reset() -> void:
 	entered_turn = 0
 	creator = -1
 	toxic_hit = false
+	# Dec 27 (Part B): a card that leaves the field is a fresh copy in every way (these two were kept: the Wild Growth count and the
+	# names of who gave which keyword)
+	overgrowth_stacks = 0
+	keyword_sources.clear()
 	owner = real_owner
 
 
@@ -191,4 +198,5 @@ func clone() -> CardInstance:
 	copy.entered_turn = entered_turn
 	copy.creator = creator
 	copy.toxic_hit = toxic_hit
+	copy.arrival = arrival
 	return copy

@@ -31,7 +31,7 @@ const GLOSSARY: Dictionary = {
 	"Exhaust": "An exhausted card is spent until it refreshes at the start of its controller's turn.",
 	"Activate": "Using an ability. Activated abilities can only be used on your own turn.",
 	"Shred": "Removed from the game for good.",
-	"Reinstate": "A unit from a Refuse Pile enters the field.",
+	"Reinstate": "A unit card from a Refuse Pile enters the field as a fresh copy: no damage, no buffs or other changes, no Tools. It is ready but Just Arrived, and its \"enters\" abilities happen. Tokens cannot be Reinstated: they never reach a Refuse Pile.",
 	"Send back": "Returns a card to its owner's hand. Tokens vanish.",
 	"Brawl": "Two units deal damage equal to their attack to each other.",
 	"Plate": "The unit becomes a 1/1 Snack token with no abilities. A card that Plates \"target unit\" takes any unit, however big; a card that names a limit (attack 3 or less) takes only the small ones.",

@@ -462,9 +462,17 @@ static func _damage_divided(fx: CardAbility.Fx, ctx: AbilityContext) -> bool:
 static func _destroy(fx: CardAbility.Fx, ctx: AbilityContext) -> bool:
 	var state: GameState = ctx.state
 	var destroyed: Array[CardInstance] = []
-	for card: CardInstance in _cards(fx.args[0], ctx):
-		if state.destroy_card(card):
-			destroyed.append(card)
+	var cards: Array[CardInstance] = _cards(fx.args[0], ctx)
+	var arrivals: Array[int] = []
+	for card: CardInstance in cards:
+		arrivals.append(card.arrival)
+	for index: int in range(cards.size()):
+		# Dec 27 (Part B): a unit of this list that already died while an earlier one was destroyed, and came back (a trap), is a new
+		# arrival; one "destroy" does not kill the same unit twice
+		if cards[index].arrival != arrivals[index]:
+			continue
+		if state.destroy_card(cards[index]):
+			destroyed.append(cards[index])
 	var as_array: Array = []
 	for card: CardInstance in destroyed:
 		as_array.append(card)

@@ -1601,6 +1601,10 @@ func _on_died(event: GameEvent) -> void:
 	views.erase(event.card)
 	zones.erase(event.card)
 	order.erase(event.card)
+	# Dec 27 (Part B): a unit that dies in combat and is Reinstated at once comes back out of the fight (it was drawn in its
+	# attack or block place until the combat ended)
+	attacking.erase(event.card)
+	blockers.erase(event.card)
 	_sfx(BattleSounds.death(view.data))
 	var color: Color = UIStyle.affinity_color(view.data.color) if view.data != null else Color.WHITE
 	var pile_owner: int = int(view.get_meta("owner", 0))
