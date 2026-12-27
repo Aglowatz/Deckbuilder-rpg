@@ -3,64 +3,10 @@
 "area": "town",
 "state": "mid",
 "kind": "penetration",
-"x": 15.8,
-"z": -4.3,
-"m2": 3.46,
-"what": "Town/Building_item_vendor/Body + Town/Building_storeroom/Body"
-},
-{
-"area": "town",
-"state": "mid",
-"kind": "penetration",
-"x": 10.7,
-"z": -6.9,
-"m2": 1.84,
-"what": "Town/Building_storeroom/Body"
-},
-{
-"area": "town",
-"state": "mid",
-"kind": "penetration",
-"x": 21.3,
-"z": -0.1,
-"m2": 1.71,
-"what": "Town/Building_item_vendor/Body"
-},
-{
-"area": "town",
-"state": "mid",
-"kind": "penetration",
-"x": 21.9,
-"z": -4.0,
-"m2": 1.62,
-"what": "Town/Building_item_vendor/Body"
-},
-{
-"area": "town",
-"state": "mid",
-"kind": "penetration",
-"x": 9.0,
-"z": 0.0,
-"m2": 0.95,
-"what": "Town/Building_storeroom/Body"
-},
-{
-"area": "town",
-"state": "mid",
-"kind": "penetration",
-"x": 36.9,
-"z": 20.1,
-"m2": 0.72,
-"what": "Town/Building_alchemist/Body + TownSquare/KitBatches/Batch_-9223371014820326751_"
-},
-{
-"area": "town",
-"state": "mid",
-"kind": "penetration",
 "x": 37.0,
 "z": 19.2,
 "m2": 0.32,
-"what": "AlchemistDressing/@MeshInstance3D@737 + Town/Building_alchemist/Body + Alchemist"
+"what": "AlchemistDressing/@MeshInstance3D@736 + Town/Building_alchemist/Body + Alchemist"
 },
 {
 "area": "town",
@@ -489,6 +435,42 @@
 "area": "refusemancer",
 "state": "mid",
 "kind": "penetration",
+"x": 76.0,
+"z": 104.0,
+"m2": 4.99,
+"what": "Heap/Land + Heap/Stairs_stairs_east/Body"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 80.0,
+"z": 104.0,
+"m2": 4.93,
+"what": "Heap/Land + Heap/Stairs_stairs_east/Body"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 48.0,
+"z": 68.0,
+"m2": 3.6,
+"what": "Heap/Stairs_stairs_mid/Body + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 62.5,
+"z": 68.5,
+"m2": 2.07,
+"what": "Heap/Land + Heap/RootRamp_root_ramp/Body"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
 "x": 33.8,
 "z": 99.0,
 "m2": 1.8,
@@ -498,10 +480,55 @@
 "area": "refusemancer",
 "state": "mid",
 "kind": "penetration",
+"x": 51.9,
+"z": 62.0,
+"m2": 0.92,
+"what": "Heap/Land + Heap/Stairs_stairs_mid/Body"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 64.8,
+"z": 55.0,
+"m2": 0.9,
+"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
 "x": 44.2,
 "z": 89.1,
 "m2": 0.88,
 "what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 51.9,
+"z": 68.0,
+"m2": 0.83,
+"what": "Heap/Land + Heap/Stairs_stairs_mid/Body"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 63.8,
+"z": 56.5,
+"m2": 0.76,
+"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 65.2,
+"z": 56.5,
+"m2": 0.76,
+"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
 },
 {
 "area": "refusemancer",
@@ -525,6 +552,42 @@
 "area": "refusemancer",
 "state": "mid",
 "kind": "penetration",
+"x": 44.9,
+"z": 62.1,
+"m2": 0.54,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 65.4,
+"z": 57.0,
+"m2": 0.38,
+"what": "Heap/RootRamp_root_ramp/Body"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 63.5,
+"z": 57.1,
+"m2": 0.36,
+"what": "Heap/RootRamp_root_ramp/Body"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 66.8,
+"z": 66.5,
+"m2": 0.29,
+"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
 "x": 74.7,
 "z": 99.9,
 "m2": 0.36,
@@ -543,6 +606,42 @@
 "area": "refusemancer",
 "state": "mid",
 "kind": "penetration",
+"x": 48.5,
+"z": 66.8,
+"m2": 0.2,
+"what": "ZoneDressing/@MultiMeshInstance3D@5482 + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 48.8,
+"z": 66.0,
+"m2": 0.2,
+"what": "ZoneDressing/@MultiMeshInstance3D@5482"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 66.0,
+"z": 60.9,
+"m2": 0.2,
+"what": "Heap/RootRamp_root_ramp/Body"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 64.3,
+"z": 69.2,
+"m2": 0.2,
+"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
 "x": 45.1,
 "z": 98.4,
 "m2": 0.25,
@@ -556,6 +655,24 @@
 "z": 99.9,
 "m2": 0.2,
 "what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 65.2,
+"z": 58.4,
+"m2": 0.13,
+"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 62.4,
+"z": 69.5,
+"m2": 0.11,
+"what": "Heap/RootRamp_root_ramp/Body"
 },
 {
 "area": "refusemancer",
@@ -600,6 +717,15 @@
 "x": 43.8,
 "z": 99.9,
 "m2": 0.09,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 66.9,
+"z": 54.3,
+"m2": 0.07,
 "what": "Heap/Land"
 },
 {
@@ -1164,15 +1290,6 @@
 "area": "town",
 "state": "freed",
 "kind": "invisible",
-"x": 10.2,
-"z": -4.2,
-"m2": 2.07,
-"what": ""
-},
-{
-"area": "town",
-"state": "freed",
-"kind": "invisible",
 "x": 18.3,
 "z": -21.6,
 "m2": 1.89,
@@ -1204,6 +1321,24 @@
 "z": -2.1,
 "m2": 0.81,
 "what": ""
+},
+{
+"area": "town",
+"state": "freed",
+"kind": "invisible",
+"x": 10.8,
+"z": -3.9,
+"m2": 0.72,
+"what": ""
+},
+{
+"area": "beefcake",
+"state": "freed",
+"kind": "penetration",
+"x": 101.4,
+"z": 37.8,
+"m2": 1.1,
+"what": "Gainlands/@Node3D@8239/@Node3D@8197/@MeshInstance3D@8223"
 },
 {
 "area": "beefcake",
@@ -1284,7 +1419,7 @@
 "x": 45.6,
 "z": 67.2,
 "m2": 0.11,
-"what": "@Node3D@9977/@MeshInstance3D@9989 + @Node3D@9977/@MeshInstance3D@9990"
+"what": "@Node3D@9976/@MeshInstance3D@9988 + @Node3D@9976/@MeshInstance3D@9989"
 },
 {
 "area": "gourmand",
@@ -1470,6 +1605,42 @@
 "area": "refusemancer",
 "state": "freed",
 "kind": "penetration",
+"x": 76.0,
+"z": 104.0,
+"m2": 4.99,
+"what": "Heap/Land + Heap/Stairs_stairs_east/Body"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 80.0,
+"z": 104.0,
+"m2": 4.93,
+"what": "Heap/Land + Heap/Stairs_stairs_east/Body"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 48.0,
+"z": 68.0,
+"m2": 3.6,
+"what": "Heap/Stairs_stairs_mid/Body + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 62.5,
+"z": 68.5,
+"m2": 2.07,
+"what": "Heap/Land + Heap/RootRamp_root_ramp/Body"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
 "x": 33.8,
 "z": 99.0,
 "m2": 1.8,
@@ -1479,10 +1650,55 @@
 "area": "refusemancer",
 "state": "freed",
 "kind": "penetration",
+"x": 51.9,
+"z": 62.0,
+"m2": 0.92,
+"what": "Heap/Land + Heap/Stairs_stairs_mid/Body"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 64.8,
+"z": 55.0,
+"m2": 0.9,
+"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
 "x": 44.2,
 "z": 89.1,
 "m2": 0.88,
 "what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 51.9,
+"z": 68.0,
+"m2": 0.83,
+"what": "Heap/Land + Heap/Stairs_stairs_mid/Body"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 63.8,
+"z": 56.5,
+"m2": 0.76,
+"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 65.2,
+"z": 56.5,
+"m2": 0.76,
+"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
 },
 {
 "area": "refusemancer",
@@ -1506,6 +1722,42 @@
 "area": "refusemancer",
 "state": "freed",
 "kind": "penetration",
+"x": 44.9,
+"z": 62.1,
+"m2": 0.54,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 65.4,
+"z": 57.0,
+"m2": 0.38,
+"what": "Heap/RootRamp_root_ramp/Body"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 63.5,
+"z": 57.1,
+"m2": 0.36,
+"what": "Heap/RootRamp_root_ramp/Body"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 66.8,
+"z": 66.5,
+"m2": 0.29,
+"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
 "x": 74.7,
 "z": 99.9,
 "m2": 0.36,
@@ -1524,6 +1776,42 @@
 "area": "refusemancer",
 "state": "freed",
 "kind": "penetration",
+"x": 48.5,
+"z": 66.8,
+"m2": 0.2,
+"what": "ZoneDressing/@MultiMeshInstance3D@11229 + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 48.8,
+"z": 66.0,
+"m2": 0.2,
+"what": "ZoneDressing/@MultiMeshInstance3D@11229"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 66.0,
+"z": 60.9,
+"m2": 0.2,
+"what": "Heap/RootRamp_root_ramp/Body"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 64.3,
+"z": 69.2,
+"m2": 0.2,
+"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
 "x": 45.1,
 "z": 98.4,
 "m2": 0.25,
@@ -1537,6 +1825,24 @@
 "z": 99.9,
 "m2": 0.2,
 "what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 65.2,
+"z": 58.4,
+"m2": 0.13,
+"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 62.4,
+"z": 69.5,
+"m2": 0.11,
+"what": "Heap/RootRamp_root_ramp/Body"
 },
 {
 "area": "refusemancer",
@@ -1581,6 +1887,15 @@
 "x": 43.8,
 "z": 99.9,
 "m2": 0.09,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 66.9,
+"z": 54.3,
+"m2": 0.07,
 "what": "Heap/Land"
 },
 {
@@ -1725,7 +2040,7 @@
 "x": 10.3,
 "z": 45.3,
 "m2": 0.79,
-"what": "Capital/@Node3D@11493/DistrictHouse_refusemancer/Detail"
+"what": "Capital/@Node3D@11492/DistrictHouse_refusemancer/Detail"
 },
 {
 "area": "final",
@@ -1734,7 +2049,7 @@
 "x": 68.4,
 "z": 49.8,
 "m2": 0.2,
-"what": "Capital/PlazaStatics/KitBatches/Batch_-9223367477075893816_0_0"
+"what": "Capital/PlazaStatics/KitBatches/Batch_-9223367475129737675_0_0"
 },
 {
 "area": "final",
@@ -1743,7 +2058,7 @@
 "x": 70.5,
 "z": 92.2,
 "m2": 0.11,
-"what": "Wasteland/@Node3D@12532/@Node3D@12531/Body"
+"what": "Wasteland/@Node3D@12531/@Node3D@12530/Body"
 },
 {
 "area": "final",
@@ -1752,7 +2067,7 @@
 "x": 43.5,
 "z": 98.7,
 "m2": 0.11,
-"what": "Wasteland/@Node3D@12512/@Node3D@12511/Body"
+"what": "Wasteland/@Node3D@12511/@Node3D@12510/Body"
 },
 {
 "area": "final",
@@ -1815,7 +2130,7 @@
 "x": 95.8,
 "z": 9.6,
 "m2": 0.09,
-"what": "Capital/@Node3D@11842/Body"
+"what": "Capital/@Node3D@11841/Body"
 },
 {
 "area": "final",

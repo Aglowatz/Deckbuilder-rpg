@@ -207,11 +207,19 @@ func _use_spot(zone: HeapScene, id: String, shot_name: String, opens_screen: boo
 		var near: Vector3 = spot.position + dir * maxf(spot.radius - 0.3, 0.8)
 		if zone.builder.is_walkable(near):
 			stand = near
-			start = near + dir * 3.5
-			if not zone.builder.is_walkable(start):
-				start = near + dir * 1.5
-			if not zone.builder.is_walkable(start):
-				start = near
+			# Dec 26: the start is a point the hero can walk from in a straight line (as in the Capital's smoke since Dec 9); it was only
+			# checked for standing room, and things between it and the spot are solid now
+			start = near
+			for back: float in [3.5, 2.5, 1.5]:
+				var from: Vector3 = near + dir * back
+				var clear: bool = true
+				for i: int in range(int(back / 0.25) + 1):
+					if not zone.builder.is_walkable(from.lerp(near, float(i) / float(int(back / 0.25)))):
+						clear = false
+						break
+				if clear:
+					start = from
+					break
 			break
 	_teleport(zone, start)
 	await _walk_to(zone, stand, 0.9, 8.0)

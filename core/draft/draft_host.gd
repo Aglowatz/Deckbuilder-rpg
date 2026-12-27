@@ -29,7 +29,7 @@ const ANCHOR: String = "spawn"
 const FALLBACK_ANCHOR: String = "quiz"
 const OFFSET: Vector3 = Vector3(2.6, 0.0, 2.4)
 const ZONE_SPOTS: Dictionary = {
-	"beefcake": Vector3(5.0, 0.0, -15.5),
+	"beefcake": Vector3(6.8, 0.0, -15.5),  # Dec 26: 1.8 m east; at 5.0 a sign board stood right in front of him as the camera sees him
 	"gourmand": Vector3(-5.5, 0.0, -13.5),
 	"refusemancer": Vector3(8.0, 0.0, -11.0),
 	"necrocrat": Vector3(-22.5, 0.0, -8.5),

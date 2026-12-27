@@ -156,6 +156,10 @@ func on_grown_bridge(pos: Vector3) -> bool:
 	return layout.bridge_fraction(bridge, pos.x, pos.z) <= float(bridge_progress.get(bridge.id, 0.0)) + 0.0001
 
 
+func on_sloped_way(pos: Vector3) -> bool:
+	return layout.ramp_at(pos.x, pos.z) != null
+
+
 func height_at(pos: Vector3) -> float:
 	var surface: HeapLayout.Surface = layout.surface_at(pos.x, pos.z)
 	if surface == HeapLayout.Surface.BRIDGE:

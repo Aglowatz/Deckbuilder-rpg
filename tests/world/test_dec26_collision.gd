@@ -216,3 +216,31 @@ func test_the_cliff_beside_brock_stops_the_hero() -> void:
 	for offset: Vector3 in [Vector3(0, 0, 1.2), Vector3(1.2, 0, 0), Vector3(-1.2, 0, 0), Vector3(0, 0, -1.2)]:
 		near_brock = near_brock or builder.is_walkable(brock + offset)
 	assert_true(near_brock, "the ground by Brock is open")
+
+
+func test_the_dump_stairs_and_ramps_carry_no_mask() -> void:
+	# the reach smoke could not climb the central stairs: the steps counted as a wall across the way
+	var heap: HeapBuilder = HeapBuilder.new()
+	heap.layout.build_cached()
+	var plain: WalkableArea = WalkableArea.new()
+	assert_false(plain.on_sloped_way(Vector3.ZERO), "an area without stairs says so")
+	var mask: SolidMask = load("res://data/collision/refusemancer.res") as SolidMask
+	assert_not_null(mask, "the Dump has a baked mask")
+	assert_gt(heap.layout.ramps.size(), 0, "the Dump has ways between its terraces")
+	var blocked: int = 0
+	var asked: int = 0
+	for ramp: HeapLayout.Ramp in heap.layout.ramps:
+		var rect: Rect2 = ramp.rect.grow(-0.15)
+		var x: float = rect.position.x
+		while x <= rect.end.x:
+			var z: float = rect.position.y
+			while z <= rect.end.y:
+				var at: Vector3 = Vector3(x, 0.0, z)
+				assert_true(heap.on_sloped_way(at), "a point on %s counts as a sloped way" % ramp.id)
+				asked += 1
+				if mask.blocks(at, false) or mask.blocks(at, true):
+					blocked += 1
+				z += 0.25
+			x += 0.25
+	assert_gt(asked, 100, "the ways were sampled")
+	assert_eq(blocked, 0, "no baked solid on any stair, ramp or ladder")

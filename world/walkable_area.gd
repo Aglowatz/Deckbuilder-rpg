@@ -29,6 +29,12 @@ func is_walkable(_pos: Vector3, _body_radius: float = StorybookScale.BODY_RADIUS
 	return false
 
 
+## Dec 26: true on a built way up or down (stairs, a ramp, a ladder). The baked solid mask leaves these alone: a stair's own steps
+## rise above the walk line and would count as a wall across it.
+func on_sloped_way(_pos: Vector3) -> bool:
+	return false
+
+
 ## Height of the ground at `pos` (hills, floating islands). Flat areas stay at 0.
 func height_at(_pos: Vector3) -> float:
 	return 0.0

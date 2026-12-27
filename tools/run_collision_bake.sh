@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."
 "$GODOT" --headless --path . --import >/dev/null 2>&1
 mkdir -p _screenshots/collision_probe data/collision
 out="$(pwd)/_screenshots/collision_probe/bake_stdout.log"
-COLLISION_BAKE=1 WAYWARD_TEST_SAVES=1 timeout 3000 "$GODOT" ${GODOT_ARGS:-} --path . --resolution 640x360 res://tools/collision_probe_launcher.tscn --no-save > "$out" 2>&1
+OCCLUSION_OFF=1 COLLISION_BAKE=1 WAYWARD_TEST_SAVES=1 timeout 3000 "$GODOT" ${GODOT_ARGS:-} --path . --resolution 640x360 res://tools/collision_probe_launcher.tscn --no-save > "$out" 2>&1
 code=$?
 grep -E "^collision_probe:|SCRIPT ERROR" "$out"
 if grep -q "SCRIPT ERROR" "$out"; then echo "collision_probe: script errors found"; code=1; fi
