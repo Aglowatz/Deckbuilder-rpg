@@ -36,7 +36,9 @@ def main():
         return 0
     new = []
     for f in found:
-        if not any(k["area"] == f["area"] and k["state"] == f["state"] and k["kind"] == f["kind"] and abs(k["x"] - f["x"]) <= NEAR and abs(k["z"] - f["z"]) <= NEAR for k in known):
+        # the state is not compared: a place known before an area is freed is known after it too (some small findings show in one
+        # state in one run and in the other state in the next)
+        if not any(k["area"] == f["area"] and k["kind"] == f["kind"] and abs(k["x"] - f["x"]) <= NEAR and abs(k["z"] - f["z"]) <= NEAR for k in known):
             new.append(f)
     for f in new[:40]:
         print("collision_probe: NEW %s %s (%s) at (%.1f, %.1f), %.2f m2  %s" % (f["kind"], f["area"], f["state"], f["x"], f["z"], f["m2"], str(f.get("what", ""))[:90]))

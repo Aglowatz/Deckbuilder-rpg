@@ -34,7 +34,7 @@ func test_his_spot_is_walkable_in_the_built_zone() -> void:
 
 
 func test_the_other_zones_keep_their_spots() -> void:
-	assert_eq(DraftHost.offset_for("beefcake"), Vector3(5.0, 0.0, -15.5))
+	assert_eq(DraftHost.offset_for("beefcake"), Vector3(6.8, 0.0, -15.5))  # Dec 26: 1.8 m east, clear of the sign board in front of him
 	assert_eq(DraftHost.offset_for("gourmand"), Vector3(-5.5, 0.0, -13.5))
 	assert_eq(DraftHost.offset_for("refusemancer"), Vector3(8.0, 0.0, -11.0))
 
