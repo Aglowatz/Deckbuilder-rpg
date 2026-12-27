@@ -230,7 +230,7 @@ func test_the_dump_stairs_and_ramps_carry_no_mask() -> void:
 	var blocked: int = 0
 	var asked: int = 0
 	for ramp: HeapLayout.Ramp in heap.layout.ramps:
-		var rect: Rect2 = ramp.rect.grow(-0.15)
+		var rect: Rect2 = ramp.rect.grow_individual(-HeapBuilder.WAY_SIDE - 0.05, -0.15, -HeapBuilder.WAY_SIDE - 0.05, -0.15)
 		var x: float = rect.position.x
 		while x <= rect.end.x:
 			var z: float = rect.position.y
@@ -243,4 +243,12 @@ func test_the_dump_stairs_and_ramps_carry_no_mask() -> void:
 				z += 0.25
 			x += 0.25
 	assert_gt(asked, 100, "the ways were sampled")
+	for bridge: HeapLayout.Bridge in heap.layout.bridges:
+		for step: int in range(1, 10):
+			var on: Vector2 = bridge.a.lerp(bridge.b, float(step) / 10.0)
+			var at: Vector3 = Vector3(on.x, 0.0, on.y)
+			assert_true(heap.on_sloped_way(at), "the deck of %s counts as a built way" % bridge.id)
+			assert_false(mask.blocks(at, false) or mask.blocks(at, true), "no baked solid along the middle of %s" % bridge.id)
+	var east: HeapLayout.Ramp = heap.layout.ramps[0]
+	assert_false(heap.on_sloped_way(Vector3(east.rect.position.x + 0.1, 0.0, east.rect.get_center().y)), "the strip along a stair's side is not exempt: the wall beside it is real")
 	assert_eq(blocked, 0, "no baked solid on any stair, ramp or ladder")

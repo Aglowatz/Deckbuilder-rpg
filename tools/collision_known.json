@@ -432,447 +432,6 @@
 "what": ""
 },
 {
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 76.0,
-"z": 104.0,
-"m2": 4.99,
-"what": "Heap/Land + Heap/Stairs_stairs_east/Body"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 80.0,
-"z": 104.0,
-"m2": 4.93,
-"what": "Heap/Land + Heap/Stairs_stairs_east/Body"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 48.0,
-"z": 68.0,
-"m2": 3.6,
-"what": "Heap/Stairs_stairs_mid/Body + Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 62.5,
-"z": 68.5,
-"m2": 2.07,
-"what": "Heap/Land + Heap/RootRamp_root_ramp/Body"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 33.8,
-"z": 99.0,
-"m2": 1.8,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 51.9,
-"z": 62.0,
-"m2": 0.92,
-"what": "Heap/Land + Heap/Stairs_stairs_mid/Body"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 64.8,
-"z": 55.0,
-"m2": 0.9,
-"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 44.2,
-"z": 89.1,
-"m2": 0.88,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 51.9,
-"z": 68.0,
-"m2": 0.83,
-"what": "Heap/Land + Heap/Stairs_stairs_mid/Body"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 63.8,
-"z": 56.5,
-"m2": 0.76,
-"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 65.2,
-"z": 56.5,
-"m2": 0.76,
-"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 28.9,
-"z": 99.0,
-"m2": 0.7,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 49.4,
-"z": 99.0,
-"m2": 0.67,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 44.9,
-"z": 62.1,
-"m2": 0.54,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 65.4,
-"z": 57.0,
-"m2": 0.38,
-"what": "Heap/RootRamp_root_ramp/Body"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 63.5,
-"z": 57.1,
-"m2": 0.36,
-"what": "Heap/RootRamp_root_ramp/Body"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 66.8,
-"z": 66.5,
-"m2": 0.29,
-"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 74.7,
-"z": 99.9,
-"m2": 0.36,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 40.2,
-"z": 99.9,
-"m2": 0.34,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 48.5,
-"z": 66.8,
-"m2": 0.2,
-"what": "ZoneDressing/@MultiMeshInstance3D@5482 + Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 48.8,
-"z": 66.0,
-"m2": 0.2,
-"what": "ZoneDressing/@MultiMeshInstance3D@5482"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 66.0,
-"z": 60.9,
-"m2": 0.2,
-"what": "Heap/RootRamp_root_ramp/Body"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 64.3,
-"z": 69.2,
-"m2": 0.2,
-"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 45.1,
-"z": 98.4,
-"m2": 0.25,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 36.9,
-"z": 99.9,
-"m2": 0.2,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 65.2,
-"z": 58.4,
-"m2": 0.13,
-"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 62.4,
-"z": 69.5,
-"m2": 0.11,
-"what": "Heap/RootRamp_root_ramp/Body"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 70.2,
-"z": 72.9,
-"m2": 0.11,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 71.2,
-"z": 72.9,
-"m2": 0.11,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 68.7,
-"z": 72.9,
-"m2": 0.09,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 22.4,
-"z": 100.5,
-"m2": 0.09,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 43.8,
-"z": 99.9,
-"m2": 0.09,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 66.9,
-"z": 54.3,
-"m2": 0.07,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 35.1,
-"z": 91.2,
-"m2": 0.07,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 35.5,
-"z": 99.0,
-"m2": 0.07,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 44.7,
-"z": 98.4,
-"m2": 0.07,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "penetration",
-"x": 30.4,
-"z": 81.9,
-"m2": 0.07,
-"what": "Heap/ApplianceGrove/Body"
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "invisible",
-"x": 27.9,
-"z": 40.8,
-"m2": 2.88,
-"what": ""
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "invisible",
-"x": 79.5,
-"z": 68.1,
-"m2": 1.53,
-"what": ""
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "invisible",
-"x": 57.9,
-"z": 128.1,
-"m2": 1.53,
-"what": ""
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "invisible",
-"x": 72.6,
-"z": 133.2,
-"m2": 1.35,
-"what": ""
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "invisible",
-"x": 26.7,
-"z": 130.8,
-"m2": 1.26,
-"what": ""
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "invisible",
-"x": 30.6,
-"z": 49.8,
-"m2": 1.17,
-"what": ""
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "invisible",
-"x": 78.3,
-"z": 119.7,
-"m2": 1.08,
-"what": ""
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "invisible",
-"x": 58.5,
-"z": 125.7,
-"m2": 1.08,
-"what": ""
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "invisible",
-"x": 19.8,
-"z": 106.8,
-"m2": 0.9,
-"what": ""
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "invisible",
-"x": 75.0,
-"z": 45.0,
-"m2": 0.72,
-"what": ""
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "invisible",
-"x": 76.2,
-"z": 125.1,
-"m2": 0.72,
-"what": ""
-},
-{
-"area": "refusemancer",
-"state": "mid",
-"kind": "invisible",
-"x": 23.1,
-"z": 125.4,
-"m2": 0.72,
-"what": ""
-},
-{
 "area": "final",
 "state": "mid",
 "kind": "penetration",
@@ -1602,438 +1161,6 @@
 "what": ""
 },
 {
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 76.0,
-"z": 104.0,
-"m2": 4.99,
-"what": "Heap/Land + Heap/Stairs_stairs_east/Body"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 80.0,
-"z": 104.0,
-"m2": 4.93,
-"what": "Heap/Land + Heap/Stairs_stairs_east/Body"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 48.0,
-"z": 68.0,
-"m2": 3.6,
-"what": "Heap/Stairs_stairs_mid/Body + Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 62.5,
-"z": 68.5,
-"m2": 2.07,
-"what": "Heap/Land + Heap/RootRamp_root_ramp/Body"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 33.8,
-"z": 99.0,
-"m2": 1.8,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 51.9,
-"z": 62.0,
-"m2": 0.92,
-"what": "Heap/Land + Heap/Stairs_stairs_mid/Body"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 64.8,
-"z": 55.0,
-"m2": 0.9,
-"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 44.2,
-"z": 89.1,
-"m2": 0.88,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 51.9,
-"z": 68.0,
-"m2": 0.83,
-"what": "Heap/Land + Heap/Stairs_stairs_mid/Body"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 63.8,
-"z": 56.5,
-"m2": 0.76,
-"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 65.2,
-"z": 56.5,
-"m2": 0.76,
-"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 28.9,
-"z": 99.0,
-"m2": 0.7,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 49.4,
-"z": 99.0,
-"m2": 0.67,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 44.9,
-"z": 62.1,
-"m2": 0.54,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 65.4,
-"z": 57.0,
-"m2": 0.38,
-"what": "Heap/RootRamp_root_ramp/Body"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 63.5,
-"z": 57.1,
-"m2": 0.36,
-"what": "Heap/RootRamp_root_ramp/Body"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 66.8,
-"z": 66.5,
-"m2": 0.29,
-"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 74.7,
-"z": 99.9,
-"m2": 0.36,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 40.2,
-"z": 99.9,
-"m2": 0.34,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 48.5,
-"z": 66.8,
-"m2": 0.2,
-"what": "ZoneDressing/@MultiMeshInstance3D@11229 + Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 48.8,
-"z": 66.0,
-"m2": 0.2,
-"what": "ZoneDressing/@MultiMeshInstance3D@11229"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 66.0,
-"z": 60.9,
-"m2": 0.2,
-"what": "Heap/RootRamp_root_ramp/Body"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 64.3,
-"z": 69.2,
-"m2": 0.2,
-"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 45.1,
-"z": 98.4,
-"m2": 0.25,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 36.9,
-"z": 99.9,
-"m2": 0.2,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 65.2,
-"z": 58.4,
-"m2": 0.13,
-"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 62.4,
-"z": 69.5,
-"m2": 0.11,
-"what": "Heap/RootRamp_root_ramp/Body"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 70.2,
-"z": 72.9,
-"m2": 0.11,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 71.2,
-"z": 72.9,
-"m2": 0.11,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 68.7,
-"z": 72.9,
-"m2": 0.09,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 22.4,
-"z": 100.5,
-"m2": 0.09,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 43.8,
-"z": 99.9,
-"m2": 0.09,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 66.9,
-"z": 54.3,
-"m2": 0.07,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 35.1,
-"z": 91.2,
-"m2": 0.07,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 35.5,
-"z": 99.0,
-"m2": 0.07,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 44.7,
-"z": 98.4,
-"m2": 0.07,
-"what": "Heap/Land"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "penetration",
-"x": 30.4,
-"z": 81.9,
-"m2": 0.07,
-"what": "Heap/ApplianceGrove/Body"
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "invisible",
-"x": 27.6,
-"z": 40.8,
-"m2": 2.25,
-"what": ""
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "invisible",
-"x": 79.5,
-"z": 68.1,
-"m2": 1.53,
-"what": ""
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "invisible",
-"x": 57.9,
-"z": 128.1,
-"m2": 1.53,
-"what": ""
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "invisible",
-"x": 26.7,
-"z": 130.8,
-"m2": 1.26,
-"what": ""
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "invisible",
-"x": 30.6,
-"z": 49.8,
-"m2": 1.17,
-"what": ""
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "invisible",
-"x": 78.3,
-"z": 119.7,
-"m2": 1.08,
-"what": ""
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "invisible",
-"x": 58.5,
-"z": 125.7,
-"m2": 1.08,
-"what": ""
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "invisible",
-"x": 19.8,
-"z": 106.8,
-"m2": 0.9,
-"what": ""
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "invisible",
-"x": 75.0,
-"z": 45.0,
-"m2": 0.72,
-"what": ""
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "invisible",
-"x": 76.2,
-"z": 125.1,
-"m2": 0.72,
-"what": ""
-},
-{
-"area": "refusemancer",
-"state": "freed",
-"kind": "invisible",
-"x": 23.1,
-"z": 125.4,
-"m2": 0.72,
-"what": ""
-},
-{
 "area": "final",
 "state": "freed",
 "kind": "penetration",
@@ -2273,6 +1400,843 @@
 "kind": "invisible",
 "x": 94.5,
 "z": 96.3,
+"m2": 0.72,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 47.0,
+"z": 90.6,
+"m2": 4.75,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 29.1,
+"z": 92.7,
+"m2": 4.68,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 29.2,
+"z": 99.9,
+"m2": 3.17,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 33.8,
+"z": 99.0,
+"m2": 1.8,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 62.5,
+"z": 68.5,
+"m2": 1.13,
+"what": "Heap/Land + Heap/RootRamp_root_ramp/Body"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 45.1,
+"z": 98.4,
+"m2": 1.19,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 64.2,
+"z": 55.0,
+"m2": 0.9,
+"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 65.2,
+"z": 56.5,
+"m2": 0.76,
+"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 63.8,
+"z": 56.5,
+"m2": 0.76,
+"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 49.4,
+"z": 99.0,
+"m2": 0.67,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 65.7,
+"z": 57.1,
+"m2": 0.38,
+"what": "Heap/RootRamp_root_ramp/Body"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 54.9,
+"z": 108.8,
+"m2": 0.38,
+"what": "animal-deer2/animal-deer/root/body"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 63.6,
+"z": 57.1,
+"m2": 0.36,
+"what": "Heap/RootRamp_root_ramp/Body"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 72.9,
+"z": 107.7,
+"m2": 0.32,
+"what": "animal-cat2/animal-cat/root/body"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 74.7,
+"z": 99.9,
+"m2": 0.36,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 40.2,
+"z": 99.9,
+"m2": 0.34,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 45.0,
+"z": 62.1,
+"m2": 0.34,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 66.3,
+"z": 66.6,
+"m2": 0.25,
+"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 55.4,
+"z": 107.7,
+"m2": 0.22,
+"what": "animal-deer2/animal-deer/root/body"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 48.8,
+"z": 66.8,
+"m2": 0.2,
+"what": "ZoneDressing/@MultiMeshInstance3D@1035 + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 48.8,
+"z": 66.0,
+"m2": 0.2,
+"what": "ZoneDressing/@MultiMeshInstance3D@1035"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 66.2,
+"z": 61.0,
+"m2": 0.2,
+"what": "Heap/RootRamp_root_ramp/Body"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 64.8,
+"z": 69.2,
+"m2": 0.2,
+"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 36.9,
+"z": 99.9,
+"m2": 0.2,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 79.5,
+"z": 95.8,
+"m2": 0.11,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 65.2,
+"z": 58.4,
+"m2": 0.13,
+"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 69.9,
+"z": 72.9,
+"m2": 0.11,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 71.2,
+"z": 72.9,
+"m2": 0.11,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 43.8,
+"z": 99.9,
+"m2": 0.09,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 68.4,
+"z": 72.9,
+"m2": 0.09,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 22.4,
+"z": 100.5,
+"m2": 0.09,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 76.5,
+"z": 97.0,
+"m2": 0.07,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 76.7,
+"z": 94.3,
+"m2": 0.07,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 35.1,
+"z": 91.2,
+"m2": 0.07,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 30.4,
+"z": 81.9,
+"m2": 0.07,
+"what": "Heap/ApplianceGrove/Body"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 44.7,
+"z": 98.4,
+"m2": 0.07,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "penetration",
+"x": 35.5,
+"z": 99.0,
+"m2": 0.07,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "invisible",
+"x": 27.9,
+"z": 40.8,
+"m2": 2.88,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "invisible",
+"x": 79.5,
+"z": 68.1,
+"m2": 1.53,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "invisible",
+"x": 57.9,
+"z": 128.1,
+"m2": 1.53,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "invisible",
+"x": 72.6,
+"z": 133.2,
+"m2": 1.35,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "invisible",
+"x": 26.7,
+"z": 130.8,
+"m2": 1.26,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "invisible",
+"x": 30.6,
+"z": 49.8,
+"m2": 1.17,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "invisible",
+"x": 78.3,
+"z": 119.7,
+"m2": 1.08,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "invisible",
+"x": 58.5,
+"z": 125.7,
+"m2": 1.08,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "invisible",
+"x": 19.8,
+"z": 106.8,
+"m2": 0.9,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "invisible",
+"x": 76.2,
+"z": 125.1,
+"m2": 0.72,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "mid",
+"kind": "invisible",
+"x": 23.1,
+"z": 125.4,
+"m2": 0.72,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 47.0,
+"z": 90.6,
+"m2": 4.75,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 29.1,
+"z": 92.7,
+"m2": 4.68,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 29.2,
+"z": 99.9,
+"m2": 3.17,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 33.8,
+"z": 99.0,
+"m2": 1.8,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 62.5,
+"z": 68.5,
+"m2": 1.13,
+"what": "Heap/Land + Heap/RootRamp_root_ramp/Body"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 45.1,
+"z": 98.4,
+"m2": 1.19,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 64.2,
+"z": 55.0,
+"m2": 0.9,
+"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 63.8,
+"z": 56.5,
+"m2": 0.76,
+"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 65.2,
+"z": 56.5,
+"m2": 0.76,
+"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 49.4,
+"z": 99.0,
+"m2": 0.67,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 65.7,
+"z": 57.1,
+"m2": 0.38,
+"what": "Heap/RootRamp_root_ramp/Body"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 63.6,
+"z": 57.1,
+"m2": 0.36,
+"what": "Heap/RootRamp_root_ramp/Body"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 74.7,
+"z": 99.9,
+"m2": 0.36,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 40.2,
+"z": 99.9,
+"m2": 0.34,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 45.0,
+"z": 62.1,
+"m2": 0.34,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 66.3,
+"z": 66.6,
+"m2": 0.25,
+"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 66.2,
+"z": 61.0,
+"m2": 0.2,
+"what": "Heap/RootRamp_root_ramp/Body"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 64.8,
+"z": 69.2,
+"m2": 0.2,
+"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 48.8,
+"z": 66.8,
+"m2": 0.2,
+"what": "ZoneDressing/@MultiMeshInstance3D@2605 + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 48.8,
+"z": 66.0,
+"m2": 0.2,
+"what": "ZoneDressing/@MultiMeshInstance3D@2605"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 36.9,
+"z": 99.9,
+"m2": 0.2,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 79.5,
+"z": 95.8,
+"m2": 0.11,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 65.2,
+"z": 58.4,
+"m2": 0.13,
+"what": "Heap/RootRamp_root_ramp/Body + Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 69.9,
+"z": 72.9,
+"m2": 0.11,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 71.2,
+"z": 72.9,
+"m2": 0.11,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 68.4,
+"z": 72.9,
+"m2": 0.09,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 22.4,
+"z": 100.5,
+"m2": 0.09,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 43.8,
+"z": 99.9,
+"m2": 0.09,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 76.7,
+"z": 94.3,
+"m2": 0.07,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 76.5,
+"z": 97.0,
+"m2": 0.07,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 74.7,
+"z": 108.5,
+"m2": 0.07,
+"what": "@MeshInstance3D@2196 + animal-cat2/animal-cat/root/body/tail"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 30.4,
+"z": 81.9,
+"m2": 0.07,
+"what": "Heap/ApplianceGrove/Body"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 35.1,
+"z": 91.2,
+"m2": 0.07,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 35.5,
+"z": 99.0,
+"m2": 0.07,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "penetration",
+"x": 44.7,
+"z": 98.4,
+"m2": 0.07,
+"what": "Heap/Land"
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "invisible",
+"x": 27.6,
+"z": 40.8,
+"m2": 2.25,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "invisible",
+"x": 79.5,
+"z": 68.1,
+"m2": 1.53,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "invisible",
+"x": 57.9,
+"z": 128.1,
+"m2": 1.53,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "invisible",
+"x": 26.7,
+"z": 130.8,
+"m2": 1.26,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "invisible",
+"x": 30.6,
+"z": 49.8,
+"m2": 1.17,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "invisible",
+"x": 78.3,
+"z": 119.7,
+"m2": 1.08,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "invisible",
+"x": 58.5,
+"z": 125.7,
+"m2": 1.08,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "invisible",
+"x": 19.8,
+"z": 106.8,
+"m2": 0.9,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "invisible",
+"x": 76.2,
+"z": 125.1,
+"m2": 0.72,
+"what": ""
+},
+{
+"area": "refusemancer",
+"state": "freed",
+"kind": "invisible",
+"x": 23.1,
+"z": 125.4,
 "m2": 0.72,
 "what": ""
 }

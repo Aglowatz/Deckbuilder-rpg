@@ -156,8 +156,16 @@ func on_grown_bridge(pos: Vector3) -> bool:
 	return layout.bridge_fraction(bridge, pos.x, pos.z) <= float(bridge_progress.get(bridge.id, 0.0)) + 0.0001
 
 
+## The middle of a stair, ramp or ladder (they all run south to north): not the strip along each side, where the wall beside the way
+## is real and the baked mask keeps the hero a body off it.
+const WAY_SIDE: float = 0.35
+
 func on_sloped_way(pos: Vector3) -> bool:
-	return layout.ramp_at(pos.x, pos.z) != null
+	# an arched bridge deck rises above the walk line just as steps do (the centre bridge: the reach smoke was sent a 99 m way round)
+	if layout.bridge_at(pos.x, pos.z) != null:
+		return true
+	var ramp: HeapLayout.Ramp = layout.ramp_at(pos.x, pos.z)
+	return ramp != null and pos.x >= ramp.rect.position.x + WAY_SIDE and pos.x <= ramp.rect.end.x - WAY_SIDE
 
 
 func height_at(pos: Vector3) -> float:
