@@ -33,10 +33,12 @@ for name,l in CH: sheet("story_art_ch"+name, l, 3)
 os.makedirs(out+"thumbs", exist_ok=True)
 for i in allids:
     im=load(i); h=round(im.height*320/im.width); im.resize((320,h),Image.LANCZOS).save(out+"thumbs/"+i+".jpg", quality=85)
-# reference crops for the Dump rows
-ref = r"C:/Dev/Deckbuilder-rpg/docs/art_requests/refs/"; os.makedirs(ref, exist_ok=True)
-def crop(i,box,name):
-    im=load(i); c=im.crop((int(box[0]*im.width),int(box[1]*im.height),int(box[2]*im.width),int(box[3]*im.height))); c.save(ref+name, quality=92); print(name,c.size)
-crop("LOAD-DUMP",(0.28,0.22,1.0,0.72),"batch25_LOAD-DUMP_cars_to_remove.jpg")
-crop("TITLE-KEYART",(0.78,0.18,1.0,0.5),"batch25_TITLE-KEYART_dump_corner_to_repaint.jpg")
-crop("STORY-CREDITS-PANORAMA",(0.84,0.35,1.0,0.75),"batch25_CREDITS-PANORAMA_dump_corner_to_repaint.jpg")
+# reference crops for the Dump rows (Dec 27: only with STORY_ART_REFS=1; the crops in the repo show the pictures as they were on Dec 26,
+# before Batch 25 replaced them, and a plain re-run of the sheets must not overwrite them)
+if os.environ.get("STORY_ART_REFS") == "1":
+    ref = r"C:/Dev/Deckbuilder-rpg/docs/art_requests/refs/"; os.makedirs(ref, exist_ok=True)
+    def crop(i,box,name):
+        im=load(i); c=im.crop((int(box[0]*im.width),int(box[1]*im.height),int(box[2]*im.width),int(box[3]*im.height))); c.save(ref+name, quality=92); print(name,c.size)
+    crop("LOAD-DUMP",(0.28,0.22,1.0,0.72),"batch25_LOAD-DUMP_cars_to_remove.jpg")
+    crop("TITLE-KEYART",(0.78,0.18,1.0,0.5),"batch25_TITLE-KEYART_dump_corner_to_repaint.jpg")
+    crop("STORY-CREDITS-PANORAMA",(0.84,0.35,1.0,0.75),"batch25_CREDITS-PANORAMA_dump_corner_to_repaint.jpg")

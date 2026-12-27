@@ -8,6 +8,30 @@ Verdant Dump corners, and compared with the approved portraits in `assets/art/po
 - Rows for the art batch: `batch25_story_rows.csv` (23 rows, most important first). They are in `docs/art_requests/batch25.csv` now as Orders 3 and 5 to 26 (LOAD-DUMP is Order 3; Order 4 is the D.N.A. map).
 - Reference crops for three rows: `docs/art_requests/refs/batch25_*.jpg`.
 
+## Update, Dec 27: Batch 25 is in the game
+
+All 18 pictures asked for in this review came back, were approved and are in the game (`docs/art_requests/batch25.csv`, rows marked imported).
+Each was looked at again at full size and in the game (`docs/overnight_shots/dec27/`), and its row in the tables below is re-scored. The contact
+sheets and the thumbnails were made again. The text under "Summary" and "Top 10 to fix" is the review as it stood on Dec 26.
+
+| | Dec 26 | Dec 27 |
+|---|---|---|
+| Keep | 33 | 51 |
+| Repaint | 16 | 0 |
+| Recreate | 2 | 0 |
+| Not shown any more | 3 | 3 |
+| Average score of the 54 scored pictures | about 8 | 8.5 |
+
+What the four repeated problems look like now:
+
+1. **Modern junk in the Verdant Dump:** gone from all five pictures (LOAD-DUMP, both title pictures, the credits panorama, the Dump banner).
+2. **The cloak:** teal in every story picture now, and on TITLE-KEYART and LOAD-GAINLANDS. Brown is left on TITLE-KEYART-NIGHT and in the portrait NPC-PLAYER. One owner decision is still open: repaint the night title to teal, or leave it.
+3. **Agnes:** the pale blue ghost in STORY-VACANCY and STORY-EPI-FILE-COMPLETE.
+4. **Two rendering styles:** unchanged (the landscapes are still lineless); not worth new pictures.
+
+Two things seen in the game, neither in the art: the narration box covered the hands and the seed of STORY-SEVER (fixed in code: that picture is
+drawn 16 % higher), and the ending's text box covers the paper of STORY-EPI-FILE-COMPLETE (not changed; a decision in the Dec 27 report).
+
 ## Summary
 
 57 files in `assets/art/keyart/`. 54 are story pictures and were scored; the logo, the emblem and the app icon are listed but not scored.
@@ -62,9 +86,9 @@ at 1280x720.
 
 | Picture | ID and size | Where it is shown | Score | Problems | Recommendation | Batch 25 ID |
 |---|---|---|---|---|---|---|
-| ![](thumbs/TITLE-KEYART.jpg) | TITLE-KEYART 1672x941 | Title screen until the story is finished | 7 | Right edge, upper third: the Verdant Dump is rusted pick-up trucks and cars, a steel lattice crane, a steel wind-pump, a tin-roofed red barn. Lineless 3D-film look, unlike the inked story pictures. The Wanderer's cloak is brown (matches his portrait, not the story pictures). The D.N.A. is a modern glass tower with a green light (matches the zone, so left alone). | Repaint (Dump corner only) | TITLE-KEYART |
-| ![](thumbs/TITLE-KEYART-NIGHT.jpg) | TITLE-KEYART-NIGHT 1672x941 | Title screen after the story is finished (despite its name it is a sunrise, with four banners on the castle) | 7 | Same Dump corner as TITLE-KEYART. | Repaint (Dump corner only) | TITLE-KEYART-NIGHT |
-| ![](thumbs/STORY-WAKE-NIGHT.jpg) | STORY-WAKE-NIGHT 1792x1008 | First story picture, three captions | 8 | Strong picture; this is the Wanderer every other picture should match. Story: caption 3 says someone in a hood is kneeling beside him shaking his shoulder; nobody is in the picture. Bluebirds awake at night (small). Hands checked: five fingers each. | Repaint (add the hooded figure) | STORY-WAKE-NIGHT |
+| ![](thumbs/TITLE-KEYART.jpg) | TITLE-KEYART 1920x1080 | Title screen until the story is finished | 8.5 | **Replaced Dec 27 (Batch 25).** The Verdant Dump corner is now a mossy heap of carts, cart wheels, barrels and a round shield under a patched cloth-sail windmill, with two goats and a raccoon; no trucks, crane or wind-pump. The Wanderer now wears the teal cloak with the gold border. Still the lineless film look. A full 1920 wide. | Keep | done |
+| ![](thumbs/TITLE-KEYART-NIGHT.jpg) | TITLE-KEYART-NIGHT 1920x1080 | Title screen after the story is finished (despite its name it is a sunrise, with four banners on the castle) | 8 | **Replaced Dec 27 (Batch 25).** The same repainted Dump corner. The Wanderer still wears the brown cloak here, while TITLE-KEYART now shows teal: the two title pictures disagree (see the decisions of Dec 27). | Keep (cloak colour: owner decision) | done |
+| ![](thumbs/STORY-WAKE-NIGHT.jpg) | STORY-WAKE-NIGHT 1792x1008 | First story picture, three captions | 9 | **Replaced Dec 27 (Batch 25).** A hooded, masked figure now kneels beside the Wanderer with a hand on his shoulder, face in shadow, so the third caption is true. The bluebird is still there. | Keep | done |
 | ![](thumbs/STORY-WAKE.jpg) | STORY-WAKE 1536x864 | Only if the night picture is missing | 8 | Same as the night one in daylight. Right hand on the grass: probably five fingers, not sure about a sixth nub at the far right. Not shown in normal play. | Keep (no action) | - |
 | ![](thumbs/ZONE-TITLE-START.jpg) | ZONE-TITLE-START 1920x640 | Banner on entering the Forest Clearing | 8 | None. | Keep | - |
 | ![](thumbs/LOAD-DUNGEON.jpg) | LOAD-DUNGEON 1672x941 | Loading screen of every dungeon, starting with the Forgotten Cave | 9 | None. | Keep | - |
@@ -76,18 +100,18 @@ at 1280x720.
 | ![](thumbs/LOAD-TOWN.jpg) | LOAD-TOWN 1672x941 | Loading screen of Crosspath and the forest | 9 | None. The town looks more southern than the half-timbered town on the title picture (small). | Keep | - |
 | ![](thumbs/ZONE-TITLE-TOWN.jpg) | ZONE-TITLE-TOWN 1920x640 | Banner on entering Crosspath | 8.5 | None. | Keep | - |
 | ![](thumbs/STORY-MEMORY-1.jpg) | STORY-MEMORY-1 1792x1008 | Memory 1, Warmth | 9 | None. Matches the text (four-colour light, the Queen's hand on his head, lavender). | Keep | - |
-| ![](thumbs/STORY-MEMORY-2.jpg) | STORY-MEMORY-2 1792x1008 | Memory 2, The Cells | 7 | Modern things: flat electric ceiling light panels, a steel trolley and cupboard, a plain modern mug. The text says white rooms and white light; the room is dark blue. | Repaint | STORY-MEMORY-2 |
+| ![](thumbs/STORY-MEMORY-2.jpg) | STORY-MEMORY-2 1792x1008 | Memory 2, The Cells | 8 | **Replaced Dec 27 (Batch 25).** White marble room in white light, iron lanterns, a wooden trolley and cupboard, a pewter tankard: nothing modern left. The scratched tally mark and the four coloured tanks are kept. | Keep | done |
 | ![](thumbs/STORY-MEMORY-3.jpg) | STORY-MEMORY-3 1792x1008 | Memory 3, The Coup | 9 | None. Primm, the King, the Queen, the boy and Siphon all match their portraits. | Keep | - |
-| ![](thumbs/STORY-MEMORY-4.jpg) | STORY-MEMORY-4 1792x1008 | Memory 4, A Name | 7.5 | A modern six-sided gym dumbbell on the ground, bottom centre. The boy "of eleven" looks fourteen or more. The text says a cloak too thin for the cold; the picture is a warm flowery day. | Repaint | STORY-MEMORY-4 |
+| ![](thumbs/STORY-MEMORY-4.jpg) | STORY-MEMORY-4 1792x1008 | Memory 4, A Name | 8.5 | **Replaced Dec 27 (Batch 25).** The dumbbell is a small round wooden shield; the boy looks about eleven; his cloak is thin, grey and frayed, and there is frost on the paving. | Keep | done |
 
 ### 3. The Gainlands
 
 | Picture | ID and size | Where it is shown | Score | Problems | Recommendation | Batch 25 ID |
 |---|---|---|---|---|---|---|
-| ![](thumbs/LOAD-GAINLANDS.jpg) | LOAD-GAINLANDS 1536x864 | Loading screen of the Gainlands | 7 | The thrower is a human strongman; in the game the thrower is Big Hurl, a mossy stone troll (NPC-HURL). The Wanderer at the top is cut off above the mouth by the picture's edge. Brown cloak. | Repaint | LOAD-GAINLANDS |
+| ![](thumbs/LOAD-GAINLANDS.jpg) | LOAD-GAINLANDS 1920x1080 | Loading screen of the Gainlands | 8.5 | **Replaced Dec 27 (Batch 25).** The thrower is Big Hurl, the mossy stone troll; the Wanderer is whole inside the picture, in the teal cloak. A full 1920 wide. The loading tip stays readable over the grass. | Keep | done |
 | ![](thumbs/ZONE-TITLE-GAINLANDS.jpg) | ZONE-TITLE-GAINLANDS 1920x640 | Banner on entering the Gainlands | 8 | Glossier, more 3D than the other banners (small). | Keep | - |
-| ![](thumbs/STORY-RESCUE.jpg) | STORY-RESCUE 1792x1008 | Behind the scene where Flex is found in his cell | 8 | The small Wanderer in the doorway wears a green cloak with a gold sun on the back (Flex's sign). Flex matches his portrait. | Repaint (cloak only) | STORY-RESCUE |
-| ![](thumbs/STORY-CLENCH-THRONE.jpg) | STORY-CLENCH-THRONE 1792x1008 | Behind beats 1 and 2 of the Flex scene | 6.5 | A closed marble hall with fist banners and white-and-red uniformed guards, while STORY-FLEX one click later is an open golden arena hall with lion banners and dark-armoured, red-plumed guards. Seven guards in the same stance; the two human guards at the far left and far right are the same figure twice. Clench is small and far away. The Wanderer's cloak is green. | Recreate (in the room of STORY-FLEX) | STORY-CLENCH-THRONE |
+| ![](thumbs/STORY-RESCUE.jpg) | STORY-RESCUE 1792x1008 | Behind the scene where Flex is found in his cell | 8.5 | **Replaced Dec 27 (Batch 25).** The Wanderer in the doorway wears the teal cloak with the gold border and no sun on it. Flex unchanged. | Keep | done |
+| ![](thumbs/STORY-CLENCH-THRONE.jpg) | STORY-CLENCH-THRONE 1792x1008 | Behind beats 1 and 2 of the Flex scene | 8.5 | **Recreated Dec 27 (Batch 25).** Now the same open golden hall as STORY-FLEX: lion banners, arches to the sky, dark-armoured guards with red plumes (two, in different poses), weights on racks. Flex with his hands together; the Wanderer in teal, seen from behind. | Keep | done |
 | ![](thumbs/STORY-FLEX.jpg) | STORY-FLEX 1792x1008 | Full screen at the reveal, then behind beats 3 to 5 | 8.5 | Good. Flex and Clench match their portraits; Clench's hand has five fingers. Only problem is the mismatch with the picture before it (fixed there). | Keep | - |
 
 ### 4. The Endless Buffet
@@ -98,7 +122,7 @@ at 1280x720.
 | ![](thumbs/ZONE-TITLE-BUFFET.jpg) | ZONE-TITLE-BUFFET 1920x640 | Banner on entering the Buffet | 9 | None. | Keep | - |
 | ![](thumbs/STORY-REVEAL-KITCHEN.jpg) | STORY-REVEAL-KITCHEN 1672x941 | Behind beats 1 to 4 of the Test Kitchen reveal | 9 | None. | Keep | - |
 | ![](thumbs/STORY-DOPPEL.jpg) | STORY-DOPPEL 1672x941 | Full screen at the reveal, then behind beat 5 | 8.5 | Her hat and hair are a little different from the picture before (small). Matches the caption (porcelain blank face, smile in her hand, green vat). | Keep | - |
-| ![](thumbs/STORY-WONDER.jpg) | STORY-WONDER 1792x1008 | Behind the scene after the boss | 6.5 | Right: the former impostor has black-and-red smoke hair and black hands; STORY-DOPPEL showed white porcelain. Centre: the text says a plain golden dish smelling of butter and bread; the picture is a jewelled feast in an ornate gold pan. Left edge: half of a blue-skinned cook is cut off. | Repaint | STORY-WONDER |
+| ![](thumbs/STORY-WONDER.jpg) | STORY-WONDER 1792x1008 | Behind the scene after the boss | 8.5 | **Replaced Dec 27 (Batch 25).** The former impostor has the blank white porcelain face of STORY-DOPPEL with a violet glow at the seam; the dish is one plain copper pan with a golden pie. In the game the lower half of the pie is under the narration box; the top and the steam show. | Keep | done |
 
 ### 5. The D.N.A.
 
@@ -107,16 +131,16 @@ at 1280x720.
 | ![](thumbs/LOAD-DNA.jpg) | LOAD-DNA 1672x941 | Loading screen of the D.N.A. (and the Lab) | 7.5 | Flatter, simpler cartoon look than the rest. No errors seen. | Keep | - |
 | ![](thumbs/ZONE-TITLE-DNA.jpg) | ZONE-TITLE-DNA 1920x640 | Banner on entering the D.N.A. | 8 | None. | Keep | - |
 | ![](thumbs/STORY-APPROVAL.jpg) | STORY-APPROVAL 1672x941 | Full screen after the boss | 8 | The ghost clerks all share one wide-eyed face (reads as clones, small). Same flatter look as LOAD-DNA. The stamp face is blank, which is right for the no-text rule. | Keep | - |
-| ![](thumbs/STORY-VACANCY.jpg) | STORY-VACANCY 1792x1008 | Behind the scene where Agnes takes the office | 7.5 | Agnes is a solid green lady; her approved look is the pale blue see-through ghost (NPC-AGNES-GHOST). Otherwise very good. | Repaint (Agnes only) | STORY-VACANCY |
+| ![](thumbs/STORY-VACANCY.jpg) | STORY-VACANCY 1792x1008 | Behind the scene where Agnes takes the office | 8.5 | **Replaced Dec 27 (Batch 25).** Agnes is the pale blue see-through ghost of her approved portrait. Mortimer and the clerk in the doorway unchanged. | Keep | done |
 
 ### 6. The Verdant Dump
 
 | Picture | ID and size | Where it is shown | Score | Problems | Recommendation | Batch 25 ID |
 |---|---|---|---|---|---|---|
-| ![](thumbs/LOAD-DUMP.jpg) | LOAD-DUMP 1536x864 | Loading screen of the Verdant Dump | 5 | **This is the one with the cars.** Four rusted car bodies in the middle, two more at the right edge, car wheels in the flower bed, steel derricks and towers on every hill, a railway bridge over the river, a steel shovel. Compostella herself matches her portrait. | Repaint (large) | LOAD-DUMP |
-| ![](thumbs/ZONE-TITLE-DUMP.jpg) | ZONE-TITLE-DUMP 1920x640 | Banner on entering the Verdant Dump | 8 | No cars. The only modern things are two metal bottle caps (red on the left, blue on the right) in the rope knots. Bottle caps are also in Compostella's approved crown, so this is the owner's call. | Repaint (optional, small) | ZONE-TITLE-DUMP |
+| ![](thumbs/LOAD-DUMP.jpg) | LOAD-DUMP 1920x1080 | Loading screen of the Verdant Dump | 9 | **Replaced Dec 27 (Batch 25).** No cars, towers or railway bridge. A broken cart with goats, raccoons carrying a barrel, rats in acorn caps with a wheelbarrow, a possum on a pole, a mole with a sprout, crows on a lantern post, a stone bridge and a far castle. Compostella as in her portrait. A full 1920 wide; the tip sits on the dark lower fifth. | Keep | done |
+| ![](thumbs/ZONE-TITLE-DUMP.jpg) | ZONE-TITLE-DUMP 1920x640 | Banner on entering the Verdant Dump | 8.5 | **Replaced Dec 27 (Batch 25).** The two bottle caps are gone; the rope ends are plain knots with leaves. Clear background, the ribbon free for the zone name. | Keep | done |
 | ![](thumbs/STORY-ROTHEART.jpg) | STORY-ROTHEART 1536x864 | Full screen after the boss | 8.5 | The top of her staff is a rusty bent pipe with cog wheels (the same as her portrait). Background ruins are stone: fine. Lineless look. | Keep | - |
-| ![](thumbs/STORY-SEVER.jpg) | STORY-SEVER 1792x1008 | Behind the scene where the seed is let die | 7.5 | Centre: the four hands around the seed run into each other and the fingers cannot be counted. The Wanderer's shirt is mustard yellow here (cream in most pictures). | Repaint (hands only) | STORY-SEVER |
+| ![](thumbs/STORY-SEVER.jpg) | STORY-SEVER 1792x1008 | Behind the scene where the seed is let die | 8.5 | **Replaced Dec 27 (Batch 25).** The four hands are separate and every finger can be counted. The Wanderer's sleeves are still more yellow than cream (small). In the game the hands and the seed were under the narration box, so this one picture is drawn 16 % higher with a soft fade below it (`StoryStills.LIFT`). | Keep | done |
 
 ### 7. The Capital and Primm
 
@@ -129,7 +153,7 @@ at 1280x720.
 | ![](thumbs/STORY-KEPT-FACE.jpg) | STORY-KEPT-FACE 1792x1008 | Behind "I kept your face" | 8 | A second, older face (the adult Wanderer) floats above the boy inside the frame. Not sure if it is meant as his reflection in the glass; it can read as a two-headed portrait. | Keep | - |
 | ![](thumbs/STORY-PRIMM-P1.jpg) | STORY-PRIMM-P1 1659x933 | Behind the scene after phase 1 | 8 | Primm smiles calmly while his lines are rattled (small). | Keep | - |
 | ![](thumbs/STORY-PRIMM-P2.jpg) | STORY-PRIMM-P2 1659x933 | Behind the scene after phase 2 | 8.5 | None. | Keep | - |
-| ![](thumbs/STORY-PRIMM-FALL.jpg) | STORY-PRIMM-FALL 1792x1008 | Behind the last scene with Primm | 6.5 | Right: the Wanderer wears a green leaf-embroidered cloak, dark leather armour, fingerless gloves and a dagger, with an older, sharper face. In P1 and P2 just before, he is in the teal cloak, cream shirt and satchel. The room has a throne and red banners that the Model Room of P1 and P2 does not (small). Primm is right. | Repaint (the Wanderer only) | STORY-PRIMM-FALL |
+| ![](thumbs/STORY-PRIMM-FALL.jpg) | STORY-PRIMM-FALL 1792x1008 | Behind the last scene with Primm | 8.5 | **Replaced Dec 27 (Batch 25).** The Wanderer is the one from P1 and P2: teal cloak with the gold border, cream shirt, satchel, young face; no armour or dagger. | Keep | done |
 | ![](thumbs/STORY-PRIMM.jpg) | STORY-PRIMM 1536x864 | Full screen after the final boss | 8.5 | The caption says "no crown"; he still wears his gold laurel (small). Slightly soft at 1920 wide. | Keep | - |
 
 ### 8. The ending
@@ -142,10 +166,10 @@ at 1280x720.
 | ![](thumbs/STORY-EPI-RIFTS-CLOSE.jpg) | STORY-EPI-RIFTS-CLOSE 1792x1008 | Ending beat, The Rifts Close | 8.5 | Lineless look. Shows everything the text names (the family at the grave, the crews in the sun, the stove). | Keep | - |
 | ![](thumbs/STORY-EPI-PRIMM-SEES.jpg) | STORY-EPI-PRIMM-SEES 1792x1008 | Ending beat, Primm Sees | 8.5 | None. | Keep | - |
 | ![](thumbs/STORY-EPI-WRINKLES.jpg) | STORY-EPI-WRINKLES 1792x1008 | Ending beat, The Wrinkles | 8.5 | None. Wren, Hesper and Fig Sly match their portraits. | Keep | - |
-| ![](thumbs/STORY-EPI-FILE-COMPLETE.jpg) | STORY-EPI-FILE-COMPLETE 1792x1008 | Ending beat, File Complete | 7.5 | Agnes is solid green, not her approved blue ghost look. The lettering (HEIR: ALIVE, FILE COMPLETE) is spelled right. | Repaint (Agnes only) | STORY-EPI-FILE-COMPLETE |
-| ![](thumbs/STORY-EPI-TOGETHER.jpg) | STORY-EPI-TOGETHER 1792x1008 | Ending beat, Together | 7 | Well painted, hands correct. But it shows the four leaders' hands stacked, and the words on screen are about a Beefcake holding a ladder, a Necrocrat checking a form, a Gourmand passing a hammer and a Refusemancer catching a nail. The hands belonged to the reunion beat removed on Dec 16. The ghost hand is green. | Recreate (to match the words), or the owner keeps it as it is | STORY-EPI-TOGETHER |
-| ![](thumbs/STORY-EPI-DECREE.jpg) | STORY-EPI-DECREE 1792x1008 | Ending beat, The New Decree | 8 | The word WILL is crossed out; the story says only MAY and SHOULD are crossed out. The pigeon sits on the wall, not on the full stop. Spelling is right. | Repaint (the paper only) | STORY-EPI-DECREE |
-| ![](thumbs/STORY-CREDITS-PANORAMA.jpg) | STORY-CREDITS-PANORAMA 3072x1024 | Pans behind the credits | 7.5 | Right edge: the same Dump corner as the title picture (trucks, a steel crane, a wind-pump). Lineless look. | Repaint (Dump corner only) | STORY-CREDITS-PANORAMA |
+| ![](thumbs/STORY-EPI-FILE-COMPLETE.jpg) | STORY-EPI-FILE-COMPLETE 1792x1008 | Ending beat, File Complete | 8.5 | **Replaced Dec 27 (Batch 25).** Agnes is the pale blue ghost. HEIR: ALIVE and FILE COMPLETE are spelled right. In the game the ending's text box covers the paper and half the stamp (it did before too; see the decisions of Dec 27). | Keep | done |
+| ![](thumbs/STORY-EPI-TOGETHER.jpg) | STORY-EPI-TOGETHER 1792x1008 | Ending beat, Together | 9 | **Recreated Dec 27 (Batch 25).** Now the moment the words describe: a Beefcake holds the ladder, a Necrocrat on it checks a form, a Gourmand reaches up with a hammer, a Refusemancer catches a nail, and the blank wooden sign hangs crooked. | Keep | done |
+| ![](thumbs/STORY-EPI-DECREE.jpg) | STORY-EPI-DECREE 1792x1008 | Ending beat, The New Decree | 8.5 | **Replaced Dec 27 (Batch 25).** MAY and SHOULD are crossed out and WILL stands, as the story says; the pigeon sits by the full stop. Spelling checked letter by letter: DIFFERENT PATHS MAY / SHOULD / WILL, MIX AGAIN IF THEY FEEL LIKE IT. Right. | Keep | done |
+| ![](thumbs/STORY-CREDITS-PANORAMA.jpg) | STORY-CREDITS-PANORAMA 3072x1024 | Pans behind the credits | 8.5 | **Replaced Dec 27 (Batch 25).** The Dump corner at the right end is the same fairy-tale heap as on the title picture (windmill, carts, goats). Same size as before, so the credits pan runs at the same speed (39.7 px a second for 33 s) and ends on that corner. | Keep | done |
 
 ### 9. Epilogue, and files not shown
 
@@ -175,10 +199,10 @@ Only a list, as asked. A row was written only where a piece plainly shows a car,
 
 | File | What is modern |
 |---|---|
-| `assets/art/keyart/LOAD-DUMP.webp` | Rusted cars (six), car wheels, steel derricks, railway bridge, steel shovel. **Row 1.** |
-| `assets/art/keyart/ZONE-TITLE-DUMP.webp` | Two metal bottle caps. No cars. **Row 2 (optional).** |
-| `assets/art/keyart/TITLE-KEYART.webp`, `TITLE-KEYART-NIGHT.webp` | Dump corner: pick-up trucks, cars, steel crane, steel wind-pump, tin-roofed barn. **Rows.** |
-| `assets/art/keyart/STORY-CREDITS-PANORAMA.webp` | The same Dump corner. **Row.** |
+| `assets/art/keyart/LOAD-DUMP.webp` | Dec 26: rusted cars (six), car wheels, steel derricks, railway bridge, steel shovel. **Replaced Dec 27: nothing modern.** |
+| `assets/art/keyart/ZONE-TITLE-DUMP.webp` | Dec 26: two metal bottle caps. **Replaced Dec 27: none.** |
+| `assets/art/keyart/TITLE-KEYART.webp`, `TITLE-KEYART-NIGHT.webp` | Dec 26: Dump corner with pick-up trucks, cars, steel crane, steel wind-pump, tin-roofed barn. **Replaced Dec 27: nothing modern.** |
+| `assets/art/keyart/STORY-CREDITS-PANORAMA.webp` | Dec 26: the same Dump corner. **Replaced Dec 27: nothing modern.** |
 | `assets/art/keyart/STORY-ROTHEART.webp`, `portraits/NPC-COMPOSTELLA.webp`, `NPC-ROTHEART.webp` | Compostella's staff is a bent plumbing pipe with cog wheels; her crown has bottle caps. Listed only. |
 | `assets/art/keyart/STORY-SEVER.webp` | Nothing modern. |
 
@@ -186,11 +210,11 @@ Only a list, as asked. A row was written only where a piece plainly shows a car,
 
 | File | What is modern |
 |---|---|
-| `DUMP-HERO-JUNK-MOUNTAIN.webp` | A rusted car in the middle, rubber tyres, a white bathtub, a metal bed frame. **Row.** |
-| `DUMP-HERO-THRONE-DUMPSTER.webp` | A modern green steel dumpster, bottle-cap bunting, a car hub cap, tin cans. **Row.** |
-| `DUMP-PROP-TYRE.webp` | Stacked rubber car tyres as planters. **Row.** |
-| `DUMP-TREE-BIRCH.webp` | The birch grows through a rubber tyre. **Row.** |
-| `DUMP-PROP-SCRAPPILE.webp` | A rubber tyre, bent plumbing pipes, a tin bucket (also a kettle, crate and cogs, which are fine). **Row.** |
+| `DUMP-HERO-JUNK-MOUNTAIN.webp` | Dec 26: a rusted car, rubber tyres, a white bathtub, a metal bed frame. **Replaced Dec 27:** a wagon, cart wheels, barrels and furniture, with a goat; nothing modern. |
+| `DUMP-HERO-THRONE-DUMPSTER.webp` | Dec 26: a modern green steel dumpster, bottle-cap bunting, a car hub cap, tin cans. **Replaced Dec 27:** a big wooden chest behind the throne; nothing modern. |
+| `DUMP-PROP-TYRE.webp` | Dec 26: stacked rubber car tyres as planters. **Replaced Dec 27:** half-barrels and baskets as planters. |
+| `DUMP-TREE-BIRCH.webp` | Dec 26: the birch grows through a rubber tyre. **Replaced Dec 27:** it grows through a half-barrel. |
+| `DUMP-PROP-SCRAPPILE.webp` | Dec 26: a rubber tyre, bent plumbing pipes, a tin bucket. **Replaced Dec 27:** cart wheels, a broken barrel, kettles and cogs. |
 | `DUMP-SHEET-SIGNS-02.webp` | The sign is a rusty fuel can (jerrycan shape) with a bottle on it. Listed only. |
 | `DUMP-DEC-OIL.webp` | A rainbow oil slick (motor oil). Listed only. |
 | `DUMP-ROOF-TIN.webp`, `DUMP-WALL-SCRAP.webp` | Corrugated tin sheets. Listed only. |
