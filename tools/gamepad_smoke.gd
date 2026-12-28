@@ -486,7 +486,11 @@ func _pad_turn(battle: BattleScreen) -> void:
 	for _guard: int in range(40):
 		if battle.pad.active() and not battle.busy:
 			break
-		if PadFocus.top_root(get_tree()) != null:
+		if PadFocus.top_root(get_tree()) is PeekPanel:
+			# Dec 27: the hand is random, and a card with Peek opens its panel. A alone only chooses Top for the first card, over and
+			# over; the pad's way out is the Done button (the smoke failed here when it drew a Peek card and played it).
+			_check(await pad.press_button("Done"), "the Peek panel closes by pad (Done)")
+		elif PadFocus.top_root(get_tree()) != null:
 			await pad.tap(JOY_BUTTON_A)
 		await pad.seconds(0.25)
 	await pad.tap(JOY_BUTTON_DPAD_RIGHT)

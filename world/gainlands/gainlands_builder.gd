@@ -1097,7 +1097,10 @@ func _build_pipes() -> void:
 			sphere.rings = 3
 			pulse.mesh = sphere
 			pulse.material_override = M.glow(M.ENERGY, 3.2)
-			root.add_child(pulse)
+			# Dec 27: a travelling light, not a thing. The name tells the collision probe so (its soft word "glow"); before, the probe
+			# found a pulse wherever it happened to be and called it a new finding.
+			pulse.name = "EnergyPulseGlow_%d" % k
+			root.add_child(pulse, true)
 			_pulses.append({"node": pulse, "points": points, "cumulative": cumulative, "length": length, "offset": length * float(k) / 3.0, "speed": 3.2})
 
 

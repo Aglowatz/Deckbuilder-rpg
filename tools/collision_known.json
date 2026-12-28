@@ -2248,5 +2248,35 @@
 "z": 45.0,
 "m2": 0.72,
 "what": ""
+},
+{
+"area": "beefcake",
+"state": "any",
+"kind": "penetration",
+"x": 99.0,
+"z": 37.5,
+"m2": 0.5,
+"near": 3.5,
+"what": "the run wheel's spokes (they turn: a spoke is somewhere else in every run)"
+},
+{
+"area": "beefcake",
+"state": "any",
+"kind": "penetration",
+"x": 87.5,
+"z": 33.0,
+"m2": 0.5,
+"near": 3.0,
+"what": "the west wheel's spokes (they turn)"
+},
+{
+"area": "beefcake",
+"state": "any",
+"kind": "penetration",
+"x": 104.0,
+"z": 56.0,
+"m2": 0.5,
+"near": 3.0,
+"what": "the east wheel's spokes (they turn)"
 }
 ]

@@ -15,11 +15,21 @@ KNOWN = os.path.join(os.path.dirname(__file__), "collision_known.json")
 NEAR = 1.5
 
 
+def near(known_row, finding):
+    """Is `finding` at the place of `known_row`? A row may carry its own reach ("near", metres): a thing that turns (the Gainlands'
+    hamster wheels: a spoke is somewhere else in every run) is known over its whole width, not at one spot."""
+    reach = float(known_row.get("near", NEAR))
+    return abs(known_row["x"] - finding["x"]) <= reach and abs(known_row["z"] - finding["z"]) <= reach
+
+
 def main():
     found = json.load(open(sys.argv[1], encoding="utf-8"))
     if "--accept" in sys.argv:
         rows = [{"area": f["area"], "state": f["state"], "kind": f["kind"], "x": round(f["x"], 1), "z": round(f["z"], 1), "m2": round(f["m2"], 2),
                  "what": str(f.get("what", ""))[:80]} for f in found]
+        # rows with a reach of their own (things that move) are written by hand: they stay
+        if os.path.exists(KNOWN):
+            rows += [k for k in json.load(open(KNOWN, encoding="utf-8")) if "near" in k]
         json.dump(rows, open(KNOWN, "w", encoding="utf-8"), indent=0)
         print("collision_probe: %d findings written as the known list" % len(rows))
         return 0
@@ -28,7 +38,7 @@ def main():
         # keep the list and add what this run found on top (a finding that only shows in some runs: a wandering critter, a sliver)
         added = 0
         for f in found:
-            if not any(k["area"] == f["area"] and k["state"] == f["state"] and k["kind"] == f["kind"] and abs(k["x"] - f["x"]) <= NEAR and abs(k["z"] - f["z"]) <= NEAR for k in known):
+            if not any(k["area"] == f["area"] and k["state"] in (f["state"], "any") and k["kind"] == f["kind"] and near(k, f) for k in known):
                 known.append({"area": f["area"], "state": f["state"], "kind": f["kind"], "x": round(f["x"], 1), "z": round(f["z"], 1), "m2": round(f["m2"], 2), "what": str(f.get("what", ""))[:80]})
                 added += 1
         json.dump(known, open(KNOWN, "w", encoding="utf-8"), indent=0)
@@ -38,7 +48,7 @@ def main():
     for f in found:
         # the state is not compared: a place known before an area is freed is known after it too (some small findings show in one
         # state in one run and in the other state in the next)
-        if not any(k["area"] == f["area"] and k["kind"] == f["kind"] and abs(k["x"] - f["x"]) <= NEAR and abs(k["z"] - f["z"]) <= NEAR for k in known):
+        if not any(k["area"] == f["area"] and k["kind"] == f["kind"] and near(k, f) for k in known):
             new.append(f)
     for f in new[:40]:
         print("collision_probe: NEW %s %s (%s) at (%.1f, %.1f), %.2f m2  %s" % (f["kind"], f["area"], f["state"], f["x"], f["z"], f["m2"], str(f.get("what", ""))[:90]))
