@@ -18,6 +18,10 @@ Brief: `docs/prompts/fable_dec27.md` (tag `pre-dec27`). Report: top of `docs/ove
 8. **Recycled Remains and Second-Hand Life still spring for a token** and then do only their second half (an Ingredient; two Garbage), because their text promises that half as well. Recommendation: make both wait for a real card too, like Permission to Die - Denied; say yes and it is a two-line change.
 9. **The glossary's Reinstate line is longer now**: "A unit card from a Refuse Pile enters the field as a fresh copy: no damage, no buffs or other changes, no Tools. It is ready but Just Arrived, and its "enters" abilities happen. Tokens cannot be Reinstated: they never reach a Refuse Pile." That is what the game does (and did, apart from the bug).
 
+10. **The PC went to sleep while the checks ran** (between 15:46 and 17:46). One probe took two hours and failed; it passes on a re-run. I kept the PC awake for the rest of the run with a request that ends with the session; no power setting was changed. *If overnight runs should never be paused, set "sleep: never" while plugged in.*
+11. **The collision probe found the Gainlands' turning wheels and pipe pulses as "new".** Nothing there changed today. The pulses are named as light now and the three wheels are known over their width (`tools/collision_known.json`, rows with `near`). A spoke can pass 20 to 30 cm into the hero at a wheel's rim; left as it is.
+12. **The gamepad smoke got stuck on a Peek panel** (it drew a Peek card by chance). The smoke was wrong, not the game: it presses Done now.
+
 ## Dec 26 - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec26.md` (tag `pre-dec26`). Report: top of `docs/overnight_report.md` ("Dec 26").

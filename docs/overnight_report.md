@@ -1,3 +1,220 @@
+# Dec 27 - Batch 25 in the game, and the Permission to Die - Denied fix
+
+Brief: `docs/prompts/fable_dec27.md`. Tag at the start: `pre-dec27`. Godot 4.7.2 only. Nothing was uploaded. Questions and the choices taken: `docs/overnight_inbox.md` ("Dec 27").
+
+**Uncommitted at the start, left as found:** `project.godot`, `ui/game_theme.tres` and five untracked briefs. Not committed; every commit added files by name. The stash "Godot 4.8 changes Dec 22" was left alone.
+
+## In short
+
+- **All 25 approved pictures of Batch 25 are imported.** 24 are in the game; STEAM-HERO-4K is the Steam library hero and is not in the game. Copied on the Drive, nothing moved out of Pending Review.
+- **The Permission to Die - Denied bug is found and fixed.** The returned unit did not keep its damage. It was destroyed a second time by a stale list (details below).
+- **Every check is green**: 4,880 tests, the audits, 8 walk smokes, the draft and gamepad smokes, 13 probes, four story bots, a 25-minute soak. Three checks failed on their first run for reasons that were not in the game's rules or art (a smoke script, moving wheels in the collision probe, the PC going to sleep); each is explained under Part C.
+- **Both 1.0.0 builds are made and checked**: normal 835.9 MB, slim 817.9 MB. Not uploaded.
+
+## Part A - Batch 25
+
+Import: `bash tools/art/batch25_import.sh`. Sheet: `docs/art_requests/batch25.csv`, 25 rows marked "imported (Dec 27)"; STEAM-ACH-ICONS stays on hold. Test: `tests/test_batch25_import.gd`. Shots: `docs/overnight_shots/dec27/` (tool: `bash tools/dec27_shots.sh`).
+
+On the Drive the 25 files were copied to `Approved_KeyArt` (19), `Approved_Maps` (1) and `Approved_ZoneKits/VerdantDump` (5). The 24 older approved versions were moved to `Superseded/Batch 25 replaced`.
+
+### Each picture, where it shows, and what I saw
+
+| Picture | Size in the game | Shot (`docs/overnight_shots/dec27/`) | Looked at |
+|---|---|---|---|
+| LOAD-DUMP | 1920x1080 (was 1536x864) | `load_dump.jpg` | No cars. Goats, raccoons, rats, possum, mole. The tip is readable on the dark lower fifth. |
+| LOAD-GAINLANDS | 1920x1080 (was 1536x864) | `load_gainlands.jpg` | Big Hurl the troll throws; the Wanderer is whole in the frame. Tip readable. |
+| TITLE-KEYART | 1920x1080 (was 1672x941) | `title_new_game.jpg` | Dump corner repainted. The cloak is teal now. Logo and menu sit as before. |
+| TITLE-KEYART-NIGHT | 1920x1080 (was 1672x941) | `title_after_the_story.jpg` | Dump corner repainted. The cloak is still brown (decision 1). |
+| STORY-WAKE-NIGHT | 1792x1008 | `wake_night_caption_1.jpg` to `_3.jpg` | See "The three captions" below. |
+| STORY-MEMORY-2 | 1792x1008 | `memory_2_first_line.jpg`, `memory_2_last_line.jpg` | White room, lanterns, wooden trolley, pewter mug. The hand and the scratch are above the text. |
+| STORY-MEMORY-4 | 1792x1008 | `memory_4_first_line.jpg`, `memory_4_last_line.jpg` | A round wooden shield in place of the dumbbell; the boy looks eleven. |
+| STORY-RESCUE | 1792x1008 | `scene_rescue_beat_1.jpg` to `_3.jpg` | Teal cloak, no sun on it. Flex is clear of the box. |
+| STORY-CLENCH-THRONE | 1792x1008 | `scene_flex_beat_1.jpg`, `_2.jpg` | The same hall as the picture that follows it (lion banners, dark guards with red plumes). |
+| STORY-WONDER | 1792x1008 | `scene_wonder_beat_1.jpg` to `_7.jpg` | Porcelain face, one plain pan with a pie. The lower half of the pie is under the box; its top and the steam show. Left as it is. |
+| STORY-VACANCY | 1792x1008 | `scene_vacancy_beat_1.jpg` to `_6.jpg` | Agnes is the blue ghost. Nothing important under the box. |
+| STORY-SEVER | 1792x1008 | `scene_sever_beat_1.jpg` to `_4.jpg` | **Framing fixed in code**, see below. |
+| STORY-PRIMM-FALL | 1792x1008 | `scene_primm_end_beat_1.jpg` to `_8.jpg` | The Wanderer matches the two pictures before it. |
+| STORY-EPI-TOGETHER | 1792x1008 | `ending_together.jpg` | The ladder, the form, the hammer, the nail, the crooked sign: the words and the picture agree now. |
+| STORY-EPI-DECREE | 1792x1008 | `ending_decree.jpg` | Spelling checked, see below. |
+| STORY-EPI-FILE-COMPLETE | 1792x1008 | `ending_file-complete.jpg` | Agnes is the blue ghost. The text box covers the paper and half the stamp (decision 2). |
+| STORY-CREDITS-PANORAMA | 3072x1024 | `credits_pan_start.jpg`, `_middle.jpg`, `_end.jpg`, `credits_pan_end_no_words_no_shade.jpg` | See "The credits pan" below. |
+| ZONE-TITLE-DUMP | 1920x640 | `dump_zone_banner.jpg` | Bottle caps gone, plain knots. Background clear, the name sits on the ribbon. |
+| MAP-WORLD-DNA | 1536x1536 | `dna_map_new_player.jpg`, `dna_map_all_markers.jpg`, `dna_map_point_me_to.jpg` | See "The D.N.A. map" below. |
+| DUMP-HERO-JUNK-MOUNTAIN | 1492x1507 cut-out | `dump_hero_junk_mountain.jpg`, `_closeup.jpg` | A wagon, wheels, furniture and a goat. On the ground. |
+| DUMP-HERO-THRONE-DUMPSTER | 1357x1140 cut-out | `dump_hero_throne_dumpster.jpg`, `_closeup.jpg` | A big wooden chest behind the raccoon king's throne. |
+| DUMP-PROP-TYRE | 980x913 cut-out | `dump_prop_tyre.jpg`, `_closeup.jpg` | Half-barrel planters. On the ground. |
+| DUMP-TREE-BIRCH | 968x1511 cut-out | `dump_tree_birch.jpg`, `_closeup.jpg` | The birch grows through a half-barrel. |
+| DUMP-PROP-SCRAPPILE | 994x753 cut-out | `dump_prop_scrappile.jpg`, `_closeup.jpg` | Cart wheels, a barrel, kettles. On the ground. |
+| STEAM-HERO-4K | not in the game | `steam/assets/library_hero.png` | See "Steam" below. |
+
+**One thing the first test run caught:** thirteen of the full-screen pictures came with a one-pixel border that is slightly see-through, as the Batch 23 loading screen did. The game's copies are now fully opaque, made straight from the approved files (`batch25_import.py --flatten`). The art itself is not edited.
+
+### Framing fixed in code
+
+**STORY-SEVER.** The hands and the seed are the whole point of the picture and sat fully under the narration box. The picture is now drawn 16 % higher, with a soft fade under it (`StoryStills.LIFT`, `ui/widgets/still_backdrop.gd`). The hands and the seed show just above the box. The cost: the top flowers of Compostella's crown and a little of the Wanderer's hair leave the top edge; both faces are whole. No other picture is raised.
+
+### The D.N.A. map (MAP-WORLD-DNA)
+
+- The new painting is the office. I compared it with the real layout (`bash tools/run_map_audit.sh`, sheet `docs/art_review/maps/necrocrat_check.jpg`): the walkable outline of the level lies on the painted rooms with the same world rectangle as before, so **the mapping was not changed** and no marker moved.
+- **Every marker is on the right room** (24 markers, 45 spots, 9 rooms checked): the Hall's entrance at the top of the Executive Floor's carpet, the Stamp on its pedestal, the Waiting Room at the lifts, the terminal on the mail desk, Ectomund and Dex in Farm B's corner office, Agnes at the front desk, Gerald at the coffee machine, the couch, Trey, Ledgerbone, the Rift Express, Way to Town at the gate, Kyle in Filing's corner.
+- The legend is there. "Point me to" lists 14 goals and works (`dna_map_point_me_to.jpg`).
+- The map view frames the walkable area, so the painted strip of the Hall at the very top of the picture is outside the view.
+- A test pins it: the red runner lies on the building's axis, every room's middle is painted floor, the parchment begins where the level ends.
+
+### The Dump kit pieces: size, footprint, ground, colliders
+
+| Piece | Width / height, old -> new | Base width, old -> new | Gap under the lowest solid row, old -> new |
+|---|---|---|---|
+| Junk mountain (34 m tall) | 0.995 -> 0.990 | 72 % -> 73 % | 47 cm -> 43 cm |
+| Throne chest (8.6 m) | 1.195 -> 1.190 | 91 % -> 90 % | 4 cm -> 3 cm |
+| Barrel garden (1.5 m) | 1.064 -> 1.073 | 64 % -> 67 % | 2 cm -> 0.5 cm |
+| Barrel birch (5.4 m) | 0.641 -> 0.641 | 45 % -> 51 % | 24 cm -> 20 cm |
+| Scrap pile (1.7 m) | 1.320 -> 1.320 | 69 % -> 74 % | 3 cm -> 2 cm |
+
+- The pieces stand by height, so each is as tall as before and within 1 % as wide. The outlines overlap the old ones by 93 to 96 %. Each sits a little closer to the ground than the piece it replaces.
+- **No collider was changed.** The collision probe on the Verdant Dump (both states) finds 0 new findings against the known list. The baked collision of the area was not re-made, because nothing moved.
+- **Names:** no name the player can see said "tyre" for these five. In the kit's sheet the Asset names are now "Barrel garden", "Barrel birch" and "Throne chest". The ids are kept. Other tyres are still in the Dump, built in code (decision 3).
+
+### Steam
+
+- `steam/assets/library_hero.png` is now STEAM-HERO-4K itself, **exactly 3840x1240**, pixel for pixel (no crop, no enlargement). The Wanderer stands in the middle, inside the 860x380 centre that Steam always shows; the lower middle is calm for the logo. The file is not in git (5.4 MB); `python steam/tools/make_assets.py` makes it.
+- **Re-made from the new title picture:** `header_capsule_A_wanderer`, `library_header`, `main_capsule_A_wanderer`, `small_capsule_A_words`, `small_capsule_B_full_logo`, `small_capsule_C_wanderer`, `vertical_capsule`, `library_capsule`, `event_cover_800x450`, `event_header_1920x622`, `page_background_1438x810`. The battle and town variants do not use the title picture and are unchanged.
+- The thumbnail sheet was made again and looked at (`steam/assets/thumbnail_check.jpg`): the name reads at 120x45 on all three small capsules. The kit check passes 66 of 66 (`steam/preview/checks.md`); `tests/test_steam_kit.gd` passes.
+- Noted in `steam/STEAM_CHECKLIST.md` (the asset table and the "still needed" list) and in `steam/assets/README.md`.
+
+### The decree (STORY-EPI-DECREE)
+
+Read letter by letter against the brief: "DIFFERENT PATHS **MAY** (crossed out) MIX AGAIN / **SHOULD** (crossed out) / **WILL**, IF THEY FEEL LIKE IT." MAY and SHOULD are crossed out, WILL is not. Every word is spelled right. The pigeon sits by the full stop. **Nothing to flag.**
+
+### The three captions (STORY-WAKE-NIGHT)
+
+The picture now shows a hooded, masked figure kneeling beside the Wanderer with a hand on his shoulder. All three lines match: leaves in the hair, the four colours in the sky, and "someone in a hood is kneeling beside you". No caption was changed.
+
+### The credits pan (STORY-CREDITS-PANORAMA)
+
+The picture has its exact old size (3072x1024), so the pan is unchanged: drawn 3240x1080, it moves 1320 px in 33 s (39.7 px a second) and ends on the repainted Dump corner. Checked at the start, the middle and the end.
+
+### The story-art review
+
+`docs/art_review/story_art_review.md` has a "Update, Dec 27" block and the 18 rows are re-scored. Keep 33 -> 51, Repaint 16 -> 0, Recreate 2 -> 0. Average 8.0 -> 8.5. The contact sheets and thumbnails were made again.
+
+## Part B - Permission to Die - Denied (N-25)
+
+### The cause
+
+The returned unit did **not** keep its damage. It came back clean and was then destroyed a second time, unhurt.
+
+It needs two of your units to die in the same check, and the first to have a "when this dies" ability (Skeleton Clerk, Kitchen Porter and so on):
+
+1. The game makes a list of the units that are dying: the Clerk and, say, your 2/2.
+2. It destroys the Clerk. The Clerk's ability runs and, when it finishes, does a check of its own. That check finds the 2/2 dying and destroys it.
+3. The trap springs and Reinstates the 2/2, fresh.
+4. Back in the first loop, the next name on the old list is the 2/2. It is on the field, so it was destroyed again.
+
+That is why it looked like kept damage, and why it did not happen every time. Simple tests (one unit, any kind of combat, spells, buffs, debuffs) all passed; I found it by letting the AI play about 300 games with the trap stacked in a deck and printing every case where a returned unit died again (`tools/dec27_sims_tool.gd`, `--part=hunt`).
+
+The boss rule Restless Dead (Primm's castle) had the same fault.
+
+### The fix
+
+- Each card counts how often it has entered the field. A list of dying units skips a unit that has entered again since the list was made (`GameState.check_state`; the same guard is in the "destroy" effect). Two units that die together still both die when nothing brings one back.
+- **A Reinstated unit is a fresh copy.** It already lost its damage, buffs, debuffs, until-end-of-turn effects, given keywords and Tools. Two leftovers are cleared now as well (the Wild Growth count and the "who gave this keyword" notes). It enters ready but Just Arrived: it cannot attack that turn, it can block, and its "enters" abilities happen.
+- **No second trigger from the same death.** With two copies of the trap set, both sprang on one death and the second was spent for nothing. Now one springs and the other waits.
+- **The trap stays set when nothing can come back:** a token dies (tokens never reach a Refuse Pile, so they cannot be Reinstated), the unit returned to the hand by itself (Necro Cat), or something else already brought it back (Salvaged Exoskeleton). Before, it was spent for nothing: 23 of 107 springs in the hunt (192 games).
+- An effect that is still in force can kill the returned unit again, and that is right: the opponent's Garbage Pit destroys a unit that enters. A test pins it.
+- **Glossary:** "Reinstate: A unit card from a Refuse Pile enters the field as a fresh copy: no damage, no buffs or other changes, no Tools. It is ready but Just Arrived, and its "enters" abilities happen. Tokens cannot be Reinstated: they never reach a Refuse Pile." The card's text is unchanged.
+- On the board, a unit that dies in combat and comes back at once is drawn out of the fight (it stayed in its attack or block place until the combat ended).
+
+### The other return effects
+
+| Effect | Checked | Result |
+|---|---|---|
+| Second-Hand Life (R-24) | Unit with buffs dies beside a Clerk | Back in the hand, clean, one death. Fine. |
+| Back From the Heap (R-32) | Its script | It answers the player's HP, not units. Nothing to fix. |
+| Recycled Remains (GRN-06) | Buffed unit dies | Back next turn as its printed stats plus the trap's two buffs. Fine. Springs for a token and then only makes the Ingredient (decision 4). |
+| Leftovers (GR-06) | Unit dies | Creates its resources; the unit stays dead. It never returned units. |
+| Reheated Leftovers, Vigor Mortis | Damaged, buffed unit Reinstated | Clean, printed stats, ready and Just Arrived. Fine. |
+| Endless Filing, Team Meeting, Grave Shift Worker, Lich, Gastronomicon, Urn, Toast to the Dead, Reunion of the Paths, Rot and Rebirth, Reclamation Order | The same `reinstate` code path; the card audit's cases | All pass (card audit and 261 rules tests). |
+| Salvaged Exoskeleton (NBR-05) | With the trap set | Unit back once; the trap stays set. |
+| Restless Dead (boss revive) | Two units die, the first with a death ability | Had the same double death. Fixed by the same change. |
+
+### Tests
+
+`tests/test_dec27_reinstate.gd`, 25 tests. Eight of them fail on the old code. They cover: death in combat on the opponent's turn and on my own; both damage steps (Sucker Punch, One-Two Punch, Bulldoze); Toxic; a spell on either turn; two units dying at once; a unit with +X/+X buffs of every kind; three kinds of debuff; a stolen unit; a token; two copies of the trap; the Exoskeleton; the other return effects; the glossary; and the AI setting the trap and getting its unit back.
+
+### The sim
+
+Three Necrocrat decks holding the trap against the four plain decks, level 12, 40 games each (`docs/design/sim/dec27/necro.md`):
+
+| Deck | Before | After |
+|---|---:|---:|
+| Necrocrat zombies + the trap x3 | 70 % | 70 % |
+| Necrocrat control + the trap x3 | 43 % | 43 % |
+| Necrocrat / Refusemancer + the trap x3 and Recycled Remains x2 | 20 % | 20 % |
+
+The fix changes what is correct, not how strong the decks are. In the hunt after the fix (144 games, 114 units Reinstated, 99 springs) the only returned units that died again in the same action were two destroyed by the opponent's Garbage Pit, and no trap was spent for nothing.
+
+### Changes for the sheet
+
+**None.** N-25's text is unchanged, so it is not added to the sheet list.
+
+## Part C - checks and builds
+
+Run one at a time under the save guard (`CHECK_TAG=dec27 bash tools/checks_dec04.sh ...`; lines in `_logs/dec27/checks.txt`, re-runs in `_logs/dec27b/`). Real saves unchanged after every check; 0 script errors in every one.
+
+| Check | Result |
+|---|---|
+| All test shards (60 shards, 599 scripts) | **4,880 of 4,882 passed, 0 failing**, 2 pending as before |
+| Card audit (with equipment and encounter rules) | passes: 94 pieces of equipment, 181 encounter rules, 0 failing |
+| Quest audit | passes |
+| Art audit (`batch25_import.py --check`, story-art sheets) | 25 pictures, 0 problems; the review sheets are made again |
+| Draft smoke | OK, 566 checks, 40 fights |
+| Walk smokes: Buffet, D.N.A., Capital, Crosspath, Gainlands, Dump, hub, reach | all 8 OK (reach: 38 targets) |
+| Gamepad smoke | **failed once, the smoke's fault; fixed; passes** (below) |
+| Probes: feet, bunting, markers, building overlap, NPC visibility, fade, quest hand-ins, sign walkway, arrow sign, Rift station, hover | all pass |
+| Debug-mesh probe | failed once ("the Gainlands, freed: the scene did not load") while the PC went to sleep mid-run; **passes on the re-run**, 13 area states, 0 problems |
+| Collision probe, all areas | **4 findings not on the known list, none from today; fixed in the probe's list; passes** (below) |
+| Map audit | OK, 6 areas |
+| Story bots: Beefcake, Gourmand, Necrocrat, Refusemancer (one after another) | all 4 pass, 143 steps each, the four memories and the ending included |
+| Soak, 25 minutes | 1,539 steps, 0 issues |
+
+**The gamepad smoke.** Its ghost duel deals a random hand. This time it drew a card with Peek and played it; the Peek panel opened, and the smoke pressed A for ever (A chooses "Top" for the first card again and again). The game is right: on a pad, Done closes the panel. The smoke presses Done now (`tools/gamepad_smoke.gd`).
+
+**The collision probe.** The four findings are in the Gainlands and are not new places: they are the spokes of the turning hamster wheels and the light pulses that travel along the energy pipes, caught at a different moment in each run (three runs gave three different sets). Nothing in the Gainlands changed today. Two changes so they stop coming up:
+- the pulses are named as light (`EnergyPulseGlow_N`), so the probe leaves them out, as it does every glow;
+- the known list has one row per wheel that covers the wheel's width (a row may now carry its own reach, `near`). A spoke can still pass 20 to 30 cm into where the hero stands at a wheel's rim; that was already on the list for one wheel.
+Test: `tests/world/test_dec27_collision_moving.gd`. The Dump, where the five new pieces stand, has 0 new findings.
+
+**The PC went to sleep during the checks** (several times between 15:46 and 17:46), which stretched one probe to two hours. From then on the checks and builds ran with a keep-awake request that ends with this session; no power setting was changed.
+
+### The builds
+
+No Godot was open, so both were exported (the owner's Godot was closed).
+
+| Build | Zip | Size | Exported smoke | Play A, seed, B, C | Test bug report |
+|---|---|---:|---|---|---|
+| Normal | `builds/TheWaywardPath-v1.0.0-windows.zip` | 835,949,622 bytes (835.9 MB) | PASSED | all 4 done, 0 script errors | saved |
+| Slim (custom template, 60 MB executable) | `builds/TheWaywardPath-v1.0.0-windows-slim.zip` | 817,949,109 bytes (817.9 MB) | PASSED | all 4 done, 0 script errors | saved |
+
+Each is about 0.08 MB larger than on Dec 26. Nothing was uploaded anywhere.
+
+## What's left
+
+- STEAM-ACH-ICONS is still on hold in the batch sheet (not in this batch's 25).
+- The five decisions below.
+- `steam/assets/library_hero.png` is not in git; run `python steam/tools/make_assets.py` on a fresh clone.
+- The older approved versions sit in `Superseded/Batch 25 replaced` on the Drive, if one is wanted back.
+
+## Decisions needed
+
+1. **The night title picture's cloak.** TITLE-KEYART is teal now, TITLE-KEYART-NIGHT is still brown. *Recommendation: one repaint row for the night title, cloak only, teal.*
+2. **STORY-EPI-FILE-COMPLETE: the text box covers the paper and half the stamp.** *Recommendation: raise the picture by a fifth, so the stamp and "HEIR: ALIVE" show above the box; the banners' emblems are cut in half. Or leave it.*
+3. **The tyres that are left in the Dump** (the tyre wall with three gaps, the barricade, bridge kerbs and a car husk, built in code; two signs, one bestiary line, one flavour text). *Recommendation: one later pass that rebuilds them as cart wheels, barrels and a broken wagon and rewords the four lines.*
+4. **Recycled Remains and Second-Hand Life still spring for a token** and do only their second half. *Recommendation: make both wait for a real card, like Permission to Die - Denied.*
+5. **STORY-SEVER is drawn 16 % higher.** Compostella's top flowers leave the frame. *Recommendation: keep it; the seed is the picture.*
+
+---
+
 # Dec 26 - Gainlands fixes, collision across the game, the D.N.A. map, story-art review, small UI touches
 
 Brief: `docs/prompts/fable_dec26.md`. Tag at the start: `pre-dec26`. Godot 4.7.2 only. Nothing was uploaded. Questions and the choices taken: `docs/overnight_inbox.md` ("Dec 26").

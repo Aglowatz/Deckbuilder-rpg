@@ -11,9 +11,9 @@ Estimated export payload: **875.8 MB** (8038 source files)
 | card art | 727 | 24.7 |
 | audio: sfx | 504 | 17.6 |
 | portraits | 137 | 16.4 |
-| backgrounds/key art | 57 | 14.3 |
+| backgrounds/key art | 57 | 14.4 |
 | 3D models | 310 | 10.4 |
-| maps | 24 | 9.7 |
+| maps | 24 | 9.5 |
 | sprites (characters/cosmetics) | 42 | 7.3 |
 | battleboards | 29 | 5.8 |
 | world: normal/roughness maps | 54 | 4.5 |
