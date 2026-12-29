@@ -1,3 +1,56 @@
+# Critic review (Dec 28)
+
+Brief: `docs/prompts/fable_dec28_critic.md`. Tag at the start: `pre-critic`. Nothing in the game was changed: this pass added only `docs/critic/` and this section. Nothing was uploaded. The owner's saves were hashed before and after (`fae87966b593` both times); all play used a separate user-data folder with the save guard on.
+
+**Uncommitted at the start, left as found:** `project.godot`, `ui/game_theme.tres`, `docs/playtest/playtest_plan.md` and the untracked briefs.
+
+**Verdict: ready after fixes, not ready today.** Expected Steam result as it stands: about 70 % positive (plausible range 60 to 78 %) on a small number of reviews.
+
+**How far to trust it.** No person played: input was scripted and fights were played by the built-in pilot, so "fun", feel and sound are weakly evidenced or not judged. The release exe refuses scripts, so play ran the exported test pack on the stock 4.7.2 binary. One laptop (Ryzen 5 4500U, integrated GPU). Everything after the first zone was reached by debug jumps. Balance numbers are small samples (10 to 32 games per cell) from the game's own sim.
+
+| # | Area | Score (7 = a well-reviewed indie in the genre) |
+|---:|---|---:|
+| 1 | First impression | 5 |
+| 2 | Battle-board clarity | 4 |
+| 3 | Onboarding | 4 |
+| 4 | Core combat fun | 6 (low confidence) |
+| 5 | Deckbuilding and collection | 6 |
+| 6 | Visual quality and consistency | 5 |
+| 7 | Game feel and juice | 5 (low confidence) |
+| 8 | Music and sound | 4 (not heard) |
+| 9 | Writing and humour | 7 |
+| 10 | World and exploration | 5 |
+| 11 | Pacing and length | 5 |
+| 12 | Technical polish | 6 |
+| 13 | Steam page appeal | 5 |
+
+**Top 10 fixes** (full list of 25 with effort, type and "known" in the CSV):
+
+1. Make cost, energy and card text readable in battle: a numeric energy counter, a cost numeral on every card, the hand fully on screen, a larger hover zoom. At 1280x720 card text is unreadable everywhere except the draft table, and the text settings do not change it.
+2. Cut the errand chain between the cave and the first zone: 65 dialogue boxes, five visits to Elder Maren, two forced fights, about 20 to 25 minutes (estimate).
+3. Move the tutorial tips off the units and panels they describe, and remove the two tips that contradict each other.
+4. Get the roofs out of the first town view; fix the cottage the hero can walk into.
+5. Mark which shop and pack cards fit the player's one-Path deck; make the first packs usable. The one pack opened had no usable card.
+6. Give zone bosses a retry or a checkpoint: any loss inside a dungeon restarts it from room 1, and Concede does not warn of that. Sims clear a first dungeon in one attempt 4 to 33 % of the time.
+7. Stop the first dungeon letting a level-5 hero in without a clear warning and a route to level 8; show the "no healing" rule properly.
+8. Cap "Rules of this fight" (5 to 11 rules in a small list that scrolls and cuts off).
+9. Make reward panels safe from a stray E (the gatekeeper's card can be thrown away) and make E work on every reward panel.
+10. Stop early fights being lost to untaught rules: the tutorial can be lost in five turns, and traps and forced sacrifice arrive before they are taught.
+
+Also high on the list: the first boss's flat reward, the store page (no cards on the capsule, staged turn-1 boards, two trailer faults), and the Low-end default (50 % render scale, 30 fps cap) on a machine that holds 49 fps or better.
+
+**Balance, in one line:** Beefcake clears Primm 34 % of the time against Necrocrat's 81 %; Chef Fennel Gravois is a wall for Necrocrat and Refusemancer (38 % and 44 %); Chancellor Clench is a wall for Gourmand (20 %).
+
+**Known already:** 10 of the 25 problems are in the project's own records, 14 partly, 1 not at all. Several recorded as fixed are still visible (tips over units, roofs in Crosspath, the cut rules list, E on reward panels, text size not reaching battle cards).
+
+**Files**
+
+- Review: `docs/critic/critic_review_dec28.md`
+- Fix list: `docs/critic/fix_list_dec28.csv`
+- Screenshots: `docs/critic/shots/` (147 JPGs: `a1080_*` first hour, `b1080_*` first zone, `c720_*` 1280x720, `d1080_*` whole game)
+
+---
+
 # Dec 27 - Batch 25 in the game, and the Permission to Die - Denied fix
 
 Brief: `docs/prompts/fable_dec27.md`. Tag at the start: `pre-dec27`. Godot 4.7.2 only. Nothing was uploaded. Questions and the choices taken: `docs/overnight_inbox.md` ("Dec 27").
