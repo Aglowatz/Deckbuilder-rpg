@@ -686,6 +686,30 @@
       "duration": 10,
       "warmup": 0.6,
       "tags": ["walk", "boss", "v2"]
+    },
+    {
+      "id": "v2b_walk_capital",
+      "description": "The Capital (v2b): across the Gate Plaza past the fountain and up the grand avenue toward the castle. Replaces capital_wheels, which was filmed from inside a wall",
+      "fixture": "gourmand_first_zone",
+      "scene": "capital",
+      "setup": ["clear", "calm", "dev tp 57 67", "wait 1.0", "clear", "prewalk 54,62 54,55 58,50 60,46 60,38 60,28"],
+      "script": ["wait 7"],
+      "duration": 7,
+      "warmup": 0.6,
+      "align": 60,
+      "tags": ["walk", "capital", "v2b"]
+    },
+    {
+      "id": "v2b_infra_gourmand",
+      "description": "Infrastructure (v2b): a Feastforge gives the third energy and the third Ingredient, then Toro Toro is played. As v2_infra_gourmand without the first hover on the card that cannot be played yet (the game's 'Not enough energy' hint read as an error message in the trailer)",
+      "fixture": "gourmand_four_zones",
+      "scene": "encounter:zone:gourmand:jelly",
+      "setup": ["await_battle", "button Keep Hand", "await_turn", "emptyhand", "infra 0 BAS-G 2", "res ingredient 2", "give BAS-G", "give G-27", "put 1 B-11", "wait 1"],
+      "script": ["wait 0.8", "overcard BAS-G 0.8", "dragcard BAS-G", "mark infra", "wait 1.4", "overcard G-27 0.5", "dragcard G-27", "mark toro", "wait 4"],
+      "duration": 10,
+      "cursor": "smooth",
+      "tags": ["battle", "infrastructure", "v2b"],
+      "staged": "two Feastforges and two Ingredients; a Feastforge and Toro Toro in hand; a Beefy Bouncer on the foe's side"
     }
   ]
 }

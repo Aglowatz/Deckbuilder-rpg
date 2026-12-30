@@ -16,7 +16,7 @@ The first run films every shot the edit uses (about a minute each, one game wind
 changed. A caption change films nothing and takes only the render.
 
 **You need:** Node 24, ffmpeg on the PATH, Godot at `C:\Tools\Godot\` (or set `GODOT`), and **25 GB free** on the drive
-before any filming (a render alone needs 4 GB). Close your own Godot first: one Godot at a time.
+before filming the whole list (a few shots need less: 6 GB plus 1.5 GB a shot; a render alone needs 4 GB). Close your own Godot first: one Godot at a time.
 
 **Your saves are safe.** A filming run uses its own user-data folder (`trailer\_capture\userdata`) and runs in the game's
 test mode. Your save folder is hashed before and after every run, and the run fails loudly if the hash changed.

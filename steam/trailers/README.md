@@ -1,6 +1,8 @@
 # Trailers for the store page
 
-The four `.mp4` files in this folder are the upload masters. They are not in git (42 to 94 MB each); `bash steam/tools/make_trailer_masters.sh` makes them again from `builds/trailers/v2/` without re-encoding.
+The four `.mp4` files in this folder are the upload masters. They are not in git (42 to 94 MB each); `bash steam/tools/make_trailer_masters.sh` makes them again from `builds/trailers/v2b/` without re-encoding.
+
+**Dec 30: the masters are cut v2b.** The Dec 28 review found two faults in v2: a white, stippled Capital shot at 17.6 s (it was filmed from inside a wall) and the game's "Not enough energy" hint at 22.4 s, which reads as an error message. Both shots were filmed again (the Gate Plaza with its fountain; the same Feastforge play without the hint), the caption "Not enough energy..." is gone, and no clip is shorter than 1.6 s now (the fastest were 1.2 s). The music, the length and the end cards are the same. v2 is kept in `builds/trailers/v2/`.
 
 | File | Length | End card | Use |
 |---|---|---|---|
@@ -9,7 +11,7 @@ The four `.mp4` files in this folder are the upload masters. They are not in git
 | `wayward_path_gameplay_trailer_75s.mp4` | 75 s | "Coming to Steam" | for other places (YouTube, itch) before release |
 | `wayward_path_teaser_30s.mp4` | 30 s | "Coming to Steam" | the same |
 
-The wishlist versions are new today: the same two cuts as Dec 18 with only the last line of the end card changed (edit files `trailer/edits/v2_story_75s_wishlist.json` and `v2_teaser_30s_wishlist.json`).
+The wishlist versions are new today: the same two cuts as Dec 18 with only the last line of the end card changed (edit files `trailer/edits/v2b_story_75s_wishlist.json` and `v2b_teaser_30s_wishlist.json`).
 
 On release day "Wishlist now" becomes wrong. Either swap in a version whose card says "Available now on Steam" (one line in the edit file and a 15-minute render: ask me), or leave the "Coming to Steam" files out and keep the wishlist ones until then.
 

@@ -64,8 +64,11 @@ export async function captureShots(options) {
   if (!todo.length) return results;
   if (!preview) {
     const free = freeGb();
-    if (free < MIN_FREE_GB_CAPTURE) {
-      throw new Error(`only ${free.toFixed(1)} GB free on this drive; filming needs at least ${MIN_FREE_GB_CAPTURE} GB (${todo.length} shot(s) to film: ${todo.map((t) => t.id).join(', ')})`);
+    // Dec 30: the 25 GB gate is for filming the whole list. A few shots need far less (a shot's raw film is 0.2 to 0.5 GB and is
+    // deleted once encoded; a render needs 4 GB): 6 GB plus 1.5 GB a shot, never more than the full gate.
+    const needed = Math.min(MIN_FREE_GB_CAPTURE, 6 + todo.length * 1.5);
+    if (free < needed) {
+      throw new Error(`only ${free.toFixed(1)} GB free on this drive; filming ${todo.length} shot(s) needs at least ${needed} GB (${todo.map((t) => t.id).join(', ')})`);
     }
   }
   const before = realSavesHash();
