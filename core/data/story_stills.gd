@@ -162,8 +162,11 @@ const ENDING_BACKDROPS: Dictionary = {
 ## Dec 27 (Batch 25): stills whose subject sits low in the picture, where the narration box is. `StillBackdrop` raises such a picture by
 ## this share of its height (its top is cut by as much, and its lower edge fades into the dark under the box). STORY-SEVER: the four
 ## hands around the seed are at 78 to 88 % of the height and the box starts at 74 %; raised, they sit just above it.
+## Dec 30 (Part H1): STORY-EPI-FILE-COMPLETE - the stamp and the paper's "HEIR: ALIVE / FILE COMPLETE" are at 70 to 89 % of the
+## height, behind the narration box (it starts at 72 %). Raised by a fifth they sit above it; the banners' emblems are cut in half.
 const LIFT: Dictionary = {
 	SEVER: 0.16,
+	EPI_FILE_COMPLETE: 0.2,
 }
 
 

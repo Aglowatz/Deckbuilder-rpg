@@ -144,8 +144,10 @@ func test_the_dump_pieces_keep_their_footprints() -> void:
 
 func test_the_seed_picture_is_raised_above_the_narration_box_and_no_other_is() -> void:
 	assert_almost_eq(StoryStills.lift("STORY-SEVER"), 0.16, 0.001)
+	# Dec 30 (Part H1): the ending's File Complete picture is raised too (the stamp and "HEIR: ALIVE" above the box)
+	assert_almost_eq(StoryStills.lift("STORY-EPI-FILE-COMPLETE"), 0.2, 0.001)
 	for id: String in StoryStills.BACKDROP_IDS:
-		if id != "STORY-SEVER":
+		if id != "STORY-SEVER" and id != "STORY-EPI-FILE-COMPLETE":
 			assert_eq(StoryStills.lift(id), 0.0, id)
 	var raised: StillBackdrop = StillBackdrop.make("STORY-SEVER")
 	add_child_autofree(raised)
