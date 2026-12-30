@@ -33,8 +33,14 @@ func test_the_panel_lists_the_fights_rules_and_one_run_line() -> void:
 	add_child_autofree(row)
 	await wait_frames(2)
 	assert_eq(row.run_badges().size(), 8)
+	# Dec 30 (Part D): three lines at most; the other six sit behind "+6 more"
 	for index: int in range(9):
-		assert_not_null(row.find_child("Line_Rule_%d" % index, true, false), "rule %d is a line of the panel" % index)
+		var line: Node = row.find_child("Line_Rule_%d" % index, true, false)
+		if index < RuleIconRow.MAX_LINES:
+			assert_not_null(line, "rule %d is a line of the panel" % index)
+		else:
+			assert_null(line, "rule %d waits behind +N more" % index)
+	assert_eq((row.find_child("MoreRules", true, false) as Button).text, "+6 more")
 	assert_null(row.find_child("Line_Boon_0", true, false), "a boon is not a line of its own")
 	assert_null(row.find_child("Line_Ally_0", true, false))
 	var button: Button = row.find_child("RunEffects", true, false) as Button
@@ -48,16 +54,26 @@ func test_a_long_list_scrolls_inside_the_panel_and_keeps_its_height() -> void:
 	var row: RuleIconRow = RuleIconRow.make_battle(_many(), limit)
 	add_child_autofree(row)
 	await wait_frames(2)
-	var scroll: ScrollContainer = row.find_child("RuleScroll", true, false) as ScrollContainer
-	assert_not_null(scroll, "nine rules do not fit: the list has its own scroll bar")
+	# Dec 30 (Part D): three lines fit the room, so the lines need no bar; the full list (behind "+6 more") has the scroll bar
+	assert_null(row.find_child("RuleScroll", true, false), "three lines fit")
 	assert_lte(row.custom_minimum_size.y, limit + 0.5, "the panel is never taller than its room")
+	row.press_more()
+	await wait_frames(2)
+	var scroll: ScrollContainer = row.find_child("RulesScroll", true, false) as ScrollContainer
+	assert_not_null(scroll, "the full list scrolls")
 	assert_eq(scroll.horizontal_scroll_mode, ScrollContainer.SCROLL_MODE_DISABLED)
+	# with little room even three lines scroll inside the panel
+	var tight: RuleIconRow = RuleIconRow.make_battle(_many(), 200.0)
+	add_child_autofree(tight)
+	await wait_frames(1)
+	assert_not_null(tight.find_child("RuleScroll", true, false), "three long lines in 200 px: the lines scroll")
+	assert_lte(tight.custom_minimum_size.y, 200.5)
 	# a short list needs no bar
 	var short: RuleIconRow = RuleIconRow.make_battle([_badge("encounter", "Only"), _badge("boon", "B")] as Array[RuleBadges.Badge], limit)
 	add_child_autofree(short)
 	await wait_frames(1)
 	assert_null(short.find_child("RuleScroll", true, false))
-	assert_lt(short.custom_minimum_size.y, 120.0)
+	assert_lt(short.custom_minimum_size.y, 150.0)
 
 
 func test_the_run_line_opens_the_full_list() -> void:
@@ -118,10 +134,15 @@ func test_in_primms_fight_the_panel_stays_above_the_log_the_items_and_the_plate(
 	assert_eq(RuleIconRow.run_summary(context.rule_badges), "Run effects: 4 allies, 6 boons, 3 curses")
 	assert_eq(row.run_badges().size(), 13)
 	# Primm's own rules are still lines of the panel
+	# Dec 30 (Part D): three lines, Primm's own first; the rest behind "+N more" and the Capital's in one line
+	assert_lte(row.shown_badges().size(), RuleIconRow.MAX_LINES)
+	var own: PackedStringArray = RuleIconRow._names(row.shown_badges())
 	var phase_line: bool = false
-	for line: Node in row.find_children("Line_*", "HBoxContainer", true, false):
-		phase_line = phase_line or str(line.name).contains("Standardization")
-	assert_true(phase_line, "the phase's rule")
-	assert_not_null(row.find_child("Line_Perfect_Order", true, false))
+	for name: String in own:
+		phase_line = phase_line or name.contains("Standardization")
+	assert_true(phase_line, "the phase's rule is one of the three")
+	assert_true(own[0].begins_with("Phase 1"), "and it comes first: %s" % own[0])
+	assert_true(RuleIconRow._names(row.more_badges()).has("Perfect Order"), "the dungeon's rule waits behind +N more")
+	assert_eq((row.find_child("MoreRules", true, false) as Button).text, "+%d more" % row.more_badges().size())
 	Session.main_dungeon_active = false
 	Session.run = null

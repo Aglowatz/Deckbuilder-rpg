@@ -50,7 +50,7 @@ const STEPS: Array[Dictionary] = [
 	{"id": "token", "title": "Tokens", "info": true,
 		"text": "That unit is a [b]token[/b]: made by an effect, not drawn. It fights like any card, and when it leaves the field it is gone for good."},
 	{"id": "rules", "title": "Rules of this fight", "info": true,
-		"text": "The [b]icons under the enemy's portrait[/b] are this fight's rules. Hover one for what it does; click it for the full list. Red helps them, green helps you."},
+		"text": "The list under the enemy's portrait holds [b]this fight's rules[/b]: its own first, then the zone's in one line. Hover a line to read it all; \"+N more\" opens the full list. Red helps them, green helps you."},
 	{"id": "scripted", "title": "Scripted events", "info": true,
 		"text": "Bosses and elites have [b]scripted events[/b]: the [color=#ff9f43]amber icons[/color]. Each happens once, at half health or on a set turn. A timed one is announced the turn before."},
 	# Dec 5 night (Part D4): first-time hints for mechanics, each shown once, the first time a card of yours uses it (MECHANIC_WORDS).
@@ -726,6 +726,8 @@ func protected_rects(id: String) -> Array[Rect2]:
 				rects.append(button.get_global_rect())
 		if screen.hud.rule_row != null and is_instance_valid(screen.hud.rule_row):
 			rects.append(screen.hud.rule_row.get_global_rect())
+			# Dec 30 (Part D): the lists the rules open beside themselves (zone effects, run effects, the full list) stay readable
+			rects.append_array(screen.hud.rule_row.open_panel_rects())
 	rects.append(screen.mulligan_rect())
 	rects.append(screen.choice_rect())
 	var result: Array[Rect2] = []

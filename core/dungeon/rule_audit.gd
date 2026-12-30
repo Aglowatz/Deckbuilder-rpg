@@ -10,6 +10,14 @@ extends RefCounted
 const SCRIPT_CARRIER: String = "script-carrier"
 ## Kinds whose `tokens` are filled in per fight (the Capital's junk card): the tokens are not part of the signature.
 const TOKENS_FILLED_LATE: Array[Modifier.Kind] = [Modifier.Kind.SHUFFLE_JUNK_INTO_DECK]
+## Dec 30 (Part D): the kinds of modifier that act DURING a fight, at their moment (the rest shape the start or are always on).
+## The engine sends GameEvent.Type.RULE_FIRED for each (GameState.note_rule_fired) and the table shows the rule's banner.
+const FIRING_KINDS: Array[Modifier.Kind] = [
+	Modifier.Kind.START_OF_TURN_EFFECT, Modifier.Kind.START_OF_COMBAT_EFFECT, Modifier.Kind.END_OF_TURN_EFFECT,
+	Modifier.Kind.START_OF_TURN_RESOURCES, Modifier.Kind.HOUSE_PICK_DESTROY, Modifier.Kind.SCRIPTED_ESCALATING_SUMMON,
+	Modifier.Kind.TIMED_SUMMON, Modifier.Kind.ARRIVING_UNIT, Modifier.Kind.RETALIATE_ON_ATTACK,
+	Modifier.Kind.ON_UNIT_ENTER_EFFECT, Modifier.Kind.ON_ALLY_DEATH_EFFECT,
+]
 
 
 ## One string per distinct modifier: kind, values, colour, effect and tokens (a copy of a modifier has the same signature).

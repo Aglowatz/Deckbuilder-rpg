@@ -84,7 +84,7 @@ func _flow_passage(town: TownScene, zone_id: String, scene_class: String) -> Tow
 	await driver.seconds(0.5)
 	# Since the passageway rework (Group D) the destination name is the town's passage label, not the portal spot's plate.
 	var label: Label = town._passage_label
-	_check(label != null and label.text == info.display_name and label.modulate.a > 0.5, "%s: the zone name shows on approach (%s; label '%s' a %.2f)" % [zone_id, info.display_name, label.text if label != null else "", label.modulate.a if label != null else 0.0])
+	_check(label != null and label.text == TownScene.passage_caption(info.display_name) and label.modulate.a > 0.5, "%s: the zone name shows on approach (%s; label '%s' a %.2f)" % [zone_id, info.display_name, label.text if label != null else "", label.modulate.a if label != null else 0.0])
 	await _shot("g_passage_%s_approach" % zone_id)
 	if locked:
 		await _walk_to(town, mouth, 0.6)

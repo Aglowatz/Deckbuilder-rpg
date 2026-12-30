@@ -118,6 +118,8 @@ func set_zone_effects(effect: ZoneEffects.Effect, zone_title: String) -> void:
 ## Capital's broken services and the one-sided encounter rules in one style); hover an icon for its text, click for the whole list. This
 ## replaces the stacked text panels (`set_zone_effects`, `set_encounter_rules`, the services panel). The enemy's intent is never shown.
 var rule_row: RuleIconRow
+## Dec 30 (Part D): the zone's own name for the one line its effects fold into ("The Gainlands' effects (2)").
+var rules_zone_title: String = ""
 
 
 func set_rule_badges(badges: Array[RuleBadges.Badge]) -> void:
@@ -135,7 +137,7 @@ func set_rule_badges(badges: Array[RuleBadges.Badge]) -> void:
 	# Arena's and the dungeons' rules too (the Arena's banner across the top, behind the opponent's hand, is gone).
 	# Fable Nov 21 castle (Part 5.1): the fight's rules in a panel that never grows over the battle log, the items or the player's plate
 	# (the list scrolls inside it), and everything the run brought folded into one "Run effects" line.
-	rule_row = RuleIconRow.make_battle(badges, RULES_BOTTOM - at_y)
+	rule_row = RuleIconRow.make_battle(badges, RULES_BOTTOM - at_y, "Rules of this fight", rules_zone_title)
 	rule_row.position = Vector2(24, at_y)
 	add_child(rule_row)
 	var height: float = rule_row.custom_minimum_size.y + 24.0

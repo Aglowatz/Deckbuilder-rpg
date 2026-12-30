@@ -180,7 +180,7 @@
 	"Compostella, the Rotheart": [
 		{
 			"name": "Rot Takes Root",
-			"text": "Starts the duel with 4 Garbage; its units get +0/+1.",
+			"text": "Starts the duel with 4 Garbage. Compostella's units get +2/+2: the rot feeds them.",
 			"icon": "cathelineau/tree-face",
 			"kind": "starting_resources",
 			"resource": "garbage",

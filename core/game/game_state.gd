@@ -2162,24 +2162,39 @@ func _fire_turn_triggers(player_index: int, trigger: CardEnums.Trigger) -> void:
 
 ## Fires the active player's START_OF_COMBAT_EFFECT modifiers (equipment, items, zones...).
 func _fire_start_of_combat(player_index: int) -> void:
-	for effect: EffectData in players[player_index].modifiers.effects_of(Modifier.Kind.START_OF_COMBAT_EFFECT):
+	for modifier: Modifier in players[player_index].modifiers.modifiers.duplicate():
+		if modifier.kind != Modifier.Kind.START_OF_COMBAT_EFFECT or modifier.effect == null:
+			continue
 		if is_over():
 			return
-		EffectResolver.resolve(self, effect, EffectContext.make(0, player_index))
+		note_rule_fired(player_index, modifier)
+		EffectResolver.resolve(self, modifier.effect, EffectContext.make(0, player_index))
 	check_state()
+
+
+## Dec 30 (Part D): tells the table that a rule of the fight acts now (GameEvent.Type.RULE_FIRED). Gear is not a rule.
+func note_rule_fired(player_index: int, modifier: Modifier) -> void:
+	if modifier == null or players[player_index].modifiers.gear.has(modifier.get_instance_id()):
+		return
+	emit_event(GameEvent.Type.RULE_FIRED, player_index, 0, 0, 0, 0, RuleAudit.signature(modifier))
 
 
 ## New brief, Part B: fires the active player's START_OF_TURN_EFFECT modifiers (e.g. Flamethrower)
 ## - equipment equivalent of _fire_start_of_combat, but for the whole turn.
 func _fire_start_of_turn_effects(player_index: int) -> void:
-	for effect: EffectData in players[player_index].modifiers.effects_of(Modifier.Kind.START_OF_TURN_EFFECT):
+	for modifier: Modifier in players[player_index].modifiers.modifiers.duplicate():
+		if modifier.kind != Modifier.Kind.START_OF_TURN_EFFECT or modifier.effect == null:
+			continue
 		if is_over():
 			return
-		EffectResolver.resolve(self, effect, EffectContext.make(0, player_index))
+		note_rule_fired(player_index, modifier)
+		EffectResolver.resolve(self, modifier.effect, EffectContext.make(0, player_index))
 	for modifier: Modifier in players[player_index].modifiers.modifiers:
 		if modifier.kind == Modifier.Kind.START_OF_TURN_RESOURCES and modifier.value > 0 and not is_over():
+			note_rule_fired(player_index, modifier)
 			ResourceRules.create(self, player_index, modifier.value2 as ResourceKind.Kind, modifier.value)
 		elif modifier.kind == Modifier.Kind.HOUSE_PICK_DESTROY and not is_over():
+			note_rule_fired(player_index, modifier)
 			HousePick.resolve(self, player_index, modifier)  # Nov 29 (table 5): the house's fixed-shuffle pick
 	check_state()
 
@@ -2196,6 +2211,7 @@ func _fire_scripted_summons(player_index: int) -> void:
 			continue
 		if is_over():
 			return
+		note_rule_fired(player_index, modifier)
 		var stage: int = mini(player.scripted_summon_count, modifier.tokens.size() - 1)
 		var guardian: CardInstance = create_stated_token(player_index, modifier.tokens[stage])
 		if guardian != null and not guardian.data.is_token:
@@ -2213,6 +2229,7 @@ func _fire_timed_summons(player_index: int) -> void:
 		# Fable Nov 21 castle (Part 3): an ally who joins on a set turn, once, ready to act
 		if modifier.kind == Modifier.Kind.ARRIVING_UNIT:
 			if not modifier.tokens.is_empty() and player.turns_taken == maxi(1, modifier.value):
+				note_rule_fired(player_index, modifier)
 				var arrived: CardInstance = create_stated_token(player_index, modifier.tokens[0])
 				if arrived != null:
 					arrived.just_arrived = false
@@ -2222,6 +2239,7 @@ func _fire_timed_summons(player_index: int) -> void:
 			continue
 		if player.turns_taken % modifier.value != 0:
 			continue
+		note_rule_fired(player_index, modifier)
 		for i: int in range(maxi(1, modifier.value2)):
 			if is_over():
 				return
@@ -2236,10 +2254,13 @@ func _fire_timed_summons(player_index: int) -> void:
 ## prefixed like the turn/combat helpers above) because it's called from CombatResolver, not
 ## from within GameState itself - same as `fire_traps`/`fire_trigger`.
 func fire_retaliation(defender_index: int) -> void:
-	for effect: EffectData in players[defender_index].modifiers.effects_of(Modifier.Kind.RETALIATE_ON_ATTACK):
+	for modifier: Modifier in players[defender_index].modifiers.modifiers.duplicate():
+		if modifier.kind != Modifier.Kind.RETALIATE_ON_ATTACK or modifier.effect == null:
+			continue
 		if is_over():
 			return
-		EffectResolver.resolve(self, effect, EffectContext.make(0, defender_index))
+		note_rule_fired(defender_index, modifier)
+		EffectResolver.resolve(self, modifier.effect, EffectContext.make(0, defender_index))
 	check_state()
 
 
@@ -3384,7 +3405,12 @@ func emit_event(
 ## Brief 8, Part C: resolves every effect of a modifier `kind` that `player_index` has (END_OF_TURN_EFFECT,
 ## ON_CREATURE_ENTER_EFFECT, ON_ALLY_DEATH_EFFECT), each as an effect controlled by that player.
 func _fire_modifier_effects(player_index: int, kind: Modifier.Kind, trigger_uid: int = 0, triggering: CardData = null) -> void:
-	for effect: EffectData in players[player_index].modifiers.effects_of_for(kind, triggering):
+	for modifier: Modifier in players[player_index].modifiers.modifiers.duplicate():
+		if modifier.kind != kind or modifier.effect == null:
+			continue
+		if not (triggering == null or modifier.color == Modifier.ANY_COLOR or modifier.matches_card(triggering)):
+			continue
 		if is_over():
 			return
-		EffectResolver.resolve(self, effect, EffectContext.make(0, player_index, trigger_uid))
+		note_rule_fired(player_index, modifier)
+		EffectResolver.resolve(self, modifier.effect, EffectContext.make(0, player_index, trigger_uid))

@@ -18,3 +18,8 @@ ui/card/keyword_info.gd::GLOSSARY/Trap
 ui/battle/battle_hud.gd::energy_tooltip/last_line
 ui/battle/battle_screen.gd::defeat_tip/unused_resource
 ui/screens/glossary_panel.gd::TABS/Tips
+data/encounters/modifiers.json::Compostella, the Rotheart/Rot Takes Root/text
+ui/battle/tutorial_layer.gd::STEPS/rules/text
+ui/widgets/rule_icon_row.gd::zone_caption
+ui/widgets/rule_icon_row.gd::_more_line
+ui/battle/rule_banner.gd::push

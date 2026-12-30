@@ -566,6 +566,7 @@ func _build_scene() -> void:
 	board.setup(game, fx)
 	hud.setup(game, plate_name(context), context.enemy_icon)
 	# Playtest v0.4.0 Part F: one icon row for every rule of the fight (the old text panels are gone); Primm's phase rule keeps its own panel.
+	hud.rules_zone_title = _zone_title(context.zone_id)
 	hud.set_rule_badges(context.rule_badges)
 	if context.zone_id == CapitalZone.ID and not context.rules_text.is_empty():
 		hud.set_capital_panels(Session.flags, context.rules_text)  # Oct 31 - Nov 1 (late-game critic #4): {} read as "every service broken" (4 of 4 in battle, 0 of 4 outside)
@@ -622,6 +623,9 @@ func _build_scene() -> void:
 	toast_layer.layer = BattleHud.TOAST_LAYER
 	add_child(toast_layer)
 	toast_layer.add_child(_toast_label)
+	# Dec 30 (Part D): a short banner each time a rule of the fight acts (never blocks; on the toast layer, under the pop-ups)
+	rule_banner = RuleBanner.new()
+	toast_layer.add_child(rule_banner)
 	# Overnight Oct 23, Part 1: scripted boss/elite events and the warning the turn before a timed one.
 	script_banner = ScriptEventBanner.new()
 	# Overnight Nov 19 (Part 1.2): on the modal layer, so its pop-up covers the hand and the HUD and takes the click.
@@ -726,6 +730,8 @@ func _play_new_events() -> void:
 		hud.on_event(event)
 		battle_log.add_event(event)
 		_refresh_piles()
+		if event.type == GameEvent.Type.RULE_FIRED:
+			_show_rule_fired(event)
 		if event.type == GameEvent.Type.SCRIPT_TRIGGERED:
 			await _show_script_event(event)
 		elif event.type == GameEvent.Type.SCRIPT_WARNING and script_banner != null:
@@ -2223,6 +2229,33 @@ func _why_not_usable(item: ItemData) -> String:
 
 ## Overnight Oct 23, Part 1: the banner of a scripted event; its rule icon is marked as done.
 var script_banner: ScriptEventBanner
+## Dec 30 (Part D): the banner of a rule that just acted (`_show_rule_fired`).
+var rule_banner: RuleBanner
+
+
+## The badge of the rule behind a RULE_FIRED event (its modifier's signature, on the side it belongs to), or null: gear,
+## a hidden trait and a rule with no badge make no banner.
+func rule_badge_for(event: GameEvent) -> RuleBadges.Badge:
+	if context == null or event == null or event.detail.is_empty():
+		return null
+	var fallback: RuleBadges.Badge = null
+	for badge: RuleBadges.Badge in context.rule_badges:
+		if badge.hidden or not badge.covers.has(event.detail):
+			continue
+		if badge.side == RuleBadges.SIDE_BOTH or (badge.side == RuleBadges.SIDE_ENEMY) == (event.player == 1):
+			return badge
+		if fallback == null:
+			fallback = badge
+	return fallback
+
+
+func _show_rule_fired(event: GameEvent) -> void:
+	var badge: RuleBadges.Badge = rule_badge_for(event)
+	if badge == null or rule_banner == null:
+		return
+	rule_banner.push(badge.name, badge.text.get_slice("\n", 0), badge.color(), board.speed if board != null else 1.0)
+	if hud != null and hud.rule_row != null and is_instance_valid(hud.rule_row):
+		hud.rule_row.flash(badge.name)
 ## Overnight Oct 23, Part 3: the entrance before a boss battle (null once it has finished).
 var boss_intro: BossIntro
 

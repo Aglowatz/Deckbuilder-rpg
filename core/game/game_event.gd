@@ -70,6 +70,10 @@ enum Type {
 	AMOUNT_CHOSEN,
 	## Dec 9 night (Part B2): all combat damage is prevented for the rest of this turn (player = whose card did it, card = the source).
 	COMBAT_FOGGED,
+	## Dec 30 (Part D): a rule of the fight did something just now (a start-of-turn, start-of-combat or end-of-turn effect, a
+	## timed or escalating summon, the answer to an attack, a house pick): player = the side the rule belongs to, detail =
+	## RuleAudit.signature of its modifier (how the battle screen finds the rule's badge for its banner). Never sent for gear.
+	RULE_FIRED,
 }
 
 var sequence: int = 0
