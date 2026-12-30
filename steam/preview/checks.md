@@ -70,13 +70,13 @@ Written by `python steam/tools/check_kit.py`. Every file is measured, not assume
 | Check | Result | Measured |
 |---|---|---|
 | four upload masters (two films, each with and without the wishlist card) | PASS | wayward_path_gameplay_trailer_75s.mp4, wayward_path_gameplay_trailer_75s_wishlist.mp4, wayward_path_teaser_30s.mp4, wayward_path_teaser_30s_wishlist.mp4 |
-| wayward_path_gameplay_trailer_75s.mp4 | PASS | h264 High yuvj420p, 1920x1080, 60.00 fps (avg 60.00), 10.5 Mbps, 75.2 s, 93 MB; audio aac 48000 Hz 2ch 324 kbps; fast start yes |
+| wayward_path_gameplay_trailer_75s.mp4 | PASS | h264 High yuvj420p, 1920x1080, 60.00 fps (avg 60.00), 12.0 Mbps, 75.2 s, 107 MB; audio aac 48000 Hz 2ch 320 kbps; fast start yes |
 | wayward_path_gameplay_trailer_75s.mp4: colour range | note | full-range 4:2:0 (yuvj420p), as the trailer generator renders it. Steam re-encodes every upload; look at the dark scenes once on the store page. |
-| wayward_path_gameplay_trailer_75s_wishlist.mp4 | PASS | h264 High yuvj420p, 1920x1080, 60.00 fps (avg 60.00), 10.5 Mbps, 75.2 s, 93 MB; audio aac 48000 Hz 2ch 320 kbps; fast start yes |
+| wayward_path_gameplay_trailer_75s_wishlist.mp4 | PASS | h264 High yuvj420p, 1920x1080, 60.00 fps (avg 60.00), 12.0 Mbps, 75.2 s, 107 MB; audio aac 48000 Hz 2ch 320 kbps; fast start yes |
 | wayward_path_gameplay_trailer_75s_wishlist.mp4: colour range | note | full-range 4:2:0 (yuvj420p), as the trailer generator renders it. Steam re-encodes every upload; look at the dark scenes once on the store page. |
-| wayward_path_teaser_30s.mp4 | PASS | h264 High yuvj420p, 1920x1080, 60.00 fps (avg 60.00), 11.5 Mbps, 30.4 s, 41 MB; audio aac 48000 Hz 2ch 322 kbps; fast start yes |
+| wayward_path_teaser_30s.mp4 | PASS | h264 High yuvj420p, 1920x1080, 60.00 fps (avg 60.00), 12.7 Mbps, 30.4 s, 46 MB; audio aac 48000 Hz 2ch 316 kbps; fast start yes |
 | wayward_path_teaser_30s.mp4: colour range | note | full-range 4:2:0 (yuvj420p), as the trailer generator renders it. Steam re-encodes every upload; look at the dark scenes once on the store page. |
-| wayward_path_teaser_30s_wishlist.mp4 | PASS | h264 High yuvj420p, 1920x1080, 60.00 fps (avg 60.00), 11.5 Mbps, 30.4 s, 41 MB; audio aac 48000 Hz 2ch 316 kbps; fast start yes |
+| wayward_path_teaser_30s_wishlist.mp4 | PASS | h264 High yuvj420p, 1920x1080, 60.00 fps (avg 60.00), 12.7 Mbps, 30.4 s, 46 MB; audio aac 48000 Hz 2ch 316 kbps; fast start yes |
 | wayward_path_teaser_30s_wishlist.mp4: colour range | note | full-range 4:2:0 (yuvj420p), as the trailer generator renders it. Steam re-encodes every upload; look at the dark scenes once on the store page. |
 
 ## Text
