@@ -35,3 +35,5 @@
 "ui/draft/draft_screen.gd::PassPick","Draft","(button)","A dungeon draft's pick of three: the button that takes no card","Take nothing","No reward"
 "ui/draft/draft_screen.gd::request_close/title","Draft","(question)","Esc or the close button on a dungeon draft's pick","","Leave with no reward?"
 "ui/draft/draft_screen.gd::request_close/message","Draft","(question)","Esc or the close button on a dungeon draft's pick: the question and its two buttons","","You haven't taken a card. Leave this offer behind?   [No reward] [Back to the cards]"
+"ui/screens/pause_menu.gd::CONCEDE_DUNGEON_TITLE","Battle","(question)","Pause menu, Concede, in a fight of a dungeon run: the title","Concede this duel?","Concede?"
+"ui/screens/pause_menu.gd::CONCEDE_DUNGEON_TEXT","Battle","(question)","Pause menu, Concede, in a fight of a dungeon run: the text (outside a dungeon it stays ""It counts as a loss."")","It counts as a loss.","You will retreat from the dungeon and start again from room 1."

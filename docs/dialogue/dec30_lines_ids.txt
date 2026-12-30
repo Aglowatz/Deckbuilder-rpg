@@ -34,3 +34,5 @@ ui/screens/reward_popup.gd::_add_pick/hint
 ui/draft/draft_screen.gd::PassPick
 ui/draft/draft_screen.gd::request_close/title
 ui/draft/draft_screen.gd::request_close/message
+ui/screens/pause_menu.gd::CONCEDE_DUNGEON_TITLE
+ui/screens/pause_menu.gd::CONCEDE_DUNGEON_TEXT

@@ -239,6 +239,25 @@ func _ask_quit() -> void:
 
 const CONCEDE_TITLE: String = "Concede this duel?"
 const CONCEDE_TEXT: String = "It counts as a loss."
+## Dec 30 (Part F): inside a dungeon a concede is a loss, and a loss there sends the hero out and starts the dungeon over. The
+## question says so before the answer (the critic learned it from the defeat panel, after conceding).
+const CONCEDE_DUNGEON_TITLE: String = "Concede?"
+const CONCEDE_DUNGEON_TEXT: String = "You will retreat from the dungeon and start again from room 1."
+
+
+## True when losing this duel starts a dungeon over from its first room (the same test as the defeat panel's note): a fight of
+## a dungeon run - not a zone roamer, a practice duel, a townsperson's challenge, or Primm while a phase can be tried again.
+static func concede_restarts_dungeon(context: BattleContext) -> bool:
+	if context == null or Session.run == null or context.zone_battle or context.practice or not context.town_npc_id.is_empty():
+		return false
+	return not Session.can_retry_primm(context)
+
+
+## [title, text] of the concede question for this duel.
+static func concede_words(context: BattleContext) -> Array[String]:
+	if concede_restarts_dungeon(context):
+		return [CONCEDE_DUNGEON_TITLE, CONCEDE_DUNGEON_TEXT]
+	return [CONCEDE_TITLE, CONCEDE_TEXT]
 
 
 ## The duel on screen, or null (the pause menu belongs to the whole game). `battle_for_test` stands in for it in a test.
@@ -252,7 +271,9 @@ func _battle() -> BattleScreen:
 
 
 func _ask_concede() -> void:
-	var dialog: ConfirmDialog = ConfirmDialog.ask(_root, CONCEDE_TITLE, CONCEDE_TEXT, "Concede", "Keep playing", true)
+	var asked: BattleScreen = _battle()
+	var words: Array[String] = concede_words(asked.context if asked != null else null)
+	var dialog: ConfirmDialog = ConfirmDialog.ask(_root, words[0], words[1], "Concede", "Keep playing", true)
 	dialog.name = "ConcedeConfirm"
 	dialog.confirmed.connect(func() -> void:
 		var battle: BattleScreen = _battle()

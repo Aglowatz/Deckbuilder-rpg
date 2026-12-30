@@ -109,3 +109,68 @@ func test_not_in_the_tutorials_scripted_first_fight() -> void:
 	_menu.toggle()
 	_screen.concede()
 	assert_false(_screen.game.is_over(), "and calling it does nothing there")
+
+
+# ---- Dec 30 (Part F): the question inside a dungeon -------------------------------------------------------------------------------------
+
+func _dialog_words(dialog: ConfirmDialog) -> String:
+	var words: String = ""
+	for label: Node in dialog.find_children("*", "Label", true, false):
+		words += (label as Label).text + "\n"
+	return words
+
+
+func test_in_a_dungeon_the_question_says_the_dungeon_starts_again_from_room_1() -> void:
+	assert_eq(PauseMenu.CONCEDE_DUNGEON_TITLE + " " + PauseMenu.CONCEDE_DUNGEON_TEXT, "Concede? You will retreat from the dungeon and start again from room 1.")
+	# a dungeon run: the fight of a room
+	Session.dungeon_key = "beefcake"
+	Session.dungeon_map = MainDungeons.build_map("beefcake")
+	Session.run = DungeonRun.enter(Session.profile, Session.deck)
+	Session.main_dungeon_active = true
+	var room: BattleContext = Session.make_dungeon_battle(Session.dungeon_map.available()[0])
+	assert_true(PauseMenu.concede_restarts_dungeon(room), "a dungeon room's fight")
+	assert_eq(PauseMenu.concede_words(room), [PauseMenu.CONCEDE_DUNGEON_TITLE, PauseMenu.CONCEDE_DUNGEON_TEXT] as Array[String])
+	_screen.context = room
+	_menu.toggle()
+	_button("ConcedeButton").pressed.emit()
+	var dialog: ConfirmDialog = _menu._root.find_child("ConcedeConfirm", true, false) as ConfirmDialog
+	assert_not_null(dialog, "it asks first")
+	await wait_process_frames(2)
+	var words: String = _dialog_words(dialog)
+	assert_string_contains(words, "Concede?")
+	assert_string_contains(words, "You will retreat from the dungeon and start again from room 1.")
+	assert_false(words.contains("It counts as a loss."), "the dungeon's own wording")
+	dialog.cancelled.emit()
+	await get_tree().process_frame
+	assert_false(_screen.conceded, "Keep playing changes nothing")
+	_menu.toggle()
+	Session.main_dungeon_active = false
+	Session.run = null
+	Session.dungeon_map = null
+
+
+func test_outside_a_dungeon_the_question_keeps_its_wording() -> void:
+	Session.run = null
+	var roamer: BattleContext = BattleContext.new()
+	roamer.zone_battle = true
+	assert_false(PauseMenu.concede_restarts_dungeon(roamer))
+	assert_eq(PauseMenu.concede_words(roamer), ["Concede this duel?", "It counts as a loss."] as Array[String])
+	assert_eq(PauseMenu.concede_words(null), ["Concede this duel?", "It counts as a loss."] as Array[String])
+	# a townsperson's challenge and a practice duel are no dungeon either, even while a run is alive
+	Session.run = DungeonRun.enter(Session.profile, Session.deck)
+	var challenge: BattleContext = BattleContext.new()
+	challenge.town_npc_id = "beefcake"
+	assert_false(PauseMenu.concede_restarts_dungeon(challenge))
+	var practice: BattleContext = BattleContext.new()
+	practice.practice = true
+	assert_false(PauseMenu.concede_restarts_dungeon(practice))
+	Session.run = null
+	_menu.toggle()
+	_button("ConcedeButton").pressed.emit()
+	var dialog: ConfirmDialog = _menu._root.find_child("ConcedeConfirm", true, false) as ConfirmDialog
+	await wait_process_frames(2)
+	var words: String = _dialog_words(dialog)
+	assert_string_contains(words, "Concede this duel?")
+	assert_string_contains(words, "It counts as a loss.")
+	dialog.cancelled.emit()
+	_menu.toggle()
