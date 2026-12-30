@@ -82,12 +82,15 @@ func test_low_end_survives_a_save_and_load() -> void:
 
 
 func test_first_launch_rule_names_its_reason() -> void:
-	# This machine (an integrated AMD GPU in the headless test run: the software / unknown adapter) or any 4 GB one gets Low-end.
+	# Dec 30 (Part G): a software renderer, an older integrated GPU or a 4 GB machine gets Low-end; a current integrated GPU does not.
 	var reason: String = GraphicsQuality.low_end_reason()
 	assert_eq(GraphicsQuality.recommended_low_end(), not reason.is_empty())
 	var physical_mb: int = int(OS.get_memory_info().get("physical", 0)) / 1048576
-	if GpuInfo.is_integrated(GpuInfo.current_kind()) or GpuInfo.current_kind() == GpuInfo.Kind.CPU or (physical_mb > 0 and physical_mb <= GraphicsQuality.LOW_END_RAM_MB):
-		assert_false(reason.is_empty(), "integrated / software / small machine -> Low-end: " + reason)
+	var kind: GpuInfo.Kind = GpuInfo.current_kind()
+	if kind == GpuInfo.Kind.INTEGRATED_LOW or kind == GpuInfo.Kind.CPU or (physical_mb > 0 and physical_mb <= GraphicsQuality.LOW_END_RAM_MB):
+		assert_false(reason.is_empty(), "older integrated / software / small machine -> Low-end: " + reason)
+	elif GraphicsQuality.forward_plus():
+		assert_true(reason.is_empty(), "this machine starts on Medium or better, not Low-end: " + reason)
 
 
 func test_the_settings_row_offers_low_end_as_the_last_choice() -> void:

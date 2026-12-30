@@ -146,7 +146,9 @@ const RENDERERS: Array[String] = ["auto", "d3d12", "vulkan"]
 var safe_mode: bool = false
 ## settings.cfg layout version: 2 = written by v0.4.3+ (older files may hold High chosen for an iGPU by the D3D12 misreport).
 ## 3 = Oct 26: the volume values are positions on the dB taper (older files hold amplitudes; `_migrate_volumes` converts them once).
-const SETTINGS_VERSION: int = 3
+## 4 = Dec 30 (Part G): Medium is the default preset (`_migrate_default_mid` lifts a Low-end the old first launch chose by itself).
+const SETTINGS_VERSION: int = 4
+const DEFAULT_MID_VERSION: int = 4
 ## The version that fixed the D3D12 iGPU misreport (`migrated_quality`).
 const QUALITY_FIX_VERSION: int = 2
 const VOLUME_TAPER_VERSION: int = 3
@@ -489,13 +491,16 @@ func load_settings(path: String = PATH) -> void:
 		path = SaveGuard.safe(path)
 	if config.load(path) != OK:
 		graphics_quality = GraphicsQuality.recommended()
-		# Size pass Nov 3 (Part 6): first launch on an integrated GPU, a software renderer, a 4 GB machine or the Compatibility renderer
-		# starts on the Low-end preset with the 30 fps cap; the player can change both in Settings.
+		# Size pass Nov 3 (Part 6): first launch on a software renderer, an older integrated GPU, a 4 GB machine or the Compatibility
+		# renderer starts on the Low-end preset with the 30 fps cap; the player can change both in Settings.
+		# Dec 30 (Part G): every other machine starts on Medium or better (GraphicsQuality.first_launch_level).
 		low_end = GraphicsQuality.recommended_low_end()
 		if low_end:
 			graphics_quality = GraphicsQuality.Level.LOW
 			max_fps = LOW_END_FRAME_CAP
 			GameLog.info("settings", "first launch: Low-end preset (%s)" % GraphicsQuality.low_end_reason())
+		else:
+			apply_quality_preset()  # Dec 30 (Part G): the preset as Settings sets it (Medium: its own fog level), not only the level
 		Keybinds.reset_all()
 		return
 	master_volume = float(config.get_value("audio", "master", master_volume))
@@ -540,6 +545,7 @@ func load_settings(path: String = PATH) -> void:
 		renderer = "auto"
 	_loaded_version = int(config.get_value("meta", "version", 1))
 	_migrate_quality()
+	_migrate_default_mid()
 	_migrate_volumes(path)
 	text_dialogue = clampi(int(config.get_value("text", "dialogue", text_dialogue)), 0, TEXT_SCALES.size() - 1)
 	text_cards = clampi(int(config.get_value("text", "cards", text_cards)), 0, TEXT_SCALES.size() - 1)
@@ -574,6 +580,27 @@ func _migrate_volumes(path: String) -> void:
 	voice_volume = position_from_amplitude(voice_volume)
 	GameLog.info("settings", "volumes moved onto the dB taper: master %.2f music %.2f effects %.2f" % [master_volume, music_volume, sfx_volume])
 	save_settings.call_deferred(path)
+
+
+## Dec 30 (Part G): a settings.cfg from before Medium became the default that still holds the Low-end preset exactly as the old
+## first launch set it (never touched in Settings since) moves to today's default, once - unless this machine is one that keeps
+## Low-end today. Anything the player chose stays.
+func _migrate_default_mid() -> void:
+	if not auto_low_end_to_lift(_loaded_version, low_end, max_fps, render_scale_pct, GraphicsQuality.low_end_reason()):
+		return
+	low_end = false
+	graphics_quality = GraphicsQuality.recommended()
+	max_fps = 0
+	apply_quality_preset()
+	GameLog.info("settings", "Low-end from the old first launch (never changed) -> %s, the default now" % GraphicsQuality.display_name(graphics_quality))
+	save_settings.call_deferred()
+
+
+## True for a saved Low-end that the old first launch chose by itself: an older file, Low-end on, the 30 fps cap it set and the
+## render scale it left alone (picking Low-end in Settings also sets the render scale to 75 %: that is the player's choice and
+## stays), on a machine that would not get Low-end today (`weak_reason` empty).
+static func auto_low_end_to_lift(version: int, saved_low_end: bool, saved_cap: int, saved_scale_pct: int, weak_reason: String) -> bool:
+	return version < DEFAULT_MID_VERSION and saved_low_end and saved_cap == LOW_END_FRAME_CAP and saved_scale_pct == 0 and weak_reason.is_empty()
 
 
 ## A settings.cfg from v0.4.2 or older that holds High on an integrated GPU got High from the D3D12 misreport (GpuInfo), not from the

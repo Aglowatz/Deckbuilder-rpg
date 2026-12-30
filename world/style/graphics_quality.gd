@@ -39,24 +39,39 @@ static func preset_name(level: int, low_end_preset: bool) -> String:
 	return LOW_END_NAME if low_end_preset else display_name(level)
 
 
-## First-launch rule for the Low-end preset: an integrated or software GPU, a machine with 4 GB, or the Compatibility renderer
-## (which has no FSR and no normal-roughness pass). The player can change it afterwards.
+## First-launch rule for the Low-end preset. Dec 30 (Part G): Medium is the default, and a new install starts lower only on a
+## machine that clearly cannot hold 30 fps on Medium (`weak_machine_reason`): a software renderer, an older Intel integrated GPU
+## (HD / UHD / Iris Plus), 4 GB of RAM, or the Compatibility renderer (no FSR, no normal-roughness pass). A current integrated
+## GPU (Radeon Graphics, Iris Xe, Arc) starts on Medium: the critic's Ryzen 4500U laptop was given Low-end (50 % render scale,
+## 30 fps cap) and holds 49 fps or more on Medium. The player can change it afterwards.
 static func recommended_low_end() -> bool:
 	return not low_end_reason().is_empty()
 
 
 static func low_end_reason() -> String:
-	var kind: GpuInfo.Kind = GpuInfo.current_kind()
+	return weak_machine_reason(GpuInfo.current_kind(), int(OS.get_memory_info().get("physical", 0)) / 1048576, forward_plus())
+
+
+## Why a machine cannot be trusted with Medium at 30 fps ("" when it can): the GPU kind, the RAM in MB (0 = unknown) and whether
+## the Forward+ renderer runs.
+static func weak_machine_reason(kind: GpuInfo.Kind, physical_mb: int, forward: bool) -> String:
 	if kind == GpuInfo.Kind.CPU:
 		return "software renderer"
-	if GpuInfo.is_integrated(kind):
-		return "integrated GPU (%s)" % GpuInfo.KIND_NAMES[kind]
-	var physical_mb: int = int(OS.get_memory_info().get("physical", 0)) / 1048576
+	if kind == GpuInfo.Kind.INTEGRATED_LOW:
+		return "older integrated GPU"
 	if physical_mb > 0 and physical_mb <= LOW_END_RAM_MB:
 		return "%d MB of RAM" % physical_mb
-	if not forward_plus():
+	if not forward:
 		return "Compatibility renderer"
 	return ""
+
+
+## The level a new install starts on: never below Medium unless the machine is weak (then Low, with the Low-end preset); a
+## discrete GPU still starts on High (the auto-detect is kept).
+static func first_launch_level(kind: GpuInfo.Kind, physical_mb: int, forward: bool) -> int:
+	if not weak_machine_reason(kind, physical_mb, forward).is_empty():
+		return Level.LOW
+	return maxi(Level.MEDIUM, GpuInfo.recommended_level(kind))
 
 
 ## Mipmap bias for the viewport (0 = the engine default).
@@ -291,7 +306,7 @@ static func lantern_shadows(level: int) -> int:
 ## renderer Low. Overnight Oct 20: decided from the GPU's name (`GpuInfo`) - on D3D12 the engine reports every iGPU as discrete, so v0.4.0
 ## put integrated GPUs on High (the Iris Xe tester's crash before the intro, fixed by choosing Medium).
 static func recommended() -> int:
-	return GpuInfo.recommended_level(GpuInfo.current_kind())
+	return first_launch_level(GpuInfo.current_kind(), int(OS.get_memory_info().get("physical", 0)) / 1048576, forward_plus())
 
 
 ## The preset table (one row per level) for the settings screen and docs/art/graphics_tier1.md: every knob in one place.
