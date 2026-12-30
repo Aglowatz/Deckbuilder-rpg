@@ -435,7 +435,7 @@ func _ready() -> void:
 	# Battle feel, Part D: tips show in a new player's battles until each has been seen once (or they are skipped), so the
 	# later topics (traps, Tools, the Refuse Pile) appear in whichever early battle first has them. Dev practice duels only when forced.
 	# Fresh eyes round 2 (Oct 31): never in a boss fight - the mid-game critic met "Your first duel" on a level-8 boss (a profile that had skipped the cave).
-	if not _flag("no_tutorial") and (_flag("force_tutorial") or (not context.practice and not context.is_boss and TutorialLayer.wanted())):
+	if not _flag("no_tutorial") and (_flag("force_tutorial") or (not context.practice and TutorialLayer.wanted(context.is_boss and not context.tutorial))):  # Dec 30 (Part B): a boss fight gets the later topics only
 		tutorial = TutorialLayer.new()
 		add_child(tutorial)
 		tutorial.setup(self)
@@ -2316,7 +2316,7 @@ func defeat_recap_lines() -> Array[String]:
 	elif top_hits >= 3 and not top_name.is_empty():
 		tip = "%s hit you %d times. Block it with a unit you can afford to lose, or trade with it early, before it adds up." % [top_name, top_hits]
 	elif not me.resources.is_empty() and ResourceKind.from_card_id(me.resources[0].data.id) >= 0:
-		tip = "You still had %s unspent. Resources do nothing on your tray: spend them the turn you make them." % ResourceKind.display_name(ResourceKind.from_card_id(me.resources[0].data.id) as ResourceKind.Kind)
+		tip = "You still had %s on your tray. Resources stay until you use them, but they only help once they are used: look for a moment to spend them." % ResourceKind.display_name(ResourceKind.from_card_id(me.resources[0].data.id) as ResourceKind.Kind)
 	else:
 		tip = "Rest at a shrine or heal in town before the next hard fight, and bring units that block well: unblocked attackers hit you."
 	lines.append("Tip: " + tip)
@@ -2823,6 +2823,40 @@ func _close_choice() -> void:
 			amount_picker = null
 		_choice_layer.queue_free()
 		_choice_layer = null
+
+
+## Dec 30 (Part B): what the player is being asked to give up right now, for the first-time sacrifice tip. {"uids": the choices on
+## the table, "cost": true when it is the cost of a card of their own (cancel takes the card back), false when an effect makes
+## them choose}. Empty when nothing of the kind is being asked.
+func sacrifice_ask() -> Dictionary:
+	if game == null:
+		return {}
+	if _chain_active and _chain_pos < _chain_steps.size():
+		var step: Dictionary = _chain_steps[_chain_pos]
+		if str(step.get("role", "")) == "pick" and step.has("options"):
+			return {"uids": (step["options"] as Array[int]).duplicate(), "cost": true}
+	if mode == Mode.CHOICE and not game.choice_requests.is_empty():
+		var request: Dictionary = game.choice_requests[0]
+		if int(request.get("player", -1)) != 0 or not str(request.get("prompt", "")).to_lower().contains("destroy"):
+			return {}
+		var mine: Dictionary = {}
+		for card: CardInstance in game.players[0].field + game.players[0].infrastructure:
+			mine[card.uid] = true
+		var uids: Array[int] = []
+		for uid: int in request["options"] as Array[int]:
+			if not mine.has(uid):
+				return {}
+			uids.append(uid)
+		return {"uids": uids, "cost": false} if not uids.is_empty() else {}
+	return {}
+
+
+## The open choice panel's frame in canvas units (tips keep off it); empty when none is open.
+func choice_rect() -> Rect2:
+	if _choice_layer == null or not is_instance_valid(_choice_layer):
+		return Rect2()
+	var frame: Control = _choice_layer.find_child("ChoiceFrame", true, false) as Control
+	return frame.get_global_rect() if frame != null else Rect2()
 
 
 func _answer_choice(answer: int) -> void:

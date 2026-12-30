@@ -26,7 +26,9 @@ const JUST_ARRIVED_REMINDER: String = "Just Arrived: can't attack the turn it en
 
 const GLOSSARY: Dictionary = {
 	"Turn": "One turn is both players' turns: the first player goes, then the second, and that is Turn 1 (the battle HUD counts these). 'Your turn' and 'the enemy's turn' are the two halves; a pump 'until the end of your turn' fades when your half ends.",
-	"Trap": "Played face-down on your turn. It springs by itself whenever its condition is met, on either player's turn, then goes to your Refuse Pile.",
+	"Energy": "What cards cost. Each ready Infrastructure gives 1 energy of its Path, every turn. Energy empties at the end of each turn: it never carries over. Path Resources (Iron, Ingredients, Garbage, Red Tape) are different: they stay on your tray until you use them.",
+	"Trap": "Played face-down on your turn, and it stays face-down: the other side sees only its back. It springs by itself whenever its condition is met, on either player's turn; it is shown face-up as it springs, then goes to its owner's Refuse Pile.",
+	"Sacrifice": "Some cards ask you to destroy a unit, a Tool or a token of your own. Written as a cost (\"As an additional cost...\", or before a colon), it is paid first: you choose what to give up, and cancelling takes the card back. When an effect asks instead, often the enemy's, you choose which of yours is lost and it can't be cancelled.",
 	"Just Arrived": "Can't attack the turn it enters play. It can still block, and units with Hustle ignore it.",
 	"Exhaust": "An exhausted card is spent until it refreshes at the start of its controller's turn.",
 	"Activate": "Using an ability. Activated abilities can only be used on your own turn.",

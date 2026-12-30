@@ -6,7 +6,7 @@ extends PanelContainer
 
 signal closed
 
-const TABS: Array[String] = ["Keywords", "Resources", "Statuses", "Card types", "Rule icons", "Zones", "Terms"]
+const TABS: Array[String] = ["Keywords", "Resources", "Statuses", "Card types", "Rule icons", "Zones", "Terms", "Tips"]
 
 const STATUSES: Array[Array] = [
 	["Exhausted", "Spent for this turn: it attacked, used an ability or entered exhausted. It can't attack or block until it refreshes at the start of its controller's turn. Some effects make it skip one refresh."],
@@ -154,6 +154,9 @@ static func entries(index: int) -> Array[Array]:
 			result.append(["Resting places", resting_text(), ""])
 			# Nov 28 (Part A.2): what the marks over people in the towns and zones mean
 			result.append(["Marks over people", MARKS_TEXT, ""])
+		"Tips":  # Dec 30 (Part B): the tips catalogue - every first-time tip of the game, to read again at any time
+			for entry: Array in TipCatalogue.entries():
+				result.append([entry[0], entry[1], ""])
 	return result
 
 

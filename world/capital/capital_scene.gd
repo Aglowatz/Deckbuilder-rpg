@@ -1033,18 +1033,10 @@ func _debuff_tutorial(chip: Control) -> void:
 	if Session.flag(DEBUFF_TUTORIAL_FLAG) or not is_instance_valid(chip):
 		return
 	var rect: Rect2 = chip.get_global_rect()
-	var tip: TipPanel = TipPanel.show_once(hud, DEBUFF_TUTORIAL_FLAG, "The Capital's broken services", CapitalDebuffs.tutorial_text(Session.flags), Vector2(rect.end.x + 46.0, maxf(rect.position.y - 10.0, 20.0)))
+	var tip: TipPanel = TipPanel.show_once(hud, DEBUFF_TUTORIAL_FLAG, "The Capital's broken services", CapitalDebuffs.tutorial_text(Session.flags), Vector2(rect.end.x + 46.0, maxf(rect.position.y - 10.0, 20.0)), chip)
 	if tip == null:
 		return
-	tip.name = "CapitalDebuffTutorial"
-	var arrow: Label = UIKit.label("◀", &"", 44, UIStyle.GOLD)
-	arrow.name = "CapitalDebuffTutorialArrow"
-	arrow.position = Vector2(rect.end.x + 4.0, rect.position.y - 14.0)
-	arrow.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
-	arrow.add_theme_constant_override("outline_size", 8)
-	arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud.add_child(arrow)  # beside the panel, not inside it (the tip's container would lay it out over the text)
-	tip.tree_exited.connect(arrow.queue_free)
+	tip.name = "CapitalDebuffTutorial"  # Dec 30 (Part A): the tip draws its own arrow to the chip now (TipPanel's target)
 
 
 func _update_objective() -> void:

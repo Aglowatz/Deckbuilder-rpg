@@ -186,9 +186,9 @@ func _watch(number: int) -> void:
 		return
 	var bubble: Rect2 = screen.tutorial.bubble_rect()
 	# The bubble glides into place; judge it once it has settled near its spot.
-	for rect: Rect2 in screen.tutorial._avoid_rects(tip):
+	for rect: Rect2 in screen.tutorial.protected_rects(tip):
 		if rect.size != Vector2.ZERO and bubble.size != Vector2.ZERO and bubble.intersects(rect.grow(-6.0)):
-			var spot: Vector2 = screen.tutorial._best_spot(screen.tutorial._target_rect(tip), screen.tutorial._avoid_rects(tip), bubble.size)
+			var spot: Vector2 = screen.tutorial._spot.get("position", Vector2.ZERO) as Vector2
 			if bubble.position.distance_to(spot) < 4.0:
 				_cover_frames += 1
 				if _cover_frames > 45:

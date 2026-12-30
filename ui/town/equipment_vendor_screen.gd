@@ -83,10 +83,13 @@ func _build() -> void:
 	_toast.z_index = 250
 	add_child(_toast)
 	_refresh()
-	TipPanel.show_once(self, &"tip_equipment_vendor", "Buying equipment", "Click a piece to buy it - equipment isn't consumed, so you only ever need to buy one of each. Equip it from the Character screen once you have an unlocked slot for it." + locked_note(_locked), Vector2(560, 900))
+	TipPanel.show_once(self, &"tip_equipment_vendor", "Buying equipment", TIP_TEXT + locked_note(_locked), Vector2(560, 900), TipPanel.wares_of(self), [], 560.0)
 
 
 ## Fixes Nov 8 (Nov 7 quick win): the tip counts the grayed-out pieces of THIS shelf (it said "the 5" everywhere, even with none locked).
+const TIP_TEXT: String = "Click a piece to buy it - equipment isn't consumed, so you only ever need to buy one of each. Equip it from the Character screen once you have an unlocked slot for it."
+
+
 static func locked_note(locked: Dictionary) -> String:
 	var count: int = 0
 	for id: Variant in locked.keys():

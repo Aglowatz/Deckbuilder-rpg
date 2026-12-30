@@ -946,6 +946,11 @@ func preview_rect() -> Rect2:
 	return Rect2(_preview_card.position, CardView.SIZE * _preview_card.scale)
 
 
+## Dec 30 (Part A): the turn and phase panel in canvas units (tips never cover it).
+func turn_panel_rect() -> Rect2:
+	return _side_panel.get_global_rect() if _side_panel != null and is_instance_valid(_side_panel) else Rect2()
+
+
 ## A player's HP plate (portrait, name, HP bar and energy orbs) in canvas units; empty before the HUD is built.
 func plate_rect(player_index: int) -> Rect2:
 	if player_index < 0 or player_index >= _portraits.size() or _portraits[player_index] == null:
@@ -1332,6 +1337,7 @@ class Portrait:
 		var available: String = ", ".join(parts) if not parts.is_empty() else "none"
 		return "Infrastructure: %d of %d ready (filled orbs).
 Activating an infrastructure gives 1 energy of its Path; playing a card activates the infrastructure that pays for it, and they all ready again next turn.
+Energy empties at the end of each turn: it never carries over. Path Resources stay on the tray until you use them.
 Energy available: %s." % [ready_count, infrastructure.size(), available]
 
 class HeartIcon:

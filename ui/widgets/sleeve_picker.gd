@@ -76,7 +76,7 @@ const SLEEVE_TIP_TEXT: String = "A [b]sleeve[/b] is the back of your own cards i
 
 
 func _show_sleeve_tip() -> void:
-	TipPanel.show_once(self, SLEEVE_TIP_FLAG, "Card sleeves", SLEEVE_TIP_TEXT, Vector2(560, 860))
+	TipPanel.show_once(self, SLEEVE_TIP_FLAG, "Card sleeves", SLEEVE_TIP_TEXT, Vector2(20, 300), find_child("Grid", true, false) as Control, [find_child("Panel", true, false) as Control], 350.0)
 
 
 func _ready() -> void:

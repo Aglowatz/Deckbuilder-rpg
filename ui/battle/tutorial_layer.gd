@@ -11,11 +11,11 @@ const STEPS: Array[Dictionary] = [
 	{"id": "infrastructure", "title": "Play an Infrastructure",
 		"text": "[b]Click the glowing Infrastructure.[/b] It gives you energy. One per turn. The most important card of the day."},
 	{"id": "energy", "title": "Energy", "info": true,
-		"text": "Each Infrastructure is an [b]energy orb[/b] on your plate. Cards cost energy, and the orbs refill every turn."},
+		"text": "Each Infrastructure is an [b]energy orb[/b] on your plate. Cards cost energy. Energy [b]empties at the end of each turn[/b] and the orbs fill again on your next, so spend it: it never carries over."},
 	{"id": "unit", "title": "Play a unit",
 		"text": "Cards [color=#ffd76a]glow gold[/color] when you can pay for them. [b]Click a unit[/b] to put it on the field."},
 	{"id": "resource_made", "title": "You made a Resource!", "info": true,
-		"text": "That Infrastructure also made [b]1 {resource}[/b], your Path's Resource. Resources pile up on your tray and stay until you spend them. Hoarding is encouraged."},
+		"text": "That Infrastructure also made [b]1 {resource}[/b], your Path's Resource. Unlike energy, Resources [b]stay on your tray until you use them[/b]."},
 	{"id": "resource_use", "title": "Spend your {resource}",
 		"text": "[b]Click your glowing {resource}[/b], then a unit: {effect}. It costs 1 energy. Do it now; the duel waits for you."},
 	{"id": "resource_spend", "title": "Spend your {resource}",
@@ -29,9 +29,12 @@ const STEPS: Array[Dictionary] = [
 	{"id": "block", "title": "Block!",
 		"text": "[b]Click your unit, then the attacker[/b] it blocks. Unblocked attackers hit you. Then [b]Confirm Blocks[/b]."},
 	{"id": "trap", "title": "Traps",
-		"text": "A [b]Trap[/b] is set face-down and springs by itself on the enemy's turn. Click it to set it."},
+		"text": "A [b]Trap[/b] is played face-down and waits for its moment. [b]Click it to set it.[/b]"},
+	# Dec 30 (Part B): the first trap the player sets, and (further down) the first one set against them.
+	{"id": "trap_set", "title": "Your trap is set", "info": true,
+		"text": "Your trap lies [b]face-down[/b]: the enemy sees only its back. It [b]springs by itself[/b] when its condition is met, on either player's turn, then goes to your Refuse Pile. Hover it to read it again."},
 	{"id": "enemy_trap", "title": "A trap!", "info": true,
-		"text": "The enemy had a trap set. Their face-down traps sit fanned beside their row: count the card backs to see how many are left."},
+		"text": "That was a trap. It is shown [b]face-up[/b] as it springs, then lies in the enemy's Refuse Pile: click the pile to read it again. Their other traps are the card backs beside their row."},
 	{"id": "tool", "title": "Tools",
 		"text": "A [b]Tool[/b] stays on the table. Use its ability to attach it to one of your units."},
 	{"id": "refuse", "title": "The Refuse Pile", "info": true,
@@ -40,7 +43,10 @@ const STEPS: Array[Dictionary] = [
 		"text": "Words like [b]Flying[/b] change how a unit fights. Hover one on a card to see what it does. Flying units: rude, but effective."},
 	# Overnight Oct 23, Part 5: four more first-time topics, each shown the first time it comes up.
 	{"id": "enemy_traps_set", "title": "Face-down cards", "info": true,
-		"text": "Those [b]card backs[/b] beside the enemy's row are [b]traps[/b]. You can't see them, but you can count them. Each springs once, by itself, on your turn."},
+		"text": "Those [b]card backs[/b] beside the enemy's row are [b]traps set against you[/b]. Each stays face-down until its condition is met (often when you attack or play a card), then springs once, by itself, and is turned face-up so you can read it."},
+	# Dec 30 (Part B): the first time the player must give up something of their own, shown before they choose.
+	{"id": "sacrifice", "title": "A sacrifice", "info": true,
+		"text": "{sacrifice_ask} {sacrifice_how}"},
 	{"id": "token", "title": "Tokens", "info": true,
 		"text": "That unit is a [b]token[/b]: made by an effect, not drawn. It fights like any card, and when it leaves the field it is gone for good."},
 	{"id": "rules", "title": "Rules of this fight", "info": true,
@@ -99,13 +105,36 @@ static func step_seen(id: String) -> bool:
 	return Session.flag(StringName("tut_%s" % id)) or (BASIC_STEPS.has(id) and past_basics())
 
 
-static func wanted() -> bool:
+static func wanted(boss: bool = false) -> bool:
 	if Session.flag(&"tutorial_done") or not Settings.tutorial_tips:  # Fresh eyes round 2 (Oct 31): Settings > Text > "Tutorial tips"
 		return false
 	for step: Dictionary in STEPS:
+		if boss and BASIC_STEPS.has(str(step["id"])):
+			continue
 		if not step_seen(str(step["id"])):
 			return true
 	return false
+
+
+## Dec 30: every battle tip as [title, text] in plain words, for the Glossary's Tips page ({resource} reads as the hero's own).
+static func catalogue() -> Array[Array]:
+	var kind: ResourceKind.Kind = ResourceKind.Kind.IRON
+	if Session.profile != null:
+		kind = maxi(0, ResourceKind.created_by_basic(Session.profile.primary_affinity)) as ResourceKind.Kind
+	var result: Array[Array] = []
+	for step: Dictionary in STEPS:
+		var text: String = str(step["text"]).replace("{sacrifice_ask}", SACRIFICE_ASK_COST).replace("{sacrifice_how}", SACRIFICE_HOW_COST)
+		text = text.replace("{effect}", str(RESOURCE_EFFECTS.get(kind, "it gets stronger")))
+		var title: String = str(step["title"])
+		result.append([title.replace("{resource}", ResourceKind.display_name(kind)), plain(text.replace("{resource}", ResourceKind.display_name(kind)))])
+	return result
+
+
+## Text without its [b] / [color] marks.
+static func plain(text: String) -> String:
+	var regex: RegEx = RegEx.new()
+	regex.compile("\\[/?[a-z]+(=[^\\]]*)?\\]")
+	return regex.sub(text, "", true)
 
 
 func setup(battle: BattleScreen) -> void:
@@ -114,6 +143,11 @@ func setup(battle: BattleScreen) -> void:
 	for step: Dictionary in STEPS:
 		if step_seen(str(step["id"])):
 			_done[str(step["id"])] = true
+	# Dec 30 (Part B): a boss or gatekeeper fight shows only the later topics (traps, a sacrifice, the rules...), never the
+	# first-duel basics (the Oct 31 critic met "Your first duel" on a level-8 boss); they count as done for this fight only.
+	if screen.context != null and screen.context.is_boss and not screen.context.tutorial:
+		for id: String in BASIC_STEPS:
+			_done[id] = true
 	_host = UIKit.layer_host(self)
 	_overlay = Overlay.new()
 	_overlay.size = Vector2(1920, 1080)
@@ -163,7 +197,7 @@ func current_step() -> String:
 
 
 func bubble_rect() -> Rect2:
-	return Rect2(_bubble.position, _bubble.size) if _bubble.visible else Rect2()
+	return Rect2(_bubble.position, _bubble.size * _bubble.scale) if _bubble.visible else Rect2()
 
 
 func _hide() -> void:
@@ -262,6 +296,12 @@ func _process(delta: float) -> void:
 	visible = not confirm_open
 	if confirm_open:
 		return
+	if held_for_check:
+		if _current != "":
+			_place()
+			_overlay.pulse = 0.5
+			_overlay.queue_redraw()
+		return
 	if _current == "":
 		# Fable pass Nov 1 (critic 12 #4): a tip never opens over a confirm dialog ("Play a unit" sat on "End your turn?"); it waits.
 		if not get_tree().root.find_children("*", "ConfirmDialog", true, false).is_empty():
@@ -300,7 +340,8 @@ func _show(step: Dictionary) -> void:
 	_bubble.reset_size()
 	_bubble.size = Vector2(BUBBLE_WIDTH, _bubble.size.y)
 	# The first placement is exact (no glide from wherever the last bubble was).
-	_bubble.position = _best_spot(_target_rect(_current), _avoid_rects(_current), _bubble.size)
+	_spot = {}
+	_place(true)
 	Audio.sfx(&"ui_open", -8.0)
 	UIKit.pop_in(_bubble)
 
@@ -329,7 +370,25 @@ func _fill(text: String) -> String:
 	if not text.contains("{"):
 		return text
 	var kind: ResourceKind.Kind = _resource_kind()
-	return text.replace("{resource}", ResourceKind.display_name(kind)).replace("{effect}", str(RESOURCE_EFFECTS.get(kind, "it gets stronger")))
+	var ask: Dictionary = screen.sacrifice_ask() if screen != null else {}
+	var cost: bool = bool(ask.get("cost", true))
+	return text.replace("{resource}", ResourceKind.display_name(kind)).replace("{effect}", str(RESOURCE_EFFECTS.get(kind, "it gets stronger"))) \
+		.replace("{sacrifice_ask}", SACRIFICE_ASK_COST if cost else SACRIFICE_ASK_EFFECT).replace("{sacrifice_how}", _sacrifice_how(cost))
+
+
+## Dec 30 (Part B): the two halves of the sacrifice tip. A card of the player's own asks as a cost (cancel takes the card back); an
+## effect, usually the enemy's, asks with no way out.
+const SACRIFICE_ASK_COST: String = "This card asks you to [b]destroy one of your own[/b]. That is [b]part of its cost[/b], paid first: without it the card does nothing."
+const SACRIFICE_ASK_EFFECT: String = "This effect makes you [b]destroy one of your own[/b]. You choose which one is lost."
+const SACRIFICE_HOW_COST: String = "[b]Click the one to give up.[/b] Right-click cancels and takes the card back."
+const SACRIFICE_HOW_COST_PAD: String = "[b]Pick the one to give up.[/b] {back} cancels and takes the card back."
+const SACRIFICE_HOW_EFFECT: String = "[b]Click it on the table[/b], or pick it in the panel. This one can't be cancelled."
+
+
+func _sacrifice_how(cost: bool) -> String:
+	if not cost:
+		return SACRIFICE_HOW_EFFECT
+	return BattleScreen._how(SACRIFICE_HOW_COST, SACRIFICE_HOW_COST_PAD)
 
 
 ## The player's Resource coins on the table.
@@ -464,7 +523,7 @@ func _tool_cards() -> Array[int]:
 
 
 func _triggered(id: String) -> bool:
-	if screen.busy:
+	if screen.busy or (is_instance_valid(screen.boss_intro) and not screen.boss_intro.is_done()):
 		return false
 	var mode: BattleScreen.Mode = _mode()
 	var main: bool = mode == BattleScreen.Mode.MAIN
@@ -493,6 +552,10 @@ func _triggered(id: String) -> bool:
 			return mode == BattleScreen.Mode.BLOCK
 		"trap":
 			return main and _done.has("unit") and not _trap_cards().is_empty()
+		"trap_set":
+			return main and bool(_flags.get("trap_set", false)) and _rect_of(_own_trap_uids()).has_area()
+		"sacrifice":
+			return not screen.sacrifice_ask().is_empty()
 		"enemy_trap":
 			return int(_flags.get("enemy_trap", 0)) > 0 and screen.board.view_for(int(_flags["enemy_trap"])) != null
 		"tool":
@@ -549,6 +612,10 @@ func _still_relevant(id: String) -> bool:
 			return mode == BattleScreen.Mode.MAIN or mode == BattleScreen.Mode.TARGETING
 		"enemy_traps_set":
 			return (mode == BattleScreen.Mode.MAIN or mode == BattleScreen.Mode.TARGETING) and _rect_of(_enemy_trap_uids()).has_area()
+		"trap_set":
+			return (mode == BattleScreen.Mode.MAIN or mode == BattleScreen.Mode.TARGETING) and _rect_of(_own_trap_uids()).has_area()
+		"sacrifice":
+			return not screen.sacrifice_ask().is_empty()
 		"token":
 			return (mode == BattleScreen.Mode.MAIN or mode == BattleScreen.Mode.TARGETING) and screen.board.view_for(int(_flags.get("token", 0))) != null
 		"attack":
@@ -600,6 +667,12 @@ func _target_rect(id: String) -> Rect2:
 			return _union(screen.game.attackers)
 		"enemy_traps_set":
 			return _rect_of(_enemy_trap_uids())
+		"trap_set":
+			return _rect_of(_own_trap_uids())
+		"sacrifice":
+			var asked: Array[int] = []
+			asked.assign(screen.sacrifice_ask().get("uids", []) as Array)
+			return _rect_of(asked)
 		"token":
 			return _union([int(_flags.get("token", 0))] as Array[int])
 		"rules", "scripted":
@@ -617,28 +690,86 @@ func _enemy_trap_uids() -> Array[int]:
 	return result
 
 
+## The player's own set traps.
+func _own_trap_uids() -> Array[int]:
+	var result: Array[int] = []
+	for card: CardInstance in screen.game.players[0].traps:
+		result.append(card.uid)
+	return result
+
+
 func _rect_of(uids: Array[int]) -> Rect2:
 	return _union(uids) if not uids.is_empty() else Rect2()
 
 
-## Everything the bubble must not cover: the target, the hand while it talks about a hand card, and for a block also the
-## units that could block.
-func _avoid_rects(id: String) -> Array[Rect2]:
+## Dec 30 (Part A): everything a tip may never cover. The thing it points at; every unit on the board, either side; the hand; the
+## turn and phase panel; To Combat, End Turn and Select All Attackers; both resource trays; both plates (the energy orbs are on
+## them); the rules list; the enlarged card preview; and the Opening-hand panel while it is up. The tip check
+## (`tools/tip_check.gd`) reads this list too.
+func protected_rects(id: String) -> Array[Rect2]:
 	var rects: Array[Rect2] = [_target_rect(id)]
-	if id == "block":
-		var blockers: Array[int] = []
-		for card: CardInstance in screen.game.possible_blockers(0):
-			blockers.append(card.uid)
-		rects.append(_union(blockers))
-	if id in ["infrastructure", "unit", "trap", "tool"]:
-		rects.append(_union(_hand_where(func(_card: CardInstance) -> bool: return true)))
-	# Fresh eyes round 2 (Oct 31): never over the enlarged card preview (left column) or either player's plate - the second critic's "Play a unit"
-	# tip sat on the preview and its "Energy" tip on the player's plate.
+	if screen == null or screen.board == null:
+		return rects
+	for uid: Variant in screen.board.zones.keys():
+		if int(screen.board.zones[uid]) == BattleBoard.Zone.FIELD:
+			rects.append(_union([int(uid)] as Array[int]))
+	rects.append(hand_rect())
+	for owner_index: int in range(2):
+		rects.append(screen.board.tray_rect(owner_index))
 	if screen.hud != null:
 		rects.append(screen.hud.preview_rect())
 		rects.append(screen.hud.plate_rect(0))
 		rects.append(screen.hud.plate_rect(1))
-	return rects
+		rects.append(screen.hud.turn_panel_rect())
+		for button: Control in [screen.hud.primary_button, screen.hud.end_turn_button, screen.hud.attack_all_button]:
+			if button != null and is_instance_valid(button) and button.is_visible_in_tree():
+				rects.append(button.get_global_rect())
+		if screen.hud.rule_row != null and is_instance_valid(screen.hud.rule_row):
+			rects.append(screen.hud.rule_row.get_global_rect())
+	rects.append(screen.mulligan_rect())
+	rects.append(screen.choice_rect())
+	var result: Array[Rect2] = []
+	for rect: Rect2 in rects:
+		if rect.has_area():
+			result.append(rect.intersection(SCREEN))
+	return result
+
+
+## Things a tip keeps off when a spot beside its target allows it: the piles, the cards that are not units (Infrastructure, traps,
+## token stacks, the enemy's hand), the battle log's button and the items.
+func soft_rects() -> Array[Rect2]:
+	var rects: Array[Rect2] = []
+	if screen == null or screen.board == null:
+		return rects
+	for widget: RefusePileWidget in screen.refuse_widgets:
+		rects.append(widget.get_global_rect())
+	for uid: Variant in screen.board.zones.keys():
+		var zone: int = int(screen.board.zones[uid])
+		if zone == BattleBoard.Zone.FIELD or zone == BattleBoard.Zone.RESOURCES:
+			continue
+		var view: CardView = screen.board.view_for(int(uid))
+		if zone == BattleBoard.Zone.HAND and view != null and int(view.get_meta("owner", 0)) == 0:
+			continue
+		rects.append(_union([int(uid)] as Array[int]))
+	for extra: Control in [screen.battle_log, screen.item_bar]:
+		if extra != null and is_instance_valid(extra) and extra.is_visible_in_tree():
+			rects.append(extra.get_global_rect())
+	if screen.hud != null:
+		for index: int in range(2):
+			rects.append(Rect2(screen.hud.deck_center(index) - Vector2(70, 70), Vector2(140, 140)))
+	var result: Array[Rect2] = []
+	for rect: Rect2 in rects:
+		if rect.has_area():
+			result.append(rect.intersection(SCREEN))
+	return result
+
+
+const SCREEN: Rect2 = Rect2(0, 0, 1920, 1080)
+
+
+## The part of the player's hand that is on screen.
+func hand_rect() -> Rect2:
+	return _union(_hand_where(func(_card: CardInstance) -> bool: return true)).intersection(SCREEN)
 
 
 func _union(uids: Array[int]) -> Rect2:
@@ -661,55 +792,91 @@ func _union(uids: Array[int]) -> Rect2:
 	return result
 
 
-## The first of above, left, right and below the target that stays on screen and covers nothing in `avoid`.
-func _best_spot(target: Rect2, avoid: Array[Rect2], size: Vector2) -> Vector2:
+## Dec 30 (Part A): where the bubble goes and how large (`TipPlacer`): beside the target, the side facing the middle of the board
+## first; a little smaller if no side fits; else the nearest free corner or free spot. {"position", "scale", "mode"}.
+func _solve(id: String) -> Dictionary:
+	var target: Rect2 = _target_rect(id)
+	var size: Vector2 = _bubble.size
 	if target.size == Vector2.ZERO:
 		# Overnight Nov 4-5, Part 1: a tip with no target (the first duel's) sits above the Opening-hand panel and its Keep / Mulligan buttons.
 		var spot: Vector2 = Vector2((1920.0 - size.x) * 0.5, 300.0)
 		var panel: Rect2 = screen.mulligan_rect() if screen != null else Rect2()
 		if panel.size != Vector2.ZERO and Rect2(spot, size).intersects(panel.grow(8.0)):
 			spot.y = maxf(16.0, panel.position.y - size.y - 24.0)
-		return spot
-	var gap: float = 36.0
-	var center: Vector2 = target.get_center()
-	var candidates: Array[Vector2] = [
-		Vector2(center.x - size.x * 0.5, target.position.y - size.y - gap),
-		Vector2(target.position.x - size.x - gap, center.y - size.y * 0.5),
-		Vector2(target.end.x + gap, center.y - size.y * 0.5),
-		Vector2(center.x - size.x * 0.5, target.end.y + gap),
-		# The open table edges: the left column beside the plates, then the strip left of the turn panel.
-		Vector2(16.0, 330.0),
-		Vector2(1620.0 - size.x, 330.0),
-	]
-	var fallback: Vector2 = Vector2.ZERO
-	var first: bool = true
-	for spot: Vector2 in candidates:
-		var clamped: Vector2 = Vector2(clampf(spot.x, 16.0, 1904.0 - size.x), clampf(spot.y, 120.0, 1064.0 - size.y))
-		var box: Rect2 = Rect2(clamped, size)
-		if first:
-			fallback = clamped
-			first = false
-		var clear: bool = true
-		for rect: Rect2 in avoid:
-			if rect.size != Vector2.ZERO and box.intersects(rect.grow(8.0)):
-				clear = false
-		if clear:
-			return clamped
-	return fallback
+		return {"position": spot, "scale": 1.0, "mode": TipPlacer.MODE_SIDE}
+	var hard: Array[Rect2] = protected_rects(id)
+	hard.remove_at(0)  # the target itself: TipPlacer keeps off it by its own rule
+	return TipPlacer.place(target.intersection(SCREEN), size, hard, soft_rects(), SCREEN)
 
 
-func _place() -> void:
+## The spot in use, and what it was chosen for: the bubble only moves when the board changes under it (a unit enters, the hand
+## grows, the target moves, the bubble's own size changes), never from frame to frame.
+var _spot: Dictionary = {}
+var _spot_target: Rect2 = Rect2()
+var _spot_size: Vector2 = Vector2.ZERO
+var placement_mode: String = ""
+var _solved_at: float = -1.0
+const RESOLVE_GAP: float = 0.15
+
+
+func _spot_still_good(target: Rect2) -> bool:
+	if _spot.is_empty() or _spot_size != _bubble.size:
+		return false
+	if not target.position.is_equal_approx(_spot_target.position) or not target.size.is_equal_approx(_spot_target.size):
+		return false
+	if target.size == Vector2.ZERO:
+		return not Rect2(_spot["position"] as Vector2, _bubble.size).intersects(screen.mulligan_rect().grow(8.0))
+	var box: Rect2 = Rect2(_spot["position"] as Vector2, _bubble.size * float(_spot["scale"]))
+	return TipPlacer.is_clear(box, protected_rects(_current), SCREEN.grow(-TipPlacer.MARGIN))
+
+
+func _place(snap: bool = false) -> void:
 	var target: Rect2 = _target_rect(_current)
 	_overlay.target = target
-	var spot: Vector2 = _best_spot(target, _avoid_rects(_current), _bubble.size)
-	_bubble.position = _bubble.position.lerp(spot, 0.35)
+	# A new answer at most every RESOLVE_GAP seconds: a card gliding across the table changes the picture every frame.
+	if _spot.is_empty() or (_time - _solved_at >= RESOLVE_GAP and not _spot_still_good(target)):
+		_solved_at = _time
+		_spot = _solve(_current)
+		_spot_target = target
+		_spot_size = _bubble.size
+		placement_mode = str(_spot["mode"])
+	var spot: Vector2 = _spot["position"] as Vector2
+	var bubble_scale: float = float(_spot["scale"])
+	_bubble.pivot_offset = Vector2.ZERO
+	_bubble.scale = Vector2.ONE * bubble_scale
+	# Close enough is there: the tip check and the tests read a settled rectangle.
+	_bubble.position = spot if snap or _bubble.position.distance_to(spot) < 1.0 else _bubble.position.lerp(spot, 0.35)
 	if target.size == Vector2.ZERO:
 		_overlay.arrow_from = Vector2.ZERO
 		return
 	# The arrow leaves the bubble's edge nearest the target.
-	var box: Rect2 = Rect2(spot, _bubble.size)
-	var tip: Vector2 = target.get_center()
-	_overlay.arrow_from = Vector2(clampf(tip.x, box.position.x + 30.0, box.end.x - 30.0), clampf(tip.y, box.position.y + 20.0, box.end.y - 20.0))
+	_overlay.arrow_from = TipPlacer.arrow_start(Rect2(spot, _bubble.size * bubble_scale), target)
+
+
+## Tests and the tip check: show one tip now, whatever the order, and keep it up (`held_for_check`) until `end_step`.
+var held_for_check: bool = false
+
+
+func show_step(id: String) -> bool:
+	for step: Dictionary in STEPS:
+		if str(step["id"]) == id:
+			if _current != "":
+				_hide()
+			_show(step)
+			return true
+	return false
+
+
+func end_step() -> void:
+	if _current != "":
+		_hide()
+
+
+## Tests and the tip check: put the bubble where it belongs now (no glide).
+func place_now() -> void:
+	if _current != "" and _bubble.visible:
+		_spot = {}
+		_place(true)
 
 
 class Overlay:

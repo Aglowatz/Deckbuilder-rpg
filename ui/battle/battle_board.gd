@@ -612,6 +612,12 @@ func _socket_center(owner_index: int, slot: int) -> Vector2:
 	return Vector2(ART_TRAY_X + ART_TRAY_SIZE.x * ART_TRAY_SOCKETS[slot], top + ART_TRAY_SIZE.y * 0.5)
 
 
+## Dec 30 (Part A): a player's resource tray in canvas units (tips never cover it).
+func tray_rect(owner_index: int) -> Rect2:
+	var top_left: Vector2 = Vector2(ART_TRAY_X, RESOURCE_ORIGIN[owner_index].y - ART_TRAY_SIZE.y * 0.5)
+	return Rect2(global_position + top_left, ART_TRAY_SIZE)
+
+
 func _tray(owner_index: int) -> Control:
 	var node_name: String = "ResourceTray%d" % owner_index
 	var existing: Node = get_node_or_null(node_name)

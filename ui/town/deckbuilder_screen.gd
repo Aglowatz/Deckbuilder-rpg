@@ -186,7 +186,7 @@ func _build() -> void:
 	_relayout()
 	_relayout.call_deferred()
 	var min_size: int = DeckValidator.min_deck_size(_active_modifiers())
-	TipPanel.show_once(self, &"tip_deck", "Building a deck", "Click a card to add it, right-click (or the [b]-[/b] button) to remove it. A legal deck has [b]%d+ cards[/b], at most [b]%d Path%s[/b], and a rarity-based copy limit that grows as you level up. Infrastructure powers your spells: [b]Fill Infrastructure[/b] tops up to %d. Your saved decks sit in the racks at the top and the bottom." % [min_size, DeckValidator.max_colors(Session.profile, _active_modifiers()), "" if DeckValidator.max_colors(Session.profile, _active_modifiers()) == 1 else "s", min_size], Vector2(minf(1000.0, deck_column_rect(size, _uses_deck_box()).position.x - 830.0) if size.x > 100.0 else 600.0, 905))  # Overnight Oct 30-31 (critic #14): over the lower rack, clear of the filters and the toast; Nov 16b: and of the deck column
+	TipPanel.show_once(self, &"tip_deck", "Building a deck", tip_text(min_size, DeckValidator.max_colors(Session.profile, _active_modifiers())), Vector2(minf(1000.0, deck_column_rect(size, _uses_deck_box()).position.x - 830.0) if size.x > 100.0 else 600.0, 905), TipPanel.visible_part(_grid_scroll), [_deck_panel])  # Dec 30 (Part A): it points at the cards and never covers them or the deck column; Overnight Oct 30-31 (critic #14): over the lower rack, clear of the filters and the toast; Nov 16b: and of the deck column
 
 
 ## How many collection columns fit in `width` pixels (at least 2).
@@ -197,6 +197,11 @@ func _columns_for(width: float) -> int:
 
 ## UI + economy fixes Oct 22: sizes the station to the screen - the deck panel's width, the gaps kept free for the slot racks (measured on
 ## the racks at this size, so the collection and the deck list use all the room between them) and the toast's place.
+## The first-visit tip's words (also on the Glossary's Tips page).
+static func tip_text(min_size: int, paths: int) -> String:
+	return "Click a card to add it, right-click (or the [b]-[/b] button) to remove it. A legal deck has [b]%d+ cards[/b], at most [b]%d Path%s[/b], and a rarity-based copy limit that grows as you level up. Infrastructure powers your spells: [b]Fill Infrastructure[/b] tops up to %d. Your saved decks sit in the racks at the top and the bottom." % [min_size, paths, "" if paths == 1 else "s", min_size]
+
+
 func _relayout() -> void:
 	if not is_inside_tree() or size.x < 100.0 or _deck_panel == null:
 		return

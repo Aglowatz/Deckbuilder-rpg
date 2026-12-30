@@ -4,7 +4,10 @@ extends PanelContainer
 
 
 ## Shows the tip under `parent` unless `flag` was already set. Returns the panel or null.
-static func show_once(parent: Control, flag: StringName, title: String, text: String, position: Vector2 = Vector2(560, 880)) -> TipPanel:
+## Dec 30 (Part A): `target` is the thing the tip explains (a Control, or a Callable that returns its rectangle in screen units):
+## the tip then sits next to it with an arrow, never on it nor on anything in `protect` (Controls or Callables), and moves when
+## they move (`TipPlacer`). `position` is its preferred spot, used while it is free. `width` is the tip's width.
+static func show_once(parent: Control, flag: StringName, title: String, text: String, position: Vector2 = Vector2(560, 880), target: Variant = null, protect: Array = [], width: float = 800.0) -> TipPanel:
 	if Session.flag(flag) or not Settings.tutorial_tips:  # Fresh eyes round 2 (Oct 31): Settings > Text > "Tutorial tips" turns them all off (unseen ones stay unseen)
 		return null
 	# Daytime Oct 19: a screen the UiArtWarmup builds unseen must not use up its one-time tip.
@@ -16,7 +19,10 @@ static func show_once(parent: Control, flag: StringName, title: String, text: St
 	Session.set_flag(flag)
 	var tip: TipPanel = TipPanel.new()
 	tip.position = position
-	tip.custom_minimum_size = Vector2(800, 0)
+	tip._width = width
+	tip._target = target
+	tip._protect = protect
+	tip.custom_minimum_size = Vector2(width, 0)
 	tip.z_index = 180
 	parent.add_child(tip)
 	var column: VBoxContainer = UIKit.vbox(6)
@@ -32,10 +38,12 @@ static func show_once(parent: Control, flag: StringName, title: String, text: St
 	header.add_child(close)
 	column.add_child(header)
 	var body: RichTextLabel = UIKit.rich(text, 22)
-	body.custom_minimum_size = Vector2(760, 0)
+	body.custom_minimum_size = Vector2(width - 40.0, 0)
 	column.add_child(body)
 	tip._home = position
-	if Settings.tips_centre_first:
+	tip._build_arrow()
+	# Dec 30 (Part A): a tip with a target opens next to it at once (the middle of the screen is where the thing it explains is).
+	if Settings.tips_centre_first and target == null:
 		tip._begin_centre()  # Dec 8 (Part C2): in the centre first, then down to its usual spot
 	if tip._phase != Phase.WAITING:
 		UIKit.pop_in(tip)
@@ -57,6 +65,9 @@ func _keep_on_screen() -> void:
 		return
 	if _phase == Phase.MOVING:
 		return  # the glide ends on the usual spot (`_arrive`)
+	if has_target() and not is_collapsed():
+		_place_by_target()
+		return
 	position = _fitted(position)
 
 
@@ -93,7 +104,184 @@ func phase() -> Phase:
 
 
 func home() -> Vector2:
+	if has_target():
+		var parent_item: CanvasItem = get_parent() as CanvasItem
+		var spot: Vector2 = _solve_target()
+		return parent_item.get_global_transform().affine_inverse() * spot if parent_item != null else spot
 	return _fitted(_home)
+
+
+# ---- Dec 30 (Part A): next to its target, with an arrow, never on it ---------------------------------------------------------------
+var _width: float = 800.0
+var _target: Variant = null
+var _protect: Array = []
+var _arrow: TipArrow = null
+var _placed_scale: float = 1.0
+var _solved_age: float = -1.0
+const RESOLVE_GAP: float = 0.25
+var placement_mode: String = ""
+
+
+## A Callable for `target` / `protect`: the part of `control` that shows (cut by the scroll areas it sits in).
+static func visible_part(thing: Variant) -> Callable:
+	return func() -> Rect2:
+		if not (thing is Control) or not is_instance_valid(thing) or not (thing as Control).is_visible_in_tree():
+			return Rect2()
+		var control: Control = thing as Control
+		var rect: Rect2 = control.get_global_rect()
+		var node: Node = control.get_parent()
+		while node != null:
+			if node is ScrollContainer:
+				rect = rect.intersection((node as ScrollContainer).get_global_rect())
+			node = node.get_parent()
+		return rect
+
+
+## A Callable for `target`: the wares of a shop screen, which is its first scroll area that shows.
+static func wares_of(screen: Control) -> Callable:
+	return func() -> Rect2:
+		if screen == null or not is_instance_valid(screen):
+			return Rect2()
+		for node: Node in screen.find_children("*", "ScrollContainer", true, false):
+			var scroll: ScrollContainer = node as ScrollContainer
+			if scroll.is_visible_in_tree() and scroll.size.x > 200.0 and scroll.size.y > 200.0:
+				return scroll.get_global_rect()
+		return Rect2()
+
+
+func has_target() -> bool:
+	return target_rect().has_area()
+
+
+static func _rect_of(thing: Variant) -> Rect2:
+	if thing is Callable:
+		return (thing as Callable).call() as Rect2 if (thing as Callable).is_valid() else Rect2()
+	if thing is Control and is_instance_valid(thing) and (thing as Control).is_visible_in_tree():
+		return (thing as Control).get_global_rect()
+	if thing is Rect2:
+		return thing as Rect2
+	return Rect2()
+
+
+## The target's rectangle in screen units (empty: the tip has no target, or it is gone).
+func target_rect() -> Rect2:
+	return _rect_of(_target).intersection(_screen())
+
+
+## What the tip may not cover besides its target.
+func protected_rects() -> Array[Rect2]:
+	var rects: Array[Rect2] = []
+	for thing: Variant in _protect:
+		var rect: Rect2 = _rect_of(thing).intersection(_screen())
+		if rect.has_area():
+			rects.append(rect)
+	return rects
+
+
+func _screen() -> Rect2:
+	return get_viewport_rect() if is_inside_tree() else Rect2(0, 0, 1920, 1080)
+
+
+## Where the parent's own (0, 0) is on screen, and how much the parent is enlarged (a shop's painted sheet is drawn a little
+## larger than life, and the tip with it).
+func _parent_origin() -> Vector2:
+	var parent_item: CanvasItem = get_parent() as CanvasItem
+	return parent_item.get_global_transform().origin if parent_item != null else Vector2.ZERO
+
+
+func _parent_scale() -> Vector2:
+	var parent_item: CanvasItem = get_parent() as CanvasItem
+	return parent_item.get_global_transform().get_scale() if parent_item != null else Vector2.ONE
+
+
+## The tip's rectangle on screen as drawn (its own scale and its parent's counted).
+func screen_rect() -> Rect2:
+	return Rect2(global_position, size * scale * _parent_scale())
+
+
+## Where the tip belongs, in screen units: its preferred spot while that is free, else the placer's answer.
+func _solve_target() -> Vector2:
+	var target: Rect2 = target_rect()
+	var hard: Array[Rect2] = protected_rects()
+	var blockers: Array[Rect2] = hard.duplicate()
+	blockers.append(target)
+	var inside: Rect2 = _screen().grow(-12.0)
+	var drawn: Vector2 = size * _parent_scale()
+	var preferred: Vector2 = _home * _parent_scale() + _parent_origin()
+	preferred = Vector2(clampf(preferred.x, inside.position.x, maxf(inside.position.x, inside.end.x - drawn.x)), clampf(preferred.y, inside.position.y, maxf(inside.position.y, inside.end.y - drawn.y)))
+	# Its own spot, or the same spot pushed against the bottom or the top edge of the screen (a few pixels are often all it needs).
+	for spot: Vector2 in [preferred, Vector2(preferred.x, inside.end.y - drawn.y), Vector2(preferred.x, inside.position.y)]:
+		if TipPlacer.is_clear(Rect2(spot, drawn), blockers, inside):
+			_placed_scale = 1.0
+			placement_mode = TipPlacer.MODE_SIDE
+			return spot
+	var answer: Dictionary = TipPlacer.place(target, drawn, hard, [] as Array[Rect2], _screen())
+	_placed_scale = float(answer["scale"])
+	placement_mode = str(answer["mode"])
+	return answer["position"] as Vector2
+
+
+func _place_by_target() -> void:
+	var blockers: Array[Rect2] = protected_rects()
+	blockers.append(target_rect())
+	# Looked at again a few times a second (its own height is only known a frame or two after it opens), and at once when
+	# something moved under it.
+	var covered: bool = not TipPlacer.is_clear(screen_rect(), blockers, _screen().grow(-12.0))
+	if covered or placement_mode.is_empty() or _age - _solved_age >= RESOLVE_GAP:
+		_solved_age = _age
+		var spot: Vector2 = _solve_target()
+		if covered or global_position.distance_to(spot) > 1.0 or not is_equal_approx(scale.x, _placed_scale):
+			pivot_offset = Vector2.ZERO
+			scale = Vector2.ONE * _placed_scale
+			global_position = spot
+	_refresh_arrow()
+
+
+func _build_arrow() -> void:
+	_arrow = TipArrow.new()
+	_arrow.name = "TipArrow"
+	_arrow.top_level = true
+	_arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_arrow.z_index = 179
+	_arrow.size = Vector2(1920, 1080)
+	add_child(_arrow)
+
+
+func _refresh_arrow() -> void:
+	if _arrow == null:
+		return
+	var target: Rect2 = target_rect()
+	var showing: bool = target.has_area() and _phase == Phase.HOME and not is_collapsed() and not _dismissed
+	_arrow.visible = showing
+	if not showing:
+		return
+	_arrow.global_position = Vector2.ZERO
+	_arrow.target = target
+	_arrow.from = TipPlacer.arrow_start(screen_rect(), target)
+	_arrow.pulse = 0.5 + 0.5 * sin(_age * 5.0)
+	_arrow.queue_redraw()
+
+
+## The gold ring round the target and the arrow from the tip to it (the battle tips' look).
+class TipArrow:
+	extends Control
+	var target: Rect2 = Rect2()
+	var from: Vector2 = Vector2.ZERO
+	var pulse: float = 0.0
+
+	func _draw() -> void:
+		if not target.has_area():
+			return
+		var gold: Color = Color(1.0, 0.85, 0.35, 0.95)
+		var ring: Rect2 = target.grow(4.0 + pulse * 4.0)
+		draw_rect(ring, gold, false, 4.0)
+		var tip: Vector2 = Vector2(clampf(from.x, ring.position.x, ring.end.x), clampf(from.y, ring.position.y, ring.end.y))
+		if tip.distance_to(from) < 8.0:
+			return
+		var direction: Vector2 = (tip - from).normalized()
+		draw_line(from, tip, gold, 5.0, true)
+		var side: Vector2 = Vector2(-direction.y, direction.x)
+		draw_colored_polygon(PackedVector2Array([tip + direction * 6.0, tip - direction * 16.0 + side * 12.0, tip - direction * 16.0 - side * 12.0]), gold)
 
 
 ## True while a battle or a conversation is on screen: the scene is the battle, or its dialogue box is talking.
@@ -152,6 +340,9 @@ func _arrive() -> void:
 	_phase = Phase.HOME
 	scale = Vector2.ONE
 	position = home()
+	if has_target():
+		pivot_offset = Vector2.ZERO
+		scale = Vector2.ONE * _placed_scale
 
 
 func _centre_tick(delta: float) -> void:
@@ -212,7 +403,7 @@ func expand() -> void:
 	if _pill != null:
 		_pill.visible = false
 	full.visible = true
-	custom_minimum_size = Vector2(800, 0)
+	custom_minimum_size = Vector2(_width, 0)
 	modulate.a = 1.0
 	_age = 0.0
 	_keep_on_screen.call_deferred()
@@ -251,6 +442,10 @@ var _dismissed: bool = false
 func _process(delta: float) -> void:
 	_age += delta
 	_centre_tick(delta)
+	if _phase == Phase.HOME and has_target() and not is_collapsed() and not _dismissed:
+		_place_by_target()
+	else:
+		_refresh_arrow()
 
 
 func _unhandled_input(event: InputEvent) -> void:

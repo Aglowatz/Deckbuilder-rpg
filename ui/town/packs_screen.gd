@@ -59,7 +59,19 @@ func _build() -> void:
 	_build_results()
 	_refresh()
 	# Fixes Oct 25, Part 6: the onboarding tip for the first pack (Make It Yours opens with one)
-	TipPanel.show_once(self, &"tip_packs", "Opening packs", "Click [b]Open[/b] to tear a pack: its cards join your collection at once. A copy past its cap turns into essence and gold. Then put the new cards to work at the [b]Deck Station[/b].", Vector2(560, 860))
+	TipPanel.show_once(self, &"tip_packs", "Opening packs", TIP_TEXT, Vector2(560, 860), _first_open_button_rect, [], 640.0)
+
+
+const TIP_TEXT: String = "Click [b]Open[/b] to tear a pack: its cards join your collection at once. A copy past its cap turns into essence and gold. Then put the new cards to work at the [b]Deck Station[/b]."
+
+
+## Dec 30 (Part A): the first pack's Open button on the shelf (what the first-pack tip points at).
+func _first_open_button_rect() -> Rect2:
+	for node: Node in find_children("*", "FancyButton", true, false):
+		var button: FancyButton = node as FancyButton
+		if button.text == "Open" and button.is_visible_in_tree():
+			return button.get_global_rect()
+	return Rect2()
 
 
 func _add_backdrop() -> void:

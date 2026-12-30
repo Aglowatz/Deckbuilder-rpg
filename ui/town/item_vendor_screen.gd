@@ -78,7 +78,10 @@ func _build() -> void:
 	_toast.z_index = 250
 	add_child(_toast)
 	_refresh()
-	TipPanel.show_once(self, &"tip_item_vendor", "Buying items", "Click an item to buy it. Buying one you already own tops up its uses instead of cluttering your bag with a duplicate. Equip up to your item-slot limit from the Character screen to use them in battle.", Vector2(560, 900))
+	TipPanel.show_once(self, &"tip_item_vendor", "Buying items", TIP_TEXT, Vector2(560, 900), TipPanel.wares_of(self), [], 560.0)
+
+
+const TIP_TEXT: String = "Click an item to buy it. Buying one you already own tops up its uses instead of cluttering your bag with a duplicate. Equip up to your item-slot limit from the Character screen to use them in battle."
 
 
 func _make_grid() -> GridContainer:

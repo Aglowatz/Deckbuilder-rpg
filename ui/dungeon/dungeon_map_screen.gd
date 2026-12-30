@@ -103,7 +103,7 @@ func _ready() -> void:
 	if _screenshot_args.is_empty() or _screenshot_args.has("tip"):
 		# Fix pass Nov 7: the tip sits low (item 5, C1 F4: at y 140 it was under the title scroll) and states the dungeon rule (owner
 		# decision D2) and the no-cost defeat (D1).
-		TipPanel.show_once(self, &"tip_map", "The dungeon map", map_tip_text(), Vector2(560, 800))
+		TipPanel.show_once(self, &"tip_map", "The dungeon map", map_tip_text(), Vector2(560, 800), _next_steps_rect, [], 700.0)
 	if not _screenshot_args.has("quiet"):  # `--quiet=true`: a shot of the bare map (no story scene, no after-fight event)
 		_play_pending_after_story.call_deferred()
 		_play_start_talk.call_deferred()
@@ -891,6 +891,16 @@ func _on_modal_finished(node_id: int) -> void:
 		Session.abandon_run("You were carried out of %s. Your collection is safe." % map.dungeon_name)
 		return
 	SceneManager.change_scene("res://scenes/dungeon_map.tscn", 0.25)
+
+
+## Dec 30 (Part A): the glowing next steps on screen (what the map's first tip points at).
+func _next_steps_rect() -> Rect2:
+	var result: Rect2 = Rect2()
+	for id: Variant in _buttons.keys():
+		var button: MapNodeButton = _buttons[id] as MapNodeButton
+		if button != null and button.available and button.is_visible_in_tree():
+			result = button.get_global_rect() if not result.has_area() else result.merge(button.get_global_rect())
+	return result
 
 
 ## Controller support (Oct 26): the pad starts on a node the hero can walk to next (PadFocus), not on the Retreat button.
