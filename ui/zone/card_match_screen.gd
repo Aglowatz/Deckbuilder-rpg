@@ -379,3 +379,8 @@ func _say(key: String) -> void:
 	_dex_line.text = text
 	_dex_line.modulate.a = 0.3
 	create_tween().tween_property(_dex_line, "modulate:a", 1.0, 0.18)
+
+
+## Dec 30 (Part E): a card game in play is not closed by the confirm key (its own buttons take it).
+func confirm_closes() -> bool:
+	return false

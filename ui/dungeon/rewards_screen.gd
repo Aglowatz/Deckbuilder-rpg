@@ -114,6 +114,9 @@ func _build_rewards() -> void:
 	_where_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_where_label.custom_minimum_size = Vector2(760, 0)
 	_column.add_child(_where_label)
+	no_pick = NoPickWarning.make(24)
+	no_pick.custom_minimum_size = Vector2(760, 0)
+	_column.add_child(no_pick)
 	_keyword_help = UIKit.vbox(2)
 	_keyword_help.name = "KeywordHelp"
 	_keyword_help.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -209,7 +212,9 @@ func _add_buttons() -> void:
 	_take_button.pressed.connect(_confirm)
 	buttons.add_child(_take_button)
 	if not _offer.cards.is_empty():
-		var skip: FancyButton = FancyButton.make("Skip card", &"", Vector2(200, 60))
+		# Dec 30 (Part E): named for what it does ("Skip card" read as "next")
+		var skip: FancyButton = FancyButton.make("No reward", &"", Vector2(200, 60))
+		skip.name = "NoRewardButton"
 		skip.pressed.connect(func() -> void:
 			_selected = -1
 			_confirm())
@@ -230,7 +235,7 @@ func _await_pick() -> void:
 	_take_button.disabled = true
 	_take_button.text = "Choose a card"
 	if _where_label != null:
-		_where_label.text = "Click a card to choose it (or press 1-%d), then take it. Or skip." % _cards.size()
+		_where_label.text = "Click a card to choose it (or press 1-%d), then take it. Or choose No reward." % _cards.size()
 
 
 ## The index of the rarest card of the offer; the middle card among equals.
@@ -244,6 +249,8 @@ func _best_index() -> int:
 
 func _select(index: int, quiet: bool = false) -> void:
 	_selected = index
+	if no_pick != null and is_instance_valid(no_pick):
+		no_pick.cancel()
 	if not quiet:
 		Audio.sfx(&"ui_select")
 	for i: int in range(_cards.size()):
@@ -307,7 +314,7 @@ func _input(event: InputEvent) -> void:
 		index = mini(_cards.size() - 1, _selected + 1)
 	elif UiInput.is_confirm(event) and _selected < 0:
 		get_viewport().set_input_as_handled()  # Fix pass Nov 7: E never takes or skips a card the player did not choose
-		Audio.sfx(&"ui_error", -10.0)
+		_confirm_without_pick(event)
 		return
 	elif UiInput.is_confirm(event) and _selected >= 0 and is_instance_valid(_take_button) and not _take_button.disabled and _take_button.is_visible_in_tree():  # Oct 31 - Nov 1: the button is gone once a card is taken (20 SCRIPT ERRORs on E)
 		get_viewport().set_input_as_handled()
@@ -317,6 +324,33 @@ func _input(event: InputEvent) -> void:
 		return
 	_select(index)
 	get_viewport().set_input_as_handled()
+
+
+## Dec 30 (Part E): the confirm key with no card picked warns first ("You haven't picked a card. Press E again to leave with no
+## reward."); the second press leaves with no reward, any other input takes the warning back (NoPickWarning).
+var no_pick: NoPickWarning
+
+
+func _confirm_without_pick(event: InputEvent = null) -> void:
+	if no_pick == null or not is_instance_valid(no_pick):
+		Audio.sfx(&"ui_error", -10.0)
+		return
+	if no_pick.confirm_pressed(event):
+		_selected = -1
+		_confirm()
+
+
+## The pad's confirm with nothing focused (a focused card or button takes A itself) follows the same rule.
+func _unhandled_input(event: InputEvent) -> void:
+	if _cards.is_empty() or _confirmed or not InputDevice.using_pad() or not UiInput.is_confirm(event):
+		return
+	if not is_instance_valid(_take_button) or not _panel.is_visible_in_tree() or PadFocus.top_root(get_tree()) != self:
+		return
+	get_viewport().set_input_as_handled()
+	if _selected >= 0 and not _take_button.disabled:
+		_take_button.pressed.emit()
+	else:
+		_confirm_without_pick(event)
 
 
 ## Overnight Nov 9: a second press of Take / Skip (a double click, or E right after a click) is ignored - it used to apply the rewards again,

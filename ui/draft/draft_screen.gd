@@ -938,7 +938,10 @@ func _fill_dungeon_pick(draft: DraftState) -> void:
 	take.disabled = picked == null or (trade and leaving == null)
 	row.add_child(take)
 	row.add_child(UIKit.filler())
-	row.add_child(DraftKit.button("Take nothing" if not trade else "Walk on", "PassPick", _pass_dungeon_pick, Vector2(300, 62)))
+	row.add_child(DraftKit.button("No reward" if not trade else "Walk on", "PassPick", _pass_dungeon_pick, Vector2(300, 62)))
+	# Dec 30 (Part E): the confirm key with no card chosen warns first; a second press leaves with nothing (NoPickWarning)
+	no_pick = NoPickWarning.make(24)
+	body.add_child(no_pick)
 
 
 ## The large card of the deck card under the pointer: whole, on top of every other thing on the page, beside or above the small
@@ -1010,8 +1013,49 @@ func _pass_dungeon_pick() -> void:
 	closed.emit()
 
 
-## Esc (or the close button) on a dungeon pick passes: the offer never stays on the table.
+## Dec 30 (Part E): E, Enter, Space and the pad's A on a dungeon pick. With a card chosen they take it (as the gold button);
+## with none they warn first and a second press leaves with no reward. Esc (or the close button) asks before it passes: a stray
+## key never throws the offer away.
+var no_pick: NoPickWarning
+var _leave_ask: ConfirmDialog
+
+
+func on_dungeon_pick() -> bool:
+	return dungeon_mode and Session.draft != null and not Session.draft.offer.is_empty()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if is_visible_in_tree() and on_dungeon_pick() and UiInput.is_confirm(event):
+		get_viewport().set_input_as_handled()
+		confirm_dungeon_pick(event)
+		return
+	super._unhandled_input(event)
+
+
+func confirm_dungeon_pick(event: InputEvent = null) -> void:
+	var take: BaseButton = find_child("TakePick", true, false) as BaseButton
+	if _chosen >= 0:
+		if take != null and not take.disabled:
+			_take_dungeon_pick()
+		else:
+			Audio.sfx(&"ui_error", -10.0)  # the Trade Counter still wants the card to give up
+		return
+	if no_pick != null and is_instance_valid(no_pick) and no_pick.confirm_pressed(event):
+		_pass_dungeon_pick()
+
+
+## Esc (or the close button) on a dungeon pick passes, after a question: the offer never stays on the table, and never goes by a
+## stray key.
 func request_close() -> void:
-	if dungeon_mode and Session.draft != null and not Session.draft.offer.is_empty():
-		Session.draft_dungeon_pick(-1)
+	if on_dungeon_pick():
+		if _leave_ask != null and is_instance_valid(_leave_ask):
+			return
+		_leave_ask = ConfirmDialog.ask(self, "Leave with no reward?", "You haven't taken a card. Leave this offer behind?", "No reward", "Back to the cards")
+		_leave_ask.confirmed.connect(_pass_dungeon_pick)
+		return
 	super.request_close()
+
+
+## Dec 30 (Part E): the draft table is left by its own buttons; a dungeon pick takes the confirm key itself (confirm_dungeon_pick).
+func confirm_closes() -> bool:
+	return false

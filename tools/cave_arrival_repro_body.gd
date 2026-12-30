@@ -180,7 +180,7 @@ func _walk_cave() -> bool:
 					_load_keys.call_deferred()
 				await _click(_center(outside))
 				continue
-			for text: String in ["Take", "Continue", "Skip"]:
+			for text: String in ["Take", "Continue", "No reward", "Skip"]:
 				var button: Button = _find_button(text, rewards)
 				if button != null:
 					await _click(_center(button))

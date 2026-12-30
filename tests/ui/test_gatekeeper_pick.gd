@@ -92,7 +92,7 @@ func test_keys_and_the_pad_pick_too() -> void:
 func test_skip_takes_nothing() -> void:
 	var popup: RewardPopup = _pick_box("refusemancer")
 	await wait_process_frames(2)
-	assert_eq(popup.frame.button.text, "Skip")
+	assert_eq(popup.frame.button.text, "No reward")
 	var owned: Dictionary = {}
 	for card: CardData in popup.summary.card_choices:
 		owned[card.id] = Session.profile.owned_copies(card.id)

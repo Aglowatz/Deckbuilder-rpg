@@ -1602,3 +1602,8 @@ func _fill_door(draft: DraftState) -> void:
 
 func _enter() -> void:
 	Session.start_draft_dungeon()
+
+
+## Dec 30 (Part E): leaving the draft's hall is a choice of its own (its buttons), never a stray confirm key.
+func confirm_closes() -> bool:
+	return false

@@ -23,3 +23,14 @@ ui/battle/tutorial_layer.gd::STEPS/rules/text
 ui/widgets/rule_icon_row.gd::zone_caption
 ui/widgets/rule_icon_row.gd::_more_line
 ui/battle/rule_banner.gd::push
+ui/widgets/no_pick_warning.gd::TEXT_KEY
+ui/widgets/no_pick_warning.gd::TEXT
+ui/dungeon/rewards_screen.gd::NoRewardButton
+ui/dungeon/rewards_screen.gd::_await_pick
+ui/screens/reward_popup.gd::NO_REWARD
+ui/screens/reward_popup.gd::PICK_HINT
+ui/screens/reward_popup.gd::PICK_HINT_PAD
+ui/screens/reward_popup.gd::_add_pick/hint
+ui/draft/draft_screen.gd::PassPick
+ui/draft/draft_screen.gd::request_close/title
+ui/draft/draft_screen.gd::request_close/message

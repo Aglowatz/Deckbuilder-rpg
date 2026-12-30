@@ -133,6 +133,12 @@ func set_heading(text: String, subline: String = "") -> void:
 	_subline.visible = not subline.is_empty()
 
 
+## Dec 30 (Part E): the line under the button, for a box where the keys do not simply continue (a card pick).
+func set_hint(text: String, pad_text: String = "") -> void:
+	if _hint != null:
+		PromptText.bind(_hint, text, &"text", pad_text)
+
+
 func set_button_text(text: String) -> void:
 	button.text = text
 
@@ -210,8 +216,16 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 
 
+## Dec 30 (Part E): asked before a confirm KEY press closes the box (never for a click on its button): false keeps it open. The
+## reward pop-up's card pick uses it, so a stray E never leaves a pick unanswered.
+var key_gate: Callable = Callable()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if UiInput.is_confirm(event):
+		if key_gate.is_valid() and _enabled and _age >= GUARD_TIME and not _revealing and not bool(key_gate.call(event)):
+			get_viewport().set_input_as_handled()
+			return
 		_confirm()
 		get_viewport().set_input_as_handled()
 

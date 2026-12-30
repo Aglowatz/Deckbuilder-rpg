@@ -280,13 +280,29 @@ func _reroll() -> void:
 		_reroll_button = null
 	if _pick_hint != null:
 		PromptText.bind(_pick_hint, PICK_HINT, &"text", PICK_HINT_PAD)
-	frame.set_button_text("Skip")
+	summary.picked = null
+	if no_pick != null and is_instance_valid(no_pick):
+		no_pick.cancel()
+	frame.set_button_text(NO_REWARD)
 	frame.first_focus = _pick_tiles[0] if not _pick_tiles.is_empty() else null
 	if InputDevice.using_pad() and not _pick_tiles.is_empty():
 		_pick_tiles[0].grab_focus.call_deferred()
 
-const PICK_HINT: String = "Click a card to keep it (or Left / Right, 1-3), then Keep. Skip takes none. The card goes to your collection."
-const PICK_HINT_PAD: String = "Choose a card with the D-pad and {confirm}, then Keep. Skip takes none. The card goes to your collection."
+const PICK_HINT: String = "Click a card to keep it (or Left / Right, 1-3), then Keep. No reward takes none. The card goes to your collection."
+const PICK_HINT_PAD: String = "Choose a card with the D-pad and {confirm}, then Keep. No reward takes none. The card goes to your collection."
+## Dec 30 (Part E): the button that leaves a pick without a card says so (it read "Skip").
+const NO_REWARD: String = "No reward"
+## Dec 30 (Part E): E with no card picked warns first; the second E leaves with no reward (NoPickWarning).
+var no_pick: NoPickWarning
+
+
+## PopupFrame.key_gate: may this confirm key press close the box? Always with a card picked (it keeps the card).
+func _pick_key_gate(event: InputEvent = null) -> bool:
+	if summary == null or summary.card_choices.is_empty() or summary.picked != null:
+		return true
+	if no_pick == null or not is_instance_valid(no_pick):
+		return false
+	return no_pick.confirm_pressed(event)
 
 
 func _add_pick(body: VBoxContainer) -> void:
@@ -336,9 +352,14 @@ func _add_pick(body: VBoxContainer) -> void:
 	_pick_hint.custom_minimum_size = Vector2(PopupFrame.PANEL_WIDTH - 80.0, 0)
 	PromptText.bind(_pick_hint, PICK_HINT, &"text", PICK_HINT_PAD)
 	body.add_child(_pick_hint)
+	no_pick = NoPickWarning.make(20)
+	no_pick.custom_minimum_size = Vector2(PopupFrame.PANEL_WIDTH - 80.0, 0)
+	body.add_child(no_pick)
+	frame.key_gate = _pick_key_gate
+	frame.set_hint("Enter / Space / E keep the card you picked", "{confirm} keeps the card you picked")
 	frame.click_anywhere = false
 	frame.first_focus = _pick_tiles[0] if not _pick_tiles.is_empty() else null
-	frame.set_button_text("Skip")
+	frame.set_button_text(NO_REWARD)
 
 
 ## Keyboard: Left / Right step the chosen card, 1-3 choose one directly (Enter then keeps it through the frame). Only while this box is the
@@ -367,6 +388,8 @@ func select_pick(index: int) -> void:
 		return
 	summary.picked = summary.card_choices[index]
 	_pick_index = index
+	if no_pick != null and is_instance_valid(no_pick):
+		no_pick.cancel()
 	Audio.sfx(&"ui_select")
 	for i: int in range(_pick_tiles.size()):
 		_pick_tiles[i].modulate = Color.WHITE if i == index else Color(0.6, 0.6, 0.68)

@@ -545,3 +545,8 @@ func _shot_mid() -> void:
 
 func _shot_end(_won: bool) -> void:
 	pass
+
+
+## Dec 30 (Part E): a card game in play is not closed by the confirm key (its own buttons take it).
+func confirm_closes() -> bool:
+	return false

@@ -95,7 +95,7 @@ func _continue() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"ui_accept") and is_visible_in_tree():
+	if UiInput.is_confirm(event) and is_visible_in_tree():  # Dec 30 (Part E): E too (it took Enter, Space and the pad's A only)
 		get_viewport().set_input_as_handled()
 		_continue()
 

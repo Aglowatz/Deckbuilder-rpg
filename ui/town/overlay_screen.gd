@@ -46,6 +46,7 @@ func is_glass() -> bool:
 
 
 func _ready() -> void:
+	opened_msec = Time.get_ticks_msec()
 	if not warming:
 		GameLog.modal_opened(_log_name())
 	UIKit.full_rect(self)
@@ -201,11 +202,38 @@ func toggle_action() -> StringName:
 	return TOGGLE_ACTIONS.get(str(script.get_global_name()) if script != null else "", &"") as StringName
 
 
+## Dec 30 (Part E): E, Enter and Space work on every page that can be closed. A confirm key that nothing on the page took (a
+## focused button takes Enter and Space itself; a pop-up or a question over the page takes its own) closes the page, by the same
+## road as Esc (`request_close`, so the Deck Station still asks about unsaved changes and a shop steps back to its categories
+## first). Not during the first CONFIRM_CLOSE_GUARD_MSEC: the E that talked a vendor's greeting through must not shut the shop
+## it opened. Keyboard only (the pad's A always sits on a focused control; its B closes). A page where leaving is a decision of
+## its own (a draft, a card game in play) answers false to `confirm_closes`.
+const CONFIRM_CLOSE_GUARD_MSEC: int = 1000
+var opened_msec: int = Time.get_ticks_msec()
+
+
+func confirm_closes() -> bool:
+	return true
+
+
+## True when `event` is a keyboard confirm that should close this page now.
+func is_confirm_close(event: InputEvent) -> bool:
+	if not (event is InputEventKey) or not UiInput.is_confirm(event) or not confirm_closes() or warming:
+		return false
+	if Time.get_ticks_msec() - opened_msec < CONFIRM_CLOSE_GUARD_MSEC:
+		return false
+	var top: Control = PadFocus.top_root(get_tree())
+	return top == null or top == self
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
 		return
 	var toggle: StringName = toggle_action()
 	if UiInput.is_back(event) or (toggle != &"" and InputMap.has_action(toggle) and event.is_action_pressed(toggle) and UiInput.is_fresh_press(event)):
+		get_viewport().set_input_as_handled()
+		request_close()
+	elif is_confirm_close(event):
 		get_viewport().set_input_as_handled()
 		request_close()
 

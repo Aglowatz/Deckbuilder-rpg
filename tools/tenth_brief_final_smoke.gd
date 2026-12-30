@@ -627,7 +627,7 @@ func _finish_rewards(rewards: RewardsScreen) -> void:
 				break
 		await driver.seconds(0.8)
 		return
-	var button: Button = driver.find_button("Skip card", rewards)
+	var button: Button = driver.find_button("No reward", rewards)
 	if button == null:
 		button = driver.find_button("Continue", rewards)
 	if button != null:

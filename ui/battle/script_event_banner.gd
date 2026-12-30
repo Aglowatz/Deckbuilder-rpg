@@ -275,7 +275,7 @@ func _on_dim_input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _waiting and (event.is_action_pressed(&"battle_advance") or event.is_action_pressed(&"ui_accept")):
+	if _waiting and (event.is_action_pressed(&"battle_advance") or UiInput.is_confirm(event)):  # Dec 30 (Part E): E too
 		get_viewport().set_input_as_handled()
 		close()
 
