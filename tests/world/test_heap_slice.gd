@@ -407,13 +407,13 @@ func test_a_fresh_visit_starts_on_the_bridge_facing_the_commons() -> void:
 	await get_tree().process_frame
 
 
-func test_the_occlusion_fader_never_fades_a_whole_piece() -> void:
-	# Fable Nov 19 (Part 1): the group fade (first a dither, then a smooth transparency: GC-4) is gone. A tall occluder opens a window
-	# round the hero in its shader; only a mesh without that shader fades as a whole, and never past WHOLE_FADE.
+func test_the_occlusion_fader_fades_a_whole_piece_smoothly() -> void:
+	# Dec 30 (Part C3, the owner's rule after the critic review): the dithered window is gone for buildings. A tall occluder that
+	# hides the hero fades as a whole, smoothly, to about 20 % opacity, and is never dithered by the fader.
 	var source: String = FileAccess.get_file_as_string("res://world/style/occlusion_fader.gd")
-	assert_true(source.contains("set_instance_shader_parameter(&\"occlusion_fade\""), "the window is driven per mesh")
-	assert_lt(OcclusionFader.WHOLE_FADE, 0.66, "a whole-piece fade never goes to nothing")
-	assert_gt(OcclusionFader.WINDOW_KEEP, 0.3, "the window keeps at least a third of the surface")
+	assert_false(source.contains("set_instance_shader_parameter(&\"occlusion_fade\""), "the fader no longer opens the dithered window")
+	assert_almost_eq(OcclusionFader.ROOF_FADE, 0.8, 0.05, "about 20 % of the piece stays")
+	assert_almost_eq(OcclusionFader.EASE_TIME, 0.4, 0.05, "over about 0.4 seconds")
 
 
 func test_the_rotheart_is_the_concept_model_with_a_living_heart() -> void:

@@ -141,6 +141,7 @@ var _passage_dir: Vector3 = Vector3.ZERO
 var _passage_dir_target: Vector3 = Vector3.ZERO
 ## The destination name shown over the screen while the hero nears a passageway (only the name, like "The Capital").
 var _passage_label: Label
+const PASSAGE_CAPTION_SIZE: int = 28
 const PASSAGE_ZOOM_NEAR: float = 5.0
 const PASSAGE_ZOOM_FAR: float = 13.0
 ## Oct 16: only a slight pull-back (12 percent) near a road's end, not the old 2.2x zoom-out.
@@ -1135,6 +1136,12 @@ func _build_portal_barriers() -> void:
 			((glow as MeshInstance3D).material_override as StandardMaterial3D).albedo_color.a = 0.1
 
 
+## Dec 30 (Part C4): a road sign's words, not the zone's title: "THE VERDANT DUMP" in title letters read as if the hero had
+## arrived there while still in Crosspath.
+static func passage_caption(zone_name: String) -> String:
+	return "Road to %s" % zone_name.trim_prefix("The ").insert(0, "the ") if zone_name.begins_with("The ") else "Road to %s" % zone_name
+
+
 ## Shows the name of the nearest passageway's destination (and nothing else) once the hero is within a dozen metres of its mouth.
 func _update_passage_label() -> void:
 	var nearest: float = 1e9
@@ -1144,7 +1151,7 @@ func _update_passage_label() -> void:
 		var distance: float = Vector2(player.position.x - mouth.x, player.position.z - mouth.z).length()
 		if distance < nearest:
 			nearest = distance
-			title = info.display_name
+			title = passage_caption(info.display_name)
 	var wanted: float = 0.0 if (_locked or dialogue.active) else clampf((13.0 - nearest) / 3.0, 0.0, 1.0)
 	if wanted > 0.0 and _passage_label.text != title:
 		_passage_label.text = title
@@ -1286,9 +1293,10 @@ func _build_ui() -> void:
 	dialogue = DialogueBox.new()
 	host.add_child(dialogue)
 	dialogue.stand_behind(hud)
-	_passage_label = UIKit.label("", &"TitleLabel", 54, UIStyle.PARCHMENT, HORIZONTAL_ALIGNMENT_CENTER)
+	_passage_label = UIKit.label("", &"", PASSAGE_CAPTION_SIZE, UIStyle.PARCHMENT, HORIZONTAL_ALIGNMENT_CENTER)
+	_passage_label.name = "PassageCaption"
 	_passage_label.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.1, 0.95))
-	_passage_label.add_theme_constant_override("outline_size", 12)
+	_passage_label.add_theme_constant_override("outline_size", 8)
 	_passage_label.position = Vector2(360, 96)
 	_passage_label.size = Vector2(1200, 80)
 	_passage_label.modulate.a = 0.0

@@ -69,9 +69,9 @@ func _run(fader: OcclusionFader, seconds: float) -> void:
 		fader._process(0.05)
 
 
+## Dec 30: how far a piece has faded, 0..1 (1 = down to about 20 % opacity). It was the dithered window's share.
 func _window(mesh: MeshInstance3D) -> float:
-	var value: Variant = mesh.get_instance_shader_parameter(&"occlusion_fade")
-	return float(value) if value != null else 0.0
+	return mesh.transparency / OcclusionFader.ROOF_FADE
 
 
 func test_a_tall_wall_in_the_way_opens_a_window_and_is_never_faded_whole() -> void:
@@ -79,8 +79,9 @@ func test_a_tall_wall_in_the_way_opens_a_window_and_is_never_faded_whole() -> vo
 	var fader: OcclusionFader = made[0] as OcclusionFader
 	var wall: MeshInstance3D = made[1] as MeshInstance3D
 	_run(fader, 1.0)
-	assert_almost_eq(_window(wall), 1.0, 0.01, "the window round the hero is open")
-	assert_almost_eq(wall.transparency, 0.0, 0.001, "the wall itself is not faded")
+	assert_almost_eq(_window(wall), 1.0, 0.01, "the wall has faded")
+	assert_almost_eq(wall.transparency, 0.8, 0.02, "to about 20 % opacity, as a whole (Dec 30)")
+	assert_true(wall.get_instance_shader_parameter(&"occlusion_fade") == null or is_zero_approx(float(wall.get_instance_shader_parameter(&"occlusion_fade"))), "and no dithered window is opened in it")
 	assert_gt(fader.hero_hidden, 0.9, "and the outline of the hero shows through it")
 	assert_eq(fader.verdict_now().size(), 1)
 
@@ -90,8 +91,8 @@ func test_a_mesh_without_the_window_shader_fades_partly_never_to_nothing() -> vo
 	var fader: OcclusionFader = made[0] as OcclusionFader
 	var wall: MeshInstance3D = made[1] as MeshInstance3D
 	_run(fader, 1.0)
-	assert_almost_eq(wall.transparency, OcclusionFader.WHOLE_FADE, 0.01)
-	assert_lt(wall.transparency, 0.66, "35 % or more of it stays")
+	assert_almost_eq(wall.transparency, OcclusionFader.ROOF_FADE, 0.01)
+	assert_lt(wall.transparency, 0.86, "about a fifth of it stays")
 
 
 func test_low_blockers_small_props_and_signs_never_fade() -> void:
@@ -138,8 +139,9 @@ func test_the_window_eases_and_holds_at_an_edge() -> void:
 	assert_between(_window(wall), 0.05, 0.7, "it eases in (about a quarter of a second), no pop")
 	_run(fader, 1.0)
 	# the hero steps out past the end of the wall: the window holds a moment, then eases out
-	hero.position = Vector3(6.0, 0.0, 0.0)
-	fader.camera.position = Vector3(6.0, 6.0, 12.0)
+	# (Dec 30: well past it - a wall within 4 m of the lens is foreground now and fades for that)
+	hero.position = Vector3(14.0, 0.0, 0.0)
+	fader.camera.position = Vector3(14.0, 6.0, 12.0)
 	fader._process(0.07)
 	assert_gt(_window(wall), 0.95, "held for a moment (hysteresis)")
 	_run(fader, 1.0)

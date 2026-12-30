@@ -175,8 +175,8 @@ func test_the_fader_cuts_away_what_the_camera_is_inside() -> void:
 	for i: int in range(40):
 		fader._process(0.1)
 	# Fable Nov 19 (Part 1): a wall in the way is never faded as a whole - a see-through window opens round the hero in its shader
-	assert_almost_eq(wall.transparency, 0.0, 0.01, "the wall itself stays")
-	assert_almost_eq(float(wall.get_instance_shader_parameter(&"occlusion_fade")), 1.0, 0.01, "its window round the hero is open")
+	# Dec 30 (Part C3): a wall in the way fades as a whole, smoothly, to about 20 % opacity (no dithered window)
+	assert_almost_eq(wall.transparency, OcclusionFader.ROOF_FADE, 0.01, "the wall fades to about a fifth")
 	# Camera inside the wall's volume: cut away entirely.
 	_camera.position = Vector3(0.0, 2.0, 5.0)
 	for i: int in range(40):

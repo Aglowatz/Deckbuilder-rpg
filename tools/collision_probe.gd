@@ -25,6 +25,17 @@ const AREAS: Array[String] = ["forest", "town", "beefcake", "necrocrat", "gourma
 
 ## The grid the geometry is drawn into, and the spacing of the horizontal slices.
 const CELL: float = 0.1
+## Dec 30 (Part C1): area -> [name, place]: where the hero must never be able to stand, whatever is drawn there. The Undercroft
+## cottage at the end of Champions' Road (the critic's "hero under the roof"): its middle and just inside its eaves on every side.
+const NO_STANDING: Dictionary = {
+	"town": [
+		["the Undercroft cottage (middle)", Vector3(25.2, 0.0, 46.5)],
+		["the Undercroft cottage (under the north eaves)", Vector3(25.2, 0.0, 43.75)],
+		["the Undercroft cottage (under the south eaves)", Vector3(25.2, 0.0, 49.25)],
+		["the Undercroft cottage (under the west eaves)", Vector3(22.25, 0.0, 46.5)],
+		["the Undercroft cottage (under the east eaves)", Vector3(28.15, 0.0, 46.5)],
+	],
+}
 const SLICE: float = 0.15
 ## Body height: knee to shoulder above the ground.
 const BAND_LOW: float = 0.4
@@ -804,6 +815,11 @@ func _area(area_id: String, state: String) -> void:
 		return
 	var result: Dictionary = check(scene, walkable, start)
 	var raster: Raster = result["raster"] as Raster
+	# Dec 30 (Part C1): named places the hero may never stand (under a roof, inside a house)
+	for spot: Array in NO_STANDING.get(area_id, []) as Array:
+		var at: Vector3 = spot[1] as Vector3
+		if walkable.is_walkable(Vector3(at.x, walkable.height_at(at), at.z)):
+			(result["penetrations"] as Array).append({"at": at, "area": 0.01, "depth": 1.0, "behind": 0, "what": "named place the hero must not stand on: %s" % spot[0]})
 	var slabs: PackedStringArray = floating_slabs(scene, func(at: Vector3) -> float: return walkable.height_at(at))
 	var penetrations: Array = result["penetrations"] as Array
 	var invisible: Array = result["invisible"] as Array

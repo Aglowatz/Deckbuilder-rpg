@@ -9,11 +9,12 @@ extends Node
 ##   small_prop     lamps, posts, plants, banners, barrels (under a metre across, or named so): never fades.
 ##   sign           signs and signposts: never fade.
 ##
-## A tall occluder that hides the hero is never faded as a whole. Only a soft circle round the hero goes see-through, in the shader
-## (`style_occlusion.gdshaderinc`, the instance uniform `occlusion_fade` is the mesh's eased share): the part of it nearer the lens
-## than the hero, kept at WINDOW_KEEP of its surface, never nothing; its roof, its far side and its foot (the lowest FOOT metres) stay
-## solid, so the place it blocks still reads. The hero's own outline is drawn through whatever is left (`hero_hidden` drives
-## WorldSprite.set_silhouette in the Path colour).
+## Dec 30 (Part C3, the owner's rule after the critic review): a tall occluder that hides the hero FADES AS A WHOLE, smoothly, to
+## about 20 % opacity (ROOF_FADE) over EASE_TIME, and fades back when the hero is clear. No hole and no dither: the piece is drawn
+## blended while it fades (GeometryInstance3D.transparency) and goes back to the solid pipeline at zero. The round dithered window
+## of Nov 19 (`style_occlusion.gdshaderinc`, the instance uniform `occlusion_fade`) is no longer driven for buildings; it is still
+## what the batched pieces use that cannot be faded one by one (fields of tree cards, the D.N.A.'s cabinets). The hero's own
+## outline is drawn through whatever still hides the figure (`hero_hidden` drives WorldSprite.set_hidden_outline).
 ##
 ## The one exception is a piece the LENS itself is inside (the camera trails 17 m behind the hero and passes through houses): nothing
 ## of it can be drawn, so it is cut away and a soft outline of its footprint is laid on the ground instead (`_footprints`).
@@ -65,12 +66,22 @@ const OUTLINE_IN_WINDOW: float = 0.4
 const FOOT: float = 0.75
 ## A mesh whose material has no window (not a toon / painted shader) fades as a whole instead, to this transparency (55 % see-through).
 const WHOLE_FADE: float = 0.55
+## Dec 30: how see-through a building that hides the hero becomes (0.8 = 20 % of it stays), for every piece of it, roof and walls.
+const ROOF_FADE: float = 0.8
 ## The lens is inside (or this close to) a tall piece: it is cut away.
 const CUT_AWAY: float = 1.0
 const CAMERA_PADDING: float = 0.7
 ## ... and a tall piece that hides the hero while it stands this close to the lens is cut away too (it would fill the screen).
 const NEAR_LENS: float = 3.0
-const EASE_TIME: float = 0.25
+## Dec 30 (Part C2): a building right under the lens fills the lower corners of the picture with its roof even when the hero is in
+## plain view (the critic's arrival in Crosspath: the backs of the two shops north of the square). A tall occluder no bigger than a
+## big house (FOREGROUND_MAX_ACROSS) whose footprint comes within FOREGROUND metres of the point FOREGROUND_AHEAD metres in front of
+## the lens, and whose top is no more than FOREGROUND_BELOW under the lens, fades like one that hides the hero.
+const FOREGROUND: float = 4.0
+const FOREGROUND_AHEAD: float = 2.0
+const FOREGROUND_BELOW: float = 7.0
+const FOREGROUND_MAX_ACROSS: float = 26.0
+const EASE_TIME: float = 0.4
 const HOLD: float = 0.2
 ## The five sight lines end at the hero's hips, chest and head, and at his two shoulders (SIGHT_SIDE to each side, across the view): a
 ## roof's corner that covers half of him counts, a post that crosses one line does not.
@@ -189,14 +200,10 @@ func _process(delta: float) -> void:
 				var piece: MeshInstance3D = member as MeshInstance3D
 				# a piece that has shrunk under the shoulder since the scan (a root that grows and sinks) is a low blocker now
 				if window > 0.0 and _piece_box(piece).size.y < SHOULDER:
-					piece.set_instance_shader_parameter(&"occlusion_fade", 0.0)
 					piece.transparency = 0.0
 					continue
-				if _dithers(piece):
-					piece.set_instance_shader_parameter(&"occlusion_fade", window)
-					piece.transparency = cut
-				else:
-					piece.transparency = maxf(cut, window * WHOLE_FADE)
+				# Dec 30: one smooth fade for every piece, whatever its shader (no dithered window)
+				piece.transparency = maxf(cut, smoothstep(0.0, 1.0, window) * ROOF_FADE)
 				# A piece that is cut away stops casting its sun shadow too: the shadow of an invisible building read as a flat violet rectangle.
 				_set_shadow_faded(piece, cut > 0.8)
 		for proxy: Variant in _shadow_proxies.get(key, []) as Array:
@@ -610,6 +617,9 @@ func _run_tests(elapsed: float = TEST_INTERVAL) -> void:
 	var talk: bool = talk_focus != Vector3.INF and Vector2(talk_focus.x - feet.x, talk_focus.z - feet.z).length() <= TALK_REACH
 	var talk_hits: Dictionary = {}
 	var near_lens: Dictionary = {}
+	var foreground: Dictionary = {}
+	var ahead: Vector2 = Vector2(feet.x - from.x, feet.z - from.z)
+	var under_lens: Vector2 = Vector2(from.x, from.z) + (ahead.normalized() * minf(FOREGROUND_AHEAD, ahead.length()) if ahead.length() > 0.01 else Vector2.ZERO)
 	# Pure float maths over the boxes cached at the last scan (a static scene has thousands of candidates; no node is touched here).
 	for index: int in range(_boxes.size()):
 		var box: AABB = _boxes[index]
@@ -622,6 +632,8 @@ func _run_tests(elapsed: float = TEST_INTERVAL) -> void:
 			continue
 		if box.grow(NEAR_LENS).has_point(from):
 			near_lens[key] = true
+		if crowds_lens(box, under_lens, from.y):
+			foreground[key] = true
 		var grown: AABB = box.grow(PADDING)
 		var mask: int = int(lines.get(key, 0))
 		for line: int in range(SIGHT_HEIGHTS.size()):
@@ -648,6 +660,10 @@ func _run_tests(elapsed: float = TEST_INTERVAL) -> void:
 	for key: Variant in talk_hits.keys():
 		blocking_groups[key] = true
 		_clear_for.erase(key)
+	for key: Variant in foreground.keys():
+		if not cut_groups.has(key):
+			blocking_groups[key] = true
+			_clear_for.erase(key)
 	if not fresh:
 		# hysteresis: a group that was blocking and is touched by no line any more holds on for HOLD seconds
 		for key: Variant in _blocking.keys():
@@ -666,6 +682,17 @@ func _run_tests(elapsed: float = TEST_INTERVAL) -> void:
 	if OS.get_environment("OCCLUSION_DEBUG") != "" and Engine.get_process_frames() % 120 == 0:
 		print("occlusion: ", debug_summary())
 		print("occlusion blockers: ", "; ".join(debug_blockers()))
+
+
+## Dec 30 (Part C2): true for a house-sized box that stands right under the lens (see FOREGROUND). `under_lens` is the point on
+## the ground plan a little in front of the lens, `lens_y` the lens's height.
+static func crowds_lens(box: AABB, under_lens: Vector2, lens_y: float) -> bool:
+	if box.size.x > FOREGROUND_MAX_ACROSS or box.size.z > FOREGROUND_MAX_ACROSS:
+		return false
+	var top: float = box.position.y + box.size.y
+	if lens_y < box.position.y or lens_y - top > FOREGROUND_BELOW:
+		return false
+	return Rect2(box.position.x - FOREGROUND, box.position.z - FOREGROUND, box.size.x + FOREGROUND * 2.0, box.size.z + FOREGROUND * 2.0).has_point(under_lens)
 
 
 ## Only the groups that are fading, faded or about to fade need work this frame (the rest of a big scene's groups sit at zero).

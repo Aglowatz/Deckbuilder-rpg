@@ -1764,8 +1764,17 @@ func _update_area_banner() -> void:
 	var area: Array[String] = builder.area_at(player.position)
 	if area.is_empty() or area[0] == _area_id:
 		return
+	var arriving: bool = _area_id.is_empty()
 	_area_id = area[0]
+	# Dec 30 (Part C4): the zone's title card already names the place on arrival; the area's own line under it printed the name
+	# twice ("THE GAINLANDS" over "THE GAINLANDS"). The first area is not announced, and never one named like the zone itself.
+	if arriving or names_the_zone(area[1], def.display_name) or get_node_or_null("ZoneTitleCard") != null:
+		return
 	show_banner(area[1])
+
+
+static func names_the_zone(area_name: String, zone_name: String) -> bool:
+	return area_name.to_lower().trim_prefix("the ").strip_edges() == zone_name.to_lower().trim_prefix("the ").strip_edges()
 
 
 func show_banner(text: String) -> void:

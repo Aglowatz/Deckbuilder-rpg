@@ -6,6 +6,8 @@ extends Node3D
 ## Bellows' underground fighting ring (a battle screen and its booth UI, not a walkable place). Before that the hatch is chained and silent.
 
 const CHEER_RADIUS: float = 11.0
+## How far the solid footprint reaches past the walls (the roof's overhang).
+const EAVES: float = 0.5
 
 var unlocked: bool = false
 ## Where the hero stands to open the hatch (the scene's "arena" spot).
@@ -36,7 +38,9 @@ func _build(town: TownBuilder, center: Vector3) -> void:
 	building.rotation_degrees.y = 0.0  # front (+z of the kit frame) faces south, toward the camera, so the hero at the hatch is never hidden behind it
 	building.rotation_degrees.z = 1.6  # it has started to lean
 	var basis: Basis = Basis.IDENTITY
-	for circle: Vector3 in BuildingKit.obstacle_circles(spec, 0.05):
+	# Dec 30 (Part C1): the barrier reaches out to the eaves (0.5 m), so the hero never stands under the roof's edge, where the
+	# critic saw the figure "inside" the cottage through the thatch
+	for circle: Vector3 in BuildingKit.obstacle_circles(spec, EAVES):
 		var world: Vector3 = center + basis * Vector3(circle.x, 0.0, circle.y)
 		town.obstacles.append(Vector3(world.x, world.z, circle.z))
 	var width: float = float(spec.get("width", 6.0))
