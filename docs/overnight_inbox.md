@@ -4,6 +4,21 @@ Leave instructions here for the overnight run (one per line). The run reads this
 
 Older open questions (Oct 17 overnight, the rebalance, the v0.4.0 playtest build) are in `docs/overnight/inbox_archive.md`.
 
+## Trailer V4 (Dec 31) - notes and questions (the safest choice was taken)
+
+Brief: `docs/prompts/fable_dec31_trailer_v4.md` (tag `pre-trailer-v4`). Report: top of `docs/overnight_report.md` ("Trailer V4"). How it is made: `trailer/V4.md`. Nothing was uploaded. The shipping game was not changed: every V4 addition is under `tools/trailer/v4/` and `trailer/`.
+
+1. **Uncommitted at the start, left as found and not committed:** `project.godot`, `ui/game_theme.tres`, `docs/playtest/playtest_plan.md`, the `docs/prompts/fable_dec22...dec31` briefs and `docs/trailer/v4_package/`.
+2. **No game bug blocked a take.** Two dev-tool gaps were worked round inside the trailer code only: (a) the Dev Menu's `freed:<zone>` and `zone:final` encounters open on a dark placeholder board, because only real zone fights set the board; the trailer's `encounter` command sets the board the real fight uses. (b) `button End Turn` cannot find the End Turn button from a script because its text has a line break; the trailer has its own `endturn`. *Recommendation: give the Dev Menu's encounters their zone board one day; it is not a player-facing fault.*
+3. **The reward that is shown is Yeet, not The Big Unit.** The Big Unit never comes up on a normal reward screen (4,000 seeds of that room searched): the game gives it inside the "zone freed" moment, which is a spoiler. So the reward, the Deck Station and the hook all show Yeet, the card the viewer has just watched win the fight, and the giant returns on its own later (played from the hand of a deck that owns it). *Say so if you would rather see a unit won and then summoned; it needs one more fight take.*
+4. **The "challenger" shot is the House of Gains map and its Regime Checkpoint room,** not a road guard: no guard challenges the hero on the bridge route within 24 seconds of walking. The room is Vivienne Quota's, the same elite as the hook and the reward, so the three shots tell one story.
+5. **"Wishlist now" / "Wishlist on Steam" are only true once the store page is live** (it is not yet: `steam/README.md`). The Steam cut keeps "Wishlist now" because it will only ever be seen on the live page. The teaser is delivered twice: `v4_social*` ("Wishlist on Steam") and `v4_social_coming*` ("Coming to Steam") for use before the page is live. *Use the "coming" files until the page is up.*
+6. **Decks.** The fight decks are legal for their save (size, copy caps, Path limit, all cards owned), but the cards were given to the fixture saves with the fixture tool rather than earned in them. The list is in the report. The foes are real encounters at level 10 to 20; the decks are level 11.
+7. **One fight is ended with the Dev Menu's "win now", off camera:** the fight before the reward screen. The screen, its gold, XP and three cards are the game's own; the session seed is set just before so the same three cards come up each time it is filmed.
+8. **Nobody has heard the mix.** Loudness, true peak, stem levels and the positions of the stamp and the hit are measured, not listened to. *Please listen once on speakers and once on a phone before it goes anywhere;* the stems are in `builds/trailers/v4/*_stems/` and the levels are three numbers in `trailer/scripts/v4/build_v4.py` (`game_gain_db`, `WORLD` gain, the stamp's `gain_db`).
+9. **No viewer has seen it.** The small-screen and micro-trailer checks are files to look at (`builds/trailers/v4/qa/`), judged by me from still frames; no outside test was run.
+10. **The walks show the game's own HUD** (quest tracker, minimap, "[E] Talk" prompts, townsfolk speech bubbles). They were left in as the real game. *Say so if the trailer should have a clean-HUD mode; that would be a trailer-only switch.*
+
 ## Dec 30 - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec30.md` (tag `pre-dec30`). Report: top of `docs/overnight_report.md` ("Dec 30").

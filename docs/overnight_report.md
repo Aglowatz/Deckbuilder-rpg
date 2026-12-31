@@ -1,3 +1,112 @@
+# Trailer V4 (Dec 31)
+
+Brief: `docs/prompts/fable_dec31_trailer_v4.md`, package `docs/trailer/v4_package/`. Tag at the start: `pre-trailer-v4`. Godot 4.7.2 only. **Nothing was uploaded and nothing was sent to Steam.** The shipping game was not changed (all additions are under `tools/trailer/v4/` and `trailer/`). Notes and questions: `docs/overnight_inbox.md` ("Trailer V4"). How it is made and how to make it again: `trailer/V4.md`.
+
+**Uncommitted at the start, left as found:** `project.godot`, `ui/game_theme.tres`, `docs/playtest/playtest_plan.md`, the `docs/prompts/fable_dec22...dec31` briefs, `docs/trailer/v4_package/`.
+
+**Your saves:** hashed before and after every filming run: `9f4b28dfc0cf` (31 files), unchanged each time. Every run used the capture's own user-data folder with the save guard on.
+
+## The films (best first)
+
+| File | What | Size, length |
+|---|---|---|
+| `builds/trailers/v4/v4_steam.mp4` | **The Steam gameplay trailer** | 1920x1080, 70.40 s, 4,224 frames |
+| `builds/trailers/v4/v4_social_vertical.mp4` | Teaser 9:16 ("Wishlist on Steam") | 1080x1920, 30.40 s, 1,824 frames |
+| `builds/trailers/v4/v4_social_square.mp4` | Teaser 1:1 | 1080x1080, 30.40 s, 1,824 frames |
+| `builds/trailers/v4/v4_social.mp4` | Teaser 16:9 | 1920x1080, 30.40 s, 1,824 frames |
+| `builds/trailers/v4/v4_social_coming*.mp4` | The same teaser in the three shapes ending "Coming to Steam", **for use until the store page is live** | same |
+| `builds/trailers/v4/*_stems/` | Stems (score, ambience, ui, hits, stamp), `mix.wav`, `mix.json` | 48 kHz stereo |
+| `builds/trailers/v4/qa/` | Cut sheets, the 640x360 silent copy, the micro-trailer loops, before/after stills | |
+
+Editable project: `trailer/scripts/v4/build_v4.py` (every cut, caption, magnifier and sound in frames) writes `trailer/edits/v4_steam.json`, `v4_social.json`, `v4_social_coming.json`; recipes in `trailer/shots/shots_v4.json`; picture `trailer/remotion/src/TrailerV4.tsx`; sound `trailer/scripts/v4/mix.py`; score `trailer/music/trailer_v4.py`. The films, stems and raw takes are not in git.
+
+## What V4 is
+
+One story, as the package asks: **the stolen giant.** Turn 8 of a real duel with Vivienne Quota, the Contract takes her 14/12 Big Unit; turn 9, Yeet throws it at her for 14 and she has 13. Then the world (Crosspath, the Gainlands, her room on the House of Gains map), the reward of that same fight (Yeet is one of three cards; it is taken), the Deck Station (Yeet goes into the deck), the giant played from your own hand, the four Paths each with its place, its resource and what the resource does, the Mass Layoffs joke with the stamp on the sound, Draft, a Puzzle solved, two Paths on one table, and the same giant duel a turn later for the win. End card on the bar at 65.6 s.
+
+Frame map kept: 44 bars at 150 BPM, every cut on the package's frame, the stamp on frame 2808 (46.8 s) in a silent bar of the score, the Yeet hit on frame 390 in the score's hole. The teaser: stamp on frame 1200 (20.0 s), end card at 25.6 s.
+
+## What changed from V2, and every take replaced
+
+All 17 takes in the cuts are new (V2's cached takes are untouched and still in place). Nothing from V2 is reused.
+
+| V2 | V4 | Why |
+|---|---|---|
+| Hook: the Contract on a Turn 1 board with injected hand, energy and units; the source jumped past the ownership change | `v4_hook`: turns 8 and 9 of a legal game (seed 997, the elite room `D-HOG:6`). The giant is seen moving to your row; the cut to turn 9 is the only jump; the hit is slowed to 0.7 for 54 frames to land on the bar; the foe's own HP plate is magnified in the same frame (13 to 0) | Audit priority 1: missing visual link, injected boards |
+| Logo over the first walk | Wordmark only on the end card; genre line low | Audit 6.4-9.6 |
+| Wake-up still, Bertram, map, two boss biographies | One walk through Crosspath, one into the Gainlands, then the dungeon map and Quota's room | Audit: slideshow |
+| The Capital walk | Removed | Audit: looked unfinished |
+| Collection Book, then a Deck Station shot that left before the add | `v4_reward` (the real reward screen: +55 gold, +90 XP, three cards, Yeet taken) then `v4_deck_add` (search, Yeet into the deck) | Audit: match reward to deck to play |
+| "Not enough energy" hover under a caption that said the same | `v4_feast`: third Feastforge played, Ingredients 2 to 3, then Toro Toro for 3 (3 to 0), counter magnified in frame | Audit 22.4-24 |
+| Path titles over quick cuts, Possum mostly hover text | Each Path: its zone walk, then one play. `v4_iron` (Powerhouse, Iron 1 to 2, Iron on Gym Bro, attack), `v4_possum` (Wasteworks, the possum eats Garbage 2 to 0 and swings) | Audit 35.2-44.8 |
+| Layoffs left at raw 4.58 with units on the table; stamp 0.8 s | `v4_layoffs` (seed 214, turn 10): held 6.4 s through the last removal, stamp once for 1.6 s, Red Tape 0 to 4 magnified | Audit 44.8-48 |
+| Plague Season covering itself | `v4_mix`: Landfill Leviathan onto a Refusemancer and Gourmand table | Audit 48-51.2 |
+| Empty brewing screen, 1.6 s of Draft, no Puzzle | `v4_draft` (two picks, the third offer arrives) and `v4_puzzle` (the Arena puzzle "Back from the Dead, Back to the Gym": objective, the deciding Flex on 'Em, Victory, "Puzzle solved!") | Audit 51.2-54.4 |
+| Gear page with empty slots | Removed | Audit 57.6-59.2 |
+| Four different finishers | `v4_giant` (seed 40): the giant played on turn 10 earlier in the film, and turn 11 of the same game ends it | Audit 59.2-67.2 |
+| "The Gainlands are free!" popup as the climax | Removed; the film ends on the fight's own Victory | Spoiler |
+| End card "Coming to Steam", crowded recap | "330+ cards to keep", "No microtransactions", "Wishlist now"; teaser also as "Coming to Steam" | Audit 70.4-75.2 |
+| Music: one cheerful cue | A new 44-bar score written for these frames (the owner's tools, the game's instruments), with a silent bar for the stamp, a hole for the hit, and a comic reply on the end card | Audit: listening notes |
+| Sound: game sounds barely audible | Game music muted at the source, so every take carries only the game's own card, hit and footstep sounds, in sync by construction, on their own stems; the stamp and the hit are the game's files laid on the frame; the score ducks 5 dB under both | Audit: foreground the decisive sounds |
+
+Two places where I did not do exactly what the frame map says, and why:
+
+1. **Reward to deck to summon is not one card.** The Big Unit cannot come up on a reward screen without its story moment (4,000 seeds searched; it never does). The package says to use another recognizable reward and keep the giant separately. I used Yeet, because the viewer has just seen it win. Yeet is a spell, so the "summon" that follows is the giant from your own hand, not the card just won.
+2. **The challenger is a room on the dungeon map,** not a road guard (none challenges on that walk).
+
+## QA measurements
+
+| File | Frames decoded | Rate | Video / audio | Loudness | True peak | LRA |
+|---|---|---|---|---|---|---|
+| `v4_steam.mp4` | 4,224 of 4,224 | 60/1 constant | H.264 yuv420p (video range, BT.709) / AAC 48 kHz stereo | -14.0 LUFS | -2.1 dBFS | 7.1 |
+| `v4_social.mp4` | 1,824 of 1,824 | 60/1 | same | -14.0 LUFS | -2.0 dBFS | 5.1 |
+| `v4_social_square.mp4` | 1,824 of 1,824 | 60/1 | same | -14.0 LUFS | -2.0 dBFS | 5.1 |
+| `v4_social_vertical.mp4` | 1,824 of 1,824 | 60/1 | same | -14.0 LUFS | -2.0 dBFS | 5.1 |
+
+- `check_mp4.py`: all four decode fully. Repeated frames: Steam 814 (longest run 55 frames, 0.9 s, on the reward panel); V2's longest was 87 at the draft. The first pass of V4 had the same 87 at the draft; the draft now runs at 1.9x so two picks land.
+- Mix before mastering: score -17.0 dB RMS, game sound -28.9, ambience -35.3; limiter never deeper than 3 dB; mono fold-down loses 0.3 dB.
+- **Every cut reviewed 6 frames either side** (`qa/*/cuts_NN.jpg`). Found and fixed: the HP magnifier faded in again on the impact frame (it now holds across the cut); a tooltip during the puzzle's Victory (cut round it); the reward panel cropped through its title (reframed).
+- **640x360, no sound** (`qa/v4_steam/small_360.mp4` and its sheet): the captions, the stamp, the magnified counters and the foe's HP are legible; card rules text is not, and is not needed to follow it. Judged by me from frames, not by a viewer.
+- **Micro-trailer loops** (`qa/v4_steam/micro_A/B/C.mp4`, six one-second samples each, at 0.9/12.7/24.4/36.1/47.9/59.6 s, 4.9/16.7/28.4/40.1/51.9/63.6 s and 8.8/20.5/32.3/44.0/55.7/67.5 s): every sample is gameplay or the world; loop C ends on the end card. Steam's real automatic preview could not be checked (nothing is uploaded).
+- Before and after: `qa/before_after_v2_top_v4_bottom.jpg`.
+- The score: landmark onsets within 10 ms of their frames (`trailer/music/out/v4/*checks*.json`).
+- **No viewer test was run and nobody has listened to the mix.**
+
+## What a careful viewer should know (all true, none shown as anything else)
+
+- Fights: real encounters, real rules, a shuffled deck, a kept opening hand, the game's AI as the opponent, replayable from the seed in the recipe. No hand, energy, unit or HP was injected anywhere.
+- Decks are legal for their save but their cards were given to the fixture save, not earned in it: `v4_hook` (N-03, N-05, N-06 x2, N-07, N-38 x2, N-39, N-26, N-32, B-25 x2, B-01 x2), `v4_beef` (B-01 x2, B-06, B-10, B-11, B-15, B-16, B-22, B-23, B-24, B-25, B-29, B-34, B-36), `v4_mix` (R-36 x2, GR-12, R-30, R-12 x2, R-14, G-01 x3, G-06 x2; R-30 is a quest reward and is not drawn).
+- Level 11 decks against level 10 to 20 foes.
+- The fight before the reward screen is ended off camera with the Dev Menu.
+- The hook is two turns with one cut; one passage is slowed.
+- The puzzle is cut in three (objective, the last card, the result).
+
+## Remaining issues
+
+1. **The mix is unheard.** Levels are measured. The score is rendered with the project's SoundFont; V2's audit called that sound "programmed" and a new arrangement does not change the instrument. This is the biggest unknown in the film.
+2. **The throw is not a big picture.** In the game Yeet resolves as a card in the middle and a hit on the portrait in the corner. The magnifier makes it readable; it does not make it spectacular.
+3. **The table is not bare after the layoffs:** one enemy unit survives the spell in this game. The stamp still lands on the first removal and the last second is still.
+4. **Hover panels appear** when a card is picked (the game's own zoom and keyword panel), twice in the hook. They are real, and they are clutter.
+5. **Walks carry the HUD**, "[E] Talk" prompts and townsfolk speech bubbles. The second Gainlands walk (24.0-25.6 s) is the plainest shot in the film.
+6. **The possum's swing is small** (one card crossing the table).
+7. **Vertical has an empty band** under the play area (the package's safe zone ends at y 1540).
+8. **Captions are plain UI type.** Clean, not designed.
+
+## Honest assessment
+
+| | Hook | Clarity | Pacing | Sound | Polish | Wish-to-play | Overall |
+|---|---|---|---|---|---|---|---|
+| V2 (the audit's scores) | 6 | 4 | 5 | 5 | 5 | 6 | 5 |
+| V4 (mine, from frames and measurements) | 7 | 7.5 | 7 | 6, unheard | 6.5 | 7 | 7 |
+
+V4 is a clear step up in what a stranger understands: every claim on screen is followed by the thing happening, with the number changing in the same frame, and the film has one beginning and one end. It is not at the level of the three trailers named as the bar. Those sell a feeling in the first five seconds with art direction and a soundtrack recorded for them; this one explains a good game clearly and has two real jokes (the giant, the stamp). The Sound score is a guess until someone listens. I would show it to three people who have not seen the game before putting it on the store page.
+
+## Disk and archive
+
+Free space on C: 22 GB at the start, 20 GB at the end (17 takes, stems, masters, working pictures in `trailer/_capture/`). Never under 19 GB. **Nothing was archived and nothing was deleted**, so there is no `docs/trailer/archive_log.md`. `builds/trailers/v2/`, `v2b/`, `steam/trailers/` and the V2 cached takes are as they were.
+
+---
+
 # Dec 30 - fixes from the critic review
 
 Brief: `docs/prompts/fable_dec30.md`. Tag at the start: `pre-dec30`. Godot 4.7.2 only. Nothing was uploaded. Questions and the choices taken: `docs/overnight_inbox.md` ("Dec 30").
