@@ -40,6 +40,34 @@ const PATH_ICONS: Array[Dictionary] = [
 ]
 
 
+## Dec 31 (Part A5, the owner): a beat whose words are longer than the narration box is read in pages. Beat number -> how many of
+## its lines each page holds, in order (the lines keep their story keys). File Complete: the leaders meet and Agnes stamps the file
+## (the picture's moment), then Maren's welcome and the look for Elowen.
+const PAGE_LINES: Dictionary = {10: [2, 3]}
+
+
+## The lines of beat `n` as pages (one page holding every line when the beat is not split; lines past the listed counts join the last page).
+static func pages(n: int, lines: Array[String]) -> Array[PackedStringArray]:
+	var result: Array[PackedStringArray] = []
+	var counts: Array = PAGE_LINES.get(n, []) as Array
+	var at: int = 0
+	for count: Variant in counts:
+		if at >= lines.size():
+			break
+		result.append(PackedStringArray(lines.slice(at, at + int(count))))
+		at += int(count)
+	if at < lines.size():
+		if result.is_empty() or counts.is_empty():
+			result.append(PackedStringArray(lines.slice(at)))
+		else:
+			var last: PackedStringArray = result[result.size() - 1]
+			last.append_array(PackedStringArray(lines.slice(at)))
+			result[result.size() - 1] = last
+	if result.is_empty():
+		result.append(PackedStringArray())
+	return result
+
+
 static func beat_key(n: int) -> String:
 	return "ending.beat.%d" % n
 

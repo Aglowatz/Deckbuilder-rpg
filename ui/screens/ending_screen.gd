@@ -30,6 +30,12 @@ var _stills_shown: Dictionary = {}
 var _still_holder: Control
 var _backdrop: StillBackdrop
 var _screenshot_args: Dictionary = {}
+## Dec 31 (Part A5): the page of the beat on screen (`EndingDefs.pages`), and the narration box (it never runs past the screen).
+var _page: int = 0
+var _panel: PanelContainer
+## The box's top when its words fit, and the lowest its bottom edge may sit.
+const PANEL_TOP: float = 770.0
+const PANEL_BOTTOM_LIMIT: float = 1044.0
 
 
 func screenshot_prepare(args: Dictionary) -> void:
@@ -82,6 +88,7 @@ func _ready() -> void:
 	panel.custom_minimum_size = Vector2(1320, 250)
 	panel.size = Vector2(1320, 250)
 	add_child(panel)
+	_panel = panel
 	var column: VBoxContainer = UIKit.vbox(8)
 	panel.add_child(column)
 	_heading = UIKit.label("", &"HeadingLabel", 32)
@@ -99,6 +106,7 @@ func _ready() -> void:
 	_flash.z_index = 50
 	add_child(_flash)
 	_index = clampi(int(_screenshot_args.get("beat", 0)), 0, EndingDefs.BEATS.size() - 1)
+	_page = maxi(0, int(_screenshot_args.get("page", 0)))
 	for earlier: int in range(_index):
 		_apply_end_state(str(EndingDefs.BEATS[earlier]["fx"]))
 	_show_beat()
@@ -131,6 +139,35 @@ func _icon(key: String, color: Color, side: float, center: Vector2) -> TextureRe
 	return rect
 
 
+## The pages of the beat on screen.
+func _pages() -> Array[PackedStringArray]:
+	return EndingDefs.pages(int(EndingDefs.BEATS[_index]["n"]), _story.get_lines(EndingDefs.beat_key(int(EndingDefs.BEATS[_index]["n"]))))
+
+
+## How many pages the beat on screen has, and which one is up (0-based): for tests and shots.
+func page_count() -> int:
+	return _pages().size()
+
+
+func page() -> int:
+	return _page
+
+
+## The narration box, for tests (it must end above the screen's lower edge).
+func narration_panel() -> PanelContainer:
+	return _panel
+
+
+## Keeps the box on the screen: it grows upwards when its words need more than the usual height.
+func _fit_panel() -> void:
+	if _panel == null:
+		return
+	_panel.size = Vector2(_panel.size.x, 0.0)
+	var height: float = maxf(250.0, _panel.get_combined_minimum_size().y)
+	_panel.size = Vector2(_panel.size.x, height)
+	_panel.position.y = minf(PANEL_TOP, PANEL_BOTTOM_LIMIT - height)
+
+
 func _show_beat() -> void:
 	var beat: Dictionary = EndingDefs.BEATS[_index]
 	# The reunion of the four Paths opens with its story still (once).
@@ -145,9 +182,14 @@ func _show_beat() -> void:
 	_set_backdrop(StoryStills.ending_backdrop(str(beat["fx"])))
 	var n: int = int(beat["n"])
 	_heading.text = _story.text(EndingDefs.beat_title_key(n))
-	_text.text = "\n".join(_story.get_lines(EndingDefs.beat_key(n)))
+	var pages: Array[PackedStringArray] = _pages()
+	_page = clampi(_page, 0, pages.size() - 1)
+	_text.text = "\n".join(pages[_page])
 	_text.visible_ratio = 0.0
-	_hint.text = "E / Click to continue" if _index < EndingDefs.BEATS.size() - 1 else "E / Click to see the credits"
+	var last_page: bool = _index >= EndingDefs.BEATS.size() - 1 and _page >= pages.size() - 1
+	_hint.text = "E / Click to see the credits" if last_page else "E / Click to continue"
+	_fit_panel()
+	_fit_panel.call_deferred()
 	if _tween != null and _tween.is_valid():
 		_tween.kill()
 	_tween = create_tween()
@@ -158,6 +200,8 @@ func _show_beat() -> void:
 	else:
 		_tween.tween_property(_text, "visible_ratio", 1.0, typing)
 	Audio.sfx(&"dialogue", -10.0)
+	if _page > 0:
+		return  # a later page of the same beat: its picture, music and effect are already playing
 	# The throne (full memory and power return) and the reunion have their own cues; the other beats keep what plays.
 	var cue: String = MusicDirector.ending_beat(str(beat["fx"]))
 	if not cue.is_empty():
@@ -214,6 +258,11 @@ func advance() -> void:
 			_tween.kill()
 		_text.visible_ratio = 1.0
 		return
+	if _page < _pages().size() - 1:
+		_page += 1
+		_show_beat()
+		return
+	_page = 0
 	_index += 1
 	if _index >= EndingDefs.BEATS.size():
 		_start_credits()

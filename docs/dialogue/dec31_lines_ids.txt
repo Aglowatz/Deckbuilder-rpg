@@ -1,0 +1,5 @@
+data/story/capital_story.tres::ending.beat.10::0
+data/story/capital_story.tres::ending.beat.10::1
+data/story/capital_story.tres::ending.beat.10::2
+data/story/capital_story.tres::ending.beat.10::3
+data/story/capital_story.tres::ending.beat.10::4

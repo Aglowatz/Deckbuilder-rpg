@@ -4,6 +4,10 @@ Leave instructions here for the overnight run (one per line). The run reads this
 
 Older open questions (Oct 17 overnight, the rebalance, the v0.4.0 playtest build) are in `docs/overnight/inbox_archive.md`.
 
+## Dec 31 - questions logged during the run (the safest choice was taken)
+
+1. **File Complete in two pages (Part A5).** Split after Agnes's stamp line: page one is the leaders meeting and the stamp (what the picture shows), page two is Maren's welcome and the look for Elowen. No word was changed, so the five rows in `docs/dialogue/dec31_lines.csv` show the same text with their page. The narration box of every ending beat now also grows upwards instead of past the screen if a later edit makes a page too long (a test checks every beat).
+
 ## Trailer V4 (Dec 31) - notes and questions (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec31_trailer_v4.md` (tag `pre-trailer-v4`). Report: top of `docs/overnight_report.md` ("Trailer V4"). How it is made: `trailer/V4.md`. Nothing was uploaded. The shipping game was not changed: every V4 addition is under `tools/trailer/v4/` and `trailer/`.
