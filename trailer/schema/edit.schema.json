@@ -262,6 +262,10 @@
             "minimum": 1,
             "maximum": 3,
             "description": "a fixed close-up round the focus point: 1.5 = one and a half times closer (v2)"
+          },
+          "v4": {
+            "type": "object",
+            "description": "trailer V4 only (trailer/remotion/src/TrailerV4.tsx): insets (a same-frame magnified area of the game's own HUD) and per-format framing"
           }
         }
       }
@@ -378,6 +382,10 @@
         "minItems": 2,
         "maxItems": 2
       }
+    },
+    "v4": {
+      "type": "object",
+      "description": "trailer V4 only (trailer/remotion/src/TrailerV4.tsx, trailer/scripts/v4): its captions, stamp, end card and the mixed sound file"
     }
   }
 }

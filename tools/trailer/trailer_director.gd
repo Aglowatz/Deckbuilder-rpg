@@ -48,6 +48,7 @@ extends PlayScript
 ## anything when the user-data folder is not inside a `_capture` folder, so it can never read or write the owner's saves.
 
 const FPS: int = 60
+const V4_COMMANDS: GDScript = preload("res://tools/trailer/v4/v4_commands.gd")
 const CURSOR_LAYER: int = 127
 const DEFAULTS: Dictionary = {"warmup": 2.0, "duration": 6.0, "speed": 0, "cursor": "hidden", "seed": 1701, "align": 600}
 
@@ -500,7 +501,11 @@ func _run_line(line: String) -> void:
 			# a still for the contact sheet, in the shot's own folder
 			await _shot("%s_%s" % [str(shot.get("id", "shot")), rest if not rest.is_empty() else "still"])
 		_:
-			await super._run_line(line)
+			# Trailer V4 (Dec 31): the commands for filming a legal fight live in tools/trailer/v4/v4_commands.gd
+			if V4_COMMANDS.call("handles", command):
+				await V4_COMMANDS.call("run", self, command, parts, rest)
+			else:
+				await super._run_line(line)
 
 
 # ---- Set-up --------------------------------------------------------------------------------------------------------------------------

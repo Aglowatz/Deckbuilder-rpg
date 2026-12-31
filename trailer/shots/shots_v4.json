@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "notes": "Trailer V4 (Dec 31). Every fight here is a legal duel: the game's own encounter, started from a campaign fixture with a fixed seed (rngseed), a deck that passes the deck rules, normal draws, costs and AI. The lead-in turns are played by the take bot (the game's Elite AI in the player's seat, see tools/trailer/v4), then the mouse plays the filmed turn. `staged` lists what was granted to the fixture's collection, never anything on the table. Seeds come from trailer/scripts/v4/find.sh.",
+  "defaults": {"warmup": 2.0, "speed": 0, "cursor": "hidden", "seed": 1701, "align": 600},
+  "shots": [
+    {
+      "id": "v4_hook",
+      "description": "H: Vivienne Quota (House of Gains, 16 HP elite) has The Big Unit out. Turn 8: Unconscionable Contract takes it. Turn 9: Yeet throws it (14 attack) at her 13 HP for the win. Seed 997, found by the take finder (hook_quota).",
+      "fixture": "v4_hook",
+      "scene": "none",
+      "setup": [
+        "rngseed 997",
+        "dev encounter D-HOG:6",
+        "await_battle",
+        "button Keep Hand",
+        "takebot 15 N-32,B-25 82295898",
+        "clickcard BAS-B",
+        "wait 1.2"
+      ],
+      "script": [
+        "wait 0.6",
+        "handcard N-32 0.5",
+        "wait 0.5",
+        "clickcard B-32",
+        "mouse 1180 700 0.35",
+        "mark steal",
+        "wait 3.6",
+        "endturn",
+        "takebot 17 B-25 1026073542",
+        "sign",
+        "mouse 1180 700 0.3",
+        "mark turn9",
+        "wait 1.0",
+        "handcard B-25 0.4",
+        "wait 0.5",
+        "clickcard B-32",
+        "wait 0.5",
+        "clickportrait 1",
+        "mouse 700 600 0.4",
+        "mark yeet",
+        "wait 6"
+      ],
+      "duration": 22,
+      "cursor": "smooth",
+      "tags": ["battle", "hook", "v4"],
+      "staged": "nothing on the table. The fixture's collection was granted the deck's missing cards (see trailer/fixtures/v4_hook.json and the report)."
+    }
+  ]
+}

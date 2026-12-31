@@ -1,0 +1,43 @@
+{
+ "cut": "steam",
+ "bars": 44,
+ "samples": 3379200,
+ "seconds": 70.4,
+ "lead_in_samples": 129,
+ "limiter_max_reduction_db": 5.66,
+ "silences": [
+  [
+   46.4,
+   48.0
+  ]
+ ],
+ "dips": [
+  [
+   6.4,
+   6.5
+  ]
+ ],
+ "marks": {
+  "start": 0.0,
+  "impact": 6.5,
+  "town": 8.0,
+  "pick": 17.6,
+  "deck": 20.0,
+  "summon": 21.6,
+  "beefcake": 24.0,
+  "gourmand": 30.4,
+  "refusemancer": 36.8,
+  "office": 43.2,
+  "stop": 46.4,
+  "clock_back": 48.0,
+  "draft": 51.2,
+  "puzzle": 54.4,
+  "band_back": 57.6,
+  "attack": 60.8,
+  "attack_bar2": 62.4,
+  "attack_bar3": 64.0,
+  "logo": 65.6,
+  "reply": 67.2,
+  "button": 68.4
+ }
+}

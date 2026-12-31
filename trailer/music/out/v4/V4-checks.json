@@ -1,0 +1,107 @@
+{
+ "STEAM": {
+  "samples": {
+   "score": 3379200,
+   "melody": 3379200,
+   "rhythm": 3379200,
+   "clock": 3379200
+  },
+  "stems_sum_error_db": -132.5,
+  "lufs": {
+   "score": -18.5,
+   "melody": -20.09,
+   "rhythm": -21.97,
+   "clock": -35.65
+  },
+  "true_peak_db": {
+   "score": -6.43,
+   "melody": -3.95,
+   "rhythm": -6.05,
+   "clock": -16.21
+  },
+  "silence_rms_db": {
+   "score": -140.0,
+   "melody": -140.0,
+   "rhythm": -140.0,
+   "clock": -140.0
+  },
+  "clock_back_ms": -0.9,
+  "dry_beat_clock_peak_db": -53.4,
+  "dip_rms_db": -88.0,
+  "dip_below_previous_bar_db": 66.9,
+  "after_impact_rms_db": -25.3,
+  "onset_ms": {
+   "start 0.0": 3.6,
+   "pick 17.6": 9.9,
+   "deck 20.0": 3.4,
+   "summon 21.6": -0.8,
+   "beefcake 24.0": -5.7,
+   "gourmand 30.4": 3.4,
+   "refusemancer 36.8": 3.2,
+   "office 43.2": 3.2,
+   "draft 51.2": 3.3,
+   "band_back 57.6": 3.0,
+   "attack 60.8": 3.2,
+   "logo 65.6": 1.0
+  },
+  "reply_melody_rms_db": -22.3,
+  "last_0.4s_rms_db": -66.9,
+  "last_0.05s_peak": 0.0,
+  "ogg": {
+   "samples": 3379200,
+   "lufs": -18.48,
+   "true_peak_db": -6.15
+  }
+ },
+ "SOCIAL": {
+  "samples": {
+   "score": 1459200,
+   "melody": 1459200,
+   "rhythm": 1459200,
+   "clock": 1459200
+  },
+  "stems_sum_error_db": -132.5,
+  "lufs": {
+   "score": -18.5,
+   "melody": -19.3,
+   "rhythm": -22.06,
+   "clock": -34.75
+  },
+  "true_peak_db": {
+   "score": -6.55,
+   "melody": -6.31,
+   "rhythm": -6.55,
+   "clock": -15.76
+  },
+  "silence_rms_db": {
+   "score": -140.0,
+   "melody": -140.0,
+   "rhythm": -140.0,
+   "clock": -140.0
+  },
+  "clock_back_ms": -0.9,
+  "dry_beat_clock_peak_db": -52.9,
+  "dip_rms_db": -87.6,
+  "dip_below_previous_bar_db": 67.0,
+  "after_impact_rms_db": -24.8,
+  "onset_ms": {
+   "start 0.0": 3.6,
+   "pick 11.2": 3.7,
+   "deck 12.8": 3.8,
+   "summon 14.4": -1.0,
+   "office 16.8": 0.1,
+   "attack 24.0": 3.1,
+   "logo 25.6": 1.0
+  },
+  "reply_melody_rms_db": -22.7,
+  "last_0.4s_rms_db": -66.2,
+  "last_0.05s_peak": 0.0,
+  "ogg": {
+   "samples": 1459200,
+   "lufs": -18.48,
+   "true_peak_db": -6.22
+  }
+ },
+ "hook_0_8s_correlation": 1.0,
+ "fails": []
+}

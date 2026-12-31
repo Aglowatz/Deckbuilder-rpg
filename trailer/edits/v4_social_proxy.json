@@ -1,0 +1,212 @@
+{
+  "name": "v4_social_proxy",
+  "notes": "BLOCKING ONLY. Follow 01_Direction.md. Staged sources and temp soundtrack. Do not publish.",
+  "fps": 60,
+  "shots": "trailer/shots/shots.json",
+  "out": "builds/trailers/v4/proxies/v4_social_proxy",
+  "loudness": -14,
+  "music": {
+    "file": "trailer/music/out/TRAILER-V2-A-TEASER.ogg",
+    "why": "Timing reference only. Replace with V4 score and remove temporary mute regions.",
+    "start": 0,
+    "bpm": 150,
+    "beat_offset": 0,
+    "volume": 0.9,
+    "fade_in": 0,
+    "fade_out": 0.5
+  },
+  "snap": false,
+  "sfx": {
+    "volume": 0.7
+  },
+  "sounds": [
+    {
+      "file": "assets/audio/sfx/necro/stamp_03.wav",
+      "at": 20,
+      "volume": 1.0,
+      "gain_db": 6,
+      "note": "Editorial stamp. Align transient to graphic contact."
+    }
+  ],
+  "captions": [
+    {
+      "at": 0.2,
+      "for": 3.45,
+      "text": "Steal their giant.",
+      "position": "top",
+      "style": "story"
+    },
+    {
+      "at": 4.2,
+      "for": 2.2,
+      "text": "Throw it back.",
+      "position": "bottom",
+      "style": "story"
+    },
+    {
+      "at": 8.05,
+      "for": 3.1,
+      "text": "A single-player deckbuilding RPG",
+      "position": "bottom",
+      "style": "story"
+    },
+    {
+      "at": 11.35,
+      "for": 2.9,
+      "text": "Win cards. Keep them.",
+      "position": "bottom",
+      "style": "story"
+    },
+    {
+      "at": 16.85,
+      "for": 2.95,
+      "text": "The undead work in HR.",
+      "position": "bottom",
+      "style": "story"
+    },
+    {
+      "at": 20,
+      "for": 1.6,
+      "text": "Filed.",
+      "position": "bottom",
+      "style": "stamp"
+    }
+  ],
+  "end_card": {
+    "recap": "330+ cards to keep",
+    "call_to_action": "Wishlist on Steam"
+  },
+  "timeline": [
+    {
+      "shot": "v2_hook_steal_yeet",
+      "in": 1.2,
+      "out": 2.8,
+      "zoom": 1,
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "volume": 1,
+      "note": "TAKE H | Full field. Find the lone red giant above the hand. One card flick."
+    },
+    {
+      "shot": "v2_hook_steal_yeet",
+      "in": 2.8,
+      "out": 5.4,
+      "zoom": 1.22,
+      "focus": [
+        0.51,
+        0.53
+      ],
+      "volume": 1,
+      "note": "TAKE H | Center both ranks. Contract resolves. Hold until the giant is clearly below the line. Paper snap on transfer."
+    },
+    {
+      "shot": "v2_hook_steal_yeet",
+      "in": 8.6,
+      "out": 10.0,
+      "zoom": 1.17,
+      "focus": [
+        0.5,
+        0.72
+      ],
+      "volume": 1,
+      "note": "TAKE H | Match the new owner. Follow Yeet targeting. Pull percussion out."
+    },
+    {
+      "shot": "v2_hook_steal_yeet",
+      "in": 10,
+      "out": 12.4,
+      "zoom": 1,
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "volume": 1,
+      "note": "TAKE H | Return wide for upper-left damage and win. Short throw and low thump on HP change."
+    },
+    {
+      "shot": "v2_walk_town",
+      "in": 0.75,
+      "out": 3.95,
+      "zoom": 1.09,
+      "focus": [
+        0.5,
+        0.55
+      ],
+      "volume": 1,
+      "note": "CHECK | Cloak moving through Crosspath. Prelap market sounds by eight frames. Keep hero visible."
+    },
+    {
+      "shot": "v2_pick",
+      "in": 2.6,
+      "out": 5.8,
+      "zoom": 1.38,
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "volume": 1,
+      "note": "TAKE W | Three choices, then select the red giant. Frame illustration and Keep. Chime on commit."
+    },
+    {
+      "shot": "v2_big_unit",
+      "in": 3.45,
+      "out": 5.85,
+      "zoom": 1.06,
+      "focus": [
+        0.63,
+        0.6
+      ],
+      "volume": 1,
+      "note": "TAKE G | Later duel. Match raised arms into board. Heavy two-note answer to chime."
+    },
+    {
+      "shot": "v2_walk_dna",
+      "in": 1.35,
+      "out": 2.95,
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.54
+      ],
+      "volume": 1,
+      "note": "CHECK | Office aisle. Clock replaces percussion."
+    },
+    {
+      "shot": "v2_necro_layoffs",
+      "in": 2.3,
+      "out": 7.9,
+      "zoom": 1.09,
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "volume": 1,
+      "note": "TAKE N | Red Tape from layoffs. One stamp, all units gone. Leave empty beat."
+    },
+    {
+      "shot": "v2_big_unit",
+      "in": 14.2,
+      "out": 15.8,
+      "zoom": 1,
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "volume": 1,
+      "note": "TAKE G | Last attack and Victory from the giant duel. Cut before rewards."
+    },
+    {
+      "card": "end",
+      "duration": 4.8,
+      "note": "ART | Resolve motif. Wordmark, promise, CTA. No more cuts."
+    }
+  ],
+  "mute_music": [
+    [
+      19.6,
+      20.8
+    ]
+  ]
+}

@@ -1,0 +1,35 @@
+{
+ "cut": "social",
+ "bars": 19,
+ "samples": 1459200,
+ "seconds": 30.4,
+ "lead_in_samples": 129,
+ "limiter_max_reduction_db": 4.46,
+ "silences": [
+  [
+   19.6,
+   20.8
+  ]
+ ],
+ "dips": [
+  [
+   6.4,
+   6.5
+  ]
+ ],
+ "marks": {
+  "start": 0.0,
+  "impact": 6.5,
+  "town": 8.0,
+  "pick": 11.2,
+  "deck": 12.8,
+  "summon": 14.4,
+  "office": 16.8,
+  "stop": 19.6,
+  "clock_back": 20.8,
+  "attack": 24.0,
+  "logo": 25.6,
+  "reply": 27.2,
+  "button": 28.4
+ }
+}
