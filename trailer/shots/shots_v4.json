@@ -1,7 +1,13 @@
 {
   "version": 1,
   "notes": "Trailer V4 (Dec 31). Every fight here is a legal duel: the game's own encounter, started from a campaign fixture with a fixed seed (rngseed), a deck that passes the deck rules, normal draws, costs and AI. The lead-in turns are played by the take bot (the game's Elite AI in the player's seat, see tools/trailer/v4), then the mouse plays the filmed turn. `staged` lists what was granted to the fixture's collection, never anything on the table. Seeds come from trailer/scripts/v4/find.sh.",
-  "defaults": {"warmup": 2.0, "speed": 0, "cursor": "hidden", "seed": 1701, "align": 600},
+  "defaults": {
+    "warmup": 2.0,
+    "speed": 0,
+    "cursor": "hidden",
+    "seed": 1701,
+    "align": 600
+  },
   "shots": [
     {
       "id": "v4_hook",
@@ -9,8 +15,9 @@
       "fixture": "v4_hook",
       "scene": "none",
       "setup": [
+        "nomusic",
         "rngseed 997",
-        "dev encounter D-HOG:6",
+        "encounter D-HOG:6",
         "await_battle",
         "button Keep Hand",
         "takebot 15 N-32,B-25 82295898",
@@ -19,22 +26,25 @@
       ],
       "script": [
         "wait 0.6",
-        "handcard N-32 0.5",
-        "wait 0.5",
+        "handcard N-32 0.45",
+        "mark pick_contract",
+        "wait 0.35",
         "clickcard B-32",
-        "mouse 1180 700 0.35",
+        "mouse 1570 640 0.3",
         "mark steal",
-        "wait 3.6",
+        "wait 3.4",
         "endturn",
         "takebot 17 B-25 1026073542",
         "sign",
-        "mouse 1180 700 0.3",
+        "mouse 1570 640 0.3",
         "mark turn9",
         "wait 1.0",
-        "handcard B-25 0.4",
-        "wait 0.5",
+        "handcard B-25 0.35",
+        "mark yeet_pick",
+        "wait 0.3",
         "clickcard B-32",
-        "wait 0.5",
+        "mark yeet_source",
+        "wait 0.3",
         "clickportrait 1",
         "mouse 700 600 0.4",
         "mark yeet",
@@ -42,8 +52,248 @@
       ],
       "duration": 22,
       "cursor": "smooth",
-      "tags": ["battle", "hook", "v4"],
+      "tags": [
+        "battle",
+        "hook",
+        "v4"
+      ],
       "staged": "nothing on the table. The fixture's collection was granted the deck's missing cards (see trailer/fixtures/v4_hook.json and the report)."
+    },
+    {
+      "id": "v4_iron",
+      "description": "B: turn 4 against a Protein Shake Golem. Powerhouse enters and makes Iron; one energy and one Iron make Gym Bro 3/2 until end of turn; he hits for 3 (9 to 6). Seed 1 (iron).",
+      "fixture": "v4_beef",
+      "scene": "none",
+      "setup": [
+        "nomusic",
+        "rngseed 1",
+        "encounter freed:beefcake:golem",
+        "await_battle",
+        "button Keep Hand",
+        "takebot 7 - 3548455167",
+        "mouse 1570 640 0.3",
+        "wait 1.0"
+      ],
+      "script": [
+        "wait 0.5",
+        "handcard BAS-B 0.4",
+        "mouse 1570 640 0.3",
+        "mark power",
+        "wait 1.3",
+        "clickres IRON",
+        "wait 0.5",
+        "clickcard B-01",
+        "mouse 1570 640 0.3",
+        "mark iron",
+        "wait 1.2",
+        "waitbutton To Combat",
+        "wait 0.5",
+        "waitbutton Select All Attackers",
+        "wait 0.4",
+        "waitbutton Attack with",
+        "mark attack",
+        "mouse 1570 640 0.3",
+        "wait 5"
+      ],
+      "duration": 16,
+      "cursor": "smooth",
+      "tags": [
+        "battle",
+        "v4",
+        "beefcake"
+      ],
+      "staged": "nothing on the table. The fixture's collection was granted the deck's missing cards (see the fixture file and the report)."
+    },
+    {
+      "id": "v4_feast",
+      "description": "F: turn 3 against a Gelatin Sentinel. The third Feastforge enters (third energy, third Ingredient); Toro Toro costs 3 energy and 3 Ingredients. Seed 35 (feast).",
+      "fixture": "v4_gour",
+      "scene": "none",
+      "setup": [
+        "nomusic",
+        "rngseed 35",
+        "encounter freed:gourmand:jelly",
+        "await_battle",
+        "button Keep Hand",
+        "takebot 5 - 1528502308",
+        "mouse 1570 640 0.3",
+        "wait 1.0"
+      ],
+      "script": [
+        "wait 0.5",
+        "handcard BAS-G 0.4",
+        "mouse 1570 640 0.3",
+        "mark forge",
+        "wait 1.5",
+        "handcard G-27 0.5",
+        "mouse 1570 640 0.3",
+        "mark bull",
+        "wait 5"
+      ],
+      "duration": 12,
+      "cursor": "smooth",
+      "tags": [
+        "battle",
+        "v4",
+        "gourmand"
+      ],
+      "staged": "nothing on the table. The fixture's collection was granted the deck's missing cards (see the fixture file and the report)."
+    },
+    {
+      "id": "v4_possum",
+      "description": "R: turn 2 against a Hungry Scarecrow. Wasteworks enters and makes Garbage; Possum Prowler eats two (3/2 to 7/6 this turn) and hits for 7 (26 to 19). Seed 1 (possum).",
+      "fixture": "v4_ref",
+      "scene": "none",
+      "setup": [
+        "nomusic",
+        "rngseed 1",
+        "encounter freed:refusemancer:scarecrow",
+        "await_battle",
+        "button Keep Hand",
+        "takebot 3 - 3081231119",
+        "mouse 1570 640 0.3",
+        "wait 1.0"
+      ],
+      "script": [
+        "wait 0.5",
+        "handcard BAS-R 0.4",
+        "mouse 1570 640 0.3",
+        "mark works",
+        "wait 1.3",
+        "clickcard R-08",
+        "wait 0.8",
+        "clickcard R-08",
+        "mouse 1570 640 0.3",
+        "mark big",
+        "wait 1.2",
+        "waitbutton To Combat",
+        "wait 0.5",
+        "waitbutton Select All Attackers",
+        "wait 0.4",
+        "waitbutton Attack with",
+        "mark attack",
+        "mouse 1570 640 0.3",
+        "wait 5"
+      ],
+      "duration": 16,
+      "cursor": "smooth",
+      "tags": [
+        "battle",
+        "v4",
+        "refusemancer"
+      ],
+      "staged": "nothing on the table. The fixture's collection was granted the deck's missing cards (see the fixture file and the report)."
+    },
+    {
+      "id": "v4_layoffs",
+      "description": "N: turn 10 against a Shambling Middle Manager, at 4 HP. Mass Layoffs destroys every unit (one of yours, three of theirs); Red Tape goes 0 to 4. Seed 214 (layoffs).",
+      "fixture": "v4_necro",
+      "scene": "none",
+      "setup": [
+        "nomusic",
+        "rngseed 214",
+        "encounter freed:necrocrat:manager",
+        "await_battle",
+        "button Keep Hand",
+        "takebot 20 N-29 1341738458",
+        "mouse 1570 640 0.3",
+        "wait 1.0"
+      ],
+      "script": [
+        "wait 0.8",
+        "handcard N-29 0.8",
+        "mouse 1570 640 0.3",
+        "mark layoffs",
+        "wait 7"
+      ],
+      "duration": 12,
+      "cursor": "smooth",
+      "tags": [
+        "battle",
+        "v4",
+        "necrocrat"
+      ],
+      "staged": "nothing on the table. The fixture's collection was granted the deck's missing cards (see the fixture file and the report)."
+    },
+    {
+      "id": "v4_giant",
+      "description": "G: one duel against a Correction Officer in the Capital, at 8 HP. Turn 10: Powerhouse, then The Big Unit (7 energy) lands. The take bot finishes the turn and the foe plays theirs. Turn 11: all three attackers swing for the win (foe 11 HP). Seed 40 (giant).",
+      "fixture": "v4_beef",
+      "scene": "none",
+      "setup": [
+        "nomusic",
+        "rngseed 40",
+        "encounter zone:final:officer",
+        "await_battle",
+        "button Keep Hand",
+        "takebot 19 - 1380660189",
+        "mouse 1570 640 0.3",
+        "wait 1.0"
+      ],
+      "script": [
+        "wait 0.5",
+        "handcard BAS-B 0.4",
+        "mouse 1570 640 0.3",
+        "wait 1.0",
+        "handcard B-32 0.6",
+        "mouse 1570 640 0.3",
+        "mark land",
+        "wait 3.2",
+        "takebot 21 - 119350918",
+        "mouse 1570 640 0.3",
+        "mark turn11",
+        "wait 1.2",
+        "waitbutton To Combat",
+        "wait 0.6",
+        "waitbutton Select All Attackers",
+        "wait 0.7",
+        "waitbutton Attack with",
+        "mark attack",
+        "mouse 1570 640 0.3",
+        "wait 10"
+      ],
+      "duration": 45,
+      "cursor": "smooth",
+      "tags": [
+        "battle",
+        "v4",
+        "giant"
+      ],
+      "staged": "nothing on the table. The fixture's collection was granted the deck's missing cards (see the fixture file and the report)."
+    },
+    {
+      "id": "v4_mix",
+      "description": "L: turn 10 against a Hungry Scarecrow with Recyc-lops out. Feastforge, then Landfill Leviathan enters: two Garbage, and Recyc-lops turns the arrival into two Ingredients. Seed 89 (mix).",
+      "fixture": "v4_mix",
+      "scene": "none",
+      "setup": [
+        "nomusic",
+        "rngseed 89",
+        "encounter freed:refusemancer:scarecrow",
+        "await_battle",
+        "button Keep Hand",
+        "takebot 20 R-36 4222591238",
+        "mouse 1570 640 0.3",
+        "wait 1.0"
+      ],
+      "script": [
+        "wait 0.5",
+        "handcard BAS-G 0.4",
+        "mouse 1570 640 0.3",
+        "wait 1.2",
+        "handcard R-36 0.6",
+        "mouse 1570 640 0.3",
+        "mark land",
+        "wait 6"
+      ],
+      "duration": 12,
+      "cursor": "smooth",
+      "tags": [
+        "battle",
+        "v4",
+        "mix"
+      ],
+      "staged": "nothing on the table. The fixture's collection was granted the deck's missing cards (see the fixture file and the report)."
     }
   ]
 }

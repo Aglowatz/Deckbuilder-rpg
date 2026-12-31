@@ -9,11 +9,16 @@ extends RefCounted
 ##   sign                                prints the table to the log
 ##   battlespeed <0..3>                  the battle speed, applied to the running battle at once
 ##   await_over [seconds]                waits for the duel's result panel
+##   encounter <spec id>                 starts the game's own encounter (DevActions.make_encounter_battle) on the board the real fight
+##                                       is fought on: the Dev Menu's "freed:<zone>" and "zone:final" groups have no board of their own (a
+##                                       dev-tool gap), the real fights use the zone's board (GameSession._zone_board_key)
+##   nomusic                             the game's music bus is muted for this take (the trailer has its own score; effects stay)
+##   waitbutton <text> [seconds]         waits until that button can be pressed, then the mouse clicks it
 ##   endturn                             the mouse clicks the End Turn button (and "End Turn" in the game's own "are you sure" box)
 ##   handcard <id> [hover seconds]       the mouse goes to a card in the hand, rests on it, and clicks the same spot (the director's
 ##                                       overcard + clickcard aims a second time at the raised card and can miss the first card of a fan)
 
-const COMMANDS: PackedStringArray = ["rngseed", "takebot", "sign", "battlespeed", "await_over", "endturn", "handcard"]
+const COMMANDS: PackedStringArray = ["rngseed", "takebot", "sign", "battlespeed", "await_over", "endturn", "handcard", "encounter", "nomusic", "waitbutton"]
 const V4Ctx: GDScript = preload("res://tools/trailer/v4/v4_ctx.gd")
 const V4TakeBot: GDScript = preload("res://tools/trailer/v4/v4_take_bot.gd")
 
@@ -34,6 +39,43 @@ static func run(director: Node, command: String, parts: PackedStringArray, _rest
 	match command:
 		"rngseed":
 			Session.rng.seed = int(parts[1]) if parts.size() > 1 else 1
+		"nomusic":
+			var bus: int = AudioServer.get_bus_index(Settings.BUS_MUSIC)
+			if bus >= 0:
+				AudioServer.set_bus_mute(bus, true)
+		"encounter":
+			var spec_id: String = parts[1] if parts.size() > 1 else ""
+			Session.ensure_game()
+			var context: BattleContext = DevActions.make_encounter_battle(spec_id)
+			if context == null:
+				director.call("_warn", "encounter %s: no such encounter" % spec_id)
+				director.set("_stop", true)
+				return
+			if context.board_key.is_empty():
+				if spec_id.begins_with("freed:"):
+					context.board_key = "zone:%s" % spec_id.get_slice(":", 1)
+				elif spec_id.begins_with("zone:final:"):
+					context.board_key = str(Session.call("_zone_board_key", CapitalZone.ID, spec_id.get_slice(":", 2)))
+			Session.start_battle(context)
+			director.call("_say", "  encounter %s: %s on board %s" % [spec_id, context.enemy_name, context.board_key])
+			for i: int in range(180):
+				await tree.process_frame
+		"waitbutton":
+			var seconds_text: String = parts[parts.size() - 1] if parts.size() > 2 and parts[parts.size() - 1].is_valid_float() else ""
+			var label: String = _rest.trim_suffix(seconds_text).strip_edges()
+			var wait_pointer: UiDriver = director.get("mouse") as UiDriver
+			var tries: int = int((float(seconds_text) if not seconds_text.is_empty() else 6.0) * 60.0)
+			var found: Button = null
+			while tries > 0 and found == null:
+				tries -= 1
+				found = wait_pointer.find_button(label)
+				if found == null:
+					await tree.process_frame
+			if found == null:
+				director.call("_warn", "waitbutton %s: never appeared" % label)
+			else:
+				await wait_pointer.click(wait_pointer.button_center(found))
+				await wait_pointer.frames(4)
 		"endturn":
 			var end_battle: BattleScreen = director.call("_find_battle") as BattleScreen
 			var pointer: UiDriver = director.get("mouse") as UiDriver

@@ -24,6 +24,8 @@ func run() -> bool:
 		return _refdeck(str(args["refdeck"]))
 	if args.has("mkfixture"):
 		return _make_fixture(str(args["mkfixture"]))
+	if args.has("puzzle"):
+		return _puzzle(str(args["puzzle"]))
 	if args.has("take"):
 		return _find(str(args["take"]))
 	print("v4 finder: nothing asked (--list, --refdeck, --mkfixture, --take)")
@@ -128,6 +130,24 @@ func _make_fixture(fixture: String) -> bool:
 	print("v4 fixture %s: from %s, level %d, %d Paths allowed, deck of %d passes the deck rules (ownership included)" % [fixture, str(plan["base"]), Session.profile.level, DeckValidator.max_colors(Session.profile), deck.size()])
 	print("  deck: %s" % recipe_text(recipe))
 	print("  added to the collection: %s" % (", ".join(granted) if not granted.is_empty() else "nothing"))
+	return true
+
+
+## `--puzzle=<arena puzzle id> [--fixture=<name>]`: the puzzle's winning lines, from the game's own PuzzleSolver (the smallest ones).
+func _puzzle(puzzle_id: String) -> bool:
+	if not _load_fixture(str(args.get("fixture", "beefcake_four_zones"))):
+		return false
+	if ArenaDefs.find(puzzle_id) == null:
+		print("v4 finder: no arena encounter %s" % puzzle_id)
+		return false
+	var context: BattleContext = Session.make_arena_battle(puzzle_id)
+	var game: GameState = context.game
+	print("v4 puzzle %s: %s, turn %d, me %d HP, foe %d HP" % [puzzle_id, context.enemy_name, game.turn_number(), game.players[0].hp, game.players[1].hp])
+	var solver: PuzzleSolver = PuzzleSolver.new()
+	var result: PuzzleSolver.Result = solver.solve(game.clone(), 0)
+	print("  solvable %s, complete %s, %d states, %d lines, %d minimal" % [result.solvable, result.complete, result.states, result.lines.size(), result.minimal.size()])
+	for line: PackedStringArray in result.minimal_lines():
+		print("  line: " + " | ".join(line))
 	return true
 
 
