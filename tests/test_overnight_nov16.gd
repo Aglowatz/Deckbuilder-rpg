@@ -193,6 +193,6 @@ func test_the_key_on_primm_s_defeat_panel_presses_the_lit_button() -> void:
 	var source: String = FileAccess.get_file_as_string("res://ui/battle/battle_screen.gd")
 	var at: int = source.find("if mode == Mode.OVER and _result_panel != null:")
 	assert_gt(at, 0)
-	var block: String = source.substr(at, 700)
+	var block: String = source.substr(at, 1400)  # Dec 31: the first duel's "Try again" is handled in the same block (700 before)
 	assert_true(block.contains("Session.can_retry_primm(context)"), "the retry choice is checked before the key continues")
 	assert_lt(block.find("_retry_primm()"), block.rfind("_continue()"), "Fight Primm again is the key's default")

@@ -75,6 +75,10 @@ var _recap_damage: Dictionary = {}
 var _recap_player_turns: int = 0
 var _recap_turns_without_infra: int = 0
 var _recap_infra_this_turn: bool = true
+## Dec 31 (Part E): how often the hero attacked, how often they were attacked, and how many of those attackers they blocked.
+var _recap_attacks_made: int = 0
+var _recap_attacks_taken: int = 0
+var _recap_blocks_made: int = 0
 var refuse_widgets: Array[RefusePileWidget] = []
 var refuse_viewer: RefusePileViewer
 var battle_log: BattleLog
@@ -1620,6 +1624,14 @@ func _input(event: InputEvent) -> void:
 				else:
 					_retry_primm()
 				return
+			# Dec 31 (Part E): the same on the first duel's defeat panel - the key presses the lit button ("Try again" at first)
+			if Session.can_retry_first_duel(context):
+				var leave_cave: Control = _result_panel.find_child("LeaveCave", true, false) as Control
+				if leave_cave != null and leave_cave.has_focus():
+					_continue()
+				else:
+					_retry_first_duel()
+				return
 			_continue()
 			return
 		if _SPACE_ADVANCE_MODES.has(mode) and not hud.primary_button.disabled and event.is_action_pressed(&"battle_advance"):
@@ -2309,6 +2321,14 @@ func _track_for_recap(event: GameEvent) -> void:
 		GameEvent.Type.INFRASTRUCTURE_PLAYED:
 			if event.player == 0:
 				_recap_infra_this_turn = true
+		GameEvent.Type.ATTACKERS_DECLARED:
+			if event.player == 0:
+				_recap_attacks_made += 1
+			else:
+				_recap_attacks_taken += 1
+		GameEvent.Type.BLOCKER_ASSIGNED:
+			if event.player == 0:
+				_recap_blocks_made += 1
 		GameEvent.Type.DAMAGE_DEALT:
 			if event.player == 0 and event.other == Targets.player(0) and event.amount > 0:
 				var source: CardInstance = game.find_card(event.card)
@@ -2345,7 +2365,12 @@ func defeat_recap_lines() -> Array[String]:
 		lines.append("%s outlasted you over %d turn%s." % [context.enemy_name, recap_rounds, "" if recap_rounds == 1 else "s"])
 	var me: PlayerState = game.players[0]
 	var tip: String = ""
-	if _recap_turns_without_infra >= 2 and me.infrastructure.size() < 4:
+	# Dec 31 (Part E): the two ways a new player loses the first fights come first - never attacking, never blocking
+	if _recap_attacks_made == 0 and _recap_player_turns >= 3:
+		tip = "You never attacked. Your units only hurt the enemy when they attack: press To Combat, click your units, then Attack."
+	elif _recap_blocks_made == 0 and _recap_attacks_taken >= 3:
+		tip = "You blocked none of the %d attacking units. When the enemy attacks, click your unit, then the attacker it blocks, then Confirm Blocks: a blocked attacker does not hit you." % _recap_attacks_taken
+	elif _recap_turns_without_infra >= 2 and me.infrastructure.size() < 4:
 		tip = "You played no Infrastructure on %d of your %d turns. Keep an opening hand with 2 or 3 (mulligan one with fewer), and play one every turn you can." % [_recap_turns_without_infra, _recap_player_turns]
 	elif me.hand.size() >= 4:
 		tip = "You ended with %d cards still in hand. Spend your energy every turn: cheap units first, so you have blockers when their attack comes." % me.hand.size()
@@ -3084,6 +3109,8 @@ func _show_result() -> void:
 		var kept: String = "The cards and gold you already won are kept."
 		if Session.can_retry_primm(context):
 			where = primm_defeat_text()  # Fable Nov 12c (A9): two choices, in plain words
+		if Session.can_retry_first_duel(context):
+			where = first_duel_defeat_text()  # Dec 31 (Part E): the first duel can be fought again at once
 		var note: Label = UIKit.label("%s %s" % [where, kept], &"MutedLabel", 20, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_CENTER)
 		note.name = "DefeatNote"
 		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # A9: the two-choice text is three sentences (it ran off both edges)
@@ -3112,16 +3139,35 @@ func _show_result() -> void:
 		row.alignment = BoxContainer.ALIGNMENT_CENTER
 		var again: FancyButton = FancyButton.make(primm_retry_label(), &"PrimaryButton", Vector2(300, 60))
 		again.name = "FightAgain"
-		again.focus_mode = Control.FOCUS_ALL
 		again.pressed.connect(_retry_primm)
 		row.add_child(again)
 		var leave: FancyButton = FancyButton.make(PRIMM_LEAVE_LABEL, &"", Vector2(260, 60))
 		leave.name = "LeaveCastle"
-		leave.focus_mode = Control.FOCUS_ALL
 		leave.pressed.connect(_continue)
 		row.add_child(leave)
 		column.add_child(row)
+		# Dec 31: a FancyButton turns its focus off as it enters the tree, so the two are made focusable after that (set before, the
+		# grab below did nothing but warn, and "Leave the castle" could never be the lit button)
+		again.focus_mode = Control.FOCUS_ALL
+		leave.focus_mode = Control.FOCUS_ALL
 		again.call_deferred(&"grab_focus")
+	elif Session.can_retry_first_duel(context):
+		# Dec 31 (Part E): a lost first duel - try it again at once, or leave the cave (the Nov 7 rule: the clearing, the cave over)
+		var duel_row: HBoxContainer = UIKit.hbox(18)
+		duel_row.name = "FirstDuelChoices"
+		duel_row.alignment = BoxContainer.ALIGNMENT_CENTER
+		var try_again: FancyButton = FancyButton.make(FIRST_DUEL_RETRY_LABEL, &"PrimaryButton", Vector2(260, 60))
+		try_again.name = "TryAgain"
+		try_again.pressed.connect(_retry_first_duel)
+		duel_row.add_child(try_again)
+		var leave_cave: FancyButton = FancyButton.make(FIRST_DUEL_LEAVE_LABEL, &"", Vector2(260, 60))
+		leave_cave.name = "LeaveCave"
+		leave_cave.pressed.connect(_continue)
+		duel_row.add_child(leave_cave)
+		column.add_child(duel_row)
+		try_again.focus_mode = Control.FOCUS_ALL  # after entering the tree (see Primm's buttons above)
+		leave_cave.focus_mode = Control.FOCUS_ALL
+		try_again.call_deferred(&"grab_focus")
 	else:
 		var button: FancyButton = FancyButton.make("Continue", &"PrimaryButton", Vector2(240, 60))
 		button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -3135,6 +3181,22 @@ func _show_result() -> void:
 
 
 const PRIMM_LEAVE_LABEL: String = "Leave the castle"
+const FIRST_DUEL_RETRY_LABEL: String = "Try again"
+const FIRST_DUEL_LEAVE_LABEL: String = "Leave the cave"
+
+
+## The defeat screen's words after a lost first duel.
+static func first_duel_defeat_text() -> String:
+	return "%s: the same duel from its first turn, with your HP full.
+%s: you wake in the forest clearing at full HP, and the cave starts over from its first room." % [FIRST_DUEL_RETRY_LABEL, FIRST_DUEL_LEAVE_LABEL]
+
+
+func _retry_first_duel() -> void:
+	if _retrying:
+		return
+	_retrying = true
+	finished.emit(false)
+	Session.retry_first_duel(context)
 
 
 static func primm_retry_label() -> String:

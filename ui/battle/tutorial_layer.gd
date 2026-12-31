@@ -64,10 +64,29 @@ const STEPS: Array[Dictionary] = [
 		"text": "[b]Reinstate[/b] brings a unit back from a Refuse Pile onto the field. The Refuse Pile is a waiting room, not a grave."},
 	{"id": "amount", "title": "How many?", "info": true,
 		"text": "A card that says [b]\"any number\"[/b] asks how many when you play it: a small pop-up shows what each amount does, and Cancel takes the card back."},
+	# Dec 31 (Part E): the rules the early fights use that only a tooltip explained (tools/dec31_untaught_check.gd). The enemy's
+	# first unit with a keyword and the first Wonder on the table, then six more words, each the first time a card of yours uses it.
+	{"id": "enemy_keyword", "title": "{enemy_keyword}", "info": true,
+		"text": "That enemy unit has [b]{enemy_keyword}[/b]: {enemy_keyword_text} Hover any card, theirs too, to read what its words mean."},
+	{"id": "wonder", "title": "Wonders", "info": true,
+		"text": "That card is a [b]Wonder[/b]: it never attacks or blocks. It sits on the table and its effect keeps working until something destroys it. Hover it to read it."},
+	{"id": "peek", "title": "Peek", "info": true,
+		"text": "[b]Peek[/b] shows you the top cards of your deck. Send the ones you do not want to the bottom; the rest stay on top, and you draw them next."},
+	{"id": "buff", "title": "Buff", "info": true,
+		"text": "A [b]Buff[/b] is +1/+1 that stays for the rest of the duel. Small now, rude later."},
+	{"id": "shred", "title": "Shred", "info": true,
+		"text": "A [b]Shredded[/b] card is removed from the duel for good: it does not go to a Refuse Pile, so nothing brings it back."},
+	{"id": "send_back", "title": "Send back", "info": true,
+		"text": "[b]Send back[/b] returns a card to its owner's hand. They can play it again, but they pay for it again. A token sent back is gone."},
+	{"id": "brawl", "title": "Brawl", "info": true,
+		"text": "In a [b]Brawl[/b] two units deal damage equal to their attack to each other, right now, outside combat. Pick a fight you win."},
+	{"id": "processing", "title": "Processing", "info": true,
+		"text": "[b]Processing[/b] is a delayed effect: it happens at the start of your turn, after the number of your turns the card names. The paperwork takes a while."},
 ]
 ## Dec 5 night (Part D4): the glossary word each mechanic hint is about (KeywordInfo.mentions on the rules text of a card in your hand
 ## or on your side of the table).
-const MECHANIC_WORDS: Dictionary = {"exhaust": "Exhaust", "eat_garbage": "Eat Garbage", "plate": "Plate", "reinstate": "Reinstate", "amount": "Any number"}
+const MECHANIC_WORDS: Dictionary = {"exhaust": "Exhaust", "eat_garbage": "Eat Garbage", "plate": "Plate", "reinstate": "Reinstate", "amount": "Any number",
+	"peek": "Peek", "buff": "Buff", "shred": "Shred", "send_back": "Send back", "brawl": "Brawl", "processing": "Processing"}
 
 ## Info prompts go away by themselves after this long, so a player who ignores them is never stuck with one.
 const INFO_SECONDS: float = 12.0
@@ -125,7 +144,8 @@ static func catalogue() -> Array[Array]:
 	for step: Dictionary in STEPS:
 		var text: String = str(step["text"]).replace("{sacrifice_ask}", SACRIFICE_ASK_COST).replace("{sacrifice_how}", SACRIFICE_HOW_COST)
 		text = text.replace("{effect}", str(RESOURCE_EFFECTS.get(kind, "it gets stronger")))
-		var title: String = str(step["title"])
+		text = text.replace("{enemy_keyword}", "a keyword").replace("{enemy_keyword_text}", "a word like Flying that changes how it fights.")
+		var title: String = str(step["title"]).replace("{enemy_keyword}", "The enemy's keywords")
 		result.append([title.replace("{resource}", ResourceKind.display_name(kind)), plain(text.replace("{resource}", ResourceKind.display_name(kind)))])
 	return result
 
@@ -373,7 +393,41 @@ func _fill(text: String) -> String:
 	var ask: Dictionary = screen.sacrifice_ask() if screen != null else {}
 	var cost: bool = bool(ask.get("cost", true))
 	return text.replace("{resource}", ResourceKind.display_name(kind)).replace("{effect}", str(RESOURCE_EFFECTS.get(kind, "it gets stronger"))) \
-		.replace("{sacrifice_ask}", SACRIFICE_ASK_COST if cost else SACRIFICE_ASK_EFFECT).replace("{sacrifice_how}", _sacrifice_how(cost))
+		.replace("{sacrifice_ask}", SACRIFICE_ASK_COST if cost else SACRIFICE_ASK_EFFECT).replace("{sacrifice_how}", _sacrifice_how(cost)) \
+		.replace("{enemy_keyword_text}", _enemy_keyword_words()[1]).replace("{enemy_keyword}", _enemy_keyword_words()[0])
+
+
+## Dec 31 (Part E): the enemy's units on the table that have a keyword.
+func _enemy_keyword_cards() -> Array[int]:
+	var result: Array[int] = []
+	if screen == null or screen.game == null:
+		return result
+	for card: CardInstance in screen.game.players[1].field:
+		if card.data != null and card.data.is_unit() and not card.data.keywords.is_empty() and screen.board.view_for(card.uid) != null:
+			result.append(card.uid)
+	return result
+
+
+## [name, what it does] of the first such unit's first keyword.
+func _enemy_keyword_words() -> Array[String]:
+	var uids: Array[int] = _enemy_keyword_cards()
+	var card: CardInstance = screen.game.find_card(uids[0]) if not uids.is_empty() else null
+	if card == null or card.data.keywords.is_empty():
+		return ["a keyword", "a word that changes how it fights."]
+	var keyword: CardEnums.Keyword = int(card.data.keywords[0]) as CardEnums.Keyword
+	return [KeywordInfo.keyword_name(keyword), KeywordInfo.keyword_description(keyword)]
+
+
+## The Wonders on the table, either side's.
+func _wonder_cards() -> Array[int]:
+	var result: Array[int] = []
+	if screen == null or screen.game == null:
+		return result
+	for player: PlayerState in screen.game.players:
+		for card: CardInstance in player.wonders():
+			if screen.board.view_for(card.uid) != null:
+				result.append(card.uid)
+	return result
 
 
 ## Dec 30 (Part B): the two halves of the sacrifice tip. A card of the player's own asks as a cost (cancel takes the card back); an
@@ -573,7 +627,11 @@ func _triggered(id: String) -> bool:
 			return main and (_done.has("unit") or screen.game.turn >= 4) and screen.hud.rule_row != null and is_instance_valid(screen.hud.rule_row)
 		"scripted":
 			return main and bool(_flags.get("scripted", false)) and screen.hud.rule_row != null and is_instance_valid(screen.hud.rule_row)
-		"exhaust", "eat_garbage", "plate", "reinstate", "amount":
+		"enemy_keyword":
+			return main and (_done.has("unit") or past_basics()) and not _enemy_keyword_cards().is_empty()
+		"wonder":
+			return main and (_done.has("unit") or past_basics()) and not _wonder_cards().is_empty()
+		"exhaust", "eat_garbage", "plate", "reinstate", "amount", "peek", "buff", "shred", "send_back", "brawl", "processing":
 			return main and (_done.has("unit") or past_basics()) and not mechanic_cards(id).is_empty()
 	return false
 
@@ -608,8 +666,12 @@ func _still_relevant(id: String) -> bool:
 		"resource_spend":
 			return (mode == BattleScreen.Mode.MAIN and not _spenders().is_empty()) or mode == BattleScreen.Mode.TARGETING
 		"infrastructure", "energy", "unit", "trap", "tool", "end_turn", "keywords", "refuse", "resource_made", "resource_why", "rules", "scripted", \
-				"exhaust", "eat_garbage", "plate", "reinstate", "amount":
+				"exhaust", "eat_garbage", "plate", "reinstate", "amount", "peek", "buff", "shred", "send_back", "brawl", "processing":
 			return mode == BattleScreen.Mode.MAIN or mode == BattleScreen.Mode.TARGETING
+		"enemy_keyword":
+			return (mode == BattleScreen.Mode.MAIN or mode == BattleScreen.Mode.TARGETING) and not _enemy_keyword_cards().is_empty()
+		"wonder":
+			return (mode == BattleScreen.Mode.MAIN or mode == BattleScreen.Mode.TARGETING) and not _wonder_cards().is_empty()
 		"enemy_traps_set":
 			return (mode == BattleScreen.Mode.MAIN or mode == BattleScreen.Mode.TARGETING) and _rect_of(_enemy_trap_uids()).has_area()
 		"trap_set":
@@ -677,8 +739,13 @@ func _target_rect(id: String) -> Rect2:
 			return _union([int(_flags.get("token", 0))] as Array[int])
 		"rules", "scripted":
 			return screen.hud.rule_row.get_global_rect() if screen.hud.rule_row != null and is_instance_valid(screen.hud.rule_row) else Rect2()
-		"exhaust", "eat_garbage", "plate", "reinstate", "amount":
+		"exhaust", "eat_garbage", "plate", "reinstate", "amount", "peek", "buff", "shred", "send_back", "brawl", "processing":
 			return _rect_of(mechanic_cards(id))
+		"enemy_keyword":
+			var with_keyword: Array[int] = _enemy_keyword_cards()
+			return _rect_of(with_keyword.slice(0, 1))
+		"wonder":
+			return _rect_of(_wonder_cards().slice(0, 1))
 	return Rect2()
 
 

@@ -4111,6 +4111,41 @@ func retry_primm_fight(context: BattleContext) -> void:
 		start_battle(make_dungeon_battle(dungeon_map.boss()))
 
 
+const FIRST_BOSS_PRIZE_TITLE: String = "First boss prize"
+const FIRST_BOSS_PRIZE_NOTE: String = "A boss pays better: every card here is Uncommon or better, and one is Epic."
+
+
+## Dec 31 (Part E, the first hour): a lost first duel (the Scavenger's Den, the tutorial fight) can be fought again on the spot.
+## True for that duel, lost, in a live cave run. Every other cave fight keeps the Nov 7 rule (the cave starts over).
+func can_retry_first_duel(context: BattleContext) -> bool:
+	return context != null and not context.won and context.tutorial and not context.practice and not context.dev_battle and not context.is_boss \
+		and run != null and dungeon_map != null and not main_dungeon_active and not mini_active and dungeon_map.node(context.node_id) != null
+
+
+## "Try again": the same duel from its first turn, the hero at full HP, the teaching hand dealt again. Nothing was won or lost
+## in between. False when there is nothing to retry.
+func prepare_first_duel_retry(context: BattleContext) -> bool:
+	if not can_retry_first_duel(context):
+		return false
+	pending_battle = null
+	feats.watcher.detach()
+	flush_feat_toasts()
+	run.failed = false
+	run.hp = run.max_hp()
+	bump_counter(FIRST_DUEL_RETRIES)
+	return true
+
+
+const FIRST_DUEL_RETRIES: String = "first_duel_retries"
+
+
+func retry_first_duel(context: BattleContext) -> void:
+	end_item_battle()
+	var node: DungeonMap.MapNode = dungeon_map.node(context.node_id) if context != null and dungeon_map != null else null
+	if prepare_first_duel_retry(context):
+		start_battle(make_dungeon_battle(node))
+
+
 ## From the zone's elevator: a run that starts at the zone's current HP (no healing).
 ## Fix pass Nov 4 (B): `dungeon_id` picks one of the zone's other side dungeons (Mount Swolympus, S-BEEF, beside the Gainlands' Iron Cave); empty = the
 ## zone's own entrance (DungeonCatalog.side_for_zone).
@@ -5655,7 +5690,12 @@ func complete_battle(context: BattleContext) -> void:
 	# Part C: the player's first time through the trial only ever offers cards of their own
 	# chosen element, so the only on-color cards they own by the end are the 3 they picked here.
 	# A later replay (intro_dungeon_cleared already true) is a normal dungeon with normal variety.
-	if not profile.intro_dungeon_cleared:
+	if not profile.intro_dungeon_cleared and context.is_boss and context.card_choices > 0:
+		# Dec 31 (Part E): the first boss's pick is a prize - every card Uncommon or better, one of them Epic, none at its cap
+		offer.cards = RewardGenerator.first_boss_prize(content, profile.primary_affinity, rng, context.card_choices, earned_cards_map(), at_copy_cap)
+		offer.prize_title = FIRST_BOSS_PRIZE_TITLE
+		offer.prize_note = FIRST_BOSS_PRIZE_NOTE
+	elif not profile.intro_dungeon_cleared:
 		offer.cards = RewardGenerator.card_choices_for_color(content, profile.primary_affinity, rng, context.card_choices, context.is_boss, earned_cards_map())
 	elif context.card_choices > 0 and _node_is_elite_or_boss(context):
 		# Overnight Oct 23, Part 4: an elite's or boss's pick is themed to the fight (RewardPicks); a cleared one offers less.

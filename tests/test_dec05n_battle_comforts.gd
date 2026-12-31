@@ -155,9 +155,9 @@ func test_the_mechanic_hints_find_the_cards_that_use_them() -> void:
 			found["eat_garbage"] = true
 		if low.contains("any number"):
 			found["amount"] = true
-		for word: String in ["Exhaust", "Plate", "Reinstate"]:
-			if KeywordInfo.mentions(data.rules_text, word):
-				found[word.to_lower()] = true
+		for id: String in TutorialLayer.MECHANIC_WORDS.keys():  # Dec 31: every word of the table (six more words that day)
+			if KeywordInfo.mentions(data.rules_text, str(TutorialLayer.MECHANIC_WORDS[id])):
+				found[id] = true
 	for id: String in TutorialLayer.MECHANIC_WORDS.keys():
 		assert_true(found.has(id), "some card uses %s, so its hint can come up" % id)
 

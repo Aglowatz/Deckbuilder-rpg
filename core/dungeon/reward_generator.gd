@@ -96,6 +96,48 @@ static func card_choices_for_color(
 	return _weighted_pick(pool, weights, rng, count)
 
 
+## Dec 31 (Part E, the first hour): the pick after the first boss of a campaign (the Hollow Warden on the first cave run). Still
+## strictly `color`'s own cards, but every one is Uncommon or better and exactly one is Epic, shown in the middle. `skip` (card ->
+## bool) leaves a card out (one the player already owns to its cap). Legendaries stay out: the first hour gives no chase card.
+## A pool too small for the pick is filled up the ordinary way (`card_choices_for_color`).
+static func first_boss_prize(
+	content: ContentSet,
+	color: Affinity.Type,
+	rng: RandomNumberGenerator,
+	count: int = 3,
+	earned: Dictionary = {},
+	skip: Callable = Callable(),
+) -> Array[CardData]:
+	var epics: Array[CardData] = []
+	var uncommons: Array[CardData] = []
+	var ids: Array = content.cards.keys()
+	ids.sort()
+	for id: Variant in ids:
+		var card: CardData = content.cards[id] as CardData
+		if not card.is_on_path(color) or card.is_unlimited() or not CardAvailability.allowed(card, earned):
+			continue
+		if skip.is_valid() and bool(skip.call(card)):
+			continue
+		if card.rarity == CardEnums.Rarity.EPIC:
+			epics.append(card)
+		elif card.rarity == CardEnums.Rarity.UNCOMMON:
+			uncommons.append(card)
+	var even: Array[float] = []
+	even.resize(maxi(epics.size(), uncommons.size()))
+	even.fill(1.0)
+	var chosen: Array[CardData] = _weighted_pick(uncommons, even.slice(0, uncommons.size()), rng, maxi(0, count - 1))
+	var epic: Array[CardData] = _weighted_pick(epics, even.slice(0, epics.size()), rng, 1 if count > 0 else 0)
+	if not epic.is_empty():
+		chosen.insert(mini(chosen.size(), count / 2), epic[0])
+	if chosen.size() < count:
+		for card: CardData in card_choices_for_color(content, color, rng, count * 3, true, earned):
+			if chosen.size() >= count:
+				break
+			if not chosen.has(card) and not (skip.is_valid() and bool(skip.call(card))):
+				chosen.append(card)
+	return chosen
+
+
 static func _weighted_pick(pool: Array[CardData], weights: Array[float], rng: RandomNumberGenerator, count: int) -> Array[CardData]:
 	var chosen: Array[CardData] = []
 	while chosen.size() < count and not pool.is_empty():

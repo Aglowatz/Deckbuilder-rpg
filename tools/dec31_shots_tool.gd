@@ -22,6 +22,10 @@ func run(scene_tree: SceneTree) -> void:
 				await _ending()
 			"reward":
 				await _reward()
+			"defeat":
+				await _defeat()
+			"prize":
+				await _prize()
 	print("dec31_shots: done")
 
 
@@ -93,5 +97,77 @@ func _reward() -> void:
 	CardHoverZoom.zoom_in(holder)
 	await _seconds(1.0)
 	_save("a1080_06_reward_selected_after")
+	screen.queue_free()
+	await _settle(6)
+
+
+## Part E: the first duel's defeat panel. DEC31_TAG names the picture ("before" is shot with the old battle screen put back).
+func _defeat() -> void:
+	Session.new_game()
+	Session.ensure_game(Affinity.Type.BEEFCAKE)
+	Session.profile.intro_dungeon_cleared = false
+	Session.dungeon_map = TrialOfTheHollow.build_map()
+	Session.run = DungeonRun.enter(Session.profile, Session.deck, [] as Array[ModifierSource])
+	var first: DungeonMap.MapNode = null
+	for node: DungeonMap.MapNode in Session.dungeon_map.available():
+		if node.tutorial:
+			first = node
+	Session.pending_battle = Session.make_dungeon_battle(first)
+	var screen: BattleScreen = (load("res://scenes/battle.tscn") as PackedScene).instantiate() as BattleScreen
+	screen.screenshot_prepare({"no_tutorial": "true", "no_intro": "true", "fast": "true"})
+	root.add_child(screen)
+	await _seconds(3.0)
+	if screen.mode == BattleScreen.Mode.MULLIGAN:
+		screen._mulligan_choice(true)
+	await _seconds(2.0)
+	# a hero who never attacked or blocked: six turns, five attacking units, none stopped (the recap reads these)
+	if "_recap_attacks_taken" in screen:
+		screen.set("_recap_player_turns", 6)
+		screen.set("_recap_attacks_taken", 5)
+		screen.set("_recap_attacks_made", 2)
+	screen.game.end_by_script(1)
+	screen._drive()
+	await _seconds(4.0)
+	_save("e_first_duel_defeat_%s" % _tag())
+	screen.queue_free()
+	await _settle(6)
+
+
+func _tag() -> String:
+	var tag: String = OS.get_environment("DEC31_TAG")
+	return tag if not tag.is_empty() else "after"
+
+
+## Part E: the first boss's reward. "before" is the old pick (the boss weights over every rarity, no prize line).
+func _prize() -> void:
+	Session.new_game()
+	Session.ensure_game(Affinity.Type.GOURMAND)
+	Session.profile.intro_dungeon_cleared = false
+	Session.dungeon_map = TrialOfTheHollow.build_map()
+	Session.run = DungeonRun.enter(Session.profile, Session.deck, [] as Array[ModifierSource])
+	var before: bool = _tag() == "before"
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 31
+	var offer: RewardOffer = RewardOffer.new()
+	offer.gold = 60
+	offer.xp = 40
+	offer.is_boss = true
+	offer.enemy_name = "Hollow Warden"
+	if before:
+		offer.cards = RewardGenerator.card_choices_for_color(Session.content, Affinity.Type.GOURMAND, rng, 3, true, {})
+	else:
+		offer.cards = RewardGenerator.first_boss_prize(Session.content, Affinity.Type.GOURMAND, rng, 3, {}, Session.at_copy_cap)
+		offer.prize_title = Session.FIRST_BOSS_PRIZE_TITLE
+		offer.prize_note = Session.FIRST_BOSS_PRIZE_NOTE
+	Session.pending_reward = offer
+	Session.trial_finished = true
+	root.warp_mouse(Vector2(1840.0, 1040.0))  # off the cards: a card under the pointer grows
+	var screen: RewardsScreen = (load("res://scenes/rewards.tscn") as PackedScene).instantiate() as RewardsScreen
+	root.add_child(screen)
+	if not before:
+		await _seconds(0.75)
+		_save("e_first_boss_prize_arriving")
+	await _seconds(3.0)
+	_save("e_first_boss_prize_%s" % _tag())
 	screen.queue_free()
 	await _settle(6)

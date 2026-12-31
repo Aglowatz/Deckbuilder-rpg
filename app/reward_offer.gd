@@ -22,3 +22,7 @@ var levels_gained: Array[LevelData] = []
 ## Oct 19 (post-battle backgrounds): the battleboard context of the fight just won (BattleContext.board_key), so the rewards screen shows
 ## that place behind the panel. Empty: the rewards screen works it out from the dungeon being run.
 var board_key: String = ""
+## Dec 31 (Part E): a prize pick (the first boss of a campaign): the gold line shown over the cards, and the note under it. Empty
+## for an ordinary pick.
+var prize_title: String = ""
+var prize_note: String = ""

@@ -54,7 +54,8 @@ func test_the_ending_screen_plays_through_credits_and_the_postgame_announcement(
 	var screen: EndingScreen = EndingScreen.new()
 	add_child_autofree(screen)
 	await get_tree().process_frame
-	for step: int in range(EndingDefs.BEATS.size()):
+	# Dec 31 (Part A): File Complete is read in two pages, so the screen takes one page more than it has beats
+	for step: int in range(EndingDefs.BEATS.size() + 1):
 		screen.advance()
 		screen.advance()
 	assert_true(screen._credits_running, "the credits start after the last beat")

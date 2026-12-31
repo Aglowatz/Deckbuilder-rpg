@@ -128,7 +128,12 @@ static func enemy_recipe(enemy_name: String) -> Dictionary:
 		# Cards Oct 27: Cannon Fodder is a 2/1 now (the card review), so each cave deck carries one Fodder fewer and one more basic (the
 		# cave had dropped to B 79 / R 77 over two seeds with the 2/1s; target 80%+ for every Path).
 		"Cave Scavenger":
-			return {"BAS-G": 19, "C-01": 3, "C-04": 3}  # Fable pass Nov 1: no Village Militia (2/2): a first player's units trade up and the duel ends in 5-6 turns
+			# Dec 31 (Part E): two Cannon Fodder and two Courier Pigeons (three of each before). Played by a new player who follows the
+			# tips a little badly it was already won 100 times in 100; the change is for the one who does not fight back: with three
+			# and three, a hero who never attacked or blocked could fall on turn 6 (2 in 100 before turn 8, 36 in 100 by turn 12);
+			# with two and two none falls before turn 11 (3 in 100 by turn 12). Still a real duel: it attacks on the ground and in
+			# the air, and blocking is still taught. Sims: docs/design/sim/dec31/tutorial.md.
+			return {"BAS-G": 21, "C-01": 2, "C-04": 2}  # Fable pass Nov 1: no Village Militia (2/2): a first player's units trade up and the duel ends in 5-6 turns
 		"Hollow Stalker":
 			return {"BAS-R": 13, "BAS-G": 8, "C-01": 2, "C-02": 3, "C-04": 2, "C-05": 1, "C-07": 1}  # Fix pass Nov 7: a Shield Bearer blocker
 		"Hollow Warden":

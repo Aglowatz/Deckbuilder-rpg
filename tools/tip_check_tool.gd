@@ -195,7 +195,8 @@ func _stage(screen: BattleScreen, busy: bool) -> void:
 		mine.just_arrived = false
 		me.field.append(mine)
 	for index: int in range(foe_units):
-		foe.field.append(game.create_instance(unit, 1))
+		# Dec 31: the enemy's first unit has a keyword (the "enemy_keyword" tip points at it)
+		foe.field.append(game.create_instance(flyer if index == 0 and flyer != null else unit, 1))
 	if token != null:
 		var made: CardInstance = game.create_instance(token, 0)
 		me.field.append(made)
@@ -216,6 +217,13 @@ func _stage(screen: BattleScreen, busy: bool) -> void:
 	screen._refresh_ui()
 
 
+func _resync(screen: BattleScreen) -> void:
+	screen.board.register_all()
+	screen.board.sync_state(false)
+	screen.board.layout(false)
+	screen._refresh_ui()
+
+
 ## Shows one tip, lets it settle, checks it and takes its picture.
 func _tip(screen: BattleScreen, table: String, id: String) -> void:
 	var layer: TutorialLayer = screen.tutorial
@@ -231,6 +239,25 @@ func _tip(screen: BattleScreen, table: String, id: String) -> void:
 			restore = func() -> void: game.attackers = [] as Array[int]
 		"enemy_trap":
 			layer._flags["enemy_trap"] = game.players[1].traps[0].uid if not game.players[1].traps.is_empty() else 0
+		"peek", "buff", "shred", "send_back", "brawl", "processing", "wonder":
+			# Dec 31: one more card for the tip to point at - a card in hand that uses the word, or a Wonder on the player's side.
+			# It is taken away again after the picture (a hand with a card for every word of the game is no real hand).
+			var word: String = str(TutorialLayer.MECHANIC_WORDS.get(id, ""))
+			var wanted: CardData = _first_card(func(card: CardData) -> bool:
+				if id == "wonder":
+					return card.is_wonder() and card.color == Affinity.Type.NEUTRAL
+				return KeywordInfo.mentions(card.rules_text, word) and not card.is_infrastructure() and not card.is_wonder())
+			if wanted == null and id == "wonder":
+				wanted = _first_card(func(card: CardData) -> bool: return card.is_wonder())
+			if wanted != null:
+				var extra: CardInstance = game.create_instance(wanted, 0)
+				var zone: Array[CardInstance] = game.players[0].field if id == "wonder" else game.players[0].hand
+				zone.append(extra)
+				_resync(screen)
+				await _frames(6)
+				restore = func() -> void:
+					zone.erase(extra)
+					_resync(screen)
 		"sacrifice":
 			# A card of the player's own asks for one of their units as its cost (the pick step of a play).
 			var options: Array[int] = []

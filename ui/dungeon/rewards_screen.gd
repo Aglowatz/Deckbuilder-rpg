@@ -111,7 +111,17 @@ func _build_rewards() -> void:
 		return
 	# Cards Oct 27, Part 3: in the tutorial cave the pick joins the deck; everywhere else it goes to the collection, for the Deck Station.
 	_to_deck = Session.rewards_go_to_deck()
-	_column.add_child(UIKit.label("Choose a card for your deck" if _to_deck else "Choose a card for your collection", &"HeadingLabel", 28, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_CENTER))
+	# Dec 31 (Part E): a prize pick says so, in gold, over the cards (the first boss of a campaign): its name leads the heading and
+	# one plain line under it says what is special about these cards
+	var heading: Label = UIKit.label("Choose a card for your deck" if _to_deck else "Choose a card for your collection", &"HeadingLabel", 28, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_CENTER)
+	_column.add_child(heading)
+	if not _offer.prize_title.is_empty():
+		heading.name = "PrizeLine"
+		heading.text = "%s: %s" % [_offer.prize_title, heading.text.to_lower()]
+		heading.add_theme_color_override("font_color", UIStyle.GOLD)
+		var prize_note: Label = UIKit.label(_offer.prize_note, &"", 20, UIStyle.PARCHMENT, HORIZONTAL_ALIGNMENT_CENTER)
+		prize_note.name = "PrizeNote"
+		_column.add_child(prize_note)
 	# Dec 31 (Part C2, the critic's a1080_06): a card grows under the pointer (to 450 px tall). The row keeps that much room round
 	# every card, so the grown card covers neither the heading, a neighbour's name nor the "joins your deck" line.
 	_card_row = UIKit.hbox(int(CARD_GAP))
@@ -150,6 +160,39 @@ func _build_rewards() -> void:
 	# button asks for a pick instead, and E / Enter only take a card the player chose.
 	if not _cards.is_empty():
 		_await_pick()
+	if not _offer.prize_title.is_empty():
+		_celebrate_prize()
+
+
+## Dec 31 (Part E): the prize pick's short moment (about a second, nothing to wait for or click through). The gold line swells
+## once, the cards arrive one after another, each with the pack's card flip, and the Epic one rings as it lands. One small chime,
+## not a second fanfare: the battle's victory sting has only just played.
+const PRIZE_CARD_STEP: float = 0.16
+var prize_celebrated: bool = false
+
+
+func _celebrate_prize() -> void:
+	prize_celebrated = true
+	var line: Control = _column.get_node_or_null("PrizeLine") as Control
+	if line != null:
+		line.pivot_offset = line.get_combined_minimum_size() / 2.0
+		line.modulate = Color(1.6, 1.4, 0.8, 0.0)
+		var swell: Tween = create_tween()
+		swell.tween_property(line, "modulate", Color(1.3, 1.2, 0.9, 1.0), 0.25)
+		swell.tween_property(line, "modulate", Color.WHITE, 0.5)
+	for index: int in range(_cards.size()):
+		var view: CardView = _cards[index]
+		if not is_instance_valid(view):
+			continue
+		var epic: bool = view.data != null and int(view.data.rarity) >= int(CardEnums.Rarity.EPIC)
+		view.modulate.a = 0.0
+		var arrive: Tween = create_tween()
+		arrive.tween_interval(0.3 + PRIZE_CARD_STEP * float(index))
+		arrive.tween_callback(func() -> void: Audio.sfx(&"pack_reveal_rare" if epic else &"pack_flip", -6.0))
+		arrive.tween_property(view, "modulate:a", 1.0, 0.18)
+		if epic:
+			arrive.tween_property(view, "modulate", Color(1.35, 1.25, 1.0, 1.0), 0.12)
+			arrive.tween_property(view, "modulate", Color.WHITE, 0.4)
 
 
 ## Dec 4 (Part E1): the room under a card for its "AT CAP: becomes essence" note.
