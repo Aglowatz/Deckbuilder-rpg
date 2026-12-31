@@ -18,7 +18,7 @@ FPS = 60
 # where the game draws your Path resources: the four medallions under the turn panel (Iron, Red Tape, Ingredients, Garbage)
 MEDALS = [1622, 630, 278, 90]
 # the foe's name plate and HP, upper left
-FOE_HP = [0, 0, 330, 78]
+FOE_HP = [24, 4, 340, 128]
 
 
 def clip(shot, start, end, src, **more):
@@ -48,9 +48,12 @@ def cap(start, end, text, sub=None, kind='line', position='bottom', color=None, 
     return entry
 
 
-def medal_inset(at_frame, for_frames, label, color):
+def medal_inset(at_frame, for_frames, label, color, hold=False):
     """The real resource row of the same frame, magnified 2.3 times, at the right edge under the caption line."""
-    return {'src': MEDALS, 'dst': [1254, 300, 640, 207], 'at': round(at_frame / FPS, 4), 'for': round(for_frames / FPS, 4), 'label': label, 'color': color}
+    inset = {'src': MEDALS, 'dst': [1254, 300, 640, 207], 'at': round(at_frame / FPS, 4), 'for': round(for_frames / FPS, 4), 'label': label, 'color': color}
+    if hold:
+        inset['hold'] = True
+    return inset
 
 
 def finish(name, total, timeline, v4, notes, music_file):
@@ -82,7 +85,32 @@ def finish(name, total, timeline, v4, notes, music_file):
 
 
 SFX = 'assets/audio/sfx'
-WORLD = {'stem': 'ambience', 'gain_db': -3.0}
+WORLD = {'stem': 'ambience', 'gain_db': 1.0}
+REWARD = {'zoom': 1.28, 'focus': [0.5, 0.47], 'formats': {'square': {'zoom': 1.2, 'focus': [0.5, 0.5]}, 'vertical': {'zoom': 1.16, 'focus': [0.5, 0.5]}}}
+
+
+def every_format(src, steam, square, vertical, frames, label=None, color=None, at=0, hold=False):
+    """One magnified area of the same frame, placed for each of the three formats."""
+    def one(dst):
+        inset = {'src': src, 'dst': dst, 'at': round(at / FPS, 4), 'for': round(frames / FPS, 4)}
+        if label:
+            inset['label'] = label
+        if color:
+            inset['color'] = color
+        if hold:
+            inset['hold'] = True
+        return inset
+    return {'insets': [one(steam)], 'formats': {'square': {'insets': [one(square)]}, 'vertical': {'insets': [one(vertical)]}}}
+
+
+def foe_hp(frames, hold=False):
+    """The foe's own name plate and HP, magnified twice: the hit and the count to zero are read in the same frame they happen."""
+    return every_format(FOE_HP, [60, 150, 680, 256], [40, 150, 544, 205], [60, 446, 544, 205], frames, hold=hold)
+
+
+def red_tape(at, frames):
+    return every_format(MEDALS, [1254, 300, 640, 207], [560, 150, 480, 155], [540, 446, 480, 155], frames, 'Red Tape', 'necrocrat', at)
+
 
 
 def marks(shot):
@@ -113,8 +141,8 @@ def hook(t):
     t += [
         clip('v4_hook', 0, 252, 22),
         clip('v4_hook', 252, 336, 648),
-        clip('v4_hook', 336, 390, 816, speed=0.7037),
-        clip('v4_hook', 390, 480, 854),
+        clip('v4_hook', 336, 390, 816, speed=0.7037, v4=foe_hp(54)),
+        clip('v4_hook', 390, 480, 854, v4=foe_hp(90, hold=True)),
     ]
 
 
@@ -129,35 +157,36 @@ def steam():
         clip('v4_walk_town', 480, 672, 45, v4=WORLD),
         clip('v4_walk_gain', 672, 864, 15, v4=WORLD),
         clip('v4_challenger', 864, 960, 40),
-        clip('v4_reward', 960, 1152, reward['offer'] - 1, speed=1.3, v4={'zoom': 1.5, 'focus': [0.5, 0.5]}),
+        clip('v4_reward', 960, 1152, reward['offer'] - 1, speed=1.3, v4=REWARD),
         clip('v4_deck_add', 1152, 1296, deck['add'] - 84, v4={'zoom': 1.45, 'focus': [0.0, 0.18]}),
         # G: the giant, yours this time
         clip('v4_giant', 1296, 1440, 170),
         # B
-        clip('v4_walk_gain', 1440, 1536, 300, v4=WORLD),
+        clip('v4_walk_gain', 1440, 1536, 215, v4=WORLD),
         clip('v4_iron', 1536, 1596, 70, v4=game([medal_inset(0, 60, 'Iron', 'beefcake')])),
-        clip('v4_iron', 1596, 1704, 236, v4=game([medal_inset(0, 108, 'Iron', 'beefcake')])),
+        clip('v4_iron', 1596, 1704, 236, v4=game([medal_inset(0, 108, 'Iron', 'beefcake', hold=True)])),
         clip('v4_iron', 1704, 1824, 550),
         # F
         clip('v4_walk_buffet', 1824, 1920, 72, v4=WORLD),
         clip('v4_feast', 1920, 2064, 50, v4=game([medal_inset(0, 144, 'Ingredients', 'gourmand')])),
-        clip('v4_feast', 2064, 2208, 226, v4=game([medal_inset(0, 144, 'Ingredients', 'gourmand')])),
+        clip('v4_feast', 2064, 2208, 226, v4=game([medal_inset(0, 144, 'Ingredients', 'gourmand', hold=True)])),
         # R
         clip('v4_walk_dump', 2208, 2304, 66, v4=WORLD),
         clip('v4_possum', 2304, 2364, 100, v4=game([medal_inset(0, 60, 'Garbage', 'refusemancer')])),
-        clip('v4_possum', 2364, 2496, 222, v4=game([medal_inset(0, 132, 'Garbage', 'refusemancer')])),
+        clip('v4_possum', 2364, 2496, 222, v4=game([medal_inset(0, 132, 'Garbage', 'refusemancer', hold=True)])),
         clip('v4_possum', 2496, 2592, 590),
         # N: the stamp lands at 46.8 s (frame 2808), on the first layoff
         clip('v4_walk_dna', 2592, 2688, 81, v4=WORLD),
-        clip('v4_layoffs', 2688, 3072, 90, v4=game([medal_inset(216, 168, 'Red Tape', 'necrocrat')])),
+        clip('v4_layoffs', 2688, 3072, 90, v4=red_tape(216, 168)),
         # P and L
-        clip('v4_draft', 3072, 3264, 75),
-        clip('v4_puzzle', 3264, 3324, puzzle['start'] - 40),
-        clip('v4_puzzle', 3324, 3456, puzzle['win'] - 43),
+        clip('v4_draft', 3072, 3264, 55, speed=1.9),
+        clip('v4_puzzle', 3264, 3300, puzzle['start'] - 30),
+        clip('v4_puzzle', 3300, 3406, puzzle['flex'] + 10),
+        clip('v4_puzzle', 3406, 3456, puzzle['win'] + 34),
         clip('v4_mix', 3456, 3648, 110),
         # G: the same duel, a turn later
         clip('v4_giant', 3648, 3744, 760),
-        clip('v4_giant', 3744, 3936, 856),
+        clip('v4_giant', 3744, 3936, 856, v4=foe_hp(192)),
         card(3936, 4224),
     ]
     captions = [
@@ -181,13 +210,13 @@ def steam():
         'score': 'trailer/music/out/v4/V4-STEAM-score.wav',
         'captions': captions,
         'end_card': {'lines': ['330+ cards to keep', 'No microtransactions'], 'cta': 'Wishlist now'},
-        'game_gain_db': -2.0,
+        'game_gain_db': 2.0,
         'score_gain_db': 0.0,
         'ducks': [duck(390, -5.0, 0.35), duck(2808, -5.0, 0.3)],
         'sounds': [
             sound(390, 'card/thud_heavy_01.wav', 0.0, -3.0),
-            sound(2808, 'necro/stamp_04.wav', 0.002, 2.0, 'stamp'),
-            sound(2808, 'card/thud_heavy_02.wav', 0.0, -6.0, 'stamp'),
+            sound(2808, 'necro/stamp_04.wav', 0.002, -2.0, 'stamp'),
+            sound(2808, 'card/thud_heavy_02.wav', 0.0, -9.0, 'stamp'),
         ],
         'silences': [],
     }
@@ -196,18 +225,18 @@ def steam():
            'trailer/music/out/v4/V4-STEAM-score.ogg')
 
 
-def social():
+def social(name='v4_social', cta='Wishlist on Steam'):
     reward = marks('v4_reward')
     t = []
     hook(t)
     t += [
         clip('v4_walk_town', 480, 672, 45, v4=WORLD),
-        clip('v4_reward', 672, 864, reward['offer'] - 1, speed=1.3, v4={'zoom': 1.5, 'focus': [0.5, 0.5]}),
-        clip('v4_giant', 864, 1008, 170),
+        clip('v4_reward', 672, 864, reward['offer'] - 1, speed=1.3, v4=REWARD),
+        clip('v4_giant', 864, 1008, 170, v4={'formats': {'square': {'focus': [0.57, 0.5]}, 'vertical': {'focus': [0.57, 0.5]}}}),
         clip('v4_walk_dna', 1008, 1104, 81, v4=WORLD),
         # the stamp lands at 20.0 s (frame 1200), on the first layoff
-        clip('v4_layoffs', 1104, 1440, 114),
-        clip('v4_giant', 1440, 1536, 952),
+        clip('v4_layoffs', 1104, 1440, 114, v4=red_tape(240, 96)),
+        clip('v4_giant', 1440, 1536, 952, v4=foe_hp(96)),
         card(1536, 1824),
     ]
     captions = [
@@ -221,18 +250,18 @@ def social():
     v4 = {
         'score': 'trailer/music/out/v4/V4-SOCIAL-score.wav',
         'captions': captions,
-        'end_card': {'lines': ['330+ cards to keep'], 'cta': 'Wishlist on Steam'},
-        'game_gain_db': -2.0,
+        'end_card': {'lines': ['330+ cards to keep'], 'cta': cta},
+        'game_gain_db': 2.0,
         'score_gain_db': 0.0,
         'ducks': [duck(390, -5.0, 0.35), duck(1200, -5.0, 0.3)],
         'sounds': [
             sound(390, 'card/thud_heavy_01.wav', 0.0, -3.0),
-            sound(1200, 'necro/stamp_04.wav', 0.002, 2.0, 'stamp'),
-            sound(1200, 'card/thud_heavy_02.wav', 0.0, -6.0, 'stamp'),
+            sound(1200, 'necro/stamp_04.wav', 0.002, -2.0, 'stamp'),
+            sound(1200, 'card/thud_heavy_02.wav', 0.0, -9.0, 'stamp'),
         ],
         'silences': [],
     }
-    finish('v4_social', 1824, t, v4,
+    finish(name, 1824, t, v4,
            'Trailer V4, the social teaser: 30.4 s, 19 bars at 150 BPM, for 16:9, 1:1 and 9:16. Written by trailer/scripts/v4/build_v4.py.',
            'trailer/music/out/v4/V4-SOCIAL-score.ogg')
 
@@ -240,3 +269,5 @@ def social():
 if __name__ == '__main__':
     steam()
     social()
+    # the same teaser for use before the store page is live ("Wishlist on Steam" is only true once it is)
+    social('v4_social_coming', 'Coming to Steam')

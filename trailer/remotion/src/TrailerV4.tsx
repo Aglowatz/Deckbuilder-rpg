@@ -28,6 +28,7 @@ type Inset = {
   for?: number;
   label?: string;
   color?: string;
+  hold?: boolean;
 };
 
 type Framing = { zoom?: number; focus?: [number, number]; insets?: Inset[] };
@@ -99,7 +100,8 @@ const InsetView: React.FC<{ inset: Inset; shot: string; sourceIn: number; speed:
   const [sx, sy, sw, sh] = inset.src;
   const [dx, dy, dw, dh] = inset.dst;
   const scale = dw / sw;
-  const appear = interpolate(frame, [from, from + 5], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
+  // `hold`: the magnifier carries on from the clip before (same take, same place), so it does not fade in again on the cut
+  const appear = inset.hold ? 1 : interpolate(frame, [from, from + 5], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
   const leave = until >= frames ? 1 : interpolate(frame, [until - 4, until], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const ring = color(inset.color, 'parchment');
   return (

@@ -29,12 +29,139 @@
       "shot": "v4_hook",
       "in": 13.6,
       "out": 14.2333,
-      "speed": 0.7037
+      "speed": 0.7037,
+      "v4": {
+        "insets": [
+          {
+            "src": [
+              24,
+              4,
+              340,
+              128
+            ],
+            "dst": [
+              60,
+              150,
+              680,
+              256
+            ],
+            "at": 0.0,
+            "for": 0.9
+          }
+        ],
+        "formats": {
+          "square": {
+            "insets": [
+              {
+                "src": [
+                  24,
+                  4,
+                  340,
+                  128
+                ],
+                "dst": [
+                  40,
+                  150,
+                  544,
+                  205
+                ],
+                "at": 0.0,
+                "for": 0.9
+              }
+            ]
+          },
+          "vertical": {
+            "insets": [
+              {
+                "src": [
+                  24,
+                  4,
+                  340,
+                  128
+                ],
+                "dst": [
+                  60,
+                  446,
+                  544,
+                  205
+                ],
+                "at": 0.0,
+                "for": 0.9
+              }
+            ]
+          }
+        }
+      }
     },
     {
       "shot": "v4_hook",
       "in": 14.2333,
-      "out": 15.7333
+      "out": 15.7333,
+      "v4": {
+        "insets": [
+          {
+            "src": [
+              24,
+              4,
+              340,
+              128
+            ],
+            "dst": [
+              60,
+              150,
+              680,
+              256
+            ],
+            "at": 0.0,
+            "for": 1.5,
+            "hold": true
+          }
+        ],
+        "formats": {
+          "square": {
+            "insets": [
+              {
+                "src": [
+                  24,
+                  4,
+                  340,
+                  128
+                ],
+                "dst": [
+                  40,
+                  150,
+                  544,
+                  205
+                ],
+                "at": 0.0,
+                "for": 1.5,
+                "hold": true
+              }
+            ]
+          },
+          "vertical": {
+            "insets": [
+              {
+                "src": [
+                  24,
+                  4,
+                  340,
+                  128
+                ],
+                "dst": [
+                  60,
+                  446,
+                  544,
+                  205
+                ],
+                "at": 0.0,
+                "for": 1.5,
+                "hold": true
+              }
+            ]
+          }
+        }
+      }
     },
     {
       "shot": "v4_walk_town",
@@ -42,7 +169,7 @@
       "out": 3.95,
       "v4": {
         "stem": "ambience",
-        "gain_db": -3.0
+        "gain_db": 1.0
       }
     },
     {
@@ -51,17 +178,49 @@
       "out": 7.4933,
       "speed": 1.3,
       "v4": {
-        "zoom": 1.5,
+        "zoom": 1.28,
         "focus": [
           0.5,
-          0.5
-        ]
+          0.47
+        ],
+        "formats": {
+          "square": {
+            "zoom": 1.2,
+            "focus": [
+              0.5,
+              0.5
+            ]
+          },
+          "vertical": {
+            "zoom": 1.16,
+            "focus": [
+              0.5,
+              0.5
+            ]
+          }
+        }
       }
     },
     {
       "shot": "v4_giant",
       "in": 2.8333,
-      "out": 5.2333
+      "out": 5.2333,
+      "v4": {
+        "formats": {
+          "square": {
+            "focus": [
+              0.57,
+              0.5
+            ]
+          },
+          "vertical": {
+            "focus": [
+              0.57,
+              0.5
+            ]
+          }
+        }
+      }
     },
     {
       "shot": "v4_walk_dna",
@@ -69,18 +228,148 @@
       "out": 2.95,
       "v4": {
         "stem": "ambience",
-        "gain_db": -3.0
+        "gain_db": 1.0
       }
     },
     {
       "shot": "v4_layoffs",
       "in": 1.9,
-      "out": 7.5
+      "out": 7.5,
+      "v4": {
+        "insets": [
+          {
+            "src": [
+              1622,
+              630,
+              278,
+              90
+            ],
+            "dst": [
+              1254,
+              300,
+              640,
+              207
+            ],
+            "at": 4.0,
+            "for": 1.6,
+            "label": "Red Tape",
+            "color": "necrocrat"
+          }
+        ],
+        "formats": {
+          "square": {
+            "insets": [
+              {
+                "src": [
+                  1622,
+                  630,
+                  278,
+                  90
+                ],
+                "dst": [
+                  560,
+                  150,
+                  480,
+                  155
+                ],
+                "at": 4.0,
+                "for": 1.6,
+                "label": "Red Tape",
+                "color": "necrocrat"
+              }
+            ]
+          },
+          "vertical": {
+            "insets": [
+              {
+                "src": [
+                  1622,
+                  630,
+                  278,
+                  90
+                ],
+                "dst": [
+                  540,
+                  446,
+                  480,
+                  155
+                ],
+                "at": 4.0,
+                "for": 1.6,
+                "label": "Red Tape",
+                "color": "necrocrat"
+              }
+            ]
+          }
+        }
+      }
     },
     {
       "shot": "v4_giant",
       "in": 15.8667,
-      "out": 17.4667
+      "out": 17.4667,
+      "v4": {
+        "insets": [
+          {
+            "src": [
+              24,
+              4,
+              340,
+              128
+            ],
+            "dst": [
+              60,
+              150,
+              680,
+              256
+            ],
+            "at": 0.0,
+            "for": 1.6
+          }
+        ],
+        "formats": {
+          "square": {
+            "insets": [
+              {
+                "src": [
+                  24,
+                  4,
+                  340,
+                  128
+                ],
+                "dst": [
+                  40,
+                  150,
+                  544,
+                  205
+                ],
+                "at": 0.0,
+                "for": 1.6
+              }
+            ]
+          },
+          "vertical": {
+            "insets": [
+              {
+                "src": [
+                  24,
+                  4,
+                  340,
+                  128
+                ],
+                "dst": [
+                  60,
+                  446,
+                  544,
+                  205
+                ],
+                "at": 0.0,
+                "for": 1.6
+              }
+            ]
+          }
+        }
+      }
     },
     {
       "card": "end",
@@ -140,7 +429,7 @@
       ],
       "cta": "Wishlist on Steam"
     },
-    "game_gain_db": -2.0,
+    "game_gain_db": 2.0,
     "score_gain_db": 0.0,
     "ducks": [
       {
@@ -166,14 +455,14 @@
         "file": "assets/audio/sfx/necro/stamp_04.wav",
         "at": 20.0,
         "onset": 0.002,
-        "gain_db": 2.0,
+        "gain_db": -2.0,
         "stem": "stamp"
       },
       {
         "file": "assets/audio/sfx/card/thud_heavy_02.wav",
         "at": 20.0,
         "onset": 0.0,
-        "gain_db": -6.0,
+        "gain_db": -9.0,
         "stem": "stamp"
       }
     ],

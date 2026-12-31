@@ -116,15 +116,18 @@ function main() {
       fs.writeFileSync(props, JSON.stringify({ edit, durations, format }));
       log(`render: ${edit.name} ${format} (${FORMATS[format].width}x${FORMATS[format].height}, ${timeline.seconds.toFixed(1)} s) ...`);
       const cli = path.join(REMOTION, 'node_modules', '@remotion', 'cli', 'remotion-cli.js');
-      const rendered = spawnSync(process.execPath, [cli, 'render', 'src/index.ts', 'TrailerV4', picture, `--props=${props}`, '--public-dir=public', '--log=error', '--muted', '--crf=15',
+      const rendered = spawnSync(process.execPath, [cli, 'render', 'src/index.ts', 'TrailerV4', picture, `--props=${props}`, '--public-dir=public', '--log=error', '--muted', '--crf=10',
         ...(args.concurrency ? [`--concurrency=${args.concurrency}`] : [])], { cwd: REMOTION, stdio: ['ignore', 'inherit', 'inherit'] });
       if (rendered.status !== 0) throw new Error(`Remotion failed on ${format} (exit ${rendered.status})`);
     }
     if (args['picture-only']) continue;
     if (!fs.existsSync(picture)) throw new Error(`no rendered picture ${rel(picture)} (run without --sound-only)`);
     const final = `${outBase}${SUFFIX[format]}.mp4`;
-    // the picture is copied as it is; the mix is already at its loudness, so it is only encoded (AAC, 48 kHz, stereo)
-    run('ffmpeg', ['-y', '-loglevel', 'error', '-i', picture, '-i', path.join(stemsDir, 'mix.wav'), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-ar', '48000', '-ac', '2', '-c:a', 'aac', '-b:a', '320k',
+    // Remotion's picture is full-range 4:2:0 (yuvj420p). The delivery is yuv420p, video range, BT.709: converted here in one high-quality
+    // encode. The mix is already at its loudness, so it is only encoded (AAC, 48 kHz, stereo).
+    run('ffmpeg', ['-y', '-loglevel', 'error', '-i', picture, '-i', path.join(stemsDir, 'mix.wav'), '-map', '0:v', '-map', '1:a',
+      '-vf', 'scale=in_range=full:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '15', '-r', '60', '-fps_mode', 'cfr',
+      '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-ar', '48000', '-ac', '2', '-c:a', 'aac', '-b:a', '320k',
       '-t', timeline.seconds.toFixed(4), '-movflags', '+faststart', final]);
     const check = verify(final, { ...FORMATS[format], fps: edit.fps, seconds: timeline.seconds });
     check.render_seconds = (Date.now() - formatStart) / 1000;
