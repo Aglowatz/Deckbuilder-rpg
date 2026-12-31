@@ -709,6 +709,8 @@ func reset_to_defaults() -> void:
 	render_scale_pct = 0
 	sharpness = SHARPNESS_DEFAULT
 	dynamic_resolution = DynamicResolution.Mode.AUTO
+	if not low_end:
+		apply_quality_preset()  # Dec 30 (Part G): "Reset to defaults" lands where a first launch does (Medium: Light fog)
 	apply()
 	text_changed.emit()
 	accessibility_changed.emit()

@@ -748,6 +748,9 @@ static func draft(what: String, value: String, scene: Node) -> String:
 	match what:
 		"open":
 			if scene != null and scene.has_method("_open_draft"):
+				# Dec 30 (soak): a town that is still being built has no overlay layer yet; opening the table then raised three errors
+				if "_overlay_layer" in scene and scene.get("_overlay_layer") == null:
+					return "Draft: this scene is still loading"
 				scene.call("_open_draft", {})
 				return "Draft: table opened"
 			return "Draft: no table in this scene"

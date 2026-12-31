@@ -608,7 +608,7 @@ Every rule of every "Before the fight" panel (`data/encounters/modifiers.json`),
 | Clocktower Sentinel | Clockwork Precision | enemy | The Sentinel's units get +3/+3. | holds |
 | Colonel Cornelius Crumb, Director of Culinary Defense | Whisk Formation | enemy | Every third turn, a 3/3 Meatloaf Golem joins the Colonel. | holds |
 | Colonel Cornelius Crumb, Director of Culinary Defense | Fortified Rations | enemy | The Colonel's units get +2/+2. Fortified with nothing at all. | holds |
-| Compostella, the Rotheart | Rot Takes Root | enemy | Starts the duel with 4 Garbage; its units get +0/+1. | holds |
+| Compostella, the Rotheart | Rot Takes Root | enemy | Starts the duel with 4 Garbage. Compostella's units get +2/+2: the rot feeds them. | holds |
 | Compostella, the Rotheart | Rot Takes Root | enemy | Compostella's units get +2/+2. The rot feeds them. | holds |
 | Coup Barracks Sergeant | Captured Trainees | player | Two Captured Trainees (0/3) stand on your side from the start. Keep one alive until the Sergeant's 6th turn begins and the barracks gives up. | holds |
 | Coup Barracks Sergeant | Coup Orders | enemy | The Sergeant's units get +2/+0. They were told to go through the line. | holds |
