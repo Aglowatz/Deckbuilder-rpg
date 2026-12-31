@@ -589,6 +589,14 @@ func deck_center(player_index: int) -> Vector2:
 	return Vector2(1720, 858) if player_index == 0 else Vector2(1765, 84)
 
 
+## Dec 31 (Part C): a player's deck pile as drawn (the card backs and the plinth with its count), in canvas units.
+func deck_pile_rect(player_index: int) -> Rect2:
+	if player_index < _deck_piles.size():
+		var pile: DeckPile = _deck_piles[player_index]
+		return Rect2(pile.global_position + Vector2((DeckPile.PILE_SIZE.x - DeckPile.BACK_SIZE.x) * 0.5 - 4.0, 0.0), Vector2(DeckPile.BACK_SIZE.x + 12.0, DeckPile.PILE_SIZE.y))
+	return Rect2(deck_center(player_index) - Vector2(60, 30), Vector2(120, 60))
+
+
 func portrait_rect(player_index: int) -> Rect2:
 	# Fable Nov 21: the plate as drawn (its UI-scale shrink included), so the click area is the picture
 	return _portraits[player_index].get_global_rect()
@@ -994,8 +1002,84 @@ func _place_tip() -> void:
 	# added (no width yet), and a Control never shrinks by itself, so the box kept that first height: a dark column down to the bottom of the
 	# screen that covered the hand and the "cannot play" toast (the second critic's `critic2_11_14_t2_click2`).
 	_tooltip.size = Vector2(TIP_WIDTH, 0)
-	var box: Vector2 = Vector2(TIP_WIDTH, maxf(_tooltip.get_combined_minimum_size().y, _tooltip.size.y))
-	_tooltip.position = tip_position(_tip_anchor.get_global_rect(), box, get_viewport().get_visible_rect().size)
+	# Dec 31 (Part C): the box as drawn (its frame makes it 16 px wider than TIP_WIDTH: placed on a card's left it lay 2 px on the card)
+	var box: Vector2 = Vector2(maxf(TIP_WIDTH, _tooltip.get_combined_minimum_size().x), maxf(_tooltip.get_combined_minimum_size().y, _tooltip.size.y))
+	_tooltip.position = tip_position_clear(drawn_rect(_tip_anchor), box, get_viewport().get_visible_rect().size, tip_keep_off())
+
+
+## Dec 31 (Part C): the rectangle a control is drawn in, turned ones included (a tilted Infrastructure is wider than its upright box).
+static func drawn_rect(control: Control) -> Rect2:
+	var transform: Transform2D = control.get_global_transform()
+	var rect: Rect2 = Rect2(transform * Vector2.ZERO, Vector2.ZERO)
+	for corner: Vector2 in [Vector2(control.size.x, 0.0), control.size, Vector2(0.0, control.size.y)]:
+		rect = rect.expand(transform * corner)
+	return rect
+
+
+## Dec 31 (Part C): what a card's tooltip never covers: the turn and phase panel, To Combat, End Turn, Select All Attackers (while
+## shown) and the player's hand (`hand_rect_source`, set by the battle screen).
+var hand_rect_source: Callable = Callable()
+
+
+func tip_keep_off() -> Array[Rect2]:
+	var rects: Array[Rect2] = []
+	if _side_panel != null and is_instance_valid(_side_panel):
+		rects.append(_side_panel.get_global_rect())
+	for button: Control in [primary_button, end_turn_button, attack_all_button]:
+		if button != null and is_instance_valid(button) and button.is_visible_in_tree():
+			rects.append(button.get_global_rect())
+	if hand_rect_source.is_valid():
+		var hand: Rect2 = hand_rect_source.call() as Rect2
+		if hand.has_area():
+			rects.append(hand)
+	return rects
+
+
+## Like `tip_position`, but the box also keeps off every rectangle of `avoid`: beside the card on its right, else on its left (it
+## moves to the other side instead of covering something), slid up or down along the card when that clears what is in the way;
+## above or below the card when neither side is free. Falls back to `tip_position` when no free place exists.
+static func tip_position_clear(anchor: Rect2, box: Vector2, screen: Vector2, avoid: Array[Rect2], gap: float = TIP_GAP, margin: float = TIP_MARGIN) -> Vector2:
+	var plain: Vector2 = tip_position(anchor, box, screen, gap, margin)
+	if avoid.is_empty():
+		return plain
+	var free: Callable = func(at: Vector2) -> bool:
+		var rect: Rect2 = Rect2(at, box)
+		if at.x < margin - 0.5 or at.y < margin - 0.5 or rect.end.x > screen.x - margin + 0.5 or rect.end.y > screen.y - margin + 0.5:
+			return false
+		if rect.grow(-1.0).intersects(anchor):
+			return false
+		for other: Rect2 in avoid:
+			if rect.grow(-1.0).intersects(other):
+				return false
+		return true
+	if bool(free.call(plain)):
+		return plain
+	var top: float = clampf(anchor.position.y, margin, maxf(margin, screen.y - margin - box.y))
+	var heights: Array[float] = [top]
+	for other: Rect2 in avoid:
+		heights.append(other.position.y - gap - box.y)
+		heights.append(other.end.y + gap)
+	var best: Vector2 = Vector2.INF
+	var best_cost: float = INF
+	var sides: Array[float] = [anchor.end.x + gap, anchor.position.x - gap - box.x]
+	for side: int in range(sides.size()):
+		for y: float in heights:
+			var at: Vector2 = Vector2(sides[side], y)
+			# a little cost for the far side, more for sliding away from the card's top, much more for leaving the card's height
+			var cost: float = absf(y - top) + float(side) * 40.0 + (600.0 if y > anchor.end.y or y + box.y < anchor.position.y else 0.0)
+			if cost < best_cost and bool(free.call(at)):
+				best = at
+				best_cost = cost
+	if best != Vector2.INF:
+		return best
+	var xs: Array[float] = [clampf(anchor.position.x + (anchor.size.x - box.x) * 0.5, margin, maxf(margin, screen.x - margin - box.x))]
+	for other: Rect2 in avoid:
+		xs.append(other.position.x - gap - box.x)
+	for x: float in xs:
+		for y: float in [anchor.position.y - gap - box.y, anchor.end.y + gap]:
+			if bool(free.call(Vector2(x, y))):
+				return Vector2(x, y)
+	return plain
 
 
 ## Where the ability box stands for a card at anchor (screen rect): right of the card, or left of it near the right edge, top-aligned with the card and kept

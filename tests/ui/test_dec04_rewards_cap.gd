@@ -19,6 +19,11 @@ func _screen(capped: Array[int]) -> RewardsScreen:
 	offer.xp = 45
 	offer.enemy_name = "Rival Lifter at Base Camp"
 	offer.cards = RewardGenerator.card_choices(Session.content, Session.profile, Session.rng, 3, false)
+	# Dec 31: the three are random, and one may be a starter card the new deck already holds at its cap; take that copy cap out of
+	# the picture (the test names the cards it wants capped)
+	for card: CardData in offer.cards:
+		while Session.at_copy_cap(card) and Session.profile.owned_cards.has(card):
+			Session.profile.owned_cards.erase(card)
 	for index: int in capped:
 		while not Session.at_copy_cap(offer.cards[index]):
 			Session.profile.owned_cards.append(offer.cards[index])

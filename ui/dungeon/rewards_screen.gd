@@ -11,6 +11,13 @@ var _cards: Array[CardView] = []
 var _selected: int = -1
 var _take_button: FancyButton
 var _where_label: Label
+## Dec 31 (Part C2): the room a hover-grown card needs: between two cards, and above and below the row.
+## Under the row there is also room for the "You own 1/3" plate that hangs below the grown card.
+const CARD_GAP: float = 40.0
+const ZOOM_ROOM_TOP: float = 36.0
+const ZOOM_ROOM_BOTTOM: float = 86.0
+## The column's spacing (14 before Dec 31): what the row's room costs in height is won back here, so the tallest panel still fits.
+const COLUMN_GAP: int = 11
 var _to_deck: bool = false
 var _screenshot_args: Dictionary = {}
 var _card_row: HBoxContainer
@@ -69,7 +76,7 @@ func _ready() -> void:
 	add_child(center)
 	_panel = UIKit.panel()
 	center.add_child(_panel)
-	_column = UIKit.vbox(14)
+	_column = UIKit.vbox(COLUMN_GAP)
 	_panel.add_child(_column)
 	_build_rewards()
 	if _screenshot_args.has("warden"):  # Fable Nov 12c (A2): the shot of the Warden's closing words
@@ -105,9 +112,17 @@ func _build_rewards() -> void:
 	# Cards Oct 27, Part 3: in the tutorial cave the pick joins the deck; everywhere else it goes to the collection, for the Deck Station.
 	_to_deck = Session.rewards_go_to_deck()
 	_column.add_child(UIKit.label("Choose a card for your deck" if _to_deck else "Choose a card for your collection", &"HeadingLabel", 28, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_CENTER))
-	_card_row = UIKit.hbox(22)
+	# Dec 31 (Part C2, the critic's a1080_06): a card grows under the pointer (to 450 px tall). The row keeps that much room round
+	# every card, so the grown card covers neither the heading, a neighbour's name nor the "joins your deck" line.
+	_card_row = UIKit.hbox(int(CARD_GAP))
 	_card_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	_column.add_child(_card_row)
+	var row_room: MarginContainer = MarginContainer.new()
+	row_room.name = "CardRowRoom"
+	row_room.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row_room.add_theme_constant_override("margin_top", int(ZOOM_ROOM_TOP))
+	row_room.add_theme_constant_override("margin_bottom", int(ZOOM_ROOM_BOTTOM))
+	row_room.add_child(_card_row)
+	_column.add_child(row_room)
 	_fill_cards()
 	_where_label = UIKit.label("", &"MutedLabel", 20, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_CENTER)
 	_where_label.name = "WhereLabel"

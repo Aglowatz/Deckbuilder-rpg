@@ -20,6 +20,8 @@ func run(scene_tree: SceneTree) -> void:
 		match part:
 			"ending":
 				await _ending()
+			"reward":
+				await _reward()
 	print("dec31_shots: done")
 
 
@@ -66,3 +68,30 @@ func _ending() -> void:
 		_save("d1080_43_ending_file_complete_page%d" % (page + 1))
 		ending.queue_free()
 		await _settle(6)
+
+
+## Part C2: the fight's reward with the pointer on the first card (the critic's a1080_06: the grown card covered the heading, its
+## neighbour's name and the line under the cards).
+func _reward() -> void:
+	Session.new_game()
+	Session.ensure_game(Affinity.Type.BEEFCAKE)
+	var offer: RewardOffer = RewardOffer.new()
+	offer.gold = 40
+	offer.xp = 15
+	offer.enemy_name = "Cave Scavenger"
+	var won: BattleContext = Session.make_npc_challenge_battle("necrocrat")
+	won.won = true
+	won.town_npc_id = ""
+	offer.cards = Session.reward_pick(won, true)
+	Session.pending_reward = offer
+	var screen: RewardsScreen = (load("res://scenes/rewards.tscn") as PackedScene).instantiate() as RewardsScreen
+	root.add_child(screen)
+	await _seconds(2.5)
+	screen._select(0)
+	var holder: Control = screen._card_row.get_child(0) as Control
+	root.warp_mouse(holder.get_global_rect().get_center())
+	CardHoverZoom.zoom_in(holder)
+	await _seconds(1.0)
+	_save("a1080_06_reward_selected_after")
+	screen.queue_free()
+	await _settle(6)

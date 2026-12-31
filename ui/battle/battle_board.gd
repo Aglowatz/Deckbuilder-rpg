@@ -33,6 +33,10 @@ static var hand_style: String = "compact"
 static var compact_hand: bool = true
 ## Fix pass Nov 7 (item 12, C1b F10): above this many cards the hand is laid out in two rows (the back row higher and behind).
 const TWO_ROW_HAND: int = 10
+## Dec 31 (Part C): the widest the player's hand is laid out (first card's centre to the last one's), so its last card, tilted, ends
+## left of the deck pile and the Refuse Pile (x 1524).
+const HAND_SPAN: float = 820.0
+const HAND_SPAN_TWO_ROWS: float = 680.0
 const TWO_ROW_LIFT: float = 92.0
 const CENTER_POINT: Vector2 = Vector2(985.0, 500.0)
 const BF_SPACING: float = 182.0
@@ -218,6 +222,11 @@ func _on_hover(view: CardView) -> void:
 			view_for(before).set_mode(_mode_for(Zone.HAND, human))
 		view.set_mode(CardView.Mode.FULL)
 		layout()
+	elif zones.get(uid, -1) == Zone.FIELD and field_hover_uid != uid:
+		# Dec 31 (Part C): a unit of a crowded row lifts to full size while the pointer is on it
+		field_hover_uid = uid
+		if row_is_crowded(int(view.get_meta("owner", 0))):
+			layout()
 	card_hovered.emit(view)
 
 
@@ -227,7 +236,33 @@ func _on_unhover(view: CardView) -> void:
 		if zones.get(view.instance_uid, -1) == Zone.HAND and not bool(view.get_meta("hidden", false)):
 			view.set_mode(_mode_for(Zone.HAND, int(view.get_meta("owner", 0))))
 		layout()
+	if field_hover_uid == view.instance_uid:
+		field_hover_uid = 0
+		if row_is_crowded(int(view.get_meta("owner", 0))):
+			layout()
 	card_unhovered.emit(view)
+
+
+## Dec 31 (Part C): the player's hand as drawn now (the union of its cards, turned ones included), in canvas units; empty with no hand.
+func player_hand_rect() -> Rect2:
+	var result: Rect2 = Rect2()
+	for uid: int in _cards_in(human, Zone.HAND):
+		var view: CardView = view_for(uid)
+		if view == null:
+			continue
+		var transform: Transform2D = view.get_global_transform()
+		var rect: Rect2 = Rect2(transform * Vector2.ZERO, Vector2.ZERO)
+		for corner: Vector2 in [Vector2(CardView.SIZE.x, 0.0), CardView.SIZE, Vector2(0.0, CardView.SIZE.y)]:
+			rect = rect.expand(transform * corner)
+		result = rect if not result.has_area() else result.merge(rect)
+	return result
+
+
+## Dec 31 (Part C): true when a player's battlefield row is drawn smaller or overlapped (more units than fit at full size).
+func row_is_crowded(owner_index: int) -> bool:
+	var count: int = _field_stacks(_cards_in(owner_index, Zone.FIELD), Zone.FIELD).size()
+	var mine: bool = owner_index == human
+	return bool(row_fit(count, SCALE_BF, BF_SPACING, player_row_left if mine else ROW_LEFT, FIELD_RIGHT[0 if mine else 1], CENTER_X)["crowded"])
 
 
 func set_zone(uid: int, zone: Zone) -> void:
@@ -315,7 +350,9 @@ func _layout_hand(owner_index: int) -> void:
 		var in_back: bool = index < back_count
 		var row_count: int = back_count if in_back else count - back_count
 		var row_index: int = index if in_back else index - back_count
-		var spacing: float = minf((float(style["spacing"]) if mine else 62.0), (900.0 if mine else 520.0) / float(maxi(row_count - 1, 1)))
+		# Dec 31 (Part C): the player's hand ends left of the deck and the Refuse Pile (HAND_SPAN; the back row of a two-row hand is
+		# drawn half a step to the right, so it gets less)
+		var spacing: float = minf((float(style["spacing"]) if mine else 62.0), ((HAND_SPAN_TWO_ROWS if rows == 2 else HAND_SPAN) if mine else 520.0) / float(maxi(row_count - 1, 1)))
 		var offset: float = float(row_index) - float(row_count - 1) * 0.5
 		var arc: float = offset * offset * (float(style["arc"]) if mine else 1.0)
 		var uid: int = cards[index]
@@ -331,7 +368,63 @@ func _layout_hand(owner_index: int) -> void:
 		_targets[uid] = {"pos": center, "rot": rotation_degrees, "scale": card_scale, "z": z}
 
 
-func _layout_row(owner_index: int, zone: Zone, y: float, card_scale: float, spacing: float, center_x: float, max_width: float) -> void:
+## Dec 31 (Part C, busy boards): every row has a free band between the fixed interface on its left (the rules list, the items) and on
+## its right (the turn and phase panel, the resource counters, the Refuse Piles and decks, its own trap fan). A row that is too long
+## for its band first closes its gaps, then draws its cards a little smaller (never under `ROW_MIN_SHARE` of their size), then
+## overlaps them like a fanned hand, each card showing its left part with its name, keyword chips and its attack / health plate
+## (`CardView.set_strip`). A hovered card of a crowded row lifts to full size on top. The bands, in canvas px:
+const ROW_LEFT: float = 384.0
+## Right limits of the battlefield rows, [the player's, the enemy's]: both end left of the Refuse Piles (x 1524; a turned unit of
+## the player's reaches down to the top of theirs), which also keeps them off the resource counters and the turn panel.
+const FIELD_RIGHT: Array[float] = [1516.0, 1516.0]
+## The Infrastructure rows end where the trap fan starts (`_trap_fan_left`), at most here (the Refuse Piles and decks).
+const INFRA_RIGHT: float = 1516.0
+const ROW_MIN_SHARE: float = 0.82
+const ROW_GAP: float = 6.0
+## How much wider than upright a card is drawn when it is turned (an exhausted unit 7 degrees, an Infrastructure 8).
+const FIELD_TILT_PAD: float = 1.175
+const INFRA_TILT_PAD: float = 1.2
+## The left limit of the player's rows: the screen moves it right when the item bar is long (`BattleScreen`).
+var player_row_left: float = ROW_LEFT
+## The unit under the pointer (either side): in a crowded row it is drawn at full size on top.
+var field_hover_uid: int = 0
+
+
+## How a row of `count` slots fits the band from `left` to `right`: {"scale", "step" (px between two centres), "center" (x of the
+## row's middle), "strip" (the share of a card's width that shows beside its neighbour, 1.0 = nothing overlaps), "crowded"}.
+## Up to the count that fits at `card_scale` with `spacing` the row is unchanged and stays centred on `center_x`.
+static func row_fit(count: int, card_scale: float, spacing: float, left: float, right: float, center_x: float, min_share: float = ROW_MIN_SHARE, tilt_pad: float = FIELD_TILT_PAD) -> Dictionary:
+	var width: float = maxf(right - left, 1.0)
+	var scale: float = card_scale
+	var step: float = spacing
+	if count > 1:
+		var end_width: float = CardView.SIZE.x * scale * tilt_pad
+		if float(count - 1) * step + end_width > width:
+			# smaller cards, edge to edge with a small gap...
+			var fitting: float = (width - float(count - 1) * ROW_GAP) / (CardView.SIZE.x * (float(count - 1) + tilt_pad))
+			scale = clampf(fitting, card_scale * min_share, card_scale)
+			end_width = CardView.SIZE.x * scale * tilt_pad
+			# ...and past that they overlap
+			step = minf(spacing, (width - end_width) / float(count - 1))
+	var half: float = (float(maxi(count - 1, 0)) * step + CardView.SIZE.x * scale * tilt_pad) * 0.5
+	var center: float = center_x
+	if half * 2.0 >= width:
+		center = (left + right) * 0.5
+	else:
+		center = clampf(center_x, left + half, right - half)
+	var strip: float = clampf(step / (CardView.SIZE.x * scale), 0.0, 1.0)
+	return {"scale": scale, "step": step, "center": center, "strip": strip, "crowded": scale < card_scale - 0.0005 or strip < 0.999}
+
+
+## The left edge of a player's trap fan (the Infrastructure row ends before it); the band's own limit when no trap is set.
+func _trap_fan_left(owner_index: int) -> float:
+	var count: int = _cards_in(owner_index, Zone.TRAPS).size()
+	if count == 0:
+		return INFRA_RIGHT
+	return minf(INFRA_RIGHT, TRAP_X - float(count - 1) * TRAP_FAN_STEP - CardView.SIZE.x * SCALE_TRAP * 0.5 * 1.3 - 8.0)
+
+
+func _layout_row(owner_index: int, zone: Zone, y: float, card_scale: float, spacing: float, center_x: float, _max_width: float) -> void:
 	var cards: Array[int] = _cards_in(owner_index, zone)
 	if cards.is_empty():
 		if zone == Zone.FIELD:
@@ -341,7 +434,15 @@ func _layout_row(owner_index: int, zone: Zone, y: float, card_scale: float, spac
 	# "xN" count - so a boss's swarm (seven Sashimi Weenies) never overlaps the row. Nothing else about the row moves (`_field_stacks`).
 	var slots: Array = _field_stacks(cards, zone)
 	var count: int = slots.size()
-	var step: float = minf(spacing, max_width / float(count))
+	var mine: bool = owner_index == human
+	var left: float = player_row_left if mine else ROW_LEFT
+	var right: float = FIELD_RIGHT[0 if mine else 1] if zone == Zone.FIELD else _trap_fan_left(owner_index)
+	var fit: Dictionary = row_fit(count, card_scale, spacing, left, right, center_x, ROW_MIN_SHARE if zone == Zone.FIELD else 1.0, FIELD_TILT_PAD if zone == Zone.FIELD else INFRA_TILT_PAD)
+	var base_scale: float = card_scale
+	card_scale = float(fit["scale"])
+	var step: float = float(fit["step"])
+	center_x = float(fit["center"])
+	var crowded: bool = bool(fit["crowded"])
 	var stack_badges: int = 0
 	for index: int in range(count):
 		var members: Array = slots[index] as Array
@@ -363,8 +464,19 @@ func _layout_row(owner_index: int, zone: Zone, y: float, card_scale: float, spac
 			var z: int = 5 + index + depth
 			if uid == hover_uid:
 				z = 90
-			_targets[uid] = {"pos": pos, "rot": rot, "scale": float(spread["scale"]), "z": z}
+			var shown_at: float = float(spread["scale"])
 			var view: CardView = view_for(uid)
+			if zone == Zone.FIELD and view != null:
+				# a crowded row: the hovered unit lifts to full size on top (kept inside the band); the others show their left part
+				var lifted: bool = crowded and uid == field_hover_uid and members.size() == 1
+				if lifted:
+					shown_at = base_scale
+					z = 90
+					rot = 0.0
+					var reach: float = CardView.SIZE.x * base_scale * 0.5
+					pos.x = clampf(pos.x, left + reach, maxf(left + reach, right - reach))
+				view.set_strip(1.0 if lifted or index == count - 1 else float(fit["strip"]))
+			_targets[uid] = {"pos": pos, "rot": rot, "scale": shown_at, "z": z}
 			if view != null:
 				view.set_meta("stack_depth", depth)
 		if members.size() > 1 and zone == Zone.FIELD:
@@ -677,7 +789,7 @@ func _tray(owner_index: int) -> Control:
 ## Tokens on the board as cards (Oct 19): the non-unit tokens a player holds (Contracts, Clauses...) lie as small cards in the right-hand
 ## column, one stack per token type with a count badge ("x3") when there are several; their art shows when it exists (the card style
 ## otherwise). Using or destroying one removes its card with the usual fade. Unit tokens stay on the field; resources keep their tray.
-const TOKEN_CARD_ORIGIN: Array[Vector2] = [Vector2(1650, 756), Vector2(1650, 80)]
+const TOKEN_CARD_ORIGIN: Array[Vector2] = [Vector2(1650, 764), Vector2(1650, 70)]  # Dec 31 (Part C): clear of the resource counters (they touched them by 5 to 7 px)
 const TOKEN_STACK_PITCH: float = 86.0
 const SCALE_TOKEN_CARD: float = 0.24
 const TOKEN_STACK_STEP: Vector2 = Vector2(3.0, -2.5)

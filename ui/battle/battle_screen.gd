@@ -576,6 +576,7 @@ func _build_scene() -> void:
 	var deck_spots: Array[Vector2] = [hud.deck_center(0), hud.deck_center(1)]
 	board.deck_anchor = deck_spots
 	board.card_hovered.connect(_on_card_hovered)
+	hud.hand_rect_source = board.player_hand_rect  # Dec 31 (Part C): card tooltips keep off the hand
 	board.card_unhovered.connect(_on_card_unhovered)
 	board.card_input.connect(_on_card_input)
 	hud.primary_pressed.connect(_on_primary)
@@ -589,6 +590,8 @@ func _build_scene() -> void:
 		_board_root.add_child(item_bar)
 		item_bar.setup(game, Session.profile)
 		item_bar.item_pressed.connect(_on_item_pressed)
+		# Dec 31 (Part C): the player's rows start right of the item slots (four slots reach past the rules list's edge)
+		board.player_row_left = maxf(BattleBoard.ROW_LEFT, item_bar.position.x + float(Session.profile.item_slots) * (ItemBar.SLOT_SIZE.x + ItemBar.SPACING) + 8.0)
 	_build_refuse_piles()
 	battle_log = BattleLog.new()
 	_board_root.add_child(battle_log)
@@ -2676,6 +2679,36 @@ func _toggle_discard(uid: int) -> void:
 
 
 ## Overnight Nov 4-5, Part 1: the Opening-hand panel's box in canvas units (empty when it is not up), so the first-duel tip stays clear of it.
+## Dec 31 (Part C): the fixed interface around the table, by name, in canvas units: no card of any row may lie under one of these
+## and no card tooltip may cover the first four. The battle-layout check (`BattleLayoutProbe`) and its tests read this list.
+func protected_rects() -> Dictionary:
+	var rects: Dictionary = {}
+	if hud != null:
+		rects["the turn and phase panel"] = hud.turn_panel_rect()
+		for button: Control in [hud.primary_button, hud.end_turn_button, hud.attack_all_button]:
+			if button != null and is_instance_valid(button):
+				rects["To Combat" if button == hud.primary_button else ("End Turn" if button == hud.end_turn_button else "Select All Attackers")] = button.get_global_rect()
+		for index: int in range(2):
+			var whose: String = "your" if index == 0 else "the enemy's"
+			rects["%s plate" % whose] = hud.plate_rect(index)
+			rects["%s deck" % whose] = hud.deck_pile_rect(index)
+		if hud.rule_row != null and is_instance_valid(hud.rule_row):
+			rects["the rules list"] = hud.rule_row.get_global_rect()
+	if board != null:
+		for index: int in range(2):
+			rects["%s resource counters" % ("your" if index == 0 else "the enemy's")] = board.tray_rect(index)
+	for index: int in range(refuse_widgets.size()):
+		var widget: RefusePileWidget = refuse_widgets[index]
+		rects["%s Refuse Pile" % ("your" if index == 0 else "the enemy's")] = Rect2(widget.global_position + RefusePileWidget.STACK_TOP - Vector2(6, 20), CardView.SIZE * RefusePileWidget.CARD_SCALE + Vector2(12, 26))
+	if item_bar != null and is_instance_valid(item_bar) and item_bar.is_visible_in_tree():
+		rects["the items"] = item_bar.get_global_rect()
+	if battle_log != null and is_instance_valid(battle_log):
+		var toggle: Control = battle_log.find_child("LogToggle", true, false) as Control
+		if toggle != null:
+			rects["the battle log button"] = toggle.get_global_rect()
+	return rects
+
+
 func mulligan_rect() -> Rect2:
 	if _mulligan_panel == null or not is_instance_valid(_mulligan_panel) or _mulligan_panel.get_child_count() == 0:
 		return Rect2()

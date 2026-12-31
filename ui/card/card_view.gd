@@ -174,6 +174,8 @@ func _build() -> void:
 		remove_child(child)
 		child.queue_free()
 	_cost_label = null  # Fable pass Nov 10 (Part 3): the cost drawings are made again below (apply_instance re-sets them after a rebuild)
+	_stat_parts.clear()
+	_stat_shift = 0.0
 	_pip_row = null
 	current_cost = -1
 	if mode == Mode.BACK or data == null:
@@ -205,10 +207,66 @@ func _build() -> void:
 		_build_rules()
 	else:
 		_build_chips()
+	var stats_from: int = get_child_count()
 	_build_plaque()
+	_note_stat_parts(stats_from)
 	_build_path_symbols()
 	_build_overlays()
 	_build_mirror_finish()
+
+
+## Dec 31 (Part C): in a crowded battlefield row the cards overlap like a fanned hand and only the left `strip` share of a card
+## shows beside its neighbour. The attack / health plate (with its icons) then moves into that part, so the numbers stay readable;
+## 1.0 puts it back where the card's design has it. The row sets this (`BattleBoard._layout_row`).
+var strip: float = 1.0
+var _stat_parts: Array[Control] = []
+var _stat_span: Vector2 = Vector2.ZERO
+var _stat_shift: float = 0.0
+const STRIP_MARGIN: float = 8.0
+
+
+func set_strip(share: float) -> void:
+	strip = clampf(share, 0.25, 1.0)
+	_apply_strip()
+
+
+## Where the stat plate is drawn now: its left and right edge on the card (x of the unscaled 300 px wide card); (0, 0) for a card with none.
+func stat_span() -> Vector2:
+	return Vector2.ZERO if _stat_parts.is_empty() else _stat_span + Vector2(_stat_shift, _stat_shift)
+
+
+## The children added since `first_child` are the stat plate's parts (plate, icons, numbers).
+func _note_stat_parts(first_child: int) -> void:
+	_stat_parts.clear()
+	_stat_shift = 0.0
+	var low: float = INF
+	var high: float = -INF
+	for index: int in range(first_child, get_child_count()):
+		var part: Control = get_child(index) as Control
+		if part == null:
+			continue
+		_stat_parts.append(part)
+		low = minf(low, part.position.x)
+		high = maxf(high, part.position.x + part.size.x)
+	_stat_span = Vector2(low, high) if not _stat_parts.is_empty() else Vector2.ZERO
+	_apply_strip()
+
+
+func _apply_strip() -> void:
+	if _stat_parts.is_empty():
+		return
+	var wanted: float = _stat_span.x
+	if strip < 0.999:
+		var width: float = _stat_span.y - _stat_span.x
+		wanted = minf(_stat_span.x, maxf(STRIP_MARGIN, strip * SIZE.x * 0.5 - width * 0.5))
+	var shift: float = wanted - _stat_span.x
+	var delta: float = shift - _stat_shift
+	if is_zero_approx(delta):
+		return
+	for part: Control in _stat_parts:
+		if is_instance_valid(part):
+			part.position.x += delta
+	_stat_shift = shift
 
 
 ## Overnight Nov 4-5, Part 5: the Mirrored finish (The Shattered Gallery's prize) - a silver sheen over the whole card, for the cards the player
@@ -1106,7 +1164,9 @@ func _build_framed() -> void:
 		_build_framed_rules()
 	else:
 		_build_framed_chips()
+	var stats_from: int = get_child_count()
 	_build_framed_stats()
+	_note_stat_parts(stats_from)
 	_build_path_symbols()
 	_build_overlays()
 
