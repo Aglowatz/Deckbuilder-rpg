@@ -1,0 +1,529 @@
+{
+  "name": "v4_steam",
+  "notes": "Trailer V4, the Steam gameplay trailer: 70.4 s, 44 bars at 150 BPM. Written by trailer/scripts/v4/build_v4.py; rendered by trailer/scripts/v4/render_v4.mjs.",
+  "fps": 60,
+  "shots": "trailer/shots/shots_v4.json",
+  "music": {
+    "file": "trailer/music/out/v4/V4-STEAM-score.ogg",
+    "start": 0,
+    "bpm": 150,
+    "beat_offset": 0,
+    "volume": 1.0,
+    "why": "the V4 score (trailer/music/trailer_v4.py). The V4 render lays the mix of trailer/scripts/v4/mix.py under the picture; this entry names the score for the record."
+  },
+  "snap": false,
+  "loudness": -14,
+  "out": "builds/trailers/v4/v4_steam",
+  "timeline": [
+    {
+      "shot": "v4_hook",
+      "in": 0.3667,
+      "out": 4.5667
+    },
+    {
+      "shot": "v4_hook",
+      "in": 10.8,
+      "out": 12.2
+    },
+    {
+      "shot": "v4_hook",
+      "in": 13.6,
+      "out": 14.2333,
+      "speed": 0.7037
+    },
+    {
+      "shot": "v4_hook",
+      "in": 14.2333,
+      "out": 15.7333
+    },
+    {
+      "shot": "v4_walk_town",
+      "in": 0.75,
+      "out": 3.95,
+      "v4": {
+        "stem": "ambience",
+        "gain_db": -3.0
+      }
+    },
+    {
+      "shot": "v4_walk_gain",
+      "in": 0.25,
+      "out": 3.45,
+      "v4": {
+        "stem": "ambience",
+        "gain_db": -3.0
+      }
+    },
+    {
+      "shot": "v4_challenger",
+      "in": 0.6667,
+      "out": 2.2667
+    },
+    {
+      "shot": "v4_reward",
+      "in": 3.3333,
+      "out": 7.4933,
+      "speed": 1.3,
+      "v4": {
+        "zoom": 1.5,
+        "focus": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "shot": "v4_deck_add",
+      "in": 3.1,
+      "out": 5.5,
+      "v4": {
+        "zoom": 1.45,
+        "focus": [
+          0.0,
+          0.18
+        ]
+      }
+    },
+    {
+      "shot": "v4_giant",
+      "in": 2.8333,
+      "out": 5.2333
+    },
+    {
+      "shot": "v4_walk_gain",
+      "in": 5.0,
+      "out": 6.6,
+      "v4": {
+        "stem": "ambience",
+        "gain_db": -3.0
+      }
+    },
+    {
+      "shot": "v4_iron",
+      "in": 1.1667,
+      "out": 2.1667,
+      "v4": {
+        "insets": [
+          {
+            "src": [
+              1622,
+              630,
+              278,
+              90
+            ],
+            "dst": [
+              1254,
+              300,
+              640,
+              207
+            ],
+            "at": 0.0,
+            "for": 1.0,
+            "label": "Iron",
+            "color": "beefcake"
+          }
+        ]
+      }
+    },
+    {
+      "shot": "v4_iron",
+      "in": 3.9333,
+      "out": 5.7333,
+      "v4": {
+        "insets": [
+          {
+            "src": [
+              1622,
+              630,
+              278,
+              90
+            ],
+            "dst": [
+              1254,
+              300,
+              640,
+              207
+            ],
+            "at": 0.0,
+            "for": 1.8,
+            "label": "Iron",
+            "color": "beefcake"
+          }
+        ]
+      }
+    },
+    {
+      "shot": "v4_iron",
+      "in": 9.1667,
+      "out": 11.1667
+    },
+    {
+      "shot": "v4_walk_buffet",
+      "in": 1.2,
+      "out": 2.8,
+      "v4": {
+        "stem": "ambience",
+        "gain_db": -3.0
+      }
+    },
+    {
+      "shot": "v4_feast",
+      "in": 0.8333,
+      "out": 3.2333,
+      "v4": {
+        "insets": [
+          {
+            "src": [
+              1622,
+              630,
+              278,
+              90
+            ],
+            "dst": [
+              1254,
+              300,
+              640,
+              207
+            ],
+            "at": 0.0,
+            "for": 2.4,
+            "label": "Ingredients",
+            "color": "gourmand"
+          }
+        ]
+      }
+    },
+    {
+      "shot": "v4_feast",
+      "in": 3.7667,
+      "out": 6.1667,
+      "v4": {
+        "insets": [
+          {
+            "src": [
+              1622,
+              630,
+              278,
+              90
+            ],
+            "dst": [
+              1254,
+              300,
+              640,
+              207
+            ],
+            "at": 0.0,
+            "for": 2.4,
+            "label": "Ingredients",
+            "color": "gourmand"
+          }
+        ]
+      }
+    },
+    {
+      "shot": "v4_walk_dump",
+      "in": 1.1,
+      "out": 2.7,
+      "v4": {
+        "stem": "ambience",
+        "gain_db": -3.0
+      }
+    },
+    {
+      "shot": "v4_possum",
+      "in": 1.6667,
+      "out": 2.6667,
+      "v4": {
+        "insets": [
+          {
+            "src": [
+              1622,
+              630,
+              278,
+              90
+            ],
+            "dst": [
+              1254,
+              300,
+              640,
+              207
+            ],
+            "at": 0.0,
+            "for": 1.0,
+            "label": "Garbage",
+            "color": "refusemancer"
+          }
+        ]
+      }
+    },
+    {
+      "shot": "v4_possum",
+      "in": 3.7,
+      "out": 5.9,
+      "v4": {
+        "insets": [
+          {
+            "src": [
+              1622,
+              630,
+              278,
+              90
+            ],
+            "dst": [
+              1254,
+              300,
+              640,
+              207
+            ],
+            "at": 0.0,
+            "for": 2.2,
+            "label": "Garbage",
+            "color": "refusemancer"
+          }
+        ]
+      }
+    },
+    {
+      "shot": "v4_possum",
+      "in": 9.8333,
+      "out": 11.4333
+    },
+    {
+      "shot": "v4_walk_dna",
+      "in": 1.35,
+      "out": 2.95,
+      "v4": {
+        "stem": "ambience",
+        "gain_db": -3.0
+      }
+    },
+    {
+      "shot": "v4_layoffs",
+      "in": 1.5,
+      "out": 7.9,
+      "v4": {
+        "insets": [
+          {
+            "src": [
+              1622,
+              630,
+              278,
+              90
+            ],
+            "dst": [
+              1254,
+              300,
+              640,
+              207
+            ],
+            "at": 3.6,
+            "for": 2.8,
+            "label": "Red Tape",
+            "color": "necrocrat"
+          }
+        ]
+      }
+    },
+    {
+      "shot": "v4_draft",
+      "in": 1.25,
+      "out": 4.45
+    },
+    {
+      "shot": "v4_puzzle",
+      "in": 0.3333,
+      "out": 1.3333
+    },
+    {
+      "shot": "v4_puzzle",
+      "in": 20.75,
+      "out": 22.95
+    },
+    {
+      "shot": "v4_mix",
+      "in": 1.8333,
+      "out": 5.0333
+    },
+    {
+      "shot": "v4_giant",
+      "in": 12.6667,
+      "out": 14.2667
+    },
+    {
+      "shot": "v4_giant",
+      "in": 14.2667,
+      "out": 17.4667
+    },
+    {
+      "card": "end",
+      "duration": 4.8
+    }
+  ],
+  "v4": {
+    "score": "trailer/music/out/v4/V4-STEAM-score.wav",
+    "captions": [
+      {
+        "at": 0.2,
+        "for": 3.4333,
+        "text": "Steal their giant.",
+        "kind": "line",
+        "position": "top"
+      },
+      {
+        "at": 4.2,
+        "for": 2.1833,
+        "text": "Throw it back.",
+        "kind": "line",
+        "position": "bottom"
+      },
+      {
+        "at": 8.05,
+        "for": 3.0833,
+        "text": "A single-player deckbuilding RPG",
+        "kind": "line",
+        "position": "bottom"
+      },
+      {
+        "at": 11.25,
+        "for": 3.0833,
+        "text": "A 15 to 20 hour story campaign",
+        "kind": "line",
+        "position": "bottom"
+      },
+      {
+        "at": 16.1,
+        "for": 2.9833,
+        "text": "Win cards. Keep them.",
+        "kind": "line",
+        "position": "bottom"
+      },
+      {
+        "at": 19.3,
+        "for": 2.2333,
+        "text": "Build your deck.",
+        "kind": "line",
+        "position": "bottom"
+      },
+      {
+        "at": 24.0,
+        "for": 4.3333,
+        "text": "Beefcake",
+        "kind": "path",
+        "position": "top",
+        "sub": "Pump Iron.",
+        "color": "beefcake"
+      },
+      {
+        "at": 30.4,
+        "for": 3.7833,
+        "text": "Gourmand",
+        "kind": "path",
+        "position": "top",
+        "sub": "Build Infrastructure.",
+        "color": "gourmand"
+      },
+      {
+        "at": 34.4,
+        "for": 2.3333,
+        "text": "Spend 3 Ingredients.",
+        "kind": "line",
+        "position": "top"
+      },
+      {
+        "at": 36.8,
+        "for": 4.3667,
+        "text": "Refusemancer",
+        "kind": "path",
+        "position": "top",
+        "sub": "Feed the possum Garbage.",
+        "color": "refusemancer"
+      },
+      {
+        "at": 43.2,
+        "for": 3.4333,
+        "text": "Necrocrat",
+        "kind": "path",
+        "position": "top",
+        "sub": "Turn layoffs into Red Tape.",
+        "color": "necrocrat"
+      },
+      {
+        "at": 46.8,
+        "for": 1.6,
+        "text": "Filed.",
+        "kind": "stamp",
+        "position": "bottom",
+        "color": "necrocrat"
+      },
+      {
+        "at": 51.25,
+        "for": 3.0833,
+        "text": "Draft",
+        "kind": "path",
+        "position": "bottom",
+        "sub": "Pick one of three."
+      },
+      {
+        "at": 54.45,
+        "for": 3.0833,
+        "text": "Puzzles",
+        "kind": "path",
+        "position": "top",
+        "sub": "Win this turn."
+      },
+      {
+        "at": 57.75,
+        "for": 2.8833,
+        "text": "Mix the Paths.",
+        "kind": "line",
+        "position": "bottom"
+      }
+    ],
+    "end_card": {
+      "lines": [
+        "330+ cards to keep",
+        "No microtransactions"
+      ],
+      "cta": "Wishlist now"
+    },
+    "game_gain_db": -2.0,
+    "score_gain_db": 0.0,
+    "ducks": [
+      {
+        "at": 6.5,
+        "db": -5.0,
+        "hold": 0.35
+      },
+      {
+        "at": 46.8,
+        "db": -5.0,
+        "hold": 0.3
+      }
+    ],
+    "sounds": [
+      {
+        "file": "assets/audio/sfx/card/thud_heavy_01.wav",
+        "at": 6.5,
+        "onset": 0.0,
+        "gain_db": -3.0,
+        "stem": "hits"
+      },
+      {
+        "file": "assets/audio/sfx/necro/stamp_04.wav",
+        "at": 46.8,
+        "onset": 0.002,
+        "gain_db": 2.0,
+        "stem": "stamp"
+      },
+      {
+        "file": "assets/audio/sfx/card/thud_heavy_02.wav",
+        "at": 46.8,
+        "onset": 0.0,
+        "gain_db": -6.0,
+        "stem": "stamp"
+      }
+    ],
+    "silences": [],
+    "frames": 4224
+  }
+}

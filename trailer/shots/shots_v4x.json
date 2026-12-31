@@ -1,14 +1,97 @@
 {
   "version": 1,
   "notes": "Trailer V4: exploration recipes (previews only, never in a cut). They look at what the real game shows so the V4 takes can be written.",
-  "defaults": {"warmup": 2.0, "speed": 0, "cursor": "hidden", "seed": 1701, "align": 600},
+  "defaults": {
+    "warmup": 2.0,
+    "speed": 0,
+    "cursor": "hidden",
+    "seed": 1701,
+    "align": 600
+  },
   "shots": [
-    {"id": "v4x_reward", "description": "What the real House of Gains elite room pays: the room card, the fight, the result panel, the reward screen.", "fixture": "beefcake_first_zone", "scene": "none",
-     "setup": ["nomusic", "rngseed 5", "dev travel dungeon D-HOG 6", "wait 3", "dump", "node Room_6", "wait 1.5", "dump"],
-     "script": ["wait 1", "button Fight", "wait 7", "dump", "dev win", "wait 5", "dump", "button Continue", "wait 5", "dump", "wait 8"], "duration": 30, "cursor": "smooth", "tags": ["explore"]},
-    {"id": "v4x_challenger", "description": "What a Gainlands road guard does when the hero walks in without `calm`.", "fixture": "beefcake_first_zone", "scene": "zone:beefcake",
-     "setup": ["nomusic", "clear", "prewalk r0,-19 r5,-26 r9,-32 r9,-45"], "script": ["wait 24"], "duration": 24, "warmup": 0.6, "tags": ["explore"]},
-    {"id": "v4x_puzzle", "description": "What an Arena puzzle shows when it starts.", "fixture": "beefcake_four_zones", "scene": "none",
-     "setup": ["nomusic", "dev arena arena_lethal_lunch", "wait 1"], "script": ["wait 5", "dump", "wait 6"], "duration": 12, "cursor": "smooth", "tags": ["explore"]}
+    {
+      "id": "v4x_reward",
+      "description": "What the real House of Gains elite room pays: the room card, the fight, the result panel, the reward screen.",
+      "fixture": "beefcake_first_zone",
+      "scene": "none",
+      "setup": [
+        "nomusic",
+        "dev travel dungeon D-HOG 5",
+        "wait 3",
+        "node Room_6",
+        "wait 1.5",
+        "skip_dialogue",
+        "wait 2",
+        "button Continue",
+        "await_battle 30",
+        "button Keep Hand",
+        "wait 2",
+        "dev win",
+        "wait 5",
+        "rngseed 8"
+      ],
+      "script": [
+        "button Continue",
+        "wait 4",
+        "dump",
+        "mouse 960 600 0.6",
+        "wait 0.6",
+        "mouse 1217 600 0.5",
+        "wait 0.5",
+        "click 1217 600",
+        "wait 1.2",
+        "dump",
+        "button Choose a card",
+        "wait 3",
+        "dump",
+        "wait 3"
+      ],
+      "duration": 18,
+      "cursor": "smooth",
+      "tags": [
+        "explore"
+      ]
+    },
+    {
+      "id": "v4x_challenger",
+      "description": "What a Gainlands road guard does when the hero walks in without `calm`.",
+      "fixture": "beefcake_first_zone",
+      "scene": "zone:beefcake",
+      "setup": [
+        "nomusic",
+        "clear",
+        "prewalk r0,-19 r5,-26 r9,-32 r9,-45"
+      ],
+      "script": [
+        "wait 24"
+      ],
+      "duration": 24,
+      "warmup": 0.6,
+      "tags": [
+        "explore"
+      ]
+    },
+    {
+      "id": "v4x_puzzle",
+      "description": "What an Arena puzzle shows when it starts.",
+      "fixture": "beefcake_four_zones",
+      "scene": "none",
+      "setup": [
+        "nomusic",
+        "dev arena arena_lethal_lunch",
+        "wait 3"
+      ],
+      "script": [
+        "handcard NB-03",
+        "wait 2",
+        "dump",
+        "wait 1"
+      ],
+      "duration": 8,
+      "cursor": "smooth",
+      "tags": [
+        "explore"
+      ]
+    }
   ]
 }

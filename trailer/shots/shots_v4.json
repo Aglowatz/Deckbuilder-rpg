@@ -294,6 +294,299 @@
         "mix"
       ],
       "staged": "nothing on the table. The fixture's collection was granted the deck's missing cards (see the fixture file and the report)."
+    },
+    {
+      "id": "v4_walk_town",
+      "description": "Crosspath: a smooth loop round the square, past the stalls and the fountain (the V2 route, an early-game save, the game's music off).",
+      "fixture": "beefcake_first_zone",
+      "scene": "town",
+      "setup": [
+        "nomusic",
+        "clear",
+        "prewalk r7,0 r10,-8 r4,-14 r-6,-14 r-10,-6 r-8,2"
+      ],
+      "script": [
+        "wait 8"
+      ],
+      "duration": 8,
+      "warmup": 0.6,
+      "tags": [
+        "walk",
+        "v4"
+      ]
+    },
+    {
+      "id": "v4_walk_gain",
+      "description": "The Gainlands: over the bridge and into the gym town (the V2 route, the game's music off).",
+      "fixture": "beefcake_first_zone",
+      "scene": "zone:beefcake",
+      "setup": [
+        "nomusic",
+        "clear",
+        "calm",
+        "prewalk r0,-19 r5,-26 r9,-32 r9,-45"
+      ],
+      "script": [
+        "wait 9"
+      ],
+      "duration": 9,
+      "warmup": 0.6,
+      "tags": [
+        "walk",
+        "v4"
+      ]
+    },
+    {
+      "id": "v4_walk_buffet",
+      "description": "The Endless Buffet: over the bridge to the Grand Pantry.",
+      "fixture": "gourmand_four_zones",
+      "scene": "zone:gourmand",
+      "setup": [
+        "nomusic",
+        "clear",
+        "calm",
+        "prewalk r0,-19 r5,-26 r9,-32 r9,-45"
+      ],
+      "script": [
+        "wait 7"
+      ],
+      "duration": 7,
+      "warmup": 0.6,
+      "tags": [
+        "walk",
+        "v4"
+      ]
+    },
+    {
+      "id": "v4_walk_dump",
+      "description": "The Verdant Dump: over the bridge to Compost Commons.",
+      "fixture": "refusemancer_four_zones",
+      "scene": "zone:refusemancer",
+      "setup": [
+        "nomusic",
+        "clear",
+        "calm",
+        "prewalk r0,-19 r5,-26 r9,-32 r9,-45"
+      ],
+      "script": [
+        "wait 7"
+      ],
+      "duration": 7,
+      "warmup": 0.6,
+      "tags": [
+        "walk",
+        "v4"
+      ]
+    },
+    {
+      "id": "v4_walk_dna",
+      "description": "The Department of Necrotic Affairs: up the carpet into the Lobby.",
+      "fixture": "necrocrat_first_zone",
+      "scene": "zone:necrocrat",
+      "setup": [
+        "nomusic",
+        "clear",
+        "hold W 1.2",
+        "wait 0.8",
+        "clear",
+        "hold S 1.2",
+        "calm",
+        "prewalk r0,-19 r5,-26 r9,-32 r9,-45"
+      ],
+      "script": [
+        "wait 7"
+      ],
+      "duration": 7,
+      "warmup": 0.6,
+      "tags": [
+        "walk",
+        "v4"
+      ]
+    },
+    {
+      "id": "v4_draft",
+      "description": "A draft at Trey Pickett's table: three choices, one pick, the next offer (the V1 recipe, the game's music off).",
+      "fixture": "beefcake_four_zones",
+      "scene": "zone:beefcake",
+      "setup": [
+        "nomusic",
+        "clear",
+        "calm",
+        "dev draft start zone:beefcake",
+        "dev draft open",
+        "wait 2",
+        "dump"
+      ],
+      "script": [
+        "mouse 700 520",
+        "wait 1.0",
+        "mouse 960 520",
+        "wait 1.0",
+        "click 960 520",
+        "wait 1.5",
+        "mouse 1220 520",
+        "wait 0.8",
+        "click 1220 520",
+        "wait 2"
+      ],
+      "duration": 9,
+      "cursor": "smooth",
+      "tags": [
+        "ui",
+        "draft",
+        "v4"
+      ]
+    },
+    {
+      "id": "v4_challenger",
+      "description": "The House of Gains map: the party steps to the Regime Checkpoint and its elite, Vivienne Quota (the hook's opponent), speaks. A real room of the real dungeon; the save is taken to the room before it with the Dev Menu's travel.",
+      "fixture": "beefcake_first_zone",
+      "scene": "none",
+      "setup": [
+        "nomusic",
+        "dev travel dungeon D-HOG 5",
+        "wait 3",
+        "mouse 1300 700 0.2"
+      ],
+      "script": [
+        "wait 0.6",
+        "mouse 987 790 0.7",
+        "wait 0.3",
+        "click 987 790",
+        "wait 4.5"
+      ],
+      "duration": 8,
+      "cursor": "smooth",
+      "tags": [
+        "ui",
+        "dungeon",
+        "v4"
+      ]
+    },
+    {
+      "id": "v4_reward",
+      "description": "The real reward screen of that elite room: gold, XP and three cards, one picked (Yeet, the card of the hook). The fight before it is real but is ended with the Dev Menu's 'win now' off camera; the session seed is set right before the reward so the same three cards come up every time.",
+      "fixture": "beefcake_first_zone",
+      "scene": "none",
+      "setup": [
+        "nomusic",
+        "dev travel dungeon D-HOG 5",
+        "wait 3",
+        "node Room_6",
+        "wait 1.5",
+        "skip_dialogue",
+        "wait 2",
+        "button Continue",
+        "await_battle 30",
+        "button Keep Hand",
+        "wait 2",
+        "dev win",
+        "wait 5",
+        "rngseed 8",
+        "mouse 1500 420 0.2"
+      ],
+      "script": [
+        "button Continue",
+        "wait 2.6",
+        "mark offer",
+        "mouse 700 600 0.5",
+        "wait 0.3",
+        "mouse 960 600 0.4",
+        "wait 0.3",
+        "mouse 1217 600 0.4",
+        "wait 0.5",
+        "mark pick",
+        "click 1217 600",
+        "wait 1.0",
+        "mark take",
+        "button Take Yeet",
+        "wait 4"
+      ],
+      "duration": 12,
+      "cursor": "smooth",
+      "tags": [
+        "ui",
+        "reward",
+        "v4"
+      ]
+    },
+    {
+      "id": "v4_deck_add",
+      "description": "The Deck Station: the collection, a search, and Yeet goes into the deck (the V2 recipe with the reward's card).",
+      "fixture": "rich_collection",
+      "scene": "town",
+      "setup": [
+        "nomusic",
+        "clear",
+        "key B",
+        "wait 2"
+      ],
+      "script": [
+        "wait 0.5",
+        "mouse 700 420 0.5",
+        "wait 0.4",
+        "type yeet",
+        "wait 0.8",
+        "dump",
+        "mouse 115 400 0.5",
+        "wait 0.5",
+        "mark add",
+        "click 115 400",
+        "wait 3"
+      ],
+      "duration": 9,
+      "cursor": "smooth",
+      "tags": [
+        "ui",
+        "collection",
+        "v4"
+      ]
+    },
+    {
+      "id": "v4_puzzle",
+      "description": "An Arena puzzle, 'Back from the Dead, Back to the Gym' (win this turn), solved with the shortest line the game's own puzzle solver finds: Vigor Mortis on Beefy Bouncer, attack with both, Flex on 'Em.",
+      "fixture": "beefcake_four_zones",
+      "scene": "none",
+      "setup": [
+        "nomusic",
+        "dev arena arena_lethal_lunch",
+        "wait 3",
+        "mouse 1570 640 0.3"
+      ],
+      "script": [
+        "wait 1.0",
+        "mark start",
+        "handcard NB-03 0.4",
+        "wait 1.0",
+        "mouse 540 326 0.5",
+        "wait 0.3",
+        "mark reinstate",
+        "click 540 326",
+        "mouse 1570 640 0.3",
+        "wait 2.5",
+        "waitbutton To Combat",
+        "wait 0.6",
+        "waitbutton Select All Attackers",
+        "wait 0.7",
+        "waitbutton Attack with",
+        "mark attack",
+        "mouse 1570 640 0.3",
+        "wait 6",
+        "handcard B-21 0.4",
+        "mark flex",
+        "wait 1.2",
+        "clickportrait 1",
+        "mouse 430 150 0.3",
+        "mark win",
+        "wait 6"
+      ],
+      "duration": 25,
+      "cursor": "smooth",
+      "tags": [
+        "battle",
+        "puzzle",
+        "v4"
+      ]
     }
   ]
 }

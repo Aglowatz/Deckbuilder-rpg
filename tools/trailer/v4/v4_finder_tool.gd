@@ -24,6 +24,8 @@ func run() -> bool:
 		return _refdeck(str(args["refdeck"]))
 	if args.has("mkfixture"):
 		return _make_fixture(str(args["mkfixture"]))
+	if args.has("picks"):
+		return _picks(str(args["picks"]))
 	if args.has("puzzle"):
 		return _puzzle(str(args["puzzle"]))
 	if args.has("take"):
@@ -130,6 +132,33 @@ func _make_fixture(fixture: String) -> bool:
 	print("v4 fixture %s: from %s, level %d, %d Paths allowed, deck of %d passes the deck rules (ownership included)" % [fixture, str(plan["base"]), Session.profile.level, DeckValidator.max_colors(Session.profile), deck.size()])
 	print("  deck: %s" % recipe_text(recipe))
 	print("  added to the collection: %s" % (", ".join(granted) if not granted.is_empty() else "nothing"))
+	return true
+
+
+## `--picks=<encounter id> --zone=<zone id> [--fixture=<name>] [--from=1 --count=300] [--want=B-25]`: the three cards the game's own
+## reward pick offers after that fight for each session seed (set right before the result panel's Continue), from the same function the
+## reward screen calls (GameSession.reward_pick). With --want only the seeds whose pick holds that card are printed.
+func _picks(encounter: String) -> bool:
+	if not _load_fixture(str(args.get("fixture", "beefcake_first_zone"))):
+		return false
+	if args.has("zone"):
+		Session.begin_zone_visit(str(args["zone"]))
+	var context: BattleContext = DevActions.make_encounter_battle(encounter)
+	if context == null:
+		print("v4 finder: no encounter %s" % encounter)
+		return false
+	context.is_boss = false
+	var want: String = str(args.get("want", ""))
+	var first: int = int(args.get("from", 1))
+	for seed_value: int in range(first, first + int(args.get("count", 300))):
+		Session.rng.seed = seed_value
+		var cards: Array[CardData] = Session.reward_pick(context, false, false)
+		var ids: PackedStringArray = []
+		for card: CardData in cards:
+			ids.append("%s %s" % [card.id, card.display_name])
+		var line: String = ", ".join(ids)
+		if want.is_empty() or line.contains(want + " "):
+			print("picks seed=%d: %s" % [seed_value, line])
 	return true
 
 
