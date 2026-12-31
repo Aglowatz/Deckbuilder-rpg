@@ -1,3 +1,184 @@
+# Dec 30 - fixes from the critic review
+
+Brief: `docs/prompts/fable_dec30.md`. Tag at the start: `pre-dec30`. Godot 4.7.2 only. Nothing was uploaded. Questions and the choices taken: `docs/overnight_inbox.md` ("Dec 30").
+
+**Uncommitted at the start, left as found:** `project.godot` (the window stretch line moved, as the exporter does) and `ui/game_theme.tres` (an editor re-save: new ids only). Neither changes a value the game reads, so they do not matter to this pass. Not committed, like `docs/playtest/playtest_plan.md` and the untracked briefs; every commit added files by name. The stash "Godot 4.8 changes Dec 22" was left alone.
+
+## In short
+
+| Part | What | State |
+|---|---|---|
+| A | Tutorial tips next to the thing, never on it | Done |
+| B | New first-time tips (energy, Resources, traps, sacrifice) | Done |
+| C | Crosspath cottage and roofs | Done |
+| D | "Rules of this fight" | Done |
+| E | Reward panels and E | Done |
+| F | Concede in a dungeon | Done |
+| G | Default graphics preset Medium | Done |
+| H1 | File Complete picture framing | Done |
+| H2 | Batch 26 rows | Done (rows only; nothing imported, as asked) |
+| H3 | Trailer v2b | Done |
+| I | Checks, build, report | Done (two small fixes from the checks; see I) |
+
+Before pictures are the critic's, in `docs/critic/shots/`. After pictures are in `docs/critic/after/`, taken the same way (the critic's own play script where it still reaches the spot, 1920x1080 fullscreen, separate user-data folder, save guard on).
+
+## A. Tutorial tips next to the thing
+
+- A tip that points at something now opens **beside** it, with its arrow, and never over the hand, the prompt, End Turn or its own target. If there is no room beside the target it takes the nearest free corner.
+- The two tips that contradicted each other on Resources are one message now (see B).
+- New check: `bash tools/run_tip_check.sh` puts every tip of the game on screen at 1920x1080, 1280x800 and 1280x720 and fails if one covers its target or a protected element. Result today: passed at all three sizes.
+- Contact sheet of every tip: `docs/critic/after/tip_check_contact_sheet.jpg`.
+
+| Before | After |
+|---|---|
+| `a1080_02_tip_spend_iron_overlap.jpg` | `a1080_02_tip_spend_iron_after.jpg` |
+| `a1080_04_attacker_picked_tip_covers_enemy.jpg` | `a1080_04_attack_tip_after.jpg` |
+| `a1080_09_tools_tip_covers_own_units.jpg` | `a1080_09_tools_tip_after.jpg` |
+| `a1080_19_refuse_tip_overlaps_phase_panel.jpg` | `a1080_19_refuse_tip_after.jpg` |
+
+The first two are the critic's script again. For the Tools and Refuse Pile tips the script did not draw a Tool or fill the pile this time, so those two after-pictures are the tip check's own pictures of the same fight with those tips up.
+
+## B. New first-time tips
+
+All new and changed lines are in `docs/dialogue/dec30_lines.csv` (38 rows) with `dec30_lines_ids.txt`. The tip lines:
+
+- **Energy:** "Each Infrastructure is an energy orb on your plate. Cards cost energy. Energy empties at the end of each turn and the orbs fill again on your next, so spend it: it never carries over."
+- **Resource made:** "That Infrastructure also made 1 {resource}, your Path's Resource. Unlike energy, Resources stay on your tray until you use them."
+- **Trap in hand:** "A Trap is played face-down and waits for its moment. Click it to set it."
+- **Your trap is set** (new): "Your trap lies face-down: the enemy sees only its back. It springs by itself when its condition is met, on either player's turn, then goes to your Refuse Pile. Hover it to read it again."
+- **Enemy trap sprang:** "That was a trap. It is shown face-up as it springs, then lies in the enemy's Refuse Pile: click the pile to read it again. Their other traps are the card backs beside their row."
+- **Enemy traps set:** "Those card backs beside the enemy's row are traps set against you. Each stays face-down until its condition is met (often when you attack or play a card), then springs once, by itself, and is turned face-up so you can read it."
+- **A sacrifice** (new), as a cost: "This card asks you to destroy one of your own. That is part of its cost, paid first: without it the card does nothing. Click the one to give up. Right-click cancels and takes the card back." As an effect: "This effect makes you destroy one of your own. You choose which one is lost. Click it on the table, or pick it in the panel. This one can't be cancelled."
+- **Rules of this fight** (reworded for D): "The list under the enemy's portrait holds this fight's rules: its own first, then the zone's in one line. Hover a line to read it all; "+N more" opens the full list. Red helps them, green helps you."
+
+Also: Glossary terms Energy and Sacrifice (new) and Trap (reworded); a last line on the energy tooltip; the defeat tip about unused Resources no longer says they "do nothing on your tray"; a new Glossary page, **Tips**, lists every first-time tip. Bosses and gatekeepers now show the later tips (traps, sacrifice), never the basics.
+
+## C. Crosspath cottage and roofs
+
+- **The cottage:** it is the Undercroft cottage at the end of Champions' Road. Its walls did stop the hero; the critic's hero stood behind it under the eaves and showed through the stipple hole. The barrier now reaches the eaves, five named no-standing spots are in the collision probe, and the building fades whole.
+- **Roofs:** a building that hides the hero, or sits right under the lens, fades as a whole (roof and walls) to 20 % in 0.4 s. No stipple window on buildings.
+- **The two "foreground cottages" at arrival** are the backs of Tilly's and Fenwick's shops. They were not moved (see decision 1); the fader hides them.
+- **Zone title near a town portal:** a 28 pt caption ("Road to the Verdant Dump") instead of a 54 pt title, and no second title on arrival in a zone.
+- **Roof-fade performance** (town, 1920x1080 fullscreen, this laptop, the play driver's 30 fps cap): 30 fps at the square, at Maren's arrival with two shops faded, on the south road and at the cottage, with the fade on and with the fader off. Script time 7 to 14 ms a frame with the fade against 6 to 7 ms without (single samples). The fade probe passes: 7 places, nothing but tall occluders can fade, 0 script errors.
+
+| Before | After |
+|---|---|
+| `a1080_20_town_arrival_maren_roofs.jpg` | `a1080_20_town_arrival_after.jpg` |
+| `a1080_21_town_free_after_maren.jpg` | `a1080_21_town_free_after.jpg` |
+| `a1080_25_town_square_roofs.jpg` | `a1080_25_town_square_after.jpg` |
+| `b1080_04_outskirts_dump_banner_roof.jpg` | `b1080_04_west_lane_after.jpg` |
+| `b1080_06_hero_under_roof_south_road.jpg` | `b1080_06_cottage_south_road_after.jpg`, `c_south_road_after.jpg` |
+| `b1080_13_gainlands_arrival_double_title.jpg` | `b1080_13_gainlands_arrival_after.jpg` |
+| `docs/critic/after/c_capital_gate_street_before.jpg` | `c_capital_gate_street_after.jpg` |
+| `docs/critic/after/c_capital_side_plaza_before.jpg` | `c_capital_side_plaza_after.jpg` |
+
+The Gainlands after-picture was taken six seconds after a debug jump, so the title card is no longer on screen in it; the single title is covered by a test, not by that picture.
+
+## D. "Rules of this fight"
+
+- At most three lines under the portrait: the boss's own rules first, then the zone's effects folded into one line ("The Gainlands' effects (2)"), then "+N more". Hovering a line reads it in full; "+N more" opens the whole list beside the panel, and it scrolls to its last line.
+- Text is 20 px (24 at Larger); it was 15.
+- A banner near the top of the board names a rule when it acts (about 2.5 s the first time, shorter on repeats and at faster speeds, never under 1 s).
+- Compostella's rule text was wrong ("+0/+1"; the fight gives +2/+2). The text is fixed; the fight is unchanged.
+
+| Before | After |
+|---|---|
+| `d1080_30_compostella_turn6_wrong_rule_text.jpg` | `d_rules_compostella_list.jpg`, `_zone_line_hover`, `_more_open_last_line` |
+| `d1080_36_primm_phase1_board_turn7.jpg` | `d_rules_primm_list.jpg`, `_more_open_last_line`, `_rule_banner` |
+| `d1080_26_mortimer_board_turn5.jpg` | `d_rules_mortimer_list.jpg`, `_zone_line_hover`, `_more_open_last_line`, `_rule_banner` |
+| `docs/overnight_shots/dec13/b_trial_badge_in_the_battle.jpg` | `d_rules_trial_list.jpg`, `_more_open_last_line`, `_rule_banner` |
+
+Each also exists at 1280x720 (`_720`) and, for Primm and Mortimer, at Larger text (`_text2`). Re-make: `bash tools/dec30_rules_shots.sh`.
+
+## E. Reward panels and E
+
+- **Cause of the lost gatekeeper card:** E with no card picked meant "Skip". **Cause of "E does nothing" after Primm:** the fight's rewards swallowed E when no card was picked.
+- **Now, on all three card-pick panels:** the confirm key with no card picked shows "You haven't picked a card. Press E again to leave with no reward." A second press leaves; anything else cancels. The buttons are all called "No reward".
+- Esc on a dungeon draft pick asks first.
+
+**Where E works:** fight rewards; reward pop-up (plain and card pick); dungeon draft pick; level-up; notices and questions; announcements; memories; tips; dialogue; the rules card before a fight; a boss's scripted event; boss intro; Sable's card shop; item shop; equipment shop; pack shop and Packs page; pack opening; Deck Station (asks about unsaved changes); quest log; Character page; Collection Book; wardrobe; alchemist; tailor; arena board; map; dungeon map (enters the hovered room); event, shrine, treasure and challenge rooms.
+
+**Where E does nothing, on purpose:** Trial picker, equipment-slot choice, Path choice, draft table picks, the card games. These are choices with no default.
+
+| Before | After |
+|---|---|
+| `b1080_12_gatekeeper_reward_popup3.jpg` | `e_gatekeeper_pick_e_without_a_card.jpg` |
+| (Primm's reward: the critic had no picture) | `e_fight_rewards_e_without_a_card.jpg` |
+| `e_map_open.jpg` (today) | `e_map_closed_by_e.jpg` |
+
+## F. Concede in a dungeon
+
+In a dungeon fight the question is now "Concede? You will retreat from the dungeon and start again from room 1." Outside a dungeon it stays "Concede this duel? It counts as a loss."
+
+| Before | After |
+|---|---|
+| `d1080_40_concede_confirm.jpg` | `d1080_40_concede_confirm_after.jpg` |
+
+## G. Default graphics preset
+
+- **Cause:** the first launch gave Low-end (50 % render scale, 30 fps cap) to every integrated GPU.
+- **Now:** a new install starts on Medium with no frame cap; a discrete GPU still starts on High. Low-end is kept for a weak machine only: software renderer, older Intel HD/UHD/Iris Plus, 4 GB of RAM, or the Compatibility renderer.
+- A player who was given Low-end by the old first launch and never changed it is moved to the new default once. Low-end picked in Settings stays.
+
+| Before | After |
+|---|---|
+| `c720_24_settings_default_lowend_30fps.jpg` | `c720_24_settings_default_after.jpg` |
+
+## H. Art and trailer
+
+- **H1 File Complete:** the picture is raised by a fifth, so the stamp, "HEIR: ALIVE" and "FILE COMPLETE" sit above the text box. `d1080_43_ending_file_complete_text_overflow.jpg` -> `d1080_43_ending_file_complete_after.jpg`.
+- **H2 Batch 26:** `docs/art_requests/batch26.csv` holds both rows (STORY-WAKE-NIGHT, TITLE-KEYART-NIGHT), both Pending. Nothing was imported. `python tools/art/batch26_import.py --ready` only reads and reports "2 slots, 2 waiting for art, 0 problems". When the art is in `Pending Review/Batch 26`: `bash tools/art/batch26_import.sh`.
+- **H3 Trailer v2b** (`builds/trailers/v2b/`, 11 films; v2 untouched):
+  - **17.6 s, the blown-out shot:** the Capital shot was filmed from inside a wall. Replaced by a new shot of the Gate Plaza and its fountain.
+  - **22.4 s, the error message:** it was the game's own hint "Not enough energy: it needs 3 and you have 2", shown because the shot hovered a card that could not be played yet, with a caption saying the same. The game is right; the shot was re-filmed without that hover and the caption removed.
+  - **Cuts:** the fastest were 1.2 s; none is under 1.6 s now (33 clips, was 35; the Deck Station clip made room).
+  - **Checked:** `trailer_v2_frames_17s_22s_before.jpg` -> `trailer_v2b_frames_17s_22s.jpg` (both in `docs/critic/after/`). Every film: 60 fps, -14 LUFS, decodes whole.
+  - **Steam masters** in `steam/trailers/` are re-made from v2b; the kit check passes (66 checks, 0 failed).
+
+## I. Checks and builds
+
+All run one Godot at a time under the save guard; your saves were hashed before and after every check and never changed. Lines: `_logs/dec30/checks.txt`.
+
+| Check | Result |
+|---|---|
+| Test shards (61 groups of 10) | 4,939 of 4,942 passed, 2 pending, **1 failed and was fixed**: "Reset to defaults" gave full fog where a new install now gives Medium's Light fog. Reset now lands where a first launch does; that test and the settings tests pass (17 of 17). The whole set was not run a second time after this two-line fix. |
+| Card audit | 371 cards, 76 interactions, 19 items, 94 equipment pieces, 181 fight rules: 0 failing. The first run took 37 minutes instead of the usual 4; a second run took 260 s with the same result, so it was the machine, not the game. |
+| Tip check (new) | Passed at 1920x1080, 1280x800, 1280x720 |
+| Draft smoke | OK, 601 checks, 0 failed |
+| Pad smoke (`gamepad_smoke`) | OK |
+| Walk smokes (8) | 7 OK first time. The Capital one failed one step (the walker stuck 3 m short at the hidden hole) and **passed on a second run** with nothing changed; the same smoke failed once at another step on Dec 26, so it is the walker, not the wall. |
+| Probes (13, with collision and fade) | All pass. Collision: 0 new findings (114 penetrations and 132 invisible walls, all on the known list). |
+| Four story bots | All four Paths finish, 0 script errors |
+| Soak, 25 minutes | 1,961 steps. **3 script errors, all one cause, fixed:** the bot's debug command opened the draft table on a town that was still being built. The debug command now waits; a player cannot reach this. Test added. The soak was not run again. |
+
+**Builds (1.0.0, no Godot was open, nothing uploaded):**
+
+| Zip | Size | Exported smoke | Three play checks + seed save | Test bug report |
+|---|---|---|---|---|
+| `builds/TheWaywardPath-v1.0.0-windows.zip` | 836 MB | Passed | All done, 0 script errors | Done, 0 script errors |
+| `builds/TheWaywardPath-v1.0.0-windows-slim.zip` (custom template, 60 MB exe) | 818 MB | Passed | All done, 0 script errors | Done, 0 script errors |
+
+Your saves had the same hash before and after the builds (`fae87966b593`).
+
+## What's left
+
+- Not in this brief, as decided: opening length, packs, the first dungeon's level gate, balance.
+- The File Complete beat's text still runs past its box (decision 5).
+- The trailer's other points from the review (every fight shows "Turn 1", the wake-up still) are as they were; v2b uses the Dec 18 films for every shot but the two replaced.
+- Batch 26 waits for its two pictures.
+- The full test set and the soak were not repeated after the two small fixes above (their own tests pass).
+
+## Decisions for you (each has a recommendation)
+
+1. **The two shops whose backs fill the arrival view in Crosspath.** They now fade when under the lens. *Recommendation: keep.* Alternative: move Maren's arrival scene a few metres south, which changes the opening walk.
+2. **E closes a page that can only be closed** (shops, map, quest log and the rest), after the page has been open for a second. *Recommendation: keep.* Alternative: E does nothing there.
+3. **Rule banners at fast battle speed.** They show at every speed, shorter. *Recommendation: keep.* Alternative: none at the fastest speed.
+4. **Medium still draws the 3D view at 58 % with FSR.** The critic suggested 100 %. *Recommendation: leave it and look at it on your screen;* the 49+ fps numbers were measured on Medium as it is.
+5. **The File Complete beat's text is longer than its box.** *Recommendation: split that beat into two pages* (a text change, not done because the brief asked for framing only).
+6. **The caption near a town portal** ("Road to the Verdant Dump", 28 pt). *Recommendation: keep.* Alternative: remove it; the signpost says the same.
+
+---
+
 # Critic review (Dec 28)
 
 Brief: `docs/prompts/fable_dec28_critic.md`. Tag at the start: `pre-critic`. Nothing in the game was changed: this pass added only `docs/critic/` and this section. Nothing was uploaded. The owner's saves were hashed before and after (`fae87966b593` both times); all play used a separate user-data folder with the save guard on.

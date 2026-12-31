@@ -4,6 +4,35 @@ Leave instructions here for the overnight run (one per line). The run reads this
 
 Older open questions (Oct 17 overnight, the rebalance, the v0.4.0 playtest build) are in `docs/overnight/inbox_archive.md`.
 
+## Dec 30 - questions logged during the run (the safest choice was taken)
+
+Brief: `docs/prompts/fable_dec30.md` (tag `pre-dec30`). Report: top of `docs/overnight_report.md` ("Dec 30").
+
+1. **Uncommitted at the start:** `project.godot` (the window stretch line moved, as the exporter does) and `ui/game_theme.tres` (an editor re-save: new uids and sub-resource ids). Neither changes a value the game reads, so they do not matter to this pass. Left exactly as found and not committed, with `docs/playtest/playtest_plan.md` and the untracked briefs; every commit added files by name.
+2. **Tips with a target open beside it at once.** Your Dec 8 "tips in the middle first" still holds for tips that point at nothing. A tip that points at a card, a button or a counter no longer starts in the middle, because the middle is where the critic found them covering the thing. Say so if you want the middle first everywhere and the move afterwards.
+3. **"Nearest free corner"** means: the four corners first, then the nearest free spot found by a scan, with the arrow kept. A tip is never placed over the hand, the prompt, the End Turn button or its own target; the tip check proves it at 1080p, 800p and 720p.
+4. **The Sacrifice tip** fires on a card's "destroy one of your own" cost and on a forced choice among your own units. It does not fire on hand discards.
+5. **The "foreground cottages" at the arrival in Crosspath are the backs of Tilly's and Fenwick's shops.** Moving them would break the ring of six shops round the square, so they stay and the fader hides them instead: a house under the lens fades to 20 % like one that hides the hero. *Recommendation: keep. Alternative: move Maren's arrival scene a few metres south.*
+6. **Roofs fade as a whole building to 20 % in 0.4 s.** No stipple window on buildings any more. Tree fields and the D.N.A. cabinets still use the stipple (they are not roofs).
+7. **The big zone title near a town portal is a 28 pt caption now** ("Road to the Verdant Dump"), not a 54 pt title. *Recommendation: keep. Alternative: remove it; the signpost already says it.*
+8. **Rule banners show at every battle speed, only shorter** (2.5 s at 1x, never under 1 s). The brief allowed skipping them at fast speed "if the speed setting implies it"; nothing in the setting says "skip information", so they stay. *Say so if fast should mean none.*
+9. **Compostella's rule text was wrong, not her numbers.** "Rot Takes Root" said +0/+1 and gives +2/+2. The text now says +2/+2; nothing about the fight changed. The 5/7 the critic saw on a 2/2 is that rule, High Alert (+1/+1) and Overgrowth (+0/+2), all three listed now.
+10. **E closes a page that can only be closed** (shops, Deck Station, quest log, map, Character, Collection, wardrobe, alchemist, tailor, arena board), after the page has been open one second so a mashed E from the talk before cannot shut it. The Deck Station still asks about unsaved changes. *Recommendation: keep. Alternative: E does nothing on those pages.*
+11. **Reward buttons are all called "No reward" now** (they were "Skip card", "Skip" and "Take nothing"), so the warning and the button use the same words. The warning names the key that was pressed ("Press E again", "Press Enter again", or the pad's button).
+12. **Esc on a dungeon draft pick asks first** ("Leave with no reward?"). It used to pass the offer at once, the same accident by another key.
+13. **Primm keeps the old concede wording** while a phase can be tried again, because conceding there offers the retry and the castle does not start over.
+14. **"Never changed it" for graphics** is read from the settings file: Low-end with the 30 fps cap and an untouched render scale is what the old first launch wrote by itself, and it moves to Medium once. Low-end picked in Settings (which also sets 75 % render scale) stays. A weak machine (software renderer, older Intel HD/UHD/Iris Plus, 4 GB of RAM, Compatibility renderer) still starts on Low-end.
+15. **Medium itself still draws the 3D view at 58 % with FSR.** The critic suggested 100 %. Not changed: the brief asked for the preset, and the 49+ fps numbers were measured on Medium as it is. *Recommendation: leave; look at it on your screen.*
+16. **The File Complete beat's text is longer than its box** (the critic's shot is named "text overflow"). The brief asked for the framing only, so the text is as it was. *Recommendation: split that beat into two pages.*
+17. **Batch 26: nothing imported.** Both rows are in `docs/art_requests/batch26.csv`; `python tools/art/batch26_import.py --ready` reads only and says both slots wait for art with no problems. When the two PNGs are in `Pending Review/Batch 26`, `bash tools/art/batch26_import.sh` does the rest.
+18. **The trailer's "error message" was the game's own hint**, "Not enough energy: it needs 3 and you have 2", shown because the shot hovered a card that could not be played yet, under a caption that said the same. The game is right; the shot and the caption were the fault. The shot was filmed again without that hover and the caption is gone.
+19. **The filming gate was 25 GB free and the drive had 23.9 GB.** The gate is now 6 GB plus 1.5 GB for each shot to film, and still 25 GB for the whole list. Two shots were filmed (0.4 and 0.5 GB of raw film each, deleted after encoding). Your saves were hashed before and after each run and did not change.
+20. **v2b uses the Dec 18 films for every other shot.** Only the two replaced shots show today's game. The critic's other trailer points (every fight says "Turn 1", the wake-up still) are not in this brief and are as they were.
+21. **One test failed in the full run and was fixed:** "Reset to defaults" gave full fog where a new install now gives Medium's Light fog. Reset now lands where a first launch does.
+22. **The soak found three script errors with one cause:** its debug command opened the draft table on a town still being built. The debug command now waits. A player cannot reach this. The soak and the full test set were not run again after these two small fixes; their own tests pass.
+23. **The Capital walk smoke failed one step and passed on a second run** with nothing changed (the walker stuck 3 m short at the hidden hole). The collision probe shows nothing new there. Treated as the walker, as on Dec 26.
+24. **The card audit took 37 minutes once** (usually 4). A second run took 260 s with the same clean result.
+
 ## Dec 27 - questions logged during the run (the safest choice was taken)
 
 Brief: `docs/prompts/fable_dec27.md` (tag `pre-dec27`). Report: top of `docs/overnight_report.md` ("Dec 27").
