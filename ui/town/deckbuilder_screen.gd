@@ -915,10 +915,14 @@ func _fill_grid() -> void:
 
 ## True while collection tiles are still being added (tests and smokes wait for it).
 func is_building() -> bool:
-	return not _pending_tiles.is_empty()
+	return not _pending_tiles.is_empty() or _list_pending
 
 
 func _process(_delta: float) -> void:
+	if _list_pending:
+		_list_pending = false
+		_rebuild_list()
+		return
 	if _pending_tiles.is_empty():
 		return
 	for _step: int in range(TILES_PER_FRAME):
@@ -929,7 +933,7 @@ func _process(_delta: float) -> void:
 		tile.visible = _filter == null or _filter.matches(card)
 		_grid.add_child(tile)
 	if _pending_tiles.is_empty():
-		_refresh()
+		_refresh_tiles()
 
 
 func _make_tile(card: CardData) -> Control:
@@ -1063,6 +1067,14 @@ func _say(text: String, color: Color = UIStyle.PARCHMENT) -> void:
 
 
 func _refresh() -> void:
+	_refresh_tiles()
+	_refresh_deck_side()
+
+
+## Dec 31 (Part D): the line under every collection tile ("Deck 1/2 · Own 2") and its dimming. When the grid has finished filling
+## only this runs: the deck list, the rules and the racks have not changed, and rebuilding them cost a 60-80 ms frame half a
+## second after every opening of the station.
+func _refresh_tiles() -> void:
 	for id: Variant in _badges.keys():
 		var card: CardData = _cards_by_id[id] as CardData
 		var label: Label = _badges[id] as Label
@@ -1083,7 +1095,25 @@ func _refresh() -> void:
 			label.mouse_filter = Control.MOUSE_FILTER_PASS if not later.is_empty() else Control.MOUSE_FILTER_IGNORE
 		var view: CardView = _dim_by_id[id] as CardView
 		view.modulate = Color(1, 1, 1, 1) if in_deck > 0 or card.is_basic else Color(0.82, 0.82, 0.86, 1)
-	_rebuild_list()
+
+
+## Dec 31 (Part D): set by the town and the zones before the station is added: the deck list's rows (about 30 ms of the 75 the
+## opening frame cost) are built in the frame after the opening one, before the collection's tiles start to arrive.
+var defer_list: bool = false
+var _list_pending: bool = false
+## How often the deck's side was refreshed (tests: the grid's filling does not refresh it again).
+var deck_side_refreshes: int = 0
+
+
+## The deck's side of the station: the list, the rules, the counts, the buttons and the racks.
+func _refresh_deck_side() -> void:
+	deck_side_refreshes += 1
+	if defer_list:
+		defer_list = false
+		_list_pending = true
+	else:
+		_list_pending = false
+		_rebuild_list()
 	_rebuild_rules()
 	_refresh_shape()
 	var size: int = editor.deck.size()

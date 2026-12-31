@@ -54,7 +54,7 @@ func _process(delta: float) -> void:
 	_guard_input()
 	if not _sync_pending.is_empty():
 		_load_sync_batch()
-	if _screen_delay > 0.0:
+	if _screen_delay > 0.0 and not hold_screens:
 		_screen_delay -= delta
 		if _screen_delay <= 0.0:
 			_warm_screens()
@@ -83,6 +83,21 @@ func _process(delta: float) -> void:
 			_pending.erase(path)
 		elif status != ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			_pending.erase(path)
+
+
+## Dec 31 (Part D): with `hold_screens` the pictures are asked for at once and the screens wait for `release_screens` (a scene
+## that builds behind the loading screen makes the warm-up at the start of its build and lets the screens go at the end).
+var hold_screens: bool = false
+## True once `release_screens` has let held screens go: they are built behind the loading screen.
+var behind_cover: bool = false
+
+
+func release_screens() -> void:
+	if hold_screens:
+		hold_screens = false
+		behind_cover = true
+		_screen_delay = 0.001
+	set_process(true)
 
 
 ## v0.4.2 hotfix: the first screens have been built (SceneManager keeps the loading screen up until then).
@@ -128,6 +143,8 @@ func _guard_input() -> void:
 	_screens_done = true
 	if get_viewport() != null:
 		get_viewport().gui_disable_input = false
+		if behind_cover and not _screens_done:
+			get_viewport().disable_3d = false  # Dec 31: leaving in the middle of the screens gives the world back too
 	GameLog.warn("warmup", "UiArtWarmup: a warm-up screen never finished; input is back on")
 
 
@@ -161,6 +178,11 @@ func _warm_screens() -> void:
 		var layer: CanvasLayer = CanvasLayer.new()
 		layer.layer = -10
 		add_child(layer)
+		# Dec 31 (Part D): behind the loading screen the world is not drawn while the screens are (each screen waits two frames,
+		# and a frame of the whole town cost 30 ms and more: half of the warm-up's time was the world being drawn for nobody)
+		var world_off: bool = behind_cover and get_viewport() != null and not get_viewport().disable_3d
+		if world_off:
+			get_viewport().disable_3d = true
 		for maker: Callable in first_screens:
 			if not is_inside_tree():
 				break
@@ -187,11 +209,15 @@ func _warm_screens() -> void:
 			get_viewport().gui_disable_input = false
 			_input_off = false
 			screen.queue_free()
-			await get_tree().process_frame
+			if not behind_cover:
+				await get_tree().process_frame
+			LoadTiming.detail("warm screen %s" % key)
 		# Nov 3: the scene can leave the tree mid-warmup (parked for an arena / graveyard fight; get_tree() is then null). _exit_tree gave
 		# input back; the rest is skipped and the half-drawn screen goes with the layer.
 		if not is_inside_tree():
 			_input_off = false
+		if world_off and is_inside_tree() and get_viewport() != null:
+			get_viewport().disable_3d = false
 		layer.queue_free()
 	_screens_done = true
 

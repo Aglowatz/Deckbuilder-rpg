@@ -229,6 +229,32 @@ func _start_files_warmup() -> void:
 	LoadTiming.mark("town: %d files asked for on loader threads" % _files_warmup.requested())
 
 
+const WARM_VENDORS: Array[String] = ["VS-SABLE", "VS-TONIC", "VS-BEETSWORTH", "VS-THREADWELL", "VS-FENWICK", "VS-ALEMBIC"]
+
+
+func _make_ui_warmup() -> UiArtWarmup:
+	return UiArtWarmup.make(WARM_VENDORS, [_new_card_vendor_screen, func() -> OverlayScreen: return ItemVendorScreen.new(),
+		func() -> OverlayScreen: return DeckbuilderScreen.new(), func() -> OverlayScreen: return QuestLogScreen.new(), _new_map_screen] as Array[Callable])
+
+
+func _new_map_screen() -> OverlayScreen:
+	var screen: FastTravelScreen = FastTravelScreen.new()
+	screen.here = FastTravel.TOWN
+	return screen
+
+
+## Dec 31 (Part D): at the start of a build behind the loading screen, the warm-up's pictures (menu backgrounds, the vendors' stage
+## art, the first card thumbnails) are asked for on loader threads; its screens wait for `release_screens` at the end of the build.
+## Before, pictures and screens started together at the end, and the screens read their pictures on the main thread.
+func _start_ui_warmup() -> void:
+	if _warmup != null or not _staged_build:
+		return
+	_warmup = _make_ui_warmup()
+	_warmup.hold_screens = true
+	_warmup.start_now()
+	add_child(_warmup)
+
+
 ## What is only known at the end of the build: characters added by the later steps, and the cave arrival's portraits.
 func _warm_late_files() -> void:
 	if _files_warmup == null:
@@ -260,11 +286,24 @@ func load_progress() -> float:
 	return clampf(float(_build_steps_done) / float(BUILD_STEPS), 0.0, 1.0)
 
 
+## Dec 31 (Part D): a step hands the frame back only when STAGE_YIELD_MS of work has been done since the last hand-back. Each
+## hand-back waits for the display (16 ms and more), and two thirds of the 37 steps are short: they cost more in waiting than in work.
+const STAGE_YIELD_MS: float = 24.0
+var _last_yield_usec: int = 0
+
+
+static func stage_yields(last_yield_usec: int, now_usec: int) -> bool:
+	return last_yield_usec <= 0 or float(now_usec - last_yield_usec) / 1000.0 >= STAGE_YIELD_MS
+
+
 func _stage(label: String) -> void:
 	LoadTiming.mark(label)
 	_build_steps_done += 1
 	if _staged_build and is_inside_tree():
+		if not stage_yields(_last_yield_usec, Time.get_ticks_usec()):
+			return
 		await get_tree().process_frame
+		_last_yield_usec = Time.get_ticks_usec()
 
 
 ## Art import Oct 29: the town gets louder - one Path banner (TOWN-SHEET-FREED-BANNERS) hangs from a lamp post of the square for each freed
@@ -406,6 +445,7 @@ func _ready() -> void:
 	_ensure_input_actions()
 	add_child(WorldLook.environment(&"day"))
 	add_child(WorldLook.sun(&"day"))
+	_start_ui_warmup()
 	await _stage("town: session + music")
 	town.build(self)
 	await _stage("town: TownBuilder.build")
@@ -547,11 +587,13 @@ func _ready() -> void:
 	# Menu paintings and the town vendors' stage pictures load on a thread a moment after arriving (Phase 2 cycle 5, performance).
 	# Daytime Oct 19: the screens opened first (Sable, Tilly Tonic's item stall, the Deck Station) are built once too, after the character screen.
 	# v0.4.2: added once the town is built, so those builds also happen behind the loading screen (SceneManager waits for them).
-	_warmup = UiArtWarmup.make(["VS-SABLE", "VS-TONIC", "VS-BEETSWORTH", "VS-THREADWELL", "VS-FENWICK", "VS-ALEMBIC"],
-		[_new_card_vendor_screen, func() -> OverlayScreen: return ItemVendorScreen.new(), func() -> OverlayScreen: return DeckbuilderScreen.new()] as Array[Callable])
-	if _staged_build:
-		_warmup.start_now()  # behind the loading screen, not 2 s after it lifts
-	add_child(_warmup)
+	# Dec 31 (Part D): behind the loading screen the warm-up exists since the start of the build (`_start_ui_warmup`: its pictures
+	# were asked for then); here its screens are let go. The map and the quest log are built once too (their first open cost
+	# 277 and 117 ms in the critic's run).
+	if _warmup == null:
+		_warmup = _make_ui_warmup()
+		add_child(_warmup)
+	_warmup.release_screens()
 	if _staged_build:
 		_warm_late_files()
 	LoadTiming.mark("town: _ready end")
@@ -2844,6 +2886,7 @@ func _open_deck_builder_anywhere() -> void:
 	if _locked or dialogue.active:
 		return
 	var screen: DeckbuilderScreen = DeckbuilderScreen.new()
+	screen.defer_list = true  # Dec 31 (Part D): the opening frame is shorter; the list's rows come in the next one
 	_open_overlay(screen)
 	screen.closed.connect(_close_overlay)
 

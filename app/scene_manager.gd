@@ -210,6 +210,10 @@ func change_scene(path: String, fade_time: float = FADE_TIME) -> void:
 	var threaded: bool = not resume and loads_threaded(path)
 	if threaded:
 		ResourceLoader.load_threaded_request(path, "PackedScene", true)
+	# Dec 31 (Part D): so do the files its build reads (AreaPrefetch: a list recorded per area). After the scene's own request, so
+	# the scene is not kept waiting behind them.
+	if not resume and area != current_area:
+		AreaPrefetch.start(area)
 	if screen != null and not resume:
 		# Dec 5 night (Part C3): the loading screen fades in straight over the old picture (it used to wait for the colour fade first)
 		screen.modulate.a = 0.0
@@ -395,6 +399,7 @@ func _end_transition() -> void:
 	busy = false
 	_set_phase("")
 	SolidMask.go_live(get_tree().current_scene)  # Dec 26 (Part B): the baked barriers apply from here, not while the area builds
+	_prefetch_release_at = Time.get_ticks_msec() + int(AreaPrefetch.HOLD_SECONDS * 1000.0)  # Dec 31 (Part D)
 	GameLog.step("scene", "%s revealed" % _target)
 	GameLog.scene_revealed(_target)
 	revealed.emit()
@@ -554,7 +559,16 @@ func _watch_reveal(what: String) -> void:
 	last_load = {"scene": what, "load_ms": LoadTiming.finish(), "worst_ms": 0.0}
 
 
+## Dec 31 (Part D): when the prefetched files are let go (ticks in ms; 0 = nothing to let go).
+var _prefetch_release_at: int = 0
+
+
 func _process(_delta: float) -> void:
+	if AreaPrefetch.busy():
+		AreaPrefetch.tick()
+		if not busy and _prefetch_release_at > 0 and Time.get_ticks_msec() >= _prefetch_release_at:
+			_prefetch_release_at = 0
+			AreaPrefetch.release()
 	if busy:
 		_watch_transition()
 	if _reveal_watch_left <= 0.0:

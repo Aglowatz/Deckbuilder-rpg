@@ -6,8 +6,9 @@ extends Control
 
 ## Nov 2 pass, Part 3: 1.6 -> 1.0 s (the dungeon map's whole change was the hold; with the fades it never flashes; the loading-screen test wants at least 1.0).
 const MIN_SECONDS: float = 1.0
-const FADE_IN: float = 0.28
-const FADE_OUT: float = 0.4
+## Dec 31 (Part D): 0.28 / 0.4 before; both fades count as waiting.
+const FADE_IN: float = 0.2
+const FADE_OUT: float = 0.28
 const TIP_WIDTH: float = 1380.0
 const SPIN_DEGREES_PER_SECOND: float = 55.0
 
