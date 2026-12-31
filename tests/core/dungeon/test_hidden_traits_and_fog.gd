@@ -107,7 +107,12 @@ func test_old_saves_keep_cleared_dungeons_revealed() -> void:
 
 func test_a_fogged_node_shows_a_question_mark_and_no_name() -> void:
 	var map: DungeonMap = TrialOfTheHollow.build_map()
-	var node: DungeonMap.MapNode = map.nodes[map.nodes.size() - 1]
+	# Dec 31 (Part F): a room of a usual kind now shows its kind; the "?" is kept by the secrets (here the Hollow Well, an offer)
+	var node: DungeonMap.MapNode = null
+	for candidate: DungeonMap.MapNode in map.nodes:
+		if candidate.kind == DungeonMap.Kind.CHALLENGE:
+			node = candidate
+	assert_not_null(node, "the cave has its Well")
 	var button: MapNodeButton = MapNodeButton.new()
 	button.fogged = true
 	button.setup(node, false, false)

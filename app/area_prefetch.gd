@@ -6,6 +6,8 @@ extends RefCounted
 ## recorded from a real load by `bash tools/prefetch_record.sh` (re-run it after an art import; a path that no longer exists is
 ## skipped). Nothing is asked for in Safe Mode or with WAYWARD_NO_THREAD_LOADS (`SceneWarmup.threads_allowed`).
 ## The loaded files are held until the scene has been revealed (it then holds what it uses) and let go a moment later.
+## Two rules, both from a hang found the same day (the map check, Part F): nothing here waits for a loader thread, and
+## SceneManager builds the next scene only once `loading()` is 0. It asks only on the way in from the title.
 
 const PATH: String = "res://data/loading/prefetch.json"
 ## Only plain asset files are read on threads: no scripts, no scenes with scripts.
@@ -73,23 +75,59 @@ static func start(area: String) -> int:
 	return _asked
 
 
-## Takes over every file that has arrived (they stay in memory while held). With `all`, the ones still loading are waited for by
-## nobody: their request is finished when they are next looked at.
+## Takes over every file that has arrived (they stay in memory while held). Nothing here ever waits for a loader thread: the
+## main thread blocked on a file whose thread was itself waiting for the main thread, and the game hung on the third area of a
+## quick journey (town, a zone, the next zone; found by the map check, Dec 31 Part F). With `all`, the files still loading are
+## given up: they move to `_late`, are looked at again every frame, and are let go the moment they arrive.
 static func _collect(all: bool = false) -> void:
 	for index: int in range(_pending.size() - 1, -1, -1):
 		var path: String = _pending[index]
 		var status: ResourceLoader.ThreadLoadStatus = ResourceLoader.load_threaded_get_status(path)
-		if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS and not all:
+		if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			if all:
+				_late.append(path)
+				_pending.remove_at(index)
 			continue
-		if status == ResourceLoader.THREAD_LOAD_LOADED or status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-			var resource: Resource = ResourceLoader.load_threaded_get(path)  # in progress: waits for this one file
+		if status == ResourceLoader.THREAD_LOAD_LOADED:
+			var resource: Resource = ResourceLoader.load_threaded_get(path)  # loaded: returns at once
 			if resource != null:
 				_held.append(resource)
 		_pending.remove_at(index)
 
 
+## The files given up while still loading: each request is closed (taken and dropped) once its thread is done.
+static var _late: Array[String] = []
+
+
+static func _close_late() -> void:
+	for index: int in range(_late.size() - 1, -1, -1):
+		var status: ResourceLoader.ThreadLoadStatus = ResourceLoader.load_threaded_get_status(_late[index])
+		if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			continue
+		if status == ResourceLoader.THREAD_LOAD_LOADED:
+			ResourceLoader.load_threaded_get(_late[index])
+		_late.remove_at(index)
+
+
+static func late() -> int:
+	return _late.size()
+
+
+## How many asked-for files are still being read by a loader thread (the ones given up included). SceneManager lets them finish
+## before it builds the next scene: the main thread never asks for a file a thread is half way through.
+static func loading() -> int:
+	tick()
+	return _pending.size() + _late.size()
+
+
+## The longest SceneManager waits for the threads (ms). Past it the build starts anyway and the log says so.
+const WAIT_LIMIT_MS: int = 15000
+
+
 ## Called every frame by SceneManager while files are pending or held.
 static func tick() -> void:
+	if not _late.is_empty():
+		_close_late()
 	if not _pending.is_empty():
 		_collect()
 		if _pending.is_empty() and _asked > 0:
@@ -105,7 +143,7 @@ static func held() -> int:
 
 
 static func busy() -> bool:
-	return not _pending.is_empty() or not _held.is_empty()
+	return not _pending.is_empty() or not _held.is_empty() or not _late.is_empty()
 
 
 ## The scene is up and holds what it uses: the prefetch lets go of its copies.

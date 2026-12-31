@@ -53,8 +53,45 @@ var _pulse: Tween
 
 
 ## Overnight Nov 3-4, Part B8: a node never stepped on in this save: a "?" medallion and "???" for a name (set before it enters the tree).
+## Dec 31 (Part F): a room of a usual kind shows what kind it is even so - its medallion, dimmed, and the kind for a name ("Fight",
+## "Rest"...). Who or what exactly waits there still shows only when the party stands on it. The other kinds (an offer or a
+## challenge, a rescue) keep the "?" and "???": those are the dungeon's secrets.
 const FOG_TITLE: String = "???"
+const KIND_LABELS: Dictionary = {
+	DungeonMap.Kind.BATTLE: "Fight",
+	DungeonMap.Kind.ELITE: "Elite fight",
+	DungeonMap.Kind.BOSS: "Boss",
+	DungeonMap.Kind.SHRINE: "Rest",
+	DungeonMap.Kind.EVENT: "Event",
+	DungeonMap.Kind.TREASURE: "Treasure",
+}
+## The order of the map key.
+const KEY_ORDER: Array[int] = [DungeonMap.Kind.BATTLE, DungeonMap.Kind.ELITE, DungeonMap.Kind.BOSS, DungeonMap.Kind.SHRINE, DungeonMap.Kind.EVENT, DungeonMap.Kind.TREASURE]
+const SECRET_LABEL: String = "Secret"
 var fogged: bool = false
+
+
+## True for a kind an unvisited room still shows (the usual ones); false for the kinds that stay a "?".
+static func shows_kind_unvisited(kind: int) -> bool:
+	return KIND_LABELS.has(kind)
+
+
+## The name under an unvisited room.
+static func unvisited_title(kind: int) -> String:
+	return str(KIND_LABELS.get(kind, FOG_TITLE))
+
+
+## The medallion (or, without one, the glyph) of a kind, `side` pixels wide: the map key draws its rows with it.
+static func kind_icon(kind: int, side: float) -> Control:
+	var icon: TextureRect = IconArt.rect(str(NODE_ICONS.get(kind, "")), side)
+	if icon != null:
+		return icon
+	return CardIcons.glyph(CardIcons.ui(str(KIND_ICONS.get(kind, "map"))), UIStyle.PARCHMENT, Vector2(side, side))
+
+
+## True while this node shows its kind but not its name (unvisited, of a usual kind).
+func kind_only() -> bool:
+	return fogged and map_node != null and shows_kind_unvisited(map_node.kind)
 ## Fable Nov 21 castle: on a route-planning map a room still ahead of the party shows what it is (no padlock, lightly dimmed); only a
 ## room the party can no longer reach wears the padlock.
 var ahead: bool = false
@@ -79,7 +116,7 @@ func _ready() -> void:
 	# Batch 17 (Nov 18): the Hollow Well (the tutorial dungeon's offer) has its own medallion
 	if map_node.kind == DungeonMap.Kind.CHALLENGE and map_node.challenge_id == TrialOfTheHollow.CHALLENGE_ID and IconArt.has(NodeCard.WELL_ICON):
 		medallion_id = NodeCard.WELL_ICON
-	if fogged:
+	if fogged and not kind_only():
 		var mark: Label = UIKit.label("?", &"", 64, UIStyle.PARCHMENT, HORIZONTAL_ALIGNMENT_CENTER)
 		mark.name = "FogMark"
 		mark.add_theme_font_override("font", UIStyle.font_title())
@@ -97,7 +134,7 @@ func _ready() -> void:
 		_glyph.position = Vector2(DIAMETER - 60.0, DIAMETER - 60.0) * 0.5
 		_glyph.size = Vector2(60, 60)
 		add_child(_glyph)
-	var shown_title: String = FOG_TITLE if fogged else map_node.title
+	var shown_title: String = unvisited_title(map_node.kind) if fogged else map_node.title
 	_name_label = UIKit.label(shown_title, &"", 20, UIStyle.PARCHMENT, HORIZONTAL_ALIGNMENT_CENTER)
 	_name_label.add_theme_font_override("font", UIStyle.font_bold())
 	# Two short lines at most (an ellipsis after that), so neighbouring nodes never run their names together; the name sits on a small dark plate so it reads on any painted map.
@@ -154,10 +191,14 @@ func _apply_medallion_state(border: Color) -> void:
 	# The start node is where the hero came in: never shown as locked.
 	var unreachable: bool = not available and not cleared and map_node.kind != DungeonMap.Kind.START and not ahead
 	_medallion.modulate = Color(0.62, 0.62, 0.68) if unreachable else (Color(0.9, 0.9, 0.93) if ahead and not available and not cleared else Color.WHITE)
+	if kind_only():
+		# Dec 31 (Part F): an unvisited room - its kind shows, a shade darker than a known one, and with no padlock over it (the
+		# padlock would cover the very icon this is about; "???" rooms never had one either)
+		_medallion.modulate = Color(0.56, 0.56, 0.64) if unreachable else Color(0.86, 0.86, 0.9)
 	if _done_stamp != null:
 		_done_stamp.visible = cleared
 	if _locked_stamp != null:
-		_locked_stamp.visible = unreachable
+		_locked_stamp.visible = unreachable and not kind_only()
 	var radius: int = int(_medallion.size.x * 0.5)
 	var ring_style: StyleBoxFlat = UIStyle.box(Color(0, 0, 0, 0), border, 5, radius, 12) if available else UIStyle.box(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, radius, 0)
 	_ring.add_theme_stylebox_override("panel", ring_style)

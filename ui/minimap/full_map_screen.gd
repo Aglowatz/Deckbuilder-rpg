@@ -381,6 +381,36 @@ func _to_screen(world_xz: Vector2) -> Vector2:
 	return _main_screen.position + (cell - _main_cells.position) * (_main_screen.size.x / _main_cells.size.x)
 
 
+## The part of `frame` a name or a marker may use: the main map without the strip under the painted frame's lip.
+func _clear_frame(frame: Rect2) -> Rect2:
+	if frame == _main_screen and _map_frame != null and _map_frame.visible:
+		return frame.grow(-(MAP_FRAME_LIP - 4.0))
+	return frame
+
+
+## A marker's place on the screen: its world place, pulled inside the visible part of its frame when the place lies at the very
+## edge of the map (a road out of the area), so its icon is whole instead of half under the frame.
+func _marker_at(world_xz: Vector2, radius: float) -> Vector2:
+	var at: Vector2 = _to_screen(world_xz)
+	var room: Rect2 = _clear_frame(_frame_of(world_xz)).grow(-(radius + 4.0))
+	if room.size.x <= 0.0 or room.size.y <= 0.0:
+		return at
+	return Vector2(clampf(at.x, room.position.x, room.end.x), clampf(at.y, room.position.y, room.end.y))
+
+
+## Dec 31 (Part F): what the last draw put where, for the map check (tools/dec31_map_check): the visible opening of the main map
+## and of the inset, every marker ({label, at, radius}) and every written name ({text, box}), in the canvas's own coordinates,
+## and the transform from those to the screen.
+var _drawn_markers: Array[Dictionary] = []
+var _drawn_names: Array[Dictionary] = []
+
+
+func layout_report() -> Dictionary:
+	return {"main": _clear_frame(_main_screen), "inset": _inset_screen,
+		"markers": _drawn_markers.duplicate(), "names": _drawn_names.duplicate(),
+		"to_screen": _canvas.get_global_transform() if _canvas != null else Transform2D.IDENTITY}
+
+
 ## The frame (main map or inset) the world point (x, z) is drawn in: names stay inside it.
 func _frame_of(world_xz: Vector2) -> Rect2:
 	var cell: Vector2 = (world_xz - _fog.origin) / FogOfWar.CELL
@@ -420,6 +450,10 @@ var _picture_layers: Array[ColorRect] = [null, null]
 ## Fable Nov 20 day (Part 2): the painted frame round the map (UI-MAP-FRAME: lead and gold, the strip of Path panes along its top,
 ## the compass in its corner). Its middle is empty; it is laid over the map's edge, FRAME_GROW pixels wider than the map on each side
 ## (left, top, right, bottom) so its opening is the map.
+## Dec 31 (Part F, the critic's a1080_23: "he Verdant Dump", "The Endless Buffe"): the frame's inner lip lies over the outer
+## pixels of the map, so a name clamped 4 px inside the map lost its first or last letter under it. Names (and the marker of a
+## place right at the edge) keep MAP_FRAME_LIP pixels clear of the map's edge while the frame is on, 4 without it.
+const MAP_FRAME_LIP: float = 18.0
 const MAP_FRAME_FACTOR: float = 0.5
 const MAP_FRAME_GROW: Vector4 = Vector4(54.0, 50.0, 54.0, 42.0)
 var _map_frame: Panel = null
@@ -571,6 +605,8 @@ func _draw_map() -> void:
 	_inset_cells = placed["inset_cells"] as Rect2
 	_inset_screen = placed["inset_screen"] as Rect2
 	var scale_px: float = _main_screen.size.x / _main_cells.size.x
+	_drawn_markers = []
+	_drawn_names = []
 	_draw_board(_main_cells, _main_screen)
 	var title_font: Font = UIStyle.font_bold()
 	var taken: Array[Rect2] = []
@@ -588,7 +624,7 @@ func _draw_map() -> void:
 	# the district names, written across each district clear of the icons (a quiet, wide-set label; the place names keep clear of them)
 	var early_radius: float = clampf(scale_px * 2.2, 9.0, 16.0)
 	for poi: MapPoi in MapView.visible_pois(_pois, _fog):
-		var icon_at: Vector2 = _to_screen(Vector2(poi.pos.x, poi.pos.z))
+		var icon_at: Vector2 = _marker_at(Vector2(poi.pos.x, poi.pos.z), early_radius)
 		taken.append(Rect2(icon_at - Vector2(early_radius, early_radius) * 0.9, Vector2(early_radius, early_radius) * 1.8))
 	for district: Dictionary in districts:
 		var world: Rect2 = district.get("rect", Rect2()) as Rect2
@@ -596,7 +632,7 @@ func _draw_map() -> void:
 			continue
 		var name_text: String = str(district.get("name", "")).to_upper()
 		var size: Vector2 = title_font.get_string_size(name_text, HORIZONTAL_ALIGNMENT_LEFT, -1, DISTRICT_FONT)
-		var frame: Rect2 = _frame_of(world.get_center()).grow(-4.0)
+		var frame: Rect2 = _clear_frame(_frame_of(world.get_center())).grow(-4.0)
 		var corner: Vector2 = _to_screen(world.get_center()) - Vector2(size.x * 0.5, size.y * 0.5)
 		corner.x = clampf(corner.x, frame.position.x, maxf(frame.position.x, frame.end.x - size.x))
 		corner.y = clampf(corner.y, frame.position.y, maxf(frame.position.y, frame.end.y - size.y))
@@ -613,13 +649,15 @@ func _draw_map() -> void:
 			if not clash:
 				break
 		taken.append(name_box)
+		_drawn_names.append({"text": name_text, "box": name_box})
 		_canvas.draw_string_outline(title_font, name_box.position + Vector2(0, size.y - 4.0), name_text, HORIZONTAL_ALIGNMENT_LEFT, -1, DISTRICT_FONT, 6, Color(0.03, 0.02, 0.05, 0.85))
 		_canvas.draw_string(title_font, name_box.position + Vector2(0, size.y - 4.0), name_text, HORIZONTAL_ALIGNMENT_LEFT, -1, DISTRICT_FONT, Color(0.98, 0.9, 0.66, 0.92))
 	var icon_radius: float = clampf(scale_px * 2.2, 9.0, 16.0)
 	var shown: Array[MapPoi] = MapView.visible_pois(_pois, _fog)
 	_hint_spots = []
 	for poi: MapPoi in shown:
-		var at: Vector2 = _to_screen(Vector2(poi.pos.x, poi.pos.z))
+		var at: Vector2 = _marker_at(Vector2(poi.pos.x, poi.pos.z), icon_radius)
+		_drawn_markers.append({"label": poi.label, "at": at, "radius": icon_radius, "kind": int(poi.kind)})
 		if not poi.dungeon_id.is_empty():
 			_hint_spots.append({"at": at, "radius": icon_radius * 1.35 + 8.0, "id": poi.dungeon_id})
 		if poi.kind == MapPoi.Kind.DUNGEON:
@@ -645,7 +683,7 @@ func _draw_map() -> void:
 				_canvas.draw_dashed_line(last, next, colour, 2.5, 6.0, true)
 				last = next
 	if _ping != null and _ping_left > 0.0:
-		var ping_at: Vector2 = _to_screen(Vector2(_ping.pos.x, _ping.pos.z))
+		var ping_at: Vector2 = _marker_at(Vector2(_ping.pos.x, _ping.pos.z), icon_radius)
 		var phase: float = fmod(PING_SECONDS - _ping_left, 1.0)
 		_canvas.draw_arc(ping_at, icon_radius * (1.4 + phase * 2.2), 0.0, TAU, 48, Color(1.0, 0.85, 0.35, 1.0 - phase), 4.0, true)
 		_canvas.draw_arc(ping_at, icon_radius * 1.4, 0.0, TAU, 48, Color(1.0, 0.85, 0.35, 0.9), 3.0, true)
@@ -655,6 +693,9 @@ func _draw_map() -> void:
 			var ping_font: Font = UIStyle.font_bold()
 			var width: float = ping_font.get_string_size(_ping.label, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
 			var at_text: Vector2 = ping_at + Vector2(-width * 0.5, icon_radius + 16.0)
+			var ping_room: Rect2 = _clear_frame(_frame_of(Vector2(_ping.pos.x, _ping.pos.z))).grow(-4.0)
+			at_text.x = clampf(at_text.x, ping_room.position.x, maxf(ping_room.position.x, ping_room.end.x - width))
+			at_text.y = minf(at_text.y, ping_room.end.y - 2.0)
 			_canvas.draw_string_outline(ping_font, at_text, _ping.label, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 5, Color(0.03, 0.02, 0.05, 0.95))
 			_canvas.draw_string(ping_font, at_text, _ping.label, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UIStyle.GOLD)
 	# Overnight Oct 30-31 (mid-game critic #9): every revealed place is named under its icon (vendors, the Hall of Records, roads, dungeons),
@@ -669,7 +710,7 @@ func _draw_map() -> void:
 	for poi: MapPoi in ordered:
 		if poi.objective or poi.label.strip_edges() == "":
 			continue
-		var at: Vector2 = _to_screen(Vector2(poi.pos.x, poi.pos.z))
+		var at: Vector2 = _marker_at(Vector2(poi.pos.x, poi.pos.z), icon_radius)
 		_name_spots.append({"at": at, "radius": icon_radius * 1.35 + 6.0, "label": poi.label})
 		if not MAJOR_LABEL_KINDS.has(poi.kind) and scale_px < MINOR_LABEL_MIN_SCALE:
 			continue
@@ -679,10 +720,11 @@ func _draw_map() -> void:
 		if written.has(name_key):
 			continue
 		var extent: Vector2 = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 15)
-		var box: Rect2 = place_label(at, extent + Vector2(0, 4), icon_radius, frame_now, taken)
+		var box: Rect2 = place_label(at, extent + Vector2(0, 4), icon_radius, _clear_frame(frame_now), taken)
 		if box.size == Vector2.ZERO:
 			continue
 		taken.append(box)
+		_drawn_names.append({"text": text, "box": box})
 		written[name_key] = true
 		_canvas.draw_string_outline(font, box.position + Vector2(0, extent.y - 2.0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 5, Color(0.03, 0.02, 0.05, 0.95))
 		_canvas.draw_string(font, box.position + Vector2(0, extent.y - 2.0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UIStyle.PARCHMENT)

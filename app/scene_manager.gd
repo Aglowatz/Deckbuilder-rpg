@@ -211,8 +211,10 @@ func change_scene(path: String, fade_time: float = FADE_TIME) -> void:
 	if threaded:
 		ResourceLoader.load_threaded_request(path, "PackedScene", true)
 	# Dec 31 (Part D): so do the files its build reads (AreaPrefetch: a list recorded per area). After the scene's own request, so
-	# the scene is not kept waiting behind them.
-	if not resume and area != current_area:
+	# the scene is not kept waiting behind them. Only on the way in from the title (no area is live): measured later that day,
+	# with a world on screen the threads read slower than the build does itself (the Capital 0.8 s later, a return to town 1.4 s),
+	# and the build has to wait for them (see the wait below).
+	if not resume and area != current_area and current_area.is_empty():
 		AreaPrefetch.start(area)
 	if screen != null and not resume:
 		# Dec 5 night (Part C3): the loading screen fades in straight over the old picture (it used to wait for the colour fade first)
@@ -261,6 +263,21 @@ func change_scene(path: String, fade_time: float = FADE_TIME) -> void:
 		if ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_LOADED:
 			packed = ResourceLoader.load_threaded_get(path) as PackedScene
 		LoadTiming.mark("files loaded on threads")
+	# Dec 31 (found by the map check in Part F): the next scene is not built, and the area left behind does not let go of its
+	# art, while the prefetch's loader threads are still reading. Building at the same time hung the game for good on the third
+	# area of a quick journey (town, the Gainlands, the Buffet: the main thread and a loader thread each waiting for the other).
+	# The loading screen keeps turning meanwhile; the threads read side by side, so the wait is shorter than the build's own
+	# reading would have been.
+	if AreaPrefetch.loading() > 0:
+		var prefetch_from: int = Time.get_ticks_msec()
+		while AreaPrefetch.loading() > 0 and Time.get_ticks_msec() - prefetch_from < AreaPrefetch.WAIT_LIMIT_MS:
+			await get_tree().process_frame
+			_progress_usec = Time.get_ticks_usec()
+			if id != _transition_id:
+				return
+		if AreaPrefetch.loading() > 0:
+			GameLog.warn("load", "prefetch: %d file(s) still loading after %d ms; building anyway" % [AreaPrefetch.loading(), AreaPrefetch.WAIT_LIMIT_MS])
+		LoadTiming.mark("prefetched files arrived")
 	if packed != null:
 		error = get_tree().change_scene_to_packed(packed)
 	else:

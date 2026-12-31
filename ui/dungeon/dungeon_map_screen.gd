@@ -351,6 +351,82 @@ func node_known(node: DungeonMap.MapNode) -> bool:
 	return fog_key() in NEIGHBOUR_REVEAL and map.known_one_step_ahead(node.id)
 
 
+## Dec 31 (Part F): the first words of an unvisited room's hover text - its kind, when the map shows it.
+const UNVISITED_TEXT: Dictionary = {
+	DungeonMap.Kind.BATTLE: "A fight.",
+	DungeonMap.Kind.ELITE: "An elite fight: tougher than this dungeon's ordinary fights.",
+	DungeonMap.Kind.BOSS: "The boss of this dungeon.",
+	DungeonMap.Kind.SHRINE: "A place to rest: it restores HP.",
+	DungeonMap.Kind.EVENT: "An event: something to decide, not to fight.",
+	DungeonMap.Kind.TREASURE: "Treasure.",
+}
+
+
+static func unvisited_text(kind: int) -> String:
+	return str(UNVISITED_TEXT.get(kind, "Unknown."))
+
+
+## Dec 31 (Part F): the map key - one row for each usual kind of room this dungeon has (its medallion and its name), and
+## "Secret" for the "?" while a room of another kind has not been stepped on. [kind, label] rows; kind -1 is the "?".
+func map_key_rows() -> Array[Array]:
+	var rows: Array[Array] = []
+	if map == null:
+		return rows
+	var present: Dictionary = {}
+	var secret: bool = false
+	for node: DungeonMap.MapNode in map.nodes:
+		if node.hidden or node.kind == DungeonMap.Kind.START:
+			continue
+		if MapNodeButton.shows_kind_unvisited(node.kind):
+			present[node.kind] = true
+		elif not node_known(node):
+			secret = true
+	for kind: int in MapNodeButton.KEY_ORDER:
+		if present.has(kind):
+			rows.append([kind, str(MapNodeButton.KIND_LABELS[kind])])
+	if secret:
+		rows.append([-1, MapNodeButton.SECRET_LABEL])
+	return rows
+
+
+const KEY_ICON: float = 30.0
+
+
+## The key as a small dark panel, `width` pixels wide (the side band of a painted map; the corner of a drawn one).
+func _build_map_key(width: float) -> PanelContainer:
+	var rows: Array[Array] = map_key_rows()
+	if rows.is_empty():
+		return null
+	var panel: PanelContainer = UIKit.panel(&"DarkPanel")
+	panel.name = "MapKey"
+	panel.custom_minimum_size = Vector2(width, 0.0)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var column: VBoxContainer = UIKit.vbox(3)
+	panel.add_child(column)
+	var heading: Label = UIKit.label("Map key", &"", 16, UIStyle.GOLD)
+	heading.add_theme_font_override("font", UIStyle.font_bold())
+	column.add_child(heading)
+	for row: Array in rows:
+		var line: HBoxContainer = UIKit.hbox(6)
+		line.name = "Key_%s" % str(row[1]).replace(" ", "")
+		if int(row[0]) < 0:
+			var mark: Label = UIKit.label("?", &"", 24, UIStyle.PARCHMENT, HORIZONTAL_ALIGNMENT_CENTER)
+			mark.add_theme_font_override("font", UIStyle.font_title())
+			mark.custom_minimum_size = Vector2(KEY_ICON, KEY_ICON)
+			mark.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			line.add_child(mark)
+		else:
+			var icon: Control = MapNodeButton.kind_icon(int(row[0]), KEY_ICON)
+			icon.custom_minimum_size = Vector2(KEY_ICON, KEY_ICON)
+			icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			line.add_child(icon)
+		var word: Label = UIKit.label(str(row[1]), &"", 16, UIStyle.PARCHMENT)
+		word.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		line.add_child(word)
+		column.add_child(line)
+	return panel
+
+
 ## Fable Nov 21 castle: the dungeons whose every room is shown from the start.
 const ROUTE_PLANNING: Array[String] = ["D-PC"]  # Fable Nov 24 (Part 4): the Shuffled Halls show "?" for a room never stepped on, like the other dungeons
 
@@ -468,6 +544,10 @@ func _build_hud() -> void:
 	var gold: Label = UIKit.label(str(Session.gold), &"", 30, UIStyle.GOLD)
 	gold.add_theme_font_override("font", UIStyle.font_title())
 	gold_row.add_child(gold)
+	var plain_key: PanelContainer = _build_map_key(150.0)  # Dec 31 (Part F): the map key, under the HP panel
+	if plain_key != null:
+		plain_key.position = Vector2(34, 130)
+		add_child(plain_key)
 	var info: PanelContainer = UIKit.panel()
 	info.position = Vector2(400, 900)
 	info.custom_minimum_size = Vector2(1120, 150)
@@ -522,12 +602,14 @@ func _on_node_hovered(id: int) -> void:
 	_hovered_id = id
 	var node: DungeonMap.MapNode = map.node(id)
 	if not node_known(node):
-		_info_title.text = MapNodeButton.FOG_TITLE
+		# Dec 31 (Part F): a room of a usual kind says what kind it is; the rest stays unknown
+		_info_title.text = MapNodeButton.unvisited_title(node.kind)
+		var what: String = unvisited_text(node.kind)
 		# Fable Nov 12d (critic): "Step on it" on a room that cannot be reached yet invited a click that does nothing.
 		if map.is_available(id):
-			_info_body.text = "Unknown. Step on it to find out what waits there." + ("\n" + node_go_hint() if not _busy else "")
+			_info_body.text = "%s Step on it to find out what waits there." % what + ("\n" + node_go_hint() if not _busy else "")
 		else:
-			_info_body.text = "Unknown. You can't reach it yet: clear a room that leads to it."
+			_info_body.text = "%s You can't reach it yet: clear a room that leads to it." % what
 		if _art != null:
 			_place_info(node)
 		return
@@ -1126,6 +1208,9 @@ func _build_art_hud() -> void:
 	var gold: Label = UIKit.label(str(Session.gold), &"", 24, UIStyle.GOLD)
 	gold.add_theme_font_override("font", UIStyle.font_title())
 	gold_row.add_child(gold)
+	var key: PanelContainer = _build_map_key(134.0)  # Dec 31 (Part F): what the medallions mean, in the side band
+	if key != null:
+		band.add_child(key)
 	var buttons: VBoxContainer = UIKit.vbox(8)
 	buttons.position = Vector2(8.0, 1080.0 - 2.0 * 60.0 - 8.0)
 	add_child(buttons)

@@ -79,8 +79,42 @@ func test_the_scene_manager_starts_the_prefetch_for_a_new_area_only() -> void:
 	var request: int = source.find("ResourceLoader.load_threaded_request(path, \"PackedScene\", true)")
 	var prefetch: int = source.find("AreaPrefetch.start(area)")
 	assert_true(request > 0 and prefetch > request, "the scene's own files are asked for first, then the area's")
-	assert_true(source.contains("if not resume and area != current_area:\n\t\tAreaPrefetch.start(area)"), "not for a parked scene coming back, not inside one area")
+	assert_true(source.contains("if not resume and area != current_area and current_area.is_empty():\n\t\tAreaPrefetch.start(area)"),
+		"not for a parked scene coming back, not inside one area, and only on the way in from the title")
 	assert_true(source.contains("AreaPrefetch.release()"))
+
+
+## Found by the map check (Part F): town, the Gainlands, then the Buffet hung for good - the next scene was built, and the area
+## left behind let go of its art, while the prefetch's loader threads were still reading.
+func test_the_next_scene_is_built_only_after_the_loader_threads_are_done() -> void:
+	var source: String = FileAccess.get_file_as_string("res://app/scene_manager.gd")
+	var wait: int = source.find("while AreaPrefetch.loading() > 0 and Time.get_ticks_msec() - prefetch_from < AreaPrefetch.WAIT_LIMIT_MS:")
+	var build: int = source.find("error = get_tree().change_scene_to_packed(packed)")
+	var release: int = source.find("AreaCaches.release()")
+	assert_true(wait > 0, "the transition waits for the prefetch")
+	assert_true(build > wait, "before it builds the scene")
+	assert_true(release > wait, "and before the old area's art is let go")
+	var prefetch: String = FileAccess.get_file_as_string("res://app/area_prefetch.gd")
+	var collect: String = prefetch.substr(prefetch.find("static func _collect("), 900)
+	assert_true(collect.contains("if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:\n\t\t\tif all:\n\t\t\t\t_late.append(path)"), "a file still loading is given up, never waited for")
+	assert_eq(collect.count("load_threaded_get(path)"), 1, "the only get is of a file that has arrived")
+
+
+func test_files_given_up_are_closed_when_they_arrive() -> void:
+	if not SceneWarmup.threads_allowed():
+		pass_test("loader threads are off in this run")
+		return
+	AreaPrefetch.release()
+	var asked: int = AreaPrefetch.start("start")
+	AreaPrefetch.release()  # at once: whatever is still loading is given up
+	assert_eq(AreaPrefetch.pending(), 0)
+	assert_eq(AreaPrefetch.held(), 0)
+	var waited: int = 0
+	while AreaPrefetch.loading() > 0 and waited < 1200:
+		await get_tree().process_frame
+		waited += 1
+	assert_eq(AreaPrefetch.loading(), 0, "the %d asked-for files were all closed (%d frames)" % [asked, waited])
+	assert_false(AreaPrefetch.busy())
 
 
 class CountingScreen:
