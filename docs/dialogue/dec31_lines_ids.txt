@@ -26,3 +26,17 @@ ui/battle/battle_screen.gd::defeat_recap_lines/never_attacked
 ui/battle/battle_screen.gd::defeat_recap_lines/never_blocked
 app/game_session.gd::FIRST_BOSS_PRIZE_TITLE
 app/game_session.gd::FIRST_BOSS_PRIZE_NOTE
+ui/dungeon/map_node_button.gd::KIND_LABELS/BATTLE
+ui/dungeon/dungeon_map_screen.gd::UNVISITED_TEXT/BATTLE
+ui/dungeon/map_node_button.gd::KIND_LABELS/ELITE
+ui/dungeon/dungeon_map_screen.gd::UNVISITED_TEXT/ELITE
+ui/dungeon/map_node_button.gd::KIND_LABELS/BOSS
+ui/dungeon/dungeon_map_screen.gd::UNVISITED_TEXT/BOSS
+ui/dungeon/map_node_button.gd::KIND_LABELS/SHRINE
+ui/dungeon/dungeon_map_screen.gd::UNVISITED_TEXT/SHRINE
+ui/dungeon/map_node_button.gd::KIND_LABELS/EVENT
+ui/dungeon/dungeon_map_screen.gd::UNVISITED_TEXT/EVENT
+ui/dungeon/map_node_button.gd::KIND_LABELS/TREASURE
+ui/dungeon/dungeon_map_screen.gd::UNVISITED_TEXT/TREASURE
+ui/dungeon/map_node_button.gd::SECRET_LABEL
+ui/dungeon/dungeon_map_screen.gd::map_key/heading

@@ -88,7 +88,9 @@ func test_every_edit_is_valid_against_the_shot_list() -> void:
 	var edits: Array[String] = _edit_files()
 	assert_gt(edits.size(), 0, "there is at least one edit")
 	for path: String in edits:
-		var errors: PackedStringArray = TrailerSchema.check_edit(path, SHOTS)
+		# an edit that names its own shot list (Trailer V4: trailer/shots/shots_v4.json) is checked against that one
+		var own: String = str((JSON.parse_string(FileAccess.get_file_as_string(path)) as Dictionary).get("shots", ""))
+		var errors: PackedStringArray = TrailerSchema.check_edit(path, SHOTS if own.is_empty() else "res://" + own)
 		assert_eq(errors.size(), 0, "%s:\n%s" % [path, "\n".join(errors)])
 
 
