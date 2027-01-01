@@ -52,7 +52,7 @@ function main() {
   const editPath = abs(args.edit);
   const edit = readJson(editPath);
   const listPath = abs(edit.shots || 'trailer/shots/shots_v5.json');
-  const problems = [...checkShotList(listPath), ...checkEdit(editPath, listPath)].filter((problem) => !/v5: unknown field/.test(problem)); // TEMP until the schema names v5
+  const problems = [...checkShotList(listPath), ...checkEdit(editPath, listPath)];
   if (problems.length) throw new Error(`the files have ${problems.length} problem(s):\n  ${problems.join('\n  ')}`);
   if (!edit.out || !edit.v5) throw new Error('a V5 edit needs "out" and a "v5" block');
   const formats = String(args.formats || 'steam').split(',').map((name) => name.trim()).filter(Boolean);

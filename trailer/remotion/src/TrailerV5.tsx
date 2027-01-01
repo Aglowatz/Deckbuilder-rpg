@@ -173,7 +173,7 @@ const CaptionV5View: React.FC<{ caption: CaptionV5; format: FormatName; edit: Ed
     const tint = color(caption.color, 'gold');
     const slam = interpolate(frame, [0, 7], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
     // the name: as wide as the longest Path name allows inside the safe area
-    const nameSize = steam ? 132 : Math.min(118, (width - 2 * marginX - 150) / (text.length * 0.74));
+    const nameSize = steam ? 132 : Math.min(100, (width - 2 * marginX - 150) / (text.length * 0.78));
     const iconSize = nameSize * 1.12;
     const tagSize = steam ? 62 : 50;
     const parts = caption.parts ?? (subText ? [{ text: subText, at: 0.25 }] : []);
@@ -226,8 +226,8 @@ const CaptionV5View: React.FC<{ caption: CaptionV5; format: FormatName; edit: Ed
     );
   }
 
-  const main = (steam ? 80 : 64) * (text.length > 34 ? 0.84 : 1);
-  const second = steam ? 56 : 46;
+  const main = (steam ? 88 : 68) * (text.length > 34 ? 0.84 : 1);
+  const second = steam ? 62 : 50;
   const tint = color(caption.color, 'parchment');
   const subFrom = 14;
   const subShow = interpolate(frame, [subFrom, subFrom + 5], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });

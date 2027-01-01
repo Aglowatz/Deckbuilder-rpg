@@ -152,14 +152,15 @@ def steam(cta):
     # 1 Welcome (0 - 8.0 s): the hero in Crosspath, a hard cut to a full board attacking, the world again
     t.append(clip('v4_walk_town', 0, 96, TUNE['town_a'], v5=merge(WORLD, {'push': 0.04})))
     t.append(clip('v5_recycle_b', 96, 336, TUNE['recb_attack'], v5={'flash': True}))
-    t.append(clip('v5_capital', 336, 480, TUNE['capital_a'], v5=merge(WORLD, {'push': 0.03})))
+    t.append(clip('v4_walk_town', 336, 480, TUNE['town_b'], v5=merge(WORLD, {'push': 0.03})))
     # 2 The story (8.0 - 17.6 s)
-    t.append(clip('v5_worldmap', 480, 672, TUNE['worldmap'], v5={'push': 0.06, 'flash': True}))
+    for index, zone in enumerate(('gain', 'buffet', 'dump', 'dna')):   # the four lands, a beat each
+        t.append(clip(f'v4_walk_{zone}', 480 + index * 48, 528 + index * 48, TUNE['glimpse'], v5=merge(WORLD, {'flash': index == 0})))
     t.append(clip('v5_primm', 672, 864, TUNE['primm'], v5={'zoom': 1.5, 'focus': TUNE['primm_focus'], 'push': 0.05}))
-    t.append(clip('v5_wake', 864, 960, TUNE['wake'], v5={'zoom': 1.12, 'push': 0.05}))
-    t.append(clip('v5_walk_forest', 960, 1056, TUNE['forest'], v5=WORLD))
+    t.append(clip('v5_wake', 864, 960, TUNE['wake'], v5={'zoom': 1.3, 'focus': [0.45, 0.36], 'push': 0.05}))
+    t.append(clip('v5_capital', 960, 1056, TUNE['capital_a'], v5=merge(WORLD, {'zoom': 1.25, 'focus': [0.5, 0.5], 'push': 0.06})))
     # 3 Choose your Path (17.6 - 20.8 s): the pick lands on 19.6 s
-    t.append(clip('v5_pathchoice', 1056, 1248, k['choice']['pick'] - 120 + TUNE['pick_lag'], v5={'zoom': 1.5, 'focus': [0.5, 0.52], 'flash': True}))
+    t.append(clip('v5_pathchoice', 1056, 1248, k['choice']['pick'] - 120 + TUNE['pick_lag'], v5={'zoom': 1.3, 'focus': [0.5, 0.5], 'flash': True}))
     # 4 The four Paths (20.8 - 48.0 s)
     # BEEFCAKES: the Gainlands, Powerhouse makes Iron, three Iron on one unit, the hit on 26.0 s
     t.append(clip('v4_walk_gain', 1248, 1344, TUNE['gain'], v5=merge(WORLD, {'flash': True})))
@@ -181,7 +182,7 @@ def steam(cta):
     t.append(clip('v4_layoffs', 2496, 2688, 0, speed=round(TUNE['lay_slam'] / 192, 4)))
     t.append(clip('v4_layoffs', 2688, 2880, TUNE['lay_slam'], speed=1.25, v5=merge({'flash': True}, medals('Red Tape', VIOLET, at=72))))
     # 5 Mix the Paths (48.0 - 52.8 s): Compost Kitchen (two icons), the Golem on 50.4 s
-    t.append(clip('v5_kitchen', 2880, 3024, k['kit']['kitchen'] + TUNE['kit_kitchen'], v5={'flash': True}))
+    t.append(clip('v5_kitchen', 2880, 3024, k['kit']['kitchen'] + TUNE['kit_kitchen'], v5={'flash': True, 'zoom': 1.4, 'focus': [0.47, 0.5]}))
     t.append(clip('v5_kitchen', 3024, 3096, TUNE['kit_land'] - 12))
     t.append(clip('v5_kitchen', 3096, 3168, TUNE['kit_hit'] - 30))
     # 6 Your collection (52.8 - 64.0 s)
@@ -196,14 +197,15 @@ def steam(cta):
     t.append(clip('v5_character', 3936, 4032, k['char']['slot'] - 60))
     t.append(clip('v5_character', 4032, 4128, k['char']['piece'] + TUNE['char_piece'], speed=TUNE['char_speed']))
     t.append(clip('v5_levelup', 4128, 4224, TUNE['levelup'], v5={'flash': True}))
-    t.append(clip('v5_quest', 4224, 4320, k['quest']['done'] + TUNE['quest']))
+    t.append(clip('v5_questlog', 4224, 4272, TUNE['questlog']))
+    t.append(clip('v5_quest', 4272, 4320, k['quest']['done'] + TUNE['quest']))
     t.append(clip('v5_talk_bertram', 4320, 4416, TUNE['bertram']))
     # 8 What it is (73.6 - 78.4 s): the Big Unit lands on a full board
     t.append(clip('v4_giant', 4416, 4704, k['giant']['land'] - 40, v5={'flash': True}))
     # 9 The call (78.4 - 83.2 s)
     for index, zone in enumerate('bgrn'):
-        t.append(clip(f'v5_freed_{zone}', 4704 + index * 24, 4728 + index * 24, TUNE['freed'], v5={'zoom': 1.25, 'focus': [0.5, 0.42]}))
-    t.append(clip('v5_capital', 4800, 4896, TUNE['capital_b'], v5=merge(WORLD, {'push': 0.05})))
+        t.append(clip(f'v5_freed_{zone}', 4704 + index * 24, 4728 + index * 24, TUNE['freed'], v5={'zoom': 1.5, 'focus': [0.5, 0.40]}))
+    t.append(clip('v5_primm', 4800, 4896, TUNE['primm_b'], v5={'zoom': 1.9, 'focus': [0.5, 0.22], 'push': 0.08, 'flash': True}))
     t.append(clip('v4_giant', 4896, 4992, TUNE['giant_hit'] - 24, v5={'flash': True}))
     # 10 The end card (83.2 - 89.6 s)
     t.append(card(4992, 5376))
@@ -223,20 +225,21 @@ def steam(cta):
         cap(2886, 3018, 'Combine Paths.'),
         cap(3030, 3162, 'Master the cards.'),
         cap(3174, 3306, 'Build your collection.'),
-        cap(3318, 3594, 'Open packs.'),
+        cap(3318, 3500, 'Open packs.'),
         cap(3606, 3690, 'Win drafts.'),
         cap(3700, 3764, 'Solve puzzles.'),
         cap(3770, 3836, '330+', sub='cards', kind='count', position='center'),
         cap(3846, 4218, 'Level up. Gear up.'),
         cap(4230, 4410, 'Help the people of Pathordia.'),
         cap(4422, 4554, 'A single-player adventure.'),
-        cap(4566, 4698, 'Not a roguelike. No multiplayer.', sub='No microtransactions.'),
-        cap(4708, 4796, 'Free the four lands.', kind='call', position='center'),
+        cap(4566, 4698, 'Not a roguelike. No multiplayer.\nNo microtransactions.'),
+        cap(4708, 4796, 'Free the four lands.', kind='call', position='bottom'),
         cap(4804, 4892, 'Defeat Primm.', kind='call', position='center'),
-        cap(4900, 4988, 'Save Pathordia.', kind='call', position='center'),
+        cap(4900, 4988, 'Save Pathordia.', kind='call', position='top'),
     ]
     sounds = [
         sound(2688, 'necro/stamp_04.wav', onset=TUNE['stamp_onset'], gain_db=TUNE['stamp_gain'], stem='stamp'),
+        sound(2688, 'hit/heavy_02.wav', gain_db=-7.0, stem='stamp'),
         sound(4992, TUNE['end_sfx'], gain_db=-5.0),
     ]
     v5 = {
@@ -259,7 +262,7 @@ def social(cta):
     # Welcome (0 - 4.8 s)
     t.append(clip('v4_walk_town', 0, 72, TUNE['town_a'], v5=merge(WORLD, {'push': 0.04})))
     t.append(clip('v5_recycle_b', 72, 216, TUNE['recb_attack'] + 30, v5={'flash': True}))
-    t.append(clip('v5_capital', 216, 288, TUNE['capital_a'], v5=WORLD))
+    t.append(clip('v4_walk_town', 216, 288, TUNE['town_b'], v5=WORLD))
     # the four Paths, 3.2 s each: the resource made, then the payoff
     t.append(clip('v5_pump', 288, 384, k['pump']['iron2'] + TUNE['pump_iron_lead'], speed=1.5, v5=merge({'flash': True}, medals('Iron', RED))))
     t.append(clip('v5_pump', 384, 480, TUNE['pump_hit'] - 24))
@@ -271,13 +274,12 @@ def social(cta):
     t.append(clip('v4_layoffs', 864, 1056, 0, speed=round(TUNE['lay_slam'] / 192, 4), v5={'flash': True}))
     t.append(clip('v4_layoffs', 1056, 1152, TUNE['lay_slam'], speed=1.25, v5={'flash': True}))
     # the collection and the adventure (19.2 - 24.0 s)
-    t.append(clip('v5_pack', 1152, 1248, k['pack']['tear'] + TUNE['pack_tear'] + 60, speed=TUNE['pack_speed'], v5={'flash': True}))
-    t.append(clip('v5_book', 1248, 1296, TUNE['book'], speed=1.5))
-    t.append(clip('v4_draft', 1296, 1344, TUNE['draft'] + 20))
+    t.append(clip('v5_pack', 1152, 1248, k['pack']['tear'] + TUNE['pack_tear'] + 100, speed=TUNE['pack_speed'], v5={'flash': True}))
+    t.append(clip('v5_book', 1248, 1344, TUNE['book'], speed=1.5, v5={'formats': {'square': {'focus': [0.62, 0.5]}, 'vertical': {'focus': [0.62, 0.5]}}}))
     t.append(clip('v5_levelup', 1344, 1440, TUNE['levelup'], v5={'flash': True}))
     # the call (24.0 - 25.6 s)
-    t.append(clip('v5_freed_b', 1440, 1464, TUNE['freed'], v5={'zoom': 1.25, 'focus': [0.5, 0.42], 'flash': True}))
-    t.append(clip('v5_freed_n', 1464, 1488, TUNE['freed'], v5={'zoom': 1.25, 'focus': [0.5, 0.42]}))
+    t.append(clip('v5_freed_b', 1440, 1464, TUNE['freed'], v5={'zoom': 1.4, 'focus': [0.5, 0.40], 'flash': True}))
+    t.append(clip('v5_freed_n', 1464, 1488, TUNE['freed'], v5={'zoom': 1.4, 'focus': [0.5, 0.40]}))
     t.append(clip('v4_giant', 1488, 1536, TUNE['giant_hit'] - 10))
     t.append(card(1536, 1824))
 
@@ -292,7 +294,7 @@ def social(cta):
         cap(1158, 1244, 'Open packs.'),
         cap(1252, 1340, '330+', sub='cards', kind='count', position='center'),
         cap(1350, 1436, 'Level up. Gear up.'),
-        cap(1444, 1532, 'Save Pathordia.', kind='call', position='center'),
+        cap(1444, 1532, 'Save Pathordia.', kind='call', position='bottom'),
     ]
     v5 = {
         'score': 'trailer/music/out/v5/V5-SOCIAL-score.wav',
@@ -300,6 +302,7 @@ def social(cta):
         'end_card': dict(END_CARD, cta=cta),
         'sounds': [
             sound(1056, 'necro/stamp_04.wav', onset=TUNE['stamp_onset'], gain_db=TUNE['stamp_gain'], stem='stamp'),
+            sound(1056, 'hit/heavy_02.wav', gain_db=-7.0, stem='stamp'),
             sound(1536, TUNE['end_sfx'], gain_db=-5.0),
         ],
         'ducks': [duck(384, -3.0, 0.5), duck(1344, -3.0, 0.5)],
@@ -313,19 +316,19 @@ def social(cta):
 
 # Frames read off the takes (trailer/scripts/v4/sheet.py makes the contact sheets). Film a take again -> check these again.
 TUNE = {
-    'town_a': 120, 'capital_a': 300, 'capital_b': 420, 'worldmap': 150, 'primm': 120, 'primm_focus': [0.5, 0.35], 'wake': 60, 'forest': 150,
+    'town_a': 14, 'town_b': 124, 'capital_a': 200, 'glimpse': 270, 'primm_b': 620, 'questlog': 120, 'primm': 400, 'primm_focus': [0.5, 0.33], 'wake': 150,
     'pick_lag': 0,
     'gain': 150, 'buffet': 120, 'dump': 120, 'dna': 120,
     'pump_power': -14, 'pump_iron_lead': -20, 'pump_iron_tail': 50, 'pump_hit': 955,
     'bake_forge': -14, 'bake_land': 290,
-    'rec_works': -14, 'rec_center': -63, 'rec_returned': -70,
-    'recb_attack': 1080,
+    'rec_works': -14, 'rec_center': -36, 'rec_returned': -70,
+    'recb_attack': 930,
     'lay_slam': 165,
     'kit_kitchen': -94, 'kit_land': 490, 'kit_hit': 820,
-    'book': 40, 'book_b': 200, 'pack_tear': -20, 'pack_speed': 1.6, 'draft': 200, 'puzzle': 1250,
-    'map': -70, 'char_piece': -30, 'char_speed': 1.3, 'levelup': 330, 'quest': 0, 'bertram': 200,
-    'freed': 150, 'giant_hit': 964,
-    'stamp_onset': 0.0, 'stamp_gain': 0.0, 'end_sfx': 'wonder/gong_01.ogg', 'game_gain': -3.0,
+    'book': 40, 'book_b': 200, 'pack_tear': -20, 'pack_speed': 1.6, 'draft': 120, 'puzzle': 1296,
+    'map': -117, 'char_piece': 20, 'char_speed': 1.5, 'levelup': 374, 'quest': -69, 'bertram': 340,
+    'freed': 110, 'giant_hit': 964,
+    'stamp_onset': 0.0, 'stamp_gain': 2.0, 'end_sfx': 'wonder/gong_01.ogg', 'game_gain': 1.0,
 }
 
 NOTES = ('Trailer V5, "Welcome to Pathordia" (docs/trailer/v5_brief.md). Written by trailer/scripts/v5/build_v5.py: change the table there, '

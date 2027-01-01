@@ -1,0 +1,684 @@
+{
+  "name": "v5_social",
+  "notes": "Trailer V5, \"Welcome to Pathordia\" (docs/trailer/v5_brief.md). Written by trailer/scripts/v5/build_v5.py: change the table there, not this file. Every battle clip is a legal game played forward from a campaign fixture (trailer/shots/shots_v5.json gives each take's seed and what is staged). Captions were checked against the game (docs/overnight_report.md, Trailer V5).",
+  "fps": 60,
+  "shots": "trailer/shots/shots_v5.json",
+  "music": {
+    "file": "trailer/music/out/v5/V5-SOCIAL-score.ogg",
+    "start": 0,
+    "bpm": 150,
+    "beat_offset": 0,
+    "volume": 1.0,
+    "why": "the V5 score (trailer/music/trailer_v5.py). The V5 render lays the mix of trailer/scripts/v5/mix.py under the picture; this entry names the score for the record."
+  },
+  "snap": false,
+  "loudness": -14,
+  "out": "builds/trailers/v5/v5_social",
+  "timeline": [
+    {
+      "shot": "v4_walk_town",
+      "in": 0.2333,
+      "out": 1.4333,
+      "v5": {
+        "stem": "ambience",
+        "gain_db": 0.0,
+        "push": 0.04
+      }
+    },
+    {
+      "shot": "v5_recycle_b",
+      "in": 16.0,
+      "out": 18.4,
+      "v5": {
+        "flash": true
+      }
+    },
+    {
+      "shot": "v4_walk_town",
+      "in": 2.0667,
+      "out": 3.2667,
+      "v5": {
+        "stem": "ambience",
+        "gain_db": 0.0
+      }
+    },
+    {
+      "shot": "v5_pump",
+      "in": 7.2167,
+      "out": 9.6167,
+      "speed": 1.5,
+      "v5": {
+        "flash": true,
+        "insets": [
+          {
+            "src": [
+              1641,
+              634,
+              60,
+              70
+            ],
+            "dst": [
+              1676,
+              372,
+              210,
+              245
+            ],
+            "at": 0.0,
+            "label": "Iron",
+            "color": "#E0321F"
+          }
+        ],
+        "formats": {
+          "square": {
+            "insets": [
+              {
+                "src": [
+                  1641,
+                  634,
+                  60,
+                  70
+                ],
+                "dst": [
+                  850,
+                  700,
+                  180,
+                  210
+                ],
+                "at": 0.0,
+                "label": "Iron",
+                "color": "#E0321F"
+              }
+            ]
+          },
+          "vertical": {
+            "insets": [
+              {
+                "src": [
+                  1641,
+                  634,
+                  60,
+                  70
+                ],
+                "dst": [
+                  850,
+                  1290,
+                  180,
+                  210
+                ],
+                "at": 0.0,
+                "label": "Iron",
+                "color": "#E0321F"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "shot": "v5_pump",
+      "in": 15.5167,
+      "out": 17.1167
+    },
+    {
+      "shot": "v5_bake",
+      "in": 1.75,
+      "out": 3.35,
+      "v5": {
+        "flash": true,
+        "insets": [
+          {
+            "src": [
+              1751,
+              634,
+              60,
+              70
+            ],
+            "dst": [
+              1676,
+              372,
+              210,
+              245
+            ],
+            "at": 0.0,
+            "label": "Ingredients",
+            "color": "#5AAAF2"
+          }
+        ],
+        "formats": {
+          "square": {
+            "insets": [
+              {
+                "src": [
+                  1751,
+                  634,
+                  60,
+                  70
+                ],
+                "dst": [
+                  850,
+                  700,
+                  180,
+                  210
+                ],
+                "at": 0.0,
+                "label": "Ingredients",
+                "color": "#5AAAF2"
+              }
+            ]
+          },
+          "vertical": {
+            "insets": [
+              {
+                "src": [
+                  1751,
+                  634,
+                  60,
+                  70
+                ],
+                "dst": [
+                  850,
+                  1290,
+                  180,
+                  210
+                ],
+                "at": 0.0,
+                "label": "Ingredients",
+                "color": "#5AAAF2"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "shot": "v5_bake",
+      "in": 4.2333,
+      "out": 5.8333,
+      "v5": {
+        "insets": [
+          {
+            "src": [
+              1751,
+              634,
+              60,
+              70
+            ],
+            "dst": [
+              1676,
+              372,
+              210,
+              245
+            ],
+            "at": 0.0,
+            "label": "Ingredients",
+            "color": "#5AAAF2"
+          }
+        ],
+        "formats": {
+          "square": {
+            "insets": [
+              {
+                "src": [
+                  1751,
+                  634,
+                  60,
+                  70
+                ],
+                "dst": [
+                  850,
+                  700,
+                  180,
+                  210
+                ],
+                "at": 0.0,
+                "label": "Ingredients",
+                "color": "#5AAAF2"
+              }
+            ]
+          },
+          "vertical": {
+            "insets": [
+              {
+                "src": [
+                  1751,
+                  634,
+                  60,
+                  70
+                ],
+                "dst": [
+                  850,
+                  1290,
+                  180,
+                  210
+                ],
+                "at": 0.0,
+                "label": "Ingredients",
+                "color": "#5AAAF2"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "shot": "v5_recycle",
+      "in": 6.2833,
+      "out": 7.8833,
+      "v5": {
+        "flash": true,
+        "insets": [
+          {
+            "src": [
+              1806,
+              634,
+              60,
+              70
+            ],
+            "dst": [
+              1676,
+              372,
+              210,
+              245
+            ],
+            "at": 0.0,
+            "label": "Garbage",
+            "color": "#58933B"
+          }
+        ],
+        "formats": {
+          "square": {
+            "insets": [
+              {
+                "src": [
+                  1806,
+                  634,
+                  60,
+                  70
+                ],
+                "dst": [
+                  850,
+                  700,
+                  180,
+                  210
+                ],
+                "at": 0.0,
+                "label": "Garbage",
+                "color": "#58933B"
+              }
+            ]
+          },
+          "vertical": {
+            "insets": [
+              {
+                "src": [
+                  1806,
+                  634,
+                  60,
+                  70
+                ],
+                "dst": [
+                  850,
+                  1290,
+                  180,
+                  210
+                ],
+                "at": 0.0,
+                "label": "Garbage",
+                "color": "#58933B"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "shot": "v5_recycle",
+      "in": 10.1667,
+      "out": 11.7667,
+      "v5": {
+        "insets": [
+          {
+            "src": [
+              1806,
+              634,
+              60,
+              70
+            ],
+            "dst": [
+              1676,
+              372,
+              210,
+              245
+            ],
+            "at": 0.0,
+            "label": "Garbage",
+            "color": "#58933B"
+          }
+        ],
+        "formats": {
+          "square": {
+            "insets": [
+              {
+                "src": [
+                  1806,
+                  634,
+                  60,
+                  70
+                ],
+                "dst": [
+                  850,
+                  700,
+                  180,
+                  210
+                ],
+                "at": 0.0,
+                "label": "Garbage",
+                "color": "#58933B"
+              }
+            ]
+          },
+          "vertical": {
+            "insets": [
+              {
+                "src": [
+                  1806,
+                  634,
+                  60,
+                  70
+                ],
+                "dst": [
+                  850,
+                  1290,
+                  180,
+                  210
+                ],
+                "at": 0.0,
+                "label": "Garbage",
+                "color": "#58933B"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "shot": "v4_layoffs",
+      "in": 0.0,
+      "out": 2.7501,
+      "speed": 0.8594,
+      "v5": {
+        "flash": true
+      }
+    },
+    {
+      "shot": "v4_layoffs",
+      "in": 2.75,
+      "out": 4.75,
+      "speed": 1.25,
+      "v5": {
+        "flash": true
+      }
+    },
+    {
+      "shot": "v5_pack",
+      "in": 4.85,
+      "out": 7.41,
+      "speed": 1.6,
+      "v5": {
+        "flash": true
+      }
+    },
+    {
+      "shot": "v5_book",
+      "in": 0.6667,
+      "out": 3.0667,
+      "speed": 1.5,
+      "v5": {
+        "formats": {
+          "square": {
+            "focus": [
+              0.62,
+              0.5
+            ]
+          },
+          "vertical": {
+            "focus": [
+              0.62,
+              0.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "shot": "v5_levelup",
+      "in": 6.2333,
+      "out": 7.8333,
+      "v5": {
+        "flash": true
+      }
+    },
+    {
+      "shot": "v5_freed_b",
+      "in": 1.8333,
+      "out": 2.2333,
+      "v5": {
+        "zoom": 1.4,
+        "focus": [
+          0.5,
+          0.4
+        ],
+        "flash": true
+      }
+    },
+    {
+      "shot": "v5_freed_n",
+      "in": 1.8333,
+      "out": 2.2333,
+      "v5": {
+        "zoom": 1.4,
+        "focus": [
+          0.5,
+          0.4
+        ]
+      }
+    },
+    {
+      "shot": "v4_giant",
+      "in": 15.9,
+      "out": 16.7
+    },
+    {
+      "card": "end",
+      "duration": 4.8
+    }
+  ],
+  "v5": {
+    "score": "trailer/music/out/v5/V5-SOCIAL-score.wav",
+    "captions": [
+      {
+        "at": 0.2,
+        "for": 3.3,
+        "text": "Welcome to Pathordia.",
+        "kind": "call",
+        "position": "center"
+      },
+      {
+        "at": 3.6667,
+        "for": 1.0667,
+        "text": "A new deckbuilding RPG.",
+        "kind": "line",
+        "position": "bottom"
+      },
+      {
+        "at": 4.8667,
+        "for": 3.0667,
+        "text": "BEEFCAKES",
+        "kind": "path",
+        "position": "top",
+        "color": "beefcake",
+        "icon": "ICON-B.png",
+        "parts": [
+          {
+            "text": "Pump Iron.",
+            "at": 0.1333
+          },
+          {
+            "text": "Get stronger.",
+            "at": 1.5333
+          }
+        ]
+      },
+      {
+        "at": 8.0667,
+        "for": 3.0667,
+        "text": "GOURMANDS",
+        "kind": "path",
+        "position": "top",
+        "color": "gourmand",
+        "icon": "ICON-G.png",
+        "parts": [
+          {
+            "text": "Cook up Ingredients.",
+            "at": 0.1333
+          },
+          {
+            "text": "Bake Golems.",
+            "at": 1.5333
+          }
+        ]
+      },
+      {
+        "at": 11.2667,
+        "for": 3.0667,
+        "text": "REFUSEMANCERS",
+        "kind": "path",
+        "position": "top",
+        "color": "refusemancer",
+        "icon": "ICON-R.png",
+        "parts": [
+          {
+            "text": "Recycle Garbage.",
+            "at": 0.1333
+          },
+          {
+            "text": "Turn rubbish into harvests.",
+            "at": 1.5333
+          }
+        ]
+      },
+      {
+        "at": 14.4667,
+        "for": 4.6667,
+        "text": "NECROCRATS",
+        "kind": "path",
+        "position": "top",
+        "color": "necrocrat",
+        "icon": "ICON-N.png",
+        "parts": [
+          {
+            "text": "File...",
+            "at": 1.5333
+          }
+        ]
+      },
+      {
+        "at": 17.6,
+        "for": 1.5,
+        "text": "paperwork?",
+        "kind": "stamp",
+        "position": "center",
+        "color": "necrocrat"
+      },
+      {
+        "at": 19.3,
+        "for": 1.4333,
+        "text": "Open packs.",
+        "kind": "line",
+        "position": "bottom"
+      },
+      {
+        "at": 20.8667,
+        "for": 1.4667,
+        "text": "330+",
+        "kind": "count",
+        "position": "center",
+        "sub": "cards"
+      },
+      {
+        "at": 22.5,
+        "for": 1.4333,
+        "text": "Level up. Gear up.",
+        "kind": "line",
+        "position": "bottom"
+      },
+      {
+        "at": 24.0667,
+        "for": 1.4667,
+        "text": "Save Pathordia.",
+        "kind": "call",
+        "position": "bottom"
+      }
+    ],
+    "end_card": {
+      "tagline": "A single-player deckbuilding adventure",
+      "promise": "Build your deck. Remember the past. Save the kingdom.",
+      "cta": "Coming soon to Steam"
+    },
+    "sounds": [
+      {
+        "file": "assets/audio/sfx/necro/stamp_04.wav",
+        "at": 17.6,
+        "onset": 0.0,
+        "gain_db": 2.0,
+        "stem": "stamp"
+      },
+      {
+        "file": "assets/audio/sfx/hit/heavy_02.wav",
+        "at": 17.6,
+        "onset": 0.0,
+        "gain_db": -7.0,
+        "stem": "stamp"
+      },
+      {
+        "file": "assets/audio/sfx/wonder/gong_01.ogg",
+        "at": 25.6,
+        "onset": 0.0,
+        "gain_db": -5.0,
+        "stem": "hits"
+      }
+    ],
+    "ducks": [
+      {
+        "at": 6.4,
+        "db": -3.0,
+        "hold": 0.5
+      },
+      {
+        "at": 22.4,
+        "db": -3.0,
+        "hold": 0.5
+      }
+    ],
+    "silences": [
+      {
+        "from": 16.045,
+        "to": 17.58
+      },
+      {
+        "from": 17.6,
+        "to": 18.38,
+        "stems": [
+          "score",
+          "ambience",
+          "ui",
+          "hits"
+        ]
+      }
+    ],
+    "game_gain_db": 1.0,
+    "score_gain_db": 0.0,
+    "ceiling_db": -2.2,
+    "frames": 1824
+  }
+}
