@@ -217,3 +217,12 @@ func test_opened_in_play_the_lists_rows_come_in_the_next_frame() -> void:
 	assert_true(screen._list_box.get_child_count() > 0)
 	var town: String = FileAccess.get_file_as_string("res://world/town_scene.gd")
 	assert_true(town.contains("screen.defer_list = true"), "the town opens it that way")
+
+
+## The lists are a JSON file, not a resource: the export has to be told to take it, or a build's first load reads every file on
+## the main thread again and nobody notices.
+func test_the_windows_build_ships_the_prefetch_lists() -> void:
+	var presets: ConfigFile = ConfigFile.new()
+	assert_eq(presets.load("res://export_presets.cfg"), OK)
+	assert_true(str(presets.get_value("preset.0", "include_filter", "")).contains("data/loading/*"), "preset.0 includes data/loading/*")
+	assert_true(FileAccess.file_exists(AreaPrefetch.PATH))
