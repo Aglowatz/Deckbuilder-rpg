@@ -1,0 +1,1209 @@
+{
+  "version": 1,
+  "notes": "Trailer V5 (Jan 1): the shots of \"Welcome to Pathordia\" (docs/trailer/v5_brief.md). Fights are legal duels found by the take finder (tools/trailer/v5), played forward from campaign fixtures; nothing is planted on a table.",
+  "defaults": {
+    "warmup": 2.0,
+    "speed": 0,
+    "cursor": "hidden",
+    "seed": 1701,
+    "align": 600
+  },
+  "shots": [
+    {
+      "id": "v5_pathchoice",
+      "description": "The Path choice screen: the pointer looks over the four Paths and picks one.",
+      "fixture": "",
+      "scene": "none",
+      "setup": [
+        "nomusic",
+        "pathchoice",
+        "wait 4.5",
+        "mouse 1500 760 0.2"
+      ],
+      "script": [
+        "wait 0.4",
+        "mouse 1420 540 0.5",
+        "wait 0.35",
+        "mouse 1120 540 0.4",
+        "wait 0.35",
+        "mouse 800 540 0.4",
+        "wait 0.35",
+        "mouse 500 540 0.4",
+        "wait 0.4",
+        "mark pick",
+        "click 500 540",
+        "wait 0.9",
+        "overbutton Begin as",
+        "wait 2.5"
+      ],
+      "duration": 9,
+      "cursor": "smooth",
+      "tags": [
+        "v5"
+      ]
+    },
+    {
+      "id": "v5_pack",
+      "description": "Opening a card pack in Crosspath.",
+      "fixture": "beefcake_four_zones",
+      "scene": "town",
+      "setup": [
+        "nomusic",
+        "clear",
+        "key P",
+        "wait 1.5",
+        "dump"
+      ],
+      "script": [
+        "wait 0.5",
+        "button Open",
+        "wait 2.2",
+        "mark tear",
+        "click 960 420",
+        "wait 7.5"
+      ],
+      "duration": 11,
+      "cursor": "smooth",
+      "tags": [
+        "v5"
+      ]
+    },
+    {
+      "id": "v5_book",
+      "description": "The Collection Book at the Hall of Records.",
+      "fixture": "rich_collection",
+      "scene": "town",
+      "setup": [
+        "nomusic",
+        "clear",
+        "dev goto codex",
+        "wait 1",
+        "call _open_codex",
+        "wait 2",
+        "mouse 900 620 0.2"
+      ],
+      "script": [
+        "wait 0.5",
+        "scroll 900 2.0",
+        "wait 0.3",
+        "scroll 1400 2.5",
+        "wait 0.5"
+      ],
+      "duration": 6.5,
+      "cursor": "smooth",
+      "tags": [
+        "v5"
+      ]
+    },
+    {
+      "id": "v5_station",
+      "description": "The Deck Station: the collection.",
+      "fixture": "rich_collection",
+      "scene": "town",
+      "setup": [
+        "nomusic",
+        "clear",
+        "key B",
+        "wait 2",
+        "mouse 900 560 0.2"
+      ],
+      "script": [
+        "wait 0.4",
+        "scroll 700 1.8",
+        "wait 0.3",
+        "scroll 1000 2.0",
+        "wait 0.5"
+      ],
+      "duration": 5.5,
+      "cursor": "smooth",
+      "tags": [
+        "v5"
+      ]
+    },
+    {
+      "id": "v5_character",
+      "description": "The Character page: a gear slot is opened and a piece is equipped.",
+      "fixture": "rich_collection",
+      "scene": "town",
+      "setup": [
+        "nomusic",
+        "clear",
+        "key C",
+        "wait 2",
+        "mouse 1100 300 0.2"
+      ],
+      "script": [
+        "wait 0.6",
+        "mouse 148 512 0.6",
+        "wait 0.3",
+        "click 148 512",
+        "mark slot",
+        "wait 1.1",
+        "mouse 920 328 0.5",
+        "wait 0.3",
+        "click 920 328",
+        "mark piece",
+        "wait 0.9",
+        "mouse 1744 840 0.5",
+        "wait 0.3",
+        "click 1744 840",
+        "mark equip",
+        "wait 0.4",
+        "dump",
+        "wait 3"
+      ],
+      "duration": 10,
+      "cursor": "smooth",
+      "tags": [
+        "v5"
+      ]
+    },
+    {
+      "id": "v5_map",
+      "description": "The House of Gains map: the pointer crosses the rooms and the party steps to the next one.",
+      "fixture": "beefcake_first_zone",
+      "scene": "none",
+      "setup": [
+        "nomusic",
+        "dev travel dungeon D-HOG 5",
+        "wait 3",
+        "mouse 1300 760 0.2"
+      ],
+      "script": [
+        "wait 0.5",
+        "mouse 1560 320 0.9",
+        "wait 0.4",
+        "mouse 1300 430 0.5",
+        "wait 0.3",
+        "mouse 987 790 0.7",
+        "wait 0.3",
+        "click 987 790",
+        "mark step",
+        "wait 3.5"
+      ],
+      "duration": 8,
+      "cursor": "smooth",
+      "tags": [
+        "v5"
+      ]
+    },
+    {
+      "id": "v5_talk_bertram",
+      "description": "Bertram at the gear stall.",
+      "fixture": "beefcake_first_zone",
+      "scene": "town",
+      "setup": [
+        "nomusic",
+        "clear",
+        "place equipment_vendor 1.6 auto",
+        "wait 0.6"
+      ],
+      "script": [
+        "wait 0.5",
+        "key E",
+        "wait 4",
+        "key E",
+        "wait 4",
+        "key E",
+        "wait 4"
+      ],
+      "duration": 13,
+      "cursor": "hidden",
+      "tags": [
+        "v5"
+      ]
+    },
+    {
+      "id": "v5_freed_b",
+      "description": "The Gainlands are freed.",
+      "fixture": "beefcake_four_zones",
+      "scene": "zone:beefcake",
+      "setup": [
+        "nomusic",
+        "clear",
+        "calm"
+      ],
+      "script": [
+        "wait 0.5",
+        "freed",
+        "wait 6"
+      ],
+      "duration": 7,
+      "cursor": "hidden",
+      "tags": [
+        "v5"
+      ]
+    },
+    {
+      "id": "v5_primm",
+      "description": "Cutscene: Primm receives a visitor.",
+      "fixture": "beefcake_four_zones",
+      "scene": "none",
+      "setup": [
+        "nomusic"
+      ],
+      "script": [
+        "cutscene primm_intro",
+        "wait 4.2",
+        "key E",
+        "wait 0.4",
+        "key E",
+        "wait 5",
+        "key E",
+        "wait 4"
+      ],
+      "duration": 15,
+      "cursor": "hidden",
+      "tags": [
+        "v5"
+      ]
+    },
+    {
+      "id": "v5_capital",
+      "description": "The Capital: up the grand avenue toward the castle.",
+      "fixture": "gourmand_first_zone",
+      "scene": "capital",
+      "setup": [
+        "nomusic",
+        "clear",
+        "calm",
+        "dev tp 57 67",
+        "wait 1.0",
+        "clear",
+        "prewalk 54,62 54,55 58,50 60,46 60,38 60,28"
+      ],
+      "script": [
+        "wait 7"
+      ],
+      "duration": 7,
+      "cursor": "hidden",
+      "tags": [
+        "v5"
+      ],
+      "warmup": 0.6
+    },
+    {
+      "id": "v5_memory1",
+      "description": "Storybook picture: the first memory.",
+      "fixture": "beefcake_four_zones",
+      "scene": "town",
+      "setup": [
+        "nomusic",
+        "clear"
+      ],
+      "script": [
+        "memory 1",
+        "wait 8"
+      ],
+      "duration": 8,
+      "cursor": "hidden",
+      "tags": [
+        "v5"
+      ]
+    },
+    {
+      "id": "v5_wake",
+      "description": "Storybook picture: waking in the forest.",
+      "fixture": "",
+      "scene": "none",
+      "setup": [
+        "nomusic"
+      ],
+      "script": [
+        "still STORY-WAKE-NIGHT",
+        "wait 8"
+      ],
+      "duration": 8,
+      "cursor": "hidden",
+      "tags": [
+        "v5"
+      ]
+    },
+    {
+      "id": "v5_questlog",
+      "description": "The quest log.",
+      "fixture": "beefcake_first_zone",
+      "scene": "town",
+      "setup": [
+        "nomusic",
+        "clear"
+      ],
+      "script": [
+        "key J",
+        "wait 1.5",
+        "dump",
+        "wait 3"
+      ],
+      "duration": 5,
+      "cursor": "smooth",
+      "tags": [
+        "v5"
+      ]
+    },
+    {
+      "id": "v5_worldmap",
+      "description": "The map of Pathordia.",
+      "fixture": "beefcake_four_zones",
+      "scene": "town",
+      "setup": [
+        "nomusic",
+        "clear",
+        "dev reveal"
+      ],
+      "script": [
+        "key M",
+        "wait 1.5",
+        "dump",
+        "wait 3"
+      ],
+      "duration": 5,
+      "cursor": "smooth",
+      "tags": [
+        "v5"
+      ]
+    },
+    {
+      "id": "v5_pump",
+      "description": "BEEFCAKES, turn 6 against a Protein Shake Golem (4 HP). A Powerhouse enters and makes the third Iron; three Iron go on the Personal Trainer (one energy each): +1/+1 each until end of turn and a buff each, 6/5 to 12/11; he and the Beefy Bouncer attack for the win. Seed 204 (pump).",
+      "fixture": "v4_beef",
+      "scene": "none",
+      "setup": [
+        "nomusic",
+        "rngseed 204",
+        "encounter freed:beefcake:golem",
+        "await_battle",
+        "button Keep Hand",
+        "takebot 11 - 2072733174",
+        "mouse 1570 640 0.3",
+        "wait 1.0"
+      ],
+      "script": [
+        "wait 0.5",
+        "handcard BAS-B 0.4",
+        "mouse 1570 640 0.3",
+        "mark power",
+        "wait 1.2",
+        "clickres IRON",
+        "wait 0.35",
+        "clickcard B-09",
+        "mark iron1",
+        "wait 0.6",
+        "clickres IRON",
+        "wait 0.35",
+        "clickcard B-09",
+        "mark iron2",
+        "wait 0.6",
+        "clickres IRON",
+        "wait 0.35",
+        "clickcard B-09",
+        "mark iron3",
+        "mouse 1570 640 0.3",
+        "wait 1.3",
+        "waitbutton To Combat",
+        "wait 0.5",
+        "waitbutton Select All Attackers",
+        "wait 0.4",
+        "waitbutton Attack with",
+        "mark attack",
+        "mouse 1570 640 0.3",
+        "wait 7"
+      ],
+      "duration": 24,
+      "cursor": "smooth",
+      "tags": [
+        "battle",
+        "v5",
+        "beefcake"
+      ],
+      "staged": "nothing on the table. The fixture's collection was granted the deck's missing cards (see the fixture file and the report)."
+    },
+    {
+      "id": "v5_pump_b",
+      "description": "BEEFCAKES (second candidate), turn 5 against a Protein Shake Golem (11 HP): Powerhouse, three Iron on the Leg Day Survivor (4/2 to 7/5), the Personal Trainer takes a buff for each; both attack for the win. Seed 119 (pump).",
+      "fixture": "v4_beef",
+      "scene": "none",
+      "setup": [
+        "nomusic",
+        "rngseed 119",
+        "encounter freed:beefcake:golem",
+        "await_battle",
+        "button Keep Hand",
+        "takebot 10 - 1579885509",
+        "mouse 1570 640 0.3",
+        "wait 1.0"
+      ],
+      "script": [
+        "wait 0.5",
+        "handcard BAS-B 0.4",
+        "mouse 1570 640 0.3",
+        "mark power",
+        "wait 1.2",
+        "clickres IRON",
+        "wait 0.35",
+        "clickcard B-12",
+        "mark iron1",
+        "wait 0.6",
+        "clickres IRON",
+        "wait 0.35",
+        "clickcard B-12",
+        "mark iron2",
+        "wait 0.6",
+        "clickres IRON",
+        "wait 0.35",
+        "clickcard B-12",
+        "mark iron3",
+        "mouse 1570 640 0.3",
+        "wait 1.3",
+        "waitbutton To Combat",
+        "wait 0.5",
+        "waitbutton Select All Attackers",
+        "wait 0.4",
+        "waitbutton Attack with",
+        "mark attack",
+        "mouse 1570 640 0.3",
+        "wait 7"
+      ],
+      "duration": 24,
+      "cursor": "smooth",
+      "tags": [
+        "battle",
+        "v5",
+        "beefcake"
+      ],
+      "staged": "nothing on the table. The fixture's collection was granted the deck's missing cards (see the fixture file and the report)."
+    },
+    {
+      "id": "v5_bake",
+      "description": "GOURMANDS, turn 5 against a Meatloaf Golem (20 HP). A Feastforge enters and makes the fourth Ingredient; the Meatloaf Mold uses two and a 3/3 Meatloaf Golem token lands beside the first. Seed 96 (bake_loaf).",
+      "fixture": "v4_gour",
+      "scene": "none",
+      "setup": [
+        "nomusic",
+        "rngseed 96",
+        "encounter freed:gourmand:loaf",
+        "await_battle",
+        "button Keep Hand",
+        "takebot 10 - 2199970020",
+        "mouse 1570 640 0.3",
+        "wait 1.0"
+      ],
+      "script": [
+        "wait 0.5",
+        "handcard BAS-G 0.4",
+        "mouse 1570 640 0.3",
+        "mark forge",
+        "wait 1.4",
+        "clickcard G-12",
+        "mark bake",
+        "wait 0.6",
+        "dump",
+        "mouse 1570 640 0.3",
+        "wait 5"
+      ],
+      "duration": 12,
+      "cursor": "smooth",
+      "tags": [
+        "battle",
+        "v5",
+        "gourmand"
+      ],
+      "staged": "nothing on the table. The fixture's collection was granted the deck's missing cards (see the fixture file and the report)."
+    },
+    {
+      "id": "v5_bake_b",
+      "description": "GOURMANDS (second candidate), turn 6 against a Meatloaf Golem (7 HP), two Golems out: a Feastforge makes the third Ingredient, the Meatloaf Mold bakes a third Golem. Seed 81 (bake_loaf).",
+      "fixture": "v4_gour",
+      "scene": "none",
+      "setup": [
+        "nomusic",
+        "rngseed 81",
+        "encounter freed:gourmand:loaf",
+        "await_battle",
+        "button Keep Hand",
+        "takebot 12 - 2582637481",
+        "mouse 1570 640 0.3",
+        "wait 1.0"
+      ],
+      "script": [
+        "wait 0.5",
+        "handcard BAS-G 0.4",
+        "mouse 1570 640 0.3",
+        "mark forge",
+        "wait 1.4",
+        "clickcard G-12",
+        "mark bake",
+        "wait 0.6",
+        "mouse 1570 640 0.3",
+        "wait 5"
+      ],
+      "duration": 12,
+      "cursor": "smooth",
+      "tags": [
+        "battle",
+        "v5",
+        "gourmand"
+      ],
+      "staged": "nothing on the table. The fixture's collection was granted the deck's missing cards (see the fixture file and the report)."
+    },
+    {
+      "id": "v5_recycle",
+      "description": "REFUSEMANCERS, turn 8 against a Hungry Scarecrow (17 HP). A Wasteworks enters and makes the fourth Garbage; The Recycling Center uses two and returns Village Militia from the Refuse Pile to the hand; the Raised Bed uses one and puts a buff on a Curbside Rat; everyone attacks. Seed 140 (recycle).",
+      "fixture": "v5_ref",
+      "scene": "none",
+      "setup": [
+        "nomusic",
+        "rngseed 140",
+        "encounter freed:refusemancer:scarecrow",
+        "await_battle",
+        "button Keep Hand",
+        "takebot 16 - 3152848815",
+        "mouse 1570 640 0.3",
+        "wait 1.0"
+      ],
+      "script": [
+        "wait 0.5",
+        "handcard BAS-R 0.4",
+        "mouse 1570 640 0.3",
+        "mark works",
+        "wait 1.3",
+        "clickcard R-26",
+        "mark center",
+        "wait 1.3",
+        "mouse 392 320 0.5",
+        "wait 0.5",
+        "click 392 320",
+        "mark returned",
+        "mouse 1570 640 0.3",
+        "wait 1.6",
+        "clickcard R-11",
+        "mark bed",
+        "wait 0.9",
+        "dump",
+        "clickcard R-06",
+        "mark grow",
+        "mouse 1570 640 0.3",
+        "wait 1.5",
+        "waitbutton To Combat",
+        "wait 0.5",
+        "waitbutton Select All Attackers",
+        "wait 0.4",
+        "waitbutton Attack with",
+        "mark attack",
+        "mouse 1570 640 0.3",
+        "wait 6"
+      ],
+      "duration": 26,
+      "cursor": "smooth",
+      "tags": [
+        "battle",
+        "v5",
+        "refusemancer"
+      ],
+      "staged": "nothing on the table. The fixture's collection was granted the deck's missing cards (see the fixture file and the report)."
+    },
+    {
+      "id": "v4_layoffs",
+      "description": "N: turn 10 against a Shambling Middle Manager, at 4 HP. Mass Layoffs destroys every unit (one of yours, three of theirs); Red Tape goes 0 to 4. Seed 214 (layoffs).",
+      "fixture": "v4_necro",
+      "scene": "none",
+      "setup": [
+        "nomusic",
+        "rngseed 214",
+        "encounter freed:necrocrat:manager",
+        "await_battle",
+        "button Keep Hand",
+        "takebot 20 N-29 1341738458",
+        "mouse 1570 640 0.3",
+        "wait 1.0"
+      ],
+      "script": [
+        "wait 0.8",
+        "handcard N-29 0.8",
+        "mouse 1570 640 0.3",
+        "mark layoffs",
+        "wait 7"
+      ],
+      "duration": 12,
+      "cursor": "smooth",
+      "tags": [
+        "battle",
+        "v4",
+        "necrocrat"
+      ],
+      "staged": "nothing on the table. The fixture's collection was granted the deck's missing cards (see the fixture file and the report)."
+    },
+    {
+      "id": "v4_giant",
+      "description": "G: one duel against a Correction Officer in the Capital, at 8 HP. Turn 10: Powerhouse, then The Big Unit (7 energy) lands. The take bot finishes the turn and the foe plays theirs. Turn 11: all three attackers swing for the win (foe 11 HP). Seed 40 (giant).",
+      "fixture": "v4_beef",
+      "scene": "none",
+      "setup": [
+        "nomusic",
+        "rngseed 40",
+        "encounter zone:final:officer",
+        "await_battle",
+        "button Keep Hand",
+        "takebot 19 - 1380660189",
+        "mouse 1570 640 0.3",
+        "wait 1.0"
+      ],
+      "script": [
+        "wait 0.5",
+        "handcard BAS-B 0.4",
+        "mouse 1570 640 0.3",
+        "wait 1.0",
+        "handcard B-32 0.6",
+        "mouse 1570 640 0.3",
+        "mark land",
+        "wait 3.2",
+        "takebot 21 - 119350918",
+        "mouse 1570 640 0.3",
+        "mark turn11",
+        "wait 1.2",
+        "waitbutton To Combat",
+        "wait 0.6",
+        "waitbutton Select All Attackers",
+        "wait 0.7",
+        "waitbutton Attack with",
+        "mark attack",
+        "mouse 1570 640 0.3",
+        "wait 10"
+      ],
+      "duration": 45,
+      "cursor": "smooth",
+      "tags": [
+        "battle",
+        "v4",
+        "giant"
+      ],
+      "staged": "nothing on the table. The fixture's collection was granted the deck's missing cards (see the fixture file and the report)."
+    },
+    {
+      "id": "v4_draft",
+      "description": "A draft at Trey Pickett's table: three choices, one pick, the next offer (the V1 recipe, the game's music off).",
+      "fixture": "beefcake_four_zones",
+      "scene": "zone:beefcake",
+      "setup": [
+        "nomusic",
+        "clear",
+        "calm",
+        "dev draft start zone:beefcake",
+        "dev draft open",
+        "wait 2",
+        "dump"
+      ],
+      "script": [
+        "mouse 700 520",
+        "wait 1.0",
+        "mouse 960 520",
+        "wait 1.0",
+        "click 960 520",
+        "wait 1.5",
+        "mouse 1220 520",
+        "wait 0.8",
+        "click 1220 520",
+        "wait 2"
+      ],
+      "duration": 9,
+      "cursor": "smooth",
+      "tags": [
+        "ui",
+        "draft",
+        "v4"
+      ]
+    },
+    {
+      "id": "v4_puzzle",
+      "description": "An Arena puzzle, 'Back from the Dead, Back to the Gym' (win this turn), solved with the shortest line the game's own puzzle solver finds: Vigor Mortis on Beefy Bouncer, attack with both, Flex on 'Em.",
+      "fixture": "beefcake_four_zones",
+      "scene": "none",
+      "setup": [
+        "nomusic",
+        "dev arena arena_lethal_lunch",
+        "wait 3",
+        "mouse 1570 640 0.3"
+      ],
+      "script": [
+        "wait 1.0",
+        "mark start",
+        "handcard NB-03 0.4",
+        "wait 1.0",
+        "mouse 540 326 0.5",
+        "wait 0.3",
+        "mark reinstate",
+        "click 540 326",
+        "mouse 1570 640 0.3",
+        "wait 2.5",
+        "waitbutton To Combat",
+        "wait 0.6",
+        "waitbutton Select All Attackers",
+        "wait 0.7",
+        "waitbutton Attack with",
+        "mark attack",
+        "mouse 1570 640 0.3",
+        "wait 6",
+        "handcard B-21 0.4",
+        "mark flex",
+        "wait 1.2",
+        "clickportrait 1",
+        "mouse 430 150 0.3",
+        "mark win",
+        "wait 6"
+      ],
+      "duration": 25,
+      "cursor": "smooth",
+      "tags": [
+        "battle",
+        "puzzle",
+        "v4"
+      ]
+    },
+    {
+      "id": "v4_deck_add",
+      "description": "The Deck Station: the collection, a search, and Yeet goes into the deck (the V2 recipe with the reward's card).",
+      "fixture": "rich_collection",
+      "scene": "town",
+      "setup": [
+        "nomusic",
+        "clear",
+        "key B",
+        "wait 2"
+      ],
+      "script": [
+        "wait 0.5",
+        "mouse 700 420 0.5",
+        "wait 0.4",
+        "type yeet",
+        "wait 0.8",
+        "dump",
+        "mouse 115 400 0.5",
+        "wait 0.5",
+        "mark add",
+        "click 115 400",
+        "wait 3"
+      ],
+      "duration": 9,
+      "cursor": "smooth",
+      "tags": [
+        "ui",
+        "collection",
+        "v4"
+      ]
+    },
+    {
+      "id": "v4_walk_town",
+      "description": "Crosspath: a smooth loop round the square, past the stalls and the fountain (the V2 route, an early-game save, the game's music off).",
+      "fixture": "beefcake_first_zone",
+      "scene": "town",
+      "setup": [
+        "nomusic",
+        "clear",
+        "prewalk r7,0 r10,-8 r4,-14 r-6,-14 r-10,-6 r-8,2"
+      ],
+      "script": [
+        "wait 8"
+      ],
+      "duration": 8,
+      "warmup": 0.6,
+      "tags": [
+        "walk",
+        "v4"
+      ]
+    },
+    {
+      "id": "v4_walk_gain",
+      "description": "The Gainlands: over the bridge and into the gym town (the V2 route, the game's music off).",
+      "fixture": "beefcake_first_zone",
+      "scene": "zone:beefcake",
+      "setup": [
+        "nomusic",
+        "clear",
+        "calm",
+        "prewalk r0,-19 r5,-26 r9,-32 r9,-45"
+      ],
+      "script": [
+        "wait 9"
+      ],
+      "duration": 9,
+      "warmup": 0.6,
+      "tags": [
+        "walk",
+        "v4"
+      ]
+    },
+    {
+      "id": "v4_walk_buffet",
+      "description": "The Endless Buffet: over the bridge to the Grand Pantry.",
+      "fixture": "gourmand_four_zones",
+      "scene": "zone:gourmand",
+      "setup": [
+        "nomusic",
+        "clear",
+        "calm",
+        "prewalk r0,-19 r5,-26 r9,-32 r9,-45"
+      ],
+      "script": [
+        "wait 7"
+      ],
+      "duration": 7,
+      "warmup": 0.6,
+      "tags": [
+        "walk",
+        "v4"
+      ]
+    },
+    {
+      "id": "v4_walk_dump",
+      "description": "The Verdant Dump: over the bridge to Compost Commons.",
+      "fixture": "refusemancer_four_zones",
+      "scene": "zone:refusemancer",
+      "setup": [
+        "nomusic",
+        "clear",
+        "calm",
+        "prewalk r0,-19 r5,-26 r9,-32 r9,-45"
+      ],
+      "script": [
+        "wait 7"
+      ],
+      "duration": 7,
+      "warmup": 0.6,
+      "tags": [
+        "walk",
+        "v4"
+      ]
+    },
+    {
+      "id": "v4_walk_dna",
+      "description": "The Department of Necrotic Affairs: up the carpet into the Lobby.",
+      "fixture": "necrocrat_first_zone",
+      "scene": "zone:necrocrat",
+      "setup": [
+        "nomusic",
+        "clear",
+        "hold W 1.2",
+        "wait 0.8",
+        "clear",
+        "hold S 1.2",
+        "calm",
+        "prewalk r0,-19 r5,-26 r9,-32 r9,-45"
+      ],
+      "script": [
+        "wait 7"
+      ],
+      "duration": 7,
+      "warmup": 0.6,
+      "tags": [
+        "walk",
+        "v4"
+      ]
+    },
+    {
+      "id": "v5_quest",
+      "description": "A quest handed in to Elder Maren: the Quest Complete box with its rewards.",
+      "fixture": "beefcake_first_zone",
+      "scene": "town",
+      "setup": [
+        "nomusic",
+        "clear",
+        "dev quest storeroom_ghosts 9",
+        "wait 0.5",
+        "place elder 1.6 auto",
+        "wait 0.6",
+        "key E",
+        "wait 2.0",
+        "key E",
+        "wait 0.5"
+      ],
+      "script": [
+        "wait 1.0",
+        "skip_dialogue",
+        "mark done",
+        "wait 2.5",
+        "dump",
+        "wait 4"
+      ],
+      "duration": 8,
+      "cursor": "hidden",
+      "tags": [
+        "v5"
+      ]
+    },
+    {
+      "id": "v5_levelup",
+      "description": "Leveling up: the reward screen of a won dungeon room, then the game's own level-up screen.",
+      "fixture": "beefcake_first_zone",
+      "scene": "none",
+      "setup": [
+        "nomusic",
+        "nearlevel 5",
+        "dev travel dungeon D-HOG 5",
+        "wait 3",
+        "node Room_6",
+        "wait 1.5",
+        "skip_dialogue",
+        "wait 2",
+        "button Continue",
+        "await_battle 30",
+        "button Keep Hand",
+        "wait 2",
+        "dev win",
+        "wait 5",
+        "mouse 1500 420 0.2"
+      ],
+      "script": [
+        "button Continue",
+        "wait 2.6",
+        "dump",
+        "mouse 960 600 0.5",
+        "wait 0.4",
+        "click 960 600",
+        "wait 0.8",
+        "dump",
+        "waitbutton Take",
+        "wait 2.5",
+        "dump",
+        "wait 6"
+      ],
+      "duration": 16,
+      "cursor": "smooth",
+      "tags": [
+        "v5"
+      ],
+      "staged": "the save's XP was set 5 short of the next level before the fight; the fight is ended off camera with the Dev Menu's win; the reward and level-up screens are the game's own."
+    },
+    {
+      "id": "v5_freed_g",
+      "description": "The gourmand zone is freed.",
+      "fixture": "gourmand_four_zones",
+      "scene": "zone:gourmand",
+      "setup": [
+        "nomusic",
+        "clear",
+        "calm"
+      ],
+      "script": [
+        "wait 0.5",
+        "freed",
+        "wait 6"
+      ],
+      "duration": 7,
+      "cursor": "hidden",
+      "tags": [
+        "v5"
+      ]
+    },
+    {
+      "id": "v5_freed_r",
+      "description": "The refusemancer zone is freed.",
+      "fixture": "refusemancer_four_zones",
+      "scene": "zone:refusemancer",
+      "setup": [
+        "nomusic",
+        "clear",
+        "calm"
+      ],
+      "script": [
+        "wait 0.5",
+        "freed",
+        "wait 6"
+      ],
+      "duration": 7,
+      "cursor": "hidden",
+      "tags": [
+        "v5"
+      ]
+    },
+    {
+      "id": "v5_freed_n",
+      "description": "The necrocrat zone is freed.",
+      "fixture": "necrocrat_four_zones",
+      "scene": "zone:necrocrat",
+      "setup": [
+        "nomusic",
+        "clear",
+        "calm"
+      ],
+      "script": [
+        "wait 0.5",
+        "freed",
+        "wait 6"
+      ],
+      "duration": 7,
+      "cursor": "hidden",
+      "tags": [
+        "v5"
+      ]
+    },
+    {
+      "id": "v5_kitchen",
+      "description": "Two Paths, turn 6 against a Mossy Trash Golem (18 HP), with Recyc-lops (Gourmand + Refusemancer) out. A Wasteworks makes a Garbage and Recyc-lops adds an Ingredient; Compost Kitchen (Gourmand + Refusemancer) enters and turns two Garbage into a 3/3 Compost Golem; everyone attacks (18 to 10). Seed 55 (kitchen_golem).",
+      "fixture": "v5_kitchen",
+      "scene": "none",
+      "setup": [
+        "nomusic",
+        "rngseed 55",
+        "encounter freed:refusemancer:golem",
+        "await_battle",
+        "button Keep Hand",
+        "takebot 11 GR-09 1606932090",
+        "mouse 1570 640 0.3",
+        "wait 1.0"
+      ],
+      "script": [
+        "wait 0.5",
+        "handcard BAS-R 0.4",
+        "mouse 1570 640 0.3",
+        "mark works",
+        "wait 1.3",
+        "handcard GR-09 0.6",
+        "mouse 1570 640 0.3",
+        "mark kitchen",
+        "wait 1.8",
+        "clickcard GR-09",
+        "mark golem",
+        "wait 0.6",
+        "dump",
+        "mouse 1570 640 0.3",
+        "wait 1.6",
+        "waitbutton To Combat",
+        "wait 0.5",
+        "waitbutton Select All Attackers",
+        "wait 0.4",
+        "waitbutton Attack with",
+        "mark attack",
+        "mouse 1570 640 0.3",
+        "wait 6"
+      ],
+      "duration": 22,
+      "cursor": "smooth",
+      "tags": [
+        "battle",
+        "v5",
+        "mix"
+      ],
+      "staged": "nothing on the table. The fixture's collection was granted the deck's missing cards (see the fixture file and the report)."
+    },
+    {
+      "id": "v5_walk_forest",
+      "description": "The opening forest: the first steps.",
+      "fixture": "",
+      "scene": "forest",
+      "setup": [
+        "nomusic",
+        "clear"
+      ],
+      "script": [
+        "hold W 3",
+        "hold W+D 2",
+        "hold W 2"
+      ],
+      "duration": 8,
+      "cursor": "hidden",
+      "tags": [
+        "walk",
+        "v5"
+      ]
+    },
+    {
+      "id": "v5_recycle_b",
+      "description": "REFUSEMANCERS (second candidate), turn 10 against a Hungry Scarecrow (17 HP), a full board on both sides: Wasteworks, The Recycling Center returns a unit from the Refuse Pile, the Raised Bed grows the Heap Tortoise (6/7 to 7/8), everyone attacks (17 to 4). Seed 110 (recycle).",
+      "fixture": "v5_ref",
+      "scene": "none",
+      "setup": [
+        "nomusic",
+        "rngseed 110",
+        "encounter freed:refusemancer:scarecrow",
+        "await_battle",
+        "button Keep Hand",
+        "takebot 20 - 868703369",
+        "mouse 1570 640 0.3",
+        "wait 1.0"
+      ],
+      "script": [
+        "wait 0.5",
+        "handcard BAS-R 0.4",
+        "mouse 1570 640 0.3",
+        "mark works",
+        "wait 1.3",
+        "clickcard R-26",
+        "mark center",
+        "wait 1.3",
+        "mouse 540 320 0.5",
+        "wait 0.5",
+        "click 540 320",
+        "mark returned",
+        "mouse 1570 640 0.3",
+        "wait 1.6",
+        "clickcard R-11",
+        "mark bed",
+        "wait 0.9",
+        "dump",
+        "clickcard R-09",
+        "mark grow",
+        "mouse 1570 640 0.3",
+        "wait 1.5",
+        "waitbutton To Combat",
+        "wait 0.5",
+        "waitbutton Select All Attackers",
+        "wait 0.4",
+        "waitbutton Attack with",
+        "mark attack",
+        "mouse 1570 640 0.3",
+        "wait 6"
+      ],
+      "duration": 26,
+      "cursor": "smooth",
+      "tags": [
+        "battle",
+        "v5",
+        "refusemancer"
+      ],
+      "staged": "nothing on the table. The fixture's collection was granted the deck's missing cards (see the fixture file and the report)."
+    },
+    {
+      "id": "v5_kitchen_b",
+      "description": "Two Paths (second candidate), turn 6 against a Mossy Trash Golem (7 HP), Recyc-lops out: Compost Kitchen enters, two Garbage become a Compost Golem, everyone attacks for the win. Seed 76 (kitchen_golem).",
+      "fixture": "v5_kitchen",
+      "scene": "none",
+      "setup": [
+        "nomusic",
+        "rngseed 76",
+        "encounter freed:refusemancer:golem",
+        "await_battle",
+        "button Keep Hand",
+        "takebot 11 GR-09 1367100241",
+        "mouse 1570 640 0.3",
+        "wait 1.0"
+      ],
+      "script": [
+        "wait 0.5",
+        "handcard GR-09 0.6",
+        "mouse 1570 640 0.3",
+        "mark kitchen",
+        "wait 1.8",
+        "clickcard GR-09",
+        "mark golem",
+        "wait 0.6",
+        "mouse 1570 640 0.3",
+        "wait 1.6",
+        "waitbutton To Combat",
+        "wait 0.5",
+        "waitbutton Select All Attackers",
+        "wait 0.4",
+        "waitbutton Attack with",
+        "mark attack",
+        "mouse 1570 640 0.3",
+        "wait 7"
+      ],
+      "duration": 22,
+      "cursor": "smooth",
+      "tags": [
+        "battle",
+        "v5",
+        "mix"
+      ],
+      "staged": "nothing on the table. The fixture's collection was granted the deck's missing cards (see the fixture file and the report)."
+    }
+  ]
+}

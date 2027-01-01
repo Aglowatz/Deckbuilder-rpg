@@ -3139,3 +3139,13 @@ link stays empty so the Support button stays hidden), **6 closed with option (b)
    which I closed. Both times the suite was finished in the foreground from the shard it had reached; every one of the 33 shards has
    passed on tonight's final text (3070/3072, 2 risky as before). The start command's `$env:CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1`
    did not reach this session (the command lines arrived as the prompt text, not as a shell line), so the guard was on all night.
+
+## Trailer V5 (Jan 1)
+
+Notes and questions from the V5 trailer run (`docs/prompts/fable_jan01_trailer_v5.md`). Each has the safe choice I took.
+
+1. **"Four Paths once lived in harmony."** The game never says harmony; it says they argued and it worked (loading tip: "The four Paths of Pathordia once governed together. It was noisy, and it worked."). Caption used: **"Four Paths once governed together."**
+2. **"Then Primm took the crown."** Primm is never king and never takes a crown in the game; he is "Minister of Improvements, Steward of the Throne". Elder Maren: "took the Paths one at a time". Caption used: **"Then Primm took them, one at a time."**
+3. **"Recycle Garbage. Keep the kingdom running."** "Recycle" is not a rules verb, but The Recycling Center is a real card and is the card on screen, so "Recycle Garbage." stays. "Keep the kingdom running" is the Beefcakes' job in the game's own words ("Beefcakes kept the lights on"); the Refusemancers "turned rubbish into harvests". Caption used: **"Recycle Garbage. Turn rubbish into harvests."** Say if you want your wording back.
+4. **"Not a roguelike."** True. `steam/store_text.md` avoids the word on purpose and `steam/tools/check_kit.py` bans it from store text. The trailer uses it because the brief asks for it; the store text is unchanged.
+5. **The Protein Forge combo (Gourmand + Beefcake) never comes together in a legal game** (1,200 seeds, two foes). The two-Path section shows Compost Kitchen (Gourmand + Refusemancer) with Recyc-lops out instead.

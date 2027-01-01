@@ -98,7 +98,7 @@ export async function captureShots(options) {
     if (options.frames) args.push(`--trailer-frames=${options.frames}`);
     // --trace: the director writes <id>.trace.csv (camera, hero, pointer, card and wall time of every filmed frame)
     if (options.trace) args.push('--trailer-trace=1');
-    const limit = 240 + Number(shot.duration) * 6 + Number(shot.warmup || 0) * 3;
+    const limit = 480 + Number(shot.duration) * 6 + Number(shot.warmup || 0) * 3;
     const exit = await runGodot(args, path.join(outDir, `${id}.stdout.log`), limit);
     const seconds = (Date.now() - started) / 1000;
     let marks = null;
