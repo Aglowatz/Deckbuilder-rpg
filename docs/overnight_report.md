@@ -1,3 +1,119 @@
+# Dec 31: store art from real play, busy boards, load times, the first hour, maps, a press kit and a creator list
+
+Brief: `docs/prompts/fable_dec31_polish.md`. Tag at the start: `pre-dec31`. Godot 4.7.2 only. **Nothing was uploaded and nothing was sent to Steam. No trailer was touched.** Questions I met are in `docs/overnight_inbox.md` under "Dec 31" (21 items); the six that need you are at the end of this section.
+
+**Uncommitted at the start, left as found:** `project.godot`, `ui/game_theme.tres`, `docs/playtest/playtest_plan.md`, the `docs/prompts/fable_dec22...dec31` briefs, `docs/trailer/v4_package/`.
+
+**Your saves:** hashed before and after every check and every filming run; unchanged each time (`_logs/dec31/checks.txt` says "saves unchanged" on all 34 lines). Every tool that drives the game ran with the save guard on.
+
+**One thing to read first: Part D shipped a hang, and Part F's check found it.** To shorten loads I read each area's files on loader threads while the next area was being built. On a quick journey town, Gainlands, Buffet that froze the game for good, three times out of three. It was in the pushed code for a few hours and in no build. It is fixed (the next scene is built only once the threads are done, and the threads are used only on the way in from the title), there are two tests for it, and the load times below are the ones measured after the fix. The better numbers I first wrote down were from the code that hung.
+
+## Parts
+
+| Part | State | Before and after (in `docs/critic/after/`) |
+|---|---|---|
+| A. Your Dec 30 answers | Done. Five are "keep" (nothing changed). File Complete is read in two pages, split after Agnes's stamp line; no word changed. | `d1080_43_ending_file_complete_after.jpg` (Dec 30) -> `d1080_43_ending_file_complete_page1.jpg`, `..._page2.jpg` |
+| B. Store art from real play | Done: 16 candidates, 8 chosen, new capsules, thumbnails, checklist and preview updated. | `steam/screenshots/_dec23/check_600x338.jpg` -> `steam/screenshots/check_600x338.jpg`; `steam/assets/_dec23/thumbnail_check.jpg` -> `steam/assets/thumbnail_check.jpg` |
+| C. Busy boards | Done. A row of up to six cards is unchanged; past that the cards shrink a little, then overlap like a fanned hand. Tooltips keep off the buttons, the turn panel and the hand. | `c_busy_before_<fight>_<board>*.jpg` -> `c_busy_after_<fight>_<board>*.jpg` (Mortimer, Primm, a Refusemancer's table; the critic's board and a full one; tooltips and an attack) |
+| D. Load times | Done, **both targets missed** (numbers below). | numbers, not pictures |
+| E. The first hour | Done: the first duel's deck, "Try again" after a loss, the first boss's prize, eight tips. | `e_first_duel_defeat_before.jpg` -> `..._after.jpg`; `e_first_boss_prize_before.jpg` -> `..._arriving.jpg`, `..._after.jpg` |
+| F. Maps | Done: room kinds on dungeon maps with a key, nothing cut off on the area maps, "Point me to..." checked in every area. | `f_map_dungeon_before.jpg` -> `f_map_dungeon_after.jpg`; `f_map_<area>.jpg` for the seven areas |
+| G. Press kit and creators | Done, not uploaded, nobody contacted. | `steam/presskit/index.html` |
+| H. Checks and builds | Done. Every check passes (one test fixed, one smoke passed on its second run); both 1.0.0 builds exported and checked. | below |
+
+## Load times (Part D)
+
+Measured in the project with `bash tools/run_dec31_load_probe.sh` on this laptop.
+
+| Load | Before | After | Target |
+|---|---|---|---|
+| Title to Crosspath (first load) | 8.4-9.8 s | 7.7 s | 6 s: missed |
+| Crosspath to the Capital, first visit | 7.7-8.7 s | 7.3 s | 4 s: missed |
+| Crosspath to the Capital, later visits | 6.1-6.3 s | 5.8 s | 4 s: missed |
+| The Capital back to Crosspath | 5.9-6.2 s | 5.6 s | |
+| Map, first open | 132 ms | 78-100 ms | |
+| Quest log, first open | 115 ms | 58-62 ms | |
+| Deck Station, opening frame | 160 ms, then a second 80-100 ms stutter | 124-143 ms, the second stutter is gone | 100 ms: missed |
+
+What is left is the builders themselves: the Capital's builder takes about 3 s in one frame, the town's square, shops, land and people about 3 s over several. Storing built pieces broke a walk smoke on Oct 25 and Nov 16 for a reason nobody found, so I did not try a third time on a release day. The way on is a separate pass: build a zone over several frames like the town, and find why stored pieces break the smokes (inbox 7).
+
+## The first hour (Part E)
+
+- **The first duel's win rate** (100 games for each kind of player, `docs/design/sim/dec31/tutorial.md`): a new player who plays cards and attacks wins 100 of 100 (on turn 4.1 on average); a clumsy one 100 of 100 (turn 5.1). Those were 100 of 100 before too. What changed is the player who never fights back: before, the foe could win on turn 6, and 36 of 100 such players were beaten by turn 12; now nobody is beaten before turn 11 (3 of 100 by turn 12). The foe's deck has two Cannon Fodder and two Courier Pigeons where it had three and three.
+- **After a loss** there is "Try again" (the same duel, full HP) beside "Leave the cave", and the recap says so if you never attacked or never blocked.
+- **The first boss's prize:** three cards of your Path, every one Uncommon or better and exactly one Epic, under a gold heading "First boss prize", and the cards arrive one after another. Before, in 200 draws, a Common was on offer 195 times and an Epic 26 times.
+- **Rules nobody explained:** the check plays the first zone's 40 fights and lists every rule word a card uses against the tips (`docs/design/first_zone_rules_dec31.md`). Eight tips were added (an enemy's keyword, Wonders, Peek, Buff, Shred, Send back, Brawl, Processing). It now says "Words with only a tooltip: none."
+
+## Maps (Part F)
+
+- **Dungeon maps:** a room you have not reached shows what kind it is: a fight, an elite fight, the boss, a rest, an event, a treasure, each with its own medallion a shade darker and the kind for a name. Who is in it still shows only when you stand on it. An offer or challenge and a rescue keep the "?". A "Map key" in the side band names the kinds on that map. There is no shop room in any dungeon, so there is no shop icon.
+- **Area maps:** the frame's inner edge lay over the outer 14 px of the map, so a name at the edge lost a letter ("he Verdant Dump") and a road's marker was half covered. Names and edge markers now keep clear. `bash tools/run_dec31_map_check.sh` opens every area's map fully explored, saves the picture, fails on anything cut off or overlapping, and tries "Point me to..." in each: 7 of 7 pass (markers and names: forest 1/1, Crosspath 28/21, Gainlands 39/27, Buffet 37/24, D.N.A. 24/14, Dump 37/17, Capital 40/35).
+- Not done: the critic's other point, that the map uses 880 of 1,920 px. The paintings are square and the legend needs its column; a larger map is a new page layout.
+
+## Store art (Part B)
+
+- **Screenshots:** `steam/screenshots/` (README there gives the order and why). Every battle is the game's own fight from a campaign save and a seed, turn 5 or later, the turns before it played by the game's AI in your seat; nothing placed, no HP edited. 1 Gourmand board on turn 6; 2 the Endless Buffet on foot; 3 The Big Unit swings for lethal on turn 11; 4 Bertram; 5 Chancellor Clench's boss fight with its rules listed; 6 a draft pick; 7 Mass Layoffs on turn 10; 8 the Deck Station with the card just won. Eight more in `alternates/`. All sixteen at 600x338: `steam/screenshots/check_600x338.jpg`. The Dec 23 set is in `_dec23/`.
+- **Capsules:** `steam/assets/`. A fan of the game's own cards (Yeet, Toro Toro, The Big Unit, Mass Layoffs, Landfill Leviathan) with the logo over the title art, in all four sizes, two layouts for the header, main and small. At Steam's sizes (`steam/assets/thumbnail_check.jpg`): **`header_capsule_D_cards_right` reads best** at 460x215; `small_capsule_E_one_card` at 120x45 and 231x87; `main_capsule_D_cards` at 616x353. The Dec 23 capsules are in `_dec23/`. A Batch 27 row asks for a painting made for the capsule (`docs/art_requests/batch27.csv`).
+- `steam/STEAM_CHECKLIST.md` and `steam/preview/store_preview.html` use the new files; `python steam/tools/check_kit.py` passes (67 checks).
+
+## Press kit and creators (Part G)
+
+- **Press kit:** `steam/presskit/index.html`. Opens offline; its pictures are in `images/` beside it (20 MB): the 8 screenshots, 3 GIFs cut from real takes, the logo on a clear background, the capsules, the key art. "Not a roguelite" is the first thing on it. Yours to fill in: `<CONTACT EMAIL>`, the developer bio, the trailer's public address (it links the files on this PC for now). The developer name is the Steam kit's placeholder.
+- **Creators:** `steam/presskit/creators.csv`, **60 rows** (53 YouTube channels, 7 written outlets), nobody contacted. **58 have two recent titles read from their own pages on Dec 31, 2 have one.** A second reader I sent to re-check six rows could confirm only the written outlet; YouTube gave it empty pages. So treat the YouTube rows as checked once, and open a channel before you write to it. Most YouTube contact addresses say "via channel About page": YouTube shows them only to a signed-in person.
+- **Pitch:** `steam/presskit/pitch_email.md`: subject lines, the pitch with its fields, one follow-up, and the rule about keys (a key goes only to the address a creator publishes on their own channel or site).
+
+## Checks (Part H)
+
+One Godot at a time, under the save guard (`CHECK_TAG=dec31 bash tools/checks_dec04.sh ...`; one line per check in `_logs/dec31/checks.txt`).
+
+| Check | Result |
+|---|---|
+| All test shards (613 scripts, 62 shards of 10) | 4,996 of 4,999 passed on the first run, 2 "did not assert", **1 failed**: `test_trailer_files` checked this morning's Trailer V4 edits against the old shot list. The test now reads the edit's own list (no trailer file was touched); it passes. |
+| Card audit with the AI pass | passed: 94 equipment pieces and stacks, 181 encounter rules (169 probed), 0 failing |
+| Tip check | PASSED (78 tips) |
+| Battle-layout check (new in Part C) | PASSED |
+| Map check (new in Part F) and map audit | PASSED, 7 of 7 areas; audit OK, 6 areas |
+| Draft smoke | OK: 584 checks, 43 fights |
+| Walk smokes (8) | 7 OK on the first run. **The Buffet's failed once**: it wants more than 200 walking samples and counted 195 (the worst foot depth, 0.03 m, was inside the limit). It passed when run again, and had passed on Dec 26, 27 and 30. I take it for timing, not for a fault in the ground, but it is a check that can now fail by a hair. |
+| `gamepad_smoke` | OK |
+| Probes (13: feet, bunting, marker, building overlap, NPC visibility, fade, quest hand-in, sign walkway, arrow sign, rift station, debug mesh, hover, collision) | all passed; collision: 0 new (known list 253) |
+| Story bots, one after another | Beefcake, Gourmand, Necrocrat, Refusemancer: each passed all 143 steps |
+| Soak, 25 minutes, save guard on | done: 2,018 steps, 0 issues, 0 script errors |
+
+After the last code change (the build now ships the prefetch lists) I ran the load-time and export tests again, and the exported checks below ran on that build.
+
+## Builds
+
+Your Godot was closed, so both were exported. Version 1.0.0, not uploaded.
+
+| Zip | Size | Exported smoke | Play checks (a, b, c), seed save, test bug report |
+|---|---|---|---|
+| `builds/TheWaywardPath-v1.0.0-windows.zip` (normal) | 836 MB | PASSED | all five done, 0 script errors |
+| `builds/TheWaywardPath-v1.0.0-windows-slim.zip` (custom template, 60 MB exe) | 818 MB | PASSED | all five done, 0 script errors |
+
+Both replace the Dec 30 zips of the same name. The export moves one line in `project.godot` as it always does; that file was already uncommitted when I started and I left it alone.
+
+## What is left
+
+- Load times are over both targets (above).
+- The area map still uses under half the screen.
+- A Refusemancer board is not among the eight store screenshots (two are in the alternates).
+- The three GIFs in the press kit were cut from Trailer V4's takes, filmed this morning before the busy-board change; a row of up to six cards looks the same, so nothing in them differs from today's game.
+- Nobody but me has looked at the capsules, and nobody has heard the V4 mix (from the trailer run).
+- The take bot stopped twice in Compostella's boss fight while I was looking for a boss picture (inbox 19). The story bots free her zone without trouble, but they do not play that fight card by card, so they do not settle it. Worth one look before launch: play her fight by hand once with a wide board.
+- The Buffet walk smoke's sample count sits at its limit (above).
+
+## Decisions needed (six)
+
+1. **Capsules with cards on them.** Steam's capsule rule is the logo and artwork and no other writing; a card has a name and rules text. **Recommendation:** upload the new ones (`header_capsule_D_cards_right`, `main_capsule_D_cards`, `small_capsule_E_one_card`, `vertical_capsule_D_cards`); many card games show cards there. If the review objects, the Dec 23 set is in `steam/assets/_dec23/`, and the Batch 27 painting (a hand of cards with no writing) would settle it for good: say if I should keep that row.
+2. **Which eight screenshots.** **Recommendation:** the eight as numbered. If you want all four Paths in the main set, swap 7 (Mass Layoffs) for `alt_09_battle_two_paths` rather than losing the boss or the draft.
+3. **Load times.** Both targets are missed by 1.5 to 2 s. **Recommendation:** ship 1.0 with these, and give the builders their own pass afterwards (build a zone over several frames; find why stored pieces break the walk smokes). Nothing safe is left to take out today.
+4. **Unvisited dungeon rooms show their kind.** This changes the Nov 3-4 fog rule (every unvisited room was a "?", the boss too). **Recommendation:** keep the new rule; offers, challenges and rescues still surprise.
+5. **The first duel.** The foe is now slower against a player who does nothing (two fewer attackers in its deck), and a loss offers "Try again". **Recommendation:** keep both. If you would rather the first duel could not be lost at all, say so; that is a design change I did not make.
+6. **The press kit's blanks and the creator list.** **Recommendation:** fill in the contact address and a three-sentence bio, then write to the five channels scored 5 first, by hand, after opening each channel yourself. Do not pitch the one channel that says it covers only human-made games.
+
+---
+
 # Trailer V4 (Dec 31)
 
 Brief: `docs/prompts/fable_dec31_trailer_v4.md`, package `docs/trailer/v4_package/`. Tag at the start: `pre-trailer-v4`. Godot 4.7.2 only. **Nothing was uploaded and nothing was sent to Steam.** The shipping game was not changed (all additions are under `tools/trailer/v4/` and `trailer/`). Notes and questions: `docs/overnight_inbox.md` ("Trailer V4"). How it is made and how to make it again: `trailer/V4.md`.
