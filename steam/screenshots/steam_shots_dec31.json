@@ -1,0 +1,722 @@
+{
+ "version": 1,
+ "notes": "Dec 31 (Part B): the store screenshots from real play. The d31_* shots are new: the game's own encounters from a campaign fixture with a fixed seed, normal draws, costs and AI, the lead-in turns played by the take bot (the V4 rule, trailer/V4.md); nothing is put on the table. The v4_* shots are Trailer V4's takes, copied so the stills come from one list. Run: node trailer/scripts/capture.mjs --list=steam/screenshots/steam_shots_dec31.json --preview=600 --fullscreen --only=<id> --frames=<n,n> --out=steam/_work/dec31",
+ "defaults": {
+  "warmup": 2.0,
+  "speed": 0,
+  "cursor": "hidden",
+  "seed": 1701,
+  "align": 600
+ },
+ "shots": [
+  {
+   "id": "d31_beef_mid",
+   "description": "Beefcake, turn 5 against a Protein Shake Golem",
+   "fixture": "v4_beef",
+   "scene": "none",
+   "setup": [
+    "nomusic",
+    "rngseed 2",
+    "encounter freed:beefcake:golem",
+    "await_battle",
+    "button Keep Hand",
+    "takebot 9 -",
+    "mouse 1570 640 0.3",
+    "wait 1.5"
+   ],
+   "script": [
+    "wait 4"
+   ],
+   "duration": 6,
+   "tags": [
+    "battle",
+    "dec31",
+    "beefcake"
+   ],
+   "staged": "nothing on the table: the game's own encounter from a campaign fixture, a fixed seed, normal draws, costs and AI; the lead-in turns are played by the take bot."
+  },
+  {
+   "id": "d31_gour_mid",
+   "description": "Gourmand, turn 6 against a Gelatin Sentinel",
+   "fixture": "v4_gour",
+   "scene": "none",
+   "setup": [
+    "nomusic",
+    "rngseed 35",
+    "encounter freed:gourmand:jelly",
+    "await_battle",
+    "button Keep Hand",
+    "takebot 11 -",
+    "mouse 1570 640 0.3",
+    "wait 1.5"
+   ],
+   "script": [
+    "wait 4"
+   ],
+   "duration": 6,
+   "tags": [
+    "battle",
+    "dec31",
+    "gourmand"
+   ],
+   "staged": "nothing on the table: the game's own encounter from a campaign fixture, a fixed seed, normal draws, costs and AI; the lead-in turns are played by the take bot."
+  },
+  {
+   "id": "d31_ref_mid",
+   "description": "Refusemancer, turn 6 against a Hungry Scarecrow",
+   "fixture": "v4_ref",
+   "scene": "none",
+   "setup": [
+    "nomusic",
+    "rngseed 1",
+    "encounter freed:refusemancer:scarecrow",
+    "await_battle",
+    "button Keep Hand",
+    "takebot 11 -",
+    "mouse 1570 640 0.3",
+    "wait 1.5"
+   ],
+   "script": [
+    "wait 4"
+   ],
+   "duration": 6,
+   "tags": [
+    "battle",
+    "dec31",
+    "refusemancer"
+   ],
+   "staged": "nothing on the table: the game's own encounter from a campaign fixture, a fixed seed, normal draws, costs and AI; the lead-in turns are played by the take bot."
+  },
+  {
+   "id": "d31_necro_mid",
+   "description": "Necrocrat, turn 6 against a Shambling Middle Manager",
+   "fixture": "v4_necro",
+   "scene": "none",
+   "setup": [
+    "nomusic",
+    "rngseed 214",
+    "encounter freed:necrocrat:manager",
+    "await_battle",
+    "button Keep Hand",
+    "takebot 12 -",
+    "mouse 1570 640 0.3",
+    "wait 1.5"
+   ],
+   "script": [
+    "wait 4"
+   ],
+   "duration": 6,
+   "tags": [
+    "battle",
+    "dec31",
+    "necrocrat"
+   ],
+   "staged": "nothing on the table: the game's own encounter from a campaign fixture, a fixed seed, normal draws, costs and AI; the lead-in turns are played by the take bot."
+  },
+  {
+   "id": "d31_boss",
+   "description": "Chancellor Clench, the Gainlands' boss, turn 5, with the rules of his fight listed (a Refusemancer deck). The dungeon's own boss room.",
+   "fixture": "v4_ref",
+   "scene": "none",
+   "setup": [
+    "nomusic",
+    "rngseed 2",
+    "bossfight beefcake",
+    "await_battle",
+    "button Keep Hand",
+    "takebot 10 -",
+    "mouse 1570 640 0.3",
+    "wait 1.5"
+   ],
+   "script": [
+    "wait 4"
+   ],
+   "duration": 6,
+   "tags": [
+    "battle",
+    "dec31",
+    "boss",
+    "beefcake"
+   ],
+   "staged": "nothing on the table: the game's own encounter from a campaign fixture, a fixed seed, normal draws, costs and AI; the lead-in turns are played by the take bot."
+  },
+  {
+   "id": "d31_boss_buffet",
+   "description": "The Endless Buffet's boss, turn 6, with the rules of the fight listed (a Necrocrat deck). Names a zone boss: an alternate only.",
+   "fixture": "v4_necro",
+   "scene": "none",
+   "setup": [
+    "nomusic",
+    "rngseed 1",
+    "bossfight gourmand",
+    "await_battle",
+    "button Keep Hand",
+    "takebot 11 -",
+    "mouse 1570 640 0.3",
+    "wait 1.5"
+   ],
+   "script": [
+    "wait 4"
+   ],
+   "duration": 6,
+   "tags": [
+    "battle",
+    "dec31",
+    "boss",
+    "beefcake"
+   ],
+   "staged": "nothing on the table: the game's own encounter from a campaign fixture, a fixed seed, normal draws, costs and AI; the lead-in turns are played by the take bot."
+  },
+  {
+   "id": "v4_mix",
+   "description": "L: turn 10 against a Hungry Scarecrow with Recyc-lops out. Feastforge, then Landfill Leviathan enters: two Garbage, and Recyc-lops turns the arrival into two Ingredients. Seed 89 (mix).",
+   "fixture": "v4_mix",
+   "scene": "none",
+   "setup": [
+    "nomusic",
+    "rngseed 89",
+    "encounter freed:refusemancer:scarecrow",
+    "await_battle",
+    "button Keep Hand",
+    "takebot 20 R-36 4222591238",
+    "mouse 1570 640 0.3",
+    "wait 1.0"
+   ],
+   "script": [
+    "wait 0.5",
+    "handcard BAS-G 0.4",
+    "mouse 1570 640 0.3",
+    "wait 1.2",
+    "handcard R-36 0.6",
+    "mouse 1570 640 0.3",
+    "mark land",
+    "wait 6"
+   ],
+   "duration": 12,
+   "cursor": "smooth",
+   "tags": [
+    "battle",
+    "v4",
+    "mix"
+   ],
+   "staged": "nothing on the table. The fixture's collection was granted the deck's missing cards (see the fixture file and the report)."
+  },
+  {
+   "id": "v4_giant",
+   "description": "G: one duel against a Correction Officer in the Capital, at 8 HP. Turn 10: Powerhouse, then The Big Unit (7 energy) lands. The take bot finishes the turn and the foe plays theirs. Turn 11: all three attackers swing for the win (foe 11 HP). Seed 40 (giant).",
+   "fixture": "v4_beef",
+   "scene": "none",
+   "setup": [
+    "nomusic",
+    "rngseed 40",
+    "encounter zone:final:officer",
+    "await_battle",
+    "button Keep Hand",
+    "takebot 19 - 1380660189",
+    "mouse 1570 640 0.3",
+    "wait 1.0"
+   ],
+   "script": [
+    "wait 0.5",
+    "handcard BAS-B 0.4",
+    "mouse 1570 640 0.3",
+    "wait 1.0",
+    "handcard B-32 0.6",
+    "mouse 1570 640 0.3",
+    "mark land",
+    "wait 3.2",
+    "takebot 21 - 119350918",
+    "mouse 1570 640 0.3",
+    "mark turn11",
+    "wait 1.2",
+    "waitbutton To Combat",
+    "wait 0.6",
+    "waitbutton Select All Attackers",
+    "wait 0.7",
+    "waitbutton Attack with",
+    "mark attack",
+    "mouse 1570 640 0.3",
+    "wait 10"
+   ],
+   "duration": 45,
+   "cursor": "smooth",
+   "tags": [
+    "battle",
+    "v4",
+    "giant"
+   ],
+   "staged": "nothing on the table. The fixture's collection was granted the deck's missing cards (see the fixture file and the report)."
+  },
+  {
+   "id": "v4_layoffs",
+   "description": "N: turn 10 against a Shambling Middle Manager, at 4 HP. Mass Layoffs destroys every unit (one of yours, three of theirs); Red Tape goes 0 to 4. Seed 214 (layoffs).",
+   "fixture": "v4_necro",
+   "scene": "none",
+   "setup": [
+    "nomusic",
+    "rngseed 214",
+    "encounter freed:necrocrat:manager",
+    "await_battle",
+    "button Keep Hand",
+    "takebot 20 N-29 1341738458",
+    "mouse 1570 640 0.3",
+    "wait 1.0"
+   ],
+   "script": [
+    "wait 0.8",
+    "handcard N-29 0.8",
+    "mouse 1570 640 0.3",
+    "mark layoffs",
+    "wait 7"
+   ],
+   "duration": 12,
+   "cursor": "smooth",
+   "tags": [
+    "battle",
+    "v4",
+    "necrocrat"
+   ],
+   "staged": "nothing on the table. The fixture's collection was granted the deck's missing cards (see the fixture file and the report)."
+  },
+  {
+   "id": "v4_iron",
+   "description": "B: turn 4 against a Protein Shake Golem. Powerhouse enters and makes Iron; one energy and one Iron make Gym Bro 3/2 until end of turn; he hits for 3 (9 to 6). Seed 1 (iron).",
+   "fixture": "v4_beef",
+   "scene": "none",
+   "setup": [
+    "nomusic",
+    "rngseed 1",
+    "encounter freed:beefcake:golem",
+    "await_battle",
+    "button Keep Hand",
+    "takebot 7 - 3548455167",
+    "mouse 1570 640 0.3",
+    "wait 1.0"
+   ],
+   "script": [
+    "wait 0.5",
+    "handcard BAS-B 0.4",
+    "mouse 1570 640 0.3",
+    "mark power",
+    "wait 1.3",
+    "clickres IRON",
+    "wait 0.5",
+    "clickcard B-01",
+    "mouse 1570 640 0.3",
+    "mark iron",
+    "wait 1.2",
+    "waitbutton To Combat",
+    "wait 0.5",
+    "waitbutton Select All Attackers",
+    "wait 0.4",
+    "waitbutton Attack with",
+    "mark attack",
+    "mouse 1570 640 0.3",
+    "wait 5"
+   ],
+   "duration": 16,
+   "cursor": "smooth",
+   "tags": [
+    "battle",
+    "v4",
+    "beefcake"
+   ],
+   "staged": "nothing on the table. The fixture's collection was granted the deck's missing cards (see the fixture file and the report)."
+  },
+  {
+   "id": "v4_hook",
+   "description": "H: Vivienne Quota (House of Gains, 16 HP elite) has The Big Unit out. Turn 8: Unconscionable Contract takes it. Turn 9: Yeet throws it (14 attack) at her 13 HP for the win. Seed 997, found by the take finder (hook_quota).",
+   "fixture": "v4_hook",
+   "scene": "none",
+   "setup": [
+    "nomusic",
+    "rngseed 997",
+    "encounter D-HOG:6",
+    "await_battle",
+    "button Keep Hand",
+    "takebot 15 N-32,B-25 82295898",
+    "clickcard BAS-B",
+    "wait 1.2"
+   ],
+   "script": [
+    "wait 0.6",
+    "handcard N-32 0.45",
+    "mark pick_contract",
+    "wait 0.35",
+    "clickcard B-32",
+    "mouse 1570 640 0.3",
+    "mark steal",
+    "wait 3.4",
+    "endturn",
+    "takebot 17 B-25 1026073542",
+    "sign",
+    "mouse 1570 640 0.3",
+    "mark turn9",
+    "wait 1.0",
+    "handcard B-25 0.35",
+    "mark yeet_pick",
+    "wait 0.3",
+    "clickcard B-32",
+    "mark yeet_source",
+    "wait 0.3",
+    "clickportrait 1",
+    "mouse 700 600 0.4",
+    "mark yeet",
+    "wait 6"
+   ],
+   "duration": 22,
+   "cursor": "smooth",
+   "tags": [
+    "battle",
+    "hook",
+    "v4"
+   ],
+   "staged": "nothing on the table. The fixture's collection was granted the deck's missing cards (see trailer/fixtures/v4_hook.json and the report)."
+  },
+  {
+   "id": "v4_draft",
+   "description": "A draft at Trey Pickett's table: three choices, one pick, the next offer (the V1 recipe, the game's music off).",
+   "fixture": "beefcake_four_zones",
+   "scene": "zone:beefcake",
+   "setup": [
+    "nomusic",
+    "clear",
+    "calm",
+    "dev draft start zone:beefcake",
+    "dev draft open",
+    "wait 2",
+    "dump"
+   ],
+   "script": [
+    "mouse 700 520",
+    "wait 1.0",
+    "mouse 960 520",
+    "wait 1.0",
+    "click 960 520",
+    "wait 1.5",
+    "mouse 1220 520",
+    "wait 0.8",
+    "click 1220 520",
+    "wait 2"
+   ],
+   "duration": 9,
+   "cursor": "smooth",
+   "tags": [
+    "ui",
+    "draft",
+    "v4"
+   ]
+  },
+  {
+   "id": "v4_deck_add",
+   "description": "The Deck Station: the collection, a search, and Yeet goes into the deck (the V2 recipe with the reward's card).",
+   "fixture": "rich_collection",
+   "scene": "town",
+   "setup": [
+    "nomusic",
+    "clear",
+    "key B",
+    "wait 2"
+   ],
+   "script": [
+    "wait 0.5",
+    "mouse 700 420 0.5",
+    "wait 0.4",
+    "type yeet",
+    "wait 0.8",
+    "dump",
+    "mouse 115 400 0.5",
+    "wait 0.5",
+    "mark add",
+    "click 115 400",
+    "wait 3"
+   ],
+   "duration": 9,
+   "cursor": "smooth",
+   "tags": [
+    "ui",
+    "collection",
+    "v4"
+   ]
+  },
+  {
+   "id": "v4_reward",
+   "description": "The real reward screen of that elite room: gold, XP and three cards, one picked (Yeet, the card of the hook). The fight before it is real but is ended with the Dev Menu's 'win now' off camera; the session seed is set right before the reward so the same three cards come up every time.",
+   "fixture": "beefcake_first_zone",
+   "scene": "none",
+   "setup": [
+    "nomusic",
+    "dev travel dungeon D-HOG 5",
+    "wait 3",
+    "node Room_6",
+    "wait 1.5",
+    "skip_dialogue",
+    "wait 2",
+    "button Continue",
+    "await_battle 30",
+    "button Keep Hand",
+    "wait 2",
+    "dev win",
+    "wait 5",
+    "rngseed 8",
+    "mouse 1500 420 0.2"
+   ],
+   "script": [
+    "button Continue",
+    "wait 2.6",
+    "mark offer",
+    "mouse 700 600 0.5",
+    "wait 0.3",
+    "mouse 960 600 0.4",
+    "wait 0.3",
+    "mouse 1217 600 0.4",
+    "wait 0.5",
+    "mark pick",
+    "click 1217 600",
+    "wait 1.0",
+    "mark take",
+    "button Take Yeet",
+    "wait 4"
+   ],
+   "duration": 12,
+   "cursor": "smooth",
+   "tags": [
+    "ui",
+    "reward",
+    "v4"
+   ]
+  },
+  {
+   "id": "v4_challenger",
+   "description": "The House of Gains map: the party steps to the Regime Checkpoint and its elite, Vivienne Quota (the hook's opponent), speaks. A real room of the real dungeon; the save is taken to the room before it with the Dev Menu's travel.",
+   "fixture": "beefcake_first_zone",
+   "scene": "none",
+   "setup": [
+    "nomusic",
+    "dev travel dungeon D-HOG 5",
+    "wait 3",
+    "mouse 1300 700 0.2"
+   ],
+   "script": [
+    "wait 0.6",
+    "mouse 987 790 0.7",
+    "wait 0.3",
+    "click 987 790",
+    "wait 4.5"
+   ],
+   "duration": 8,
+   "cursor": "smooth",
+   "tags": [
+    "ui",
+    "dungeon",
+    "v4"
+   ]
+  },
+  {
+   "id": "v4_walk_town",
+   "description": "Crosspath: a smooth loop round the square, past the stalls and the fountain (the V2 route, an early-game save, the game's music off).",
+   "fixture": "beefcake_first_zone",
+   "scene": "town",
+   "setup": [
+    "nomusic",
+    "clear",
+    "prewalk r7,0 r10,-8 r4,-14 r-6,-14 r-10,-6 r-8,2"
+   ],
+   "script": [
+    "wait 8"
+   ],
+   "duration": 8,
+   "warmup": 0.6,
+   "tags": [
+    "walk",
+    "v4"
+   ]
+  },
+  {
+   "id": "v4_walk_gain",
+   "description": "The Gainlands: over the bridge and into the gym town (the V2 route, the game's music off).",
+   "fixture": "beefcake_first_zone",
+   "scene": "zone:beefcake",
+   "setup": [
+    "nomusic",
+    "clear",
+    "calm",
+    "prewalk r0,-19 r5,-26 r9,-32 r9,-45"
+   ],
+   "script": [
+    "wait 9"
+   ],
+   "duration": 9,
+   "warmup": 0.6,
+   "tags": [
+    "walk",
+    "v4"
+   ]
+  },
+  {
+   "id": "v4_walk_buffet",
+   "description": "The Endless Buffet: over the bridge to the Grand Pantry.",
+   "fixture": "gourmand_four_zones",
+   "scene": "zone:gourmand",
+   "setup": [
+    "nomusic",
+    "clear",
+    "calm",
+    "prewalk r0,-19 r5,-26 r9,-32 r9,-45"
+   ],
+   "script": [
+    "wait 7"
+   ],
+   "duration": 7,
+   "warmup": 0.6,
+   "tags": [
+    "walk",
+    "v4"
+   ]
+  },
+  {
+   "id": "v4_walk_dump",
+   "description": "The Verdant Dump: over the bridge to Compost Commons.",
+   "fixture": "refusemancer_four_zones",
+   "scene": "zone:refusemancer",
+   "setup": [
+    "nomusic",
+    "clear",
+    "calm",
+    "prewalk r0,-19 r5,-26 r9,-32 r9,-45"
+   ],
+   "script": [
+    "wait 7"
+   ],
+   "duration": 7,
+   "warmup": 0.6,
+   "tags": [
+    "walk",
+    "v4"
+   ]
+  },
+  {
+   "id": "v2_talk_bertram",
+   "description": "Bertram at the gear stall",
+   "fixture": "beefcake_first_zone",
+   "scene": "town",
+   "setup": [
+    "clear",
+    "place equipment_vendor 1.6 auto",
+    "wait 0.6"
+   ],
+   "script": [
+    "wait 0.5",
+    "key E",
+    "wait 4",
+    "key E",
+    "wait 4",
+    "key E",
+    "wait 4"
+   ],
+   "duration": 13,
+   "tags": [
+    "talk",
+    "v2"
+   ]
+  },
+  {
+   "id": "v2_talk_maren",
+   "description": "Elder Maren in Crosspath",
+   "fixture": "beefcake_first_zone",
+   "scene": "town",
+   "setup": [
+    "clear",
+    "place elder 1.6 auto",
+    "wait 0.6"
+   ],
+   "script": [
+    "wait 0.5",
+    "key E",
+    "wait 4",
+    "key E",
+    "wait 4",
+    "key E",
+    "wait 4"
+   ],
+   "duration": 13,
+   "tags": [
+    "talk",
+    "v2"
+   ]
+  },
+  {
+   "id": "talk_elowen",
+   "description": "The Rescuer at the cave mouth: favourite colour",
+   "fixture": "beefcake_four_zones",
+   "scene": "town",
+   "setup": [
+    "clear",
+    "dev goto rescuer",
+    "wait 1"
+   ],
+   "script": [
+    "storyscene cave_mouth_2",
+    "wait 0.5",
+    "key E",
+    "wait 0.5",
+    "key E",
+    "wait 0.5",
+    "key E",
+    "wait 0.5",
+    "key E",
+    "wait 0.5",
+    "key E",
+    "wait 0.5",
+    "key E",
+    "wait 0.5",
+    "key E",
+    "wait 0.5",
+    "key E",
+    "wait 0.5",
+    "key E",
+    "wait 0.5",
+    "key E",
+    "wait 0.5",
+    "key E",
+    "wait 0.5",
+    "key E",
+    "mark colour",
+    "wait 3.5",
+    "key E",
+    "mark four",
+    "wait 7"
+   ],
+   "duration": 19,
+   "tags": [
+    "dialogue",
+    "elowen"
+   ],
+   "line": "All right. What's your favourite colour? / I have four of them. Next question."
+  },
+  {
+   "id": "collection_book",
+   "description": "The Collection Book at the Hall of Records",
+   "fixture": "rich_collection",
+   "scene": "town",
+   "setup": [
+    "clear",
+    "dev goto codex",
+    "wait 1"
+   ],
+   "script": [
+    "call _open_codex",
+    "wait 2",
+    "dump",
+    "wait 4"
+   ],
+   "duration": 7,
+   "cursor": "smooth",
+   "tags": [
+    "ui",
+    "collection"
+   ],
+   "staged": "the save owns one of every collectible card (the rich_collection fixture: a postgame save topped up with the `collect` dev command)"
+  }
+ ]
+}

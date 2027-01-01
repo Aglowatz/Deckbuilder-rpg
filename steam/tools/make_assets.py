@@ -17,6 +17,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 KEYART = os.environ.get("WAYWARD_KEYART", "G:/My Drive/Card Game Art/Approved_KeyArt")
 OUT = os.path.join(ROOT, "steam", "assets")
+DEC23 = True
 BATTLE = os.path.join(ROOT, "steam", "screenshots", "source", "battle_board.jpg")
 
 
@@ -81,7 +82,10 @@ def place(canvas: Image.Image, logo: Image.Image, centre: tuple[float, float], w
 
 def save(img: Image.Image, name: str, size: tuple[int, int]) -> None:
     assert img.size == size, "%s is %s, wanted %s" % (name, img.size, size)
-    path = os.path.join(OUT, name)
+    # Dec 31: the capsules were replaced by the ones with a fan of cards (make_capsules_dec31.py); these older ones are kept
+    # in assets/_dec23/ (make_capsules_dec31.py sets DEC23 to False for its own)
+    old = DEC23 and "_capsule" in name and name != "library_capsule.png"
+    path = os.path.join(OUT, "_dec23", name) if old else os.path.join(OUT, name)
     if name.endswith(".jpg"):
         img.convert("RGB").save(path, quality=95, subsampling=0)
     else:

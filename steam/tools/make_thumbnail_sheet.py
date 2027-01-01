@@ -13,7 +13,7 @@ ROWS = [
     ("small_capsule_*.png", [(120, 45), (184, 69), (231, 87), (462, 174)]),
     ("header_capsule_*.png", [(292, 136), (460, 215)]),
     ("main_capsule_*.png", [(616, 353)]),
-    ("vertical_capsule.png", [(374, 448)]),
+    ("vertical_capsule*.png", [(374, 448)]),
     ("library_capsule.png", [(300, 450)]),
 ]
 

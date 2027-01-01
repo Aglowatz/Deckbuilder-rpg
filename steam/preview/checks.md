@@ -2,23 +2,20 @@
 
 Written by `python steam/tools/check_kit.py`. Every file is measured, not assumed. Rules: `steamworks_facts_dec23.md`.
 
-**Result: PASS** (66 checks, 0 failed)
+**Result: PASS** (67 checks, 0 failed)
 
 
 ## Graphics
 
 | Check | Result | Measured |
 |---|---|---|
-| header_capsule_A_wanderer.png | PASS | 920x430 PNG, 788 KB |
-| header_capsule_B_battle.png | PASS | 920x430 PNG, 707 KB |
-| header_capsule_C_town.png | PASS | 920x430 PNG, 692 KB |
-| small_capsule_A_words.png | PASS | 462x174 PNG, 160 KB |
-| small_capsule_B_full_logo.png | PASS | 462x174 PNG, 169 KB |
-| small_capsule_C_wanderer.png | PASS | 462x174 PNG, 162 KB |
-| main_capsule_A_wanderer.png | PASS | 1232x706 PNG, 1582 KB |
-| main_capsule_B_battle.png | PASS | 1232x706 PNG, 1489 KB |
-| main_capsule_C_town.png | PASS | 1232x706 PNG, 1280 KB |
-| vertical_capsule.png | PASS | 748x896 PNG, 1154 KB |
+| header_capsule_D_cards_right.png | PASS | 920x430 PNG, 722 KB |
+| header_capsule_E_cards_below.png | PASS | 920x430 PNG, 745 KB |
+| small_capsule_D_cards.png | PASS | 462x174 PNG, 160 KB |
+| small_capsule_E_one_card.png | PASS | 462x174 PNG, 157 KB |
+| main_capsule_D_cards.png | PASS | 1232x706 PNG, 1482 KB |
+| main_capsule_E_cards_right.png | PASS | 1232x706 PNG, 1345 KB |
+| vertical_capsule_D_cards.png | PASS | 748x896 PNG, 1097 KB |
 | library_capsule.png | PASS | 600x900 PNG, 921 KB |
 | library_header.png | PASS | 920x430 PNG, 788 KB |
 | library_hero.png | PASS | 3840x1240 PNG, 5482 KB |
@@ -36,18 +33,22 @@ Written by `python steam/tools/check_kit.py`. Every file is measured, not assume
 | Check | Result | Measured |
 |---|---|---|
 | eight numbered screenshots | PASS | 8 found |
-| 01_battle_big_attack.jpg | PASS | 1920x1080 JPEG, 1060 KB |
-| 02_crosspath_town.jpg | PASS | 1920x1080 JPEG, 1010 KB |
-| 03_dungeon_house_of_gains_rules.jpg | PASS | 1920x1080 JPEG, 1111 KB |
-| 04_draft_table.jpg | PASS | 1920x1080 JPEG, 712 KB |
-| 05_talk_bertram.jpg | PASS | 1920x1080 JPEG, 963 KB |
-| 06_battle_mass_layoffs.jpg | PASS | 1920x1080 JPEG, 843 KB |
-| 07_collection_book.jpg | PASS | 1920x1080 JPEG, 865 KB |
-| 08_deck_station.jpg | PASS | 1920x1080 JPEG, 895 KB |
-| alternates/alt_09_pack_opened.jpg | PASS | 1920x1080 |
-| alternates/alt_10_verdant_dump.jpg | PASS | 1920x1080 |
-| alternates/alt_11_gainlands.jpg | PASS | 1920x1080 |
-| alternates/alt_12_boss_clench_intro.jpg | PASS | 1920x1080 |
+| 01_battle_gourmand_turn6.jpg | PASS | 1920x1080 JPEG, 1063 KB |
+| 02_walk_endless_buffet.jpg | PASS | 1920x1080 JPEG, 943 KB |
+| 03_battle_big_unit_attacks.jpg | PASS | 1920x1080 JPEG, 1084 KB |
+| 04_talk_bertram.jpg | PASS | 1920x1080 JPEG, 854 KB |
+| 05_boss_clench_rules.jpg | PASS | 1920x1080 JPEG, 1015 KB |
+| 06_draft_table.jpg | PASS | 1920x1080 JPEG, 707 KB |
+| 07_battle_mass_layoffs.jpg | PASS | 1920x1080 JPEG, 869 KB |
+| 08_deck_station_yeet.jpg | PASS | 1920x1080 JPEG, 659 KB |
+| alternates/alt_09_battle_two_paths.jpg | PASS | 1920x1080 |
+| alternates/alt_10_battle_refusemancer_turn6.jpg | PASS | 1920x1080 |
+| alternates/alt_11_battle_necrocrat_turn6.jpg | PASS | 1920x1080 |
+| alternates/alt_12_battle_beefcake_turn5.jpg | PASS | 1920x1080 |
+| alternates/alt_13_reward_pick.jpg | PASS | 1920x1080 |
+| alternates/alt_14_walk_crosspath.jpg | PASS | 1920x1080 |
+| alternates/alt_15_walk_gainlands.jpg | PASS | 1920x1080 |
+| alternates/alt_16_walk_verdant_dump.jpg | PASS | 1920x1080 |
 
 ## Description clips
 

@@ -32,3 +32,46 @@ func test_the_wishlist_edits_differ_from_their_originals_only_in_name_card_and_o
 		assert_ne(str(wishlist["out"]), str(original["out"]))
 		assert_eq(JSON.stringify(wishlist["timeline"] if wishlist.has("timeline") else wishlist.get("shots")),
 			JSON.stringify(original["timeline"] if original.has("timeline") else original.get("shots")), "%s: the same cut" % base)
+
+
+## Dec 31 (Part B): the store screenshots come from real play. Every new battle take is the game's own fight from a seed, led in
+## by the take bot, and uses no command that puts anything on the table.
+func test_the_dec31_battle_takes_are_real_games() -> void:
+	var path: String = "res://steam/screenshots/steam_shots_dec31.json"
+	var errors: PackedStringArray = TrailerSchema.check_shot_list(path)
+	assert_eq(errors.size(), 0, "\n".join(errors))
+	var list: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path)) as Dictionary
+	var allowed: PackedStringArray = ["nomusic", "rngseed", "encounter", "bossfight", "await_battle", "button", "takebot", "mouse", "wait"]
+	var takes: int = 0
+	for entry: Variant in list["shots"] as Array:
+		var shot: Dictionary = entry as Dictionary
+		if not str(shot["id"]).begins_with("d31_"):
+			continue
+		takes += 1
+		var words: PackedStringArray = []
+		for line: Variant in (shot["setup"] as Array) + (shot["script"] as Array):
+			var word: String = str(line).get_slice(" ", 0)
+			words.append(word)
+			assert_true(allowed.has(word), "%s uses only the real-play commands (%s)" % [str(shot["id"]), str(line)])
+		assert_true(words.has("rngseed") and words.has("takebot"), "%s: a seed and the take bot" % str(shot["id"]))
+		assert_true(words.has("encounter") or words.has("bossfight"), "%s: the game's own fight" % str(shot["id"]))
+		assert_true(str(shot.get("staged", "")).begins_with("nothing on the table"), "%s says what was staged" % str(shot["id"]))
+	assert_true(takes >= 6, "%d new battle takes" % takes)
+
+
+func test_a_boss_take_is_the_dungeons_own_boss_room() -> void:
+	var source: String = FileAccess.get_file_as_string("res://tools/trailer/v4/v4_commands.gd")
+	assert_true(source.contains("\"bossfight\":"))
+	assert_true(source.contains("Session.make_dungeon_battle(Session.dungeon_map.boss())"), "so the fight carries its real rules")
+
+
+func test_the_dec31_store_set_is_on_disk_and_the_old_one_is_kept() -> void:
+	var shots: PackedStringArray = []
+	for file: String in DirAccess.get_files_at("res://steam/screenshots"):
+		if file.ends_with(".jpg") and file.substr(0, 2).is_valid_int():
+			shots.append(file)
+	assert_eq(shots.size(), 8, "eight numbered screenshots: %s" % ", ".join(shots))
+	assert_true(FileAccess.file_exists("res://steam/screenshots/_dec23/01_battle_big_attack.jpg"), "the Dec 23 set is kept")
+	for capsule: String in ["header_capsule_D_cards_right.png", "main_capsule_D_cards.png", "small_capsule_E_one_card.png", "vertical_capsule_D_cards.png"]:
+		assert_true(FileAccess.file_exists("res://steam/assets/" + capsule), capsule)
+	assert_true(FileAccess.file_exists("res://steam/assets/_dec23/header_capsule_A_wanderer.png"), "the Dec 23 capsules are kept")

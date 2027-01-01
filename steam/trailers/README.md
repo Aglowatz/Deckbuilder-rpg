@@ -23,7 +23,7 @@ On release day "Wishlist now" becomes wrong. Either swap in a version whose card
 | 30 s | The Wayward Path: Teaser | Teaser (or General, if the list has no Teaser) |
 
 - Order: 75 s first, 30 s second. On the page the first two trailers show before the screenshots.
-- Thumbnail: Steam picks a frame; you can upload your own. `assets/main_capsule_A_wanderer.png` fits.
+- Thumbnail: Steam picks a frame; you can upload your own. `assets/main_capsule_D_cards.png` fits.
 - Tick "show on the store page" for both; nothing in them needs an age gate.
 
 ## The files, measured

@@ -57,7 +57,7 @@ def main():
     shots = sorted(f for f in os.listdir(os.path.join(STEAM, "screenshots")) if re.match(r"\d\d_.*\.jpg$", f))
     trailers = sorted(f for f in os.listdir(os.path.join(STEAM, "trailers")) if f.endswith(".mp4")) if os.path.isdir(os.path.join(STEAM, "trailers")) else []
     thumbs = "".join('<a href="../screenshots/%s"><img src="../screenshots/%s" title="%s"></a>' % (f, f, f) for f in shots)
-    films = "".join('<video src="../trailers/%s" controls preload="none" poster="../assets/main_capsule_A_wanderer.png" title="%s"></video>' % (f, f) for f in trailers[:2])
+    films = "".join('<video src="../trailers/%s" controls preload="none" poster="../assets/main_capsule_D_cards.png" title="%s"></video>' % (f, f) for f in trailers[:2])
     page = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>The Wayward Path: store page preview</title>
 <style>
@@ -82,7 +82,7 @@ h1{color:#fff;font-weight:normal;font-size:26px;margin:8px 0 12px}
 <h1>The Wayward Path</h1>
 <div class="top">
  <div class="media"><img class="big" src="../screenshots/%(first)s"><div class="strip">%(films)s%(thumbs)s</div></div>
- <div class="side"><img class="header" src="../assets/header_capsule_A_wanderer.png">
+ <div class="side"><img class="header" src="../assets/header_capsule_D_cards_right.png">
   <div class="short">%(short)s</div>
   <div class="row">RELEASE DATE: <b>Coming soon</b></div>
   <div class="row">DEVELOPER: <b>Alex Glowatz (placeholder)</b></div>
@@ -96,7 +96,7 @@ h1{color:#fff;font-weight:normal;font-size:26px;margin:8px 0 12px}
 %(about)s
 </div>
 <p style="margin-top:40px;color:#556772">Small capsule as it shows in lists:<br>
-<img src="../assets/small_capsule_A_words.png" width="231"> <img src="../assets/small_capsule_A_words.png" width="120"></p>
+<img src="../assets/small_capsule_E_one_card.png" width="231"> <img src="../assets/small_capsule_E_one_card.png" width="120"></p>
 </div></body></html>
 """ % {"first": shots[0] if shots else "", "films": films, "thumbs": thumbs, "short": html.escape(short),
        "tags": "".join("<span>%s</span>" % html.escape(t) for t in tags[:5]) + "<span>+</span>", "about": bbcode_to_html(about)}

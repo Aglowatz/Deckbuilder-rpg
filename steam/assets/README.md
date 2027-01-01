@@ -4,15 +4,20 @@ Made by `python steam/tools/make_assets.py` from the approved key art in `G:\My 
 
 `thumbnail_check.jpg` shows each capsule at the sizes Steam shows it (made by `python steam/tools/make_thumbnail_sheet.py`).
 
-## Which variant to use
+## Which variant to use (Dec 31: capsules that show a card game)
 
-| Slot | Recommended | Why | The others |
+An outside review said the capsule did not show that this is a card game. The new capsules lay a fan of the game's own cards over the title art: Yeet, Toro Toro, The Big Unit, Mass Layoffs and Landfill Leviathan (one or two per Path, The Big Unit in the middle). The card faces are drawn by the game itself (`bash tools/run_dec31_card_faces.sh`, which saves what `CardView` shows) and laid out by `python steam/tools/make_capsules_dec31.py`. Nothing was painted or generated.
+
+| Slot | Recommended | Why | The other |
 |---|---|---|---|
-| Small capsule 462x174 | `small_capsule_A_words.png` | It is the only one whose name is still readable at 120x45, the smallest size Steam uses (search lists, wishlist rows). The name fills the capsule; the emblem row is left off. | `B_full_logo`: the whole logo, the name is about a third smaller. `C_wanderer`: prettier, name smallest. |
-| Header capsule 920x430 | `header_capsule_A_wanderer.png` | The Wanderer on the road and the logo: one clear subject, reads at 292x136. | `B_battle`: shows the game best, but the cards in it carry their own names, and Steam's rule is that a capsule holds the logo and art and no other text. `C_town`: the logo covers the vendor. |
-| Main capsule 1232x706 | `main_capsule_A_wanderer.png` | Same picture as the header, so the page looks like one game. | `B_battle`, `C_town` as above. |
+| Small capsule 462x174 | `small_capsule_E_one_card.png` | At 120x45 the name is still readable and one upright card says "card game". | `small_capsule_D_cards.png`: three cards, but the name is smaller and the cards blur together at 120x45. |
+| Header capsule 920x430 | `header_capsule_D_cards_right.png` | Reads best of all at 460x215 and 292x136: the logo on the left over the Wanderer's road, the whole Big Unit card on the right. | `header_capsule_E_cards_below.png`: the logo is larger, but the cards are cut at the bottom and become a strip at 292x136. |
+| Main capsule 1232x706 | `main_capsule_D_cards.png` | The largest slot: room for the logo on top and all five cards below. | `main_capsule_E_cards_right.png`: the same layout as the header, if you want the two to match. |
+| Vertical capsule 748x896 | `vertical_capsule_D_cards.png` | The logo on top, the fan below. | the Dec 23 one |
 
-Use the same letter for header and main capsule.
+`thumbnail_check.jpg` shows all of them at Steam's sizes.
+
+**The risk:** Steam's capsule rule is the logo and artwork and no other writing. A card has a name and rules text on it. Other card games do show cards on capsules, but if the review objects, the Dec 23 set without cards is in `_dec23/` (variant A was the recommended one; `python steam/tools/make_assets.py` makes them again into that folder). A painting made for the capsule (cards with art only, held in a hand) is asked for in `docs/art_requests/batch27.csv`.
 
 ## What is weaker than it should be
 

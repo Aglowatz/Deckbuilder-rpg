@@ -12,13 +12,14 @@ extends RefCounted
 ##   encounter <spec id>                 starts the game's own encounter (DevActions.make_encounter_battle) on the board the real fight
 ##                                       is fought on: the Dev Menu's "freed:<zone>" and "zone:final" groups have no board of their own (a
 ##                                       dev-tool gap), the real fights use the zone's board (GameSession._zone_board_key)
+##   bossfight <zone key>                a zone's own boss fight with its real rules (the dungeon's boss room)
 ##   nomusic                             the game's music bus is muted for this take (the trailer has its own score; effects stay)
 ##   waitbutton <text> [seconds]         waits until that button can be pressed, then the mouse clicks it
 ##   endturn                             the mouse clicks the End Turn button (and "End Turn" in the game's own "are you sure" box)
 ##   handcard <id> [hover seconds]       the mouse goes to a card in the hand, rests on it, and clicks the same spot (the director's
 ##                                       overcard + clickcard aims a second time at the raised card and can miss the first card of a fan)
 
-const COMMANDS: PackedStringArray = ["rngseed", "takebot", "sign", "battlespeed", "await_over", "endturn", "handcard", "encounter", "nomusic", "waitbutton"]
+const COMMANDS: PackedStringArray = ["rngseed", "takebot", "sign", "battlespeed", "await_over", "endturn", "handcard", "encounter", "nomusic", "waitbutton", "bossfight"]
 const V4Ctx: GDScript = preload("res://tools/trailer/v4/v4_ctx.gd")
 const V4TakeBot: GDScript = preload("res://tools/trailer/v4/v4_take_bot.gd")
 
@@ -43,6 +44,23 @@ static func run(director: Node, command: String, parts: PackedStringArray, _rest
 			var bus: int = AudioServer.get_bus_index(Settings.BUS_MUSIC)
 			if bus >= 0:
 				AudioServer.set_bus_mute(bus, true)
+		"bossfight":
+			# Dec 31 (store screenshots): a zone's own boss fight, started the way the dungeon starts it (the zone run, the dungeon's
+			# map, the boss room), so the fight carries its real rules. `bossfight <zone key>`
+			var zone_key: String = parts[1] if parts.size() > 1 else ""
+			Session.ensure_game()
+			Session.zone_run = ZoneRun.enter(zone_key, Session.profile, Session.deck)
+			Session.dungeon_key = zone_key
+			Session.dungeon_map = MainDungeons.build_map(zone_key)
+			Session.run = DungeonRun.enter(Session.profile, Session.deck, Session.zone_run.run.dungeon_sources)
+			Session.main_dungeon_active = true
+			var boss_context: BattleContext = Session.make_dungeon_battle(Session.dungeon_map.boss())
+			Session.start_battle(boss_context)
+			director.call("_say", "  bossfight %s: %s on board %s" % [zone_key, boss_context.enemy_name, boss_context.board_key])
+			for i: int in range(180):
+				if tree.current_scene is BattleScreen:
+					break
+				await tree.process_frame
 		"encounter":
 			var spec_id: String = parts[1] if parts.size() > 1 else ""
 			Session.ensure_game()

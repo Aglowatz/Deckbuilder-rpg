@@ -66,10 +66,10 @@ All files are in `assets/` at the exact size. `assets/thumbnail_check.jpg` shows
 
 | Steamworks slot | File | Size |
 |---|---|---|
-| Header Capsule | `header_capsule_A_wanderer.png` (recommended) | 920x430 |
-| Small Capsule | `small_capsule_A_words.png` (recommended) | 462x174 |
-| Main Capsule | `main_capsule_A_wanderer.png` (recommended) | 1232x706 |
-| Vertical Capsule | `vertical_capsule.png` | 748x896 |
+| Header Capsule | `header_capsule_D_cards_right.png` (recommended since Dec 31) | 920x430 |
+| Small Capsule | `small_capsule_E_one_card.png` (recommended since Dec 31) | 462x174 |
+| Main Capsule | `main_capsule_D_cards.png` (recommended since Dec 31) | 1232x706 |
+| Vertical Capsule | `vertical_capsule_D_cards.png` | 748x896 |
 | Page Background (optional) | `page_background_1438x810.png` | 1438x810 |
 | Library Capsule | `library_capsule.png` | 600x900 |
 | Library Header | `library_header.png` | 920x430 |
@@ -80,11 +80,11 @@ All files are in `assets/` at the exact size. `assets/thumbnail_check.jpg` shows
 | Event Cover (for news and events later) | `event_cover_800x450.png` | 800x450 |
 | Event Header (optional) | `event_header_1920x622.png` | 1920x622 |
 
-The other variants (`_B_battle`, `_C_town`, `small_capsule_B_full_logo`, `small_capsule_C_wanderer`) are there if you prefer them. Why A: `assets/README.md`.
+**Dec 31:** the capsules now show a fan of the game's own cards (The Big Unit in the middle) so the page says "card game" at a glance. The other new variants are `header_capsule_E_cards_below.png`, `main_capsule_E_cards_right.png` and `small_capsule_D_cards.png`. The Dec 23 capsules without cards are kept in `assets/_dec23/`. **One thing to know before you upload:** Steam's capsule rule allows the logo and artwork and no other text, and a card carries its name and rules text. If the review objects, use the `_dec23` set (variant A) and ask for the Batch 27 painting (`docs/art_requests/batch27.csv`). Why these: `assets/README.md`.
 
 ### 2.4 Store page > Screenshots
 
-- [ ] Upload the eight files in `screenshots/` in their numbered order. `screenshots/README.md` says what each shows.
+- [ ] Upload the eight files in `screenshots/` in their numbered order. `screenshots/README.md` says what each shows. **Dec 31:** a new set, every battle from a real game (turn 5 or later, nothing placed by hand); the Dec 23 set is in `screenshots/_dec23/`.
 - [ ] Mark all eight as suitable for all ages (Steam needs at least four).
 
 ### 2.5 Store page > Trailers

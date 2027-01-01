@@ -15,13 +15,11 @@ STEAM = os.path.dirname(HERE)
 rows, failed = [], []
 
 ASSETS = {  # file: (width, height, formats)
-    "header_capsule_A_wanderer.png": (920, 430, "PNG"), "header_capsule_B_battle.png": (920, 430, "PNG"),
-    "header_capsule_C_town.png": (920, 430, "PNG"),
-    "small_capsule_A_words.png": (462, 174, "PNG"), "small_capsule_B_full_logo.png": (462, 174, "PNG"),
-    "small_capsule_C_wanderer.png": (462, 174, "PNG"),
-    "main_capsule_A_wanderer.png": (1232, 706, "PNG"), "main_capsule_B_battle.png": (1232, 706, "PNG"),
-    "main_capsule_C_town.png": (1232, 706, "PNG"),
-    "vertical_capsule.png": (748, 896, "PNG"), "library_capsule.png": (600, 900, "PNG"),
+    # Dec 31: the capsules with a fan of cards (make_capsules_dec31.py); the Dec 23 ones are kept in assets/_dec23/
+    "header_capsule_D_cards_right.png": (920, 430, "PNG"), "header_capsule_E_cards_below.png": (920, 430, "PNG"),
+    "small_capsule_D_cards.png": (462, 174, "PNG"), "small_capsule_E_one_card.png": (462, 174, "PNG"),
+    "main_capsule_D_cards.png": (1232, 706, "PNG"), "main_capsule_E_cards_right.png": (1232, 706, "PNG"),
+    "vertical_capsule_D_cards.png": (748, 896, "PNG"), "library_capsule.png": (600, 900, "PNG"),
     "library_header.png": (920, 430, "PNG"), "library_hero.png": (3840, 1240, "PNG"),
     "library_logo.png": (1280, 641, "PNG"), "app_icon_184.jpg": (184, 184, "JPEG"),
     "shortcut_icon_512.png": (512, 512, "PNG"), "event_cover_800x450.png": (800, 450, "PNG"),
