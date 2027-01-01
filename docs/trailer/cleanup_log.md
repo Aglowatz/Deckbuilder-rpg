@@ -52,3 +52,30 @@ Free space on C: before: **18.55 GB**. `builds/trailers/` was 3.0G, `trailer/_ca
 - `trailer/remotion/public/art|fonts|sfx` (copies of game files the render needs).
 
 Free space after the first clean-up: **23.67 GB**.
+
+## End of the V5 run (Jan 1)
+
+**V4 takes V5 uses (kept):** `v4_walk_town`, `v4_walk_gain`, `v4_walk_buffet`, `v4_walk_dump`, `v4_walk_dna`, `v4_layoffs`, `v4_giant`, `v4_draft`, `v4_puzzle`, `v4_deck_add` (their recipes were copied into `trailer/shots/shots_v5.json`).
+
+**V4 takes V5 didn't use (deleted, with their marks, links and finder lists):**
+
+| Take | Size |
+|---|---|
+| `v4_challenger` | 3 MB |
+| `v4_feast` | 6 MB |
+| `v4_hook` | 17 MB |
+| `v4_iron` | 7 MB |
+| `v4_mix` | 6 MB |
+| `v4_possum` | 8 MB |
+| `v4_reward` | 7 MB |
+| `v4_find_feast.txt`, `v4_find_hook_*.txt`, `v4_find_iron.txt`, `v4_find_mix.txt`, `v4_find_possum.txt` | under 1 MB |
+
+**Render intermediates deleted:** the silent pictures `trailer/_capture/*_v5pic.mp4` (1,234 MB), the preview frames `trailer/_capture/preview/` (71 MB), the test render and the render and preview logs.
+
+**Old Steam masters replaced:** `steam/trailers/wayward_path_gameplay_trailer_75s*.mp4` and `wayward_path_teaser_30s*.mp4` (309 MB, cut v2b) were removed by `steam/tools/make_trailer_masters.sh` when it wrote the four V5 masters (390 MB).
+
+**What V5 left on disk:** `builds/trailers/v5/` 1,100 MB (eight films, stems, QA sheets); `trailer/_capture/` 585 MB (37 takes: 27 new, 10 from V4; finder lists; the capture user-data folder); `steam/trailers/` 390 MB.
+
+**Nothing was moved to `G:\My Drive\Wayward Trailer Archive\`:** nothing deleted was in doubt.
+
+**Free space on C: at the end: 21.81 GB** (18.55 GB before the run; 23.67 GB after the first clean-up; never under 20.6 GB while filming or rendering).

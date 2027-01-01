@@ -268,7 +268,7 @@ def social(cta):
     t.append(clip('v5_pump', 384, 480, TUNE['pump_hit'] - 24))
     t.append(clip('v5_bake', 480, 576, k['bake']['forge'] + TUNE['bake_forge'], v5=merge({'flash': True}, medals('Ingredients', BLUE))))
     t.append(clip('v5_bake', 576, 672, TUNE['bake_land'] - 36, v5=medals('Ingredients', BLUE)))
-    t.append(clip('v5_recycle', 672, 768, k['rec']['returned'] + TUNE['rec_center'], v5=merge({'flash': True}, medals('Garbage', GREEN))))
+    t.append(clip('v5_recycle', 672, 768, k['rec']['returned'] + 2, v5=merge({'flash': True}, medals('Garbage', GREEN))))
     t.append(clip('v5_recycle', 768, 864, k['rec']['grow'] + TUNE['rec_returned'], v5=medals('Garbage', GREEN)))
     # Necrocrats (14.4 - 19.2 s): stop at 16.0, stamp at 17.6
     t.append(clip('v4_layoffs', 864, 1056, 0, speed=round(TUNE['lay_slam'] / 192, 4), v5={'flash': True}))
