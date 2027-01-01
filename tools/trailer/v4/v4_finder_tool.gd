@@ -4,6 +4,8 @@ extends RefCounted
 const V4Ctx: GDScript = preload("res://tools/trailer/v4/v4_ctx.gd")
 const V4TakeBot: GDScript = preload("res://tools/trailer/v4/v4_take_bot.gd")
 const V4Takes: GDScript = preload("res://tools/trailer/v4/v4_takes.gd")
+## Trailer V5 (Jan 1): the V5 takes extend the V4 ones (tools/trailer/v5/v5_takes.gd); the finder searches both sets.
+const V5Takes: GDScript = preload("res://tools/trailer/v5/v5_takes.gd")
 
 var args: Dictionary = {}
 var _played: int = 0
@@ -87,7 +89,7 @@ func _load_fixture(fixture: String) -> bool:
 ## A V4 fixture: a campaign save of the trailer's fixture set with a deck of its own. Cards the save lacks are added with the game's own
 ## grant (`Session.add_cards`, which keeps the three-copy rule); the deck must then pass the game's deck rules, ownership included.
 func _make_fixture(fixture: String) -> bool:
-	var plan: Dictionary = V4Takes.FIXTURES.get(fixture, {}) as Dictionary
+	var plan: Dictionary = (V5Takes.call("fixtures") as Dictionary).get(fixture, {}) as Dictionary
 	if plan.is_empty():
 		print("v4 finder: no fixture plan %s" % fixture)
 		return false
@@ -181,13 +183,13 @@ func _puzzle(puzzle_id: String) -> bool:
 
 
 func _find(take_id: String) -> bool:
-	var take: Dictionary = V4Takes.TAKES.get(take_id, {}) as Dictionary
+	var take: Dictionary = (V5Takes.call("takes") as Dictionary).get(take_id, {}) as Dictionary
 	if take.is_empty():
 		print("v4 finder: no take %s" % take_id)
 		return false
 	if not _load_fixture(str(take["fixture"])):
 		return false
-	var takes: RefCounted = V4Takes.new() as RefCounted
+	var takes: RefCounted = V5Takes.new() as RefCounted
 	var first: int = int(args.get("from", 1))
 	var count: int = int(args.get("count", 200))
 	var wanted: int = int(args.get("max", 3))

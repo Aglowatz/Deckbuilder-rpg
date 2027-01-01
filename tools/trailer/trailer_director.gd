@@ -49,6 +49,7 @@ extends PlayScript
 
 const FPS: int = 60
 const V4_COMMANDS: GDScript = preload("res://tools/trailer/v4/v4_commands.gd")
+const V5_COMMANDS: GDScript = preload("res://tools/trailer/v5/v5_commands.gd")
 const CURSOR_LAYER: int = 127
 const DEFAULTS: Dictionary = {"warmup": 2.0, "duration": 6.0, "speed": 0, "cursor": "hidden", "seed": 1701, "align": 600}
 
@@ -504,6 +505,9 @@ func _run_line(line: String) -> void:
 			# Trailer V4 (Dec 31): the commands for filming a legal fight live in tools/trailer/v4/v4_commands.gd
 			if V4_COMMANDS.call("handles", command):
 				await V4_COMMANDS.call("run", self, command, parts, rest)
+			elif V5_COMMANDS.call("handles", command):
+				# Trailer V5 (Jan 1): scroll, nearlevel (tools/trailer/v5/v5_commands.gd)
+				await V5_COMMANDS.call("run", self, command, parts, rest)
 			else:
 				await super._run_line(line)
 
