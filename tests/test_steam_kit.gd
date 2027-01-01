@@ -75,3 +75,45 @@ func test_the_dec31_store_set_is_on_disk_and_the_old_one_is_kept() -> void:
 	for capsule: String in ["header_capsule_D_cards_right.png", "main_capsule_D_cards.png", "small_capsule_E_one_card.png", "vertical_capsule_D_cards.png"]:
 		assert_true(FileAccess.file_exists("res://steam/assets/" + capsule), capsule)
 	assert_true(FileAccess.file_exists("res://steam/assets/_dec23/header_capsule_A_wanderer.png"), "the Dec 23 capsules are kept")
+
+
+## Dec 31 (Part G): the press kit works offline (its pictures are beside it), leads with "not a roguelite", and keeps its
+## placeholders; the creator list has 40 to 60 rows and the pitch carries the rule about keys.
+func test_the_press_kit_is_self_contained() -> void:
+	var page: String = FileAccess.get_file_as_string("res://steam/presskit/index.html")
+	assert_true(page.contains("Not a roguelite."), "the pitch's first words")
+	assert_true(page.find("Not a roguelite.") < page.find("Fact sheet"), "up top")
+	assert_true(page.contains("&lt;CONTACT EMAIL&gt;") and page.contains("&lt;DEVELOPER BIO"), "the owner's fields are placeholders")
+	assert_true(page.contains("$19.99") and page.contains("planned"), "the price is marked planned")
+	assert_false(page.contains("http://") or page.contains("https://"), "nothing on the page needs the internet")
+	var regex: RegEx = RegEx.new()
+	regex.compile("(?:src|href)=\"(images/[^\"]+)\"")
+	var seen: Dictionary = {}
+	for found: RegExMatch in regex.search_all(page):
+		seen[found.get_string(1)] = true
+	for file: Variant in seen.keys():
+		assert_true(FileAccess.file_exists("res://steam/presskit/" + str(file)), "%s is beside the page" % str(file))
+	var kinds: Dictionary = {"jpg": 0, "gif": 0, "png": 0}
+	for file: Variant in seen.keys():
+		kinds[str(file).get_extension()] = int(kinds.get(str(file).get_extension(), 0)) + 1
+	assert_true(int(kinds["jpg"]) >= 9, "eight screenshots and the key art")
+	assert_eq(int(kinds["gif"]), 3, "three GIFs")
+	assert_true(int(kinds["png"]) >= 5, "the logo and the capsules")
+
+
+func test_the_creator_list_and_the_pitch() -> void:
+	var file: FileAccess = FileAccess.open("res://steam/presskit/creators.csv", FileAccess.READ)
+	var head: PackedStringArray = file.get_csv_line()
+	for column: String in ["name", "platform", "channel_url", "audience_approx", "recent_1_title", "recent_2_title", "business_contact", "contact_source_url"]:
+		assert_true(head.has(column), column)
+	var rows: int = 0
+	while not file.eof_reached():
+		var line: PackedStringArray = file.get_csv_line()
+		if line.size() == head.size():
+			rows += 1
+			assert_true(line[head.find("channel_url")].begins_with("https://"), line[0])
+	assert_true(rows >= 40 and rows <= 60, "%d creators" % rows)
+	var pitch: String = FileAccess.get_file_as_string("res://steam/presskit/pitch_email.md")
+	assert_true(pitch.contains("Send a key only to the address the creator publishes on their own channel or site."))
+	assert_true(pitch.contains("## Subject line") and pitch.contains("## Follow-up"))
+	assert_true(pitch.contains("<KEY>") and pitch.contains("<CONTACT EMAIL>") and pitch.contains("<FIRST NAME OR CHANNEL NAME>"))
