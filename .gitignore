@@ -49,6 +49,7 @@ docs/art/audit_nov9/sheets/*.jpg
 # Trailer v2 music: the WAV masters are rebuilt by trailer/music/trailer_v2.py and build_option_b.py (the OGGs and sources are kept)
 /trailer/music/out/*.wav
 /trailer/music/out/v4/*.wav
+/trailer/music/out/v5/*.wav
 /trailer/music/__pycache__/
 /trailer/scripts/__pycache__/
 
