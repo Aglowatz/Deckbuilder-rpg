@@ -1,3 +1,126 @@
+# Jan 1: Trailer V5, "Welcome to Pathordia"
+
+Brief: `docs/prompts/fable_jan01_trailer_v5.md` and `docs/trailer/v5_brief.md`. Tag at the start: `pre-trailer-v5`. Godot 4.7.2 only. **Nothing was uploaded and nothing was sent to Steam.** Questions I met are in `docs/overnight_inbox.md` under "Trailer V5". How to make it again: `trailer/V5.md`.
+
+**Read this first: nobody has heard it.** The music and the mix were judged by measurement only. Please listen to the Steam master before anything else.
+
+**Uncommitted at the start, left as found:** `project.godot`, `ui/game_theme.tres`, `docs/playtest/playtest_plan.md`, the `docs/prompts/fable_dec22...dec31` briefs, `docs/trailer/v4_package/`.
+
+**Your saves:** every filming and preview run used its own user-data folder and hashed your save folder before and after: `9f4b28dfc0cf` (31 files) each time, unchanged. One filming batch stopped early on a time-out before its closing check; the next batch's opening hash was the same.
+
+**The shipping game was not changed.** The only game-side edits are trailer tools (`tools/trailer/`).
+
+## The films (best first)
+
+| File | What | Length |
+|---|---|---|
+| `builds/trailers/v5/v5_steam.mp4` | **the Steam master**, 1920x1080, ends "Coming soon to Steam" | 89.6 s |
+| `builds/trailers/v5/v5_steam_wishlist.mp4` | the same, ends "Wishlist on Steam" | 89.6 s |
+| `builds/trailers/v5/v5_social.mp4` | social cut, 16:9 | 30.4 s |
+| `builds/trailers/v5/v5_social_square.mp4` | social cut, 1:1 (1080x1080) | 30.4 s |
+| `builds/trailers/v5/v5_social_vertical.mp4` | social cut, 9:16 (1080x1920) | 30.4 s |
+| `builds/trailers/v5/v5_social_wishlist*.mp4` | the three social shapes with "Wishlist on Steam" | 30.4 s |
+
+`steam/trailers/` now holds the four V5 upload masters (`wayward_path_trailer_90s.mp4`, `wayward_path_trailer_30s.mp4` and their `_wishlist` twins); the v2b masters are gone. The Steam kit check passes (67 checks, 0 failed).
+
+The "Wishlist on Steam" swap is one line: `CTA` / `CTA_LIVE` at the top of `trailer/scripts/v5/build_v5.py`. Both are already rendered.
+
+## Clean-up
+
+Full list with sizes: `docs/trailer/cleanup_log.md`.
+
+- Deleted at the start: everything in `builds/trailers/` (v1, v2, v2b, v4: about 2.7 GB) and the old takes, previews and scratch files in `trailer/_capture/` (about 2.4 GB).
+- Deleted at the end: the seven V4 takes V5 didn't use, 1.3 GB of render intermediates, and the old Steam masters.
+- Kept: the generator, `trailer/music/`, the capture user-data folder, the ten V4 takes V5 uses.
+- Nothing needed moving to the archive drive.
+- **Free space on C:** 18.55 GB before, 23.67 GB after the first clean-up, **21.81 GB now**. It never went under 20.6 GB.
+
+## Fact checks, and the captions that changed
+
+| Claim | Result |
+|---|---|
+| The country is Pathordia | True (`data/story/royal_family.tres`). "Pathwork" never stands alone in player text, so it isn't used. |
+| Beefcakes, Gourmands, Refusemancers, Necrocrats | True, the game's own plurals. |
+| Iron, Ingredients, Garbage, Red Tape | True, the game's resource names. |
+| 330+ cards | True: 335 collectible cards. |
+| Single-player; not a roguelike; no multiplayer; no microtransactions | All true. The store text avoids the word "roguelike" on purpose; the trailer uses it because the brief asks (decision 3). |
+| Gourmands bake Golems | True in effect: Meatloaf Mold uses two Ingredients and creates a 3/3 Meatloaf Golem. The cards say "create", not "bake"; the tagline stays. |
+| "Four Paths once lived in harmony." | **Changed.** The game says they "governed together" and that it was noisy. Caption: **"Four Paths once governed together."** |
+| "Then Primm took the crown." | **Changed.** Primm is never king; Maren says he "took the Paths one at a time". Caption: **"Then Primm took them, one at a time."** |
+| "Recycle Garbage. Keep the kingdom running." | **Half changed.** The Recycling Center is the card on screen, so "Recycle Garbage." stays. "Kept the lights on" is the Beefcakes' job in the game; Refusemancers "turned rubbish into harvests". Caption: **"Recycle Garbage. Turn rubbish into harvests."**, shown as the Raised Bed grows a unit. |
+| "Pump iron." | Written "Pump Iron." (the resource's name). |
+
+## The brief's sections
+
+| # | Section | Done | Takes (all real play; seeds in `trailer/shots/shots_v5.json`) |
+|---|---|---|---|
+| 1 | Welcome, 0-8.0 s | Yes. The hero walks Crosspath; hard cut at 1.6 s to a full Refusemancer board attacking; Crosspath again. | `v4_walk_town`, `v5_recycle_b` (seed 110, turn 10) |
+| 2 | The story, 8.0-17.6 s | Yes. The four lands in four beats, Primm's picture, the wake picture, the Capital. | `v4_walk_gain/buffet/dump/dna`, `v5_primm`, `v5_wake`, `v5_capital` |
+| 3 | Choose your Path, 17.6-20.8 s | Yes. The pointer crosses the four and picks Beefcake on 19.6 s. | `v5_pathchoice` |
+| 4 | BEEFCAKES, 20.8-27.2 s | Yes. Powerhouse makes Iron; three Iron take the Personal Trainer from 6/5 to 12/11; the hit wins the fight on 26.0 s. | `v4_walk_gain`, `v5_pump` (seed 204, turn 6) |
+| 4 | GOURMANDS, 27.2-33.6 s | Yes. Feastforge makes an Ingredient; the Meatloaf Mold spends two; a Golem lands on 32.0 s. | `v4_walk_buffet`, `v5_bake` (seed 96, turn 5) |
+| 4 | REFUSEMANCERS, 33.6-40.0 s | Yes. Wasteworks makes Garbage; The Recycling Center returns Village Militia from the Refuse Pile; the Raised Bed grows a Curbside Rat. | `v4_walk_dump`, `v5_recycle` (seed 140, turn 8) |
+| 4 | NECROCRATS, 40.0-48.0 s | Yes. The score stops at 43.2 s on "File..."; the stamp "paperwork?" lands alone at 44.8 s on the frame Mass Layoffs is played; Red Tape goes 0 to 4. | `v4_walk_dna`, `v4_layoffs` (turn 10) |
+| 5 | Mix the Paths, 48.0-52.8 s | Yes, with a different combo: Compost Kitchen (Gourmand + Refusemancer, two icons) with Recyc-lops out turns Garbage into a Compost Golem; everyone attacks. The Protein Forge combo never came up in 1,200 legal games. | `v5_kitchen` (seed 55, turn 6) |
+| 6 | Your collection, 52.8-64.0 s | Yes: the Collection Book scrolling, a pack torn and flipped, a card added at the Deck Station, a draft pick, a puzzle solved, "330+ cards". | `v5_book`, `v5_pack`, `v4_deck_add`, `v4_draft`, `v4_puzzle` |
+| 7 | Your adventure, 64.0-73.6 s | Yes: the House of Gains map with the new room icons, the Character page, a weapon equipped, the level-up on 68.8 s, the quest log, a quest handed in, Bertram ("Assistant TO the Regional Merchant"). | `v5_map`, `v5_character`, `v5_levelup`, `v5_questlog`, `v5_quest`, `v5_talk_bertram` |
+| 8 | What it is, 73.6-78.4 s | Yes. Turn 10: The Big Unit (12/12) lands on a full board. | `v4_giant` |
+| 9 | The call, 78.4-83.2 s | Yes. Four zone-freed pop-ups on four beats; Primm; the final hit and VICTORY. "Primm's castle" is the Primm picture: the Capital walk was too still to end on. | `v5_freed_b/g/r/n`, `v5_primm`, `v4_giant` |
+| 10 | End card, 83.2-89.6 s | Yes. Key art, logo, "A single-player deckbuilding adventure", the promise, the button. | |
+
+**What is staged, and said so in the recipes:** the Path-play fixtures were granted the cards their decks were missing; the level-up save's XP was set 5 short of the next level and that fight was ended off camera with the Dev Menu's win (the reward and level-up screens are the game's own); the zone-freed pop-ups, quest hand-in and menus are opened with Dev Menu travel. No unit was planted and no HP edited in any fight.
+
+**Filmed but not used:** second candidates for each Path (`v5_pump_b`, `v5_bake_b`, `v5_kitchen_b`), the forest walk (too dark), the town map (Crosspath only), the Deck Station scroll.
+
+## Sound
+
+- One arrangement of the main theme at 150 BPM, no brass or bowed strings; every cut is on a beat (a bar is 1.6 s).
+- The score is digital silence from 43.245 s to 45.598 s; the game's own stamp sound (`necro/stamp_04`, with a low hit under it) lands alone at 44.8 s.
+- Every fight and menu clip carries the game's own sound from the take, so card plays, Iron, hits and the level-up jingle are in sync by construction.
+- Five stems per cut in `builds/trailers/v5/<name>_stems/`: score, ambience, ui, hits, stamp.
+
+## Measurements
+
+| File | Picture | Frames | Sound | Loudness | Peak |
+|---|---|---|---|---|---|
+| `v5_steam.mp4` (and wishlist) | 1920x1080, 60 fps constant, H.264 High, 12.9 Mbps | 5,376 of 5,376 | AAC 48 kHz stereo, 319 kbps | -14.0 LUFS | -2.1 dBTP |
+| `v5_social.mp4` (and wishlist) | 1920x1080, 60 fps constant, H.264 | 1,824 | AAC 48 kHz stereo | -14.1 LUFS | -2.1 dBTP |
+| `v5_social_square.mp4` | 1080x1080, 60 fps | 1,824 | the same mix | -14.1 LUFS | -2.1 dBTP |
+| `v5_social_vertical.mp4` | 1080x1920, 60 fps | 1,824 | the same mix | -14.1 LUFS | -2.1 dBTP |
+
+All eight files decode end to end (`trailer/scripts/check_mp4.py`; table in `builds/trailers/v5/checks.md`). The still runs it lists are menus, pop-ups and the end card. The trailer tests pass (27 of 27).
+
+**Review passes:** three on the Steam master, two on the social cut, each at full size, as a 640x360 silent copy, and as six one-second micro-trailer samples (`builds/trailers/v5/qa/`). Pass 1 found nine faults (level-up off the beat, two call captions over pop-up headlines, the two-Path card too small, a dull picker screen held too long, and others); pass 2 found three; pass 3 found one in the social cut. All fixed.
+
+## What's still not right
+
+- **The sound is unheard.** The Beefcakes passage is bass-heavy on paper and may be muddy on small speakers.
+- The Refuse Pile picker (a plain brown panel) is on screen for half a second in the Refusemancer beat. It is the real step of the play.
+- The Welcome battle is a wide attack, not a dramatic one: many small units, no big number.
+- The Capital walk in the story beat barely moves.
+- The resource insets show the right medallion and count, but the count is a small "x4" even magnified.
+- In the 9:16 cut the bottom fifth is empty by design (platform buttons sit there); the fights are cropped at the sides in 1:1 and 9:16.
+- Bertram's joke is on screen for 1.6 s: enough to see there's a joke, not to read it all.
+
+## Scores (out of 10, my honest read; sound by measurement only)
+
+| Hook | Clarity | Pacing | Sound | Polish | Wish to play |
+|---|---|---|---|---|---|
+| 7 | 8 | 7.5 | 5 (unheard) | 7 | 7 |
+
+V5 fixes what V4 got wrong: it introduces the game and the world, says what each Path does in words that match the picture, and shows the menus, gear, leveling, quests, maps and two-Path cards. Against Balatro or Cult of the Lamb it still lacks one jaw-drop moment and a heard, mastered score.
+
+## Decisions for you
+
+1. **Listen to the Steam master.** Recommendation: if the music sounds cheap, keep the cut and replace only the score stem; the grid and marks are in `trailer/music/V5_README.md`.
+2. **The three changed captions** (governed together; took them, one at a time; turn rubbish into harvests). Recommendation: keep them; they are the game's own words.
+3. **"Not a roguelike."** The store text bans the word. Recommendation: keep it in the trailer, where it answers the first question a deckbuilder fan asks.
+4. **Primm's picture** appears twice (story and "Defeat Primm."). Recommendation: keep; it shows the villain and no reveal.
+5. **The two-Path combo** is Compost Kitchen, not Protein Forge. Recommendation: keep; it is legal play and the two icons read clearly.
+6. **Which end card to upload first.** Recommendation: "Coming soon to Steam" until the page takes wishlists, then swap the two `_wishlist` masters in.
+
+---
+
 # Dec 31: store art from real play, busy boards, load times, the first hour, maps, a press kit and a creator list
 
 Brief: `docs/prompts/fable_dec31_polish.md`. Tag at the start: `pre-dec31`. Godot 4.7.2 only. **Nothing was uploaded and nothing was sent to Steam. No trailer was touched.** Questions I met are in `docs/overnight_inbox.md` under "Dec 31" (21 items); the six that need you are at the end of this section.
