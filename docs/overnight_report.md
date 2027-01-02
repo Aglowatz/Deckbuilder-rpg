@@ -28,7 +28,7 @@ Stems for each (`<name>_stems/`: `score`, `ui` (the game's own sounds), `ambienc
 - Long pictures: the opening battle 5.5 s, the set-up 5.5 s, the Path choice 3.6 s, each faction's board 4.5 s (one unbroken stretch each), the last battle 5.0 s, the end card 5.5 s.
 - Short pictures: the four zone glimpses (0.9 s each, dissolving into their board), and the collection and level-up lists (1.4 to 2.3 s each: the brief puts five things in ten seconds and three in four).
 - Teaser: 10 pictures in 30.0 s, 3.0 s each, 9 cuts.
-- V5 for comparison: 89.6 s in 49 pictures,  s each.
+- V5 for comparison: 89.6 s in 49 pictures, 1.83 s each.
 
 ## Music
 
