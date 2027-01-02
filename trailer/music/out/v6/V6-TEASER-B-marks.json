@@ -1,0 +1,114 @@
+{
+ "cut": "teaser",
+ "arrangement": "b",
+ "bpm": 132.0,
+ "beats": 66,
+ "seconds": 30.0,
+ "samples": 1440000,
+ "lufs": -18.0,
+ "peak_db": -1.7,
+ "silence_seconds": [
+  13.6136,
+  14.9773
+ ],
+ "marks": {
+  "welcome": {
+   "beat": 2,
+   "seconds": 0.9091,
+   "frame": 55
+  },
+  "beef": {
+   "beat": 9,
+   "seconds": 4.0909,
+   "frame": 245
+  },
+  "gour": {
+   "beat": 15,
+   "seconds": 6.8182,
+   "frame": 409
+  },
+  "refuse": {
+   "beat": 21,
+   "seconds": 9.5455,
+   "frame": 573
+  },
+  "necro": {
+   "beat": 27,
+   "seconds": 12.2727,
+   "frame": 736
+  },
+  "stop": {
+   "beat": 29.5,
+   "seconds": 13.4091,
+   "frame": 805
+  },
+  "stamp": {
+   "beat": 31,
+   "seconds": 14.0909,
+   "frame": 845
+  },
+  "back": {
+   "beat": 33,
+   "seconds": 15.0,
+   "frame": 900
+  },
+  "collection": {
+   "beat": 36,
+   "seconds": 16.3636,
+   "frame": 982
+  },
+  "climax": {
+   "beat": 44,
+   "seconds": 20.0,
+   "frame": 1200
+  },
+  "victory": {
+   "beat": 52,
+   "seconds": 23.6364,
+   "frame": 1418
+  },
+  "end": {
+   "beat": 55,
+   "seconds": 25.0,
+   "frame": 1500
+  },
+  "button": {
+   "beat": 63,
+   "seconds": 28.6364,
+   "frame": 1718
+  }
+ },
+ "tracks": {
+  "flute": 34,
+  "flute_st": 13,
+  "picc": 10,
+  "oboe": 19,
+  "clar": 19,
+  "bsn": 4,
+  "bsn_st": 14,
+  "glock": 37,
+  "harp": 125,
+  "marimba": 41,
+  "vln": 10,
+  "vla": 10,
+  "vc": 10,
+  "vla_spic": 22,
+  "vc_spic": 22,
+  "vln_pizz": 48,
+  "vla_pizz": 21,
+  "vc_pizz": 35,
+  "cb_pizz": 29,
+  "tamb": 15,
+  "tri": 21,
+  "sleigh": 12,
+  "claves": 2,
+  "bdrum": 2,
+  "belltree": 2
+ },
+ "stem_rms_db": {
+  "melody": -23.3,
+  "percussion": -46.8,
+  "pulse": -27.7,
+  "strings": -30.2
+ }
+}

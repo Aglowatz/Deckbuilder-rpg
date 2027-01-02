@@ -50,6 +50,9 @@ docs/art/audit_nov9/sheets/*.jpg
 /trailer/music/out/*.wav
 /trailer/music/out/v4/*.wav
 /trailer/music/out/v5/*.wav
+/trailer/music/out/v6/*.wav
+/trailer/music/v6/__pycache__/
+/trailer/scripts/v6/__pycache__/
 /trailer/music/__pycache__/
 /trailer/scripts/__pycache__/
 
