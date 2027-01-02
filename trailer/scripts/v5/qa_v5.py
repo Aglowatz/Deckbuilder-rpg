@@ -1,6 +1,6 @@
 """Trailer V5: the acceptance checks of one finished MP4, and the files to look at.
 
-    python trailer/scripts/v5/qa_v5.py <edit name> [--suffix=_square] [--micro] [--small]
+    python trailer/scripts/v5/qa_v5.py <edit name> [--suffix=_square] [--micro] [--small] [--version=v6]
 
 Reads builds/trailers/v5/<edit name><suffix>.mp4 and trailer/_capture/placements_<edit name>.json (written by render_v5.mjs).
 Writes into builds/trailers/v5/qa/<edit name><suffix>/:
@@ -50,8 +50,9 @@ def main():
     flags = {a.split('=')[0][2:]: (a.split('=')[1] if '=' in a else True) for a in sys.argv[1:] if a.startswith('--')}
     name = args[0]
     suffix = flags.get('suffix', '') or ''
-    video = os.path.join(REPO, 'builds', 'trailers', 'v5', f'{name}{suffix}.mp4')
-    out_dir = os.path.join(REPO, 'builds', 'trailers', 'v5', 'qa', f'{name}{suffix}')
+    version = flags.get('version', 'v5') or 'v5'     # builds/trailers/<version>: v5, or v6 for the V6 cuts
+    video = os.path.join(REPO, 'builds', 'trailers', version, f'{name}{suffix}.mp4')
+    out_dir = os.path.join(REPO, 'builds', 'trailers', version, 'qa', f'{name}{suffix}')
     os.makedirs(out_dir, exist_ok=True)
     placements = json.load(open(os.path.join(REPO, 'trailer', '_capture', f'placements_{name}.json'), encoding='utf8'))
     total = placements['total_frames']

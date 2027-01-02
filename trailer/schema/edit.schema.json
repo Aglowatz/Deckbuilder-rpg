@@ -270,6 +270,10 @@
           "v5": {
             "type": "object",
             "description": "trailer V5 only (trailer/remotion/src/TrailerV5.tsx): zoom, focus, push, flash, insets and per-format framing; stem and gain of the take's own sound"
+          },
+          "v6": {
+            "type": "object",
+            "description": "trailer V6 only (trailer/remotion/src/TrailerV6.tsx): zoom, focus, push and per-format framing; stem and gain of the take's own sound"
           }
         }
       }
@@ -394,6 +398,10 @@
     "v5": {
       "type": "object",
       "description": "trailer V5 only (trailer/remotion/src/TrailerV5.tsx, trailer/scripts/v5): captions, end card, score, sounds, ducks, silences"
+    },
+    "v6": {
+      "type": "object",
+      "description": "trailer V6 only (trailer/remotion/src/TrailerV6.tsx, trailer/scripts/v6; rendered and mixed by trailer/scripts/v5): captions, set-up card, end card, score, sounds, silences"
     }
   }
 }

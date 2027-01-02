@@ -1,0 +1,410 @@
+{
+  "name": "v6_master_60s",
+  "notes": "Trailer V6, \"longer shots\" (docs/trailer/v6_brief.md). Written by trailer/scripts/v6/build_v6.py: change the table there, not this file. Every battle clip is a legal game played forward from a campaign fixture (trailer/shots/shots_v6.json gives each take's seed and what is staged). Captions were checked against the game (docs/overnight_report.md, Trailer V6): 335 collectible cards, so \"330+\".",
+  "fps": 60,
+  "shots": "trailer/shots/shots_v6.json",
+  "music": {
+    "file": "trailer/music/out/v6/V6-MASTER-A-score.ogg",
+    "start": 0,
+    "bpm": 132,
+    "beat_offset": 0,
+    "volume": 1.0,
+    "why": "the V6 score (trailer/music/v6/trailer_v6.py). The render lays the mix of trailer/scripts/v5/mix.py under the picture; this entry names the score for the record."
+  },
+  "snap": false,
+  "loudness": -14,
+  "out": "builds/trailers/v6/v6_master_60s",
+  "timeline": [
+    {
+      "shot": "v4_walk_town",
+      "in": 0.2333,
+      "out": 1.6,
+      "v6": {
+        "stem": "ambience",
+        "gain_db": 0.0,
+        "push": 0.03
+      }
+    },
+    {
+      "shot": "v4_giant",
+      "in": 2.1,
+      "out": 7.55
+    },
+    {
+      "card": "title",
+      "duration": 5.45,
+      "transition": "crossfade",
+      "fade": 0.3
+    },
+    {
+      "shot": "v5_pathchoice",
+      "in": 1.6833,
+      "out": 5.3333
+    },
+    {
+      "shot": "v4_walk_gain",
+      "in": 2.5,
+      "out": 3.4,
+      "v6": {
+        "stem": "ambience",
+        "gain_db": 0.0
+      }
+    },
+    {
+      "shot": "v6_pump",
+      "in": 3.8833,
+      "out": 10.2988,
+      "speed": 1.41,
+      "transition": "crossfade",
+      "fade": 0.3
+    },
+    {
+      "shot": "v4_walk_buffet",
+      "in": 2.0,
+      "out": 2.9,
+      "v6": {
+        "stem": "ambience",
+        "gain_db": 0.0
+      }
+    },
+    {
+      "shot": "v5_bake",
+      "in": 1.4167,
+      "out": 5.9667,
+      "transition": "crossfade",
+      "fade": 0.3
+    },
+    {
+      "shot": "v4_walk_dump",
+      "in": 2.0,
+      "out": 2.9167,
+      "v6": {
+        "stem": "ambience",
+        "gain_db": 0.0
+      }
+    },
+    {
+      "shot": "v6_recycle",
+      "in": 4.3667,
+      "out": 9.3533,
+      "speed": 1.1,
+      "transition": "crossfade",
+      "fade": 0.3
+    },
+    {
+      "shot": "v4_walk_dna",
+      "in": 2.0,
+      "out": 2.9167,
+      "v6": {
+        "stem": "ambience",
+        "gain_db": 0.0
+      }
+    },
+    {
+      "shot": "v4_layoffs",
+      "in": 0.4833,
+      "out": 5.0333,
+      "transition": "crossfade",
+      "fade": 0.3
+    },
+    {
+      "shot": "v5_pack",
+      "in": 4.25,
+      "out": 7.0833,
+      "speed": 1.25
+    },
+    {
+      "shot": "v5_quest",
+      "in": 0.9833,
+      "out": 2.8
+    },
+    {
+      "shot": "v5_map",
+      "in": 3.3,
+      "out": 4.6667
+    },
+    {
+      "shot": "v6_dwin",
+      "in": 6.3333,
+      "out": 8.8767,
+      "speed": 1.4
+    },
+    {
+      "shot": "v4_draft",
+      "in": 2.5333,
+      "out": 3.9
+    },
+    {
+      "shot": "v5_book",
+      "in": 0.5,
+      "out": 2.7667
+    },
+    {
+      "shot": "v5_levelup",
+      "in": 6.5333,
+      "out": 8.35
+    },
+    {
+      "shot": "v5_character",
+      "in": 5.6667,
+      "out": 7.4833
+    },
+    {
+      "shot": "v5_kitchen_b",
+      "in": 1.8667,
+      "out": 5.2917,
+      "speed": 1.5
+    },
+    {
+      "shot": "v4_giant",
+      "in": 13.3667,
+      "out": 18.3667
+    },
+    {
+      "card": "end",
+      "duration": 5.45
+    }
+  ],
+  "v6": {
+    "score": "trailer/music/out/v6/V6-MASTER-A-score.wav",
+    "setup": {
+      "image": "LOAD-CAPITAL.jpg",
+      "icons_at": 2.05,
+      "paths": [
+        {
+          "name": "Beefcakes",
+          "icon": "ICON-B.png",
+          "color": "beefcake"
+        },
+        {
+          "name": "Gourmands",
+          "icon": "ICON-G.png",
+          "color": "gourmand"
+        },
+        {
+          "name": "Refusemancers",
+          "icon": "ICON-R.png",
+          "color": "refusemancer"
+        },
+        {
+          "name": "Necrocrats",
+          "icon": "ICON-N.png",
+          "color": "necrocrat"
+        }
+      ]
+    },
+    "captions": [
+      {
+        "at": 0.2333,
+        "for": 6.5167,
+        "text": "The Wayward Path",
+        "kind": "title",
+        "position": "top",
+        "sub": "A single-player deckbuilding RPG adventure",
+        "over": "Welcome to",
+        "sub_at": 2.95
+      },
+      {
+        "at": 6.95,
+        "for": 1.85,
+        "text": "Pathordia has been divided.",
+        "kind": "line",
+        "position": "bottom"
+      },
+      {
+        "at": 8.9333,
+        "for": 3.2667,
+        "text": "Only you can bring the Paths together\nand save the kingdom.",
+        "kind": "line",
+        "position": "bottom"
+      },
+      {
+        "at": 12.3667,
+        "for": 3.4833,
+        "text": "Choose your starting Path.",
+        "kind": "line",
+        "position": "top",
+        "sub": "Unite the factions that govern Pathordia.",
+        "sub_at": 1.5
+      },
+      {
+        "at": 15.95,
+        "for": 5.35,
+        "text": "Beefcakes",
+        "kind": "path",
+        "position": "top",
+        "color": "beefcake",
+        "icon": "ICON-B.png",
+        "parts": [
+          {
+            "text": "Pump iron.",
+            "at": 0.3
+          },
+          {
+            "text": "Get stronger.",
+            "at": 2.05
+          }
+        ]
+      },
+      {
+        "at": 21.4,
+        "for": 5.35,
+        "text": "Gourmands",
+        "kind": "path",
+        "position": "top",
+        "color": "gourmand",
+        "icon": "ICON-G.png",
+        "parts": [
+          {
+            "text": "Create Ingredients.",
+            "at": 0.3
+          },
+          {
+            "text": "Cook up Golems.",
+            "at": 3.5667
+          }
+        ]
+      },
+      {
+        "at": 26.85,
+        "for": 5.35,
+        "text": "Refusemancers",
+        "kind": "path",
+        "position": "top",
+        "color": "refusemancer",
+        "icon": "ICON-R.png",
+        "parts": [
+          {
+            "text": "Recycle Garbage.",
+            "at": 0.3
+          },
+          {
+            "text": "Keep the kingdom running.",
+            "at": 2.7667
+          }
+        ]
+      },
+      {
+        "at": 32.3,
+        "for": 5.3667,
+        "text": "Necrocrats",
+        "kind": "path",
+        "position": "top",
+        "color": "necrocrat",
+        "icon": "ICON-N.png",
+        "parts": [
+          {
+            "text": "File...",
+            "at": 0.3
+          },
+          {
+            "text": "paperwork?",
+            "at": 3.15
+          }
+        ]
+      },
+      {
+        "at": 37.8,
+        "for": 2.15,
+        "text": "Open packs.",
+        "kind": "line",
+        "position": "bottom"
+      },
+      {
+        "at": 40.05,
+        "for": 1.7167,
+        "text": "Help the people of Pathordia.",
+        "kind": "line",
+        "position": "bottom"
+      },
+      {
+        "at": 41.8667,
+        "for": 3.0833,
+        "text": "Defeat dungeons.",
+        "kind": "line",
+        "position": "bottom"
+      },
+      {
+        "at": 45.05,
+        "for": 1.2667,
+        "text": "Win drafts.",
+        "kind": "line",
+        "position": "bottom"
+      },
+      {
+        "at": 46.4167,
+        "for": 2.1667,
+        "text": "Build your collection:",
+        "kind": "line",
+        "position": "bottom",
+        "sub": "330+ cards",
+        "sub_at": 0.45
+      },
+      {
+        "at": 48.6833,
+        "for": 1.7167,
+        "text": "Level up.",
+        "kind": "line",
+        "position": "bottom"
+      },
+      {
+        "at": 50.5,
+        "for": 1.7167,
+        "text": "Gear up.",
+        "kind": "line",
+        "position": "bottom"
+      },
+      {
+        "at": 52.3167,
+        "for": 2.1833,
+        "text": "Combine Paths.",
+        "kind": "line",
+        "position": "bottom"
+      },
+      {
+        "at": 54.6833,
+        "for": 4.7667,
+        "text": "Master the cards\nand save the kingdom.",
+        "kind": "line",
+        "position": "bottom"
+      }
+    ],
+    "end_card": {
+      "tagline": "A single-player deckbuilding RPG adventure",
+      "cta": "Wishlist now on Steam",
+      "note": "Coming soon to Steam"
+    },
+    "sounds": [
+      {
+        "file": "assets/audio/sfx/necro/stamp_04.wav",
+        "at": 35.45,
+        "onset": 0.0,
+        "gain_db": 2.0,
+        "stem": "stamp"
+      },
+      {
+        "file": "assets/audio/sfx/hit/heavy_02.wav",
+        "at": 35.45,
+        "onset": 0.0,
+        "gain_db": -7.0,
+        "stem": "stamp"
+      }
+    ],
+    "ducks": [],
+    "silences": [
+      {
+        "from": 34.75,
+        "to": 35.43,
+        "stems": [
+          "ambience",
+          "ui",
+          "hits"
+        ]
+      }
+    ],
+    "game_gain_db": 1.0,
+    "score_gain_db": 0.0,
+    "ceiling_db": -2.2,
+    "frames": 3900
+  }
+}

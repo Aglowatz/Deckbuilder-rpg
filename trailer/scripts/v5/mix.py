@@ -131,7 +131,7 @@ def main():
     out_dir = sys.argv[2]
     os.makedirs(out_dir, exist_ok=True)
     edit = placements['edit']
-    v5 = edit.get('v5', {})
+    v5 = edit.get('v6') or edit.get('v5', {})   # a V6 edit (trailer/scripts/v6) carries the same settings in its `v6` block
     fps = edit['fps']
     total = int(round(placements['total_frames'] * SR / fps))
     stems = {name: np.zeros((total, 2)) for name in ('score', 'ambience', 'ui', 'hits', 'stamp')}

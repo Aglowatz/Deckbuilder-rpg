@@ -1,0 +1,285 @@
+{
+  "name": "v6_teaser_30s",
+  "notes": "Trailer V6, \"longer shots\" (docs/trailer/v6_brief.md). Written by trailer/scripts/v6/build_v6.py: change the table there, not this file. Every battle clip is a legal game played forward from a campaign fixture (trailer/shots/shots_v6.json gives each take's seed and what is staged). Captions were checked against the game (docs/overnight_report.md, Trailer V6): 335 collectible cards, so \"330+\".",
+  "fps": 60,
+  "shots": "trailer/shots/shots_v6.json",
+  "music": {
+    "file": "trailer/music/out/v6/V6-TEASER-A-score.ogg",
+    "start": 0,
+    "bpm": 132,
+    "beat_offset": 0,
+    "volume": 1.0,
+    "why": "the V6 score (trailer/music/v6/trailer_v6.py). The render lays the mix of trailer/scripts/v5/mix.py under the picture; this entry names the score for the record."
+  },
+  "snap": false,
+  "loudness": -14,
+  "out": "builds/trailers/v6/v6_teaser_30s",
+  "timeline": [
+    {
+      "shot": "v4_walk_town",
+      "in": 0.2333,
+      "out": 1.15,
+      "v6": {
+        "stem": "ambience",
+        "gain_db": 0.0,
+        "push": 0.03
+      }
+    },
+    {
+      "shot": "v4_giant",
+      "in": 3.0167,
+      "out": 6.1833,
+      "v6": {
+        "formats": {
+          "vertical": {
+            "zoom": 1.0
+          }
+        }
+      }
+    },
+    {
+      "shot": "v6_pump",
+      "in": 5.75,
+      "out": 10.1671,
+      "speed": 1.616,
+      "v6": {
+        "formats": {
+          "vertical": {
+            "zoom": 1.0
+          }
+        }
+      }
+    },
+    {
+      "shot": "v5_bake",
+      "in": 3.5833,
+      "out": 6.3167,
+      "v6": {
+        "formats": {
+          "vertical": {
+            "zoom": 1.0
+          }
+        }
+      }
+    },
+    {
+      "shot": "v6_recycle",
+      "in": 6.3333,
+      "out": 9.3217,
+      "speed": 1.1,
+      "v6": {
+        "formats": {
+          "vertical": {
+            "zoom": 1.0
+          }
+        }
+      }
+    },
+    {
+      "shot": "v4_layoffs",
+      "in": 0.9333,
+      "out": 5.0333,
+      "v6": {
+        "formats": {
+          "vertical": {
+            "zoom": 1.0
+          }
+        }
+      }
+    },
+    {
+      "shot": "v5_pack",
+      "in": 5.0,
+      "out": 7.18,
+      "speed": 1.2
+    },
+    {
+      "shot": "v5_book",
+      "in": 0.5,
+      "out": 2.3167,
+      "v6": {
+        "formats": {
+          "square": {
+            "focus": [
+              0.62,
+              0.5
+            ]
+          },
+          "vertical": {
+            "focus": [
+              0.62,
+              0.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "shot": "v4_giant",
+      "in": 13.3667,
+      "out": 18.3667,
+      "v6": {
+        "formats": {
+          "vertical": {
+            "zoom": 1.0
+          }
+        }
+      }
+    },
+    {
+      "card": "end",
+      "duration": 5.0
+    }
+  ],
+  "v6": {
+    "score": "trailer/music/out/v6/V6-TEASER-A-score.wav",
+    "captions": [
+      {
+        "at": 0.2333,
+        "for": 3.7833,
+        "text": "The Wayward Path",
+        "kind": "title",
+        "position": "top",
+        "sub": "A single-player deckbuilding RPG adventure",
+        "over": "Welcome to",
+        "sub_at": 1.5833
+      },
+      {
+        "at": 4.1167,
+        "for": 2.6333,
+        "text": "Beefcakes",
+        "kind": "path",
+        "position": "top",
+        "color": "beefcake",
+        "icon": "ICON-B.png",
+        "parts": [
+          {
+            "text": "Pump iron.",
+            "at": 0.1333
+          },
+          {
+            "text": "Get stronger.",
+            "at": 0.8
+          }
+        ]
+      },
+      {
+        "at": 6.85,
+        "for": 2.6333,
+        "text": "Gourmands",
+        "kind": "path",
+        "position": "top",
+        "color": "gourmand",
+        "icon": "ICON-G.png",
+        "parts": [
+          {
+            "text": "Create Ingredients.",
+            "at": 0.1333
+          },
+          {
+            "text": "Cook up Golems.",
+            "at": 0.8
+          }
+        ]
+      },
+      {
+        "at": 9.5833,
+        "for": 2.6167,
+        "text": "Refusemancers",
+        "kind": "path",
+        "position": "top",
+        "color": "refusemancer",
+        "icon": "ICON-R.png",
+        "parts": [
+          {
+            "text": "Recycle Garbage.",
+            "at": 0.1333
+          },
+          {
+            "text": "Keep the kingdom running.",
+            "at": 0.9667
+          }
+        ]
+      },
+      {
+        "at": 12.3,
+        "for": 4.0,
+        "text": "Necrocrats",
+        "kind": "path",
+        "position": "top",
+        "color": "necrocrat",
+        "icon": "ICON-N.png",
+        "parts": [
+          {
+            "text": "File...",
+            "at": 0.2
+          },
+          {
+            "text": "paperwork?",
+            "at": 1.7833
+          }
+        ]
+      },
+      {
+        "at": 16.4167,
+        "for": 1.7167,
+        "text": "Open packs.",
+        "kind": "line",
+        "position": "bottom"
+      },
+      {
+        "at": 18.2333,
+        "for": 1.7167,
+        "text": "Build your collection:",
+        "kind": "line",
+        "position": "bottom",
+        "sub": "330+ cards",
+        "sub_at": 0.4
+      },
+      {
+        "at": 20.1333,
+        "for": 4.7667,
+        "text": "Master the cards\nand save the kingdom.",
+        "kind": "line",
+        "position": "bottom"
+      }
+    ],
+    "end_card": {
+      "tagline": "A single-player deckbuilding RPG adventure",
+      "cta": "Wishlist now on Steam",
+      "note": "Coming soon to Steam"
+    },
+    "sounds": [
+      {
+        "file": "assets/audio/sfx/necro/stamp_04.wav",
+        "at": 14.0833,
+        "onset": 0.0,
+        "gain_db": 2.0,
+        "stem": "stamp"
+      },
+      {
+        "file": "assets/audio/sfx/hit/heavy_02.wav",
+        "at": 14.0833,
+        "onset": 0.0,
+        "gain_db": -7.0,
+        "stem": "stamp"
+      }
+    ],
+    "ducks": [],
+    "silences": [
+      {
+        "from": 13.6167,
+        "to": 14.0633,
+        "stems": [
+          "ambience",
+          "ui",
+          "hits"
+        ]
+      }
+    ],
+    "game_gain_db": 1.0,
+    "score_gain_db": 0.0,
+    "ceiling_db": -2.2,
+    "frames": 1800
+  }
+}

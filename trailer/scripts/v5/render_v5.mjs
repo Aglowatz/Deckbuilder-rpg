@@ -54,7 +54,10 @@ function main() {
   const listPath = abs(edit.shots || 'trailer/shots/shots_v5.json');
   const problems = [...checkShotList(listPath), ...checkEdit(editPath, listPath)];
   if (problems.length) throw new Error(`the files have ${problems.length} problem(s):\n  ${problems.join('\n  ')}`);
-  if (!edit.out || !edit.v5) throw new Error('a V5 edit needs "out" and a "v5" block');
+  // Trailer V6 (trailer/scripts/v6/build_v6.py): the same pipeline; its edits carry a `v6` block and use the TrailerV6 composition
+  const block = edit.v6 || edit.v5;
+  const composition = edit.v6 ? 'TrailerV6' : 'TrailerV5';
+  if (!edit.out || !block) throw new Error('a V5 edit needs "out" and a "v5" block (a V6 edit: a "v6" block)');
   const formats = String(args.formats || 'steam').split(',').map((name) => name.trim()).filter(Boolean);
   const ids = [...new Set(edit.timeline.filter((clip) => clip.shot).map((clip) => clip.shot))];
   const durations = {};
@@ -65,8 +68,13 @@ function main() {
   }
   const timeline = buildTimeline(edit, durations);
   if (timeline.problems.length) throw new Error(timeline.problems.join('\n'));
-  if (edit.v5.frames && timeline.totalFrames !== edit.v5.frames) throw new Error(`the cut is ${timeline.totalFrames} frames, not the ${edit.v5.frames} the edit names`);
+  if (block.frames && timeline.totalFrames !== block.frames) throw new Error(`the cut is ${timeline.totalFrames} frames, not the ${block.frames} the edit names`);
   layOut(ids);
+  // the still of the V6 set-up (one of the game's own loading pictures)
+  if (block.setup?.image) {
+    const to = path.join(PUBLIC, 'art', block.setup.image);
+    if (!fs.existsSync(to)) run('ffmpeg', ['-y', '-loglevel', 'error', '-i', abs(`assets/art/keyart/${block.setup.image.replace(/\.jpg$/, '.webp')}`), '-q:v', '2', to]);
+  }
   const lines = [`${edit.name}: ${ids.length} takes, ${timeline.totalFrames} frames (${timeline.seconds.toFixed(2)} s), formats ${formats.join(', ')}; ${freeGb().toFixed(1)} GB free`];
   const outBase = abs(edit.out);
   fs.mkdirSync(path.dirname(outBase), { recursive: true });
@@ -79,7 +87,7 @@ function main() {
       fs.writeFileSync(props, JSON.stringify({ edit, durations, format }));
       const target = path.join(CAPTURE, `${edit.name}_${format}_part.mp4`);
       const cli = path.join(REMOTION, 'node_modules', '@remotion', 'cli', 'remotion-cli.js');
-      const rendered = spawnSync(process.execPath, [cli, 'render', 'src/index.ts', 'TrailerV5', target, `--props=${props}`, '--public-dir=public', '--log=error', `--frames=${args.frames}`, '--muted'], { cwd: REMOTION, stdio: ['ignore', 'inherit', 'inherit'] });
+      const rendered = spawnSync(process.execPath, [cli, 'render', 'src/index.ts', composition, target, `--props=${props}`, '--public-dir=public', '--log=error', `--frames=${args.frames}`, '--muted'], { cwd: REMOTION, stdio: ['ignore', 'inherit', 'inherit'] });
       if (rendered.status !== 0) throw new Error(`Remotion failed on ${format}`);
       log(`part: ${rel(target)}`);
     }
@@ -101,7 +109,7 @@ function main() {
         source_in: placed.sourceIn,
         speed: placed.speed,
         volume: placed.clip.volume ?? 1,
-        v5: placed.clip.v5 || {},
+        v5: placed.clip.v6 || placed.clip.v5 || {},
       })),
     };
     const placementsFile = path.join(CAPTURE, `placements_${edit.name}.json`);
@@ -121,7 +129,7 @@ function main() {
       fs.writeFileSync(props, JSON.stringify({ edit, durations, format }));
       log(`render: ${edit.name} ${format} (${FORMATS[format].width}x${FORMATS[format].height}, ${timeline.seconds.toFixed(1)} s) ...`);
       const cli = path.join(REMOTION, 'node_modules', '@remotion', 'cli', 'remotion-cli.js');
-      const rendered = spawnSync(process.execPath, [cli, 'render', 'src/index.ts', 'TrailerV5', picture, `--props=${props}`, '--public-dir=public', '--log=error', '--muted', '--crf=10',
+      const rendered = spawnSync(process.execPath, [cli, 'render', 'src/index.ts', composition, picture, `--props=${props}`, '--public-dir=public', '--log=error', '--muted', '--crf=10',
         ...(args.concurrency ? [`--concurrency=${args.concurrency}`] : [])], { cwd: REMOTION, stdio: ['ignore', 'inherit', 'inherit'] });
       if (rendered.status !== 0) throw new Error(`Remotion failed on ${format} (exit ${rendered.status})`);
     }
