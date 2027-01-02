@@ -5,7 +5,7 @@ const V4Ctx: GDScript = preload("res://tools/trailer/v4/v4_ctx.gd")
 const V4TakeBot: GDScript = preload("res://tools/trailer/v4/v4_take_bot.gd")
 const V4Takes: GDScript = preload("res://tools/trailer/v4/v4_takes.gd")
 ## Trailer V5 (Jan 1): the V5 takes extend the V4 ones (tools/trailer/v5/v5_takes.gd); the finder searches both sets.
-const V5Takes: GDScript = preload("res://tools/trailer/v5/v5_takes.gd")
+const V5Takes: GDScript = preload("res://tools/trailer/v6/v6_takes.gd")  # Trailer V6: the V6 takes extend the V5 ones
 
 var args: Dictionary = {}
 var _played: int = 0
