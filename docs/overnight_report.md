@@ -1,3 +1,116 @@
+# Jan 2: Trailer V6, "longer shots"
+
+> **Card count: 335, so the caption says "330+ cards", not the brief's "350+".** Counted today with `tools/trailer/v6/v6_facts.gd` (335 collectible; 338 with three foe-only cards). No other caption changed from the brief.
+
+Brief: `docs/prompts/fable_jan02_trailer_v6.md` and `docs/trailer/v6_brief.md`. Tag at the start: `pre-trailer-v6`. Godot 4.7.2 only. **Nothing was uploaded and nothing was sent to Steam.** Questions I met are in `docs/overnight_inbox.md` under "Trailer V6". How to make it again: `trailer/V6.md`.
+
+**Read this first: nobody has heard it.** The music is new and was written and mixed by measurement only. Please listen to both masters before anything else.
+
+**Uncommitted at the start, left as found:** `project.godot`, `ui/game_theme.tres`, `docs/playtest/playtest_plan.md`, the `docs/prompts/fable_dec22...jan02` briefs, `docs/trailer/v4_package/`, `docs/trailer/v6_brief.md`.
+
+**Your saves:** four filming runs, each in its own user-data folder, each hashing your save folder before and after: `9f4b28dfc0cf` (31 files) every time, unchanged. **The shipping game was not changed**; the game-side edits are trailer tools only (`tools/trailer/v6/`, one line of `tools/trailer/v4/v4_finder_tool.gd`).
+
+## The films (best first), in `builds/trailers/v6/`
+
+| File | What | Size, length |
+|---|---|---|
+| `v6_master_60s.mp4` | **the master**, score A (small orchestra) | 1920x1080, 65.0 s, 90 MB |
+| `v6_master_60s_altmusic.mp4` | the same picture, score B (chamber arrangement) | 1920x1080, 65.0 s, 90 MB |
+| `v6_teaser_30s.mp4` | teaser, 16:9 | 1920x1080, 30.0 s, 43 MB |
+| `v6_teaser_30s_square.mp4` | teaser, 1:1 | 1080x1080, 30.0 s, 34 MB |
+| `v6_teaser_30s_vertical.mp4` | teaser, 9:16 | 1080x1920, 30.0 s, 30 MB |
+
+Stems for each (`<name>_stems/`: `score`, `ui` (the game's own sounds), `ambience`, `hits`, `stamp`, `mix`), and the score's own stems (`trailer/music/out/v6/`: melody, strings, pulse, percussion). `steam/trailers/` now holds the three V6 masters (`wayward_path_trailer_60s.mp4`, `..._60s_altmusic.mp4`, `..._30s.mp4`); the Steam kit check passes (66 checks).
+
+## Cuts and pace
+
+- **Master: 23 pictures in 65.0 s, 2.83 s each on average. 22 joins: 17 cuts and 5 soft dissolves.** The brief asked for about 20 cuts; its own list needs 23 pictures (inbox 4).
+- Long pictures: the opening battle 5.5 s, the set-up 5.5 s, the Path choice 3.6 s, each faction's board 4.5 s (one unbroken stretch each), the last battle 5.0 s, the end card 5.5 s.
+- Short pictures: the four zone glimpses (0.9 s each, dissolving into their board), and the collection and level-up lists (1.4 to 2.3 s each: the brief puts five things in ten seconds and three in four).
+- Teaser: 10 pictures in 30.0 s, 3.0 s each, 9 cuts.
+- V5 for comparison: 89.6 s in 49 pictures,  s each.
+
+## Music
+
+One new piece, "Storybook": the game's main theme (the Crossroads motif) as a storybook adventure, 132 BPM, one tempo and one band throughout. Details: `trailer/music/V6_README.md`.
+
+- **Instruments:** harp, flute, piccolo, oboe, clarinet, bassoon, horn, bowed and plucked strings, glockenspiel, marimba, timpani, bass drum, snare, cymbals, tambourine, triangle, sleigh bells, claves, bell tree. Real recorded instruments, not the game's soundfont.
+- **Library and licence:** Versilian Studios Chamber Orchestra 2 Community Edition (Sam Gossner), **CC0 1.0**, https://github.com/sgossner/VSCO-2-CE. Recorded in `trailer/music/LICENSES.md` and `CREDITS.md`. No paid service, no AI music service. The samples (695 MB) are in `C:\Dev\music_tools\vsco2`, not in the repository.
+- **How it is played:** a small sampler written for this (`trailer/music/v6/sampler.py`). The library's notes are not tuned and some are named an octave off, so the sampler measures every sample first; as played, woodwinds and bowed strings are within 3 cents on average, harp and glockenspiel about 10.
+- **Arc:** harp pickup; the theme on flute (Welcome); strings come in under an oboe (the lift at the set-up); a clarinet question and one bell on the pick; the same plucked pulse under four faction tunes (bassoon, clarinet, flute and piccolo, bassoon on tiptoe); **the music stops at 34.5 s, 0.9 s of true silence, the stamp at 35.45 s**; F major for the collection; a climb; the theme in D major on everything at "Master the cards" (the loudest section by 3 dB); a resolved tag and a button on the end card.
+- **The two versions:** the same notes and tempo, so the cut is identical. **A** has violins, horn, timpani, cymbals and a snare roll at the big moments. **B** has none of those: woodwinds in three octaves carry the ending, a marimba doubles the plucked bass, sleigh bells replace the rolls. B is lighter and drier; A is bigger.
+
+## Each section of the brief
+
+| Section | Done | Take |
+|---|---|---|
+| 1 Welcome (0-6.8 s) | hero walks through the town; battle from 1.4 s, held 5.5 s while The Big Unit (12/12) is played and lands. "Welcome to" small, THE WAYWARD PATH as the largest text, then "A single-player deckbuilding RPG adventure" | `v4_walk_town`, `v4_giant` |
+| 2 Set-up (6.8-12.3 s) | the broken land before the Capital, "Pathordia has been divided."; the four Path icons and names together, "Only you can bring the Paths together and save the kingdom." | the game's `LOAD-CAPITAL` picture |
+| 3 Choose (12.3-15.9 s) | the Path choice screen, the cursor picks Beefcake; both lines | `v5_pathchoice` |
+| 4 Beefcakes | Gainlands, then: an Iron is spent on the Personal Trainer (6/5 to 8/7), both units attack, the hit wins | `v4_walk_gain`, **`v6_pump`** (new) |
+| 4 Gourmands | Buffet, then: the Meatloaf Mold spends Ingredients, a Meatloaf Golem arrives | `v4_walk_buffet`, `v5_bake` |
+| 4 Refusemancers | Dump, then: the Recycling Center spends two Garbage, a card returns from the Refuse Pile and is played | `v4_walk_dump`, **`v6_recycle`** (new) |
+| 4 Necrocrats | D.N.A., then Mass Layoffs: "File...", silence, the stamp sound and "paperwork?" on the frame the card lands. No stamp graphic | `v4_walk_dna`, `v4_layoffs` |
+| 5 Collection (37.7-48.6 s) | pack and card flips; Elder Maren and QUEST COMPLETE; the House of Gains map; a dungeon fight won (VICTORY); a draft pick; the Collection Book with "Build your collection: 330+ cards" | `v5_pack`, `v5_quest`, `v5_map`, **`v6_dwin`** (new), `v4_draft`, `v5_book` |
+| 6 Master it (48.6-59.5 s) | LEVEL UP 5; Glass Jaw Gauntlets equipped; the two-Path Compost Kitchen; a last turn held 5 s to VICTORY | `v5_levelup`, `v5_character`, `v5_kitchen_b`, `v4_giant` |
+| 7 End card (59.5-65 s) | key art and wordmark held still; the three lines | |
+
+Removed as asked: Primm, the puzzles, "Free the four lands / Defeat Primm / Save Pathordia". Teaser: welcome, the four Paths (2.7 s each, Necrocrats 4.1 s with the pause), pack, collection, the last battle, end card.
+
+**Fact checks:** card count 335 (above). Gourmands create Golems from Ingredients: true (Meatloaf Mold, Pastry Artificer and others; the cards say "create"). Refusemancers recycle Garbage: true (The Recycling Center: "Use two Garbage: return target card from your Refuse Pile to your hand"). Resource names Iron, Ingredients, Garbage, Red Tape: as in the game. Single-player: true. "Keep the kingdom running": kept as written, see decision 3.
+
+## The three passes
+
+1. **Structure** (first full render): the four Path names ran into each other on the set-up card (made smaller); the choice caption sat on the screen's own heading (moved to the bottom); the Refusemancer picture opened on a plain brown picker (now opens on the board a second earlier); the dungeon win ended before VICTORY could be read (re-timed); the Buffet glimpse was full of speech bubbles (moved to the walk-in).
+2. **Picture** (second render; full size, 640x360 silent, square, vertical, three sets of six one-second samples): nothing more changed in the master. Every caption reads at 640x360; in the micro-sample set I looked at, all six samples show a battle, a Path name, the game's name or the card count. Before this pass the Beefcake take was filmed three times: twice the Iron click was swallowed and the unit never grew.
+3. **Sound** (measurement): the score's drum rolls were silently missing (a bug in my score code; fixed, rendered again); the game's own sounds sat 13 to 15 dB under the music, raised 3 dB; checked that the pause is digital silence, that the stamp starts at frame 2126.5 of 2127, that the tempo never changes.
+
+## QA, measured
+
+| File | Frames | Rate | Codecs | Loudness | True peak |
+|---|---|---|---|---|---|
+| `v6_master_60s.mp4` | 3,900 (all decode) | 60 fps constant | H.264 yuv420p, AAC 48 kHz stereo | -14.0 LUFS | -2.1 dBFS |
+| `v6_master_60s_altmusic.mp4` | 3,900 | 60 | the same | -14.0 | -2.1 |
+| `v6_teaser_30s.mp4` / `_square` / `_vertical` | 1,800 each | 60 | the same | -14.1 | -2.1 |
+
+`builds/trailers/v6/checks.md` (`check_mp4.py`) and `builds/trailers/v6/qa/v6_master_60s/` (cut sheets, the 640x360 silent copy, micro samples). Still frames are menus and the end card (longest 159 frames, the end card). Limiter: at most 4.8 dB, on single drum hits. Tests: `tests/test_trailer_v6.gd` and the older trailer tests, 23 of 23 pass.
+
+## Cleanup
+
+`docs/trailer/cleanup_log.md`. C: had 18.79 GB free at the start and has **17.40 GB** now with all of V6 on disk; never under 17.3 GB. Deleted: all of V5's renders (the last master only after V6's was checked), 20 takes V6 does not use. Nothing went to the archive drive.
+
+## What is still wrong
+
+- **Unheard.** I cannot judge whether the tune is charming or the samples sound cheap. The harp and glockenspiel are the least well tuned (about 10 cents).
+- The collection and level-up pictures are 1.4 to 2.3 s each: calmer than V5, but that stretch is still a list.
+- Five pictures are sped up 1.25x to 1.5x (inbox 6).
+- The set-up is a still picture, not a filmed scene.
+- The vertical teaser has an empty blurred band under the play area.
+- In the teaser the Beefcake hit lands in the clip's last quarter second.
+- The Refuse Pile picker (a plain brown panel) is on screen for 1.4 s.
+
+## Score out of 10, against V5
+
+| | V5 | V6 | Why |
+|---|---|---|---|
+| Hook | 6 | 7 | a battle by 1.4 s and a big unit landing by 4 s; the name is on screen for 6 s |
+| Clarity | 5 | 8 | the game's name, then the setting, then one idea per picture; 330+ is the only number |
+| Pacing | 4 | 7 | 23 pictures against 49; nine of them 3.6 s or longer |
+| Sound | ? | ? | unheard both times; by the numbers V6 is one piece at one tempo with real instruments |
+| Polish | 6 | 6.5 | clean captions and dissolves; a still for the set-up, some speed-ups |
+| Wish to play | 6 | 7 | the four factions each show a whole play with its result |
+
+## Decisions for you (my recommendation first)
+
+1. **Which score?** Listen to both masters. I would ship **A** if the ending sounds grand, **B** if A's drums or horn sound fake.
+2. **End card wording.** Keep both lines if the store page takes wishlists when this goes up; otherwise drop "Wishlist now on Steam" until it does.
+3. **"Keep the kingdom running."** Keep (your wording), unless the story clash with the Beefcakes bothers you; "Turn trash into treasure." would fit the game's own text.
+4. **22 joins.** Keep the zone glimpses; they are what makes each faction feel like a place. Say if you want a strict 18.
+5. **Set-up picture.** Keep the loading picture for now; name a place in the world if you want it filmed instead.
+6. **Length.** 65 s is inside the 70 s limit. Keep; the only way to 60 is to cut the collection list to four items.
+
+---
+
 # Jan 1: Trailer V5, "Welcome to Pathordia"
 
 Brief: `docs/prompts/fable_jan01_trailer_v5.md` and `docs/trailer/v5_brief.md`. Tag at the start: `pre-trailer-v5`. Godot 4.7.2 only. **Nothing was uploaded and nothing was sent to Steam.** Questions I met are in `docs/overnight_inbox.md` under "Trailer V5". How to make it again: `trailer/V5.md`.

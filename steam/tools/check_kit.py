@@ -120,7 +120,7 @@ def clips():
 def trailers():
     folder = os.path.join(STEAM, "trailers")
     names = sorted(f for f in os.listdir(folder) if f.endswith(".mp4")) if os.path.isdir(folder) else []
-    check("trailers", "four upload masters (two films, each with and without the wishlist card)", len(names) == 4, ", ".join(names) or "none: run steam/tools/make_trailer_masters.sh")
+    check("trailers", "three upload masters (Trailer V6: the 60 s master, the same with the other score, the 30 s teaser)", len(names) == 3, ", ".join(names) or "none: run steam/tools/make_trailer_masters.sh")
     for name in names:
         path = os.path.join(folder, name)
         video, audio, fmt = probe(path)

@@ -182,7 +182,7 @@ class Score:
     def roll(self, track, beat, beats, midi, vel_from, vel_to, rate=0.25):
         count = int(round(beats / rate))
         for i in range(count):
-            self.n(track, beat + i * rate, rate, midi, vel_from + (vel_to - vel_from) * i / max(1, count - 1), human=False)
+            self.mix.note(track, (beat + i * rate) * BEAT, rate * BEAT, midi, vel_from + (vel_to - vel_from) * i / max(1, count - 1), human=False)
 
     def ping(self, beat, midi, vel=84):
         """A bright mark on a picture cut: glockenspiel and a triangle."""

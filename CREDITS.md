@@ -153,3 +153,11 @@ No new third-party asset packs were needed. The Gainlands reuses packs that are 
   - Soundfont: FluidR3_GM by Frank Wen (Copyright 2000-2002, 2008 Frank Wen; 2008 Toby Smithe), MIT License, from the Debian package `fluid-soundfont-gm_3.1-6`. The soundfont itself is not in the repository or the build; only the audio made with it.
   - License: the compositions are original. The soundfont's notice is given in the game's Credits and in `docs/release/THIRD_PARTY_LICENSES.md`.
   - History: the first soundtrack (2026-10-12) was rendered with LMMS from CC0 sample sets (VSCO 2 Community Edition and others). None of those renders is in the game any more.
+
+## Trailer V6 music (added 2027-01-02)
+
+- **Versilian Studios Chamber Orchestra 2: Community Edition (VSCO 2 CE) 1.1.0** - the orchestral samples every note of the Trailer V6 score is played with (harp, woodwinds, horn, strings, glockenspiel, marimba, timpani and percussion)
+  - Author: Versilian Studios LLC / Sam Gossner (with Ivy Audio / Simon Dalzell)
+  - Source: https://github.com/sgossner/VSCO-2-CE (home page: http://vis.versilstudios.net/vsco-community.html)
+  - License: CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/); commercial use allowed, no credit required (given here as the readme asks)
+  - Notes: used for the trailer only (`trailer/music/v6/`, details in `trailer/music/LICENSES.md`). The samples are not in the repository or in the game's build; only the trailer's audio made with them. The score itself is an original arrangement of the game's main theme, written as code. No paid or AI music service was used.

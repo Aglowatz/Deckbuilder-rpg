@@ -6,7 +6,7 @@
  "seconds": 30.0,
  "samples": 1440000,
  "lufs": -18.0,
- "peak_db": -2.5,
+ "peak_db": -2.6,
  "silence_seconds": [
   13.6136,
   14.9773
@@ -101,15 +101,16 @@
   "tamb": 27,
   "tri": 20,
   "claves": 2,
+  "snare": 14,
   "bdrum": 5,
   "timp": 17,
   "cym": 3,
   "belltree": 2
  },
  "stem_rms_db": {
-  "melody": -23.8,
+  "melody": -23.9,
   "percussion": -38.0,
   "pulse": -28.0,
-  "strings": -28.4
+  "strings": -28.5
  }
 }

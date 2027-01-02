@@ -6,7 +6,7 @@
  "seconds": 65.0,
  "samples": 3120000,
  "lufs": -18.0,
- "peak_db": -1.4,
+ "peak_db": -1.3,
  "silence_seconds": [
   34.75,
   36.3409
@@ -126,15 +126,15 @@
   "cb_pizz": 68,
   "tamb": 35,
   "tri": 33,
-  "sleigh": 24,
+  "sleigh": 50,
   "claves": 5,
   "bdrum": 3,
   "belltree": 3
  },
  "stem_rms_db": {
   "melody": -23.0,
-  "percussion": -46.6,
+  "percussion": -45.6,
   "pulse": -27.2,
-  "strings": -30.9
+  "strings": -31.0
  }
 }

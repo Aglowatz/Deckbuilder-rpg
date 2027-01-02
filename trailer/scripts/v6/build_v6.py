@@ -114,15 +114,16 @@ def finish(name, total, timeline, v6, notes, music_file):
 TUNE = {
     'town': 14,                      # the hero walks through the town square (a cone-shaped prop comes into view near frame 120)
     'giant_land': 276, 'giant_victory': 1020,
-    'gain': 150, 'buffet': 120, 'dump': 120, 'dna': 120,
+    'gain': 150, 'dump': 120, 'dna': 120,
+    'buffet': 14,                    # the Buffet: the hero walks in before any speech bubble opens
     'lay_slam': 165,                 # Mass Layoffs lands in the middle of the board
     'pump_lead': -100, 'pump_tail': 100,   # the board clip: from the Iron being picked up (frames before the `iron1` mark) to the hit (after `attack`)
     'bake': 85, 'bake_teaser': 215,
-    'rec': 262, 'rec_speed': 1.1, 'rec_teaser': 380,
+    'rec': 215, 'rec_speed': 1.27, 'rec_teaser': 380, 'rec_teaser_speed': 1.1,   # the board for a second, the Recycling Center, the card back in hand and played
     'pack': 255, 'pack_speed': 1.25, 'pack_teaser': 300, 'pack_teaser_speed': 1.2,
-    'quest': 59, 'map': 198, 'dwin': 380, 'dwin_speed': 1.4, 'draft': 152, 'book': 30,
+    'quest': 59, 'map': 198, 'dwin': 395, 'dwin_speed': 1.3, 'draft': 152, 'book': 30,
     'levelup': 392, 'char': 340, 'kitchen': 112, 'kitchen_speed': 1.5,
-    'stamp_gain': 2.0, 'game_gain': 1.0,
+    'stamp_gain': 2.0, 'game_gain': 4.0,     # the game's own sounds sat 13 to 15 dB under the score at 1.0; 4.0 lets the cards and hits be heard
 }
 
 
@@ -176,7 +177,7 @@ def master(score):
         cap(F(0.5), F(15) - 4, 'The Wayward Path', kind='title', position='top', over='Welcome to', sub='A single-player deckbuilding RPG adventure', sub_at=round((F(7) - F(0.5)) / FPS, 4)),
         cap(F(15) + 8, F(19.5) - 4, 'Pathordia has been divided.'),
         cap(F(19.5) + 4, F(27) - 4, 'Only you can bring the Paths together\nand save the kingdom.'),
-        cap(F(27) + 6, F(35) - 4, 'Choose your starting Path.', sub='Unite the factions that govern Pathordia.', sub_at=1.5, position='top'),
+        cap(F(27) + 6, F(35) - 4, 'Choose your starting Path.', sub='Unite the factions that govern Pathordia.', sub_at=1.3),
         path_cap(F(35) + 2, F(47) - 4, 'beefcake', 'Beefcakes', [('Pump iron.', F(35) + 20), ('Get stronger.', iron)]),
         path_cap(F(47) + 2, F(59) - 4, 'gourmand', 'Gourmands', [('Create Ingredients.', F(47) + 20), ('Cook up Golems.', bake)]),
         path_cap(F(59) + 2, F(71) - 4, 'refusemancer', 'Refusemancers', [('Recycle Garbage.', F(59) + 20), ('Keep the kingdom running.', back)]),
@@ -218,7 +219,7 @@ def teaser(score):
     pump_speed = round((k['pump']['attack'] + 92 - pump_src) / (F(15) - F(9)), 3)
     t.append(clip('v6_pump', F(9), F(15), pump_src, speed=pump_speed, v6=board))
     t.append(clip('v5_bake', F(15), F(21), TUNE['bake_teaser'], v6=board))
-    t.append(clip('v6_recycle', F(21), F(27), TUNE['rec_teaser'], speed=TUNE['rec_speed'], v6=board))
+    t.append(clip('v6_recycle', F(21), F(27), TUNE['rec_teaser'], speed=TUNE['rec_teaser_speed'], v6=board))
     t.append(clip('v4_layoffs', F(27), F(36), TUNE['lay_slam'] - (F(31) - F(27)), v6=board))
     t.append(clip('v5_pack', F(36), F(40), TUNE['pack_teaser'], speed=TUNE['pack_teaser_speed']))
     t.append(clip('v5_book', F(40), F(44), TUNE['book'], v6={'formats': {'square': {'focus': [0.62, 0.5]}, 'vertical': {'focus': [0.62, 0.5]}}}))

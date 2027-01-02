@@ -277,7 +277,7 @@
         ]
       }
     ],
-    "game_gain_db": 1.0,
+    "game_gain_db": 4.0,
     "score_gain_db": 0.0,
     "ceiling_db": -2.2,
     "frames": 1800

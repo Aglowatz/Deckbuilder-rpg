@@ -4,6 +4,17 @@ Leave instructions here for the overnight run (one per line). The run reads this
 
 Older open questions (Oct 17 overnight, the rebalance, the v0.4.0 playtest build) are in `docs/overnight/inbox_archive.md`.
 
+## Trailer V6 (Jan 2) - notes and questions (the safest choice was taken)
+
+1. **"350+ cards" would be false.** The count is 335 collectible cards (`tools/trailer/v6/v6_facts.gd`; 338 with three foe-only cards). Every V6 caption says "330+ cards". A test holds the caption to the counted number.
+2. **"Refusemancers: Keep the kingdom running."** Kept word for word, as the brief asks. In the game's own story the line about keeping things running belongs to the Beefcakes ("kept the lights on"), and the Refusemancers' job is to take what is thrown away and make it useful. It is not false (the recycling does keep Pathordia supplied) but a player may notice. Your call; one line in `trailer/scripts/v6/build_v6.py`.
+3. **"Wishlist now on Steam" with "Coming soon to Steam" under it.** I read the brief as asking for both lines on the end card until there is a release window. "Wishlist now" is only true once the store page takes wishlists: if a film goes out before that, change `END_CARD` and render again (about 12 minutes).
+4. **22 joins, not 20.** The brief's own list needs 23 pictures (two for each faction: the zone, then the board). 17 are cuts and 5 are soft dissolves (into the set-up and from each zone into its board), so I counted the dissolves as not being "cuts". Dropping the four zone glimpses would bring it to 18 joins but lose "show the zone for a moment".
+5. **The set-up picture is a still.** "One strong story scene or world shot (no spoilers)": every story still I looked at gives something away (the throne, Primm, the captures), so the set-up uses the game's loading picture of the broken land before the Capital, with a slow push. A filmed world shot there would be better if you have a favourite place.
+6. **Several pictures are sped up a little** (Beefcakes x1.41, Refusemancers x1.27, pack x1.25, dungeon win x1.3, two-Path card x1.5) so that a whole play fits its section without a cut inside it. The waits between clicks get shorter; the animations run that much faster too.
+7. **The Iron click.** `clickres IRON` straight after a card is played is ignored by the game while the card is still landing (two takes lost to it). Not a game bug a player would meet (nobody clicks that fast); the recipe now waits 0.8 s.
+8. **Music libraries.** Only VSCO 2 Community Edition (CC0 1.0) was used; recorded in `trailer/music/LICENSES.md` and `CREDITS.md`. The samples are on this machine only (`C:\Dev\music_tools\vsco2`, 695 MB), not in the repository.
+
 ## Dec 31 - questions logged during the run (the safest choice was taken)
 
 1. **File Complete in two pages (Part A5).** Split after Agnes's stamp line: page one is the leaders meeting and the stamp (what the picture shows), page two is Maren's welcome and the look for Elowen. No word was changed, so the five rows in `docs/dialogue/dec31_lines.csv` show the same text with their page. The narration box of every ending beat now also grows upwards instead of past the screen if a later edit makes a page too long (a test checks every beat).

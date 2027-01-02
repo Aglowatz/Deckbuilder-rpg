@@ -2,7 +2,7 @@
 
 Written by `python steam/tools/check_kit.py`. Every file is measured, not assumed. Rules: `steamworks_facts_dec23.md`.
 
-**Result: PASS** (67 checks, 0 failed)
+**Result: PASS** (66 checks, 0 failed)
 
 
 ## Graphics
@@ -70,11 +70,10 @@ Written by `python steam/tools/check_kit.py`. Every file is measured, not assume
 
 | Check | Result | Measured |
 |---|---|---|
-| four upload masters (two films, each with and without the wishlist card) | PASS | wayward_path_trailer_30s.mp4, wayward_path_trailer_30s_wishlist.mp4, wayward_path_trailer_90s.mp4, wayward_path_trailer_90s_wishlist.mp4 |
-| wayward_path_trailer_30s.mp4 | PASS | h264 High yuv420p, 1920x1080, 60.00 fps (avg 60.00), 14.7 Mbps, 30.4 s, 53 MB; audio aac 48000 Hz 2ch 304 kbps; fast start yes |
-| wayward_path_trailer_30s_wishlist.mp4 | PASS | h264 High yuv420p, 1920x1080, 60.00 fps (avg 60.00), 14.7 Mbps, 30.4 s, 53 MB; audio aac 48000 Hz 2ch 304 kbps; fast start yes |
-| wayward_path_trailer_90s.mp4 | PASS | h264 High yuv420p, 1920x1080, 60.00 fps (avg 60.00), 13.3 Mbps, 89.6 s, 141 MB; audio aac 48000 Hz 2ch 319 kbps; fast start yes |
-| wayward_path_trailer_90s_wishlist.mp4 | PASS | h264 High yuv420p, 1920x1080, 60.00 fps (avg 60.00), 13.3 Mbps, 89.6 s, 141 MB; audio aac 48000 Hz 2ch 319 kbps; fast start yes |
+| three upload masters (Trailer V6: the 60 s master, the same with the other score, the 30 s teaser) | PASS | wayward_path_trailer_30s.mp4, wayward_path_trailer_60s.mp4, wayward_path_trailer_60s_altmusic.mp4 |
+| wayward_path_trailer_30s.mp4 | PASS | h264 High yuv420p, 1920x1080, 60.00 fps (avg 60.00), 11.6 Mbps, 30.0 s, 41 MB; audio aac 48000 Hz 2ch 316 kbps; fast start yes |
+| wayward_path_trailer_60s.mp4 | PASS | h264 High yuv420p, 1920x1080, 60.00 fps (avg 60.00), 11.1 Mbps, 65.0 s, 85 MB; audio aac 48000 Hz 2ch 315 kbps; fast start yes |
+| wayward_path_trailer_60s_altmusic.mp4 | PASS | h264 High yuv420p, 1920x1080, 60.00 fps (avg 60.00), 11.1 Mbps, 65.0 s, 85 MB; audio aac 48000 Hz 2ch 316 kbps; fast start yes |
 
 ## Text
 

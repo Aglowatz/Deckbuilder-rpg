@@ -114,7 +114,7 @@ const SetupV6View: React.FC<{ placed: Placed; edit: EditV6; format: FormatName }
   const show = interpolate(frame, [from, from + 12], [0, 1], EASE);
   const steam = format === 'steam';
   const size = steam ? 210 : 170;
-  const nameSize = steam ? 54 : 44;
+  const nameSize = steam ? 40 : 44;   // REFUSEMANCERS must fit its column
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.ink, opacity }}>
       <Img src={staticFile(`art/${setup.image}`)} style={{ position: 'absolute', width, height, objectFit: 'cover', transform: `scale(${zoom})`, transformOrigin: '62% 38%' }} />

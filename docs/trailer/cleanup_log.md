@@ -1,3 +1,21 @@
+# Trailer V6: cleanup log (Jan 2)
+
+Free space on C: before: **18.79 GB**. After the first cleanup (before filming): 19.73 GB. At the end, with every V6 film, stem and QA file on disk: **17.40 GB**. Free space never went under 17.3 GB while filming or rendering (the floor was 8 GB). Nothing was moved to `G:\My Drive\Wayward Trailer Archive\` (nothing was in doubt).
+
+`builds/trailers/` was 1.1 GB, `trailer/_capture/` 585 MB, `steam/trailers/` 390 MB at the start; now 640 MB (all V6), 954 MB, 213 MB (the three V6 masters).
+
+| When | Deleted | Size |
+|---|---|---|
+| before filming | `builds/trailers/v5/`: `qa/`, the four `*_stems` folders, every `v5_social*` film and log, `v5_steam_wishlist.mp4` and its log, `checks.md` | about 960 MB |
+| before filming | `trailer/_capture/placements_v5_*.json`, `props_v5_*.json` | under 1 MB |
+| after the V6 master was checked | `builds/trailers/v5/v5_steam.mp4` and its log (the one V5 master kept until then) | 148 MB |
+| after the V6 master was checked | the four V5 masters in `steam/trailers/` (replaced by `steam/tools/make_trailer_masters.sh`) | 390 MB |
+| after the V6 master was checked | 20 takes V6 does not use, film and marks (`v4_deck_add`, `v4_puzzle`, `v5_bake_b`, `v5_capital`, `v5_freed_b/g/n/r`, `v5_kitchen`, `v5_primm`, `v5_pump`, `v5_pump_b`, `v5_questlog`, `v5_recycle`, `v5_recycle_b`, `v5_station`, `v5_talk_bertram`, `v5_wake`, `v5_walk_forest`, `v5_worldmap`) in `trailer/_capture/shots/` and their hard links in `trailer/remotion/public/shots/` | 245 MB (the links name the same data) |
+
+Kept: the generator code, schemas, scripts, every recipe (`shots_v5.json` can film the deleted takes again), fixtures, music sources, the 20 takes V6 uses, the five silent V6 pictures in `trailer/_capture/` (a new mix needs no new render), the V6 stems and QA sheets.
+
+---
+
 # Trailer V5: cleanup log (Jan 1)
 
 The owner's instruction: nothing from v1 to v4 is worth keeping. Every deletion is listed with its size. Nothing was moved to the archive drive (nothing was in doubt).
